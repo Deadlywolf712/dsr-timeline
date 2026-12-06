@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T09:43:55Z",
+  "updated": "2026-12-06T09:52:14Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2222,6 +2222,15 @@
       "state": "Found 2026-12-06 by the defences batch's checks: after the game's internal tables grow, the fingerprint used for late-join checks and recordings ignored the new rows. A test is being written first, then a one-line fix; it lands with the defences batch.",
       "why": "A wrong fingerprint can make a late join or a recording check fail when nothing is wrong, or pass when something is.",
       "detail": ""
+    },
+    {
+      "id": "tests-defences-lock-gaps",
+      "lane": "follow-up",
+      "area": "rules",
+      "title": "Tighten three defender tests the reviewer found too loose",
+      "state": "Noted 2026-12-06 by the defences batch's review: the builds are right, but three wrong versions would also have passed the tests (escort key in a non-zero sector; the chase distance on a new target, a blocked first look and a change of action; the Suppressor bubble at an upgrade and after a capture). Tests to add; not started.",
+      "why": "A test that a wrong build can pass will not catch the next mistake there.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2532,6 +2541,10 @@
     {
       "at": "2026-12-06T09:43:55Z",
       "what": "Added item net-statehash-growth (building): Match fingerprint skipped part of the world in long matches"
+    },
+    {
+      "at": "2026-12-06T09:52:14Z",
+      "what": "Added item tests-defences-lock-gaps (follow-up): Tighten three defender tests the reviewer found too loose"
     }
   ]
 }
