@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T18:44:10Z",
+  "updated": "2026-12-06T18:49:37Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -106,12 +106,12 @@
   "items": [
     {
       "id": "next-map-no-rebuild",
-      "lane": "on-its-way",
+      "lane": "building",
       "area": "graphics-and-speed",
       "since": "2026-12-04",
       "title": "Next map without a rebuild [B1]",
-      "state": "Its check passed 2026-12-06 16:20 UTC (441 test files) and its between-matches run passed (five matches: results, lobby with a vote, loading, next match on one page, 60 pictures a second). Left: the weak-CPU stutter measurements (old against new on one base), running now, then a playable match and main.",
-      "why": "Lands when the measurement shows no stutter at the next match's launch.",
+      "state": "Did not pass its stutter bar on 2026-12-06, so it is not landing yet. Its check (441 test files) and its between-matches run passed, and the next match launches about 2 s sooner. But on a slowed-down CPU it shows about one more slow picture (33 ms) in the first half second after the next match appears (2.7 against 1.6); after that the two builds are equal. The cause of half of it is found: the wait for a quiet moment before launch gives up after 0.75 s and can launch right after one long frame. A fix is being written, tests first; then the bars are measured again.",
+      "why": "Lands when the measurement shows no extra stutter at the next match launch.",
       "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
     },
     {
@@ -2921,6 +2921,10 @@
     {
       "at": "2026-12-06T18:44:10Z",
       "what": "Updated item net-ease-tumble (built): Smoothly glide rock and crate tumble rotations after online corrections [NET-32]"
+    },
+    {
+      "at": "2026-12-06T18:49:37Z",
+      "what": "Moved item next-map-no-rebuild (on-its-way -> building): Next map without a rebuild [B1]"
     }
   ]
 }
