@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T15:44:06Z",
+  "updated": "2026-12-06T15:44:07Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -497,12 +497,12 @@
     },
     {
       "id": "net-tab-return-hitch-r2",
-      "lane": "built",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-11-25",
       "title": "Prevent hitch when returning to a hidden browser tab (round 2)",
-      "state": "Built in November (13 commits; most queue-drain fixes not on main); never landed.",
-      "why": "Stops the game from stuttering after a player alt-tabs back into an active online match.",
+      "state": "Being ported since 2026-12-06 15:45 UTC: a builder is checking which of the 17 November changes are already in the game and is porting the missing ones onto today's code, tests first. Then one review and the next page batch.",
+      "why": "Stops the game from stuttering after a player alt-tabs back into an online match; a hidden page never loses its seat.",
       "detail": "Needs a rebase onto today's netcode, one review, and a netcode proof run."
     },
     {
@@ -2627,6 +2627,10 @@
     {
       "at": "2026-12-06T15:44:06Z",
       "what": "Updated item next-map-no-rebuild (on-its-way): Next map without a rebuild [B1]"
+    },
+    {
+      "at": "2026-12-06T15:44:07Z",
+      "what": "Moved item net-tab-return-hitch-r2 (built -> building): Prevent hitch when returning to a hidden browser tab (round 2)"
     }
   ]
 }
