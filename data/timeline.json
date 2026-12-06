@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T04:19:33Z",
+  "updated": "2026-12-06T04:19:40Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -122,12 +122,12 @@
     },
     {
       "id": "pc-test-lane",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-06",
       "title": "Run test suite pieces on the owner's PC",
-      "state": "Local runner being built and proven file by file against the test server's results.",
-      "why": "Would cut a whole test run roughly in half once proven; no landing relies on it until every file matches the server.",
+      "state": "Proven 2026-12-06: on the PC the game's fingerprint and recordings are identical, and 504 of 508 test files in one suite piece match the server exactly (the other 4 need server-only tools). The PC is about 2.6 times slower than a server lane.",
+      "why": "Not switched on yet: sending one piece per suite to the PC frees about 25 minutes of server time per suite; it needs a small change on the server.",
       "detail": "Runs quick chunks at below-normal priority with no visible windows while keeping landing proofs, playable checks, and page measurements on the test server."
     },
     {
@@ -2274,6 +2274,10 @@
     {
       "at": "2026-12-06T04:19:33Z",
       "what": "Added item effect-pick-ledger (building): A pick ledger for the effects that need your choice"
+    },
+    {
+      "at": "2026-12-06T04:19:40Z",
+      "what": "Moved item pc-test-lane (building -> built): Run test suite pieces on the owner's PC"
     }
   ]
 }
