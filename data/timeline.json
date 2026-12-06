@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T11:32:41Z",
+  "updated": "2026-12-06T11:43:42Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2240,6 +2240,15 @@
       "state": "Noted 2026-12-06: the defences batch moved the escorts' spawn spots and that tripped five tests that measure one particular seeded fight (sound after a stall, radar, commandeered squads, ships entering view, lost network pieces). Each needed a person to judge it. Not started: rebuild them on scenes made for the test, with limits stated by physics.",
       "why": "Every rules batch that moves a fight costs hours of sorting test failures that are not faults.",
       "detail": ""
+    },
+    {
+      "id": "tools-between-matches-check",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "title": "An automatic check of what happens between matches",
+      "state": "Started 2026-12-06: a check is being built that plays a hosted match to its end and confirms, in order, results, the lobby with the vote, loading and the next match, all on one page. It is first used for the 'next map without a rebuild' landing; afterwards it should run for every landing.",
+      "why": "Going back to the lobby after a match is a core part of the game and nothing checked it automatically until now.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2602,6 +2611,10 @@
     {
       "at": "2026-12-06T11:32:41Z",
       "what": "Moved item tests-defences-lock-gaps (building -> on-its-way): Tighten three defender tests the reviewer found too loose"
+    },
+    {
+      "at": "2026-12-06T11:43:42Z",
+      "what": "Added item tools-between-matches-check (building): An automatic check of what happens between matches"
     }
   ]
 }
