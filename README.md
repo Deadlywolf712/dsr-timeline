@@ -1,0 +1,76 @@
+# Dead Star Remake — Progress Timeline
+
+One static progress page (`index.html`, `style.css`, `app.js`), one data file (`data/timeline.json`), and one command-line tool (`tools/log.mjs`) that updates, validates, commits, and pushes every change.
+
+## Rule
+
+**Never edit `data/timeline.json` by hand.** Always use `tools/log.mjs` so every update is validated, written atomically, recorded in the append-only change log, committed, and pushed.
+
+## Lanes
+
+Items in `data/timeline.json` belong to one of five lanes:
+
+- `on-its-way` — On its way
+- `built` — Built, not landed
+- `building` — Being built
+- `waiting-on-owner` — Waiting on you (open questions for the owner)
+- `follow-up` — Follow-ups
+
+## Commands
+
+Requires Node.js (no packages to install). Every command accepts `--no-push` to skip `git pull --rebase` and `git push`, and prints one summary line plus the page URL.
+
+Exit codes:
+- `0` — succeeded (and pushed, unless `--no-push` was given)
+- `1` — refused (invalid input or invalid data file; nothing written)
+- `2` — committed locally, but `git pull --rebase` or `git push` failed after one retry (the next run will push it)
+
+### Record a landing in main (`landed`)
+
+```bash
+node tools/log.mjs landed \
+  --at 2026-12-06T04:15:00Z \
+  --from a8da2d2cf \
+  --to b7c19e042 \
+  --commits 14 \
+  --title "Rules batch 1: AI escort squads and base defenders" \
+  --detail "Twelve new pieces of game state reached main." \
+  --proof "Playable match 4e12 passed." \
+  --remove-item rules-batch-1
+```
+
+(`--remove-item` is optional and may be repeated if one landing finishes multiple items.)
+
+### Create or update a work item (`set-item`)
+
+```bash
+node tools/log.mjs set-item \
+  --id tip-double-chime \
+  --lane on-its-way \
+  --title "Game tip chime plays twice when two conditions change at once" \
+  --state "Reviewed and merged to main-next." \
+  --why "Waiting for the next playable match." \
+  --detail "Matches the original, which plays the chime once per changed condition."
+```
+
+(`--detail` is optional. When updating an existing item without `--detail`, its previous detail is kept; pass `--detail ""` to clear it.)
+
+### Remove a work item (`remove-item`)
+
+```bash
+node tools/log.mjs remove-item \
+  --id gate-scope-default \
+  --reason "Owner decided to drop the loading speed-up."
+```
+
+### Add a change log note (`note`)
+
+```bash
+node tools/log.mjs note --text "Test server measurement finished; test lane is clear again."
+```
+
+### Validate the data file (`check`)
+
+```bash
+node tools/log.mjs check
+```

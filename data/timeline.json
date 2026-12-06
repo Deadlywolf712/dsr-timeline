@@ -1,0 +1,179 @@
+{
+  "project": "Dead Star Remake",
+  "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
+  "updated": "2026-12-06T03:25:00Z",
+  "landed": [
+    {
+      "at": "2026-12-05T21:35:00Z",
+      "from": "823d968ec",
+      "to": "ca9c1612e",
+      "commits": 190,
+      "title": "15 finished pieces and the station ring fix",
+      "detail": "Fifteen pieces that were built and waiting landed together, with the fix that makes the stations' rings turn as in the original.",
+      "proof": "Whole test suite 8acd: 20,114 tests passed; two failures explained and answered (runs c01c, 5127)."
+    },
+    {
+      "at": "2026-12-05T23:50:00Z",
+      "from": "ca9c1612e",
+      "to": "66efd4670",
+      "commits": 291,
+      "title": "The rule line",
+      "detail": "A large set of rule fixes. Every one is checked update by update in four engines (Node, Chromium, Firefox, WebKit) and all four agree.",
+      "proof": "Four-engine capture 16 of 16; twelve tests restated as pins, no product fault."
+    },
+    {
+      "at": "2026-12-06T00:58:00Z",
+      "from": "66efd4670",
+      "to": "54009bf41",
+      "commits": 25,
+      "title": "Online objects glide into corrections; a lesson highlight fix",
+      "detail": "Online, rocks, crates and pickups glide into a correction over about a tenth of a second instead of jumping. The lesson's upgrade highlight is fixed.",
+      "proof": "Short proof 77b5: 748 tests passed; playable match 9f56 passed."
+    },
+    {
+      "at": "2026-12-06T01:43:00Z",
+      "from": "54009bf41",
+      "to": "a8da2d2cf",
+      "commits": 11,
+      "title": "Up to 2,048 effects at once",
+      "detail": "Huge fights draw up to 2,048 effects where the old limit was 512. A 72-ship fight peaks at 1,407. About 24 MB more memory; 60 pictures a second held on a weak CPU.",
+      "proof": "Proof a0b9: 2,883 tests passed; playable match 193a passed."
+    }
+  ],
+  "items": [
+    {
+      "id": "rules-batch-1",
+      "lane": "on-its-way",
+      "title": "Rules batch 1: AI escort squads and base defenders",
+      "state": "On main-next since 2026-12-06 02:09 UTC. Reaches main by script when its playable match passes.",
+      "why": "The playable match waits for a test lane held by a long measurement.",
+      "detail": "Twelve new pieces of game state. Network cost: about 0.2 % more on a whole-map update."
+    },
+    {
+      "id": "combined-solver-rules2-chat",
+      "lane": "on-its-way",
+      "title": "Physics solver, rules batch 2 and the guest chat fix (one landing)",
+      "state": "Four-engine capture passed 02:49 UTC. Whole test suite running. Lands by script.",
+      "why": "Waits for the suite, for one sound test's ruled change, and for the weak-CPU measurement.",
+      "detail": "Solver: 6,784 of 6,820 recorded original collisions match exactly. Rules batch 2: Chain Lightning's line of sight, other players' Chain Lightning arcs online, the lessons' cut story line. Guest chat: a split-screen guest keeps his chat limits across reloads."
+    },
+    {
+      "id": "next-map-no-rebuild",
+      "lane": "built",
+      "title": "Next map without a rebuild",
+      "state": "Built and reviewed. Not landed.",
+      "why": "Owes two long measurements and a merge onto tonight's rule work.",
+      "detail": "Going to the next map without a page reload keeps the floor grid, map outline and screen panels instead of rebuilding them. About 120-130 MB more memory per match page."
+    },
+    {
+      "id": "kill-banner-warm",
+      "lane": "built",
+      "title": "Kill banner drawn once behind the loading screen",
+      "state": "Built by Gemini, reviewed: mergeable. Not landed.",
+      "why": "Owes one server measurement and a merge onto today's code.",
+      "detail": "The first DESTROYED BY banner no longer makes the browser build drawing programs in the middle of a fight. About 0.2 s more loading."
+    },
+    {
+      "id": "lesson-sounds",
+      "lane": "built",
+      "title": "Lesson sounds: crystals, barriers, mines, the helper ship",
+      "state": "Built by Gemini: 129 of 131 tests pass. Test fixes in progress. Not reviewed yet.",
+      "why": "One case waits on the owner's question 150; one on a test helper fix. Then a review and the next rule batch.",
+      "detail": "In the Piloting lesson the crystal and barrier sounds come back; the start outpost's mines blow up when it leaves level 1."
+    },
+    {
+      "id": "tip-double-chime",
+      "lane": "built",
+      "title": "Game tip chime plays twice when two conditions change at once",
+      "state": "Built by Gemini: 50 of 50 tests pass. In review.",
+      "why": "Then the next page batch.",
+      "detail": "Matches the original, which plays the chime once per changed condition."
+    },
+    {
+      "id": "defences-memory",
+      "lane": "building",
+      "title": "Structure defences stop allocating memory every update",
+      "state": "Gemini builder running; waiting for its proof run.",
+      "why": "The test server's line is long tonight.",
+      "detail": "Fewer pauses from the browser's memory cleanup in long matches."
+    },
+    {
+      "id": "effects-pool-walk",
+      "lane": "building",
+      "title": "Effects pool: visit only live effects",
+      "state": "Gemini builder running; waiting for its measurement.",
+      "why": "Measure first: fix only if the cost is real (about 0.02 ms a picture on a weak CPU).",
+      "detail": "The bigger pool is walked whole each picture today."
+    },
+    {
+      "id": "pc-test-lane",
+      "lane": "building",
+      "title": "Test pieces on the owner's PC",
+      "state": "Runner being built and proven against the server's results file by file.",
+      "why": "No landing relies on it until it matches the server.",
+      "detail": "Would cut a whole test run roughly in half."
+    },
+    {
+      "id": "q150-helper-ping",
+      "lane": "waiting-on-owner",
+      "title": "Question 150: the helper ship's ping in lessons",
+      "state": "Open.",
+      "why": "One lesson-sound case waits on it.",
+      "detail": ""
+    },
+    {
+      "id": "gate-scope-default",
+      "lane": "waiting-on-owner",
+      "title": "Keep or drop the loading speed-up that saves 0.4-0.7 s",
+      "state": "Open.",
+      "why": "It needs a graphics fix first; the gain is small now.",
+      "detail": ""
+    },
+    {
+      "id": "capture06",
+      "lane": "waiting-on-owner",
+      "title": "Lessons: keep the Capture06 line in the cut story line?",
+      "state": "Open. The review says keep it.",
+      "why": "Not needed before landing.",
+      "detail": ""
+    },
+    {
+      "id": "effect-picks",
+      "lane": "waiting-on-owner",
+      "title": "Six effect pick sets",
+      "state": "Open.",
+      "why": "Rings, shields, new looks, engine trails, shots, explosions: finished takes wait for a pick.",
+      "detail": ""
+    },
+    {
+      "id": "fu-press-window",
+      "lane": "follow-up",
+      "title": "After a network stall, a teammate's beam stop can be recorded at the wrong moment",
+      "state": "Found 2026-12-06. A test that fails on purpose marks it.",
+      "why": "A cheap fix is known; tests first.",
+      "detail": "Inaudible in the case seen."
+    },
+    {
+      "id": "fu-bot-inputs",
+      "lane": "follow-up",
+      "title": "Teammate bots' inputs are not sent to the page",
+      "state": "Known.",
+      "why": "Touching a teammate bot can be mispredicted for a moment. A design choice for the owner later.",
+      "detail": ""
+    },
+    {
+      "id": "fu-measure-lane",
+      "lane": "follow-up",
+      "title": "Test server: a smaller lane for measurements",
+      "state": "Planned; about half a day.",
+      "why": "One measurement holds half the server today; this is the main thing slowing landings.",
+      "detail": ""
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-06T03:25:00Z",
+      "what": "Initialized timeline from seed (4 landed, 16 items)."
+    }
+  ]
+}
