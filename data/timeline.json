@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T09:24:51Z",
+  "updated": "2026-12-06T09:43:55Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2213,6 +2213,15 @@
       "state": "Found 2026-12-06 while comparing the two test servers. Not started.",
       "why": "A test that fails at random hides real failures and costs re-runs.",
       "detail": ""
+    },
+    {
+      "id": "net-statehash-growth",
+      "lane": "building",
+      "area": "netcode",
+      "title": "Match fingerprint skipped part of the world in long matches",
+      "state": "Found 2026-12-06 by the defences batch's checks: after the game's internal tables grow, the fingerprint used for late-join checks and recordings ignored the new rows. A test is being written first, then a one-line fix; it lands with the defences batch.",
+      "why": "A wrong fingerprint can make a late join or a recording check fail when nothing is wrong, or pass when something is.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2519,6 +2528,10 @@
     {
       "at": "2026-12-06T09:24:51Z",
       "what": "Moved item fu-press-window (follow-up -> building): After a network stall, a teammate's beam stop can replay at the wrong moment"
+    },
+    {
+      "at": "2026-12-06T09:43:55Z",
+      "what": "Added item net-statehash-growth (building): Match fingerprint skipped part of the world in long matches"
     }
   ]
 }
