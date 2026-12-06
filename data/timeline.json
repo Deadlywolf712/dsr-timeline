@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T11:54:43Z",
+  "updated": "2026-12-06T12:33:25Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -108,11 +108,11 @@
     },
     {
       "id": "effects-pool-walk",
-      "lane": "built",
+      "lane": "on-its-way",
       "area": "effects",
       "since": "2026-12-06",
       "title": "Effects pool: visit only live effects",
-      "state": "Built, proven and reviewed safe to merge 2026-12-06: four big fights compared update by update gave identical effects. Three small notes are being applied and its tests added; it lands with the page batch after 'next map without a rebuild'.",
+      "state": "Ready 2026-12-06: built, reviewed safe to merge, the review's notes applied, and its tests pass (16 of 16; 17 deliberately broken versions each get caught). It lands with the page batch after 'next map without a rebuild'.",
       "why": "Measures first and applies the live-only walk fix only if the cost clears 0.02 ms a picture on a weak CPU.",
       "detail": "The 2,048-effect pool is currently scanned across every slot each picture; walking only live effects avoids wasted work if the measured cost is real."
     },
@@ -2623,6 +2623,10 @@
     {
       "at": "2026-12-06T11:54:43Z",
       "what": "Updated item effects-pool-walk (built): Effects pool: visit only live effects"
+    },
+    {
+      "at": "2026-12-06T12:33:25Z",
+      "what": "Moved item effects-pool-walk (built -> on-its-way): Effects pool: visit only live effects"
     }
   ]
 }
