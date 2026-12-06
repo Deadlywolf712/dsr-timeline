@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T17:14:17Z",
+  "updated": "2026-12-06T17:14:18Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2196,6 +2196,15 @@
       "state": "Found 2026-12-06 while testing the Fame sounds: the original has about 180 sound links on the results screens (page turns, hovers, award cards, battery explosions on the ship status page) that ours draws in silence. Their exact moments still have to be read from the original, then tests and a build.",
       "why": "The results screens are seen after every match.",
       "detail": ""
+    },
+    {
+      "id": "net-splitscreen-radar-second-list",
+      "lane": "follow-up",
+      "area": "netcode",
+      "title": "Split-screen on opposite teams: the second player sees his own team far radar contacts",
+      "state": "Found 2026-12-06: the server sends one far-contact list per connection, for the first player team. After the privacy fix the second player on the other team sees no far contacts. Sending him his own team list costs an estimated 4 to 11 kB a second, only for couch players on opposite teams; it comes with the next network release, measured first.",
+      "why": "Without it the second couch player has a weaker radar than everyone else.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2774,6 +2783,10 @@
     {
       "at": "2026-12-06T17:14:17Z",
       "what": "Added item sound-results-menu-other (follow-up): Results screens: the other menu sounds"
+    },
+    {
+      "at": "2026-12-06T17:14:18Z",
+      "what": "Added item net-splitscreen-radar-second-list (follow-up): Split-screen on opposite teams: the second player sees his own team far radar contacts"
     }
   ]
 }
