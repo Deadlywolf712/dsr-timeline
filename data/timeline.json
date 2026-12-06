@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T16:44:59Z",
+  "updated": "2026-12-06T16:46:23Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2185,8 +2185,8 @@
       "lane": "building",
       "area": "netcode",
       "title": "A ship entering your view while braking is placed up to 14 units off for a moment",
-      "state": "Being traced since 2026-12-06 13:55 UTC: an investigator is finding what each misplaced ship touched as it entered view and where the player's partial view lacks it. Then come the options for a fix with their network cost, a test, and the fix. A test already marks the gap.",
-      "why": "It is invisible today because it stays off screen, but it is a real gap between the two ways of seeing the match.",
+      "state": "Traced 2026-12-06: the server sends an entering ship alone, without the rock, ship or shots it is about to hit, so your page plays it forward in empty space. Fix chosen: on the moment a ship enters your view the server also sends what it is touching or about to touch (about 0.3 % more network data). Tests are being written since 16:46 UTC; then a builder, a review and the next page batch.",
+      "why": "It is invisible today because it stays off screen, but it is a real gap between the two ways of seeing the match, and one test sits on its limit because of it.",
       "detail": ""
     },
     {
@@ -2723,6 +2723,10 @@
     {
       "at": "2026-12-06T16:44:59Z",
       "what": "Updated item next-map-no-rebuild (on-its-way): Next map without a rebuild [B1]"
+    },
+    {
+      "at": "2026-12-06T16:46:23Z",
+      "what": "Updated item net-interest-entry-ships (building): A ship entering your view while braking is placed up to 14 units off for a moment"
     }
   ]
 }
