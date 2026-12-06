@@ -31,7 +31,10 @@ const VALID_AREAS = [
 
 const VALID_LANE_SET = new Set(VALID_LANES);
 const VALID_AREA_SET = new Set(VALID_AREAS);
-const IMPORT_ALLOWED_KEYS = new Set(["id", "lane", "title", "state", "why", "detail", "area", "since"]);
+// Rough sizes at our pace: small = an hour or two, medium = about half a day, large = a day or more.
+const VALID_SIZES = ["small", "medium", "large"];
+const VALID_SIZE_SET = new Set(VALID_SIZES);
+const IMPORT_ALLOWED_KEYS = new Set(["id", "lane", "title", "state", "why", "detail", "area", "since", "size"]);
 
 const UTC_ISO_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?Z$/;
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -201,6 +204,11 @@ function validateTimelineData(data) {
       if (item.since !== undefined) {
         if (!isValidDate(item.since)) {
           errors.push(`${prefix}.since '${item.since}' must be a valid YYYY-MM-DD date.`);
+        }
+      }
+      if (item.size !== undefined) {
+        if (typeof item.size !== "string" || !VALID_SIZE_SET.has(item.size)) {
+          errors.push(`${prefix}.size '${item.size}' is invalid (allowed: ${VALID_SIZES.join(", ")}).`);
         }
       }
       if (!isNonEmptyString(item.title)) {
@@ -445,6 +453,12 @@ function applyItemUpsert(items, input) {
     nextItem.since = prev.since;
   }
 
+  if (input.size !== undefined) {
+    if (input.size !== "") nextItem.size = input.size;
+  } else if (prev && prev.size !== undefined) {
+    nextItem.size = prev.size;
+  }
+
   nextItem.title = input.title;
   nextItem.state = input.state;
   nextItem.why = input.why;
@@ -525,6 +539,12 @@ function validateImportPayload(rawParsed) {
     if (entry.since !== undefined && entry.since !== "") {
       if (!isValidDate(entry.since)) {
         errors.push(`${prefix}.since '${entry.since}' must be a valid YYYY-MM-DD date.`);
+      }
+    }
+
+    if (entry.size !== undefined && entry.size !== "") {
+      if (typeof entry.size !== "string" || !VALID_SIZE_SET.has(entry.size)) {
+        errors.push(`${prefix}.size '${entry.size}' is invalid (allowed: ${VALID_SIZES.join(", ")}).`);
       }
     }
 
@@ -622,6 +642,70 @@ function summarizeTimeline(data) {
   return `${data.landed.length} landed, ${data.items.length} items (${laneParts}), ${data.log.length} log entries, updated ${data.updated}`;
 }
 
+function summarizeSizes(data) {
+  const parts = [];
+  for (const lane of VALID_LANES) {
+    const laneItems = data.items.filter((item) => item.lane === lane);
+    if (laneItems.length === 0 || lane === "waiting-on-owner") continue;
+    const count = (size) => laneItems.filter((item) => item.size === size).length;
+    const unsized = laneItems.filter((item) => item.size === undefined).length;
+    parts.push(`${lane} ${laneItems.length} (large ${count("large")}, medium ${count("medium")}, small ${count("small")}, not sized ${unsized})`);
+  }
+  return parts.join("; ");
+}
+
+// Reads a size-item --file payload: an array of { id, size, why } or { note, items: [...] }.
+function validateSizePayload(rawParsed, items) {
+  let entries;
+  let note = null;
+  if (Array.isArray(rawParsed)) {
+    entries = rawParsed;
+  } else if (isPlainObject(rawParsed) && Array.isArray(rawParsed.items)) {
+    entries = rawParsed.items;
+    if (rawParsed.note !== undefined) {
+      if (!isNonEmptyString(rawParsed.note)) {
+        return { ok: false, errors: ["Top-level 'note' must be a non-empty string when present."] };
+      }
+      note = singleLine(rawParsed.note);
+    }
+  } else {
+    return { ok: false, errors: ["Size file must be an array of { id, size, why } or an object with an 'items' array."] };
+  }
+  if (entries.length === 0) {
+    return { ok: false, errors: ["Size file contains no items."] };
+  }
+  const knownIds = new Set(items.map((item) => item.id));
+  const seen = new Set();
+  const errors = [];
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    const prefix = `entry[${i}]${isPlainObject(entry) && isNonEmptyString(entry.id) ? ` (id='${entry.id}')` : ""}`;
+    if (!isPlainObject(entry)) {
+      errors.push(`${prefix} must be an object.`);
+      continue;
+    }
+    for (const key of Object.keys(entry)) {
+      if (key !== "id" && key !== "size" && key !== "why") errors.push(`${prefix} has unknown field '${key}'.`);
+    }
+    if (!isNonEmptyString(entry.id)) {
+      errors.push(`${prefix}.id must be a non-empty string.`);
+    } else if (!knownIds.has(entry.id)) {
+      errors.push(`${prefix}: item not found.`);
+    } else if (seen.has(entry.id)) {
+      errors.push(`${prefix} appears twice.`);
+    } else {
+      seen.add(entry.id);
+    }
+    if (typeof entry.size !== "string" || !VALID_SIZE_SET.has(entry.size)) {
+      errors.push(`${prefix}.size '${entry.size}' is invalid (allowed: ${VALID_SIZES.join(", ")}).`);
+    }
+    if (!isNonEmptyString(entry.why)) {
+      errors.push(`${prefix}.why must be a non-empty string.`);
+    }
+  }
+  return errors.length > 0 ? { ok: false, errors } : { ok: true, entries, note };
+}
+
 // Returns a copy of `data` whose 'now' is `nowEntry`, placed right after 'updated'
 // so the data file reads top-down.
 function withNowEntry(data, nowEntry) {
@@ -640,7 +724,9 @@ function formatUsage() {
     "Usage: node tools/log.mjs <command> [options] [--no-push]",
     "Commands:",
     "  landed --at <UTC ISO> --from <sha> --to <sha> --commits <n> --title <text> --detail <text> --proof <text> [--remove-item <id>]",
-    "  set-item --id <id> --lane <on-its-way|built|building|to-do|waiting-on-owner|follow-up> --title <text> --state <text> --why <text> [--detail <text>] [--area <area>] [--since <YYYY-MM-DD>]",
+    "  set-item --id <id> --lane <on-its-way|built|building|to-do|waiting-on-owner|follow-up> --title <text> --state <text> --why <text> [--detail <text>] [--area <area>] [--since <YYYY-MM-DD>] [--size <small|medium|large>]",
+    "  size-item --id <id> --size <small|medium|large> --why <one line>   (changes only the size)",
+    "  size-item --file <json>   (many sizes in one commit: [{ \"id\", \"size\", \"why\" }] or { \"note\", \"items\": [...] })",
     "  import --file <json>",
     "  remove-item --id <id> --reason <text>",
     "  note --text <text>",
@@ -665,6 +751,7 @@ function handleCommand(argv) {
     parseFlags(rest, { required: [], optional: [] });
     const { data } = readTimelineFile(DATA_PATH);
     console.log(`OK: ${summarizeTimeline(data)} | ${pageUrl}`);
+    console.log(`SIZES: ${summarizeSizes(data)}`);
     if (data.now !== undefined) {
       const ageMs = Date.now() - Date.parse(data.now.at);
       if (ageMs > NOW_STALE_MINUTES * 60_000) {
@@ -751,7 +838,7 @@ function handleCommand(argv) {
   if (command === "set-item") {
     const { values, noPush } = parseFlags(rest, {
       required: ["id", "lane", "title", "state", "why"],
-      optional: ["detail", "area", "since"]
+      optional: ["detail", "area", "since", "size"]
     });
 
     if (!VALID_LANE_SET.has(values.lane)) {
@@ -762,6 +849,9 @@ function handleCommand(argv) {
     }
     if (values.since !== undefined && values.since !== "" && !isValidDate(values.since)) {
       throw new Error(`Invalid --since date '${values.since}'. Expected YYYY-MM-DD.`);
+    }
+    if (values.size !== undefined && values.size !== "" && !VALID_SIZE_SET.has(values.size)) {
+      throw new Error(`Unknown --size '${values.size}'. Allowed: ${VALID_SIZES.join(", ")}.`);
     }
 
     const { raw: previousRaw, data } = readTimelineFile(DATA_PATH);
@@ -859,6 +949,86 @@ function handleCommand(argv) {
     const errors = validateTimelineData(nextData);
     if (errors.length > 0) {
       throw new Error(`Refused import: ${errors.join(" ; ")}`);
+    }
+
+    writeJsonAtomic(DATA_PATH, nextData);
+    const gitRes = commitAndMaybePush(logLine, noPush, previousRaw);
+    if (!gitRes.ok) {
+      if (gitRes.exitCode === 2) {
+        console.error(`COMMITTED LOCALLY (push failed, retry on next run): ${logLine} — ${gitRes.reason} | ${pageUrl}`);
+      } else {
+        console.error(`ERROR: ${gitRes.reason} | ${pageUrl}`);
+      }
+      return gitRes.exitCode;
+    }
+
+    const syncLabel = noPush ? "committed locally (--no-push)" : "committed and pushed";
+    console.log(`OK (${syncLabel}): ${logLine} | ${pageUrl}`);
+    return 0;
+  }
+
+  if (command === "size-item") {
+    const { values, noPush } = parseFlags(rest, {
+      optional: ["id", "size", "why", "file"]
+    });
+
+    const { raw: previousRaw, data } = readTimelineFile(DATA_PATH);
+    const nextData = structuredClone(data);
+    let logLine;
+
+    if (values.file !== undefined) {
+      if (values.id !== undefined || values.size !== undefined || values.why !== undefined) {
+        throw new Error("Use either --file, or --id with --size and --why, not both.");
+      }
+      const sizePath = path.resolve(process.cwd(), values.file);
+      let parsed;
+      try {
+        parsed = JSON.parse(fs.readFileSync(sizePath, "utf8"));
+      } catch (err) {
+        throw new Error(`Could not read size file '${path.basename(sizePath)}': ${err.message}`);
+      }
+      const checked = validateSizePayload(parsed, nextData.items);
+      if (!checked.ok) {
+        const preview = checked.errors.slice(0, 8).join(" ; ");
+        const more = checked.errors.length > 8 ? ` (+${checked.errors.length - 8} more)` : "";
+        throw new Error(`Refused size file '${path.basename(sizePath)}': ${preview}${more}`);
+      }
+      const tally = { large: 0, medium: 0, small: 0 };
+      let changed = 0;
+      for (const entry of checked.entries) {
+        const item = nextData.items.find((it) => it.id === entry.id);
+        if (item.size !== entry.size) changed++;
+        item.size = entry.size;
+        tally[entry.size]++;
+      }
+      const counts = `${tally.large} large, ${tally.medium} medium, ${tally.small} small; ${changed} changed`;
+      logLine = `Sized ${checked.entries.length} items (${counts})${checked.note ? `: ${checked.note}` : ""}`;
+    } else {
+      for (const req of ["id", "size", "why"]) {
+        if (values[req] === undefined) throw new Error(`Missing required option '--${req}' (or give --file).`);
+      }
+      if (!VALID_SIZE_SET.has(values.size)) {
+        throw new Error(`Unknown --size '${values.size}'. Allowed: ${VALID_SIZES.join(", ")}.`);
+      }
+      if (!isNonEmptyString(values.why)) {
+        throw new Error("Option '--why' must be non-empty.");
+      }
+      const item = nextData.items.find((it) => it.id === values.id);
+      if (!item) {
+        throw new Error(`Item '${values.id}' not found.`);
+      }
+      const was = item.size === undefined ? "not sized" : item.size;
+      item.size = values.size;
+      logLine = `Sized item ${values.id} as ${values.size} (was ${was}): ${singleLine(values.why)}`;
+    }
+
+    const now = nowUtcIso();
+    nextData.updated = now;
+    nextData.log.push({ at: now, what: logLine });
+
+    const errors = validateTimelineData(nextData);
+    if (errors.length > 0) {
+      throw new Error(`Refused change: ${errors.join(" ; ")}`);
     }
 
     writeJsonAtomic(DATA_PATH, nextData);

@@ -8,13 +8,36 @@
   var NOW_STALE_MINUTES = 45;
   var MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+  // Rough sizes at our pace: the same three words as the tool.
+  var SIZE_DEFS = [
+    { id: "large", label: "Large", hint: "a day or more", pips: 3 },
+    { id: "medium", label: "Medium", hint: "about half a day", pips: 2 },
+    { id: "small", label: "Small", hint: "an hour or two", pips: 1 }
+  ];
+  var SIZE_NOTE =
+    "Sizes are rough: small = an hour or two of work at our pace, medium = about half a day, large = a day or more.";
+  // The progress strip counts landings from this day on.
+  var PROGRESS_SINCE_ISO = "2026-12-05T00:00:00Z";
+  var PROGRESS_SINCE_LABEL = "5 December";
+  // The page's first fill (the already-known list put on the page at once) is not counted as added.
+  var FIRST_FILL_END_ISO = "2026-12-06T04:10:00Z";
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  var READ_BY_KEY = "dsr-timeline.read-by";
+
   var LANE_SECTIONS = [
     { lane: "waiting-on-owner", id: "waiting-on-you", title: "Waiting on you", className: "section-owner", isOwner: true },
     { lane: "on-its-way", id: "on-its-way", title: "On its way", className: "section-on-its-way" },
     { lane: "building", id: "building", title: "Being built", className: "section-building" },
     { lane: "built", id: "built", title: "Built, not landed", className: "section-built" },
-    { lane: "to-do", id: "to-do", title: "To do", className: "section-to-do" },
-    { lane: "follow-up", id: "follow-ups", title: "Follow-ups", className: "section-follow-up" }
+    { lane: "to-do", id: "to-do", title: "To do", className: "section-to-do", sizeView: true, sizeNote: SIZE_NOTE },
+    {
+      lane: "follow-up",
+      id: "follow-ups",
+      title: "Follow-ups",
+      className: "section-follow-up",
+      sizeView: true,
+      sizeNote: "Follow-ups are small unless marked, and none of them blocks a landing. " + SIZE_NOTE
+    }
   ];
 
   var AREA_DEFS = [
@@ -120,6 +143,129 @@
     return { text: text, at: nowEntry.at, ageLine: ageLine, stale: stale };
   }
 
+  function formatCount(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function plural(n, one, many) {
+    return formatCount(n) + " " + (n === 1 ? one : many);
+  }
+
+  function utcDayStart(ms) {
+    var d = new Date(ms);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  }
+
+  function formatDayLabel(ms) {
+    var d = new Date(ms);
+    return d.getUTCDate() + " " + MONTHS_SHORT[d.getUTCMonth()];
+  }
+
+  // One UTC day of the change log. Closed = an item taken off the list by a landing or by
+  // remove-item; added = a new item (an import counts its "N added", except the page's first fill).
+  function countDay(logEntries, dayStartMs) {
+    var res = { closed: 0, added: 0 };
+    var firstFillEnd = Date.parse(FIRST_FILL_END_ISO);
+    for (var i = 0; i < logEntries.length; i++) {
+      var entry = logEntries[i];
+      if (!entry || typeof entry.what !== "string") continue;
+      var ms = Date.parse(entry.at);
+      if (Number.isNaN(ms) || ms < dayStartMs || ms >= dayStartMs + DAY_MS) continue;
+      var what = entry.what;
+      if (what.indexOf("Removed item ") === 0) {
+        res.closed++;
+      } else if (what.indexOf("Landed ") === 0) {
+        var removed = /\[removed ([^\]]*)\]\s*$/.exec(what);
+        if (removed) {
+          res.closed += removed[1].split(",").filter(function (s) {
+            return s.trim().length > 0;
+          }).length;
+        }
+      } else if (what.indexOf("Added item ") === 0) {
+        res.added++;
+      } else if (what.indexOf("Imported ") === 0 && ms >= firstFillEnd) {
+        var imported = /\((\d+) added\b/.exec(what);
+        if (imported) res.added += Number(imported[1]);
+      }
+    }
+    return res;
+  }
+
+  function computeProgress(data, nowMs) {
+    var sinceMs = Date.parse(PROGRESS_SINCE_ISO);
+    var todayStart = utcDayStart(nowMs);
+    var out = { landings: 0, commits: 0, landingsToday: 0, days: [], firstFillAdded: 0, firstLogMs: null };
+
+    var landed = Array.isArray(data.landed) ? data.landed : [];
+    for (var i = 0; i < landed.length; i++) {
+      var ms = Date.parse(landed[i] && landed[i].at);
+      if (Number.isNaN(ms) || ms < sinceMs) continue;
+      out.landings++;
+      if (typeof landed[i].commits === "number") out.commits += landed[i].commits;
+      if (ms >= todayStart) out.landingsToday++;
+    }
+
+    var log = Array.isArray(data.log) ? data.log : [];
+    var firstFillEnd = Date.parse(FIRST_FILL_END_ISO);
+    for (var j = 0; j < log.length; j++) {
+      var at = Date.parse(log[j] && log[j].at);
+      if (Number.isNaN(at)) continue;
+      if (out.firstLogMs === null || at < out.firstLogMs) out.firstLogMs = at;
+      var what = log[j].what;
+      if (at < firstFillEnd && typeof what === "string" && what.indexOf("Imported ") === 0) {
+        var fill = /\((\d+) added\b/.exec(what);
+        if (fill) out.firstFillAdded += Number(fill[1]);
+      }
+    }
+
+    for (var back = 0; back < 2; back++) {
+      var start = todayStart - back * DAY_MS;
+      var counts = countDay(log, start);
+      out.days.push({
+        label: back === 0 ? "Today" : "Yesterday",
+        start: start,
+        recorded: out.firstLogMs !== null && out.firstLogMs < start + DAY_MS,
+        partialFrom: out.firstLogMs !== null && out.firstLogMs > start && out.firstLogMs < start + DAY_MS ? out.firstLogMs : null,
+        closed: counts.closed,
+        added: counts.added
+      });
+    }
+
+    var left = {
+      todo: { total: 0, large: 0, medium: 0, small: 0, none: 0 },
+      followUps: 0,
+      followUpsBigger: 0,
+      waiting: 0,
+      onTheWay: { total: 0, built: 0, building: 0, onItsWay: 0 }
+    };
+    var items = Array.isArray(data.items) ? data.items : [];
+    for (var k = 0; k < items.length; k++) {
+      var item = items[k];
+      if (!item) continue;
+      if (item.lane === "to-do") {
+        left.todo.total++;
+        if (item.size === "large" || item.size === "medium" || item.size === "small") left.todo[item.size]++;
+        else left.todo.none++;
+      } else if (item.lane === "follow-up") {
+        left.followUps++;
+        if (item.size === "large" || item.size === "medium") left.followUpsBigger++;
+      } else if (item.lane === "waiting-on-owner") {
+        left.waiting++;
+      } else if (item.lane === "built") {
+        left.onTheWay.total++;
+        left.onTheWay.built++;
+      } else if (item.lane === "building") {
+        left.onTheWay.total++;
+        left.onTheWay.building++;
+      } else if (item.lane === "on-its-way") {
+        left.onTheWay.total++;
+        left.onTheWay.onItsWay++;
+      }
+    }
+    out.left = left;
+    return out;
+  }
+
   function normalizeArea(item) {
     if (item && typeof item.area === "string" && Object.prototype.hasOwnProperty.call(AREA_LABELS, item.area)) {
       return item.area;
@@ -188,6 +334,160 @@
       banner.appendChild(ageP);
     }
     banner.removeAttribute("hidden");
+  }
+
+  function getProgressStrip(doc) {
+    var strip = doc.getElementById("progress-strip");
+    if (strip) return strip;
+    // A cached older index.html has no slot for the strip: add one under the "Right now" banner.
+    var anchor = getNowBanner(doc);
+    if (!anchor || !anchor.parentNode) return null;
+    strip = el(doc, "section", "progress-strip");
+    strip.id = "progress-strip";
+    strip.setAttribute("aria-label", "Progress");
+    strip.setAttribute("hidden", "");
+    anchor.parentNode.insertBefore(strip, anchor.nextSibling);
+    return strip;
+  }
+
+  function buildJumpKey(doc, text, sectionId) {
+    var a = el(doc, "a", "progress-key", text);
+    a.setAttribute("href", "#" + sectionId);
+    return a;
+  }
+
+  function renderProgressStrip(doc, data, nowMs) {
+    var strip = getProgressStrip(doc);
+    if (!strip) return;
+    clearNode(strip);
+    if (!data || !Array.isArray(data.landed) || !Array.isArray(data.items)) {
+      strip.setAttribute("hidden", "");
+      return;
+    }
+    var p = computeProgress(data, typeof nowMs === "number" ? nowMs : Date.now());
+
+    // (a) Landings since the start date, and the commits they carried.
+    var landedBlock = el(doc, "div", "progress-block");
+    landedBlock.appendChild(el(doc, "p", "progress-label", "Landed in main since " + PROGRESS_SINCE_LABEL));
+    var big = el(doc, "p", "progress-big");
+    big.appendChild(el(doc, "strong", "", plural(p.landings, "landing", "landings")));
+    big.appendChild(doc.createTextNode(" carrying " + plural(p.commits, "commit", "commits")));
+    landedBlock.appendChild(big);
+    if (p.landingsToday > 0) {
+      landedBlock.appendChild(
+        el(doc, "p", "progress-sub", formatCount(p.landingsToday) + " of them today (UTC)")
+      );
+    }
+    strip.appendChild(landedBlock);
+
+    // (b) Closed and added, today and yesterday (UTC days).
+    var dayBlock = el(doc, "div", "progress-block");
+    dayBlock.appendChild(el(doc, "p", "progress-label", "Items closed and added"));
+    var dayList = el(doc, "ul", "progress-list");
+    for (var d = 0; d < p.days.length; d++) {
+      var day = p.days[d];
+      var li = el(doc, "li");
+      li.appendChild(el(doc, "span", "progress-day", day.label + " (" + formatDayLabel(day.start) + " UTC)"));
+      if (!day.recorded) {
+        var startText = p.firstLogMs !== null ? formatDayLabel(p.firstLogMs) : "later";
+        li.appendChild(el(doc, "span", "progress-none", "not recorded: this page started on " + startText));
+      } else {
+        li.appendChild(el(doc, "strong", "progress-closed", plural(day.closed, "closed", "closed")));
+        li.appendChild(doc.createTextNode(" \u00b7 "));
+        li.appendChild(el(doc, "strong", "progress-added", plural(day.added, "added", "added")));
+        if (day.partialFrom !== null) {
+          var from = new Date(day.partialFrom);
+          li.appendChild(
+            el(doc, "span", "progress-none", " (from " + pad2(from.getUTCHours()) + ":" + pad2(from.getUTCMinutes()) + " UTC, when this page started)")
+          );
+        }
+      }
+      dayList.appendChild(li);
+    }
+    dayBlock.appendChild(dayList);
+    var dayFoot = "Closed = taken off the list: finished in a landing, done, decided, or merged into another item.";
+    if (p.firstFillAdded > 0) {
+      dayFoot += " The " + formatCount(p.firstFillAdded) + " already-known items put on the page when it started are not counted as added.";
+    }
+    dayBlock.appendChild(el(doc, "p", "progress-foot", dayFoot));
+    strip.appendChild(dayBlock);
+
+    // (c) What is left.
+    var left = p.left;
+    var leftBlock = el(doc, "div", "progress-block");
+    leftBlock.appendChild(el(doc, "p", "progress-label", "What is left"));
+    var leftList = el(doc, "ul", "progress-list");
+
+    var todoLi = el(doc, "li");
+    todoLi.appendChild(buildJumpKey(doc, "To do " + formatCount(left.todo.total), "to-do"));
+    var todoParts = [left.todo.large + " large", left.todo.medium + " medium", left.todo.small + " small"];
+    if (left.todo.none > 0) todoParts.push(left.todo.none + " not sized yet");
+    todoLi.appendChild(doc.createTextNode(todoParts.join(" \u00b7 ")));
+    leftList.appendChild(todoLi);
+
+    var fuLi = el(doc, "li");
+    fuLi.appendChild(buildJumpKey(doc, "Follow-ups " + formatCount(left.followUps), "follow-ups"));
+    var fuText = "small, never block";
+    if (left.followUpsBigger > 0) fuText += " (" + left.followUpsBigger + " marked bigger)";
+    fuLi.appendChild(doc.createTextNode(fuText));
+    leftList.appendChild(fuLi);
+
+    var waitLi = el(doc, "li");
+    waitLi.appendChild(buildJumpKey(doc, "Waiting on you " + formatCount(left.waiting), "waiting-on-you"));
+    waitLi.appendChild(doc.createTextNode("your decisions"));
+    leftList.appendChild(waitLi);
+
+    var wayLi = el(doc, "li");
+    wayLi.appendChild(buildJumpKey(doc, "On the way to main " + formatCount(left.onTheWay.total), "built"));
+    var wayParts = ["built " + left.onTheWay.built, "being built " + left.onTheWay.building];
+    if (left.onTheWay.onItsWay > 0) wayParts.push("landing " + left.onTheWay.onItsWay);
+    wayLi.appendChild(doc.createTextNode(wayParts.join(" \u00b7 ")));
+    leftList.appendChild(wayLi);
+
+    leftBlock.appendChild(leftList);
+    leftBlock.appendChild(el(doc, "p", "progress-foot", SIZE_NOTE + " No finish date: the list still grows as new things are found."));
+    strip.appendChild(leftBlock);
+
+    strip.removeAttribute("hidden");
+  }
+
+  function sizeDef(sizeId) {
+    for (var i = 0; i < SIZE_DEFS.length; i++) {
+      if (SIZE_DEFS[i].id === sizeId) return SIZE_DEFS[i];
+    }
+    return null;
+  }
+
+  function buildSizeChip(doc, sizeId) {
+    var def = sizeDef(sizeId);
+    if (!def) return null;
+    var chip = el(doc, "span", "size-chip size-" + def.id);
+    chip.setAttribute("title", def.label + ": " + def.hint + " of work (rough)");
+    var pips = el(doc, "span", "size-pips");
+    pips.setAttribute("aria-hidden", "true");
+    for (var p = 0; p < 3; p++) {
+      pips.appendChild(el(doc, "span", p < def.pips ? "size-pip is-on" : "size-pip"));
+    }
+    chip.appendChild(pips);
+    chip.appendChild(doc.createTextNode(def.id));
+    return chip;
+  }
+
+  function readSavedReadBy() {
+    try {
+      var saved = root.localStorage ? root.localStorage.getItem(READ_BY_KEY) : null;
+      return saved === "size" ? "size" : "area";
+    } catch (_err) {
+      return "area";
+    }
+  }
+
+  function saveReadBy(value) {
+    try {
+      if (root.localStorage) root.localStorage.setItem(READ_BY_KEY, value);
+    } catch (_err) {
+      // private mode or storage off: the choice lasts until the page is reloaded
+    }
   }
 
   function parseQueryWords(query) {
@@ -331,7 +631,7 @@
     return section;
   }
 
-  function buildItemCard(doc, item) {
+  function buildItemCard(doc, item, opts) {
     var hasDetail = typeof item.detail === "string" && item.detail.trim().length > 0;
     var card = el(doc, "article", hasDetail ? "item-card has-detail" : "item-card");
     if (item.id) card.setAttribute("data-item-id", String(item.id));
@@ -340,8 +640,15 @@
     var header = el(doc, "div", "item-header");
     var titleBlock = el(doc, "div", "item-title-block");
     titleBlock.appendChild(el(doc, "h4", "item-title", item.title));
-    if (typeof item.since === "string" && item.since.trim().length > 0) {
-      titleBlock.appendChild(el(doc, "span", "item-since", "since " + item.since.trim()));
+    var sizeChip = buildSizeChip(doc, item.size);
+    var showArea = Boolean(opts && opts.showArea);
+    var hasSince = typeof item.since === "string" && item.since.trim().length > 0;
+    if (sizeChip || showArea || hasSince) {
+      var tags = el(doc, "div", "item-tags");
+      if (sizeChip) tags.appendChild(sizeChip);
+      if (showArea) tags.appendChild(el(doc, "span", "item-area-tag", areaLabel(normalizeArea(item))));
+      if (hasSince) tags.appendChild(el(doc, "span", "item-since", "since " + item.since.trim()));
+      titleBlock.appendChild(tags);
     }
     header.appendChild(titleBlock);
 
@@ -416,31 +723,88 @@
     return ordered;
   }
 
-  function buildLaneSection(doc, spec, items) {
+  // Largest first; in the follow-up list an unmarked item counts as small.
+  function groupItemsBySize(items, unsizedAsSmall) {
+    var buckets = { large: [], medium: [], small: [], none: [] };
+    for (var i = 0; i < items.length; i++) {
+      var size = items[i].size;
+      if (size === "large" || size === "medium" || size === "small") buckets[size].push(items[i]);
+      else if (unsizedAsSmall) buckets.small.push(items[i]);
+      else buckets.none.push(items[i]);
+    }
+    var ordered = [];
+    for (var j = 0; j < SIZE_DEFS.length; j++) {
+      var def = SIZE_DEFS[j];
+      if (buckets[def.id].length === 0) continue;
+      var hint = def.hint;
+      if (def.id === "small" && unsizedAsSmall) hint += " (unmarked follow-ups count as small)";
+      ordered.push({ id: def.id, label: def.label, hint: hint, items: buckets[def.id] });
+    }
+    if (buckets.none.length > 0) {
+      ordered.push({ id: "none", label: "Not sized yet", hint: "", items: buckets.none });
+    }
+    return ordered;
+  }
+
+  function buildReadByToggle(doc, sectionId, readBy, onReadBy) {
+    var wrap = el(doc, "div", "read-by");
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", "Read this list by");
+    wrap.appendChild(el(doc, "span", "read-by-label", "Read by"));
+    var choices = [
+      { id: "area", label: "Area" },
+      { id: "size", label: "Size, large first" }
+    ];
+    for (var i = 0; i < choices.length; i++) {
+      (function (choice) {
+        var active = choice.id === readBy;
+        var btn = el(doc, "button", active ? "read-by-btn is-active" : "read-by-btn", choice.label);
+        btn.setAttribute("type", "button");
+        btn.setAttribute("data-read-by", choice.id);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.addEventListener("click", function () {
+          if (!active) onReadBy(choice.id, sectionId);
+        });
+        wrap.appendChild(btn);
+      })(choices[i]);
+    }
+    return wrap;
+  }
+
+  function buildLaneSection(doc, spec, items, readBy, onReadBy) {
     var section = el(doc, "section", "timeline-section " + spec.className);
     section.id = spec.id;
     section.appendChild(buildSectionHeading(doc, spec.title, items.length));
+
+    var bySize = Boolean(spec.sizeView) && readBy === "size";
+    if (spec.sizeView) {
+      section.appendChild(el(doc, "p", "size-note", spec.sizeNote));
+      if (items.length > 0 && typeof onReadBy === "function") {
+        section.appendChild(buildReadByToggle(doc, spec.id, bySize ? "size" : "area", onReadBy));
+      }
+    }
 
     if (items.length === 0) {
       section.appendChild(el(doc, "p", "empty-state", "nothing here"));
       return section;
     }
 
-    var groups = groupItemsByArea(items);
+    var groups = bySize ? groupItemsBySize(items, spec.lane === "follow-up") : groupItemsByArea(items);
     for (var g = 0; g < groups.length; g++) {
       var group = groups[g];
       var groupWrap = el(doc, "div", "area-group");
-      groupWrap.setAttribute("data-area", group.id);
+      groupWrap.setAttribute(bySize ? "data-size" : "data-area", group.id);
 
       var subHeading = el(doc, "h3", "area-heading");
       subHeading.appendChild(el(doc, "span", "area-heading-name", group.label));
+      if (bySize && group.hint) subHeading.appendChild(el(doc, "span", "area-heading-hint", group.hint));
       subHeading.appendChild(el(doc, "span", "area-count", String(group.items.length)));
       groupWrap.appendChild(subHeading);
 
       var list = el(doc, "ul", "card-list");
       for (var i = 0; i < group.items.length; i++) {
         var li = el(doc, "li");
-        li.appendChild(buildItemCard(doc, group.items[i]));
+        li.appendChild(buildItemCard(doc, group.items[i], { showArea: bySize }));
         list.appendChild(li);
       }
       groupWrap.appendChild(list);
@@ -565,6 +929,7 @@
     var state = filterState || { area: "all", query: "" };
     if (typeof state.area !== "string" || !state.area) state.area = "all";
     if (typeof state.query !== "string") state.query = "";
+    if (state.readBy !== "area" && state.readBy !== "size") state.readBy = readSavedReadBy();
 
     var words = parseQueryWords(state.query);
     var isFiltered = state.area !== "all" || words.length > 0;
@@ -593,6 +958,7 @@
     }
 
     renderNowBanner(doc, data, Date.now());
+    renderProgressStrip(doc, data, Date.now());
 
     var allLaneCounts = {};
     var visibleByLane = {};
@@ -695,10 +1061,32 @@
     if (!container) return;
     clearNode(container);
 
+    // Switching a list between area and size keeps that list's switch where the reader's eye is.
+    var readByTop = function (sectionId) {
+      var sectionEl = doc.getElementById(sectionId);
+      var toggle = sectionEl && sectionEl.querySelector ? sectionEl.querySelector(".read-by") : null;
+      return toggle && toggle.getBoundingClientRect ? toggle.getBoundingClientRect().top : null;
+    };
+    var onReadBy = function (next, sectionId) {
+      var before = readByTop(sectionId);
+      state.readBy = next;
+      saveReadBy(next);
+      renderTimeline(doc, filterCtx.data, state);
+      var after = readByTop(sectionId);
+      if (before !== null && after !== null && typeof root.scrollBy === "function") {
+        root.scrollBy(0, after - before);
+      }
+      var sectionEl = doc.getElementById(sectionId);
+      var pressed = sectionEl && sectionEl.querySelector
+        ? sectionEl.querySelector('.read-by-btn[data-read-by="' + next + '"]')
+        : null;
+      if (pressed && pressed.focus) pressed.focus({ preventScroll: true });
+    };
+
     container.appendChild(buildInMainSection(doc, data.landed, state.area, words));
     for (var s = 0; s < LANE_SECTIONS.length; s++) {
       var laneSpec = LANE_SECTIONS[s];
-      container.appendChild(buildLaneSection(doc, laneSpec, visibleByLane[laneSpec.lane]));
+      container.appendChild(buildLaneSection(doc, laneSpec, visibleByLane[laneSpec.lane], state.readBy, onReadBy));
     }
     container.appendChild(buildChangeLogSection(doc, logEntries));
   }
@@ -718,6 +1106,11 @@
     if (nowBanner) {
       clearNode(nowBanner);
       nowBanner.setAttribute("hidden", "");
+    }
+    var progressStrip = doc.getElementById("progress-strip");
+    if (progressStrip) {
+      clearNode(progressStrip);
+      progressStrip.setAttribute("hidden", "");
     }
 
     var container = doc.getElementById("timeline-root");
@@ -746,7 +1139,10 @@
 
   function redrawNowAge() {
     var ctx = document.__timelineFilterCtx;
-    if (ctx && ctx.data) renderNowBanner(document, ctx.data, Date.now());
+    if (ctx && ctx.data) {
+      renderNowBanner(document, ctx.data, Date.now());
+      renderProgressStrip(document, ctx.data, Date.now());
+    }
   }
 
   // Fetches the data file (the query string gets past every cache) and re-renders only
@@ -825,6 +1221,8 @@
     sortLandedNewestFirst: sortLandedNewestFirst,
     describeNow: describeNow,
     renderNowBanner: renderNowBanner,
+    computeProgress: computeProgress,
+    renderProgressStrip: renderProgressStrip,
     renderTimeline: renderTimeline,
     renderError: renderError,
     boot: boot

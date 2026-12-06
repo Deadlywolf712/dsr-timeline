@@ -180,6 +180,124 @@ body {
   font-style: italic;
 }
 
+/* Progress strip under the "Right now" banner: landings, closed/added, what is left */
+.progress-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 0 0 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: var(--surface);
+}
+
+.progress-strip[hidden] {
+  display: none;
+}
+
+.progress-block {
+  min-width: 0;
+  padding: 0.7rem 0.9rem 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.progress-block:first-child {
+  border-top: 0;
+}
+
+@media (min-width: 760px) {
+  .progress-strip {
+    grid-template-columns: 0.9fr 1.1fr 1.35fr;
+  }
+
+  .progress-block {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .progress-block:first-child {
+    border-left: 0;
+  }
+}
+
+.progress-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.progress-big {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+
+.progress-big strong {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-main);
+}
+
+.progress-sub {
+  margin: 0.3rem 0 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.progress-day,
+.progress-key {
+  margin-right: 0.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+a.progress-key {
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 0.2em;
+}
+
+a.progress-key:hover,
+a.progress-key:focus-visible {
+  text-decoration-color: var(--text-secondary);
+  outline: 2px solid var(--accent-way);
+  outline-offset: 2px;
+}
+
+.progress-closed {
+  color: var(--accent-main);
+}
+
+.progress-added {
+  color: var(--accent-way);
+}
+
+.progress-none {
+  color: var(--text-muted);
+}
+
+.progress-foot {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
 .how-to-read {
   margin: 0;
   font-size: 0.94rem;
@@ -671,6 +789,123 @@ body {
 
 .section-owner .item-since {
   color: #e6cfa3;
+}
+
+/* Size chip, area tag and since date under an item's title */
+.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  margin-top: 0.3rem;
+}
+
+.item-tags .item-since {
+  margin-top: 0;
+}
+
+.size-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.02rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.size-pips {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+
+.size-pip {
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.size-pip.is-on {
+  background: var(--text-secondary);
+}
+
+.size-chip.size-large {
+  border-color: #64748b;
+  color: var(--text);
+}
+
+.size-chip.size-large .size-pip.is-on {
+  background: var(--text);
+}
+
+.item-area-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Size note and the area/size switch at the top of the to-do and follow-up lists */
+.size-note {
+  margin: -0.3rem 0 0.65rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.read-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.95rem;
+}
+
+.read-by-label {
+  margin-right: 0.15rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.read-by-btn {
+  min-height: 2.2rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.read-by-btn:hover,
+.read-by-btn:focus-visible {
+  border-color: var(--text);
+  color: var(--text);
+  outline: 2px solid var(--accent-way);
+  outline-offset: 2px;
+}
+
+.read-by-btn.is-active {
+  background: #1d3a5c;
+  border-color: var(--accent-way);
+  color: #ffffff;
+}
+
+.area-heading-hint {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
 }
 
 .detail-toggle {

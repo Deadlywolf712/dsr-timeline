@@ -70,6 +70,17 @@ node tools/log.mjs import --file tools/import-2026-12-06.json
 
 Applies all `set-item` entries from a JSON array (or `{ "note": "...", "items": [...] }`) in one validation pass, one commit, and one push. Any invalid entry refuses the whole file and reports which entry failed.
 
+### Size a work item (`size-item`)
+
+Items may carry a rough `size`: `small` (about an hour or two of work at our pace), `medium` (about half a day) or `large` (a day or more); no size = not sized yet (follow-ups count as small unless marked). `set-item` accepts `--size` too; `size-item` changes only the size and logs it:
+
+```bash
+node tools/log.mjs size-item --id triage-f12 --size small --why "One rule: drones read the last update's guard centre."
+node tools/log.mjs size-item --file sizes.json   # [{ "id", "size", "why" }] or { "note", "items": [...] }: one commit
+```
+
+`check` prints a `SIZES:` line with the counts per lane. The page shows a size chip on each item, lets To do and Follow-ups be read by size (large first), and shows a progress strip under the "Right now" line: landings since 5 December, items closed and added today and yesterday (UTC, from the change log), and what is left by size.
+
 ### Remove a work item (`remove-item`)
 
 ```bash
