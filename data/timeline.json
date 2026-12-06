@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T18:12:01Z",
+  "updated": "2026-12-06T18:16:19Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -166,12 +166,12 @@
     },
     {
       "id": "loading-speedup",
-      "lane": "built",
+      "lane": "waiting-on-owner",
       "area": "graphics-and-speed",
       "since": "2026-12-03",
-      "title": "Loading speed-up saving 0.4 to 0.7 s",
-      "state": "Fixed 2026-12-06: the warm-up before the loading gate skipped hidden or empty cloud and warp-in layers, so one graphics program was built at a draw instead of behind the loading screen. With the fix its 150-second measurement is clean (nothing built late, 60 pictures a second). In review since 17:42 UTC; then the next page batch.",
-      "why": "Skips unnecessary startup shader work once the missing hazard pipeline is included in the scoped set, then lands in a page batch.",
+      "title": "Shorter loading gate: no measured gain on the test server",
+      "state": "Reviewed 2026-12-06: the fix is right and safe to merge, but the review measured no loading gain on the test server, before or after the fix (the match appears at the same moment with the short gate and the whole gate). The 0.4 to 0.7 s came from an older, larger list of graphics programs; since 3 December the whole gate builds only 69 to 94 more, while the art is still loading. The short gate keeps one risk: a program it did not wait for is built at its first draw. Held out of the page batch until you decide.",
+      "why": "Decision: measure it on a slowed-down CPU and a weak graphics setting first and land it only if it gains there (recommended), or drop it.",
       "detail": "In its 150 s measurement, one hazard instanced pipeline was not ready before the loading screen lifted; adding it to the scoped set resolves the block."
     },
     {
@@ -2894,6 +2894,10 @@
     {
       "at": "2026-12-06T18:12:01Z",
       "what": "Added item sound-results-review-followups (follow-up): Results-screen sounds: small follow-ups from the review"
+    },
+    {
+      "at": "2026-12-06T18:16:19Z",
+      "what": "Moved item loading-speedup (built -> waiting-on-owner): Shorter loading gate: no measured gain on the test server"
     }
   ]
 }
