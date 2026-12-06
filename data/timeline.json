@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T15:44:07Z",
+  "updated": "2026-12-06T15:54:21Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -92,6 +92,15 @@
       "title": "Captured and upgraded defenders behave as in the original; escort spawn spots no longer shift when the map's numbering changes; the defences' update makes no garbage",
       "detail": "Rules batch 4 (the defences) reached main after its whole suite, its later proofs, a four-engine reference made again (all four browsers agree) and a playable match.",
       "proof": "Whole suite and proofs: 20261206-093816-rules-batch-4-suite-c062, 20261206-112536-rules-batch-4-delta-1-31a0, 20261206-123159-rules-batch-4-delta-final-6d7b, 20261206-130403-rules-batch-4-xengine-8981, 20261206-131930-rules-batch-4-interest-final-efc2; playable match 20261206-134041-playable-7092-b3f6 passed."
+    },
+    {
+      "at": "2026-12-06T15:54:21Z",
+      "from": "7092fab63",
+      "to": "432d63bab",
+      "commits": 10,
+      "title": "After a network stall, teammates' beams and shots replay at the right moment; the effects code does less work in big fights",
+      "detail": "Page batch 9 reached main after its short proof (341 files) and a playable match.",
+      "proof": "Whole suite and proofs: 20261206-142552-page-batch9-short-1-e676, 20261206-142609-page-batch9-short-2-2f59, 20261206-142614-page-batch9-short-3-09f5, 20261206-142618-page-batch9-short-4-64f2, 20261206-142623-page-batch9-short-5-829c, 20261206-142624-page-batch9-short-6-7936; playable match 20261206-153558-playable-432d-551d passed."
     }
   ],
   "items": [
@@ -106,16 +115,6 @@
       "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
     },
     {
-      "id": "effects-pool-walk",
-      "lane": "on-its-way",
-      "area": "effects",
-      "since": "2026-12-06",
-      "title": "Effects pool: visit only live effects",
-      "state": "Ready 2026-12-06: built, reviewed safe to merge, the review's notes applied, and its tests pass (16 of 16; 17 deliberately broken versions each get caught). It lands with the page batch after 'next map without a rebuild'.",
-      "why": "Measures first and applies the live-only walk fix only if the cost clears 0.02 ms a picture on a weak CPU.",
-      "detail": "The 2,048-effect pool is currently scanned across every slot each picture; walking only live effects avoids wasted work if the measured cost is real."
-    },
-    {
       "id": "pc-test-lane",
       "lane": "built",
       "area": "tools-and-tests",
@@ -124,16 +123,6 @@
       "state": "Switched on 2026-12-06 for pieces of a whole test suite, at low priority with no windows. Not used for landing checks yet: in one piece six test files ran out of time on the PC.",
       "why": "Frees server time during a whole suite. For landing checks the PC must first give the same result as the server on every file.",
       "detail": "Runs quick chunks at below-normal priority with no visible windows while keeping landing proofs, playable checks, and page measurements on the test server."
-    },
-    {
-      "id": "fu-press-window",
-      "lane": "on-its-way",
-      "area": "netcode",
-      "since": "2026-12-06",
-      "title": "After a network stall, a teammate's beam stop can replay at the wrong moment",
-      "state": "Ready 2026-12-06: built, reviewed safe to merge and tested. In the measured fight the wrongly replayed teammate sounds went from 8 to 2 and the nearest one moved farther away; a deliberately wrong version of the fix is caught by the new tests. One rare case (a quick tap of fire just before a stall's last moments) is pinned as a known limit. It lands with the page batch after the defences batch.",
-      "why": "Long-gap replay spans 30 ticks while button history keeps 12; a zero-byte fix is ready to build first.",
-      "detail": "Inaudible in the recorded case (2,688 units away); fix 1 uses the window-start attack state before the 12-tick window, then checks whether widening the window is needed."
     },
     {
       "id": "fu-bot-inputs",
@@ -2644,6 +2633,10 @@
     {
       "at": "2026-12-06T15:44:07Z",
       "what": "Added item tools-xeon-landing-checks (building): Second test server shares landing checks"
+    },
+    {
+      "at": "2026-12-06T15:54:21Z",
+      "what": "Landed 7092fab63..432d63bab (10 commits): After a network stall, teammates' beams and shots replay at the right moment; the effects code does less work in big fights [removed fu-press-window, effects-pool-walk]"
     }
   ]
 }
