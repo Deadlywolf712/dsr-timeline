@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T23:27:37Z",
+  "updated": "2026-12-06T23:37:56Z",
   "now": {
     "at": "2026-12-06T23:25:15Z",
     "text": "23:25 UTC: Landing 14 reached main at 23:24 UTC (EMP shield timing on 14 ships, leech heal, lesson defenders). Next: the ship-entry fix (its guard test just passed its checks; one proof run, then a playable match). The next-match launch fix starts its measuring now (about 3 hours). Effects: ring looks being reworked, pilot first."
@@ -143,7 +143,8 @@
       "title": "Next map without a rebuild [B1]",
       "state": "The launch now waits for the graphics chip's answer after a long hidden frame (built and passed its tests at 22:34 UTC, 6 December). A rare stuck loading screen found by the review is fixed in the same change. Being merged and measured now: two versions against the old build in one run of about three hours.",
       "why": "Lands when the measurement shows no extra stutter at the next match launch.",
-      "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
+      "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music.",
+      "size": "medium"
     },
     {
       "id": "pc-test-lane",
@@ -153,7 +154,8 @@
       "title": "Run test suite pieces on the owner's PC",
       "state": "Switched on 2026-12-06 for pieces of a whole test suite, at low priority with no windows. Not used for landing checks yet: in one piece six test files ran out of time on the PC.",
       "why": "Frees server time during a whole suite. For landing checks the PC must first give the same result as the server on every file.",
-      "detail": "Runs quick chunks at below-normal priority with no visible windows while keeping landing proofs, playable checks, and page measurements on the test server."
+      "detail": "Runs quick chunks at below-normal priority with no visible windows while keeping landing proofs, playable checks, and page measurements on the test server.",
+      "size": "small"
     },
     {
       "id": "fu-bot-inputs",
@@ -183,7 +185,8 @@
       "title": "Compile checked status of every known rule difference against the original",
       "state": "Compiled against main (39 audit recommendations and 66 post-audit rule items verified); waiting for review and hand-off.",
       "why": "Provides one checked status list of every non-collision rule against the original game.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "solver-cost-follow-up",
@@ -193,7 +196,8 @@
       "title": "Win back the solver's 5 to 7 % extra simulation time",
       "state": "Owed since 2026-12-06 after the owner accepted landing the exact solver at its current speed.",
       "why": "Needs a profile trace first, then an optimization pass that keeps every recorded collision scene exact.",
-      "detail": "Weak-CPU benchmark went from 1.455 to 1.535 ms and Conquest from 3.655 to 3.920 ms per update while holding 60 fps."
+      "detail": "Weak-CPU benchmark went from 1.455 to 1.535 ms and Conquest from 3.655 to 3.920 ms per update while holding 60 fps.",
+      "size": "large"
     },
     {
       "id": "loading-speedup",
@@ -213,7 +217,8 @@
       "title": "Pick new look for rings, fields, cones, and turret shield dome [C1]",
       "state": "You reviewed the rings page on 6 December and found three faults: a spike on every generated capture ring, turret domes that all look alike under a strong violet, and healing rings that rotate where the original pulses. The looks are being reworked to three new rules (motion like the original, visible variety, no shapes the original lacks). A small pilot per effect comes to the same page first.",
       "why": "Capture rings, station rings, six ship ability fields and cones, turret shield dome, Time Bomb ring, and overdrive aura still use original art in every fight.",
-      "detail": "Includes 60 round-2 takes, 200 round-3 takes across 5 scenes, earlier filaments/silk-and-embers/glass looks, and rotating-relief/counterflow treatments. Wiring starts once picked."
+      "detail": "Includes 60 round-2 takes, 200 round-3 takes across 5 scenes, earlier filaments/silk-and-embers/glass looks, and rotating-relief/counterflow treatments. Wiring starts once picked.",
+      "size": "large"
     },
     {
       "id": "fx-pick-shields",
@@ -423,7 +428,8 @@
       "title": "Regenerate tier I EMP turret charge cones and ten structure effect families [A5]",
       "state": "Built and proven earlier on an older tree, never landed; needs fresh regeneration on today's code and a review.",
       "why": "Restores the two tier I EMP turrets' charge cones to their authored brightness (currently dim) and updates ten structure effect families.",
-      "detail": "Should be regenerated with the structure conversion tool on main-next rather than merging old generated files, keeping its test and verifying all 6,288 catalogue IDs."
+      "detail": "Should be regenerated with the structure conversion tool on main-next rather than merging old generated files, keeping its test and verifying all 6,288 catalogue IDs.",
+      "size": "medium"
     },
     {
       "id": "fx-gpu-loading-hold",
@@ -433,7 +439,8 @@
       "title": "Loading screen waits for particle compute programs with fast CPU fallback [A8]",
       "state": "Built on a branch after the shader split merged; needs its round-4 fix pass (including the online no-match bind gap) and a review.",
       "why": "Prevents effects from being missing or late in the first seconds of a match without ever hanging the loading screen.",
-      "detail": "Needs tests first for device loss before lift, online no-match bind gap, Firefox and WebKit fallback paths, and loading tests."
+      "detail": "Needs tests first for device loss before lift, online no-match bind gap, Firefox and WebKit fallback paths, and loading tests.",
+      "size": "large"
     },
     {
       "id": "gpu-cmd-diet",
@@ -443,7 +450,8 @@
       "title": "Fewer, bigger graphics commands: bundled outline uploads and additive particles [B4]",
       "state": "Built across three November branches with no review; needs one read to see what still applies after recent graphics work, then an A/B measurement.",
       "why": "Cuts CPU-to-GPU command overhead by combining sparse outline uploads and additive particle draws.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "gpu-hunt-harness",
@@ -453,7 +461,8 @@
       "title": "Graphics hitch-hunting measurement harness [B5]",
       "state": "Built and used for heap snapshots and late-frame traces, not landed on main; two upload-census runs never ran.",
       "why": "Decide whether to land the harness with tests or archive it, and rerun the R4a/R4b upload censuses to rank remaining GPU work.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "gpu-switch-dirtybinds",
@@ -463,7 +472,8 @@
       "title": "Prove and turn on the dirty-binds graphics switch",
       "state": "Built in main behind an off-by-default switch.",
       "why": "Owner rule says turn built graphics optimizations ON once proof runs show no downside.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "gpu-switch-warmbudget",
@@ -473,7 +483,8 @@
       "title": "Prove and turn on the warm-budget graphics switch",
       "state": "Built in main behind an off-by-default switch.",
       "why": "Owner rule says turn built graphics optimizations ON once proof runs show no downside.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "gpu-switch-arenakeys",
@@ -483,7 +494,8 @@
       "title": "Prove and turn on the arena-keys graphics switch",
       "state": "Written in main behind an off-by-default switch and never yet run.",
       "why": "Needs proof runs to verify correctness and speed before enabling by default.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "net-pred-quality-report",
@@ -493,7 +505,8 @@
       "title": "Complete the 36-cell online hit-prediction quality report",
       "state": "Measurement tool built and 2 of 36 ping/loss/scene cells measured so far.",
       "why": "Measures how often players see hits the server never counted (18 % own hits and 24.5 % hits taken extra in the 200 ms burst-loss Guard fight) so the worst causes can be fixed.",
-      "detail": "Needs the remaining 34 cells run, hit-prediction data tables filled, weapon-inventory calibration finished, and extra-hit causes ranked."
+      "detail": "Needs the remaining 34 cells run, hit-prediction data tables filled, weapon-inventory calibration finished, and extra-hit causes ranked.",
+      "size": "large"
     },
     {
       "id": "tools-rules-replay",
@@ -503,7 +516,8 @@
       "title": "Land the rules replay tool and check remaining scanner polls",
       "state": "Checked 2026-12-06 on today's rules: its test passes and 9,892 of 9,924 archived original cases match (the 32 left are the Service Drone guard centre). Needs a three-line typing fix, then it rides the next page batch.",
       "why": "Keeps automated replay checks against original captures in the repository and finishes the 2,484 unmeasured scanner polls and 10 sector Seeker target mismatches.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "tools-unlanded-test-harnesses",
@@ -513,7 +527,8 @@
       "title": "Decide to land or archive three built test harnesses",
       "state": "Built and used for earlier runs (stage-6 random capture generator, test-line receipt checker, background/scene shot harness), not on main.",
       "why": "Prevents useful test tools from sitting orphaned on old branches.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "tools-long-lane-and-rust-stage",
@@ -523,7 +538,8 @@
       "title": "Land test-server long-lane and Rust-stage runner branches",
       "state": "Rust-stage branch is reviewed mergeable and long-lane branch has fixes in progress; neither is merged to main.",
       "why": "Keeps test-runner tooling in version control alongside the game.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "hosting-rust-gateway",
@@ -533,7 +549,8 @@
       "title": "Rust network gateway alternative",
       "state": "Built on its branch and held while the Go gateway remains the default.",
       "why": "Ready for final review and a later switch decision once higher-priority gameplay batches land.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "fx-chips-firelight-colors",
@@ -543,7 +560,8 @@
       "title": "Share firelight across repeated blasts and preserve original sheet colours [A7]",
       "state": "To be confirmed: built on a November branch that was never reviewed and stopped without a recorded reason.",
       "why": "Needs one read to confirm it is still wanted; if so, rebase onto today's effects system with no per-frame allocation and signal parts untouched.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "gpu-november-savings",
@@ -553,7 +571,8 @@
       "title": "Check November graphics savings branch for remaining useful work [B7]",
       "state": "To be confirmed: 197 November commits (light arguments, HUD markers, structure transforms, bundles, roster frames) were outside the recent sweep window.",
       "why": "Needs one read against today's renderer to harvest anything still helpful and archive the rest.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "fx-november-pregen-review",
@@ -563,7 +582,8 @@
       "title": "Check pre-generator November effects branches before archiving",
       "state": "To be confirmed: older November weapon, ability, beam, and glow branches were largely replaced by the generator and silk-and-embers looks.",
       "why": "Needs one quick read to make sure no wanted piece is lost before archiving those branches.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "net-join-seed7-tbc",
@@ -573,7 +593,8 @@
       "title": "Confirm whether join seed 7 threshold (134 vs 136) is settled",
       "state": "To be confirmed: an older ledger note said it still needed owner confirmation while a later log line locked 134.",
       "why": "Closes out the remaining ambiguity on the join-prediction seed 7 test pin.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "net-november-keep-fixes",
@@ -583,7 +604,8 @@
       "title": "Check and re-lock November online fixes reviewed KEEP",
       "state": "To be confirmed: built and reviewed KEEP in November, but most code is absent on main and some areas were later touched by newer fixes.",
       "why": "Covers hidden-tab disconnects, an unusable snapshot replacing a usable one, late own-ship correction restart, WebSocket input framing, direct seat admission, clean pending-loadout rosters, and needless lobby broadcasts.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "rules-november-simfix-check",
@@ -593,7 +615,8 @@
       "title": "Check six November simulation fixes reviewed KEEP",
       "state": "To be confirmed: reviewed KEEP in November, but stage 6 changed several of the affected tables so it is not clear which still apply.",
       "why": "Covers checksum rows after table growth, recording home-escort rules, copied world AI rules, float storage after growth, Razor first checkpoint, NaN bits on row removal, and status-tick allocation.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "hosting-backend-deploy-harden",
@@ -603,7 +626,8 @@
       "title": "Verify November backend and deploy hardening before next deploy",
       "state": "To be confirmed: built and reviewed in November, but whether the fixes landed in the separate backend repository is unknown.",
       "why": "Covers social limiter overflow, Discord sign-in flow cap, migration warnings, 31 backend fixes, and release rollback and verification checks.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "tools-fx-frame-garbage-sampler",
@@ -613,7 +637,8 @@
       "title": "Check unlanded effects frame-garbage sampling commit",
       "state": "To be confirmed: one commit from the effects frame-garbage branch is not on main and may have landed in another form.",
       "why": "Confirm whether the sampling tool is still wanted or already superseded.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "rules-november-garbage-leftovers",
@@ -623,7 +648,8 @@
       "title": "Check remaining November simulation and page garbage-reduction commits",
       "state": "To be confirmed: partly landed, and the remaining commits need one read to separate clean zero-object fixes from dropped arithmetic rewrites.",
       "why": "Keeps useful allocation fixes under the zero-garbage goal without rewriting clean arithmetic.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "tools-november-speed-work",
@@ -633,7 +659,8 @@
       "title": "Review November profiling, sim-speed, and Rust/Wasm spike branches",
       "state": "To be confirmed: built in November and never checked against today's code.",
       "why": "Needs one read for useful profiling tools or measurements before any future Rust simulation decision.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "rules-register-catchup",
@@ -643,7 +670,8 @@
       "title": "Bring the deliberate-differences register up to date [SH-39, MF-10]",
       "state": "To be confirmed: check whether recent docs housekeeping already updated all pending entries and write any still missing.",
       "why": "Covers owning all 15 ships from the start [SH-39], idle-kick default, OB-39/OB-44 wording, and HUD spec updates (D01 to D05 are tracked individually).",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "net-prediction-review-audit",
@@ -653,7 +681,8 @@
       "title": "Audit follow-through on the November 29 prediction review",
       "state": "To be confirmed: reports are finished, but it is not yet listed which recommendations remain open beyond ease-all and the prediction-quality report.",
       "why": "Includes confirming whether live-spin skipping its checks in snapshot mode has been fixed.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "fx-danger-evict-decor",
@@ -663,7 +692,8 @@
       "title": "Danger effects push out decorations when the effects pool is full [E1 branch 2]",
       "state": "Approved 2026-12-03, not started; unblocked now that the 2,048 pool is in main.",
       "why": "Ensures a Maze gate beam, mining saw, or research blast never goes invisible in a packed fight.",
-      "detail": "Needs tests first (preserving normal-play record and handle checks), then a page-side builder."
+      "detail": "Needs tests first (preserving normal-play record and handle checks), then a page-side builder.",
+      "size": "medium"
     },
     {
       "id": "fx-danger-standin-markers",
@@ -673,7 +703,8 @@
       "title": "Plain stand-in markers if a danger effect is ever missing [E1 branches 3 to 6]",
       "state": "Approved 2026-12-03, not started (waits after danger-effect eviction).",
       "why": "Draws unmistakable plain markers for the Maze gate band, mining saw, research blast, and gate warning line if their full effect fails to draw.",
-      "detail": "Four small tests-first branches sized from the simulation's area, showing only on proof that the main effect is missing, with zero allocation."
+      "detail": "Four small tests-first branches sized from the simulation's area, showing only on proof that the main effect is missing, with zero allocation.",
+      "size": "medium"
     },
     {
       "id": "fx-stale-helper-markers",
@@ -683,7 +714,8 @@
       "title": "Fallback bullets and danger markers if the effects helper hangs [E1 branch 7]",
       "state": "Approved 2026-12-03 to build last among the danger-effects branches; not started.",
       "why": "Draws plain bullets and danger markers after 0.25 s if the effects worker stalls instead of showing nothing for up to 5 s.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "fx-3d-models-later",
@@ -693,7 +725,8 @@
       "title": "Replace remaining 3D effect models and reconcile the 205-effect ledger [D]",
       "state": "Deferred by owner ('3D shapes later'); remaining picture count from the 205-effect program also needs a current tally.",
       "why": "Completes replacing the original 3D effect models (~61 counted on Nov 29) and any leftover non-HUD effect pictures.",
-      "detail": "8 HUD-like markers and aiming lines stay out of the generator on purpose."
+      "detail": "8 HUD-like markers and aiming lines stay out of the generator on purpose.",
+      "size": "large"
     },
     {
       "id": "fx-turret-platform-team-color",
@@ -703,7 +736,8 @@
       "title": "Keep mini-turret platforms in the last capturer's colour after an outpost core dies [FX-03]",
       "state": "Traced, no tests or fix yet; one client parent-chain link needs checking first.",
       "why": "Currently turns mini-turret platforms amber while their guns stay blue or red, a visible mismatch in matches.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "fx-ownerless-structure-lamps",
@@ -713,7 +747,8 @@
       "title": "Ownerless research station, sensor relay, and mining colony lamp details [FX-04, FX-05, FX-12, FX-13]",
       "state": "Traced (draft test written for research panel brightness), not built.",
       "why": "Matches ownerless research-station lower panel brightness (plain white vs 0.4), 0.1 s lamp-off delay on research stations and turret-less mining colonies, and ownerless sensor relay lamps.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "fx-shield-break-dual-hit",
@@ -723,7 +758,8 @@
       "title": "Show both shield-hit and armor-hit feedback on a shield-breaking blow [FX-22]",
       "state": "Traced in original code, not checked on the page or built.",
       "why": "When one shot breaks shields and damages armor, the original triggers both hit effects whereas ours marks the whole blow as a shield hit.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "load-rehearse-early",
@@ -733,7 +769,8 @@
       "title": "Rehearse HUD during the loading wait",
       "state": "Tests written (20 red, 14 green), no builder yet; waits for Next map without a rebuild [B1].",
       "why": "Part of the Firefox/Chrome loading-time plan to overlap HUD setup with waiting and avoid first-frame hitches.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "load-firefox-2x-chrome",
@@ -743,7 +780,8 @@
       "title": "Bring Firefox first load within 2x Chrome (45 to 60 s instead of ~140 s)",
       "state": "To be confirmed whether the extra loading sitting ran; remaining steps (sound-pipe, music loading, fewer shader programs, shaders progress bar, pipeline manifest) are not started.",
       "why": "Meets the owner's launch goal for Firefox load speed and also trims Chrome's first load.",
-      "detail": "Needs a timed comparison of both browsers on the owner's PC to establish the root cause of Firefox's slower load."
+      "detail": "Needs a timed comparison of both browsers on the owner's PC to establish the root cause of Firefox's slower load.",
+      "size": "large"
     },
     {
       "id": "net-contact-packing-b1-b5",
@@ -753,7 +791,8 @@
       "title": "Shrink stage-6 contact-memory network data and send only nearby pairs [B1 to B5]",
       "state": "Approved 2026-11-29 to start after stage 6 landed; not started.",
       "why": "Cuts online snapshot bandwidth by packing contact memory smaller (B1 to B4) and culling pairs far off screen (B5).",
-      "detail": "Build one measured branch each for B1 to B4, then B5 after the solver batch lands."
+      "detail": "Build one measured branch each for B1 to B4, then B5 after the solver batch lands.",
+      "size": "large"
     },
     {
       "id": "net-hide-enemy-commander-pos",
@@ -763,7 +802,8 @@
       "title": "Pre-public security: hide hidden squad commander position from enemy clients",
       "state": "Logged on the pre-public checklist after Rules Batch 1; accepted during testing, must be fixed before public launch.",
       "why": "Six replicated AI columns currently send a hidden squad commander's position to any client seeing his escorts, which a modified client could read.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "net-relay-age-and-unit-deaths",
@@ -773,7 +813,8 @@
       "title": "Match relay-age limits and wait for server word before removing units [NET-26, NET-27]",
       "state": "Traced in the network audit, not started.",
       "why": "In the original, structures, probes, and asteroids have relay-age limits and mines, probes, or drones do not vanish on prediction before the server confirms their death.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "code-split-main-renderer",
@@ -783,7 +824,8 @@
       "title": "Split main.ts and renderer.ts into smaller files",
       "state": "Approved (decision 17A), held until the waiting gameplay and page batches land.",
       "why": "Makes future page and graphics changes safer and easier to review with zero behaviour change.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "gpu-live-heap-eviction",
@@ -793,7 +835,8 @@
       "title": "Shrink browser live memory (~912 MB) by evicting scene copies and startup data",
       "state": "Measured in heap snapshots (~155 MB scene CPU copies, ~100 MB effect buffers, ~56 MB module JSON); no branch started yet.",
       "why": "Part of the zero-garbage assignment to reduce memory-cleanup hitches during long matches.",
-      "detail": "Music (~192 MB) is reused between matches by Next map without a rebuild [B1]; scene-copy and startup-data eviction still need sizing and building."
+      "detail": "Music (~192 MB) is reused between matches by Next map without a rebuild [B1]; scene-copy and startup-data eviction still need sizing and building.",
+      "size": "large"
     },
     {
       "id": "gpu-hunt-b4-r4-r6",
@@ -803,7 +846,8 @@
       "title": "Remaining GPU hitch and draw-cost items: B3, B4, R4a, R4b, and R6",
       "state": "Ranked in the GPU hunt; upload census runs for R4a and R4b never ran, and builders have not started.",
       "why": "Covers first-show audit of every in-match HUD piece (B3), re-recording sweep (B4), skipping unchanged uploads (R4a), uniform slab (R4b), and executed bundles (R6).",
-      "detail": "R3 was dropped after measuring 2.1 % slower. Rerun the R4a/R4b censuses first, then build one measured branch per item."
+      "detail": "R3 was dropped after measuring 2.1 % slower. Rerun the R4a/R4b censuses first, then build one measured branch per item.",
+      "size": "large"
     },
     {
       "id": "rules-seed-pod-height-and-hit",
@@ -813,7 +857,8 @@
       "title": "Consul Seed Pod spawn height and hit-registration timing [SH-51, SH-15]",
       "state": "Checked 2026-12-06: the hit timing matches the original (no difference). Left: the pod is born on the plane instead of 6 units up for its first two updates, which nobody can see; ruled to ride with the 3D heights work, because the exact fix goes through the collision solver.",
       "why": "Decide whether to fix or document the height offset and confirm whether pods really register hits a sixtieth late against stationary ships.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "rules-vindicator-mg-muzzle",
@@ -823,7 +868,8 @@
       "title": "Check Vindicator machine-gun bullet start position against the original [SH-16]",
       "state": "Traced on our side only (2.6 units forward and 0.14 left of the authored gun spot); original turret path not yet run.",
       "why": "Verifies whether Vindicator bullets leave from the exact same spot as the original.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "hud-outpost-alert-read",
@@ -833,7 +879,8 @@
       "title": "Verify LOST OUTPOST and UPGRADED HUD banner triggers [HUD-01]",
       "state": "Planned read, not started; neutral-outpost trace suggests LOST OUTPOST may already match.",
       "why": "Confirms whether LOST OUTPOST should appear on neutralisation and UPGRADED only on level rises, then fixes or closes.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "bots-service-drone-tilt",
@@ -843,7 +890,8 @@
       "title": "Bumped Service Drone clears tilt and rise on the original update [ED-14]",
       "state": "Traced (lost November fix), needs a lock and builder.",
       "why": "Currently keeps its tilt and rise one physics step longer than the original after being bumped.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "bots-physics-kill-ai-timing",
@@ -853,7 +901,8 @@
       "title": "AI targeting on the update a ship dies to a direct physics hit [ED-05]",
       "state": "Traced, not started; rigid-shot collision timing needs one direct read.",
       "why": "In the original, escorts, turrets, and drones still see a physics-killed target for that update instead of dropping it early and locking another ship for 2 s.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "rules-assist-award-edges",
@@ -863,7 +912,8 @@
       "title": "Assist XP location off-screen and Engineer turret first-hit assist rule [HUD-29, HUD-31]",
       "state": "Traced (November code exists), awaits one read before locking and building.",
       "why": "Places assist XP at the victim's position even off-screen and stops paying assist XP on an Engineer turret's very first fatal hit.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "rules-barrier-double-fall-emp",
@@ -873,7 +923,8 @@
       "title": "Research barrier falling twice within 2 s keeps both EMPs [OC-05]",
       "state": "Traced (flagged as possible original bug), needs a package read before locking.",
       "why": "If a level-up happens between two barrier falls within 2 s, ours loses the first fall's EMP or timer restart.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "rules-career-credit-and-order",
@@ -883,7 +934,8 @@
       "title": "Career repair totals, turret support credit, departed probe Health augment, deep-space timer, and capture pay order [HUD-30, HUD-10, SH-10, SH-11, OC-25]",
       "state": "Planned (November code exists on unmerged branches), not started.",
       "why": "Aligns five smaller credit and bookkeeping rules, including keeping a departed pilot's probe Health augment and ordering capture payouts.",
-      "detail": "Planned to split into two small tests-first branches."
+      "detail": "Planned to split into two small tests-first branches.",
+      "size": "medium"
     },
     {
       "id": "rules-upgrade-timing-in-think",
@@ -893,7 +945,8 @@
       "title": "Apply bought ship upgrades in the ship's own think after physics [SH-26]",
       "state": "Traced, not started.",
       "why": "Currently applies a bought upgrade before physics, changing edge-case survival on a same-update lethal hit.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "rules-seekers-mines-missiles",
@@ -903,7 +956,8 @@
       "title": "Mine, seeker, and missile edge rules: chase pose, single-precision chase range, spin, and Plasma Trail [SH-05, SH-06, SH-08, SH-24, SH-25]",
       "state": "Traced (partial November code exists), not started.",
       "why": "Fixes Hunter Mine and Seeker pre-physics chase position (up to 1.9 units off) and binary32 chase range, disabled missile spin, Plasma Trail node timing, no-bearing steering, and chase epsilon.",
-      "detail": "Needs a read on the original pre-physics chase pose and two small tests-first branches."
+      "detail": "Needs a read on the original pre-physics chase pose and two small tests-first branches.",
+      "size": "medium"
     },
     {
       "id": "rules-walls-orbit-angle",
@@ -913,7 +967,8 @@
       "title": "Justicar and mining-colony walls orbit on original angle even while hidden [SH-09]",
       "state": "Traced, not started.",
       "why": "Prevents small orbital angle drift on rotating shield and colony walls that can change boundary hits.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "rules-postgame-ore-input",
@@ -923,7 +978,8 @@
       "title": "Check whether post-game input can still donate ore after match end [OC-04]",
       "state": "Traced on our side, original post-game input gating unread.",
       "why": "Ours lets a pilot donate ore and earn XP after the result if input still reaches the ship; trace original before locking.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "rules-mining-colony-turret-gate",
@@ -933,7 +989,8 @@
       "title": "Check whether the mining colony core stays invulnerable until its three turrets fall [OC-17]",
       "state": "Counter traced in original colony data, starting invulnerability state unread.",
       "why": "Could change how players attack mining colonies if the original gates core damage behind clearing its three turrets.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "rules-capital-core-radar",
@@ -943,7 +1000,8 @@
       "title": "Check whether the capital ship warp core grants radar to its crew [ER-19]",
       "state": "Traced in package dump (warp core has no scanner, separate 2500 scanner node noted), needs a second read.",
       "why": "Ours currently gives the Escape Run crew a 600-range radar around the warp core.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "lessons-conquest-helper-ai",
@@ -953,7 +1011,8 @@
       "title": "Conquest lesson helper raider AI: following, leader hand-off, and unexpected 3-damage hits [LS-02, LS-03, LS-29]",
       "state": "Traced (helper AI file unread); needs a trace and tests.",
       "why": "Checks whether the helper raider should follow and heal the nearest player instead of idling, adopt the nearest player as leader every 0.5 s, and stop logging 3-damage hits from heal beams.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "lessons-cut-crate07-trace",
@@ -963,7 +1022,8 @@
       "title": "Check whether a cut Crate07 line can block spending a point in Piloting [LS-04]",
       "state": "Traced as unsettled; listener sits outside the lesson packages.",
       "why": "Needs one trace to confirm whether cutting Crate07 creates a fifth Piloting dead end.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "ui-leveled-up-focus-and-tips",
@@ -973,7 +1033,8 @@
       "title": "Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]",
       "state": "Traced, not started.",
       "why": "Currently leaves the LEVELED UP bar visible while its ping is paused under the comm wheel, idle warning, pop-up, structure menu, options, or end banner.",
-      "detail": "Also checks the capital-ship destroyed-within-5-s tip [HUD-23] and late-joiner/start Upgrade Outposts tip rules [HUD-05, HUD-06]."
+      "detail": "Also checks the capital-ship destroyed-within-5-s tip [HUD-23] and late-joiner/start Upgrade Outposts tip rules [HUD-05, HUD-06].",
+      "size": "medium"
     },
     {
       "id": "physics-ai-ship-rock-bounce",
@@ -983,7 +1044,8 @@
       "title": "AI ships bounce and spin off rocks as in the original [PHY-44]",
       "state": "Planned (D1), not started; waits for the solver batch to land.",
       "why": "Escorts, pirates, and Hunters currently spin up to 0.4 rad/s off the original across 400 recorded scenes.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "physics-free-rows-and-mine-torque",
@@ -993,7 +1055,8 @@
       "title": "Run solver rows for untouched free bodies and 3D Engineer mine blast spin [PHY-27, SH-07]",
       "state": "Planned (D2), not started; waits for the solver batch and capture D3.",
       "why": "Matches free-body solver rows and lets an Engineer mine blast turn a free ship about all three axes.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "physics-tilted-hull-and-3d-mounts",
@@ -1003,7 +1066,8 @@
       "title": "Mount guns, beams, fields, and sensing capsules on tilted hulls [SH-23, PHY-42]",
       "state": "Planned (placement E4, last); 32 November commits exist to port after captures D7 and D10.",
       "why": "Currently places weapons, shield bubbles, and pickup/sensor touch checks as if a pitched or rolled hull were flat.",
-      "detail": "Hulls tilt 1 degree or more in 67 of 414,461 measured ship-updates."
+      "detail": "Hulls tilt 1 degree or more in 67 of 414,461 measured ship-updates.",
+      "size": "large"
     },
     {
       "id": "physics-3d-sensing-blasts-debris",
@@ -1013,7 +1077,8 @@
       "title": "Use full 3D heights for sensing, blasts, deploys, debris, and minor offsets [SH-02 to SH-04, PHY-04, PHY-46, PHY-47]",
       "state": "Planned (placement E2 and E3), not started.",
       "why": "Aligns off-plane radar/repair/capture reach, splash heights, probe/mine/bomb deploy heights, 3D rock debris and ore drops, and tiny fixture offsets.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "physics-solver-captures-and-close",
@@ -1023,7 +1088,8 @@
       "title": "Run remaining original collision captures (D2, D3, D7, D10, E3) and proof-close checks [PHY-01, 07, 08, 09, 12, 13, 17]",
       "state": "Owed, not started (one capture job runs at a time on an idle PC).",
       "why": "Settles unmeasured crate/drone birth spin, capsule end-points, AI capsule hulls, Maze posts, home-ring height, and remaining single-precision boxes.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "physics-map-rock-stream-and-barriers",
@@ -1033,7 +1099,8 @@
       "title": "Sector-local rock spin random stream and barrier spawn order [PHY-31, PHY-34]",
       "state": "Traced and noted open for placement work, not started.",
       "why": "Makes map rock spins match each sector's original random stream and spawns layout barrier/maze parts first in their sector.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "physics-squeeze-ending-outliers",
@@ -1043,7 +1110,8 @@
       "title": "Trace the 12 multi-body squeeze captures still 2+ units off and 2 Justicar wedges [PHY-39]",
       "state": "Captured and kept as known bounds, cause untraced.",
       "why": "Even with the original zone order, 12 of 108 captured squeezes still diverge after 1 s (worst ~214 units on a rock-and-wall Juggernaut pinch).",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1053,7 +1121,8 @@
       "title": "Finish the remaining original-game code reads for the rules plan [Q1 to Q13]",
       "state": "Not started (except Q10 gun timing, now in tests).",
       "why": "Answers open details on Freeplay/lesson waves, countdown formatting, late-joiner music, Bulldog probe tail sound, Commandeer lock timing, assister level, augment caches, and November accounting checks.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "tools-finish-data-table-audit",
@@ -1063,7 +1132,8 @@
       "title": "Finish the interrupted original data-table audit and check 376 structure heights [TL-01]",
       "state": "Stopped part way on 2026-12-04; needs resuming or restarting.",
       "why": "Maps, events, regions, nebulae, tutorial data, masses, prop shapes, collision meshes, and touch bounds are still unread, and 376 structure objects differ in height.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "triage-f02",
@@ -1073,7 +1143,8 @@
       "title": "Blocked respawns and missed respawn waves [F02, MF-09]",
       "state": "Tests written (2026-12-06), build held back: the test writer measured that no normal match reaches the 5-second difference today, and the fix changes the respawn states every death goes through. Two reads of the original are owed first: what the crew sees while waiting at a jump start, and when a respawn request is handled. Then it is built on its tests.",
       "why": "Prevents a blocked or just-chosen pilot or Escape Run crew from launching about 5 s (one full wave) earlier than in the original.",
-      "detail": "11-28 rules audit fix #2 (covers findings 42, B44)."
+      "detail": "11-28 rules audit fix #2 (covers findings 42, B44).",
+      "size": "medium"
     },
     {
       "id": "triage-f03",
@@ -1083,7 +1154,8 @@
       "title": "Marksman mini-missile splits, crate single-blast guarantee, and duplicate script timers [F03, SH-12, SH-30, SH-31, MF-12, LS-12]",
       "state": "Partly done: Marksman mini-missile velocity inheritance is in main; remaining impact-born child pose/think/scale, cargo-grenade single-blast latch (decided 2026-12-02), and overlapping script copies are not started.",
       "why": "Finishes remaining scatter-missile edge details, locks in single-blast cargo crates, and isolates overlapping generated script objects.",
-      "detail": "11-28 rules audit fix #3 (covers findings 29, B22, B45)."
+      "detail": "11-28 rules audit fix #3 (covers findings 29, B22, B45).",
+      "size": "medium"
     },
     {
       "id": "triage-f08",
@@ -1093,7 +1165,8 @@
       "title": "Restore authored mining-rock heights at birth and regrowth [F08, PHY-45]",
       "state": "Not started (spawner height data approved 2026-12-04; waits for capture D7).",
       "why": "Nine rock loaders in one Maze sector sit ~6 units too low and 40 Exploration crate points sit 28.6 units too high, slightly changing grazing shots.",
-      "detail": "11-28 rules audit fix #8 (covers finding 44); waits for capture D7."
+      "detail": "11-28 rules audit fix #8 (covers finding 44); waits for capture D7.",
+      "size": "medium"
     },
     {
       "id": "triage-f09",
@@ -1103,7 +1176,8 @@
       "title": "Ore transfer requests on bad links, upgrade-before-XP order, and pickup outcomes [F09, OC-26, OC-27]",
       "state": "Not started (input request bytes approved 2026-12-04).",
       "why": "Stops a single ore-transfer press on a lossy connection from moving 10 to 20 ore instead of 5, levels stations before donor XP, and distinguishes none/partial/full pickup sounds.",
-      "detail": "11-28 rules audit fix #9 (covers findings 39, B30, B42, B55)."
+      "detail": "11-28 rules audit fix #9 (covers findings 39, B30, B42, B55).",
+      "size": "medium"
     },
     {
       "id": "triage-f10",
@@ -1113,7 +1187,8 @@
       "title": "Kill and assist credit on reused pilot numbers, ties, and Escape Run saved ranks [F10, HUD-09]",
       "state": "Not started (award and crew data approved 2026-12-04).",
       "why": "Prevents a leaver's lingering Burn from mis-crediting a replacement pilot, preserves assist ship/weapon credit, breaks full scoreboard ties by pilot number, and stops standalone Escape Run newcomers from inheriting another player's bought ranks.",
-      "detail": "11-28 rules audit fix #10 (covers findings 35, B46, B47, B48)."
+      "detail": "11-28 rules audit fix #10 (covers findings 35, B46, B47, B48).",
+      "size": "medium"
     },
     {
       "id": "triage-f12",
@@ -1123,7 +1198,8 @@
       "title": "Service Drone guard-center update delay [F12]",
       "state": "Partly done: AI collision aim already matched the original and escort squad guard-center publication landed in Rules Batch 1; Service Drones still read live owner position instead of last tick's guard center (not started).",
       "why": "Closes the remaining 32 replay mismatches on Stinger and Juggernaut Service Drone guard centers.",
-      "detail": "11-28 rules audit fix #12 (covers findings 23, B37)."
+      "detail": "11-28 rules audit fix #12 (covers findings 23, B37).",
+      "size": "small"
     },
     {
       "id": "triage-f13",
@@ -1133,7 +1209,8 @@
       "title": "Due script messages, retired listeners, and tutorial death events [F13, LS-30]",
       "state": "Not started.",
       "why": "Runs AI, due script messages, and deletions in original order, stops firing deleted listeners, and delivers PlayerDied before PlayerDestroyed/PlayerAnnihilated in lessons.",
-      "detail": "11-28 rules audit fix #13 (covers findings 24, B23)."
+      "detail": "11-28 rules audit fix #13 (covers findings 24, B23).",
+      "size": "medium"
     },
     {
       "id": "triage-f14",
@@ -1143,7 +1220,8 @@
       "title": "Weapon children, continuous beams, and capital vent volleys keep firing order [F14, SH-29, ER-18]",
       "state": "Partly done: airborne weapon bullets and probe/split casts landed in main; sibling devices, continuous beams, and capital vent volleys are not started (save layout approved 2026-12-04).",
       "why": "Prevents gun upgrades or unrelated contact removals from flipping which of two simultaneous lethal hits lands first.",
-      "detail": "11-28 rules audit fix #14 (covers findings B20, B24)."
+      "detail": "11-28 rules audit fix #14 (covers findings B20, B24).",
+      "size": "medium"
     },
     {
       "id": "triage-f16",
@@ -1153,7 +1231,8 @@
       "title": "Authoritative radar contact caps (32 cargo, 64 damage marks) without merging rebuilt lives [F16, HUD-32]",
       "state": "Not started (radar wire bytes approved 2026-12-04).",
       "why": "Keeps the original 32 cargo contacts and 64 damage marks in cluttered fights and stops a rebuilt ship's damage marks from merging with its prior life.",
-      "detail": "11-28 rules audit fix #16 (covers findings 57, B54)."
+      "detail": "11-28 rules audit fix #16 (covers findings 57, B54).",
+      "size": "medium"
     },
     {
       "id": "triage-f19",
@@ -1163,7 +1242,8 @@
       "title": "Release Escape Run crew after result save and route real tutorial voice completion [F19, ER-20]",
       "state": "Partly done: tutorial cut-story-line rules and Piloting dead-end recovery wait in the combined landing; Escape Run pending-result crew release and live solo-lesson audio-end callbacks are not started.",
       "why": "Stops Escape Run from releasing a crew before slow result writes finish and ties solo-lesson voice completion to real audio playback.",
-      "detail": "11-28 rules audit fix #19 (covers finding B49)."
+      "detail": "11-28 rules audit fix #19 (covers finding B49).",
+      "size": "medium"
     },
     {
       "id": "triage-d01",
@@ -1173,7 +1253,8 @@
       "title": "Document equal-type collision body order after a freed slot is reused [D01]",
       "state": "Decided by owner (approved 2026-12-02, narrowed 2026-12-03 with C3 fixes on their way); still needs its row written into the deliberate-differences register.",
       "why": "Records keeping stable remake ordering for the unlearnable equal-type recycled-slot tie while plain capsule and station-ball rules match the original.",
-      "detail": "11-28 rules audit documentation choice #1 (covers finding B01)."
+      "detail": "11-28 rules audit documentation choice #1 (covers finding B01).",
+      "size": "small"
     },
     {
       "id": "triage-d02",
@@ -1183,7 +1264,8 @@
       "title": "Document simultaneous collision callback order across different partners [D02]",
       "state": "Decided by owner (approved 2026-12-02); still needs its row written into the deliberate-differences register.",
       "why": "Records keeping remake collector order when a shot touches multiple independent partners on the exact same update.",
-      "detail": "11-28 rules audit documentation choice #2 (covers finding B07)."
+      "detail": "11-28 rules audit documentation choice #2 (covers finding B07).",
+      "size": "small"
     },
     {
       "id": "triage-d03",
@@ -1193,7 +1275,8 @@
       "title": "Document opaque world IDs and compact storage slots [D03]",
       "state": "Decided by owner (approved 2026-12-02); still needs its row written into the deliberate-differences register.",
       "why": "Records that internal entity IDs and compact storage slots need not mirror original memory addresses while visible gameplay rules match.",
-      "detail": "11-28 rules audit documentation choice #3 (covers finding B15)."
+      "detail": "11-28 rules audit documentation choice #3 (covers finding B15).",
+      "size": "small"
     },
     {
       "id": "triage-d04",
@@ -1203,7 +1286,8 @@
       "title": "Document separate gameplay random streams instead of one shared global stream [D04, MF-10]",
       "state": "Decided by owner (approved 2026-12-02, separate guard-ship dice confirmed 2026-12-03); register still prints OPEN and needs updating.",
       "why": "Keeps weapon spread and mid-match random rolls locally repeatable across online prediction and rewind.",
-      "detail": "11-28 rules audit documentation choice #4 (covers finding B19)."
+      "detail": "11-28 rules audit documentation choice #4 (covers finding B19).",
+      "size": "small"
     },
     {
       "id": "triage-d05",
@@ -1213,7 +1297,8 @@
       "title": "Document network publication at the post-step host boundary [D05]",
       "state": "Decided by owner (approved 2026-12-02); still needs its row written into the deliberate-differences register.",
       "why": "Records publishing snapshots and events at the remake's post-step host boundary while preserving causal event order.",
-      "detail": "11-28 rules audit documentation choice #5 (covers finding B57)."
+      "detail": "11-28 rules audit documentation choice #5 (covers finding B57).",
+      "size": "small"
     },
     {
       "id": "triage-h01",
@@ -1223,7 +1308,8 @@
       "title": "Human Escape Run crews visiting another live human Conquest match [H01]",
       "state": "Not started (human Escape Run crews still route through local Crisis sectors; bot visits stay off by default).",
       "why": "Lets human Escape Run crews invade another live human Conquest match on jumps 2, 4, and 6 instead of only fighting local Crisis sectors.",
-      "detail": "11-28 rules audit missing feature #1 (covers finding 47). Needs a match directory, team-2 reservation, crew/loadout/rank handoff, outcome receipt, and safe return."
+      "detail": "11-28 rules audit missing feature #1 (covers finding 47). Needs a match directory, team-2 reservation, crew/loadout/rank handoff, outcome receipt, and safe return.",
+      "size": "large"
     },
     {
       "id": "triage-h02",
@@ -1233,7 +1319,8 @@
       "title": "Complete authored content for all three tutorial lessons [H02]",
       "state": "Partly done: launch, upgrade step/highlight, helper spawn, Piloting escorts, artifacts, and radar are in main, cut story lines are on their way, and lesson sounds are built; phantom turrets [LS-08], enemy-home escorts [LS-26], helper auto-lead [LS-29], Loadout offer [I11], and remaining stand-ins are not started.",
       "why": "Replaces the remaining substitute ships, structures, spawners, and graph stand-ins across all three tutorial lessons.",
-      "detail": "11-28 rules audit missing feature #2 (covers finding 51)."
+      "detail": "11-28 rules audit missing feature #2 (covers finding 51).",
+      "size": "large"
     },
     {
       "id": "triage-i01",
@@ -1243,7 +1330,8 @@
       "title": "Investigate gamepad polling when two sim updates run in one frame [I01]",
       "state": "Not started (no 30/60/120 Hz browser gamepad poll capture yet).",
       "why": "Checks whether browser gamepad APIs expose distinct hardware transitions inside one rendered frame at 30, 60, and 120 Hz.",
-      "detail": "11-28 rules audit question #1 (covers finding 03)."
+      "detail": "11-28 rules audit question #1 (covers finding 03).",
+      "size": "medium"
     },
     {
       "id": "triage-i02",
@@ -1253,7 +1341,8 @@
       "title": "Investigate out-of-range retained clipping slot in original narrow phase [I02]",
       "state": "Not started (safe bounds check kept; no native stack-lane capture yet).",
       "why": "Determines whether the unchecked read in the original solver is unreachable or affects any stock collision.",
-      "detail": "11-28 rules audit question #2 (covers findings 14, B09). Keeps the bounds check until settled."
+      "detail": "11-28 rules audit question #2 (covers findings 14, B09). Keeps the bounds check until settled.",
+      "size": "medium"
     },
     {
       "id": "triage-i03",
@@ -1263,7 +1352,8 @@
       "title": "Investigate Seed Pod hitting another capsule, including equal-radius ties [I03]",
       "state": "Partly done: code reading settled the smaller-radius/higher-ID rule and ship-capsule pairs are on their way; cargo and shot capsule capture (D2/D3) is not started.",
       "why": "Identifies which contact point drives the gameplay impact callback when a capsule shot hits another capsule.",
-      "detail": "11-28 rules audit question #3 (covers finding B04)."
+      "detail": "11-28 rules audit question #3 (covers finding B04).",
+      "size": "medium"
     },
     {
       "id": "triage-i04",
@@ -1273,7 +1363,8 @@
       "title": "Investigate which sleeping stacks wake when a static object is inserted vs moved [I04]",
       "state": "Not started (no paired sleeping-stack insert-vs-move native capture yet).",
       "why": "Checks whether any real sleeping stack fails to wake when a nearby static body is added or moved.",
-      "detail": "11-28 rules audit question #4 (covers finding B12)."
+      "detail": "11-28 rules audit question #4 (covers finding B12).",
+      "size": "medium"
     },
     {
       "id": "triage-i05",
@@ -1293,7 +1384,8 @@
       "title": "Investigate equal-score locks, tied Chain Lightning [SH-13], tied rays, repairs, and patrol routes [I06]",
       "state": "Not started (no native tie-order captures yet; equal-distance Chain Lightning order [SH-13] stays unknown).",
       "why": "Settles tie-breaking order when two targets or boundaries are identically ranked or equidistant.",
-      "detail": "11-28 rules audit question #6 (covers findings B25, B31, B36)."
+      "detail": "11-28 rules audit question #6 (covers findings B25, B31, B36).",
+      "size": "large"
     },
     {
       "id": "triage-i07",
@@ -1303,7 +1395,8 @@
       "title": "Investigate mixed scout-and-probe capture ticket rounding at thresholds [I07]",
       "state": "Not started (no native query-order capture for mixed scout-and-probe captures yet).",
       "why": "Checks whether float addition order on mixed capture teams ever shifts a visible ticket or capture update.",
-      "detail": "11-28 rules audit question #7 (covers finding B40)."
+      "detail": "11-28 rules audit question #7 (covers finding B40).",
+      "size": "medium"
     },
     {
       "id": "triage-i08",
@@ -1313,7 +1406,8 @@
       "title": "Investigate retained turret, mine, or drone lock when a target is rebuilt in one update [I08, ED-07]",
       "state": "Not started (unblocked now that refill timing landed in Rules Batch 1; no lock or native trace yet).",
       "why": "Checks whether original turrets keep or drop a 2-second lock when a target hull is rebuilt on the boundary tick.",
-      "detail": "11-28 rules audit question #8 (covers finding B56)."
+      "detail": "11-28 rules audit question #8 (covers finding B56).",
+      "size": "medium"
     },
     {
       "id": "triage-i09",
@@ -1323,7 +1417,8 @@
       "title": "Investigate newly born nearby collider missing from an incomplete snapshot [I09]",
       "state": "Not started (no dropped-piece refusal/stall measurement run yet).",
       "why": "Measures prediction errors versus refusal stalls under packet loss to define a safer partial-snapshot rule.",
-      "detail": "11-28 rules audit question #9 (covers finding B50)."
+      "detail": "11-28 rules audit question #9 (covers finding B50).",
+      "size": "medium"
     },
     {
       "id": "triage-i10",
@@ -1333,7 +1428,8 @@
       "title": "Investigate how the original service chose Crisis versus a human visit in Escape Run [I10]",
       "state": "Not started (no archived 2016 service itinerary table recovered).",
       "why": "Looks for historical itinerary rules so any future matchmaker policy is either faithful or explicitly labeled as new.",
-      "detail": "11-28 rules audit question #10 (covers finding 48)."
+      "detail": "11-28 rules audit question #10 (covers finding 48).",
+      "size": "small"
     },
     {
       "id": "triage-i11",
@@ -1343,7 +1439,8 @@
       "title": "Investigate the original Loadout lesson's offered ships and selection flow [I11]",
       "state": "Not started (original Loadout lobby widget and dispatch still unread).",
       "why": "Reads the original Loadout lobby widget and dispatch so the Loadout lesson offers the real ships instead of a guess.",
-      "detail": "11-28 rules audit question #11 (covers finding 52)."
+      "detail": "11-28 rules audit question #11 (covers finding 52).",
+      "size": "small"
     },
     {
       "id": "triage-i12",
@@ -1353,7 +1450,8 @@
       "title": "Investigate the five historical Fame category ceilings and reward roll rules [I12]",
       "state": "Not started (no archival 2016 Fame ceiling table or reward-roll rules recovered).",
       "why": "High-scoring matches are not capped at the original service's five per-category Fame ceilings, and post-match reward rolls follow remake rules pending archival proof.",
-      "detail": "11-28 rules audit question #12 (covers finding 54)."
+      "detail": "11-28 rules audit question #12 (covers finding 54).",
+      "size": "small"
     },
     {
       "id": "triage-i13",
@@ -1363,7 +1461,8 @@
       "title": "Investigate whether 2016 dedicated servers ran at 60 or 30 updates/s [I13]",
       "state": "Not started (keeps shipping 60 updates/s default; no 2016 launch config or clocked ore-deposit footage analysed yet).",
       "why": "Shipping default is 60 updates/s; confirms from historical evidence whether live 2016 servers ever ran at 30 updates/s (which halves ore transfer speed).",
-      "detail": "11-28 rules audit question #13 (covers finding 01)."
+      "detail": "11-28 rules audit question #13 (covers finding 01).",
+      "size": "medium"
     },
     {
       "id": "fx-charge-glow-first-step",
@@ -2013,7 +2112,8 @@
       "title": "Confirm whether two November Escape Run timing fixes are already covered",
       "state": "To be confirmed: unclear whether recent Escape Run landings already cover the 1-update-early countdown and jump-record hull commits.",
       "why": "Needs one quick check against landed Escape Run code so neither timing fix is silently dropped.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "decide-older-original-bugs-ob11-29",
@@ -2033,7 +2133,8 @@
       "title": "Audit remaining unswept original data and code domains",
       "state": "Not started (catalogued as uncovered in the rules-status check).",
       "why": "211 non-rule component types, AI secondary weapon tables, Escape Run specialist tables, 2,000+ sector/region files, and full-match recordings have not yet had a line-by-line sweep.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "effect-pick-ledger",
@@ -2090,7 +2191,8 @@
       "title": "Make tests stop depending on where escorts happen to stand",
       "state": "Noted 2026-12-06: the defences batch moved the escorts' spawn spots and that tripped five tests that measure one particular seeded fight (sound after a stall, radar, commandeered squads, ships entering view, lost network pieces). Each needed a person to judge it. Not started: rebuild them on scenes made for the test, with limits stated by physics.",
       "why": "Every rules batch that moves a fight costs hours of sorting test failures that are not faults.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "tools-between-matches-check",
@@ -2099,7 +2201,8 @@
       "title": "An automatic check of what happens between matches",
       "state": "Built 2026-12-06 and it works: on the 'next map without a rebuild' build, five hosted matches each went results, lobby with a vote cast, loading, next match, on one page with no errors; the next match ran at 60 pictures a second and the wait before its launch was 0.17 s. It is used for that landing now. Still to do: move it into the game's own tools so every landing runs it.",
       "why": "Going back to the lobby after a match is a core part of the game and nothing checked it automatically until now.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "net-interest-entry-ships",
@@ -2108,7 +2211,8 @@
       "title": "A ship entering your view while braking is placed up to 14 units off for a moment",
       "state": "Reviewed safe to merge at 22:28 UTC (6 December): no cloaked ship can be revealed, nothing is allocated per snapshot, and the extra data stays under half its budget in a 12 against 12 fight. Two small leftovers are being finished (a memory guard test and a wording fix); then it goes into the next page batch, after the shield and lessons batch.",
       "why": "It is invisible today because it stays off screen, but it is a real gap between the two ways of seeing the match, and one test sits on its limit because of it.",
-      "detail": ""
+      "detail": "",
+      "size": "small"
     },
     {
       "id": "net-glide-first-picture",
@@ -2126,7 +2230,8 @@
       "title": "Results screens: the other menu sounds",
       "state": "Found 2026-12-06 while testing the Fame sounds: the original has about 180 sound links on the results screens (page turns, hovers, award cards, battery explosions on the ship status page) that ours draws in silence. Their exact moments still have to be read from the original, then tests and a build.",
       "why": "The results screens are seen after every match.",
-      "detail": ""
+      "detail": "",
+      "size": "large"
     },
     {
       "id": "net-splitscreen-radar-second-list",
@@ -2135,7 +2240,8 @@
       "title": "Split-screen on opposite teams: the second player sees his own team far radar contacts",
       "state": "Found 2026-12-06: the server sends one far-contact list per connection, for the first player team. After the privacy fix the second player on the other team sees no far contacts. Sending him his own team list costs an estimated 4 to 11 kB a second, only for couch players on opposite teams; it comes with the next network release, measured first.",
       "why": "Without it the second couch player has a weaker radar than everyone else.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "sound-conquest-results-fame-count",
@@ -2144,7 +2250,8 @@
       "title": "Conquest results: the Fame count and its sounds",
       "state": "Open 2026-12-06: the original counts Fame up on the results of every match type; our Conquest results page is static. Adding the count changes a picked look, so it waits for the Fame system and a look at the page.",
       "why": "A difference from the original that is seen after every Conquest match.",
-      "detail": ""
+      "detail": "",
+      "size": "medium"
     },
     {
       "id": "sound-results-review-followups",
@@ -3124,6 +3231,10 @@
     {
       "at": "2026-12-06T23:27:37Z",
       "what": "Added item lessons-defenders-lock-gaps (follow-up): Lesson outposts: the test does not yet check every defender setting"
+    },
+    {
+      "at": "2026-12-06T23:37:56Z",
+      "what": "Sized 107 items (25 large, 42 medium, 40 small; 107 changed): First rough sizes from each item's own text: small = an hour or two of work at our pace, medium = about half a day, large = a day or more. Follow-ups stay small unless marked."
     }
   ]
 }
