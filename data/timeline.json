@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T19:00:51Z",
+  "updated": "2026-12-06T19:21:50Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -1146,11 +1146,11 @@
     },
     {
       "id": "triage-f04",
-      "lane": "built",
+      "lane": "on-its-way",
       "area": "rules",
       "since": "2026-11-28",
       "title": "Shield disable timing and outer leech healing after a lethal hit [F04, SH-27, SH-28]",
-      "state": "Built 2026-12-06 in 48 minutes: on the 14 ships the shields now last through the update an EMP lands in, and a leech kill heals as in the original; all 187 of its tests pass. It changes damage in every recorded fight with an EMP, as expected. In review since 18:44 UTC; the next rules batch is being assembled with it and the lesson fix.",
+      "state": "Reviewed safe to merge 2026-12-06: checked update by update against the original for all 15 ships; it stays correct when the game rewinds and replays. In the next rules batch with the lesson fix: the whole test suite and the one re-recording start at 19:21 UTC; it lands after the two page batches ahead of it.",
       "why": "Fixes 1/60 s shield disable/return timing across all 15 hulls and keeps an outer Leech Beam or Leech Field healing its owner and hitting remaining targets on a lethal callback.",
       "detail": "11-28 rules audit fix #4 (covers findings 32, B17, B29)."
     },
@@ -2950,6 +2950,10 @@
     {
       "at": "2026-12-06T19:00:51Z",
       "what": "Added item net-hidden-page-last-gaps (follow-up): Hidden tab: two rare ways left to lose a match or a join"
+    },
+    {
+      "at": "2026-12-06T19:21:50Z",
+      "what": "Moved item triage-f04 (built -> on-its-way): Shield disable timing and outer leech healing after a lethal hit [F04, SH-27, SH-28]"
     }
   ]
 }
