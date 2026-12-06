@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T10:50:58Z",
+  "updated": "2026-12-06T10:57:19Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2231,15 +2231,6 @@
       "state": "Started 2026-12-06: a test writer is adding the missing cases now, and proving each one would catch the wrong build it is meant for. If one fails on the real build, that is a fault found before the batch lands.",
       "why": "A test that a wrong build can pass will not catch the next mistake there.",
       "detail": ""
-    },
-    {
-      "id": "bots-escorts-die-following",
-      "lane": "follow-up",
-      "area": "bots",
-      "title": "Commandeered escorts can die on their own while following you",
-      "state": "Seen 2026-12-06 in a test scene: on one route away from an outpost, two of three escorts following their leader were destroyed with no attacker. What kills them is being printed; then it is checked against how the original's escorts behave there. Not started beyond that.",
-      "why": "If escorts fly into something the original's escorts avoid or survive, commandeering feels wrong.",
-      "detail": ""
     }
   ],
   "log": [
@@ -2570,6 +2561,10 @@
     {
       "at": "2026-12-06T10:50:58Z",
       "what": "Added item bots-escorts-die-following (follow-up): Commandeered escorts can die on their own while following you"
+    },
+    {
+      "at": "2026-12-06T10:57:19Z",
+      "what": "Removed item bots-escorts-die-following (Commandeered escorts can die on their own while following you): Closed 2026-12-06, nothing to fix: the escorts flew through one of the maze's shock gates as it switched on. That is Dead Star's own hazard (900 damage a second while live) and the project had already checked this exact case against the original in October: an escort chasing its leader through a live gate dies there too."
     }
   ]
 }
