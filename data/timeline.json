@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T18:41:12Z",
+  "updated": "2026-12-06T18:44:10Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -1146,11 +1146,11 @@
     },
     {
       "id": "triage-f04",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-11-28",
       "title": "Shield disable timing and outer leech healing after a lethal hit [F04, SH-27, SH-28]",
-      "state": "Tests written from the original's code (2026-12-06): on 14 of the 15 ships an EMP drops the shields 1/60 s too early (the next hit lands on armor where the original still has shields); a Trader or Consul that kills a pilot whose own leech is running gets no heal for that kill. A builder is on both since 17:54 UTC; then a review and the next rules batch.",
+      "state": "Built 2026-12-06 in 48 minutes: on the 14 ships the shields now last through the update an EMP lands in, and a leech kill heals as in the original; all 187 of its tests pass. It changes damage in every recorded fight with an EMP, as expected. In review since 18:44 UTC; the next rules batch is being assembled with it and the lesson fix.",
       "why": "Fixes 1/60 s shield disable/return timing across all 15 hulls and keeps an outer Leech Beam or Leech Field healing its owner and hitting remaining targets on a lethal callback.",
       "detail": "11-28 rules audit fix #4 (covers findings 32, B17, B29)."
     },
@@ -2913,6 +2913,10 @@
     {
       "at": "2026-12-06T18:41:12Z",
       "what": "Updated item net-tab-return-hitch-r2 (built): Prevent hitch when returning to a hidden browser tab (round 2)"
+    },
+    {
+      "at": "2026-12-06T18:44:10Z",
+      "what": "Moved item triage-f04 (building -> built): Shield disable timing and outer leech healing after a lethal hit [F04, SH-27, SH-28]"
     }
   ]
 }
