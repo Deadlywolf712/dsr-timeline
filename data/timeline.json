@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T12:33:25Z",
+  "updated": "2026-12-06T12:57:08Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2209,9 +2209,9 @@
       "id": "test-panel-banners-flaky",
       "lane": "follow-up",
       "area": "tools-and-tests",
-      "title": "A banner memory test fails about 1 time in 55",
-      "state": "Found 2026-12-06 while comparing the two test servers. Not started.",
-      "why": "A test that fails at random hides real failures and costs re-runs.",
+      "title": "Two memory tests can fail from measurement noise",
+      "state": "Found 2026-12-06: a banner memory test fails about 1 time in 55, and a ship-name-tag memory test failed once while the test server was busy and passed when run alone. Both measure tiny amounts of garbage by sampling, which misreads under load. Not started: make these checks repeat and take the middle value, so a landing is never held by noise.",
+      "why": "A test that fails at random hides real failures and holds up landings.",
       "detail": ""
     },
     {
@@ -2627,6 +2627,10 @@
     {
       "at": "2026-12-06T12:33:25Z",
       "what": "Moved item effects-pool-walk (built -> on-its-way): Effects pool: visit only live effects"
+    },
+    {
+      "at": "2026-12-06T12:57:08Z",
+      "what": "Updated item test-panel-banners-flaky (follow-up): Two memory tests can fail from measurement noise"
     }
   ]
 }
