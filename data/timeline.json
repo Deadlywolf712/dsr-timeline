@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T10:57:19Z",
+  "updated": "2026-12-06T11:04:14Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2231,6 +2231,15 @@
       "state": "Started 2026-12-06: a test writer is adding the missing cases now, and proving each one would catch the wrong build it is meant for. If one fails on the real build, that is a fault found before the batch lands.",
       "why": "A test that a wrong build can pass will not catch the next mistake there.",
       "detail": ""
+    },
+    {
+      "id": "tests-scene-pinned-netcode",
+      "lane": "follow-up",
+      "area": "tools-and-tests",
+      "title": "Make tests stop depending on where escorts happen to stand",
+      "state": "Noted 2026-12-06: the defences batch moved the escorts' spawn spots and that tripped five tests that measure one particular seeded fight (sound after a stall, radar, commandeered squads, ships entering view, lost network pieces). Each needed a person to judge it. Not started: rebuild them on scenes made for the test, with limits stated by physics.",
+      "why": "Every rules batch that moves a fight costs hours of sorting test failures that are not faults.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2565,6 +2574,10 @@
     {
       "at": "2026-12-06T10:57:19Z",
       "what": "Removed item bots-escorts-die-following (Commandeered escorts can die on their own while following you): Closed 2026-12-06, nothing to fix: the escorts flew through one of the maze's shock gates as it switched on. That is Dead Star's own hazard (900 damage a second while live) and the project had already checked this exact case against the original in October: an escort chasing its leader through a live gate dies there too."
+    },
+    {
+      "at": "2026-12-06T11:04:14Z",
+      "what": "Added item tests-scene-pinned-netcode (follow-up): Make tests stop depending on where escorts happen to stand"
     }
   ]
 }
