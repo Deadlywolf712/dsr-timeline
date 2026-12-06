@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T11:14:24Z",
+  "updated": "2026-12-06T11:25:06Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2219,7 +2219,7 @@
       "lane": "building",
       "area": "netcode",
       "title": "Match fingerprint skipped part of the world in long matches",
-      "state": "Found 2026-12-06 by the defences batch's checks: after the game's internal tables grow, the fingerprint used for late-join checks and recordings ignored the new rows. A test is being written first, then a one-line fix; it lands with the defences batch.",
+      "state": "The fix is built and proven 2026-12-06: its test now passes, a recording check that failed now verifies, and the game's own fingerprint is unchanged. Checking the rest of the code for the same mistake found two more places (recordings and one join helper); tests are being written for those, then the same one-line fix. All of it lands with the defences batch.",
       "why": "A wrong fingerprint can make a late join or a recording check fail when nothing is wrong, or pass when something is.",
       "detail": ""
     },
@@ -2582,6 +2582,10 @@
     {
       "at": "2026-12-06T11:14:24Z",
       "what": "Updated item next-map-no-rebuild (building): Next map without a rebuild [B1]"
+    },
+    {
+      "at": "2026-12-06T11:25:06Z",
+      "what": "Updated item net-statehash-growth (building): Match fingerprint skipped part of the world in long matches"
     }
   ]
 }
