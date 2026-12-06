@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T22:01:21Z",
+  "updated": "2026-12-06T22:01:22Z",
   "now": {
     "at": "2026-12-06T21:59:40Z",
     "text": "21:59 UTC: Next landing (alt-tab fix, smoother corrections, no page garbage) passed its re-check and is being released toward main; the playable match is next. The shield and lessons batch is held while one sound test is traced to its cause. The next-match launch fix is built and in review. The ship-entry fix is finishing its checks."
@@ -733,7 +733,7 @@
       "area": "netcode",
       "since": "2026-12-03",
       "title": "Smoothly glide rock and crate tumble rotations after online corrections [NET-32]",
-      "state": "The memory fault its landing check caught is fixed (2026-12-06): reading the tumble corrections on the page is back to about 70 bytes at start-up and 0 once warm, from about 2,300. Its page batch is being re-checked since 20:59 UTC; then a playable match and main.",
+      "state": "Passed its landing re-check at 21:58 UTC (6 December) and is on the staging line. Next: a playable match, then main.",
       "why": "Position and heading now glide smoothly, but a rock or crate's 3D tumble rotation still snaps on an online correction.",
       "detail": ""
     },
@@ -3029,6 +3029,10 @@
     {
       "at": "2026-12-06T22:01:21Z",
       "what": "Updated item net-state-pack-alloc (on-its-way): Remove throwaway number allocations in the snapshot codec"
+    },
+    {
+      "at": "2026-12-06T22:01:22Z",
+      "what": "Updated item net-ease-tumble (on-its-way): Smoothly glide rock and crate tumble rotations after online corrections [NET-32]"
     }
   ]
 }
