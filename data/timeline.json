@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T19:21:51Z",
+  "updated": "2026-12-06T19:21:52Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2232,6 +2232,15 @@
       "state": "Found 2026-12-06 by the second review of the alt-tab fix: (1) if a sign-in refresh is in flight when the tab freezes for longer than the sign-in lasts, its late reply is taken as a failed sign-in and the matchmade match closes; (2) a tab frozen in the few seconds while a join is still being set up fails that join. Both need a test and a small fix: time the sign-in from the reply, and tell each new connection whether the page is hidden when it is created.",
       "why": "A hidden or alt-tabbed page must never lose its seat; these two cases are rare but real.",
       "detail": ""
+    },
+    {
+      "id": "rules-health-f04-followups",
+      "lane": "follow-up",
+      "area": "rules",
+      "title": "Shields and leech: small follow-ups from the review",
+      "state": "From the review of 2026-12-06: the Consul field can still skip one remaining target for one update in one ordering of its contacts (older code); three missing test cases (a death inside a death, a world copied in the middle of an EMP hold, an EMP on a ship with no shields left); online, your own page can guess shields against armor wrong for one update on the exact update the shields drop, and the server corrects it; a few stale comments.",
+      "why": "Rare cases; the fix itself is right in normal play.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2962,6 +2971,10 @@
     {
       "at": "2026-12-06T19:21:51Z",
       "what": "Moved item lessons-conquest-enemy-home-defenders (built -> on-its-way): Conquest lesson enemy home has escorts and mines the original never spawns [LS-26, LS-09]"
+    },
+    {
+      "at": "2026-12-06T19:21:52Z",
+      "what": "Added item rules-health-f04-followups (follow-up): Shields and leech: small follow-ups from the review"
     }
   ]
 }
