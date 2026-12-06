@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T17:07:41Z",
+  "updated": "2026-12-06T17:07:42Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -486,11 +486,11 @@
     },
     {
       "id": "net-state-pack-alloc",
-      "lane": "built",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-11-25",
       "title": "Remove throwaway number allocations in the snapshot codec",
-      "state": "Built on November branches (SP-50 to SP-53) and never landed.",
+      "state": "Being ported since 2026-12-06 16:55 UTC by the builder that just did the alt-tab fix (same files, same context), tests first. The step that also shrinks network data stays out and gets its own measured commit later.",
       "why": "Part of the zero-garbage assignment to cut browser memory-cleanup pauses during online play.",
       "detail": "Needs a read against today's snapshot codec and a review before landing."
     },
@@ -2745,6 +2745,10 @@
     {
       "at": "2026-12-06T17:07:41Z",
       "what": "Updated item lessons-conquest-enemy-home-defenders (building): Conquest lesson enemy home has escorts and mines the original never spawns [LS-26, LS-09]"
+    },
+    {
+      "at": "2026-12-06T17:07:42Z",
+      "what": "Moved item net-state-pack-alloc (built -> building): Remove throwaway number allocations in the snapshot codec"
     }
   ]
 }
