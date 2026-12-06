@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T11:27:33Z",
+  "updated": "2026-12-06T11:31:52Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -88,11 +88,11 @@
   "items": [
     {
       "id": "next-map-no-rebuild",
-      "lane": "building",
+      "lane": "on-its-way",
       "area": "graphics-and-speed",
       "since": "2026-12-04",
       "title": "Next map without a rebuild [B1]",
-      "state": "Reviewed 2026-12-06: two things to fix first, both small. On a 144 Hz screen (yours) the new short wait before launch would always run its full 0.75 s instead of about 0.2 s; and one loading test broke. The builder is fixing both and tests are being added. The fix itself works: measured on the quiet lane, no extra dropped pictures at launch.",
+      "state": "Fixed, reviewed safe to merge and tested 2026-12-06 (208 of 208, including the 144 Hz case). Being merged onto today's main now; then its full measurement on the quiet lane, the playable check through results, lobby and next match, and main.",
       "why": "Needs a re-merge onto the combined landing, the final measurement, and a playable check showing results, vote, lobby, and next match.",
       "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
     },
@@ -2594,6 +2594,10 @@
     {
       "at": "2026-12-06T11:27:33Z",
       "what": "Moved item effects-pool-walk (building -> built): Effects pool: visit only live effects"
+    },
+    {
+      "at": "2026-12-06T11:31:52Z",
+      "what": "Moved item next-map-no-rebuild (building -> on-its-way): Next map without a rebuild [B1]"
     }
   ]
 }
