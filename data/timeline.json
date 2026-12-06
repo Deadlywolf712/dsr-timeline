@@ -121,8 +121,8 @@
       "area": "tools-and-tests",
       "since": "2026-12-06",
       "title": "Run test suite pieces on the owner's PC",
-      "state": "Proven 2026-12-06: on the PC the game's fingerprint and recordings are identical, and 504 of 508 test files in one suite piece match the server exactly (the other 4 need server-only tools). The PC is about 2.6 times slower than a server lane.",
-      "why": "Not switched on yet: sending one piece per suite to the PC frees about 25 minutes of server time per suite; it needs a small change on the server.",
+      "state": "Switched on 2026-12-06 for pieces of a whole test suite, at low priority with no windows. Not used for landing checks yet: in one piece six test files ran out of time on the PC.",
+      "why": "Frees server time during a whole suite. For landing checks the PC must first give the same result as the server on every file.",
       "detail": "Runs quick chunks at below-normal priority with no visible windows while keeping landing proofs, playable checks, and page measurements on the test server."
     },
     {
@@ -2619,6 +2619,10 @@
     {
       "at": "2026-12-06T15:44:05Z",
       "what": "Removed item measurement-lane (Test server: a smaller lane for measurements): Done 2026-12-06: measurements now run in their own lanes on the test server, so a measurement no longer holds half of it."
+    },
+    {
+      "at": "2026-12-06T15:44:05Z",
+      "what": "Updated item pc-test-lane (built): Run test suite pieces on the owner's PC"
     }
   ]
 }
