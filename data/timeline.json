@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T19:00:49Z",
+  "updated": "2026-12-06T19:00:50Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -726,11 +726,11 @@
     },
     {
       "id": "net-ease-tumble",
-      "lane": "built",
+      "lane": "on-its-way",
       "area": "netcode",
       "since": "2026-12-03",
       "title": "Smoothly glide rock and crate tumble rotations after online corrections [NET-32]",
-      "state": "Reviewed safe to merge 2026-12-06: the rule matches the ruling item by item, a 90-degree correction turns back the right way, and nothing in the simulation or on the network changes. Four small follow-ups from the review are being made. It lands with the alt-tab fix and the snapshot code in one page batch, when the alt-tab fix's second review is in.",
+      "state": "Reviewed safe to merge 2026-12-06. Being assembled into a page batch since 19:00 UTC with the alt-tab fix and the snapshot code. After it: per-object tuning of the snap distance and glide time by measurement.",
       "why": "Position and heading now glide smoothly, but a rock or crate's 3D tumble rotation still snaps on an online correction.",
       "detail": ""
     },
@@ -2933,6 +2933,10 @@
     {
       "at": "2026-12-06T19:00:49Z",
       "what": "Moved item net-state-pack-alloc (built -> on-its-way): Remove throwaway number allocations in the snapshot codec"
+    },
+    {
+      "at": "2026-12-06T19:00:50Z",
+      "what": "Moved item net-ease-tumble (built -> on-its-way): Smoothly glide rock and crate tumble rotations after online corrections [NET-32]"
     }
   ]
 }
