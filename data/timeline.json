@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T03:40:38Z",
+  "updated": "2026-12-06T03:40:42Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -169,6 +169,14 @@
       "state": "Planned; about half a day.",
       "why": "One measurement holds half the server today; this is the main thing slowing landings.",
       "detail": ""
+    },
+    {
+      "id": "solver-cost-decision",
+      "lane": "waiting-on-owner",
+      "title": "Accept the exact solver's cost: 5 to 7 % more simulation time per update?",
+      "state": "Open since 2026-12-06 03:40 UTC.",
+      "why": "The gate's rule says 'no slower'. Measured on a weak CPU: +0.08 ms (bench) and +0.27 ms (Conquest) per update; the simulation uses 3.9 of the 16.7 ms it has; 60 pictures a second held.",
+      "detail": "Accept and land with a follow-up to win the time back, or hold the solver until it is no slower."
     }
   ],
   "log": [
@@ -191,6 +199,10 @@
     {
       "at": "2026-12-06T03:40:38Z",
       "what": "Updated item combined-solver-rules2-chat (on-its-way): Physics solver, rules batch 2 and the guest chat fix (one landing)"
+    },
+    {
+      "at": "2026-12-06T03:40:42Z",
+      "what": "Added item solver-cost-decision (waiting-on-owner): Accept the exact solver's cost: 5 to 7 % more simulation time per update?"
     }
   ]
 }
