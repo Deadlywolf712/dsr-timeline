@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T23:37:56Z",
+  "updated": "2026-12-06T23:43:13Z",
   "now": {
     "at": "2026-12-06T23:25:15Z",
     "text": "23:25 UTC: Landing 14 reached main at 23:24 UTC (EMP shield timing on 14 ships, leech heal, lesson defenders). Next: the ship-entry fix (its guard test just passed its checks; one proof run, then a playable match). The next-match launch fix starts its measuring now (about 3 hours). Effects: ring looks being reworked, pilot first."
@@ -2325,6 +2325,16 @@
       "state": "From the review of 2026-12-06 (lessons batch, finding F4): the lesson-defenders test checks which turrets, escorts, mines and walls each lesson outpost makes, but not ring respawn times and links, escort fill, leash and patrol settings, or mine settings, and nothing pins the normal outposts' whole data. Today's build is right on all of them (measured by the reviewer).",
       "why": "A later change to those settings could slip past the test unnoticed.",
       "detail": ""
+    },
+    {
+      "id": "sound-neon-listening",
+      "lane": "building",
+      "area": "sound",
+      "size": "medium",
+      "title": "Let the listening model work on sound: shortlist each sound's takes, then finish picks by ear",
+      "state": "Started 2026-12-06: a hearing test first (six known sounds and four altered pairs, with its measuring tools switched off) to prove the builder model really hears through our setup. Then it shortlists each sound's takes to 3 or 4 for you, and later finishes your picks in the sound studio by ear.",
+      "why": "You have about 435 sounds with around ten takes each to choose from, and until now only your ears could judge them. A model that can listen can cut that to 3 or 4 per sound and do the fine-tuning loop without you.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3235,6 +3245,10 @@
     {
       "at": "2026-12-06T23:37:56Z",
       "what": "Sized 107 items (25 large, 42 medium, 40 small; 107 changed): First rough sizes from each item's own text: small = an hour or two of work at our pace, medium = about half a day, large = a day or more. Follow-ups stay small unless marked."
+    },
+    {
+      "at": "2026-12-06T23:43:13Z",
+      "what": "Added item sound-neon-listening (building): Let the listening model work on sound: shortlist each sound's takes, then finish picks by ear"
     }
   ]
 }
