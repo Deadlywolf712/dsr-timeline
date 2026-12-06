@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T19:42:59Z",
+  "updated": "2026-12-06T19:49:36Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2210,6 +2210,15 @@
       "state": "From the review of 2026-12-06: the Consul field can still skip one remaining target for one update in one ordering of its contacts (older code); three missing test cases (a death inside a death, a world copied in the middle of an EMP hold, an EMP on a ship with no shields left); online, your own page can guess shields against armor wrong for one update on the exact update the shields drop, and the server corrects it; a few stale comments.",
       "why": "Rare cases; the fix itself is right in normal play.",
       "detail": ""
+    },
+    {
+      "id": "net-homing-target-cloak",
+      "lane": "follow-up",
+      "area": "netcode",
+      "title": "A cloaked ship targeted by a homing missile is still sent to players who cannot see it",
+      "state": "Noticed 2026-12-06 while testing the ship-entry fix: the server sends a homing shot's target to nearby players even when that target is a cloaked enemy outside their view. The page does not draw it, but the data is there. It needs a read of what the original does with a missile homing on a cloaked ship, a test and a fix.",
+      "why": "Before the game is public, a cloaked ship's position must not be sent to players who may not see it.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2948,6 +2957,10 @@
     {
       "at": "2026-12-06T19:42:59Z",
       "what": "Landed 432d63bab..dd672c515 (13 commits): Results screen and warp-in sounds as in the original; split-screen radars no longer show the other team's far contacts [removed sound-results-fame-cues, sound-warp-in-banner-chime, net-splitscreen-radar-privacy, gpu-shader-combining-doc]"
+    },
+    {
+      "at": "2026-12-06T19:49:36Z",
+      "what": "Added item net-homing-target-cloak (follow-up): A cloaked ship targeted by a homing missile is still sent to players who cannot see it"
     }
   ]
 }
