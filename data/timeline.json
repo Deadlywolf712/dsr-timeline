@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T17:42:10Z",
+  "updated": "2026-12-06T17:51:50Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -486,11 +486,11 @@
     },
     {
       "id": "net-state-pack-alloc",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-11-25",
       "title": "Remove throwaway number allocations in the snapshot codec",
-      "state": "Being ported since 2026-12-06 16:55 UTC by the builder that just did the alt-tab fix (same files, same context), tests first. The step that also shrinks network data stays out and gets its own measured commit later.",
+      "state": "Built 2026-12-06 in 55 minutes: the snapshot code no longer makes throwaway objects for each snapshot (on the page a record now costs 0.4 bytes of garbage instead of 653; on the server 0 instead of about 4,000 a snapshot), with every byte on the network unchanged. In review since 17:51 UTC; then the next page batch.",
       "why": "Part of the zero-garbage assignment to cut browser memory-cleanup pauses during online play.",
       "detail": "Needs a read against today's snapshot codec and a review before landing."
     },
@@ -2833,6 +2833,10 @@
     {
       "at": "2026-12-06T17:42:10Z",
       "what": "Moved item loading-speedup (building -> built): Loading speed-up saving 0.4 to 0.7 s"
+    },
+    {
+      "at": "2026-12-06T17:51:50Z",
+      "what": "Moved item net-state-pack-alloc (building -> built): Remove throwaway number allocations in the snapshot codec"
     }
   ]
 }
