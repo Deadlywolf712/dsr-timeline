@@ -84,6 +84,14 @@ node tools/log.mjs remove-item \
 node tools/log.mjs note --text "Test server measurement finished; test lane is clear again."
 ```
 
+### Set the "Right now" line (`now`)
+
+```bash
+node tools/log.mjs now --text "Rules batch 5 is on chunk 14 of 16 of its test run."
+```
+
+Replaces the single "Right now" line shown at the top of the page (stored as `now: { at, text }`, with `at` set to the current UTC time) and adds a `Now: ...` entry to the change log. The page shows how old the line is, redraws that every minute, and dims the line once it is older than 45 minutes; `check` then prints a WARN line (without failing). An open page re-reads the data file every minute, so nobody needs to reload.
+
 ### Validate the data file (`check`)
 
 ```bash

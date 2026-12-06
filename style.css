@@ -23,6 +23,9 @@
   --owner-accent: #fbbf24;
   --owner-text: #fff9ec;
 
+  --stale-accent: #8a6d3b;
+  --stale-text: #d9bd85;
+
   --error-bg: #2a1316;
   --error-border: #ef4444;
   --error-text: #fee2e2;
@@ -89,6 +92,92 @@ body {
 .updated-line strong {
   color: var(--text);
   font-weight: 600;
+}
+
+/* "Right now" banner: the newest status line; its age is redrawn every minute */
+.now-banner {
+  margin: 0.15rem 0 0.9rem;
+  padding: 0.75rem 0.9rem 0.8rem;
+  border: 1px solid var(--accent-main-border);
+  border-left: 5px solid var(--accent-main);
+  border-radius: 0.55rem;
+  background: var(--accent-main-bg);
+}
+
+.now-banner[hidden] {
+  display: none;
+}
+
+.now-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-main);
+}
+
+.now-pulse {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--accent-main);
+  animation: now-pulse 2.4s ease-out infinite;
+}
+
+@keyframes now-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+  70% { box-shadow: 0 0 0 0.45rem rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now-pulse {
+    animation: none;
+  }
+}
+
+.now-text {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.now-age {
+  margin: 0.45rem 0 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.now-banner.is-stale {
+  border-color: var(--border);
+  border-left-color: var(--stale-accent);
+  background: var(--surface);
+}
+
+.now-banner.is-stale .now-heading {
+  color: var(--text-muted);
+}
+
+.now-banner.is-stale .now-pulse {
+  background: var(--stale-accent);
+  animation: none;
+}
+
+.now-banner.is-stale .now-text {
+  color: var(--text-secondary);
+}
+
+.now-banner.is-stale .now-age {
+  color: var(--stale-text);
+  font-style: italic;
 }
 
 .how-to-read {

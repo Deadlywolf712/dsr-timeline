@@ -2,6 +2,11 @@
   "use strict";
 
   var DATA_URL = "data/timeline.json";
+  // An open tab re-reads the data file this often, and the "Right now" age is redrawn as often.
+  var REFRESH_MS = 60 * 1000;
+  // The "Right now" line is shown as stale once it is older than this.
+  var NOW_STALE_MINUTES = 45;
+  var MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   var LANE_SECTIONS = [
     { lane: "waiting-on-owner", id: "waiting-on-you", title: "Waiting on you", className: "section-owner", isOwner: true },
@@ -73,6 +78,48 @@
     }
   }
 
+  function formatNowStamp(atMs, nowMs) {
+    var d = new Date(atMs);
+    var n = new Date(nowMs);
+    var hhmm = pad2(d.getUTCHours()) + ":" + pad2(d.getUTCMinutes()) + " UTC";
+    var sameDay =
+      d.getUTCFullYear() === n.getUTCFullYear() &&
+      d.getUTCMonth() === n.getUTCMonth() &&
+      d.getUTCDate() === n.getUTCDate();
+    return sameDay ? hhmm : d.getUTCDate() + " " + MONTHS_SHORT[d.getUTCMonth()] + " " + hhmm;
+  }
+
+  function formatAgeWords(minutes) {
+    if (minutes < 120) return minutes === 1 ? "1 minute" : minutes + " minutes";
+    var hours = Math.floor(minutes / 60);
+    if (hours < 48) return hours + " hours";
+    return Math.floor(hours / 24) + " days";
+  }
+
+  // What the "Right now" banner shows for data.now at time nowMs; null when there is no line.
+  function describeNow(nowEntry, nowMs) {
+    if (!nowEntry || typeof nowEntry !== "object") return null;
+    if (typeof nowEntry.text !== "string" || nowEntry.text.trim().length === 0) return null;
+    var text = nowEntry.text.trim();
+    var atMs = typeof nowEntry.at === "string" ? Date.parse(nowEntry.at) : NaN;
+    if (Number.isNaN(atMs)) {
+      return { text: text, at: null, ageLine: "", stale: false };
+    }
+    var ageMs = Math.max(0, nowMs - atMs);
+    var minutes = Math.floor(ageMs / 60000);
+    var stale = ageMs > NOW_STALE_MINUTES * 60000;
+    var stamp = "as of " + formatNowStamp(atMs, nowMs);
+    var ageLine;
+    if (stale) {
+      ageLine = stamp + " (this line is " + formatAgeWords(minutes) + " old)";
+    } else if (minutes === 0) {
+      ageLine = stamp + " (just now)";
+    } else {
+      ageLine = stamp + " (" + formatAgeWords(minutes) + " ago)";
+    }
+    return { text: text, at: nowEntry.at, ageLine: ageLine, stale: stale };
+  }
+
   function normalizeArea(item) {
     if (item && typeof item.area === "string" && Object.prototype.hasOwnProperty.call(AREA_LABELS, item.area)) {
       return item.area;
@@ -95,6 +142,52 @@
     while (node.firstChild) {
       node.removeChild(node.firstChild);
     }
+  }
+
+  function getNowBanner(doc) {
+    var banner = doc.getElementById("now-banner");
+    if (banner) return banner;
+    // A cached older index.html has no slot for the banner: add one under "Last updated".
+    var updatedEl = doc.getElementById("updated-line");
+    if (!updatedEl || !updatedEl.parentNode) return null;
+    banner = el(doc, "section", "now-banner");
+    banner.id = "now-banner";
+    banner.setAttribute("aria-label", "Right now");
+    banner.setAttribute("hidden", "");
+    updatedEl.parentNode.insertBefore(banner, updatedEl.nextSibling);
+    return banner;
+  }
+
+  function renderNowBanner(doc, data, nowMs) {
+    var banner = getNowBanner(doc);
+    if (!banner) return;
+    var info = describeNow(data && data.now, typeof nowMs === "number" ? nowMs : Date.now());
+    clearNode(banner);
+    if (!info) {
+      banner.className = "now-banner";
+      banner.setAttribute("hidden", "");
+      return;
+    }
+    banner.className = info.stale ? "now-banner is-stale" : "now-banner";
+
+    var heading = el(doc, "p", "now-heading");
+    var pulse = el(doc, "span", "now-pulse");
+    pulse.setAttribute("aria-hidden", "true");
+    heading.appendChild(pulse);
+    heading.appendChild(doc.createTextNode("Right now"));
+    banner.appendChild(heading);
+
+    banner.appendChild(el(doc, "p", "now-text", info.text));
+
+    if (info.ageLine) {
+      var ageP = el(doc, "p", "now-age");
+      var timeEl = el(doc, "time", "", info.ageLine);
+      timeEl.setAttribute("datetime", String(info.at));
+      timeEl.setAttribute("title", formatLocal(info.at));
+      ageP.appendChild(timeEl);
+      banner.appendChild(ageP);
+    }
+    banner.removeAttribute("hidden");
   }
 
   function parseQueryWords(query) {
@@ -268,7 +361,9 @@
       var detailPanel = el(doc, "div", "item-detail", item.detail);
       card.appendChild(detailPanel);
 
+      var openItems = doc.__timelineOpenItems || (doc.__timelineOpenItems = {});
       var setExpanded = function (open) {
+        if (item.id) openItems[item.id] = open;
         if (open) {
           card.classList.add("is-open");
           toggleBtn.setAttribute("aria-expanded", "true");
@@ -290,6 +385,9 @@
         if (selection.length > 0) return;
         setExpanded(!card.classList.contains("is-open"));
       });
+
+      // Keep a card open across re-renders (filters, and the page's own refresh every minute).
+      if (item.id && openItems[item.id]) setExpanded(true);
     }
 
     return card;
@@ -355,6 +453,11 @@
   function buildChangeLogSection(doc, logEntries) {
     var details = el(doc, "details", "changelog-section");
     details.id = "change-log";
+    // Keep the change log open across re-renders.
+    if (doc.__timelineChangelogOpen) details.setAttribute("open", "");
+    details.addEventListener("toggle", function () {
+      doc.__timelineChangelogOpen = details.open;
+    });
 
     var summary = el(doc, "summary", "changelog-summary");
     summary.appendChild(el(doc, "span", "changelog-summary-label", "Change log"));
@@ -489,6 +592,8 @@
       }
     }
 
+    renderNowBanner(doc, data, Date.now());
+
     var allLaneCounts = {};
     var visibleByLane = {};
     for (var l = 0; l < LANE_SECTIONS.length; l++) {
@@ -609,6 +714,11 @@
     if (navEl) clearNode(navEl);
     var filterBar = doc.getElementById("filter-bar");
     if (filterBar) filterBar.setAttribute("hidden", "");
+    var nowBanner = doc.getElementById("now-banner");
+    if (nowBanner) {
+      clearNode(nowBanner);
+      nowBanner.setAttribute("hidden", "");
+    }
 
     var container = doc.getElementById("timeline-root");
     if (!container) return;
@@ -631,26 +741,79 @@
     container.appendChild(box);
   }
 
+  var lastDataText = null;
+  var loadInFlight = false;
+
+  function redrawNowAge() {
+    var ctx = document.__timelineFilterCtx;
+    if (ctx && ctx.data) renderNowBanner(document, ctx.data, Date.now());
+  }
+
+  // Fetches the data file (the query string gets past every cache) and re-renders only
+  // when it changed, keeping the reader's filters, open cards and scroll position.
+  function loadAndRender() {
+    if (loadInFlight) return;
+    loadInFlight = true;
+
+    fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (response) {
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status + " " + response.statusText);
+        }
+        return response.text();
+      })
+      .then(function (text) {
+        loadInFlight = false;
+        if (text === lastDataText) {
+          redrawNowAge();
+          return;
+        }
+        var data = JSON.parse(text);
+        var ctx = document.__timelineFilterCtx;
+        var state = ctx && ctx.state ? ctx.state : { area: "all", query: "" };
+        var scrollY = root.pageYOffset || 0;
+        renderTimeline(document, data, state);
+        lastDataText = text;
+        if (scrollY > 0 && typeof root.scrollTo === "function" && Math.abs((root.pageYOffset || 0) - scrollY) > 1) {
+          root.scrollTo(0, scrollY);
+        }
+      })
+      .catch(function (err) {
+        loadInFlight = false;
+        if (lastDataText === null) {
+          var msg = err && err.message ? err.message : "Network or format error";
+          renderError(document, msg);
+        } else {
+          // Keep showing the last good copy; the next refresh tries again.
+          redrawNowAge();
+        }
+      });
+  }
+
+  function onPageResumed() {
+    if (document.hidden) return;
+    redrawNowAge();
+    loadAndRender();
+  }
+
   function boot() {
     if (typeof fetch !== "function") {
       renderError(document, "This browser cannot fetch the data file.");
       return;
     }
 
-    fetch(DATA_URL, { cache: "no-store" })
-      .then(function (response) {
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status + " " + response.statusText);
-        }
-        return response.json();
-      })
-      .then(function (data) {
-        renderTimeline(document, data, { area: "all", query: "" });
-      })
-      .catch(function (err) {
-        var msg = err && err.message ? err.message : "Network or format error";
-        renderError(document, msg);
-      });
+    loadAndRender();
+
+    // An open tab keeps itself current: the data is re-read every minute while the tab is
+    // visible, and at once when a phone or a background tab comes back to it.
+    root.setInterval(function () {
+      redrawNowAge();
+      if (!document.hidden) loadAndRender();
+    }, REFRESH_MS);
+    document.addEventListener("visibilitychange", onPageResumed);
+    root.addEventListener("pageshow", function (ev) {
+      if (ev && ev.persisted) onPageResumed();
+    });
   }
 
   var api = {
@@ -660,6 +823,8 @@
     formatLocal: formatLocal,
     formatTotalsLine: formatTotalsLine,
     sortLandedNewestFirst: sortLandedNewestFirst,
+    describeNow: describeNow,
+    renderNowBanner: renderNowBanner,
     renderTimeline: renderTimeline,
     renderError: renderError,
     boot: boot

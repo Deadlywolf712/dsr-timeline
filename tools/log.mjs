@@ -40,6 +40,8 @@ const INT_RE = /^\d+$/;
 
 const LOCAL_GIT_TIMEOUT_MS = 15_000;
 const NETWORK_GIT_TIMEOUT_MS = 30_000;
+// The page dims the "Right now" line, and `check` warns, once it is older than this.
+const NOW_STALE_MINUTES = 45;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -122,6 +124,18 @@ function validateTimelineData(data) {
   }
   if (!isValidUtcIso(data.updated)) {
     errors.push("Top-level 'updated' must be a valid UTC ISO timestamp (YYYY-MM-DDTHH:MM:SSZ).");
+  }
+  if (data.now !== undefined) {
+    if (!isPlainObject(data.now)) {
+      errors.push("Top-level 'now' must be an object with 'at' and 'text' when present.");
+    } else {
+      if (!isValidUtcIso(data.now.at)) {
+        errors.push("now.at must be a valid UTC ISO timestamp (YYYY-MM-DDTHH:MM:SSZ).");
+      }
+      if (!isNonEmptyString(data.now.text)) {
+        errors.push("now.text must be a non-empty string.");
+      }
+    }
   }
 
   if (!Array.isArray(data.landed)) {
@@ -608,6 +622,19 @@ function summarizeTimeline(data) {
   return `${data.landed.length} landed, ${data.items.length} items (${laneParts}), ${data.log.length} log entries, updated ${data.updated}`;
 }
 
+// Returns a copy of `data` whose 'now' is `nowEntry`, placed right after 'updated'
+// so the data file reads top-down.
+function withNowEntry(data, nowEntry) {
+  const out = {};
+  for (const key of Object.keys(data)) {
+    if (key === "now") continue;
+    out[key] = data[key];
+    if (key === "updated") out.now = nowEntry;
+  }
+  if (out.now === undefined) out.now = nowEntry;
+  return out;
+}
+
 function formatUsage() {
   return [
     "Usage: node tools/log.mjs <command> [options] [--no-push]",
@@ -617,6 +644,7 @@ function formatUsage() {
     "  import --file <json>",
     "  remove-item --id <id> --reason <text>",
     "  note --text <text>",
+    "  now --text <text>   (replaces the 'Right now' line at the top of the page)",
     "  check",
     `Areas: ${VALID_AREAS.join(", ")}`
   ].join("\n");
@@ -637,6 +665,13 @@ function handleCommand(argv) {
     parseFlags(rest, { required: [], optional: [] });
     const { data } = readTimelineFile(DATA_PATH);
     console.log(`OK: ${summarizeTimeline(data)} | ${pageUrl}`);
+    if (data.now !== undefined) {
+      const ageMs = Date.now() - Date.parse(data.now.at);
+      if (ageMs > NOW_STALE_MINUTES * 60_000) {
+        const minutes = Math.floor(ageMs / 60_000);
+        console.log(`WARN: the 'Right now' line is ${minutes} minutes old (refresh it with: node tools/log.mjs now --text "...")`);
+      }
+    }
     return 0;
   }
 
@@ -919,6 +954,44 @@ function handleCommand(argv) {
 
     const syncLabel = noPush ? "committed locally (--no-push)" : "committed and pushed";
     console.log(`OK (${syncLabel}): ${summaryText} | ${pageUrl}`);
+    return 0;
+  }
+
+  if (command === "now") {
+    const { values, noPush } = parseFlags(rest, {
+      required: ["text"]
+    });
+
+    if (!isNonEmptyString(values.text)) {
+      throw new Error("Option '--text' must be non-empty.");
+    }
+
+    const text = singleLine(values.text);
+    const { raw: previousRaw, data } = readTimelineFile(DATA_PATH);
+    const now = nowUtcIso();
+    const nextData = withNowEntry(structuredClone(data), { at: now, text });
+    const logLine = `Now: ${text}`;
+    nextData.updated = now;
+    nextData.log.push({ at: now, what: logLine });
+
+    const errors = validateTimelineData(nextData);
+    if (errors.length > 0) {
+      throw new Error(`Refused change: ${errors.join(" ; ")}`);
+    }
+
+    writeJsonAtomic(DATA_PATH, nextData);
+    const gitRes = commitAndMaybePush(logLine, noPush, previousRaw);
+    if (!gitRes.ok) {
+      if (gitRes.exitCode === 2) {
+        console.error(`COMMITTED LOCALLY (push failed, retry on next run): ${logLine} — ${gitRes.reason} | ${pageUrl}`);
+      } else {
+        console.error(`ERROR: ${gitRes.reason} | ${pageUrl}`);
+      }
+      return gitRes.exitCode;
+    }
+
+    const syncLabel = noPush ? "committed locally (--no-push)" : "committed and pushed";
+    console.log(`OK (${syncLabel}): ${logLine} | ${pageUrl}`);
     return 0;
   }
 
