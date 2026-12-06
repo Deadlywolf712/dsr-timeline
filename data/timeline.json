@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T22:24:38Z",
+  "updated": "2026-12-06T22:25:30Z",
   "now": {
     "at": "2026-12-06T22:24:00Z",
     "text": "22:23 UTC: Landing 13 is in main (22:08 UTC). The next-match launch fix passed review as safe, but the measurements say it must wait for the graphics chip's answer to remove the stutter: that change is being built now, then it is measured. The shield and lessons batch waits on one sound test being re-measured over five fights. The ship-entry fix is in review."
@@ -2202,6 +2202,15 @@
       "state": "Noticed 2026-12-06 while testing the ship-entry fix: the server sends a homing shot's target to nearby players even when that target is a cloaked enemy outside their view. The page does not draw it, but the data is there. It needs a read of what the original does with a missile homing on a cloaked ship, a test and a fix.",
       "why": "Before the game is public, a cloaked ship's position must not be sent to players who may not see it.",
       "detail": ""
+    },
+    {
+      "id": "sound-voice-limit-busy-fight",
+      "lane": "follow-up",
+      "area": "sound",
+      "title": "The busiest fights reach the limit on simultaneous sounds",
+      "state": "Measured 2026-12-06: in one of five 24-ship test fights the limit is reached in 5 to 9 % of moments; in the other four, 0 to 2 %. Not yet compared with the original.",
+      "why": "When the limit is reached, some sounds are dropped. Check which ones go, and how the original's limit and priorities compare, so a big fight never loses a sound that matters.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3048,6 +3057,10 @@
     {
       "at": "2026-12-06T22:24:38Z",
       "what": "Updated item next-map-no-rebuild (building): Next map without a rebuild [B1]"
+    },
+    {
+      "at": "2026-12-06T22:25:30Z",
+      "what": "Added item sound-voice-limit-busy-fight (follow-up): The busiest fights reach the limit on simultaneous sounds"
     }
   ]
 }
