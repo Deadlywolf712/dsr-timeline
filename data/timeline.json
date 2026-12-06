@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T19:00:50Z",
+  "updated": "2026-12-06T19:00:51Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2223,6 +2223,15 @@
       "state": "From the review of 2026-12-06: after a hidden tab or a long hitch the rest of the Fame count plays its sounds stacked in one frame; if account figures arrive after the rewards page opens the bars count in silence; two missing test cases (a second results screen in one page, a page running at 30 pictures a second); two wording fixes in comments.",
       "why": "Rare cases; the sounds are right in normal play.",
       "detail": ""
+    },
+    {
+      "id": "net-hidden-page-last-gaps",
+      "lane": "follow-up",
+      "area": "netcode",
+      "title": "Hidden tab: two rare ways left to lose a match or a join",
+      "state": "Found 2026-12-06 by the second review of the alt-tab fix: (1) if a sign-in refresh is in flight when the tab freezes for longer than the sign-in lasts, its late reply is taken as a failed sign-in and the matchmade match closes; (2) a tab frozen in the few seconds while a join is still being set up fails that join. Both need a test and a small fix: time the sign-in from the reply, and tell each new connection whether the page is hidden when it is created.",
+      "why": "A hidden or alt-tabbed page must never lose its seat; these two cases are rare but real.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2937,6 +2946,10 @@
     {
       "at": "2026-12-06T19:00:50Z",
       "what": "Moved item net-ease-tumble (built -> on-its-way): Smoothly glide rock and crate tumble rotations after online corrections [NET-32]"
+    },
+    {
+      "at": "2026-12-06T19:00:51Z",
+      "what": "Added item net-hidden-page-last-gaps (follow-up): Hidden tab: two rare ways left to lose a match or a join"
     }
   ]
 }
