@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T18:31:10Z",
+  "updated": "2026-12-06T18:32:08Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -490,7 +490,7 @@
       "area": "netcode",
       "since": "2026-11-25",
       "title": "Remove throwaway number allocations in the snapshot codec",
-      "state": "Built 2026-12-06 in 55 minutes: the snapshot code no longer makes throwaway objects for each snapshot (on the page a record now costs 0.4 bytes of garbage instead of 653; on the server 0 instead of about 4,000 a snapshot), with every byte on the network unchanged. In review since 17:51 UTC; then the next page batch.",
+      "state": "Reviewed safe to merge 2026-12-06: the review played the same match through the old and the new code and every network message was identical (5,326 messages over 2,400 updates). It lands with the alt-tab fix it is stacked on, once that fix has its review fixes. At today's settings a player gets the page-side savings; the server-side savings come with a later, measured switch.",
       "why": "Part of the zero-garbage assignment to cut browser memory-cleanup pauses during online play.",
       "detail": "Needs a read against today's snapshot codec and a review before landing."
     },
@@ -2897,6 +2897,10 @@
     {
       "at": "2026-12-06T18:31:10Z",
       "what": "Removed item tools-f-drive-room (Make room on the F: drive): Done 2026-12-06: F: went from 47 GB to 108 GB free. 123 finished work folders were removed, all clean and already in main or still on their branches; test results, effect takes, the vault and anything with unsaved work were kept."
+    },
+    {
+      "at": "2026-12-06T18:32:08Z",
+      "what": "Updated item net-state-pack-alloc (built): Remove throwaway number allocations in the snapshot codec"
     }
   ]
 }
