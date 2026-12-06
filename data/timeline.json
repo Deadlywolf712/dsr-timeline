@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T03:25:00Z",
+  "updated": "2026-12-06T03:35:43Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -38,17 +38,18 @@
       "title": "Up to 2,048 effects at once",
       "detail": "Huge fights draw up to 2,048 effects where the old limit was 512. A 72-ship fight peaks at 1,407. About 24 MB more memory; 60 pictures a second held on a weak CPU.",
       "proof": "Proof a0b9: 2,883 tests passed; playable match 193a passed."
+    },
+    {
+      "at": "2026-12-06T03:29:48Z",
+      "from": "a8da2d2cf",
+      "to": "965142b80",
+      "commits": 128,
+      "title": "Rules batch 1: AI escort squads and base defenders",
+      "detail": "AI escort squads and base defenders now choose targets and guard as the original does. Twelve new pieces of game state; about 0.2 % more network data on a whole-map update.",
+      "proof": "Whole test suite c9be with its named failures ruled; final runs 77fe and d3a7; four-engine capture 16 of 16; playable match 1f87 passed."
     }
   ],
   "items": [
-    {
-      "id": "rules-batch-1",
-      "lane": "on-its-way",
-      "title": "Rules batch 1: AI escort squads and base defenders",
-      "state": "On main-next since 2026-12-06 02:09 UTC. Reaches main by script when its playable match passes.",
-      "why": "The playable match waits for a test lane held by a long measurement.",
-      "detail": "Twelve new pieces of game state. Network cost: about 0.2 % more on a whole-map update."
-    },
     {
       "id": "combined-solver-rules2-chat",
       "lane": "on-its-way",
@@ -174,6 +175,10 @@
     {
       "at": "2026-12-06T03:25:00Z",
       "what": "Initialized timeline from seed (4 landed, 16 items)."
+    },
+    {
+      "at": "2026-12-06T03:35:43Z",
+      "what": "Landed a8da2d2cf..965142b80 (128 commits): Rules batch 1: AI escort squads and base defenders [removed rules-batch-1]"
     }
   ]
 }
