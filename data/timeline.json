@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T18:49:37Z",
+  "updated": "2026-12-06T19:00:48Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -476,11 +476,11 @@
     },
     {
       "id": "net-tab-return-hitch-r2",
-      "lane": "built",
+      "lane": "on-its-way",
       "area": "netcode",
       "since": "2026-11-25",
       "title": "Prevent hitch when returning to a hidden browser tab (round 2)",
-      "state": "Fixes built 2026-12-06 in 23 minutes: the memory fault is fixed, and the three timers that could close a hidden or frozen tab now wait while the page is hidden and count from its return, on the public matchmaking path too. All its tests pass. In its second review since 18:41 UTC; then it lands with the snapshot code and the glide in one page batch.",
+      "state": "Reviewed safe to merge 2026-12-06, with its fixes: the memory fault is gone, and every timer that could close a hidden or frozen tab now waits while the page is hidden, on every connection path. Being assembled into a page batch since 19:00 UTC with the snapshot code and the glide; then its check, a playable match and main.",
       "why": "Stops the game from stuttering after a player alt-tabs back into an online match; a hidden page never loses its seat.",
       "detail": "Needs a rebase onto today's netcode, one review, and a netcode proof run."
     },
@@ -2925,6 +2925,10 @@
     {
       "at": "2026-12-06T18:49:37Z",
       "what": "Moved item next-map-no-rebuild (on-its-way -> building): Next map without a rebuild [B1]"
+    },
+    {
+      "at": "2026-12-06T19:00:48Z",
+      "what": "Moved item net-tab-return-hitch-r2 (built -> on-its-way): Prevent hitch when returning to a hidden browser tab (round 2)"
     }
   ]
 }
