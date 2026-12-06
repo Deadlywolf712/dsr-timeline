@@ -123,7 +123,7 @@
       "area": "graphics-and-speed",
       "since": "2026-12-04",
       "title": "Next map without a rebuild [B1]",
-      "state": "Did not pass its stutter bar on 2026-12-06, so it is not landing yet. Its check (441 test files) and its between-matches run passed, and the next match launches about 2 s sooner. But on a slowed-down CPU it shows about one more slow picture (33 ms) in the first half second after the next match appears (2.7 against 1.6); after that the two builds are equal. The cause of half of it is found: the wait for a quiet moment before launch gives up after 0.75 s and can launch right after one long frame. A fix is being written, tests first; then the bars are measured again.",
+      "state": "The fix for its stutter right at the launch is built and passed its own tests (21:58 UTC, 6 December); in review now. Then the same stutter measurement again, then landing.",
       "why": "Lands when the measurement shows no extra stutter at the next match launch.",
       "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
     },
@@ -3045,6 +3045,10 @@
     {
       "at": "2026-12-06T22:01:26Z",
       "what": "Updated item lessons-conquest-enemy-home-defenders (on-its-way): Conquest lesson enemy home has escorts and mines the original never spawns [LS-26, LS-09]"
+    },
+    {
+      "at": "2026-12-06T22:01:26Z",
+      "what": "Updated item next-map-no-rebuild (building): Next map without a rebuild [B1]"
     }
   ]
 }
