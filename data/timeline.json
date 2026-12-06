@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T18:11:59Z",
+  "updated": "2026-12-06T18:12:00Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -480,7 +480,7 @@
       "area": "netcode",
       "since": "2026-11-25",
       "title": "Prevent hitch when returning to a hidden browser tab (round 2)",
-      "state": "Reviewed 2026-12-06: the port is complete and matches the November work, but the review found one fault to fix first (after a stall the effects could reserve far too much memory, up to gigabytes) and a second way a frozen tab could lose its seat. Tests for both are being written since 17:27 UTC; the same builder then fixes them; then the next page batch.",
+      "state": "Reviewed 2026-12-06: one fault to fix first (after a stall the effects could reserve gigabytes of memory), and the tests then written found three ways a hidden or frozen tab could still lose its seat (two network write timers and a 30-second stall timer). Tests for all of it are written; the public matchmaking path is being added to them. The same builder fixes them next; then a page batch.",
       "why": "Stops the game from stuttering after a player alt-tabs back into an online match; a hidden page never loses its seat.",
       "detail": "Needs a rebase onto today's netcode, one review, and a netcode proof run."
     },
@@ -2877,6 +2877,10 @@
     {
       "at": "2026-12-06T18:11:59Z",
       "what": "Moved item gpu-shader-combining-doc (built -> on-its-way): Shader-combining research document [B6]"
+    },
+    {
+      "at": "2026-12-06T18:12:00Z",
+      "what": "Updated item net-tab-return-hitch-r2 (built): Prevent hitch when returning to a hidden browser tab (round 2)"
     }
   ]
 }
