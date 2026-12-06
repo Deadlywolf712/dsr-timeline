@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T18:16:19Z",
+  "updated": "2026-12-06T18:17:58Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -726,11 +726,11 @@
     },
     {
       "id": "net-ease-tumble",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-03",
       "title": "Smoothly glide rock and crate tumble rotations after online corrections [NET-32]",
-      "state": "The glide rule is ruled and its tests are written (2026-12-06). The same builder that did the alt-tab fix and the snapshot code is building it since 17:51 UTC, stacked on that work. After it: per-object tuning of the snap distance and glide time by measurement.",
+      "state": "Built 2026-12-06 in 25 minutes: corrections now glide at the original rate, the same at every screen rate, and a corrected rock or crate turns smoothly the short way round; all its tests pass and nothing in the simulation or on the network changes. In review since 18:17 UTC; then a page batch. After it: per-object tuning of the snap distance and glide time by measurement.",
       "why": "Position and heading now glide smoothly, but a rock or crate's 3D tumble rotation still snaps on an online correction.",
       "detail": ""
     },
@@ -2898,6 +2898,10 @@
     {
       "at": "2026-12-06T18:16:19Z",
       "what": "Moved item loading-speedup (built -> waiting-on-owner): Shorter loading gate: no measured gain on the test server"
+    },
+    {
+      "at": "2026-12-06T18:17:58Z",
+      "what": "Moved item net-ease-tumble (building -> built): Smoothly glide rock and crate tumble rotations after online corrections [NET-32]"
     }
   ]
 }
