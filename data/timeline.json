@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T03:40:42Z",
+  "updated": "2026-12-06T03:40:46Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -177,6 +177,14 @@
       "state": "Open since 2026-12-06 03:40 UTC.",
       "why": "The gate's rule says 'no slower'. Measured on a weak CPU: +0.08 ms (bench) and +0.27 ms (Conquest) per update; the simulation uses 3.9 of the 16.7 ms it has; 60 pictures a second held.",
       "detail": "Accept and land with a follow-up to win the time back, or hold the solver until it is no slower."
+    },
+    {
+      "id": "trace-36-scenes",
+      "lane": "building",
+      "title": "Tracing the 36 collision scenes that are not yet exact",
+      "state": "Gemini investigator running: the list, what differs and by how much, a first trace of the three largest groups.",
+      "why": "6,784 of 6,820 recorded original collisions match exactly; these are the rest.",
+      "detail": ""
     }
   ],
   "log": [
@@ -203,6 +211,10 @@
     {
       "at": "2026-12-06T03:40:42Z",
       "what": "Added item solver-cost-decision (waiting-on-owner): Accept the exact solver's cost: 5 to 7 % more simulation time per update?"
+    },
+    {
+      "at": "2026-12-06T03:40:46Z",
+      "what": "Added item trace-36-scenes (building): Tracing the 36 collision scenes that are not yet exact"
     }
   ]
 }
