@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T19:49:36Z",
+  "updated": "2026-12-06T20:30:52Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -725,11 +725,11 @@
     },
     {
       "id": "net-ease-tumble",
-      "lane": "on-its-way",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-12-03",
       "title": "Smoothly glide rock and crate tumble rotations after online corrections [NET-32]",
-      "state": "Reviewed safe to merge 2026-12-06. Being assembled into a page batch since 19:00 UTC with the alt-tab fix and the snapshot code. After it: per-object tuning of the snap distance and glide time by measurement.",
+      "state": "Held by its landing check 2026-12-06: 785 of 786 test files passed, but one memory guard caught a real fault: reading the new tumble corrections on the page made about 2,300 bytes of garbage per snapshot where the limit is 400. The builder is fixing it since 20:30 UTC; then a short re-check and main.",
       "why": "Position and heading now glide smoothly, but a rock or crate's 3D tumble rotation still snaps on an online correction.",
       "detail": ""
     },
@@ -2961,6 +2961,10 @@
     {
       "at": "2026-12-06T19:49:36Z",
       "what": "Added item net-homing-target-cloak (follow-up): A cloaked ship targeted by a homing missile is still sent to players who cannot see it"
+    },
+    {
+      "at": "2026-12-06T20:30:52Z",
+      "what": "Moved item net-ease-tumble (on-its-way -> building): Smoothly glide rock and crate tumble rotations after online corrections [NET-32]"
     }
   ]
 }
