@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T13:08:55Z",
+  "updated": "2026-12-06T13:10:23Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2252,10 +2252,10 @@
     },
     {
       "id": "net-interest-entry-ships",
-      "lane": "follow-up",
+      "lane": "to-do",
       "area": "netcode",
       "title": "A ship entering your view while braking is placed up to 14 units off for a moment",
-      "state": "Found 2026-12-06 by measuring every object that enters a player's view: a ship that slows sharply just as it enters is shown where it would have been without slowing, up to 13 to 14 units off, for at most 10 updates and only off screen. A player who had the whole match in view places it within 2 units. Already in main; the likely cause (the ship touches something the player's partial view does not hold) is not traced yet. A test marks it.",
+      "state": "Found 2026-12-06 by measuring every object that enters a player's view: a ship that slows sharply just as it enters is shown where it would have been without slowing, up to 13 to 14 units off, for at most 10 updates and only off screen. A player who had the whole match in view places it within 2 units. Already in main; the likely cause (the ship touches something the player's partial view does not hold) is not traced yet. A test marks it. NEXT IN LINE after the defences batch: it must be traced before the next change that moves fights, because the test that watches it is at its limit.",
       "why": "It is invisible today because it stays off screen, but it is a real gap between the two ways of seeing the match.",
       "detail": ""
     }
@@ -2644,6 +2644,10 @@
     {
       "at": "2026-12-06T13:08:55Z",
       "what": "Added item net-interest-entry-ships (follow-up): A ship entering your view while braking is placed up to 14 units off for a moment"
+    },
+    {
+      "at": "2026-12-06T13:10:23Z",
+      "what": "Moved item net-interest-entry-ships (follow-up -> to-do): A ship entering your view while braking is placed up to 14 units off for a moment"
     }
   ]
 }
