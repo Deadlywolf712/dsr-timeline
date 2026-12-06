@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T06:54:17Z",
+  "updated": "2026-12-06T06:56:07Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -105,7 +105,7 @@
       "area": "rules",
       "since": "2026-12-06",
       "title": "Structure defences stop allocating memory every update",
-      "state": "Built, not reviewed yet; waiting for its server proof run.",
+      "state": "Built and proven on the test server 2026-12-06: the game plays exactly the same (fingerprint and all five recordings identical) and the defences' update no longer makes garbage (20.9 bytes a call down to 0.9). In review now; lands with the next rules batch (defences).",
       "why": "Removes ~8 bytes per call added in Rules Batch 1 to keep long matches free of memory-cleanup pauses.",
       "detail": "Traces and fixes boxed-number allocations inside structure defence checks while keeping simulation hashes and recordings identical."
     },
@@ -2451,6 +2451,10 @@
     {
       "at": "2026-12-06T06:54:17Z",
       "what": "Test server: a short landing check (15 minutes or less) now goes ahead of a long suite's waiting parts, so a small landing no longer waits an hour behind a big one."
+    },
+    {
+      "at": "2026-12-06T06:56:07Z",
+      "what": "Updated item defences-memory (built): Structure defences stop allocating memory every update"
     }
   ]
 }
