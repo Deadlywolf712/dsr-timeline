@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T12:57:08Z",
+  "updated": "2026-12-06T13:08:55Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2249,6 +2249,15 @@
       "state": "Started 2026-12-06: a check is being built that plays a hosted match to its end and confirms, in order, results, the lobby with the vote, loading and the next match, all on one page. It is first used for the 'next map without a rebuild' landing; afterwards it should run for every landing.",
       "why": "Going back to the lobby after a match is a core part of the game and nothing checked it automatically until now.",
       "detail": ""
+    },
+    {
+      "id": "net-interest-entry-ships",
+      "lane": "follow-up",
+      "area": "netcode",
+      "title": "A ship entering your view while braking is placed up to 14 units off for a moment",
+      "state": "Found 2026-12-06 by measuring every object that enters a player's view: a ship that slows sharply just as it enters is shown where it would have been without slowing, up to 13 to 14 units off, for at most 10 updates and only off screen. A player who had the whole match in view places it within 2 units. Already in main; the likely cause (the ship touches something the player's partial view does not hold) is not traced yet. A test marks it.",
+      "why": "It is invisible today because it stays off screen, but it is a real gap between the two ways of seeing the match.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2631,6 +2640,10 @@
     {
       "at": "2026-12-06T12:57:08Z",
       "what": "Updated item test-panel-banners-flaky (follow-up): Two memory tests can fail from measurement noise"
+    },
+    {
+      "at": "2026-12-06T13:08:55Z",
+      "what": "Added item net-interest-entry-ships (follow-up): A ship entering your view while braking is placed up to 14 units off for a moment"
     }
   ]
 }
