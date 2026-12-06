@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T23:27:34Z",
+  "updated": "2026-12-06T23:27:37Z",
   "now": {
     "at": "2026-12-06T23:25:15Z",
     "text": "23:25 UTC: Landing 14 reached main at 23:24 UTC (EMP shield timing on 14 ships, leech heal, lesson defenders). Next: the ship-entry fix (its guard test just passed its checks; one proof run, then a playable match). The next-match launch fix starts its measuring now (about 3 hours). Effects: ring looks being reworked, pilot first."
@@ -2208,6 +2208,16 @@
       "state": "From the review of 2026-12-06: if the one snapshot that carries a ship's neighbours is lost, that ship arrives the old way (never worse than before); a neighbour that enters on the very next snapshot gets no partners of its own. After entry a braking ship can still sit up to about 14 units off for a moment (the known limit, pinned as a failing test for a later fix).",
       "why": "Rare leftovers of the ship-entry fix; the last one is the visible remainder a later, persistent version would remove.",
       "detail": ""
+    },
+    {
+      "id": "lessons-defenders-lock-gaps",
+      "lane": "follow-up",
+      "area": "lessons",
+      "since": "2026-12-06",
+      "title": "Lesson outposts: the test does not yet check every defender setting",
+      "state": "From the review of 2026-12-06 (lessons batch, finding F4): the lesson-defenders test checks which turrets, escorts, mines and walls each lesson outpost makes, but not ring respawn times and links, escort fill, leash and patrol settings, or mine settings, and nothing pins the normal outposts' whole data. Today's build is right on all of them (measured by the reviewer).",
+      "why": "A later change to those settings could slip past the test unnoticed.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3110,6 +3120,10 @@
     {
       "at": "2026-12-06T23:27:34Z",
       "what": "Updated item rules-health-f04-followups (follow-up): Shields and leech: small follow-ups from the review"
+    },
+    {
+      "at": "2026-12-06T23:27:37Z",
+      "what": "Added item lessons-defenders-lock-gaps (follow-up): Lesson outposts: the test does not yet check every defender setting"
     }
   ]
 }
