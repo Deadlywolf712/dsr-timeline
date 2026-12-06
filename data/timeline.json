@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T20:59:37Z",
+  "updated": "2026-12-06T21:38:08Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -479,7 +479,7 @@
       "area": "netcode",
       "since": "2026-11-25",
       "title": "Prevent hitch when returning to a hidden browser tab (round 2)",
-      "state": "Reviewed safe to merge 2026-12-06. Its page batch passed 785 of 786 test files; the batch waits for one memory fix in the glide code it lands with (being fixed since 20:30 UTC), then a short re-check, a playable match and main.",
+      "state": "Its page batch is in the last minutes of its re-check (21:38 UTC, 6 December): the memory fault found in the glide code it lands with is fixed. Next: a playable match, then main.",
       "why": "Stops the game from stuttering after a player alt-tabs back into an online match; a hidden page never loses its seat.",
       "detail": "Needs a rebase onto today's netcode, one review, and a netcode proof run."
     },
@@ -2977,6 +2977,10 @@
     {
       "at": "2026-12-06T20:59:37Z",
       "what": "Moved item net-ease-tumble (building -> on-its-way): Smoothly glide rock and crate tumble rotations after online corrections [NET-32]"
+    },
+    {
+      "at": "2026-12-06T21:38:08Z",
+      "what": "Updated item net-tab-return-hitch-r2 (on-its-way): Prevent hitch when returning to a hidden browser tab (round 2)"
     }
   ]
 }
