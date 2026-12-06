@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T22:30:10Z",
+  "updated": "2026-12-06T22:30:20Z",
   "now": {
     "at": "2026-12-06T22:24:00Z",
     "text": "22:23 UTC: Landing 13 is in main (22:08 UTC). The next-match launch fix passed review as safe, but the measurements say it must wait for the graphics chip's answer to remove the stutter: that change is being built now, then it is measured. The shield and lessons batch waits on one sound test being re-measured over five fights. The ship-entry fix is in review."
@@ -2211,6 +2211,15 @@
       "state": "Measured 2026-12-06: in one of five 24-ship test fights the limit is reached in 5 to 9 % of moments; in the other four, 0 to 2 %. Not yet compared with the original.",
       "why": "When the limit is reached, some sounds are dropped. Check which ones go, and how the original's limit and priorities compare, so a big fight never loses a sound that matters.",
       "detail": ""
+    },
+    {
+      "id": "net-entry-chase-target-radar",
+      "lane": "follow-up",
+      "area": "netcode",
+      "title": "Pre-public security: a bot's chase target can be sent to a team that has not detected it",
+      "state": "Found 2026-12-06 by the review of the ship-entry fix: for one snapshot the server can send a far, uncloaked enemy that the viewer's team has not detected on radar. A player sees nothing; a modified page could read the position. Cloaked ships are never sent.",
+      "why": "Before the game is public, positions a team has not detected must not reach its players' pages, as with the hidden commander position already on this list.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3065,6 +3074,10 @@
     {
       "at": "2026-12-06T22:30:10Z",
       "what": "Updated item net-interest-entry-ships (built): A ship entering your view while braking is placed up to 14 units off for a moment"
+    },
+    {
+      "at": "2026-12-06T22:30:20Z",
+      "what": "Added item net-entry-chase-target-radar (follow-up): Pre-public security: a bot's chase target can be sent to a team that has not detected it"
     }
   ]
 }
