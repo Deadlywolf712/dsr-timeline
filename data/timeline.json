@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T07:03:18Z",
+  "updated": "2026-12-06T07:04:37Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2217,6 +2217,15 @@
       "state": "You chose the F drive on 2026-12-06. The copy is being made and checked file by file now. It protects against deleting or overwriting; a copy on another drive is still owed once C has room.",
       "why": "Until the takes have a second copy on another drive they exist once, on F:. Name a drive with room, or say to free space on C:.",
       "detail": ""
+    },
+    {
+      "id": "tools-second-server-load",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "title": "Second test server carries real load",
+      "state": "Started 2026-12-06 on your word: test runs go to whichever server is free sooner, and the second server gets more test lanes and a share of every suite while the live game is stopped. The live game's own files and settings are not touched.",
+      "why": "The main test server had an hour's queue while the second one sat empty; using both gets changes into main sooner.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2463,6 +2472,10 @@
     {
       "at": "2026-12-06T07:03:18Z",
       "what": "Test servers: the second server now takes the small test runs, and the tools are being changed so suites spread across both servers on their own."
+    },
+    {
+      "at": "2026-12-06T07:04:37Z",
+      "what": "Added item tools-second-server-load (building): Second test server carries real load"
     }
   ]
 }
