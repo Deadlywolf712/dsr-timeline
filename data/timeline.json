@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T22:01:27Z",
+  "updated": "2026-12-06T22:08:59Z",
   "now": {
     "at": "2026-12-06T21:59:40Z",
     "text": "21:59 UTC: Next landing (alt-tab fix, smoother corrections, no page garbage) passed its re-check and is being released toward main; the playable match is next. The shield and lessons batch is held while one sound test is traced to its cause. The next-match launch fix is built and in review. The ship-entry fix is finishing its checks."
@@ -114,6 +114,15 @@
       "title": "Results screen and warp-in sounds as in the original; split-screen radars no longer show the other team's far contacts",
       "detail": "Page batch 10 reached main after its short proof (200 files on both test servers) and a playable match.",
       "proof": "Whole suite and proofs: 20261206-181726-page-batch10-short-cb01; playable match 20261206-191627-playable-dd67-b512 passed."
+    },
+    {
+      "at": "2026-12-06T22:08:59Z",
+      "from": "dd672c515",
+      "to": "8d1e5c4aa",
+      "commits": 46,
+      "title": "Alt-tabbing back into an online match no longer stutters and a hidden tab keeps its seat; corrections glide at the original's rate and rocks and crates turn smoothly; the snapshot code makes no garbage on the page",
+      "detail": "Page batch 11 reached main after its proofs on both test servers and a playable match.",
+      "proof": "Whole suite and proofs: 20261206-210212-page-batch11b-quick-2769, 20261206-210224-page-batch11b-quiet-dc9b, 20261206-210227-page-batch11b-alone-dad2, 20261206-215551-page-batch11b-f11-again-8eb3, 20261206-191353-page-batch11-quick-6819, 20261206-191401-page-batch11-quiet-eac6; playable match 20261206-220215-playable-8d1e-ba1f passed."
     }
   ],
   "items": [
@@ -478,26 +487,6 @@
       "detail": "Needs the remaining 34 cells run, hit-prediction data tables filled, weapon-inventory calibration finished, and extra-hit causes ranked."
     },
     {
-      "id": "net-tab-return-hitch-r2",
-      "lane": "on-its-way",
-      "area": "netcode",
-      "since": "2026-11-25",
-      "title": "Prevent hitch when returning to a hidden browser tab (round 2)",
-      "state": "Passed its landing re-check at 21:58 UTC (6 December) and is on the staging line. Next: a playable match, then main.",
-      "why": "Stops the game from stuttering after a player alt-tabs back into an online match; a hidden page never loses its seat.",
-      "detail": "Needs a rebase onto today's netcode, one review, and a netcode proof run."
-    },
-    {
-      "id": "net-state-pack-alloc",
-      "lane": "on-its-way",
-      "area": "netcode",
-      "since": "2026-11-25",
-      "title": "Remove throwaway number allocations in the snapshot codec",
-      "state": "Passed its landing re-check at 21:58 UTC (6 December) and is on the staging line. Next: a playable match, then main.",
-      "why": "Part of the zero-garbage assignment to cut browser memory-cleanup pauses during online play.",
-      "detail": "Needs a read against today's snapshot codec and a review before landing."
-    },
-    {
       "id": "tools-rules-replay",
       "lane": "built",
       "area": "tools-and-tests",
@@ -725,16 +714,6 @@
       "title": "Show both shield-hit and armor-hit feedback on a shield-breaking blow [FX-22]",
       "state": "Traced in original code, not checked on the page or built.",
       "why": "When one shot breaks shields and damages armor, the original triggers both hit effects whereas ours marks the whole blow as a shield hit.",
-      "detail": ""
-    },
-    {
-      "id": "net-ease-tumble",
-      "lane": "on-its-way",
-      "area": "netcode",
-      "since": "2026-12-03",
-      "title": "Smoothly glide rock and crate tumble rotations after online corrections [NET-32]",
-      "state": "Passed its landing re-check at 21:58 UTC (6 December) and is on the staging line. Next: a playable match, then main.",
-      "why": "Position and heading now glide smoothly, but a rock or crate's 3D tumble rotation still snaps on an online correction.",
       "detail": ""
     },
     {
@@ -3053,6 +3032,10 @@
     {
       "at": "2026-12-06T22:01:27Z",
       "what": "Moved item net-interest-entry-ships (building -> built): A ship entering your view while braking is placed up to 14 units off for a moment"
+    },
+    {
+      "at": "2026-12-06T22:08:59Z",
+      "what": "Landed dd672c515..8d1e5c4aa (46 commits): Alt-tabbing back into an online match no longer stutters and a hidden tab keeps its seat; corrections glide at the original's rate and rocks and crates turn smoothly; the snapshot code makes no garbage on the page [removed net-tab-return-hitch-r2, net-state-pack-alloc, net-ease-tumble]"
     }
   ]
 }
