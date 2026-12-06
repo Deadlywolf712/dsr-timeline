@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T10:13:48Z",
+  "updated": "2026-12-06T10:42:28Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -92,7 +92,7 @@
       "area": "graphics-and-speed",
       "since": "2026-12-04",
       "title": "Next map without a rebuild [B1]",
-      "state": "Stutter fix built 2026-12-06: the cause was the browser's own memory clean-up landing right at the launch because the next match loads 2.5 s sooner; the game now waits for a quiet moment (at most 0.75 s) before launching. It also fixed leftover effect lights carrying into the next match. A first measurement met the bars; one clean re-measurement is running. Then review, one more test, and landing.",
+      "state": "The stutter fix works on the quiet test lane (2026-12-06): dropped pictures in the first half second are now the same as with a page rebuild (1 a run each; before the fix 3 against 1). The next match still starts about 2 s sooner and uses 300 MB less memory. In review now, with tests being added; then the full measurement and landing.",
       "why": "Needs a re-merge onto the combined landing, the final measurement, and a playable check showing results, vote, lobby, and next match.",
       "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
     },
@@ -2553,6 +2553,10 @@
     {
       "at": "2026-12-06T10:13:48Z",
       "what": "Moved item tests-defences-lock-gaps (follow-up -> building): Tighten three defender tests the reviewer found too loose"
+    },
+    {
+      "at": "2026-12-06T10:42:28Z",
+      "what": "Updated item next-map-no-rebuild (building): Next map without a rebuild [B1]"
     }
   ]
 }
