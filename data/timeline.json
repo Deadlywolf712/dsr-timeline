@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T11:43:42Z",
+  "updated": "2026-12-06T11:54:39Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -132,7 +132,7 @@
       "area": "netcode",
       "since": "2026-12-06",
       "title": "After a network stall, a teammate's beam stop can replay at the wrong moment",
-      "state": "Built 2026-12-06: its failing test now passes, and in the measured fight the wrongly replayed teammate sounds dropped from 8 to 2 with no extra network bytes. In review now; lands with the next page batch.",
+      "state": "Built and reviewed safe to merge 2026-12-06: after a stall, wrongly replayed teammate sounds dropped from 8 to 2 in the measured fight, with no extra network bytes. One rare case is slightly worse (a quick tap of fire just before the stall's last moments can play a short false beam sound). Tests are being added; it lands with the page batch after the defences batch.",
       "why": "Long-gap replay spans 30 ticks while button history keeps 12; a zero-byte fix is ready to build first.",
       "detail": "Inaudible in the recorded case (2,688 units away); fix 1 uses the window-start attack state before the 12-tick window, then checks whether widening the window is needed."
     },
@@ -2615,6 +2615,10 @@
     {
       "at": "2026-12-06T11:43:42Z",
       "what": "Added item tools-between-matches-check (building): An automatic check of what happens between matches"
+    },
+    {
+      "at": "2026-12-06T11:54:39Z",
+      "what": "Updated item fu-press-window (built): After a network stall, a teammate's beam stop can replay at the wrong moment"
     }
   ]
 }
