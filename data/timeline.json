@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T17:24:08Z",
+  "updated": "2026-12-06T17:27:24Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -480,7 +480,7 @@
       "area": "netcode",
       "since": "2026-11-25",
       "title": "Prevent hitch when returning to a hidden browser tab (round 2)",
-      "state": "Built 2026-12-06: of the 17 November changes, 6 were already in the game and 11 were ported onto today's code, tests first. In review since 16:48 UTC; then the next page batch.",
+      "state": "Reviewed 2026-12-06: the port is complete and matches the November work, but the review found one fault to fix first (after a stall the effects could reserve far too much memory, up to gigabytes) and a second way a frozen tab could lose its seat. Tests for both are being written since 17:27 UTC; the same builder then fixes them; then the next page batch.",
       "why": "Stops the game from stuttering after a player alt-tabs back into an online match; a hidden page never loses its seat.",
       "detail": "Needs a rebase onto today's netcode, one review, and a netcode proof run."
     },
@@ -2813,6 +2813,10 @@
     {
       "at": "2026-12-06T17:24:08Z",
       "what": "Added item tools-f-drive-room (building): Make room on the F: drive"
+    },
+    {
+      "at": "2026-12-06T17:27:24Z",
+      "what": "Updated item net-tab-return-hitch-r2 (built): Prevent hitch when returning to a hidden browser tab (round 2)"
     }
   ]
 }
