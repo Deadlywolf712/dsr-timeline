@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T19:21:52Z",
+  "updated": "2026-12-06T19:42:59Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -101,6 +101,15 @@
       "title": "After a network stall, teammates' beams and shots replay at the right moment; the effects code does less work in big fights",
       "detail": "Page batch 9 reached main after its short proof (341 files) and a playable match.",
       "proof": "Whole suite and proofs: 20261206-142552-page-batch9-short-1-e676, 20261206-142609-page-batch9-short-2-2f59, 20261206-142614-page-batch9-short-3-09f5, 20261206-142618-page-batch9-short-4-64f2, 20261206-142623-page-batch9-short-5-829c, 20261206-142624-page-batch9-short-6-7936; playable match 20261206-153558-playable-432d-551d passed."
+    },
+    {
+      "at": "2026-12-06T19:42:59Z",
+      "from": "432d63bab",
+      "to": "dd672c515",
+      "commits": 13,
+      "title": "Results screen and warp-in sounds as in the original; split-screen radars no longer show the other team's far contacts",
+      "detail": "Page batch 10 reached main after its short proof (200 files on both test servers) and a playable match.",
+      "proof": "Whole suite and proofs: 20261206-181726-page-batch10-short-cb01; playable match 20261206-191627-playable-dd67-b512 passed."
     }
   ],
   "items": [
@@ -422,16 +431,6 @@
       "title": "Graphics hitch-hunting measurement harness [B5]",
       "state": "Built and used for heap snapshots and late-frame traces, not landed on main; two upload-census runs never ran.",
       "why": "Decide whether to land the harness with tests or archive it, and rerun the R4a/R4b upload censuses to rank remaining GPU work.",
-      "detail": ""
-    },
-    {
-      "id": "gpu-shader-combining-doc",
-      "lane": "on-its-way",
-      "area": "graphics-and-speed",
-      "since": "2026-12-04",
-      "title": "Shader-combining research document [B6]",
-      "state": "Being assembled into the next page batch since 18:11 UTC (one document).",
-      "why": "Docs-only commit ready to ride any upcoming page batch so the research is preserved on main.",
       "detail": ""
     },
     {
@@ -765,16 +764,6 @@
       "detail": "Build one measured branch each for B1 to B4, then B5 after the solver batch lands."
     },
     {
-      "id": "net-splitscreen-radar-privacy",
-      "lane": "on-its-way",
-      "area": "netcode",
-      "since": "2026-11-27",
-      "title": "Fix split-screen radar visibility bug",
-      "state": "Reviewed safe to merge 2026-12-06 (right for both seat orders, online and offline; nothing else on the page reads the far list without the team check). Being assembled into the next page batch since 18:11 UTC.",
-      "why": "Stops one split-screen player's radar from leaking or mixing the other player's scanner state.",
-      "detail": ""
-    },
-    {
       "id": "net-hide-enemy-commander-pos",
       "lane": "to-do",
       "area": "netcode",
@@ -842,26 +831,6 @@
       "title": "Check Vindicator machine-gun bullet start position against the original [SH-16]",
       "state": "Traced on our side only (2.6 units forward and 0.14 left of the authored gun spot); original turret path not yet run.",
       "why": "Verifies whether Vindicator bullets leave from the exact same spot as the original.",
-      "detail": ""
-    },
-    {
-      "id": "sound-warp-in-banner-chime",
-      "lane": "on-its-way",
-      "area": "sound",
-      "since": "2026-12-04",
-      "title": "Play the bright UI chime when the capital ship's warp-in banner opens [SND-15]",
-      "state": "Reviewed safe to merge 2026-12-06 together with the results-screen sounds; being assembled into the next page batch since 18:11 UTC.",
-      "why": "Heard on every Escape Run jump and Conquest capital visit; currently plays only the voice line.",
-      "detail": "Needs tests first, then a small builder."
-    },
-    {
-      "id": "sound-results-fame-cues",
-      "lane": "on-its-way",
-      "area": "sound",
-      "since": "2026-12-04",
-      "title": "Results screen Fame-bar fill, stop, and level-up chime sounds [SND-16]",
-      "state": "Reviewed safe to merge 2026-12-06 (every sound checked against the original's menus, code and sound bank). Being assembled into the next page batch since 18:11 UTC; then its check, a playable match and main.",
-      "why": "Fame bars currently count up in silence on the post-match screen.",
       "detail": ""
     },
     {
@@ -2975,6 +2944,10 @@
     {
       "at": "2026-12-06T19:21:52Z",
       "what": "Added item rules-health-f04-followups (follow-up): Shields and leech: small follow-ups from the review"
+    },
+    {
+      "at": "2026-12-06T19:42:59Z",
+      "what": "Landed 432d63bab..dd672c515 (13 commits): Results screen and warp-in sounds as in the original; split-screen radars no longer show the other team's far contacts [removed sound-results-fame-cues, sound-warp-in-banner-chime, net-splitscreen-radar-privacy, gpu-shader-combining-doc]"
     }
   ]
 }
