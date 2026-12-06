@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T06:02:46Z",
+  "updated": "2026-12-06T06:19:24Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -47,19 +47,18 @@
       "title": "Rules batch 1: AI escort squads and base defenders",
       "detail": "AI escort squads and base defenders now choose targets and guard as the original does. Twelve new pieces of game state; about 0.2 % more network data on a whole-map update.",
       "proof": "Whole test suite c9be with its named failures ruled; final runs 77fe and d3a7; four-engine capture 16 of 16; playable match 1f87 passed."
+    },
+    {
+      "at": "2026-12-06T06:19:24Z",
+      "from": "965142b80",
+      "to": "b3df160fa",
+      "commits": 167,
+      "title": "Physics solver, rules batch 2 and the guest chat fix",
+      "detail": "The physics solver batch, rules batch 2 and the guest chat fix reached main together, with the four-engine reference made again (all four browsers agree) and a playable match checked.",
+      "proof": "Whole suite and proofs: 20261206-025230-combined-1206-suite-d4aa, 20261206-040835-sbt-combined-sound-proof-b2e1, 20261206-040837-sbt-combined-astspin-proof2-e02e, 20261206-041643-sbt-combined-botlead-proof3-f39c, 20261206-054958-sbt-mythos-ease-proof-73b9, 20261206-055001-sbt-mythos-nfb-proof-b6f6, 20261206-055910-combined-final-typecheck-7546; playable match 20261206-060053-playable-b3df-f792 passed."
     }
   ],
   "items": [
-    {
-      "id": "combined-solver-rules2-chat",
-      "lane": "on-its-way",
-      "area": "physics",
-      "since": "2026-12-05",
-      "title": "Physics solver, rules batch 2 and the guest chat fix (one landing)",
-      "state": "On the line in front of main since 06:00 UTC 2026-12-06: cleared by the top reviewer, all tests and the four-browser capture accepted by the landing script. The playable match is running; main follows by script when it passes.",
-      "why": "Nothing else is needed.",
-      "detail": "Combines the collision solver refinements (6,784 of 6,820 recorded original collisions exact; 5 to 7 % extra simulation time accepted by the owner), Chain Lightning line-of-sight blocking by raised drills [SH-32], other players' Chain Lightning arcs online [A4, NET-09], the lessons' cut story line including Capture06 [LS-13 to LS-21], and split-screen guest chat limits across reloads."
-    },
     {
       "id": "next-map-no-rebuild",
       "lane": "built",
@@ -2416,6 +2415,10 @@
     {
       "at": "2026-12-06T06:02:46Z",
       "what": "Updated item combined-solver-rules2-chat (on-its-way): Physics solver, rules batch 2 and the guest chat fix (one landing)"
+    },
+    {
+      "at": "2026-12-06T06:19:24Z",
+      "what": "Landed 965142b80..b3df160fa (167 commits): Physics solver, rules batch 2 and the guest chat fix [removed combined-solver-rules2-chat]"
     }
   ]
 }
