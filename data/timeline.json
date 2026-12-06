@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T22:56:12Z",
+  "updated": "2026-12-06T23:24:54Z",
   "now": {
     "at": "2026-12-06T22:56:12Z",
     "text": "22:56 UTC: 13 landings in main. Landing 14 (shields, leech, lessons) passed every check and waits for its playable match, about 23:15 UTC. Behind it: the ship-entry fix (waiting on one guard test) and the next-match launch fix (merge check running, then about 3 hours of measuring). Effects: the ring looks are being reworked after the review of the rings page; a small pilot comes first."
@@ -123,6 +123,15 @@
       "title": "Alt-tabbing back into an online match no longer stutters and a hidden tab keeps its seat; corrections glide at the original's rate and rocks and crates turn smoothly; the snapshot code makes no garbage on the page",
       "detail": "Page batch 11 reached main after its proofs on both test servers and a playable match.",
       "proof": "Whole suite and proofs: 20261206-210212-page-batch11b-quick-2769, 20261206-210224-page-batch11b-quiet-dc9b, 20261206-210227-page-batch11b-alone-dad2, 20261206-215551-page-batch11b-f11-again-8eb3, 20261206-191353-page-batch11-quick-6819, 20261206-191401-page-batch11-quiet-eac6; playable match 20261206-220215-playable-8d1e-ba1f passed."
+    },
+    {
+      "at": "2026-12-06T23:24:54Z",
+      "from": "8d1e5c4aa",
+      "to": "ef74dea56",
+      "commits": 28,
+      "title": "On 14 ships an EMP now drops the shields on the original's update; a leech kill heals as in the original; the lessons no longer show defenders Dead Star never had",
+      "detail": "Rules batch 5 (F04 and the lesson defenders) reached main after its whole suite, its later proofs, a four-engine reference made again (all four browsers agree) and a playable match.",
+      "proof": "Whole suite and proofs: 20261206-193430-rules-batch-5-suite-6f13, 20261206-195342-rules-batch-5-xengine-1937, 20261206-210425-rules-batch-5-delta-final-addd, 20261206-223716-rules-batch-5-restated-37e9; playable match 20261206-224636-playable-ef74-34c6 passed."
     }
   ],
   "items": [
@@ -937,26 +946,6 @@
       "detail": ""
     },
     {
-      "id": "lessons-piloting-start-turrets",
-      "lane": "on-its-way",
-      "area": "lessons",
-      "since": "2026-12-05",
-      "title": "Piloting lesson start outpost shows four turrets the original never spawns [LS-08]",
-      "state": "Passed every check and is on the staging line since about 22:46 UTC (6 December). Its playable match is queued for the graphics chip (about 23:15 UTC); when it passes, this is in main as landing 14.",
-      "why": "A visible difference in the Piloting lesson where upgrading the start outpost at 50 ore currently spawns four extra turrets.",
-      "detail": ""
-    },
-    {
-      "id": "lessons-conquest-enemy-home-defenders",
-      "lane": "on-its-way",
-      "area": "lessons",
-      "since": "2026-12-05",
-      "title": "Conquest lesson enemy home has escorts and mines the original never spawns [LS-26, LS-09]",
-      "state": "Passed every check and is on the staging line since about 22:46 UTC (6 December). Its playable match is queued for the graphics chip (about 23:15 UTC); when it passes, this is in main as landing 14.",
-      "why": "Visible difference in the Conquest lesson where the enemy home currently spawns two scouts, a frigate, and level-1 mines.",
-      "detail": ""
-    },
-    {
       "id": "lessons-conquest-helper-ai",
       "lane": "to-do",
       "area": "lessons",
@@ -1095,16 +1084,6 @@
       "state": "Partly done: Marksman mini-missile velocity inheritance is in main; remaining impact-born child pose/think/scale, cargo-grenade single-blast latch (decided 2026-12-02), and overlapping script copies are not started.",
       "why": "Finishes remaining scatter-missile edge details, locks in single-blast cargo crates, and isolates overlapping generated script objects.",
       "detail": "11-28 rules audit fix #3 (covers findings 29, B22, B45)."
-    },
-    {
-      "id": "triage-f04",
-      "lane": "on-its-way",
-      "area": "rules",
-      "since": "2026-11-28",
-      "title": "Shield disable timing and outer leech healing after a lethal hit [F04, SH-27, SH-28]",
-      "state": "Passed every check and is on the staging line since about 22:46 UTC (6 December). Its playable match is queued for the graphics chip (about 23:15 UTC); when it passes, this is in main as landing 14.",
-      "why": "Fixes 1/60 s shield disable/return timing across all 15 hulls and keeps an outer Leech Beam or Leech Field healing its owner and hitting remaining targets on a lethal callback.",
-      "detail": "11-28 rules audit fix #4 (covers findings 32, B17, B29)."
     },
     {
       "id": "triage-f08",
@@ -3119,6 +3098,10 @@
     {
       "at": "2026-12-06T22:56:12Z",
       "what": "Now: 22:56 UTC: 13 landings in main. Landing 14 (shields, leech, lessons) passed every check and waits for its playable match, about 23:15 UTC. Behind it: the ship-entry fix (waiting on one guard test) and the next-match launch fix (merge check running, then about 3 hours of measuring). Effects: the ring looks are being reworked after the review of the rings page; a small pilot comes first."
+    },
+    {
+      "at": "2026-12-06T23:24:54Z",
+      "what": "Landed 8d1e5c4aa..ef74dea56 (28 commits): On 14 ships an EMP now drops the shields on the original's update; a leech kill heals as in the original; the lessons no longer show defenders Dead Star never had [removed triage-f04, lessons-piloting-start-turrets, lessons-conquest-enemy-home-defenders]"
     }
   ]
 }
