@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T11:04:14Z",
+  "updated": "2026-12-06T11:14:24Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -92,7 +92,7 @@
       "area": "graphics-and-speed",
       "since": "2026-12-04",
       "title": "Next map without a rebuild [B1]",
-      "state": "The stutter fix works on the quiet test lane (2026-12-06): dropped pictures in the first half second are now the same as with a page rebuild (1 a run each; before the fix 3 against 1). The next match still starts about 2 s sooner and uses 300 MB less memory. In review now, with tests being added; then the full measurement and landing.",
+      "state": "Reviewed 2026-12-06: two things to fix first, both small. On a 144 Hz screen (yours) the new short wait before launch would always run its full 0.75 s instead of about 0.2 s; and one loading test broke. The builder is fixing both and tests are being added. The fix itself works: measured on the quiet lane, no extra dropped pictures at launch.",
       "why": "Needs a re-merge onto the combined landing, the final measurement, and a playable check showing results, vote, lobby, and next match.",
       "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
     },
@@ -2578,6 +2578,10 @@
     {
       "at": "2026-12-06T11:04:14Z",
       "what": "Added item tests-scene-pinned-netcode (follow-up): Make tests stop depending on where escorts happen to stand"
+    },
+    {
+      "at": "2026-12-06T11:14:24Z",
+      "what": "Updated item next-map-no-rebuild (building): Next map without a rebuild [B1]"
     }
   ]
 }
