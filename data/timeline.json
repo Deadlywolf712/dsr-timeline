@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T11:54:39Z",
+  "updated": "2026-12-06T11:54:43Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -112,7 +112,7 @@
       "area": "effects",
       "since": "2026-12-06",
       "title": "Effects pool: visit only live effects",
-      "state": "Built and proven 2026-12-06: the same pictures, a little less work each picture in big fights (about 0.03 ms on a weak processor). In review now; lands with the next page batch.",
+      "state": "Built, proven and reviewed safe to merge 2026-12-06: four big fights compared update by update gave identical effects. Three small notes are being applied and its tests added; it lands with the page batch after 'next map without a rebuild'.",
       "why": "Measures first and applies the live-only walk fix only if the cost clears 0.02 ms a picture on a weak CPU.",
       "detail": "The 2,048-effect pool is currently scanned across every slot each picture; walking only live effects avoids wasted work if the measured cost is real."
     },
@@ -2619,6 +2619,10 @@
     {
       "at": "2026-12-06T11:54:39Z",
       "what": "Updated item fu-press-window (built): After a network stall, a teammate's beam stop can replay at the wrong moment"
+    },
+    {
+      "at": "2026-12-06T11:54:43Z",
+      "what": "Updated item effects-pool-walk (built): Effects pool: visit only live effects"
     }
   ]
 }
