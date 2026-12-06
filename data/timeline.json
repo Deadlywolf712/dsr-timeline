@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T04:09:40Z",
+  "updated": "2026-12-06T04:12:50Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -172,12 +172,12 @@
     },
     {
       "id": "trace-36-scenes",
-      "lane": "building",
+      "lane": "follow-up",
       "area": "physics",
       "since": "2026-12-06",
-      "title": "Trace the 36 recorded collision scenes not yet exact",
-      "state": "Investigator running to list each differing scene, its first differing update and size, and trace the three largest groups.",
-      "why": "6,784 of 6,820 recorded original collisions match exactly; this explains the remaining 36.",
+      "title": "The 36 recorded collision scenes not yet exact: traced",
+      "state": "Traced 2026-12-06 (not yet checked by a reviewer): all 36 are ships against static wreckage; every position, rotation, speed, spin, contact and bounce matches the original to the last bit. Only one internal bookkeeping flag differs, on one or two updates per scene.",
+      "why": "Open: mirror the original's quirk (it keeps a stale triangle list for a moment) or stop comparing that flag. A player cannot see either.",
       "detail": ""
     },
     {
@@ -2253,6 +2253,10 @@
     {
       "at": "2026-12-06T04:09:40Z",
       "what": "Imported 213 items from import-2026-12-06.json (196 added, 15 updated, 2 moved): Full backlog import from sweep, effects inventory, consolidation, differences ledger, and verified 11-28 rules audit status"
+    },
+    {
+      "at": "2026-12-06T04:12:50Z",
+      "what": "Moved item trace-36-scenes (building -> follow-up): The 36 recorded collision scenes not yet exact: traced"
     }
   ]
 }
