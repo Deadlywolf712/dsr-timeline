@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T13:30:58Z",
+  "updated": "2026-12-06T13:51:28Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -83,6 +83,15 @@
       "title": "Kill banner drawn once behind the loading screen: no stutter the first time someone is destroyed",
       "detail": "The first DESTROYED BY banner no longer makes the browser build new drawing programs mid-fight. They are built behind the loading screen, for about 0.2 s more loading. The gain on the owner's own card is still to be measured.",
       "proof": "Whole suite and proofs: 20261206-084806-page-batch7-b2-short-1439; playable match 20261206-085804-playable-6362-1814 passed."
+    },
+    {
+      "at": "2026-12-06T13:51:28Z",
+      "from": "6362f6dd1",
+      "to": "7092fab63",
+      "commits": 62,
+      "title": "Captured and upgraded defenders behave as in the original; escort spawn spots no longer shift when the map's numbering changes; the defences' update makes no garbage",
+      "detail": "Rules batch 4 (the defences) reached main after its whole suite, its later proofs, a four-engine reference made again (all four browsers agree) and a playable match.",
+      "proof": "Whole suite and proofs: 20261206-093816-rules-batch-4-suite-c062, 20261206-112536-rules-batch-4-delta-1-31a0, 20261206-123159-rules-batch-4-delta-final-6d7b, 20261206-130403-rules-batch-4-xengine-8981, 20261206-131930-rules-batch-4-interest-final-efc2; playable match 20261206-134041-playable-7092-b3f6 passed."
     }
   ],
   "items": [
@@ -95,16 +104,6 @@
       "state": "Fixed, reviewed safe to merge and tested 2026-12-06 (208 of 208, including the 144 Hz case). Being merged onto today's main now; then its full measurement on the quiet lane, the playable check through results, lobby and next match, and main.",
       "why": "Needs a re-merge onto the combined landing, the final measurement, and a playable check showing results, vote, lobby, and next match.",
       "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
-    },
-    {
-      "id": "defences-memory",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-06",
-      "title": "Structure defences stop allocating memory every update",
-      "state": "Built, proven and reviewed 2026-12-06 (safe to merge: the game plays bit for bit the same on 10 million test cases). Waits for the next rules batch (defences).",
-      "why": "Removes ~8 bytes per call added in Rules Batch 1 to keep long matches free of memory-cleanup pauses.",
-      "detail": "Traces and fixes boxed-number allocations inside structure defence checks while keeping simulation hashes and recordings identical."
     },
     {
       "id": "effects-pool-walk",
@@ -1217,16 +1216,6 @@
       "detail": "11-28 rules audit fix #10 (covers findings 35, B46, B47, B48)."
     },
     {
-      "id": "triage-f11",
-      "lane": "built",
-      "area": "bots",
-      "since": "2026-11-28",
-      "title": "Captured or upgraded defenders' shield walls, guns, speed, and stand-off distance [F11, ED-09 to ED-13]",
-      "state": "Built 2026-12-06 and its own tests pass (14 of 14). Being assembled with the rest of the defences batch and reviewed now; then the whole suite, the playable check and main.",
-      "why": "Stops a captured Phalanx from blocking its new team with its old shield wall, keeps walls on gun-only upgrades, resets replaced guns cleanly, updates upgraded escort speed, and keeps stand-off distance steady mid-chase.",
-      "detail": "11-28 rules audit fix #11 (covers finding B38). Needs its lock fix and a re-read against stored turn before a builder starts."
-    },
-    {
       "id": "triage-f12",
       "lane": "to-do",
       "area": "bots",
@@ -2186,16 +2175,6 @@
       "detail": ""
     },
     {
-      "id": "escort-draw-by-sector",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-06",
-      "title": "Escort spawn spots: tie the draw to the sector, with a test",
-      "state": "Built 2026-12-06 and its own test passes (18 of 18). Four older tests pinned to the old escort spots are being updated; then one review with the rest of the next rules batch (defences).",
-      "why": "Which of its four spots each home escort takes changed when stations were renumbered; tying it to the sector keeps test scenes and recordings stable.",
-      "detail": ""
-    },
-    {
       "id": "effects-never-lost",
       "lane": "follow-up",
       "area": "effects",
@@ -2212,24 +2191,6 @@
       "title": "Two memory tests can fail from measurement noise",
       "state": "Found 2026-12-06: a banner memory test fails about 1 time in 55, and a ship-name-tag memory test failed once while the test server was busy and passed when run alone. Both measure tiny amounts of garbage by sampling, which misreads under load. Not started: make these checks repeat and take the middle value, so a landing is never held by noise.",
       "why": "A test that fails at random hides real failures and holds up landings.",
-      "detail": ""
-    },
-    {
-      "id": "net-statehash-growth",
-      "lane": "building",
-      "area": "netcode",
-      "title": "Match fingerprint skipped part of the world in long matches",
-      "state": "The fix is built and proven 2026-12-06: its test now passes, a recording check that failed now verifies, and the game's own fingerprint is unchanged. Checking the rest of the code for the same mistake found two more places (recordings and one join helper); tests are being written for those, then the same one-line fix. All of it lands with the defences batch.",
-      "why": "A wrong fingerprint can make a late join or a recording check fail when nothing is wrong, or pass when something is.",
-      "detail": ""
-    },
-    {
-      "id": "tests-defences-lock-gaps",
-      "lane": "on-its-way",
-      "area": "rules",
-      "title": "Tighten three defender tests the reviewer found too loose",
-      "state": "Done 2026-12-06: the missing cases are written, each proven to catch the wrong build it is meant for, and all pass on the real builds (26 of 26). They land with the defences batch.",
-      "why": "A test that a wrong build can pass will not catch the next mistake there.",
       "detail": ""
     },
     {
@@ -2656,6 +2617,10 @@
     {
       "at": "2026-12-06T13:30:58Z",
       "what": "Moved item fu-press-window (built -> on-its-way): After a network stall, a teammate's beam stop can replay at the wrong moment"
+    },
+    {
+      "at": "2026-12-06T13:51:28Z",
+      "what": "Landed 6362f6dd1..7092fab63 (62 commits): Captured and upgraded defenders behave as in the original; escort spawn spots no longer shift when the map's numbering changes; the defences' update makes no garbage [removed escort-draw-by-sector, triage-f11, defences-memory, net-statehash-growth, tests-defences-lock-gaps]"
     }
   ]
 }
