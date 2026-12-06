@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T13:51:28Z",
+  "updated": "2026-12-06T13:54:25Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2213,10 +2213,10 @@
     },
     {
       "id": "net-interest-entry-ships",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "title": "A ship entering your view while braking is placed up to 14 units off for a moment",
-      "state": "Found 2026-12-06 by measuring every object that enters a player's view: a ship that slows sharply just as it enters is shown where it would have been without slowing, up to 13 to 14 units off, for at most 10 updates and only off screen. A player who had the whole match in view places it within 2 units. Already in main; the likely cause (the ship touches something the player's partial view does not hold) is not traced yet. A test marks it. NEXT IN LINE after the defences batch: it must be traced before the next change that moves fights, because the test that watches it is at its limit.",
+      "state": "Being traced since 2026-12-06 13:55 UTC: an investigator is finding what each misplaced ship touched as it entered view and where the player's partial view lacks it. Then come the options for a fix with their network cost, a test, and the fix. A test already marks the gap.",
       "why": "It is invisible today because it stays off screen, but it is a real gap between the two ways of seeing the match.",
       "detail": ""
     }
@@ -2621,6 +2621,10 @@
     {
       "at": "2026-12-06T13:51:28Z",
       "what": "Landed 6362f6dd1..7092fab63 (62 commits): Captured and upgraded defenders behave as in the original; escort spawn spots no longer shift when the map's numbering changes; the defences' update makes no garbage [removed escort-draw-by-sector, triage-f11, defences-memory, net-statehash-growth, tests-defences-lock-gaps]"
+    },
+    {
+      "at": "2026-12-06T13:54:25Z",
+      "what": "Moved item net-interest-entry-ships (to-do -> building): A ship entering your view while braking is placed up to 14 units off for a moment"
     }
   ]
 }
