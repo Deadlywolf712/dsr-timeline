@@ -6,15 +6,20 @@ One static progress page (`index.html`, `style.css`, `app.js`), one data file (`
 
 **Never edit `data/timeline.json` by hand.** Always use `tools/log.mjs` so every update is validated, written atomically, recorded in the append-only change log, committed, and pushed.
 
-## Lanes
+## Lanes and Areas
 
-Items in `data/timeline.json` belong to one of five lanes:
+Items in `data/timeline.json` belong to one of six lanes:
 
-- `on-its-way` — On its way
-- `built` — Built, not landed
+- `waiting-on-owner` — Waiting on you (open questions or picks for the owner)
+- `on-its-way` — On its way (landing in flight)
 - `building` — Being built
-- `waiting-on-owner` — Waiting on you (open questions for the owner)
+- `built` — Built, not landed
+- `to-do` — To do (owed, nobody has started it yet)
 - `follow-up` — Follow-ups
+
+Each item may also carry an `area` and a `since` date (`YYYY-MM-DD`). Allowed areas:
+
+`rules`, `physics`, `effects`, `graphics-and-speed`, `netcode`, `sound`, `interface`, `lessons`, `bots`, `tools-and-tests`, `hosting`, `decisions`
 
 ## Commands
 
@@ -47,13 +52,23 @@ node tools/log.mjs landed \
 node tools/log.mjs set-item \
   --id tip-double-chime \
   --lane on-its-way \
+  --area sound \
+  --since 2026-12-05 \
   --title "Game tip chime plays twice when two conditions change at once" \
   --state "Reviewed and merged to main-next." \
   --why "Waiting for the next playable match." \
   --detail "Matches the original, which plays the chime once per changed condition."
 ```
 
-(`--detail` is optional. When updating an existing item without `--detail`, its previous detail is kept; pass `--detail ""` to clear it.)
+(`--detail`, `--area`, and `--since` are optional. When updating an existing item without them, its previous values are kept; pass `""` to clear them.)
+
+### Import many items at once (`import`)
+
+```bash
+node tools/log.mjs import --file tools/import-2026-12-06.json
+```
+
+Applies all `set-item` entries from a JSON array (or `{ "note": "...", "items": [...] }`) in one validation pass, one commit, and one push. Any invalid entry refuses the whole file and reports which entry failed.
 
 ### Remove a work item (`remove-item`)
 

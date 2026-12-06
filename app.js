@@ -4,12 +4,34 @@
   var DATA_URL = "data/timeline.json";
 
   var LANE_SECTIONS = [
-    { lane: "on-its-way", id: "on-its-way", title: "On its way", className: "section-on-its-way" },
-    { lane: "built", id: "built", title: "Built, not landed", className: "section-built" },
-    { lane: "building", id: "building", title: "Being built", className: "section-building" },
     { lane: "waiting-on-owner", id: "waiting-on-you", title: "Waiting on you", className: "section-owner", isOwner: true },
+    { lane: "on-its-way", id: "on-its-way", title: "On its way", className: "section-on-its-way" },
+    { lane: "building", id: "building", title: "Being built", className: "section-building" },
+    { lane: "built", id: "built", title: "Built, not landed", className: "section-built" },
+    { lane: "to-do", id: "to-do", title: "To do", className: "section-to-do" },
     { lane: "follow-up", id: "follow-ups", title: "Follow-ups", className: "section-follow-up" }
   ];
+
+  var AREA_DEFS = [
+    { id: "rules", label: "Rules" },
+    { id: "physics", label: "Physics" },
+    { id: "effects", label: "Effects" },
+    { id: "graphics-and-speed", label: "Graphics & speed" },
+    { id: "netcode", label: "Netcode" },
+    { id: "sound", label: "Sound" },
+    { id: "interface", label: "Interface" },
+    { id: "lessons", label: "Lessons" },
+    { id: "bots", label: "Bots" },
+    { id: "tools-and-tests", label: "Tools & tests" },
+    { id: "hosting", label: "Hosting" },
+    { id: "decisions", label: "Decisions" }
+  ];
+
+  var AREA_LABELS = {};
+  for (var aIdx = 0; aIdx < AREA_DEFS.length; aIdx++) {
+    AREA_LABELS[AREA_DEFS[aIdx].id] = AREA_DEFS[aIdx].label;
+  }
+  AREA_LABELS.other = "Other";
 
   function pad2(n) {
     return n < 10 ? "0" + n : String(n);
@@ -51,6 +73,17 @@
     }
   }
 
+  function normalizeArea(item) {
+    if (item && typeof item.area === "string" && Object.prototype.hasOwnProperty.call(AREA_LABELS, item.area)) {
+      return item.area;
+    }
+    return "other";
+  }
+
+  function areaLabel(areaId) {
+    return Object.prototype.hasOwnProperty.call(AREA_LABELS, areaId) ? AREA_LABELS[areaId] : "Other";
+  }
+
   function el(doc, tag, className, text) {
     var node = doc.createElement(tag);
     if (className) node.className = className;
@@ -62,6 +95,57 @@
     while (node.firstChild) {
       node.removeChild(node.firstChild);
     }
+  }
+
+  function parseQueryWords(query) {
+    if (typeof query !== "string") return [];
+    return query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  }
+
+  function matchesWords(textParts, words) {
+    if (words.length === 0) return true;
+    var haystack = textParts.join(" ").toLowerCase();
+    for (var i = 0; i < words.length; i++) {
+      if (haystack.indexOf(words[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function itemMatchesFilter(item, areaFilter, words) {
+    var itemArea = normalizeArea(item);
+    if (areaFilter !== "all" && itemArea !== areaFilter) {
+      return false;
+    }
+    if (words.length === 0) return true;
+    return matchesWords(
+      [
+        item.title || "",
+        item.state || "",
+        item.why || "",
+        item.detail || "",
+        item.id || "",
+        itemArea,
+        areaLabel(itemArea),
+        item.since || ""
+      ],
+      words
+    );
+  }
+
+  function landedMatchesFilter(entry, areaFilter, words) {
+    if (areaFilter !== "all") return false;
+    if (words.length === 0) return true;
+    return matchesWords(
+      [
+        entry.title || "",
+        entry.detail || "",
+        entry.proof || "",
+        entry.from || "",
+        entry.to || "",
+        entry.at || ""
+      ],
+      words
+    );
   }
 
   function buildSectionHeading(doc, title, count) {
@@ -99,20 +183,31 @@
       });
   }
 
-  function buildInMainSection(doc, landed) {
+  function buildInMainSection(doc, landed, areaFilter, words) {
     var section = el(doc, "section", "timeline-section section-main");
     section.id = "in-main";
     var sorted = sortLandedNewestFirst(landed);
-    section.appendChild(buildSectionHeading(doc, "In Main", sorted.length));
+    var visible = sorted.filter(function (entry) {
+      return landedMatchesFilter(entry, areaFilter, words);
+    });
 
-    if (sorted.length === 0) {
+    section.appendChild(buildSectionHeading(doc, "In Main", visible.length));
+
+    if (areaFilter !== "all") {
+      section.appendChild(
+        el(doc, "p", "empty-state", "Landings are not split by area — pick All above to view In Main.")
+      );
+      return section;
+    }
+
+    if (visible.length === 0) {
       section.appendChild(el(doc, "p", "empty-state", "nothing here"));
       return section;
     }
 
     var list = el(doc, "ol", "card-list");
-    for (var i = 0; i < sorted.length; i++) {
-      var entry = sorted[i];
+    for (var i = 0; i < visible.length; i++) {
+      var entry = visible[i];
       var li = el(doc, "li");
       var card = el(doc, "article", "landed-card");
 
@@ -147,9 +242,15 @@
     var hasDetail = typeof item.detail === "string" && item.detail.trim().length > 0;
     var card = el(doc, "article", hasDetail ? "item-card has-detail" : "item-card");
     if (item.id) card.setAttribute("data-item-id", String(item.id));
+    card.setAttribute("data-area", normalizeArea(item));
 
     var header = el(doc, "div", "item-header");
-    header.appendChild(el(doc, "h3", "item-title", item.title));
+    var titleBlock = el(doc, "div", "item-title-block");
+    titleBlock.appendChild(el(doc, "h4", "item-title", item.title));
+    if (typeof item.since === "string" && item.since.trim().length > 0) {
+      titleBlock.appendChild(el(doc, "span", "item-since", "since " + item.since.trim()));
+    }
+    header.appendChild(titleBlock);
 
     var toggleBtn = null;
     if (hasDetail) {
@@ -194,6 +295,29 @@
     return card;
   }
 
+  function groupItemsByArea(items) {
+    var buckets = {};
+    for (var i = 0; i < items.length; i++) {
+      var areaId = normalizeArea(items[i]);
+      if (!Object.prototype.hasOwnProperty.call(buckets, areaId)) {
+        buckets[areaId] = [];
+      }
+      buckets[areaId].push(items[i]);
+    }
+
+    var ordered = [];
+    for (var j = 0; j < AREA_DEFS.length; j++) {
+      var id = AREA_DEFS[j].id;
+      if (buckets[id] && buckets[id].length > 0) {
+        ordered.push({ id: id, label: AREA_DEFS[j].label, items: buckets[id] });
+      }
+    }
+    if (buckets.other && buckets.other.length > 0) {
+      ordered.push({ id: "other", label: AREA_LABELS.other, items: buckets.other });
+    }
+    return ordered;
+  }
+
   function buildLaneSection(doc, spec, items) {
     var section = el(doc, "section", "timeline-section " + spec.className);
     section.id = spec.id;
@@ -204,13 +328,27 @@
       return section;
     }
 
-    var list = el(doc, "ul", "card-list");
-    for (var i = 0; i < items.length; i++) {
-      var li = el(doc, "li");
-      li.appendChild(buildItemCard(doc, items[i]));
-      list.appendChild(li);
+    var groups = groupItemsByArea(items);
+    for (var g = 0; g < groups.length; g++) {
+      var group = groups[g];
+      var groupWrap = el(doc, "div", "area-group");
+      groupWrap.setAttribute("data-area", group.id);
+
+      var subHeading = el(doc, "h3", "area-heading");
+      subHeading.appendChild(el(doc, "span", "area-heading-name", group.label));
+      subHeading.appendChild(el(doc, "span", "area-count", String(group.items.length)));
+      groupWrap.appendChild(subHeading);
+
+      var list = el(doc, "ul", "card-list");
+      for (var i = 0; i < group.items.length; i++) {
+        var li = el(doc, "li");
+        li.appendChild(buildItemCard(doc, group.items[i]));
+        list.appendChild(li);
+      }
+      groupWrap.appendChild(list);
+      section.appendChild(groupWrap);
     }
-    section.appendChild(list);
+
     return section;
   }
 
@@ -257,10 +395,76 @@
     }
   }
 
-  function renderTimeline(doc, data) {
+  function formatTotalsLine(landedCount, laneCounts) {
+    var landingWord = landedCount === 1 ? "landing" : "landings";
+    return (
+      "In main: " + landedCount + " " + landingWord +
+      "; on its way " + (laneCounts["on-its-way"] || 0) +
+      "; being built " + (laneCounts.building || 0) +
+      "; built " + (laneCounts.built || 0) +
+      "; to do " + (laneCounts["to-do"] || 0) +
+      "; waiting on you " + (laneCounts["waiting-on-owner"] || 0) +
+      "; follow-ups " + (laneCounts["follow-up"] || 0)
+    );
+  }
+
+  function computeAreaCounts(items) {
+    var counts = { all: items.length };
+    for (var i = 0; i < AREA_DEFS.length; i++) {
+      counts[AREA_DEFS[i].id] = 0;
+    }
+    counts.other = 0;
+    for (var j = 0; j < items.length; j++) {
+      var areaId = normalizeArea(items[j]);
+      counts[areaId] = (counts[areaId] || 0) + 1;
+    }
+    return counts;
+  }
+
+  function renderAreaButtons(doc, container, areaCounts, activeArea, onSelect) {
+    if (!container) return;
+    clearNode(container);
+
+    var buttonsSpec = [{ id: "all", label: "All", count: areaCounts.all }];
+    for (var i = 0; i < AREA_DEFS.length; i++) {
+      var def = AREA_DEFS[i];
+      buttonsSpec.push({ id: def.id, label: def.label, count: areaCounts[def.id] || 0 });
+    }
+    if (areaCounts.other > 0) {
+      buttonsSpec.push({ id: "other", label: AREA_LABELS.other, count: areaCounts.other });
+    }
+
+    for (var b = 0; b < buttonsSpec.length; b++) {
+      (function (spec) {
+        var classes = "area-btn";
+        if (spec.id === activeArea) classes += " is-active";
+        if (spec.id !== "all" && spec.count === 0) classes += " is-empty";
+
+        var btn = el(doc, "button", classes);
+        btn.setAttribute("type", "button");
+        btn.setAttribute("data-area-filter", spec.id);
+        btn.setAttribute("aria-pressed", spec.id === activeArea ? "true" : "false");
+        btn.appendChild(doc.createTextNode(spec.label));
+        btn.appendChild(el(doc, "span", "area-btn-count", String(spec.count)));
+        btn.addEventListener("click", function () {
+          onSelect(spec.id);
+        });
+        container.appendChild(btn);
+      })(buttonsSpec[b]);
+    }
+  }
+
+  function renderTimeline(doc, data, filterState) {
     if (!data || !Array.isArray(data.landed) || !Array.isArray(data.items)) {
       throw new Error("The timeline data file is missing expected lists.");
     }
+
+    var state = filterState || { area: "all", query: "" };
+    if (typeof state.area !== "string" || !state.area) state.area = "all";
+    if (typeof state.query !== "string") state.query = "";
+
+    var words = parseQueryWords(state.query);
+    var isFiltered = state.area !== "all" || words.length > 0;
 
     var projectName = typeof data.project === "string" && data.project.trim()
       ? data.project.trim()
@@ -278,47 +482,118 @@
       updatedEl.appendChild(el(doc, "strong", "", "Last updated: "));
       if (data.updated) {
         updatedEl.appendChild(
-          doc.createTextNode(formatUtc(data.updated) + " · " + formatLocal(data.updated))
+          doc.createTextNode(formatUtc(data.updated) + " \u00b7 " + formatLocal(data.updated))
         );
       } else {
         updatedEl.appendChild(doc.createTextNode("unknown"));
       }
     }
 
-    var byLane = {};
+    var allLaneCounts = {};
+    var visibleByLane = {};
     for (var l = 0; l < LANE_SECTIONS.length; l++) {
-      byLane[LANE_SECTIONS[l].lane] = [];
+      var laneKey = LANE_SECTIONS[l].lane;
+      allLaneCounts[laneKey] = 0;
+      visibleByLane[laneKey] = [];
     }
+
+    var totalVisibleItems = 0;
     for (var i = 0; i < data.items.length; i++) {
       var item = data.items[i];
-      if (item && Object.prototype.hasOwnProperty.call(byLane, item.lane)) {
-        byLane[item.lane].push(item);
+      if (!item || !Object.prototype.hasOwnProperty.call(visibleByLane, item.lane)) continue;
+      allLaneCounts[item.lane]++;
+      if (itemMatchesFilter(item, state.area, words)) {
+        visibleByLane[item.lane].push(item);
+        totalVisibleItems++;
       }
     }
 
-    var logEntries = Array.isArray(data.log) ? data.log : [];
+    var totalsEl = doc.getElementById("totals-line");
+    if (totalsEl) {
+      totalsEl.textContent = formatTotalsLine(data.landed.length, allLaneCounts);
+    }
 
-    var navCounts = [{ id: "in-main", title: "In Main", count: data.landed.length, isOwner: false }];
+    var logEntries = Array.isArray(data.log) ? data.log : [];
+    var visibleLandedCount = data.landed.filter(function (entry) {
+      return landedMatchesFilter(entry, state.area, words);
+    }).length;
+
+    var navCounts = [{ id: "in-main", title: "In Main", count: visibleLandedCount, isOwner: false }];
     for (var j = 0; j < LANE_SECTIONS.length; j++) {
       var spec = LANE_SECTIONS[j];
       navCounts.push({
         id: spec.id,
         title: spec.title,
-        count: byLane[spec.lane].length,
+        count: visibleByLane[spec.lane].length,
         isOwner: Boolean(spec.isOwner)
       });
     }
     navCounts.push({ id: "change-log", title: "Change log", count: logEntries.length, isOwner: false });
     renderJumpNav(doc, doc.getElementById("jump-nav"), navCounts);
 
+    var filterBar = doc.getElementById("filter-bar");
+    if (filterBar) {
+      filterBar.removeAttribute("hidden");
+    }
+
+    var areaCounts = computeAreaCounts(data.items);
+    renderAreaButtons(doc, doc.getElementById("area-filters"), areaCounts, state.area, function (nextArea) {
+      state.area = nextArea;
+      renderTimeline(doc, data, state);
+    });
+
+    var filterCtx = doc.__timelineFilterCtx || (doc.__timelineFilterCtx = {});
+    filterCtx.data = data;
+    filterCtx.state = state;
+
+    var searchInput = doc.getElementById("search-input");
+    if (searchInput && !searchInput.__timelineBound) {
+      searchInput.__timelineBound = true;
+      searchInput.addEventListener("input", function () {
+        filterCtx.state.query = searchInput.value || "";
+        renderTimeline(doc, filterCtx.data, filterCtx.state);
+      });
+    }
+
+    var clearBtn = doc.getElementById("clear-filters");
+    if (clearBtn) {
+      if (isFiltered) clearBtn.removeAttribute("hidden");
+      else clearBtn.setAttribute("hidden", "");
+
+      if (!clearBtn.__timelineBound) {
+        clearBtn.__timelineBound = true;
+        clearBtn.addEventListener("click", function () {
+          filterCtx.state.area = "all";
+          filterCtx.state.query = "";
+          if (searchInput) searchInput.value = "";
+          renderTimeline(doc, filterCtx.data, filterCtx.state);
+        });
+      }
+    }
+
+    var filterStatus = doc.getElementById("filter-status");
+    if (filterStatus) {
+      if (isFiltered) {
+        var filterDesc = [];
+        if (state.area !== "all") filterDesc.push("area: " + areaLabel(state.area));
+        if (words.length > 0) filterDesc.push("search: " + state.query.trim());
+        filterStatus.textContent =
+          "Showing " + totalVisibleItems + " of " + data.items.length + " items (" + filterDesc.join(", ") + ")";
+        filterStatus.removeAttribute("hidden");
+      } else {
+        filterStatus.textContent = "";
+        filterStatus.setAttribute("hidden", "");
+      }
+    }
+
     var container = doc.getElementById("timeline-root");
     if (!container) return;
     clearNode(container);
 
-    container.appendChild(buildInMainSection(doc, data.landed));
+    container.appendChild(buildInMainSection(doc, data.landed, state.area, words));
     for (var s = 0; s < LANE_SECTIONS.length; s++) {
       var laneSpec = LANE_SECTIONS[s];
-      container.appendChild(buildLaneSection(doc, laneSpec, byLane[laneSpec.lane]));
+      container.appendChild(buildLaneSection(doc, laneSpec, visibleByLane[laneSpec.lane]));
     }
     container.appendChild(buildChangeLogSection(doc, logEntries));
   }
@@ -328,8 +603,12 @@
     if (updatedEl) {
       updatedEl.textContent = "Last updated: unavailable";
     }
+    var totalsEl = doc.getElementById("totals-line");
+    if (totalsEl) totalsEl.textContent = "";
     var navEl = doc.getElementById("jump-nav");
     if (navEl) clearNode(navEl);
+    var filterBar = doc.getElementById("filter-bar");
+    if (filterBar) filterBar.setAttribute("hidden", "");
 
     var container = doc.getElementById("timeline-root");
     if (!container) return;
@@ -366,7 +645,7 @@
         return response.json();
       })
       .then(function (data) {
-        renderTimeline(document, data);
+        renderTimeline(document, data, { area: "all", query: "" });
       })
       .catch(function (err) {
         var msg = err && err.message ? err.message : "Network or format error";
@@ -376,8 +655,10 @@
 
   var api = {
     LANE_SECTIONS: LANE_SECTIONS,
+    AREA_DEFS: AREA_DEFS,
     formatUtc: formatUtc,
     formatLocal: formatLocal,
+    formatTotalsLine: formatTotalsLine,
     sortLandedNewestFirst: sortLandedNewestFirst,
     renderTimeline: renderTimeline,
     renderError: renderError,

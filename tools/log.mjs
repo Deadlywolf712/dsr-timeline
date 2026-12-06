@@ -9,12 +9,32 @@ const VALID_LANES = [
   "on-its-way",
   "built",
   "building",
+  "to-do",
   "waiting-on-owner",
   "follow-up"
 ];
 
+const VALID_AREAS = [
+  "rules",
+  "physics",
+  "effects",
+  "graphics-and-speed",
+  "netcode",
+  "sound",
+  "interface",
+  "lessons",
+  "bots",
+  "tools-and-tests",
+  "hosting",
+  "decisions"
+];
+
 const VALID_LANE_SET = new Set(VALID_LANES);
+const VALID_AREA_SET = new Set(VALID_AREAS);
+const IMPORT_ALLOWED_KEYS = new Set(["id", "lane", "title", "state", "why", "detail", "area", "since"]);
+
 const UTC_ISO_RE = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?Z$/;
+const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const SHA_RE = /^[0-9a-fA-F]{4,40}$/;
 const INT_RE = /^\d+$/;
 
@@ -32,6 +52,23 @@ function isPlainObject(value) {
 
 function isNonEmptyString(value) {
   return typeof value === "string" && value.trim().length > 0;
+}
+
+function isValidDate(value) {
+  if (typeof value !== "string") return false;
+  const match = DATE_RE.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const d = new Date(Date.UTC(year, month - 1, day));
+  if (Number.isNaN(d.getTime())) return false;
+  return (
+    d.getUTCFullYear() === year &&
+    d.getUTCMonth() + 1 === month &&
+    d.getUTCDate() === day
+  );
 }
 
 function isValidUtcIso(value) {
@@ -141,6 +178,16 @@ function validateTimelineData(data) {
       }
       if (typeof item.lane !== "string" || !VALID_LANE_SET.has(item.lane)) {
         errors.push(`${prefix}.lane '${item.lane}' is invalid (allowed: ${VALID_LANES.join(", ")}).`);
+      }
+      if (item.area !== undefined) {
+        if (typeof item.area !== "string" || !VALID_AREA_SET.has(item.area)) {
+          errors.push(`${prefix}.area '${item.area}' is invalid (allowed: ${VALID_AREAS.join(", ")}).`);
+        }
+      }
+      if (item.since !== undefined) {
+        if (!isValidDate(item.since)) {
+          errors.push(`${prefix}.since '${item.since}' must be a valid YYYY-MM-DD date.`);
+        }
       }
       if (!isNonEmptyString(item.title)) {
         errors.push(`${prefix}.title must be a non-empty string.`);
@@ -363,6 +410,130 @@ function commitAndMaybePush(commitMessage, noPush, previousRaw) {
   return { ok: false, exitCode: 2, pushed: false, reason: lastReason };
 }
 
+function applyItemUpsert(items, input) {
+  const existingIdx = items.findIndex((item) => item.id === input.id);
+  const prev = existingIdx === -1 ? null : items[existingIdx];
+
+  const nextItem = {
+    id: input.id,
+    lane: input.lane
+  };
+
+  if (input.area !== undefined) {
+    if (input.area !== "") nextItem.area = input.area;
+  } else if (prev && prev.area !== undefined) {
+    nextItem.area = prev.area;
+  }
+
+  if (input.since !== undefined) {
+    if (input.since !== "") nextItem.since = input.since;
+  } else if (prev && prev.since !== undefined) {
+    nextItem.since = prev.since;
+  }
+
+  nextItem.title = input.title;
+  nextItem.state = input.state;
+  nextItem.why = input.why;
+  nextItem.detail = input.detail !== undefined ? input.detail : (prev ? prev.detail : "");
+
+  if (existingIdx === -1) {
+    items.push(nextItem);
+    return { action: "added", prevLane: null, item: nextItem };
+  }
+  const prevLane = prev.lane;
+  items[existingIdx] = nextItem;
+  return {
+    action: prevLane !== nextItem.lane ? "moved" : "updated",
+    prevLane,
+    item: nextItem
+  };
+}
+
+function validateImportPayload(rawParsed) {
+  let entries;
+  let customNote = null;
+
+  if (Array.isArray(rawParsed)) {
+    entries = rawParsed;
+  } else if (isPlainObject(rawParsed) && Array.isArray(rawParsed.items)) {
+    entries = rawParsed.items;
+    if (rawParsed.note !== undefined) {
+      if (!isNonEmptyString(rawParsed.note)) {
+        return { ok: false, errors: ["Top-level 'note' must be a non-empty string when present."] };
+      }
+      customNote = singleLine(rawParsed.note);
+    }
+  } else {
+    return { ok: false, errors: ["Import JSON must be an array of items or an object with an 'items' array."] };
+  }
+
+  if (entries.length === 0) {
+    return { ok: false, errors: ["Import file contains no items."] };
+  }
+
+  const errors = [];
+  const seenIds = new Set();
+
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    const idLabel = isPlainObject(entry) && isNonEmptyString(entry.id) ? ` (id='${entry.id}')` : "";
+    const prefix = `entry[${i}]${idLabel}`;
+
+    if (!isPlainObject(entry)) {
+      errors.push(`${prefix} must be an object.`);
+      continue;
+    }
+
+    for (const key of Object.keys(entry)) {
+      if (!IMPORT_ALLOWED_KEYS.has(key)) {
+        errors.push(`${prefix} has unknown field '${key}'.`);
+      }
+    }
+
+    if (!isNonEmptyString(entry.id)) {
+      errors.push(`${prefix}.id must be a non-empty string.`);
+    } else if (seenIds.has(entry.id)) {
+      errors.push(`${prefix} duplicates id '${entry.id}' earlier in the import file.`);
+    } else {
+      seenIds.add(entry.id);
+    }
+
+    if (typeof entry.lane !== "string" || !VALID_LANE_SET.has(entry.lane)) {
+      errors.push(`${prefix}.lane '${entry.lane}' is invalid (allowed: ${VALID_LANES.join(", ")}).`);
+    }
+
+    if (entry.area !== undefined && entry.area !== "") {
+      if (typeof entry.area !== "string" || !VALID_AREA_SET.has(entry.area)) {
+        errors.push(`${prefix}.area '${entry.area}' is invalid (allowed: ${VALID_AREAS.join(", ")}).`);
+      }
+    }
+
+    if (entry.since !== undefined && entry.since !== "") {
+      if (!isValidDate(entry.since)) {
+        errors.push(`${prefix}.since '${entry.since}' must be a valid YYYY-MM-DD date.`);
+      }
+    }
+
+    if (!isNonEmptyString(entry.title)) {
+      errors.push(`${prefix}.title must be a non-empty string.`);
+    }
+    if (!isNonEmptyString(entry.state)) {
+      errors.push(`${prefix}.state must be a non-empty string.`);
+    }
+    if (!isNonEmptyString(entry.why)) {
+      errors.push(`${prefix}.why must be a non-empty string.`);
+    }
+    if (entry.detail !== undefined && typeof entry.detail !== "string") {
+      errors.push(`${prefix}.detail must be a string when present.`);
+    }
+  }
+
+  if (errors.length > 0) {
+    return { ok: false, errors };
+  }
+  return { ok: true, entries, customNote };
+}
+
 function parseFlags(argv, spec) {
   const values = {};
   const multi = {};
@@ -442,10 +613,12 @@ function formatUsage() {
     "Usage: node tools/log.mjs <command> [options] [--no-push]",
     "Commands:",
     "  landed --at <UTC ISO> --from <sha> --to <sha> --commits <n> --title <text> --detail <text> --proof <text> [--remove-item <id>]",
-    "  set-item --id <id> --lane <on-its-way|built|building|waiting-on-owner|follow-up> --title <text> --state <text> --why <text> [--detail <text>]",
+    "  set-item --id <id> --lane <on-its-way|built|building|to-do|waiting-on-owner|follow-up> --title <text> --state <text> --why <text> [--detail <text>] [--area <area>] [--since <YYYY-MM-DD>]",
+    "  import --file <json>",
     "  remove-item --id <id> --reason <text>",
     "  note --text <text>",
-    "  check"
+    "  check",
+    `Areas: ${VALID_AREAS.join(", ")}`
   ].join("\n");
 }
 
@@ -543,44 +716,30 @@ function handleCommand(argv) {
   if (command === "set-item") {
     const { values, noPush } = parseFlags(rest, {
       required: ["id", "lane", "title", "state", "why"],
-      optional: ["detail"]
+      optional: ["detail", "area", "since"]
     });
 
     if (!VALID_LANE_SET.has(values.lane)) {
       throw new Error(`Unknown --lane '${values.lane}'. Allowed: ${VALID_LANES.join(", ")}.`);
     }
+    if (values.area !== undefined && values.area !== "" && !VALID_AREA_SET.has(values.area)) {
+      throw new Error(`Unknown --area '${values.area}'. Allowed: ${VALID_AREAS.join(", ")}.`);
+    }
+    if (values.since !== undefined && values.since !== "" && !isValidDate(values.since)) {
+      throw new Error(`Invalid --since date '${values.since}'. Expected YYYY-MM-DD.`);
+    }
 
     const { raw: previousRaw, data } = readTimelineFile(DATA_PATH);
     const nextData = structuredClone(data);
-    const existingIdx = nextData.items.findIndex((item) => item.id === values.id);
+    const result = applyItemUpsert(nextData.items, values);
 
     let logLine;
-    if (existingIdx === -1) {
-      nextData.items.push({
-        id: values.id,
-        lane: values.lane,
-        title: values.title,
-        state: values.state,
-        why: values.why,
-        detail: values.detail !== undefined ? values.detail : ""
-      });
+    if (result.action === "added") {
       logLine = `Added item ${values.id} (${values.lane}): ${singleLine(values.title)}`;
+    } else if (result.action === "moved") {
+      logLine = `Moved item ${values.id} (${result.prevLane} -> ${values.lane}): ${singleLine(values.title)}`;
     } else {
-      const prev = nextData.items[existingIdx];
-      const prevLane = prev.lane;
-      nextData.items[existingIdx] = {
-        id: values.id,
-        lane: values.lane,
-        title: values.title,
-        state: values.state,
-        why: values.why,
-        detail: values.detail !== undefined ? values.detail : prev.detail
-      };
-      if (prevLane !== values.lane) {
-        logLine = `Moved item ${values.id} (${prevLane} -> ${values.lane}): ${singleLine(values.title)}`;
-      } else {
-        logLine = `Updated item ${values.id} (${values.lane}): ${singleLine(values.title)}`;
-      }
+      logLine = `Updated item ${values.id} (${values.lane}): ${singleLine(values.title)}`;
     }
 
     const now = nowUtcIso();
@@ -590,6 +749,81 @@ function handleCommand(argv) {
     const errors = validateTimelineData(nextData);
     if (errors.length > 0) {
       throw new Error(`Refused change: ${errors.join(" ; ")}`);
+    }
+
+    writeJsonAtomic(DATA_PATH, nextData);
+    const gitRes = commitAndMaybePush(logLine, noPush, previousRaw);
+    if (!gitRes.ok) {
+      if (gitRes.exitCode === 2) {
+        console.error(`COMMITTED LOCALLY (push failed, retry on next run): ${logLine} — ${gitRes.reason} | ${pageUrl}`);
+      } else {
+        console.error(`ERROR: ${gitRes.reason} | ${pageUrl}`);
+      }
+      return gitRes.exitCode;
+    }
+
+    const syncLabel = noPush ? "committed locally (--no-push)" : "committed and pushed";
+    console.log(`OK (${syncLabel}): ${logLine} | ${pageUrl}`);
+    return 0;
+  }
+
+  if (command === "import") {
+    const { values, noPush } = parseFlags(rest, {
+      required: ["file"]
+    });
+
+    const importPath = path.resolve(process.cwd(), values.file);
+    let importRaw;
+    try {
+      importRaw = fs.readFileSync(importPath, "utf8");
+    } catch (err) {
+      throw new Error(`Could not read import file '${path.basename(importPath)}': ${err.message}`);
+    }
+
+    let importParsed;
+    try {
+      importParsed = JSON.parse(importRaw);
+    } catch (err) {
+      throw new Error(`Invalid JSON in import file '${path.basename(importPath)}': ${err.message}`);
+    }
+
+    const checked = validateImportPayload(importParsed);
+    if (!checked.ok) {
+      const preview = checked.errors.slice(0, 8).join(" ; ");
+      const more = checked.errors.length > 8 ? ` (+${checked.errors.length - 8} more)` : "";
+      throw new Error(`Refused import '${path.basename(importPath)}': ${preview}${more}`);
+    }
+
+    const { raw: previousRaw, data } = readTimelineFile(DATA_PATH);
+    const nextData = structuredClone(data);
+
+    let added = 0;
+    let updated = 0;
+    let moved = 0;
+    for (const entry of checked.entries) {
+      const res = applyItemUpsert(nextData.items, entry);
+      if (res.action === "added") added++;
+      else if (res.action === "moved") moved++;
+      else updated++;
+    }
+
+    const now = nowUtcIso();
+    const parts = [];
+    if (added > 0) parts.push(`${added} added`);
+    if (updated > 0) parts.push(`${updated} updated`);
+    if (moved > 0) parts.push(`${moved} moved`);
+    const countsText = parts.join(", ") || "0 changes";
+    const fileLabel = path.basename(importPath);
+    const logLine = checked.customNote
+      ? `Imported ${checked.entries.length} items from ${fileLabel} (${countsText}): ${checked.customNote}`
+      : `Imported ${checked.entries.length} items from ${fileLabel} (${countsText})`;
+
+    nextData.updated = now;
+    nextData.log.push({ at: now, what: logLine });
+
+    const errors = validateTimelineData(nextData);
+    if (errors.length > 0) {
+      throw new Error(`Refused import: ${errors.join(" ; ")}`);
     }
 
     writeJsonAtomic(DATA_PATH, nextData);
