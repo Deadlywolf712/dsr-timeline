@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T04:12:50Z",
+  "updated": "2026-12-06T04:12:54Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -56,8 +56,8 @@
       "area": "physics",
       "since": "2026-12-05",
       "title": "Physics solver, rules batch 2 and the guest chat fix (one landing)",
-      "state": "Four-engine capture passed (16 of 16), whole test suite running, and three scene-dependent test failures have rulings to restate or re-pin.",
-      "why": "Waits for the remaining quiet test chunks and the restated test commits, then lands by script.",
+      "state": "Four-engine capture passed. The whole test suite found tests that depend on one fixed fight, which the new physics plays differently: sound, bot lead, asteroid spin (ruled; test changes in progress), and four more cases being ruled. The owner accepted the solver's cost.",
+      "why": "Each such test needs a ruling and a restated test before the landing script accepts it. Not finished on 2026-12-06; the steps left are written down.",
       "detail": "Combines the collision solver refinements (6,784 of 6,820 recorded original collisions exact; 5 to 7 % extra simulation time accepted by the owner), Chain Lightning line-of-sight blocking by raised drills [SH-32], other players' Chain Lightning arcs online [A4, NET-09], the lessons' cut story line including Capture06 [LS-13 to LS-21], and split-screen guest chat limits across reloads."
     },
     {
@@ -2257,6 +2257,10 @@
     {
       "at": "2026-12-06T04:12:50Z",
       "what": "Moved item trace-36-scenes (building -> follow-up): The 36 recorded collision scenes not yet exact: traced"
+    },
+    {
+      "at": "2026-12-06T04:12:54Z",
+      "what": "Updated item combined-solver-rules2-chat (on-its-way): Physics solver, rules batch 2 and the guest chat fix (one landing)"
     }
   ]
 }
