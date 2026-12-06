@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T16:51:26Z",
+  "updated": "2026-12-06T16:51:27Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2187,6 +2187,15 @@
       "state": "Being switched on 2026-12-06: a comparison run is checking that the second server gives the same result on every test file; then landing checks split across both servers by themselves.",
       "why": "While a measurement runs, a landing check has only two lanes on the main test server and takes about an hour.",
       "detail": ""
+    },
+    {
+      "id": "net-glide-first-picture",
+      "lane": "follow-up",
+      "area": "netcode",
+      "title": "A correction's glide starts one picture later than in the original",
+      "state": "Found 2026-12-06 by the glide ruling: the original already shows a sixth of a correction in its first picture and tests the 75-unit snap before that step; ours starts one update (1/60 s) later and glides a few very large stacked corrections the original snaps. Its own small test and fix come right after the tumble build.",
+      "why": "A 1/60 s difference in how online corrections look; nobody is likely to see it, but it is a difference from the original.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2729,6 +2738,10 @@
     {
       "at": "2026-12-06T16:51:26Z",
       "what": "Moved item net-ease-tumble (to-do -> building): Smoothly glide rock and crate tumble rotations after online corrections [NET-32]"
+    },
+    {
+      "at": "2026-12-06T16:51:27Z",
+      "what": "Added item net-glide-first-picture (follow-up): A correction's glide starts one picture later than in the original"
     }
   ]
 }
