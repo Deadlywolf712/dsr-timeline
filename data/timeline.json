@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T08:18:23Z",
+  "updated": "2026-12-06T08:33:35Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -65,6 +65,15 @@
       "title": "Game tip chime as in the original; your decisions written into the documents",
       "detail": "When two of the tip's conditions change at once the chime plays twice, as in Dead Star. Your five audit choices and your answers of 6 December are now in the project's documents.",
       "proof": "Whole suite and proofs: 20261206-062634-page-batch6-b3df-short-108e; playable match 20261206-071301-playable-cb17-4649 passed."
+    },
+    {
+      "at": "2026-12-06T08:33:35Z",
+      "from": "cb178757d",
+      "to": "d8ec1670b",
+      "commits": 19,
+      "title": "Lesson sounds as in the original",
+      "detail": "The training lessons now play their sounds as Dead Star does: the crystals, the barrier walls, the start outpost's mines, the helper ship and its ping. All four browsers agree on the simulation reference made again for this batch, and a playable match was checked.",
+      "proof": "Whole suite and proofs: 20261206-062530-rules-batch-3-suite-d9af, 20261206-075112-rules-batch-3-delta-xengine-596d, 20261206-075634-rules-batch-3-delta-px7-dcaa, 20261206-074305-rules-batch-3-delta-57a7, 20261206-074309-rules-batch-3-delta-quiet-9355; playable match 20261206-080704-playable-d8ec-9cc8 passed."
     }
   ],
   "items": [
@@ -87,16 +96,6 @@
       "state": "Built and reviewed mergeable; server page measurement is queued.",
       "why": "Waits for its measurement, a re-merge onto today's code, and minor test cleanups before riding the next page batch.",
       "detail": "Draws the first DESTROYED BY banner and HUD parts behind the loading screen so Chrome does not build 5 to 8 drawing programs in the middle of a fight. Adds about 0.2 s of loading."
-    },
-    {
-      "id": "lesson-sounds",
-      "lane": "on-its-way",
-      "area": "lessons",
-      "since": "2026-12-05",
-      "title": "Lesson sounds: crystals, barriers, mines, the helper ship and its ping",
-      "state": "Whole suite finished 2026-12-06: 21,471 tests passed; the 6 that failed are explained (4 cured by the new four-browser recording, 1 older test updated to the new sound rule, 1 already red on main). One last one-minute run, then the playable check, then main.",
-      "why": "In a lesson you hear everything the original's single-player tutorial played. Online play is unchanged.",
-      "detail": "Restores crystal-break sounds and flashes, Piloting sector-2 barrier wall sounds, healer raider engine and repair-beam sounds in the Conquest lesson, and start-outpost mines blowing up when the outpost leaves level 1."
     },
     {
       "id": "defences-memory",
@@ -2501,6 +2500,10 @@
     {
       "at": "2026-12-06T08:18:23Z",
       "what": "Added item test-panel-banners-flaky (follow-up): A banner memory test fails about 1 time in 55"
+    },
+    {
+      "at": "2026-12-06T08:33:35Z",
+      "what": "Landed cb178757d..d8ec1670b (19 commits): Lesson sounds as in the original [removed lesson-sounds]"
     }
   ]
 }
