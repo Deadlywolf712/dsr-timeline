@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T17:51:51Z",
+  "updated": "2026-12-06T17:54:13Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -1150,7 +1150,7 @@
       "area": "rules",
       "since": "2026-11-28",
       "title": "Shield disable timing and outer leech healing after a lethal hit [F04, SH-27, SH-28]",
-      "state": "Tests are being written since 2026-12-06 16:15 UTC (shield timing on all 15 ships; leech healing on a lethal hit); then a builder and the next rules batch.",
+      "state": "Tests written from the original's code (2026-12-06): on 14 of the 15 ships an EMP drops the shields 1/60 s too early (the next hit lands on armor where the original still has shields); a Trader or Consul that kills a pilot whose own leech is running gets no heal for that kill. A builder is on both since 17:54 UTC; then a review and the next rules batch.",
       "why": "Fixes 1/60 s shield disable/return timing across all 15 hulls and keeps an outer Leech Beam or Leech Field healing its owner and hitting remaining targets on a lethal callback.",
       "detail": "11-28 rules audit fix #4 (covers findings 32, B17, B29)."
     },
@@ -2841,6 +2841,10 @@
     {
       "at": "2026-12-06T17:51:51Z",
       "what": "Updated item net-ease-tumble (building): Smoothly glide rock and crate tumble rotations after online corrections [NET-32]"
+    },
+    {
+      "at": "2026-12-06T17:54:13Z",
+      "what": "Updated item triage-f04 (building): Shield disable timing and outer leech healing after a lethal hit [F04, SH-27, SH-28]"
     }
   ]
 }
