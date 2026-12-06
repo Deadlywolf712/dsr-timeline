@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T17:51:50Z",
+  "updated": "2026-12-06T17:51:51Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -730,7 +730,7 @@
       "area": "netcode",
       "since": "2026-12-03",
       "title": "Smoothly glide rock and crate tumble rotations after online corrections [NET-32]",
-      "state": "The glide law is ruled (the original's own rate, the same at every screen rate). Its tests are being rewritten to that rule since 16:51 UTC; the build starts when the alt-tab fix has landed (same files). After it: per-object tuning of the snap distance and glide time by measurement.",
+      "state": "The glide rule is ruled and its tests are written (2026-12-06). The same builder that did the alt-tab fix and the snapshot code is building it since 17:51 UTC, stacked on that work. After it: per-object tuning of the snap distance and glide time by measurement.",
       "why": "Position and heading now glide smoothly, but a rock or crate's 3D tumble rotation still snaps on an online correction.",
       "detail": ""
     },
@@ -2837,6 +2837,10 @@
     {
       "at": "2026-12-06T17:51:50Z",
       "what": "Moved item net-state-pack-alloc (building -> built): Remove throwaway number allocations in the snapshot codec"
+    },
+    {
+      "at": "2026-12-06T17:51:51Z",
+      "what": "Updated item net-ease-tumble (building): Smoothly glide rock and crate tumble rotations after online corrections [NET-32]"
     }
   ]
 }
