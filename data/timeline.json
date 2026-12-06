@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T08:18:19Z",
+  "updated": "2026-12-06T08:18:23Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -2206,6 +2206,15 @@
       "state": "Done 2026-12-06: the second copy of every take is on the F drive and checked file by file (16,467 files, 7.1 GB, none failed). The health check says OK: 3,689 takes, none lost, none unregistered. Still owed: a copy on a different physical drive, once C has been cleaned.",
       "why": "A copy on the same drive protects against deleting or overwriting, not against the drive failing.",
       "detail": ""
+    },
+    {
+      "id": "test-panel-banners-flaky",
+      "lane": "follow-up",
+      "area": "tools-and-tests",
+      "title": "A banner memory test fails about 1 time in 55",
+      "state": "Found 2026-12-06 while comparing the two test servers. Not started.",
+      "why": "A test that fails at random hides real failures and costs re-runs.",
+      "detail": ""
     }
   ],
   "log": [
@@ -2488,6 +2497,10 @@
     {
       "at": "2026-12-06T08:18:19Z",
       "what": "Removed item tools-second-server-load (Second test server carries real load): Done 2026-12-06 08:16 UTC: test runs go to whichever server is free sooner, and the second server takes a share of each suite. Measured: it is 2.6 times slower, so it saves about 5 minutes of a 90-minute suite; its main use is taking the small runs (about 2 hours of them so far) out of the main server's queue. The live game's files and settings were not touched."
+    },
+    {
+      "at": "2026-12-06T08:18:23Z",
+      "what": "Added item test-panel-banners-flaky (follow-up): A banner memory test fails about 1 time in 55"
     }
   ]
 }
