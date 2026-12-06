@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-06T20:30:52Z",
+  "updated": "2026-12-06T20:30:53Z",
   "landed": [
     {
       "at": "2026-12-05T21:35:00Z",
@@ -489,7 +489,7 @@
       "area": "netcode",
       "since": "2026-11-25",
       "title": "Remove throwaway number allocations in the snapshot codec",
-      "state": "Reviewed safe to merge 2026-12-06 (every network message identical before and after). Being assembled into a page batch since 19:00 UTC with the alt-tab fix and the glide.",
+      "state": "Reviewed safe to merge 2026-12-06. Its page batch waits for one memory fix in the glide code it lands with (being fixed since 20:30 UTC), then a short re-check, a playable match and main.",
       "why": "Part of the zero-garbage assignment to cut browser memory-cleanup pauses during online play.",
       "detail": "Needs a read against today's snapshot codec and a review before landing."
     },
@@ -2969,6 +2969,10 @@
     {
       "at": "2026-12-06T20:30:52Z",
       "what": "Updated item net-tab-return-hitch-r2 (on-its-way): Prevent hitch when returning to a hidden browser tab (round 2)"
+    },
+    {
+      "at": "2026-12-06T20:30:53Z",
+      "what": "Updated item net-state-pack-alloc (on-its-way): Remove throwaway number allocations in the snapshot codec"
     }
   ]
 }
