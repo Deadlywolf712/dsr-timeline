@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T22:37:19Z",
+  "updated": "2026-12-07T22:37:38Z",
   "now": {
     "at": "2026-12-07T22:37:19Z",
     "text": "22:37 UTC: main = LANDING 21 (three landings today; landing 19 is what is live). Reviewed and ready for tomorrow's landings: five visible page fixes, the Rust gateway tuning, the tighter network packing, the push fix for off-centre ships. In review: the Fame bars counting up. Being built: the next rules batch, the first bot fixes, and the sound rebuild (explosions and debris first). Your first page of new sounds is published for your picks (seven kinds, 29 takes). Bots on a slow connection: your pick was reviewed by Mythos 5.2 at max and by a second model; both say yes with changes (6 steps ahead, not 8, and one fault fixed first). The landing-speed tools are installed on the test servers. Claude usage is 94 % of the week; Claude work stops at the limit, about half past midnight UTC; the builder's jobs and the test servers keep running, and everything is written down for the next account."
@@ -2759,7 +2759,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Step one is built and reviewed (22:55 UTC, 7 December): the review passed it with nothing to fix. It read every way a page decodes an update and found the encoder and decoder always work from the same data or refuse; the packing does no arithmetic, so every browser gets the same result; nothing is allocated per row. Because it changes the network code, it gets the whole test run, so it lands with the batch that re-records fights, not the quick page batch; a page left open from before that release will be told to reload. Step two, the design for packing the physics bookkeeping: the reviewer agrees with the direction but says one of the builder's ideas must be done on the wire only, not in the simulation; I bring you the design before anything is locked.",
+      "state": "Step one is built and reviewed (review in at 22:33 UTC, 7 December; an earlier version of this entry gave a wrong time): the review passed it with nothing to fix. It read every way a page decodes an update and found the sender and receiver always work from the same data or refuse; the packing does no arithmetic, so every browser gets the same result; nothing is allocated per row. Because it changes the network code it gets the whole test run, so it lands with the batch that re-records fights; a page left open from before that release will be told to reload. Step two, the design for packing the physics bookkeeping a page could work out itself: the reviewer agrees with the direction but says one idea must be done on the wire only, not in the simulation; I bring you the design before anything is locked.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -5134,6 +5134,10 @@
     {
       "at": "2026-12-07T22:37:19Z",
       "what": "Now: 22:37 UTC: main = LANDING 21 (three landings today; landing 19 is what is live). Reviewed and ready for tomorrow's landings: five visible page fixes, the Rust gateway tuning, the tighter network packing, the push fix for off-centre ships. In review: the Fame bars counting up. Being built: the next rules batch, the first bot fixes, and the sound rebuild (explosions and debris first). Your first page of new sounds is published for your picks (seven kinds, 29 takes). Bots on a slow connection: your pick was reviewed by Mythos 5.2 at max and by a second model; both say yes with changes (6 steps ahead, not 8, and one fault fixed first). The landing-speed tools are installed on the test servers. Claude usage is 94 % of the week; Claude work stops at the limit, about half past midnight UTC; the builder's jobs and the test servers keep running, and everything is written down for the next account."
+    },
+    {
+      "at": "2026-12-07T22:37:38Z",
+      "what": "Updated item net-shrink-update-physics-columns (built): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
