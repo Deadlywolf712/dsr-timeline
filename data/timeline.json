@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T06:16:36Z",
+  "updated": "2026-12-07T06:20:33Z",
   "now": {
     "at": "2026-12-07T06:13:41Z",
     "text": "06:13 UTC: 16 landings in main. The live game is PAUSED on your word since 05:51 UTC while the Rust gateway's landing proof runs four parts at once; it comes back on the Rust gateway. Rust memory: first precise test says no leak. Warden sounds are on the Sound Ledger for your picks. Page batch 8: last miss named, design question written for the top review. Rules batch 6: seed pod built, crate fix building, tests in progress. This account's weekly usage is at 99 %: Claude helpers pause when it runs out; Gemini builders and test runs continue; everything is written down."
@@ -2478,10 +2478,10 @@
       "id": "sound-rust-dsp-engine",
       "lane": "follow-up",
       "area": "sound",
-      "size": "large",
-      "title": "Our own small sound engine in Rust (a DS Synth)",
-      "state": "Your idea of 7 December. Not a replacement for Surge XT, which already does general synth work. A purpose-built engine that takes an original's measured curves (loudness, pitch, brightness, where the hits fall) directly as input, renders variations in milliseconds from a seed, and adds the ingredients we miss (bubbly organic chirps, gritty metal hits). It would be a plugin beside your DS plugins in the sound studio, and the same code could later run inside the game for sound that varies live. Decision point: after the generator demo built on the sound studio and Surge XT shows where that approach is too slow or too weak; that evidence sets the scope.",
-      "why": "Hundreds of candidates per sound instead of eight, sounds made the same way in the studio and in the game, and no dependence on a general synth's hundreds of settings.",
+      "size": "medium",
+      "title": "A sound engine of our own in Rust, for the studio only (maybe)",
+      "state": "Narrowed by your word of 7 December: no live sound-making inside the game; the game keeps playing sound files, and we just make replacement sounds. What is left of this idea is studio-only and optional: a purpose-built engine that turns an original's measured curves into many candidates in milliseconds. It is considered only if the generator demo built on the sound studio and Surge XT turns out too slow or too weak.",
+      "why": "Faster candidates in the studio; nothing extra running on players' machines.",
       "detail": ""
     }
   ],
@@ -3737,6 +3737,10 @@
     {
       "at": "2026-12-07T06:16:36Z",
       "what": "Added item sound-rust-dsp-engine (follow-up): Our own small sound engine in Rust (a DS Synth)"
+    },
+    {
+      "at": "2026-12-07T06:20:33Z",
+      "what": "Updated item sound-rust-dsp-engine (follow-up): A sound engine of our own in Rust, for the studio only (maybe)"
     }
   ]
 }
