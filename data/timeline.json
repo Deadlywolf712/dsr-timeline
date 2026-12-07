@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T20:56:18Z",
+  "updated": "2026-12-07T20:56:19Z",
   "now": {
     "at": "2026-12-07T20:21:25Z",
     "text": "20:21 UTC: main = LANDING 20 since 20:19 UTC (quick batch 8a: the tools that shorten a landing's test run; no game code changed, so nothing a player sees is different and nothing was released). Landing 19 is what is live on the game. Next into main: quick batch 8b (the Rust gateway tuned past Go, and a steadier deploy check): its runs end about 20:45 UTC; one loss guard on the Rust gateway was red in a shared run and is being run alone to see whether it was chance; if green it goes to main about 21:00 and is released to the live game. Being built by the builder: the next rules batch and six visible page fixes. Tests being written: the lossless shrink of the network update, and the first bot fixes. Measuring: bots' controls ahead and faster easing (prediction follow-ups); the loading comparison starts by itself when the landings' runs are done. The Sound Kit is running its checkpoint bench. Waiting for your word: the 12 v 12 network update is 2 % over the size you accepted (fix on its way), and whether the Conquest results should count Fame up with sound. Claude usage is about 80 % of the week; Claude work stops at the limit, about 22:15 UTC; the builder's jobs and the test servers keep running."
@@ -2835,16 +2835,6 @@
       "detail": ""
     },
     {
-      "id": "decide-conquest-results-fame-count",
-      "lane": "waiting-on-owner",
-      "area": "decisions",
-      "size": "small",
-      "title": "Conquest results: should the Fame bars count up with sound, as in the original?",
-      "state": "Waiting for your word (19:52 UTC, 7 December). In the original the Conquest results screen counts each player's Fame up with a filling sound, a stop and a level-up chime. Ours shows the final Fame at once, silently, on the results look you picked (the Escape Run results already count with sound). Adding the count changes how that screen looks and moves, so it was held back from the page batch on the 6 December ruling that your picked look is not changed without you. Yes = build the count with its sounds on your look; no = keep it still and silent and record it as a deliberate difference.",
-      "why": "It is your picked screen; the original's behaviour and your pick disagree.",
-      "detail": ""
-    },
-    {
       "id": "sound-first-respawn-menu-chime",
       "lane": "to-do",
       "area": "sound",
@@ -5055,6 +5045,10 @@
     {
       "at": "2026-12-07T20:56:18Z",
       "what": "Removed item decide-update-size-ai-physics (Your network size bar was passed by 2 %: I let it through for now, your word decides): Answered by you on 7 December: forget the 2 % rule; compress what can realistically be compressed, by design."
+    },
+    {
+      "at": "2026-12-07T20:56:19Z",
+      "what": "Removed item decide-conquest-results-fame-count (Conquest results: should the Fame bars count up with sound, as in the original?): Answered by you on 7 December: the Fame bars should count up; account leveling comes later."
     }
   ]
 }
