@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T07:52:02Z",
+  "updated": "2026-12-07T07:52:04Z",
   "now": {
     "at": "2026-12-07T07:51:02Z",
     "text": "07:51 UTC: LANDED: the Rust network gateway is in main (landing 17, 07:49 UTC). The live game and site are being brought back now, first on Go, then switched to Rust after a green check. Rules batch 6: seed pod ready; crate, ore-transfer and drone fixes in review; upgrade timing being built. Physics: AI rock-bounce tests being written. Sound Kit tools in review; the SoundCraft 0.21 port is closed. Effects round 2 rendering. Branch sweep running."
@@ -1175,12 +1175,12 @@
     },
     {
       "id": "triage-f03",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-11-28",
       "size": "medium",
       "title": "Marksman mini-missile splits, crate single-blast guarantee, and duplicate script timers [F03, SH-12, SH-30, SH-31, MF-12, LS-12]",
-      "state": "The crate part is being built since 05:50 UTC, 7 December: its tests are written (8 cases where a crate set off twice blasts twice today, 70 damage instead of 35) and the builder is adding the guarantee that a crate blasts exactly once. Already in main: the Marksman mini-missiles' speed and reach. Still not started: where and when hit-born mini-missiles appear (needs a capture of the original), and duplicate script timers.",
+      "state": "The crate part is built and in its gate review since about 07:00 UTC, 7 December: a grenade thrown by an exploding cargo crate explodes exactly once, however it is set off (8 tests that failed before the fix, 17 guards). Lands with rules batch 6. The Marksman and duplicate-hit parts are not started.",
       "why": "A crate that blasts twice deals double damage; today it is single only by the order things happen in.",
       "detail": "11-28 rules audit fix #3 (covers findings 29, B22, B45)."
     },
@@ -3854,6 +3854,10 @@
     {
       "at": "2026-12-07T07:52:02Z",
       "what": "Moved item rules-seed-pod-height-and-hit (building -> built): Consul Seed Pod spawn height and hit-registration timing [SH-51, SH-15]"
+    },
+    {
+      "at": "2026-12-07T07:52:04Z",
+      "what": "Moved item triage-f03 (building -> built): Marksman mini-missile splits, crate single-blast guarantee, and duplicate script timers [F03, SH-12, SH-30, SH-31, MF-12, LS-12]"
     }
   ]
 }
