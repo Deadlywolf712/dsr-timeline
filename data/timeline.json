@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T13:48:15Z",
+  "updated": "2026-12-07T13:57:42Z",
   "now": {
     "at": "2026-12-07T13:23:31Z",
     "text": "13:23 UTC: main = landing 17, live on the Rust gateway. Rules batch 6: the one break is fixed (six lines) and the batch is being re-proved now (about 45 minutes: a reference re-recording on the PC plus the affected tests on the main test server); then it goes to main as landing 18 and is deployed. Batch 7 behind it: lesson script messages, sound hook order, AI ships bouncing off rocks, the live-match check tool, online input fixes (all reviewed). WebTransport on the site's real certificate is reviewed and gets a small second part so page loads pay nothing for it. Sound Kit: Phase 1 passed its last check; the benchmark set is building and the kit is being packaged as a skill. Physics: the original's push on off-centre hulls is recorded; the remaining hull types are being recorded. Effects rounds 2 and 3 and the Warden sounds wait for the owner's picks."
@@ -2771,6 +2771,16 @@
       "state": "Assembly started (7 December, 13:42 UTC) on top of rules batch 6: lesson script messages, sound hook order, AI ships bouncing off rocks, the live-match check tool and the online input fixes. Next: one short test run on the merge, then the recorded fights are re-recorded once (the AI rock-bounce fix moves them), then the whole test run once, then main. It waits for rules batch 6 to reach main first.",
       "why": "Five finished and reviewed pieces go to main together with one proof instead of five.",
       "detail": ""
+    },
+    {
+      "id": "tools-reference-capture-faster",
+      "lane": "to-do",
+      "area": "tools-and-tests",
+      "size": "small",
+      "title": "Make the four-engine reference recording faster",
+      "state": "To do after batch 7's recording is made: every landing that changes the game rules needs a 42-minute recording on your PC in four browser engines, one after another. Run the engines side by side (the recording checks results, not speed) and it should take about a quarter of that.",
+      "why": "It is the longest single step of every rules landing: batch 6 needed it twice, batch 7 needs it once.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4553,6 +4563,10 @@
     {
       "at": "2026-12-07T13:48:15Z",
       "what": "Moved item hosting-webtransport-real-certificate (built -> building): WebTransport for account-linked game servers (real certificates)"
+    },
+    {
+      "at": "2026-12-07T13:57:42Z",
+      "what": "Added item tools-reference-capture-faster (to-do): Make the four-engine reference recording faster"
     }
   ]
 }
