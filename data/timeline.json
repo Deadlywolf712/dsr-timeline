@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T14:50:08Z",
+  "updated": "2026-12-07T15:02:36Z",
   "now": {
     "at": "2026-12-07T14:33:23Z",
     "text": "14:33 UTC: main = landing 18 (rules batch 6, since 14:11 UTC). Its release is built and goes on the live game in the next minutes, then a smoke check and one whole live match. Batch 7 (six reviewed pieces: lesson script messages, sound hook order, AI ships bouncing off rocks, the live-match check tool, online input fixes, WebTransport on the site's real certificate) has its fights re-recorded; its whole test run starts at about 15:00 UTC and it should reach main at about 18:00 UTC. Running for your orders of this afternoon: the Sound Ledger is being made studio-built only (ElevenLabs takes to an archive, nothing deleted), the generator is being improved on a twelve-sound benchmark and taught to give ten clearly different choices per sound, and WebTransport tuning past Go has its tests being locked. Physics: tests for pushes on off-centre hulls are being locked. The cockpit loading comparison is running. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2354,7 +2354,7 @@
       "area": "graphics-and-speed",
       "size": "large",
       "title": "One skipped picture early in every match (the browser tidying memory)",
-      "state": "Measured 7 December, 12:00 UTC, and the result is mixed, so the fix is HELD out of the next batch until a fair comparison. What it does: the cockpit panels' text measuring is gone (30,148 measurements per load instead of about 870,000) and the loading's browser memory churn is halved. What it does not do: the tidy-up pause a few seconds into every match still comes and was not shorter on your busy PC; on the two traced pages its 'moving live objects' part was even longer (two pages, noisy timings). One possible cause sits in the fix itself (it forgets old widths at every roster change, which can leave half-empty memory pages). Next: a three-way comparison on the test server's quiet lane after rules batch 6's test run frees it: main, the fix, and the fix without that forgetting. Then I land the best of the three or drop it for the next source (the shader text building, about 40 % of the load's script memory). One answer from you is still open on the held page batch: land it with this pause counted separately (my advice), or keep it held.",
+      "state": "Measured on the test lane (7 December, 14:27 to 14:54 UTC, three builds side by side): the cockpit fix halves the loading's memory churn and loads about 0.8 s faster, but it makes the one pause early in play LONGER (57 to 59 ms against 39 to 40 on main), because its lighter load leaves more for the browser to tidy after play starts. Smooth play comes first, so that fix is parked, not landed. The next candidate started 15:02 UTC: the shader text the loading builds, about 40 % of everything the load allocates and exactly what that early pass tidies up. Its tests are being written; it lands only if the same lane run shows the pause no longer than today's.",
       "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
       "detail": ""
     },
@@ -4601,6 +4601,10 @@
     {
       "at": "2026-12-07T14:50:08Z",
       "what": "Updated item decide-deploy-live-game (built): Put the new main builds on the live game"
+    },
+    {
+      "at": "2026-12-07T15:02:36Z",
+      "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
     }
   ]
 }
