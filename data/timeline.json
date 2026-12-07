@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T22:27:21Z",
+  "updated": "2026-12-07T22:35:56Z",
   "now": {
     "at": "2026-12-07T22:07:12Z",
     "text": "22:07 UTC: main = LANDING 21 (three landings today: 19, 20, 21; landing 19 is what is live). The landing-speed tools are installed on both test servers. Ready for tomorrow's first batch, with one test run and one release: five visible page fixes (reviewed), the Rust gateway tuning (cleared: its red guard was a flaw in the test, not the gateway), and, when built and reviewed, the Fame bars counting up and tighter network packing. Being built by the builder now: the next rules batch, the first bot fixes, the network packing, the Fame count-up. Your pick tonight: bots' controls are sent ahead so bots look right on a slow connection; that measurement is being reviewed by Mythos 5.2 at max and, independently, by a second model before anything is built. Sounds: seven kinds passed a blind listener and a page of about ten choices each is being prepared; then every recipe is rebuilt with properly separated layers, starting with explosions. Measuring now: the loading comparison of the shader-text change. Claude usage is 91 % of the week; Claude work stops at the limit, some time after midnight UTC; the builder's jobs and the test servers keep running."
@@ -2759,7 +2759,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Step one is built and in review (22:12 UTC, 7 December): the three lossless packing changes pass all their tests, with the simulation fingerprint and the recorded fights unchanged. A 12 v 12 update in the test scene goes from 80,726 to 78,663 bytes over 108 updates. The review now checks that every way a page decodes an update gives exactly the same values as before, also while packets are lost and in every browser. Step two, the design you asked for (packing the physics bookkeeping a page could work out for itself, up to about a quarter of each update): the builder has written its opinion; I read it and bring it to you in plain words before anything is locked.",
+      "state": "Step one is built and reviewed (22:55 UTC, 7 December): the review passed it with nothing to fix. It read every way a page decodes an update and found the encoder and decoder always work from the same data or refuse; the packing does no arithmetic, so every browser gets the same result; nothing is allocated per row. Because it changes the network code, it gets the whole test run, so it lands with the batch that re-records fights, not the quick page batch; a page left open from before that release will be told to reload. Step two, the design for packing the physics bookkeeping: the reviewer agrees with the direction but says one of the builder's ideas must be done on the wire only, not in the simulation; I bring you the design before anything is locked.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -5122,6 +5122,10 @@
     {
       "at": "2026-12-07T22:27:21Z",
       "what": "Updated item fu-bot-inputs (building): Teammate bots' inputs are not sent to the page"
+    },
+    {
+      "at": "2026-12-07T22:35:56Z",
+      "what": "Updated item net-shrink-update-physics-columns (built): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
