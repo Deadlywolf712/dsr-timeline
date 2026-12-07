@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T03:16:06Z",
+  "updated": "2026-12-07T03:20:29Z",
   "now": {
     "at": "2026-12-07T03:16:06Z",
     "text": "03:16 UTC: 15 landings in main. Landing 16 (loading-warning fix) is in its playable check now; the live deploy follows. Page batch 8's last measurement just ended; its verdict and landing are next. Rust gateway: three of four fixes committed, the default switch in progress. Effects round 2 building. SoundCraft 0.21 port running."
@@ -2354,6 +2354,16 @@
       "state": "Started 2026-12-06: every page database reachable from the account in use is being saved to a folder on your Desktop, with a list of every such page and the steps for pages on other accounts.",
       "why": "Effects was fixed this way in the morning and sound was not; the same protection now covers every ledger, so an account change costs a republish and never your choices.",
       "detail": ""
+    },
+    {
+      "id": "hosting-rust-gateway-past-go",
+      "lane": "follow-up",
+      "area": "hosting",
+      "size": "medium",
+      "title": "Tune the Rust gateway past what Go could do, stability kept",
+      "state": "Starts when Rust is the default. Step 1 is a head-to-head measurement of Rust against Go on the test server: worst-case lateness of game updates, processor and memory per player, behaviour on lossy and stalling lines. Step 2 tunes only where that shows something to win, one change at a time, each pinned by a test with the rule never worse than Go on any row. Go stays as the fallback switch throughout.",
+      "why": "Your question of 7 December: use the fact that it is Rust to get more than Go could achieve while keeping it stable.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3392,6 +3402,10 @@
     {
       "at": "2026-12-07T03:16:06Z",
       "what": "Now: 03:16 UTC: 15 landings in main. Landing 16 (loading-warning fix) is in its playable check now; the live deploy follows. Page batch 8's last measurement just ended; its verdict and landing are next. Rust gateway: three of four fixes committed, the default switch in progress. Effects round 2 building. SoundCraft 0.21 port running."
+    },
+    {
+      "at": "2026-12-07T03:20:29Z",
+      "what": "Added item hosting-rust-gateway-past-go (follow-up): Tune the Rust gateway past what Go could do, stability kept"
     }
   ]
 }
