@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T20:19:52Z",
+  "updated": "2026-12-07T20:21:25Z",
   "now": {
     "at": "2026-12-07T19:58:57Z",
     "text": "19:58 UTC: main = LANDING 19 (batch 7), live and checked. LANDING 20 is being moved into main right now: quick batch 8a (the tools that shorten a landing's test run; no game code) passed its test run and is in its playable check. Next: quick batch 8b (the Rust gateway tuned past Go, and a steadier deploy check) is in its test run, expected in main about 21:00 UTC and then released to the live game. Being built by the builder now: the next rules batch (five differences from the original, read from the original one by one) and six visible page fixes. Tests being written: the lossless shrink of the network update back under your size bar, and the first bot fixes (bots that see too much, Razor bots that never fire, bots stuck on a barrier generator). Measured tonight: predicting other ships is clearly better than drawing them in the past (details on your Prediction Ledger); follow-up measurements for bots and easing are running. Waiting for your word: the 12 v 12 network update is 2 % over the size you accepted (fix on its way), and whether the Conquest results should count Fame up with sound. Claude usage is at 79 % of the week and rising about 9 % an hour: Claude work stops when it reaches the limit, about 22:15 UTC; the builder's jobs and the test servers keep running."
@@ -2716,11 +2716,11 @@
     },
     {
       "id": "tools-landing-proof-30-min",
-      "lane": "on-its-way",
+      "lane": "built",
       "area": "tools-and-tests",
       "size": "large",
       "title": "A landing's test run in about 30 minutes, not 3 hours",
-      "state": "On its way to main (18:49 UTC, 7 December): reviewed three times and ruled ready to merge; every proof run the reviewer asked for has passed, on both test servers. It is being assembled into a quick batch (tools, the deploy log, and the Rust gateway tuning if its verdict arrives in time) and gets one whole test run, which starts on the main test server at about 20:00 UTC after the loading comparison. Nothing is installed on the test servers until it is in main; the install steps and the way back are written down. Computed, not yet measured: a landing that moves fights takes about 100 minutes with the live game up and about 65 paused, against about 175 the old way. Measured: the four-engine recording takes 9 minutes side by side where it took 22.",
+      "state": "In main since 20:19 UTC, 7 December (landing 20); NOT yet installed on the test servers. The tools: the four-engine recording side by side (9 minutes where it took 22, measured), longest files first, the slow non-timing files off the one-at-a-time lane, a script that lists every old test pinning a changed file, and a stricter mover check. Next: the reviewer's final word, then the install on both test servers and your PC by the written steps (with the way back), small trial runs, and the proof runs on the second server. Computed, not yet measured: a landing that moves fights takes about 100 minutes with the live game up and about 65 paused, against about 175 the old way. Two lessons from tonight's landings are already in force without the install: a batch that changes no game code skips the slow quiet stage, and a finished batch's playable check goes ahead of the next batch's runs.",
       "why": "It is the longest step between a finished piece and main: two landings took most of today.",
       "detail": ""
     },
@@ -5029,6 +5029,10 @@
     {
       "at": "2026-12-07T20:19:52Z",
       "what": "Landed a43cb278d..9da395d16 (117 commits): Landing 20 (quick batch 8a): the tools that shorten a landing's test run [removed landing-batch-8a-quick]"
+    },
+    {
+      "at": "2026-12-07T20:21:25Z",
+      "what": "Moved item tools-landing-proof-30-min (on-its-way -> built): A landing's test run in about 30 minutes, not 3 hours"
     }
   ]
 }
