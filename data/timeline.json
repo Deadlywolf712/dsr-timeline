@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T20:35:29Z",
+  "updated": "2026-12-07T20:37:27Z",
   "now": {
     "at": "2026-12-07T20:21:25Z",
     "text": "20:21 UTC: main = LANDING 20 since 20:19 UTC (quick batch 8a: the tools that shorten a landing's test run; no game code changed, so nothing a player sees is different and nothing was released). Landing 19 is what is live on the game. Next into main: quick batch 8b (the Rust gateway tuned past Go, and a steadier deploy check): its runs end about 20:45 UTC; one loss guard on the Rust gateway was red in a shared run and is being run alone to see whether it was chance; if green it goes to main about 21:00 and is released to the live game. Being built by the builder: the next rules batch and six visible page fixes. Tests being written: the lossless shrink of the network update, and the first bot fixes. Measuring: bots' controls ahead and faster easing (prediction follow-ups); the loading comparison starts by itself when the landings' runs are done. The Sound Kit is running its checkpoint bench. Waiting for your word: the 12 v 12 network update is 2 % over the size you accepted (fix on its way), and whether the Conquest results should count Fame up with sound. Claude usage is about 80 % of the week; Claude work stops at the limit, about 22:15 UTC; the builder's jobs and the test servers keep running."
@@ -2740,7 +2740,7 @@
       "area": "bots",
       "size": "medium",
       "title": "Four plain bot bugs",
-      "state": "Design check done, tests being written (18:58 UTC, 7 December). What the builder measured on main: the healer bug is already fixed (the bots document was out of date). A new one it found instead: Razor bots never fire their main weapon at all. The sight problem is real and general: about one in ten mines a bot steers around, and one in six of its attack picks in one match, were things its team could not see; the fix is one shared rule that a bot may only act on what a player on its team could see. Bots stuck shooting a barrier generator they cannot break happens on at least four ships. These three go into the first build. Bots pushing against scenery is about 3 % of a match, not 5 to 8 (the old count included turns and crowds), with loose asteroids a main cause: that is a second build, because it touches the steering loop and needs tuning.",
+      "state": "Tests locked, build started (20:37 UTC, 7 December). The first build fixes three things: bots act only on what a player on their team could see (their sensors, the radar's short memory, and anything uncloaked on their own screen: so a bot sees neither more nor less than its human would); Razor bots fire their main weapon (today they fire none); and a bot gives up on a barrier generator it cannot break. The healer bug turned out to be fixed already. The test writer measured that a careless version of the sight rule would cost memory every update, so the tests cap that. Bots pushing against scenery is the second build. Both ride with the next batch that re-records fights.",
       "why": "They are visible in every match with bots.",
       "detail": ""
     },
@@ -5041,6 +5041,10 @@
     {
       "at": "2026-12-07T20:35:29Z",
       "what": "Updated item sound-kit-project (building): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-07T20:37:27Z",
+      "what": "Updated item bots-four-plain-bugs (building): Four plain bot bugs"
     }
   ]
 }
