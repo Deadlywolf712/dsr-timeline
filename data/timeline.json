@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T07:47:46Z",
+  "updated": "2026-12-07T07:47:47Z",
   "now": {
     "at": "2026-12-07T07:42:04Z",
     "text": "07:42 UTC: The Rust gateway passed its whole landing proof (2,323 checks) and is one playable match away from main; then the live game and site come back on it. 16 landings in main. Rules batch 6: seed pod ready, crate, ore-transfer and drone fixes in review, upgrade timing being built. Rust memory: no leak. Sound studio's 0.21 port reviewed: sound. Sound Kit tools in review. Effects round 2 rendering. Branch sweep running."
@@ -1061,8 +1061,8 @@
       "since": "2026-12-04",
       "size": "large",
       "title": "AI ships bounce and spin off rocks as in the original [PHY-44]",
-      "state": "Started 06:50 UTC, 7 December: the plan and the 400 recorded scenes are being read; then either the tests are written or the open design questions come back for a ruling.",
-      "why": "Escorts, pirates and Hunters currently spin up to 0.4 rad/s off the original across 400 recorded scenes.",
+      "state": "Ruled at 07:50 UTC, 7 December: tests are being written for the three AI scout hulls (and the raiders if the tests allow): each must bounce exactly like a player's ship with the same body, over 770 recorded scenes. AI frigates wait for a read of how the original turns them; the 13 never-recorded AI hulls still get their own recording later.",
+      "why": "Escorts, pirates and Hunters still run an older physics path and can spin up to 0.4 rad/s off the original after a rock.",
       "detail": ""
     },
     {
@@ -3825,6 +3825,10 @@
     {
       "at": "2026-12-07T07:47:46Z",
       "what": "Updated item rules-upgrade-timing-in-think (building): Apply bought ship upgrades in the ship's own think after physics [SH-26]"
+    },
+    {
+      "at": "2026-12-07T07:47:47Z",
+      "what": "Updated item physics-ai-ship-rock-bounce (building): AI ships bounce and spin off rocks as in the original [PHY-44]"
     }
   ]
 }
