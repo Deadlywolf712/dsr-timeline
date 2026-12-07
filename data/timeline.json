@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T03:47:46Z",
+  "updated": "2026-12-07T03:56:56Z",
   "now": {
     "at": "2026-12-07T03:47:46Z",
     "text": "03:47 UTC: 16 landings in main (newest: the loading-warning fix, 03:42 UTC). The live deploy is running: new release, its check, then the live game goes on. Page batch 8 is held by your word and its two small misses are being fixed. Rust gateway: built, in its top review; Rust-against-Go measurement running. Effects round 2 building. SoundCraft 0.21 port running."
@@ -566,7 +566,7 @@
       "since": "2026-12-05",
       "size": "large",
       "title": "Rust network gateway (WebTransport) becomes the default",
-      "state": "Built: all 15 pinned tests pass and the proof run on the test server passed (83 Rust tests, 10 test files). On slow and stalling lines Rust now delays game updates less than Go did (for example 375 ms against 507 ms worst case on a 1 Mbit/s line). The switch that makes Rust the default, with Go as the fallback, is in. The top-gate review (third pass) started at 03:35 UTC. After it: landing with the whole suite, one hosted smoke match, then main and the live game.",
+      "state": "The top review (third pass) says it is ready to be the default: the three faults of the last review are fixed in the program itself, and memory levels off (not a leak). Before it lands: one old memory test is being replaced by the better one, three small safety checks are being added (so nobody can believe Rust is live while Go runs), and the docs. The merge with today's main is being prepared. Then the whole-suite proof with both gateways and both browsers, a playable match, main, and the switch on the live game (its own small step: settings written again, one restart).",
       "why": "Your word of 7 December: Rust WebTransport is to be the default, Go kept as the fallback.",
       "detail": ""
     },
@@ -3489,6 +3489,10 @@
     {
       "at": "2026-12-07T03:47:46Z",
       "what": "Now: 03:47 UTC: 16 landings in main (newest: the loading-warning fix, 03:42 UTC). The live deploy is running: new release, its check, then the live game goes on. Page batch 8 is held by your word and its two small misses are being fixed. Rust gateway: built, in its top review; Rust-against-Go measurement running. Effects round 2 building. SoundCraft 0.21 port running."
+    },
+    {
+      "at": "2026-12-07T03:56:56Z",
+      "what": "Updated item hosting-rust-gateway (built): Rust network gateway (WebTransport) becomes the default"
     }
   ]
 }
