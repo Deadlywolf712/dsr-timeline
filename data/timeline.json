@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T11:10:46Z",
+  "updated": "2026-12-07T11:13:10Z",
   "now": {
     "at": "2026-12-07T11:05:13Z",
     "text": "11:05 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): core checks and the gateway run are green; nine more pieces of the whole test run to go, into the afternoon; then one playable match and into main. Reviewed and ready for the next batch: lesson script timing. In review: every AI ship on the original's physics path. Sound Kit: passed its third review, usable for the next ship's sounds; one short fix round running. Being built or proven: effects fix round, destroyed-object double sound, cockpit text measuring, live whole-match tool fixes. In tests: certificate for account-linked servers, lost online input fixes."
@@ -2654,11 +2654,11 @@
     },
     {
       "id": "sound-destroyed-object-double-tail",
-      "lane": "building",
+      "lane": "built",
       "area": "sound",
       "size": "small",
       "title": "Destroyed turrets, crates and probes play their engine-stop tail twice",
-      "state": "Tests locked (7 December, 09:35 UTC) and the builder is at work: the generator of the sound table learns the original's order on a destruction, which drops the second engine-stop sound on 43 destroyed-object lists (turrets, crates, probes, the barrier generator, structure nodes) and 19 silent ones that follow the same rule; annihilations keep both sounds, as in the original. All 166 original packages the table names were read; none has a different order. Not listened to.",
+      "state": "Built (7 December, 11:25 UTC): the sound table's generator now follows the original's order, so a destroyed turret, crate, probe, barrier generator or structure node plays its engine-stop tail once; annihilations keep both sounds. Exactly 62 lists changed, each by that one sound; its tests pass on the test server. In its gate review now; not listened to. Lands in the batch after rules batch 6.",
       "why": "A rule difference in what you hear on every destroyed object; cheap to fix.",
       "detail": ""
     },
@@ -4361,6 +4361,10 @@
     {
       "at": "2026-12-07T11:10:46Z",
       "what": "Added item hosting-go-leak-row-swings (follow-up): The Go fallback gateway's memory test still trips now and then"
+    },
+    {
+      "at": "2026-12-07T11:13:10Z",
+      "what": "Moved item sound-destroyed-object-double-tail (building -> built): Destroyed turrets, crates and probes play their engine-stop tail twice"
     }
   ]
 }
