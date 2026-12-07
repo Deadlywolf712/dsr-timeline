@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T07:47:48Z",
+  "updated": "2026-12-07T07:49:29Z",
   "now": {
     "at": "2026-12-07T07:47:48Z",
     "text": "07:47 UTC: The Rust gateway is in its playable match, the last step before main; then the live game and site come back on it. 16 landings in main. Rules batch 6: seed pod ready; crate, ore-transfer and drone fixes in review; upgrade timing being built. Physics: AI rock-bounce tests being written. Sound Kit tools in review. Effects round 2 rendering. Branch sweep running."
@@ -150,6 +150,15 @@
       "title": "Loading a match no longer prints a false effects warning, so the release check passes",
       "detail": "Page batch 13 reached main after its proof on the test server and a playable match.",
       "proof": "Whole suite and proofs: 20261207-030221-page-batch13-cfdd; playable match 20261207-030502-playable-1b04-0129 passed."
+    },
+    {
+      "at": "2026-12-07T07:49:29Z",
+      "from": "1b0409668",
+      "to": "db86a25a9",
+      "commits": 69,
+      "title": "The Rust network gateway is the default (Go kept as the fallback)",
+      "detail": "The Rust WebTransport gateway reached main after the whole suite with its own build and test stage, both gateways green and a playable match; the live server switches to it in its own step after the release.",
+      "proof": "Whole suite and proofs: 20261207-052113-rgw-landing-suite-c079, 20261207-052121-rgw-landing-gw-a040, 20261207-064353-rgw-alone-gwbrowser-3a73, 20261207-064355-rgw-alone-colourtable-1f72, 20261207-054746-rgw-slope-final-cd34, 20261207-073122-rgw-alone-gwstability-l13-edec; playable match 20261207-074245-playable-db86-8ed9 passed."
     }
   ],
   "items": [
@@ -3833,6 +3842,10 @@
     {
       "at": "2026-12-07T07:47:48Z",
       "what": "Now: 07:47 UTC: The Rust gateway is in its playable match, the last step before main; then the live game and site come back on it. 16 landings in main. Rules batch 6: seed pod ready; crate, ore-transfer and drone fixes in review; upgrade timing being built. Physics: AI rock-bounce tests being written. Sound Kit tools in review. Effects round 2 rendering. Branch sweep running."
+    },
+    {
+      "at": "2026-12-07T07:49:29Z",
+      "what": "Landed 1b0409668..db86a25a9 (69 commits): The Rust network gateway is the default (Go kept as the fallback)"
     }
   ]
 }
