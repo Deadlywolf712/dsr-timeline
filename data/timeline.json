@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T04:42:34Z",
+  "updated": "2026-12-07T04:42:35Z",
   "now": {
     "at": "2026-12-07T04:23:48Z",
     "text": "04:23 UTC: 16 landings in main. Live deploy: release built, the last check before the switch-on is running (about 04:35 UTC). Rust gateway: top review says ready; its last small fixes are being built, then the big proof. Page batch 8: the cause of its 0.17 s is found, tests for the fix being written. Disk: size survey running (C: is nearly full). Effects round 2 and SoundCraft 0.21 building."
@@ -2423,6 +2423,16 @@
       "state": "From the Rust gateway's top review, 7 December: the biggest gain on lines that lose packets is not in the gateway but in the game's own data. Adding one repair piece to each update would lift whole updates at 3 % loss from about 81 % to about 98 % (the review's arithmetic, not measured). It changes the game's network format, so it is its own project.",
       "why": "Your question of 7 December about tuning WebTransport for connection stability.",
       "detail": ""
+    },
+    {
+      "id": "deploy-smoke-prejoin-request",
+      "lane": "follow-up",
+      "area": "hosting",
+      "size": "small",
+      "title": "Live check counts a cancelled menu request as a failure",
+      "state": "Found at the deploy of 7 December: when a player joins, the menu stops its device check and that cancels the request for one small file. The live check accepts only one kind of cancelled request, so it counted this as an error (75 of 77). The file is served correctly. Fix either how the menu stops that check or how the live check classifies it; no redeploy needed.",
+      "why": "A live check should come back clean, so a real failure is never waved through as the known one.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3549,6 +3559,10 @@
     {
       "at": "2026-12-07T04:42:34Z",
       "what": "Updated item decide-deploy-live-game (building): Put the new main builds on the live game"
+    },
+    {
+      "at": "2026-12-07T04:42:35Z",
+      "what": "Added item deploy-smoke-prejoin-request (follow-up): Live check counts a cancelled menu request as a failure"
     }
   ]
 }
