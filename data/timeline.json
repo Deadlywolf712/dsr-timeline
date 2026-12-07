@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T04:50:28Z",
+  "updated": "2026-12-07T04:50:29Z",
   "now": {
     "at": "2026-12-07T04:42:36Z",
     "text": "04:42 UTC: THE LIVE GAME IS ON since 04:29 UTC with all 16 landings (reload the page). 60-second live match: 12 of 12 checks, no errors. Rust gateway: its last small fixes are being built, then the big proof. Page batch 8: one fix left (the 0.17 s), tests being written. Disk: survey done, 376 GB of old working folders on C: being checked for safe removal. Warden sound set and effects round 2 building."
@@ -1188,14 +1188,14 @@
     },
     {
       "id": "triage-f09",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-11-28",
+      "size": "medium",
       "title": "Ore transfer requests on bad links, upgrade-before-XP order, and pickup outcomes [F09, OC-26, OC-27]",
-      "state": "Not started (input request bytes approved 2026-12-04).",
-      "why": "Stops a single ore-transfer press on a lossy connection from moving 10 to 20 ore instead of 5, levels stations before donor XP, and distinguishes none/partial/full pickup sounds.",
-      "detail": "11-28 rules audit fix #9 (covers findings 39, B30, B42, B55).",
-      "size": "medium"
+      "state": "Tests being written since 04:55 UTC, 7 December (from the original's own code, with the request bytes you approved on 4 December). What it fixes: on a laggy or lossy connection one press could hand over 10 to 20 ore instead of 5; a donation that levels an outpost paid the XP before the level instead of after; and the pickup sound could not tell none, some or all. Then the builder, one review, rules batch 6.",
+      "why": "A player on a bad connection can lose ore he did not mean to give.",
+      "detail": "11-28 rules audit fix #9 (covers findings 39, B30, B42, B55)."
     },
     {
       "id": "triage-f10",
@@ -3571,6 +3571,10 @@
     {
       "at": "2026-12-07T04:50:28Z",
       "what": "Moved item rules-seed-pod-height-and-hit (to-do -> building): Consul Seed Pod spawn height and hit-registration timing [SH-51, SH-15]"
+    },
+    {
+      "at": "2026-12-07T04:50:29Z",
+      "what": "Moved item triage-f09 (to-do -> building): Ore transfer requests on bad links, upgrade-before-XP order, and pickup outcomes [F09, OC-26, OC-27]"
     }
   ]
 }
