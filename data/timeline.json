@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T12:01:07Z",
+  "updated": "2026-12-07T12:06:27Z",
   "now": {
     "at": "2026-12-07T11:37:03Z",
     "text": "11:37 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): core checks and the gateway run are green; seven more pieces of the whole test run to go (into the afternoon); then one playable match and into main. Ready for the batch after it: every AI ship on the original's physics path, lesson script timing, the destroyed-object sound fix. In review: cockpit text measuring, the live whole-match tool. Being built: the lost online input fixes. In tests: certificate for account-linked servers. Effects round 3 is on your pages. Sound Kit: usable for the next ship; one short check running."
@@ -2488,7 +2488,7 @@
       "area": "sound",
       "size": "large",
       "title": "The Sound Kit: make Neon very good at building our remastered sounds",
-      "state": "Third review done (7 December, 11:05 UTC): the kit may build the next ship's sound set now, with the method you have already allowed. Green: the generator, the measurements, the patch library (the chirp now measures like the take you liked) and the copy check as a safety net (it reliably catches an original that is reused, pitched, stretched, echoed or spliced in; a deliberate disguise can still slip past, which matters little because no part of the kit feeds an original into a new sound). One small fix round is running: the recipe book claimed the not-yet-approved Surge patch-text method is locked until its check runs, and it was not; that lock is being built, plus a copy check for hand-built sounds. Then: the recipes become a skill, the demo goes on the Sound Ledger, and the next ship's set is built and timed against the Warden's. Still one yes or no from you, no longer blocking: may the kit use Surge XT's own patch text (limited to Surge, checked on every run)? Until you answer it does not.",
+      "state": "Fourth look done (7 December, 12:20 UTC): the kit can build the next ship's sounds now with the method you allowed, for sounds of 0.6 s or longer (636 of the game's 686). The stuck-render fix works, the copy check for hand-built sounds catches a copy hidden between the stereo channels, and the demo pick list is right. One last short fix round is running: two less common SoundCraft commands still slipped past the locks (the kit's own recipes never use them), so the locks become a list of allowed commands; the not-yet-approved Surge patch-text method gets a real off switch that only you turn on; and the copy check wrongly called honest takes of very short sounds (under 0.6 s, about 7 % of the game's sounds) copies. Then: the recipes become a skill, the demo goes on the Sound Ledger, and the second ship's set is built and timed. Your yes or no on Surge's patch text is not blocking.",
       "why": "About 435 sounds to replace, and you like what it builds: a kit makes each ship faster and better instead of repeating the trial and error.",
       "detail": ""
     },
@@ -4423,6 +4423,10 @@
     {
       "at": "2026-12-07T12:01:07Z",
       "what": "Moved item perf-first-match-late-picture (built -> building): One skipped picture early in every match (the browser tidying memory)"
+    },
+    {
+      "at": "2026-12-07T12:06:27Z",
+      "what": "Updated item sound-kit-project (building): The Sound Kit: make Neon very good at building our remastered sounds"
     }
   ]
 }
