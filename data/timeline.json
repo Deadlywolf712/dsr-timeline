@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T18:45:21Z",
+  "updated": "2026-12-07T18:48:19Z",
   "now": {
     "at": "2026-12-07T18:45:21Z",
     "text": "18:45 UTC: LANDING 19 (batch 7) is LIVE and CHECKED: on the game since 18:17 UTC on the Rust gateway; the whole live match check passed 9 of 9 at 18:44 UTC (one match played out, the next watched from start to its end screen, no errors; a Firefox session to the Rust gateway was ready in 132 ms). Working at this moment: the Rust gateway's final tuning proofs (main test server, free again); tests for the next rules batch (six differences a player can notice) and for eight visible page fixes; the review of the push fix for off-centre ships; the last proof runs for the tools that cut a landing's test run (reviewed: ready to merge); the prediction measurement's 60-second fights; the loading comparison of the shader-text change; the Sound Kit's improvement round; two design checks (shrinking the network update back under your size bar, four plain bot bugs); and a correction of the differences ledger (276 of 466 known differences are already closed in main). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted on 1 December; I let it through provisionally."
@@ -2751,7 +2751,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Design check running (18:19 UTC, 7 December): the builder is verifying on main where each byte of the 12 v 12 update goes and what the page really reads, and proposing the cuts that bring it back under your accepted figure without changing anything the page predicts. Measured so far: the spin of each AI ship is about half of the added bytes, a yaw value that only repeats the spin about a third, the rest is small. Then the tests are written and the cut is built. The larger goal after that: send only what a page needs to predict, so an update needs fewer packets.",
+      "state": "Design check done, tests being written (18:48 UTC, 7 December). The builder measured on main that the update can go back under your accepted figure with no change at all to what a page receives, predicts or shows: three lossless packing changes in the network code bring the 12 v 12 figure from 80,726 to about 78,660 bytes (your bar is 78,952). Correction to my earlier note: in this test the added bytes are a yaw value (56 %), each AI ship's spin (36 %) and a small mask (8 %); my first split came from a different measurement. Nothing in the simulation changes and no recorded fight moves. Also measured for the larger goal: a live 12 v 12 update takes 2.4 packets on average today, and more than half of its bytes are physics bookkeeping the page never draws; that is a later, separate proposal.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -4856,6 +4856,10 @@
     {
       "at": "2026-12-07T18:45:21Z",
       "what": "Now: 18:45 UTC: LANDING 19 (batch 7) is LIVE and CHECKED: on the game since 18:17 UTC on the Rust gateway; the whole live match check passed 9 of 9 at 18:44 UTC (one match played out, the next watched from start to its end screen, no errors; a Firefox session to the Rust gateway was ready in 132 ms). Working at this moment: the Rust gateway's final tuning proofs (main test server, free again); tests for the next rules batch (six differences a player can notice) and for eight visible page fixes; the review of the push fix for off-centre ships; the last proof runs for the tools that cut a landing's test run (reviewed: ready to merge); the prediction measurement's 60-second fights; the loading comparison of the shader-text change; the Sound Kit's improvement round; two design checks (shrinking the network update back under your size bar, four plain bot bugs); and a correction of the differences ledger (276 of 466 known differences are already closed in main). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted on 1 December; I let it through provisionally."
+    },
+    {
+      "at": "2026-12-07T18:48:19Z",
+      "what": "Updated item net-shrink-update-physics-columns (building): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
