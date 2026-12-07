@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T11:05:13Z",
+  "updated": "2026-12-07T11:10:46Z",
   "now": {
     "at": "2026-12-07T11:05:13Z",
     "text": "11:05 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): core checks and the gateway run are green; nine more pieces of the whole test run to go, into the afternoon; then one playable match and into main. Reviewed and ready for the next batch: lesson script timing. In review: every AI ship on the original's physics path. Sound Kit: passed its third review, usable for the next ship's sounds; one short fix round running. Being built or proven: effects fix round, destroyed-object double sound, cockpit text measuring, live whole-match tool fixes. In tests: certificate for account-linked servers, lost online input fixes."
@@ -2721,6 +2721,16 @@
       "state": "Found 7 December: our own live-match check put one player on the live game while rules batch 6's test run was on the same server; the watchdog froze the tests (as designed) and one piece ended as 'out of time' instead of being run again. Next, right after batch 6's test run ends: the queue script re-queues such a piece instead; and no live-game check runs while a landing's test run is on that server (my rule now).",
       "why": "It cost batch 6 a re-run and about 20 minutes.",
       "detail": ""
+    },
+    {
+      "id": "hosting-go-leak-row-swings",
+      "lane": "follow-up",
+      "area": "hosting",
+      "size": "small",
+      "title": "The Go fallback gateway's memory test still trips now and then",
+      "state": "Seen again 7 December in rules batch 6's test run: the Go gateway's first memory reading swings about two-fold from run to run (21 MB one time, 41 MB another) while the last reading is always about 29 to 30 MB, so its plus-25-percent bar trips by chance. The same code passed the same test an hour earlier. Go is only the fallback now; the Rust gateway's own test is steady. Next: make the test read a settled starting value (after a warm-up) or compare the last readings only.",
+      "why": "A test that fails by chance costs every landing a second look.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4347,6 +4357,10 @@
     {
       "at": "2026-12-07T11:05:13Z",
       "what": "Now: 11:05 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): core checks and the gateway run are green; nine more pieces of the whole test run to go, into the afternoon; then one playable match and into main. Reviewed and ready for the next batch: lesson script timing. In review: every AI ship on the original's physics path. Sound Kit: passed its third review, usable for the next ship's sounds; one short fix round running. Being built or proven: effects fix round, destroyed-object double sound, cockpit text measuring, live whole-match tool fixes. In tests: certificate for account-linked servers, lost online input fixes."
+    },
+    {
+      "at": "2026-12-07T11:10:46Z",
+      "what": "Added item hosting-go-leak-row-swings (follow-up): The Go fallback gateway's memory test still trips now and then"
     }
   ]
 }
