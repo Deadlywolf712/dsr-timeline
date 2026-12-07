@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T04:10:44Z",
+  "updated": "2026-12-07T04:10:46Z",
   "now": {
     "at": "2026-12-07T03:47:46Z",
     "text": "03:47 UTC: 16 landings in main (newest: the loading-warning fix, 03:42 UTC). The live deploy is running: new release, its check, then the live game goes on. Page batch 8 is held by your word and its two small misses are being fixed. Rust gateway: built, in its top review; Rust-against-Go measurement running. Effects round 2 building. SoundCraft 0.21 port running."
@@ -2413,6 +2413,16 @@
       "state": "Started 04:10 UTC, 7 December, at your request. C: has 7.9 GB free and F: 79 GB. A read-only size survey of both drives is running. Already known: 464 working folders of branches exist (311 on C:, 120 on F:), and 1,569 of the 2,034 branches are already in main. You get a list with sizes first; only provably recreatable things go, and never the effects takes, the ledgers, the original game files or recent test results.",
       "why": "You are running low on space, and a full disk would stop the builds.",
       "detail": ""
+    },
+    {
+      "id": "net-repair-piece-per-snapshot",
+      "lane": "follow-up",
+      "area": "netcode",
+      "size": "large",
+      "title": "One repair piece per game update, so lossy lines still get whole updates",
+      "state": "From the Rust gateway's top review, 7 December: the biggest gain on lines that lose packets is not in the gateway but in the game's own data. Adding one repair piece to each update would lift whole updates at 3 % loss from about 81 % to about 98 % (the review's arithmetic, not measured). It changes the game's network format, so it is its own project.",
+      "why": "Your question of 7 December about tuning WebTransport for connection stability.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3507,6 +3517,10 @@
     {
       "at": "2026-12-07T04:10:44Z",
       "what": "Added item tools-disk-cleanup (building): Free disk space on your PC, safely"
+    },
+    {
+      "at": "2026-12-07T04:10:46Z",
+      "what": "Added item net-repair-piece-per-snapshot (follow-up): One repair piece per game update, so lossy lines still get whole updates"
     }
   ]
 }
