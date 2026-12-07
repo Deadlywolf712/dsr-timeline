@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T05:00:26Z",
+  "updated": "2026-12-07T05:04:00Z",
   "now": {
     "at": "2026-12-07T04:42:36Z",
     "text": "04:42 UTC: THE LIVE GAME IS ON since 04:29 UTC with all 16 landings (reload the page). 60-second live match: 12 of 12 checks, no errors. Rust gateway: its last small fixes are being built, then the big proof. Page batch 8: one fix left (the 0.17 s), tests being written. Disk: survey done, 376 GB of old working folders on C: being checked for safe removal. Warden sound set and effects round 2 building."
@@ -2370,8 +2370,8 @@
       "area": "hosting",
       "size": "medium",
       "title": "Tune the Rust gateway past what Go could do, stability kept",
-      "state": "Step 1 started 03:40 UTC, 7 December: Rust and Go measured side by side under load on the test server (how late game updates arrive with many players, processor and memory per player, lossy and stalling lines, joining). It already beats Go on bad lines by 100 to 250 ms. Step 2 tunes only where the measurement shows something to win, one change at a time, each pinned by a test with the rule never worse than Go. Go stays as the fallback.",
-      "why": "Your questions of 7 December: use the fact that it is Rust to get more than Go could, and tune it for performance, while keeping it stable.",
+      "state": "Step 1 is done (7 December): Rust and Go measured side by side on the test server. Rust already wins on load: about half the processor and half the memory per player, steadier updates with 64 to 128 players (worst delays 2 to 3 times lower), no lost updates, no lost player inputs after a freeze. Go still wins in three places a player could notice: joining or reconnecting is one network round trip faster (40 ms on a 40 ms line, 100 ms on a 100 ms line), recovery after a 3-second freeze is a little better, and some big downloads such as the join copy are faster. Five tuning steps are named, best first: faster join, newest update first after a freeze, big updates giving way to live ones, a smarter start on jittery lines, bigger network buffers. Each gets its test first, with the rule never worse than Go. They start once Rust is the default in main.",
+      "why": "Your questions of 7 December: use the fact that it is Rust to get more than Go could, and tune it for connection stability, while keeping it stable.",
       "detail": ""
     },
     {
@@ -3609,6 +3609,10 @@
     {
       "at": "2026-12-07T05:00:26Z",
       "what": "Updated item hosting-rust-gateway (built): Rust network gateway (WebTransport) becomes the default"
+    },
+    {
+      "at": "2026-12-07T05:04:00Z",
+      "what": "Updated item hosting-rust-gateway-past-go (building): Tune the Rust gateway past what Go could do, stability kept"
     }
   ]
 }
