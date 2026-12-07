@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T04:59:17Z",
+  "updated": "2026-12-07T04:59:18Z",
   "now": {
     "at": "2026-12-07T04:42:36Z",
     "text": "04:42 UTC: THE LIVE GAME IS ON since 04:29 UTC with all 16 landings (reload the page). 60-second live match: 12 of 12 checks, no errors. Rust gateway: its last small fixes are being built, then the big proof. Page batch 8: one fix left (the 0.17 s), tests being written. Disk: survey done, 376 GB of old working folders on C: being checked for safe removal. Warden sound set and effects round 2 building."
@@ -1166,14 +1166,14 @@
     },
     {
       "id": "triage-f03",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-11-28",
+      "size": "medium",
       "title": "Marksman mini-missile splits, crate single-blast guarantee, and duplicate script timers [F03, SH-12, SH-30, SH-31, MF-12, LS-12]",
-      "state": "Partly done: Marksman mini-missile velocity inheritance is in main; remaining impact-born child pose/think/scale, cargo-grenade single-blast latch (decided 2026-12-02), and overlapping script copies are not started.",
-      "why": "Finishes remaining scatter-missile edge details, locks in single-blast cargo crates, and isolates overlapping generated script objects.",
-      "detail": "11-28 rules audit fix #3 (covers findings 29, B22, B45).",
-      "size": "medium"
+      "state": "The crate part is being locked by tests since 05:00 UTC, 7 December: a cargo crate blasts exactly once however it is set off, as a guarantee (your decision of 2 December). Already in main: the Marksman mini-missiles' speed and reach. Still not started: where and when hit-born mini-missiles appear (needs a capture of the original), and duplicate script timers.",
+      "why": "A crate that blasts twice deals double damage; today it is single only by the order things happen in.",
+      "detail": "11-28 rules audit fix #3 (covers findings 29, B22, B45)."
     },
     {
       "id": "triage-f08",
@@ -3583,6 +3583,10 @@
     {
       "at": "2026-12-07T04:59:17Z",
       "what": "Moved item tools-disk-cleanup (waiting-on-owner -> building): Free disk space on your PC, safely"
+    },
+    {
+      "at": "2026-12-07T04:59:18Z",
+      "what": "Moved item triage-f03 (to-do -> building): Marksman mini-missile splits, crate single-blast guarantee, and duplicate script timers [F03, SH-12, SH-30, SH-31, MF-12, LS-12]"
     }
   ]
 }
