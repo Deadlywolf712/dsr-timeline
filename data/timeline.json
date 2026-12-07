@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T08:06:24Z",
+  "updated": "2026-12-07T08:13:20Z",
   "now": {
     "at": "2026-12-07T08:03:42Z",
     "text": "08:03 UTC: The Rust gateway is in main (landing 17). The live game and site are being brought back: first on Go, then switched to Rust. Rules batch 6 is being put together (seed pod, crate, ore transfer ready; drone fix in review; upgrade timing being built). Effects round 2 is rendered (104 takes); its page is being split in two so it can go up. Sound Kit: reviewed, fixes in progress, one question for you. Branch sweep done: 11 unfinished pieces now tracked, the lost online input fixes restarted. Physics: AI rock-bounce tests being written."
@@ -1059,7 +1059,7 @@
       "since": "2026-12-04",
       "size": "large",
       "title": "AI ships bounce and spin off rocks as in the original [PHY-44]",
-      "state": "Ruled at 07:50 UTC, 7 December: tests are being written for the three AI scout hulls (and the raiders if the tests allow): each must bounce exactly like a player's ship with the same body, over 770 recorded scenes. AI frigates wait for a read of how the original turns them; the 13 never-recorded AI hulls still get their own recording later.",
+      "state": "Tests locked (7 December, 08:10 UTC) and the builder is at work. The difference is real: today each of the three AI scout hulls bounces and spins off rocks differently from a player's ship with the same body in all 770 recorded scenes, by up to 0.73 rad/s; the test writer's trial fix makes all 770 match exactly. It shifts recorded bot matches, so it lands with a batch that re-makes the recordings. The 13 other AI hulls (raiders, frigates, the colony swarmer) wait for their own recording of the original, which started 08:20 UTC.",
       "why": "Escorts, pirates and Hunters still run an older physics path and can spin up to 0.4 rad/s off the original after a rock.",
       "detail": ""
     },
@@ -4077,6 +4077,10 @@
     {
       "at": "2026-12-07T08:06:24Z",
       "what": "Updated item bots-service-drone-tilt (built): Bumped Service Drone clears tilt and rise on the original update [ED-14]"
+    },
+    {
+      "at": "2026-12-07T08:13:20Z",
+      "what": "Updated item physics-ai-ship-rock-bounce (building): AI ships bounce and spin off rocks as in the original [PHY-44]"
     }
   ]
 }
