@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T18:49:47Z",
+  "updated": "2026-12-07T18:54:13Z",
   "now": {
     "at": "2026-12-07T18:45:21Z",
     "text": "18:45 UTC: LANDING 19 (batch 7) is LIVE and CHECKED: on the game since 18:17 UTC on the Rust gateway; the whole live match check passed 9 of 9 at 18:44 UTC (one match played out, the next watched from start to its end screen, no errors; a Firefox session to the Rust gateway was ready in 132 ms). Working at this moment: the Rust gateway's final tuning proofs (main test server, free again); tests for the next rules batch (six differences a player can notice) and for eight visible page fixes; the review of the push fix for off-centre ships; the last proof runs for the tools that cut a landing's test run (reviewed: ready to merge); the prediction measurement's 60-second fights; the loading comparison of the shader-text change; the Sound Kit's improvement round; two design checks (shrinking the network update back under your size bar, four plain bot bugs); and a correction of the differences ledger (276 of 466 known differences are already closed in main). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted on 1 December; I let it through provisionally."
@@ -2627,11 +2627,11 @@
     },
     {
       "id": "physics-push-lever-offset-hulls",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "size": "small",
       "title": "Area pushes turn long ships about a point 2 units off their true centre",
-      "state": "Tests locked and the fix is being built (7 December, 15:43 UTC). The lock has 91 cases pinned to the original's recording for all seven hull bodies; it fails on today's code for the right reason (63 new red cases) and a reference fix turns every case green, while five deliberately wrong fixes are each caught. A push will then turn a ship about its real centre of mass: today a shoved AI frigate spins 20 % too much and a Justicar 80 %. The fix moves recorded fights, so it lands in the batch after batch 7 with one re-recording. One more small recording (a ship moved before its first update) is being added.",
+      "state": "Built and reviewed (18:54 UTC, 7 December): the review passed it with nothing to fix. A push now turns every ship about the same centre the original uses, on every path that pushes at a point; the 91 cases recorded from the original all pass. It moves recorded fights, so it waits for the next fight-moving batch (batch 8, with the next rules fixes), where everything is re-recorded once. It adds nothing to the network update.",
       "why": "A found rule difference in how explosions and shoves spin the long ships.",
       "detail": ""
     },
@@ -4882,6 +4882,10 @@
     {
       "at": "2026-12-07T18:49:47Z",
       "what": "Added item landing-batch-8a-quick (on-its-way): Quick batch 8a: the landing-speed tools, the deploy log, maybe the Rust gateway tuning"
+    },
+    {
+      "at": "2026-12-07T18:54:13Z",
+      "what": "Moved item physics-push-lever-offset-hulls (building -> built): Area pushes turn long ships about a point 2 units off their true centre"
     }
   ]
 }
