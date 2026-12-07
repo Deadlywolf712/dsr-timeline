@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T18:20:01Z",
+  "updated": "2026-12-07T18:20:04Z",
   "now": {
     "at": "2026-12-07T17:55:07Z",
     "text": "17:55 UTC: main = LANDING 19 (batch 7, moved 17:53 UTC): AI ships bounce and spin off rocks like player ships, lesson script messages arrive in the original's order, destroyed turrets, crates and probes no longer play their engine-stop sound twice, three online input fixes, the fast connection with the site's real certificate for account-linked servers, and the live-match check tool. It is being put on the live game now. One thing in it waits for your word: the 12 v 12 network update grew about 2 % past the size you accepted on 1 December; I let it through provisionally and the work to bring it back under has started. Still running: your prediction hit-rate grid, the sound generator's improvement round, the WebTransport tuning proofs, the push-lever physics fix, the review of the landing-speed tools, the loading comparison."
@@ -2751,7 +2751,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Started (7 December, 17:29 UTC) because batch 7 passes your network size bar by 2 %: AI ships now carry real physics state on the wire, about 16 bytes more per update in 12 v 12. First target: back under your accepted figure. Measured where the bytes go: the spin of each AI ship is about half, a yaw value that only repeats the spin is about a third, the rest is small. The repeated yaw and the constant parts can go without changing anything the page predicts; the spin needs a closer look. Then the larger goal: send only what a page needs to predict, so an update needs fewer packets.",
+      "state": "Design check running (18:19 UTC, 7 December): the builder is verifying on main where each byte of the 12 v 12 update goes and what the page really reads, and proposing the cuts that bring it back under your accepted figure without changing anything the page predicts. Measured so far: the spin of each AI ship is about half of the added bytes, a yaw value that only repeats the spin about a third, the rest is small. Then the tests are written and the cut is built. The larger goal after that: send only what a page needs to predict, so an update needs fewer packets.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -4800,6 +4800,10 @@
     {
       "at": "2026-12-07T18:20:01Z",
       "what": "Moved item rules-upgrade-timing-followups (follow-up -> building): Upgrade timing: one missing test and one more guard"
+    },
+    {
+      "at": "2026-12-07T18:20:04Z",
+      "what": "Updated item net-shrink-update-physics-columns (building): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
