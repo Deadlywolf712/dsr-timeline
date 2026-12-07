@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T12:19:36Z",
+  "updated": "2026-12-07T12:34:39Z",
   "now": {
     "at": "2026-12-07T12:07:04Z",
     "text": "12:07 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): eight of twelve pieces of its whole test run have passed, plus the core checks and the gateway run; four pieces to go, then one playable match and into main. Ready for the batch after it: every AI ship on the original's physics path, lesson script timing, the destroyed-object sound fix, the live whole-match tool. Held for a fair measurement: the cockpit text fix (it halves the loading's memory churn but did not shorten the pause in play). Being built: the lost online input fixes, the Sound Kit's last fix round. In tests: certificate for account-linked servers. Effects round 3 is on your pages."
@@ -955,12 +955,12 @@
     },
     {
       "id": "rules-upgrade-timing-in-think",
-      "lane": "built",
+      "lane": "building",
       "area": "rules",
       "since": "2026-12-04",
       "size": "small",
       "title": "Apply bought ship upgrades in the ship's own think after physics [SH-26]",
-      "state": "Built and reviewed (7 December, 08:50 UTC): mergeable, no findings. When you spend an upgrade point, your ship switches to the new core or gun in its own update, after that sixtieth's collisions, as in the original: at 20 armour a 20-damage hit in that same sixtieth now kills you (ours used to leave you alive on 7). The menu still shows the new rank at once, bots use a just-bought ability 1/60 s later, and a point spent while dead lands on your next launch. It is in rules batch 6, whose whole test run is starting.",
+      "state": "The whole test run of rules batch 6 found a real break in this fix (7 December, 12:55 UTC): its new rank check crashed for an AI hull that has a progress entry before a match starts (seen on the two-thread path of the one-world tests). The builder is fixing it now: the check skips hulls that are not player ships, as the original does. Then the reviewer looks at the one-line change, the batch re-proves the affected parts, and it goes on to main. This is why the whole test run exists.",
       "why": "At the margin a lethal hit in the very update of the purchase meets different armour than in the original: 20 armour and a 20 hit killed you there, ours left you alive on 7.",
       "detail": ""
     },
@@ -4435,6 +4435,10 @@
     {
       "at": "2026-12-07T12:19:36Z",
       "what": "Updated item hosting-webtransport-real-certificate (building): WebTransport for account-linked game servers (real certificates)"
+    },
+    {
+      "at": "2026-12-07T12:34:39Z",
+      "what": "Moved item rules-upgrade-timing-in-think (built -> building): Apply bought ship upgrades in the ship's own think after physics [SH-26]"
     }
   ]
 }
