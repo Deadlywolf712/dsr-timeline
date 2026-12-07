@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T16:59:21Z",
+  "updated": "2026-12-07T17:02:08Z",
   "now": {
     "at": "2026-12-07T16:43:08Z",
     "text": "16:42 UTC: main = landing 18 (rules batch 6), live and checked. Batch 7 is in its whole test run: all quick files and three of five quiet groups on the main server are through with no behaviour break; six tests are being restated for values the batch moves on purpose; one red is still being judged (an AI ship entering a player's view reads slightly off). It should end at about 17:45 UTC. Your question of this afternoon, whether predicting other ships earns its cost, has no measured answer yet: the hit-rate grid was left unfinished on 1 December (2 of 36 cells) and is being measured now on today's code; the Prediction Ledger is being rebuilt from its saved copy so it cannot be lost again. Also running: the generator's improvement round (sound), the WebTransport tuning review, the push-lever physics build, the landing-proof speed-up, and the next page-speed comparison (queued behind batch 7). Waiting on you: Gemini's three questions, the pause question, and your picks on effects and the Warden sounds."
@@ -2774,7 +2774,7 @@
       "area": "tools-and-tests",
       "size": "large",
       "title": "A landing's test run in about 30 minutes, not 3 hours",
-      "state": "Checked against the real run records (7 December, 16:17 UTC): Gemini's main claim does not hold. The slow tests are not what stretches the run: a landing's whole run is about 735 minutes of test work, and it runs on half of the main test server because the live game holds the other half. What does hold and is being built: the four-engine recording runs beside the whole run and its engines side by side (takes 35 to 42 minutes off every landing that moves fights); each group of tests starts its longest files first (about 14 minutes); gateway tests run once, not twice (about 8); the second server gets a fair share of the slow tests (about 15). Honest target: about 100 minutes per landing with the live game up (213 today), about 55 with it paused while nobody plays. Getting to 30 to 45 needs that pause, or slimming the two heaviest groups of tests. Nothing changes on the servers until batch 7 is through.",
+      "state": "Built and partly proven (7 December, 17:02 UTC); nothing is installed on the test servers yet. Proven on your PC: the four-engine recording with its engines side by side takes 9 minutes where it took 22, and the result is byte for byte the same. Built: the recording runs beside the whole test run; each group starts its longest files first; the gateway tests run once; the second server takes a share of the slow tests; a script that lists every old test pinning a given file (it finds the two that batch 7 tripped over); one 16-minute test that was only ever a local measurement is switched off by default. Computed, not yet measured: a landing that moves fights takes about 100 minutes with the live game up and about 65 with it paused, against about 213 today. Before it is switched on: one review of the tools, and batch 7 through.",
       "why": "It is the longest step between a finished piece and main: two landings took most of today.",
       "detail": ""
     },
@@ -4813,6 +4813,10 @@
     {
       "at": "2026-12-07T16:59:21Z",
       "what": "Updated item net-pred-quality-report (building): Complete the 36-cell online hit-prediction quality report"
+    },
+    {
+      "at": "2026-12-07T17:02:08Z",
+      "what": "Updated item tools-landing-proof-30-min (building): A landing's test run in about 30 minutes, not 3 hours"
     }
   ]
 }
