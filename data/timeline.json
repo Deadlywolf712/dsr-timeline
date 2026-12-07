@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T15:43:11Z",
+  "updated": "2026-12-07T15:43:17Z",
   "now": {
     "at": "2026-12-07T15:36:17Z",
     "text": "15:36 UTC: main = landing 18 (rules batch 6), live and checked on the game since 14:45 UTC. Batch 7 (six reviewed pieces) is in its whole test run on both test servers: the core checks passed (recorded fights as re-recorded, speed within spread); so far the run has shown no behaviour break, only values and file pins that the batch moves on purpose, which a test author is restating (one needs a reviewer's ruling first). Expected in main at about 17:40 UTC. Sound: the ledger is studio-built only and republished; the generator's improvement round (weak kinds, speed, Surge patch text, ten different choices per sound) is running. WebTransport tuning past Go: tests locked, builder at work. Page speed: tests for the loading's shader text are being written. Physics: the lock for pushes on off-centre hulls is in its last runs. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2684,7 +2684,7 @@
       "area": "physics",
       "size": "small",
       "title": "Area pushes turn long ships about a point 2 units off their true centre",
-      "state": "All seven hull bodies are recorded from the original (7 December, 13:24 UTC: 4,550 cases): a push turns a ship about its real centre of mass; ours uses a point further back on eight playable ship types and the AI frigates, so a shove spins them too much (a frigate 20 %, a Justicar 80 %, for about one update before steering takes over). The tests are being written and locked now; then the fix is built against them.",
+      "state": "Tests locked and the fix is being built (7 December, 15:43 UTC). The lock has 91 cases pinned to the original's recording for all seven hull bodies; it fails on today's code for the right reason (63 new red cases) and a reference fix turns every case green, while five deliberately wrong fixes are each caught. A push will then turn a ship about its real centre of mass: today a shoved AI frigate spins 20 % too much and a Justicar 80 %. The fix moves recorded fights, so it lands in the batch after batch 7 with one re-recording. One more small recording (a ship moved before its first update) is being added.",
       "why": "A found rule difference in how explosions and shoves spin the long ships.",
       "detail": ""
     },
@@ -4661,6 +4661,10 @@
     {
       "at": "2026-12-07T15:43:11Z",
       "what": "Added item advice-gemini-top-level-opinion (building): Gemini's own top-level opinion on how we do everything"
+    },
+    {
+      "at": "2026-12-07T15:43:17Z",
+      "what": "Updated item physics-push-lever-offset-hulls (building): Area pushes turn long ships about a point 2 units off their true centre"
     }
   ]
 }
