@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T03:40:14Z",
+  "updated": "2026-12-07T03:40:15Z",
   "now": {
     "at": "2026-12-07T03:16:06Z",
     "text": "03:16 UTC: 15 landings in main. Landing 16 (loading-warning fix) is in its playable check now; the live deploy follows. Page batch 8's last measurement just ended; its verdict and landing are next. Rust gateway: three of four fixes committed, the default switch in progress. Effects round 2 building. SoundCraft 0.21 port running."
@@ -2357,12 +2357,12 @@
     },
     {
       "id": "hosting-rust-gateway-past-go",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "hosting",
       "size": "medium",
       "title": "Tune the Rust gateway past what Go could do, stability kept",
-      "state": "Starts when Rust is the default. Step 1 is a head-to-head measurement of Rust against Go on the test server: worst-case lateness of game updates, processor and memory per player, behaviour on lossy and stalling lines. Step 2 tunes only where that shows something to win, one change at a time, each pinned by a test with the rule never worse than Go on any row. Go stays as the fallback switch throughout.",
-      "why": "Your question of 7 December: use the fact that it is Rust to get more than Go could achieve while keeping it stable.",
+      "state": "Step 1 started 03:45 UTC, 7 December: Rust and Go measured side by side under load on the test server (how late game updates arrive with many players, processor and memory per player, lossy and stalling lines, joining). It already beats Go on bad lines by 100 to 250 ms. Step 2 tunes only where the measurement shows something to win, one change at a time, each pinned by a test with the rule never worse than Go. Go stays as the fallback.",
+      "why": "Your questions of 7 December: use the fact that it is Rust to get more than Go could, and tune it for performance, while keeping it stable.",
       "detail": ""
     }
   ],
@@ -3414,6 +3414,10 @@
     {
       "at": "2026-12-07T03:40:14Z",
       "what": "Moved item next-map-no-rebuild (building -> waiting-on-owner): Next map without a rebuild [B1]"
+    },
+    {
+      "at": "2026-12-07T03:40:15Z",
+      "what": "Moved item hosting-rust-gateway-past-go (follow-up -> building): Tune the Rust gateway past what Go could do, stability kept"
     }
   ]
 }
