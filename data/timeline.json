@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T09:04:34Z",
+  "updated": "2026-12-07T09:04:35Z",
   "now": {
     "at": "2026-12-07T08:52:14Z",
     "text": "08:52 UTC: The live game runs on the Rust gateway since 08:22 UTC (first hour clean so far). RULES BATCH 6: all five fixes are reviewed and merged (seed pod, crate grenade, ore transfer, Service Drone, upgrade timing) with the Rust memory counter and two recovered documents; the bot-match recordings are being re-made and the whole test run is starting; then one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review running, one question for you. Physics: every AI ship onto the original's one physics path, tests against the new recording being written. Page speed: diagnostic run. Lessons and lost input fixes: tests in progress."
@@ -2651,6 +2651,16 @@
       "state": "Owed from the Rust switch of 7 December: the live checks cover joining and 60 seconds of play, but there is no tool yet that plays a whole match on the live address in Chrome and reads how it ended, or joins from Firefox. Next: add both to the live check tools; until then the first match you play is that check.",
       "why": "The Rust gateway's review asked for a whole match on the live game; only a 60-second one could be run.",
       "detail": ""
+    },
+    {
+      "id": "sound-destroyed-object-double-tail",
+      "lane": "building",
+      "area": "sound",
+      "size": "small",
+      "title": "Destroyed turrets, crates and probes play their engine-stop tail twice",
+      "state": "Found 7 December while checking the lesson scripts: when a turret, cargo crate, probe, barrier generator or structure node is destroyed, the original plays its short engine-stop tail once (it deletes the sound object before the second stop sound is sent); our sound table plays it twice, the second copy higher and quieter, in every mode (43 destruction lists). Probably hidden under the explosion; not listened to. Tests are being written from the original's order (09:05 UTC), then the builder corrects the table's generator.",
+      "why": "A rule difference in what you hear on every destroyed object; cheap to fix.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4169,6 +4179,10 @@
     {
       "at": "2026-12-07T09:04:34Z",
       "what": "Updated item triage-f13 (building): Due script messages, retired listeners, and tutorial death events [F13, LS-30]"
+    },
+    {
+      "at": "2026-12-07T09:04:35Z",
+      "what": "Added item sound-destroyed-object-double-tail (building): Destroyed turrets, crates and probes play their engine-stop tail twice"
     }
   ]
 }
