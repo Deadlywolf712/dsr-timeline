@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T09:28:46Z",
+  "updated": "2026-12-07T09:36:25Z",
   "now": {
     "at": "2026-12-07T09:28:46Z",
     "text": "09:28 UTC: The live game runs on the Rust gateway; its first live hour was clean. RULES BATCH 6 (five reviewed fixes): recordings being re-made, then the whole test run, one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review done, one more fix round running, one question for you. Physics: tests for all 16 AI hulls locked against a new recording of the original; builder next. Page speed: cause of the early skipped picture named, first fix (cockpit text measuring) in tests. Lessons: two invisible 1/60 s differences being locked. Hosting: live whole-match check being built."
@@ -1224,7 +1224,7 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Due script messages, retired listeners, and tutorial death events [F13, LS-30]",
-      "state": "Checked against today's game (7 December, 09:05 UTC). Your death in a lesson already works like the original: the lesson reacts in the same sixtieth, in the original's order. Two differences remain that nobody can see: timed lesson messages are handled just before the enemy AI decides instead of just after (the five enemy ships of the Piloting combat step start moving 1/60 s early), and objects a lesson deletes keep listening until the next update. A trial fix cost nothing (every recorded fight stayed the same), so both get fixed: the tests are being written, then the builder.",
+      "state": "Tests locked (7 December, 09:35 UTC; 7 fail before the fix, 7 guards; the right fix leaves every recorded fight identical) and the builder is at work: timed lesson messages wait until the enemy AI has decided in that sixtieth, and an object a lesson deletes stops hearing and acting at once. Nobody can see either; they are the original's rules and cost nothing. Your death in a lesson already matched the original.",
       "why": "Runs AI, due script messages, and deletions in original order, stops firing deleted listeners, and delivers PlayerDied before PlayerDestroyed/PlayerAnnihilated in lessons.",
       "detail": "11-28 rules audit fix #13 (covers findings 24, B23)."
     },
@@ -4217,6 +4217,10 @@
     {
       "at": "2026-12-07T09:28:46Z",
       "what": "Now: 09:28 UTC: The live game runs on the Rust gateway; its first live hour was clean. RULES BATCH 6 (five reviewed fixes): recordings being re-made, then the whole test run, one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review done, one more fix round running, one question for you. Physics: tests for all 16 AI hulls locked against a new recording of the original; builder next. Page speed: cause of the early skipped picture named, first fix (cockpit text measuring) in tests. Lessons: two invisible 1/60 s differences being locked. Hosting: live whole-match check being built."
+    },
+    {
+      "at": "2026-12-07T09:36:25Z",
+      "what": "Updated item triage-f13 (building): Due script messages, retired listeners, and tutorial death events [F13, LS-30]"
     }
   ]
 }
