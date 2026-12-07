@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T12:50:21Z",
+  "updated": "2026-12-07T12:55:55Z",
   "now": {
     "at": "2026-12-07T12:07:04Z",
     "text": "12:07 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): eight of twelve pieces of its whole test run have passed, plus the core checks and the gateway run; four pieces to go, then one playable match and into main. Ready for the batch after it: every AI ship on the original's physics path, lesson script timing, the destroyed-object sound fix, the live whole-match tool. Held for a fair measurement: the cockpit text fix (it halves the loading's memory churn but did not shorten the pause in play). Being built: the lost online input fixes, the Sound Kit's last fix round. In tests: certificate for account-linked servers. Effects round 3 is on your pages."
@@ -2724,11 +2724,11 @@
     },
     {
       "id": "physics-push-lever-offset-hulls",
-      "lane": "to-do",
+      "lane": "building",
       "area": "physics",
       "size": "small",
       "title": "Area pushes turn long ships about a point 2 units off their true centre",
-      "state": "Found 7 December by the AI-hull review, and it was already so on main for 8 player ships (Bulldog, Stalker, Warden, Trader, Vindicator, Justicar, Juggernaut, Consul); the 4 AI frigates now share it: when an area effect shoves such a ship, it turns about a point 2 units off its real centre and gets up to about a fifth too much spin for an update or two (measured: 2.95 instead of 2.46 rad/s on a frigate). Next, after rules batch 6 lands: record the original's push on such a hull, write the test, then one small fix for both push helpers.",
+      "state": "Recording the original's push on an off-centre hull started 12:55 UTC (Gemini 4 Neon); then an Opus test writer, then the fix",
       "why": "A found rule difference in how explosions and shoves spin the long ships.",
       "detail": ""
     },
@@ -4447,6 +4447,10 @@
     {
       "at": "2026-12-07T12:50:21Z",
       "what": "Moved item net-input-fixes-leave-and-tab-return (building -> built): Two online input bugs: a leaving ship goes early; first inputs lost after a hidden tab"
+    },
+    {
+      "at": "2026-12-07T12:55:55Z",
+      "what": "Moved item physics-push-lever-offset-hulls (to-do -> building): Area pushes turn long ships about a point 2 units off their true centre"
     }
   ]
 }
