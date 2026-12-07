@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T17:29:36Z",
+  "updated": "2026-12-07T17:29:42Z",
   "now": {
     "at": "2026-12-07T17:13:28Z",
     "text": "17:13 UTC: main = landing 18 (rules batch 6), live and checked. Batch 7 is in the last minutes of its whole test run: everything so far is green or a value the batch moves on purpose (seven tests restated, six already proven on the main server); the last quiet groups and the seventh proof end within about 20 minutes, then it moves to main as landing 19 and is deployed. Your prediction question is being measured: the hit-rate grid on today's code and the side-by-side against drawing ships in the past are queued on the second server; the Prediction Ledger is rebuilt and published again. Sound: the generator's improvement round is still running (routing by known kind, ten choices from different schools, measured checks beside its ear, Surge patch text on). WebTransport tuning: built, code review clean, proof runs queued. Faster landings: built, the four-engine step proven at 9 minutes for 22; switched on after one review. Waiting on you: Gemini's three questions, the pause question, your picks on effects and the Warden sounds."
@@ -2810,11 +2810,11 @@
     },
     {
       "id": "net-shrink-update-physics-columns",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "To do (7 December, from Gemini's opinion and batch 7's own numbers): internal physics bookkeeping makes each update about a third bigger, and the AI rock-bounce fix adds a little more (the join download +0.44 %, a full update +0.78 %). First measure which columns a page really needs to predict, then send only those, so an update needs fewer packets; prediction and the 60 a second stay. Starts after the prediction hit-rate grid, which shows how much each lost update costs.",
+      "state": "Started (7 December, 17:29 UTC) because batch 7 passes your network size bar by 2 %: AI ships now carry real physics state on the wire, about 16 bytes more per update in 12 v 12. First target: back under your accepted figure. Measured where the bytes go: the spin of each AI ship is about half, a yaw value that only repeats the spin is about a third, the rest is small. The repeated yaw and the constant parts can go without changing anything the page predicts; the spin needs a closer look. Then the larger goal: send only what a page needs to predict, so an update needs fewer packets.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -4835,6 +4835,10 @@
     {
       "at": "2026-12-07T17:29:36Z",
       "what": "Added item decide-update-size-ai-physics (waiting-on-owner): Your network size bar was passed by 2 %: I let it through for now, your word decides"
+    },
+    {
+      "at": "2026-12-07T17:29:42Z",
+      "what": "Moved item net-shrink-update-physics-columns (to-do -> building): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
