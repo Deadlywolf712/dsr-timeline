@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T20:42:53Z",
+  "updated": "2026-12-07T20:44:37Z",
   "now": {
     "at": "2026-12-07T20:21:25Z",
     "text": "20:21 UTC: main = LANDING 20 since 20:19 UTC (quick batch 8a: the tools that shorten a landing's test run; no game code changed, so nothing a player sees is different and nothing was released). Landing 19 is what is live on the game. Next into main: quick batch 8b (the Rust gateway tuned past Go, and a steadier deploy check): its runs end about 20:45 UTC; one loss guard on the Rust gateway was red in a shared run and is being run alone to see whether it was chance; if green it goes to main about 21:00 and is released to the live game. Being built by the builder: the next rules batch and six visible page fixes. Tests being written: the lossless shrink of the network update, and the first bot fixes. Measuring: bots' controls ahead and faster easing (prediction follow-ups); the loading comparison starts by itself when the landings' runs are done. The Sound Kit is running its checkpoint bench. Waiting for your word: the 12 v 12 network update is 2 % over the size you accepted (fix on its way), and whether the Conquest results should count Fame up with sound. Claude usage is about 80 % of the week; Claude work stops at the limit, about 22:15 UTC; the builder's jobs and the test servers keep running."
@@ -2800,7 +2800,7 @@
       "area": "interface",
       "size": "medium",
       "title": "Eight visible page fixes: colours, a stuck bar, silent result bars, fake menu rows",
-      "state": "Tests locked, build started (19:51 UTC, 7 December). The test writer read the original for every item. Being built now, six fixes: a neutralised outpost's turret platforms turn amber; the LEVELED UP bar hides on menus as in the original; no grey fake rows in the respawn menu; Mining Colony lamps hold 0.1 s; a neutralised Research Station's lower panel glows full white; the Piloting lesson's upgrade objective follows the first Mags press and REVERT. Two items are held back: the Conquest results counting Fame with sound needs your word (it would change the results look you picked), and the launch-points chime turned out to be described wrongly in the list: the original chimes once when a match's first respawn menu opens and ours never does, which is now its own item.",
+      "state": "Build running, with two corrections from the test writer (20:44 UTC, 7 December). First, I had one item the wrong way round: in the original a neutralised outpost's turret platforms KEEP the last capturer's colour; ours wrongly turns them amber, and the fix makes them keep the colour. Second, the Piloting lesson's upgrade objective was dropped: the original never shows that line at all, so there is nothing to see. That leaves five fixes: the turret platforms' colour; the LEVELED UP bar hidden on menus as in the original (also in split screen); no grey fake rows in the respawn menu; Mining Colony lamps hold 0.1 s; a neutralised Research Station's lower panel glows full white. The tests fail on today's game for exactly those reasons (20 cases). Held back for your word: the Conquest results counting Fame with sound.",
       "why": "These are the open differences a player notices most often, and none needs the simulation changed.",
       "detail": ""
     },
@@ -5049,6 +5049,10 @@
     {
       "at": "2026-12-07T20:42:53Z",
       "what": "Updated item sound-kit-project (building): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-07T20:44:37Z",
+      "what": "Updated item page-visible-batch (building): Eight visible page fixes: colours, a stuck bar, silent result bars, fake menu rows"
     }
   ]
 }
