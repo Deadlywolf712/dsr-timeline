@@ -2731,6 +2731,16 @@
       "state": "Found 7 December by the AI-hull review, and it was already so on main for 8 player ships (Bulldog, Stalker, Warden, Trader, Vindicator, Justicar, Juggernaut, Consul); the 4 AI frigates now share it: when an area effect shoves such a ship, it turns about a point 2 units off its real centre and gets up to about a fifth too much spin for an update or two (measured: 2.95 instead of 2.46 rad/s on a frigate). Next, after rules batch 6 lands: record the original's push on such a hull, write the test, then one small fix for both push helpers.",
       "why": "A found rule difference in how explosions and shoves spin the long ships.",
       "detail": ""
+    },
+    {
+      "id": "tools-xeon-measure-core-pin",
+      "lane": "follow-up",
+      "area": "tools-and-tests",
+      "size": "small",
+      "title": "The second test server cannot run the speed measurement",
+      "state": "Found 7 December: the speed-comparison tool pins itself to processor core 8, and the second server only has cores 0 to 7, so its sim speed measurement cannot run there at all; and the whole-fight speed test measures nothing for a change that moves the fight. Next: let the tool pick a core the server has, and give the whole-fight test a mode for changes that move fights.",
+      "why": "Speed checks for physics changes had to be done by hand on your PC.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4393,6 +4403,10 @@
     {
       "at": "2026-12-07T11:33:33Z",
       "what": "Added item physics-push-lever-offset-hulls (to-do): Area pushes turn long ships about a point 2 units off their true centre"
+    },
+    {
+      "at": "2026-12-07T11:33:33Z",
+      "what": "Added item tools-xeon-measure-core-pin (follow-up): The second test server cannot run the speed measurement"
     }
   ]
 }
