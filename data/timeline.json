@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T22:18:35Z",
+  "updated": "2026-12-07T22:27:21Z",
   "now": {
     "at": "2026-12-07T22:07:12Z",
     "text": "22:07 UTC: main = LANDING 21 (three landings today: 19, 20, 21; landing 19 is what is live). The landing-speed tools are installed on both test servers. Ready for tomorrow's first batch, with one test run and one release: five visible page fixes (reviewed), the Rust gateway tuning (cleared: its red guard was a flaw in the test, not the gateway), and, when built and reviewed, the Fame bars counting up and tighter network packing. Being built by the builder now: the next rules batch, the first bot fixes, the network packing, the Fame count-up. Your pick tonight: bots' controls are sent ahead so bots look right on a slow connection; that measurement is being reviewed by Mythos 5.2 at max and, independently, by a second model before anything is built. Sounds: seven kinds passed a blind listener and a page of about ten choices each is being prepared; then every recipe is rebuilt with properly separated layers, starting with explosions. Measuring now: the loading comparison of the shader-text change. Claude usage is 91 % of the week; Claude work stops at the limit, some time after midnight UTC; the builder's jobs and the test servers keep running."
@@ -226,7 +226,7 @@
       "area": "netcode",
       "since": "2026-12-06",
       "title": "Teammate bots' inputs are not sent to the page",
-      "state": "Your pick (21:50 UTC, 7 December): way 1, the server sends each bot's next controls ahead. Measured gain with 8 steps ahead: bots drawn almost exactly at 100 ms and much better at 200 ms, with bots reacting 0.13 seconds later and landing about 9 % fewer hits. The measurement has NOT been peer reviewed yet: an independent reviewer (a different model) is now checking the measuring tool, the 108 fights and the conclusion, and what switching it on by default touches. After that: tests first, the change, and one review before it lands.",
+      "state": "Reviewed (22:27 UTC, 7 December) by Mythos 5.2 at max, as you asked, and independently by a second model; both recomputed the figures from the raw results and agree. The gain is real: bots sit where the server has them, by 4 to 30 times more than the spread between fights. Their changes to the plan: send 6 steps ahead, not 8 (an opponent's page is never told more than 6 steps about an enemy bot, so 8 only makes bots react later); switch it on in the live server's settings, so offline play keeps today's bots; land it after the bot fixes now being built; and fix one fault first, proven by a run: with the lead on, a player who takes over a dead bot's seat gets launched by the bot's leftover button press. The '9 % fewer hits' cost figure was not solid; how much worse bots play is small but not pinned down. Next: tests, the build, one review.",
       "why": "Touching a teammate bot can mispredict for a moment; design choice for the owner once measured.",
       "detail": ""
     },
@@ -5118,6 +5118,10 @@
     {
       "at": "2026-12-07T22:18:35Z",
       "what": "Moved item page-conquest-fame-count-up (building -> built): Conquest results: the Fame bars count up with their sounds"
+    },
+    {
+      "at": "2026-12-07T22:27:21Z",
+      "what": "Updated item fu-bot-inputs (building): Teammate bots' inputs are not sent to the page"
     }
   ]
 }
