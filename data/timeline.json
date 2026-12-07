@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T21:20:15Z",
+  "updated": "2026-12-07T21:28:58Z",
   "now": {
     "at": "2026-12-07T21:13:13Z",
     "text": "21:13 UTC: main = LANDING 21 since 21:11 UTC (the deploy's own quick check made steadier; no game code changed). Landing 20 (the tools that shorten a landing's test run) went in at 20:19 and those tools are being installed on the test servers now. Landing 19 is what is live on the game. Held: the Rust gateway tuning; its one red guard turned out to be a flaw in the test's simulated bad line, not in the gateway, and the corrected guard is being proven. Built and in review: five visible page fixes. Being built by the builder: the next rules batch and the first bot fixes (bots see only what a player could, Razor bots fire, bots give up on shield generators they cannot break). Tests being written: the Conquest results' Fame bars counting up with sound (your decision), and tighter packing of the network update (the fixed size limit is dropped, as you said). Sounds: seven kinds passed a blind listener and a page of about ten choices each is being prepared; explosions, debris, the alarm and a chirp are being redesigned with layers after research; a second opinion on layering every kind of sound is being written. Claude usage is about 88 % of the week; Claude work stops at the limit, about 22:45 UTC; the builder's jobs and the test servers keep running."
@@ -2785,11 +2785,11 @@
     },
     {
       "id": "page-visible-batch",
-      "lane": "building",
+      "lane": "built",
       "area": "interface",
       "size": "medium",
       "title": "Eight visible page fixes: colours, a stuck bar, silent result bars, fake menu rows",
-      "state": "Build running, with two corrections from the test writer (20:44 UTC, 7 December). First, I had one item the wrong way round: in the original a neutralised outpost's turret platforms KEEP the last capturer's colour; ours wrongly turns them amber, and the fix makes them keep the colour. Second, the Piloting lesson's upgrade objective was dropped: the original never shows that line at all, so there is nothing to see. That leaves five fixes: the turret platforms' colour; the LEVELED UP bar hidden on menus as in the original (also in split screen); no grey fake rows in the respawn menu; Mining Colony lamps hold 0.1 s; a neutralised Research Station's lower panel glows full white. The tests fail on today's game for exactly those reasons (20 cases). Held back for your word: the Conquest results counting Fame with sound.",
+      "state": "Built and reviewed (21:28 UTC, 7 December): the review passed all five fixes with nothing to fix first. It checked each against the original in the awkward cases too (an outpost never captured or captured twice, a player who joins late, every frame rate, a hidden tab, both Research Station variants) and found no cost per picture worth measuring. It lands in the next quick batch, together with the Fame count-up and the tighter network packing if they are ready, and is then released to the live game. Two small follow-ups it found, neither new: in split screen, player 2's own Start menu does not hide their LEVELED UP bar; and the lesson's exit prompt should hide the bar as in the original.",
       "why": "These are the open differences a player notices most often, and none needs the simulation changed.",
       "detail": ""
     },
@@ -5068,6 +5068,10 @@
     {
       "at": "2026-12-07T21:20:15Z",
       "what": "Updated item net-shrink-update-physics-columns (building): Shrink the network update: stop sending physics bookkeeping the page does not need"
+    },
+    {
+      "at": "2026-12-07T21:28:58Z",
+      "what": "Moved item page-visible-batch (building -> built): Eight visible page fixes: colours, a stuck bar, silent result bars, fake menu rows"
     }
   ]
 }
