@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T14:13:24Z",
+  "updated": "2026-12-07T14:13:25Z",
   "now": {
     "at": "2026-12-07T13:57:48Z",
     "text": "13:57 UTC: main = landing 17, live on the Rust gateway. Rules batch 6 is re-proved: its recorded fights are unchanged, the reference is re-recorded (four engines agree), and one last cross-engine check is running; then it goes to main as landing 18 and is deployed. Batch 7 (lesson script messages, sound hook order, AI ships bouncing off rocks, the live-match check tool, online input fixes) is merged on top of it and is re-recording its fights now; its whole test run follows. WebTransport on the site's real certificate: both parts built, second review running. Sound Kit: packaged as a skill, benchmark set building; the Warden sound page was republished without the builder's lean. Physics: tests for pushes on off-centre hulls are being locked. Effects rounds 2 and 3 and the Warden sounds wait for the owner's picks."
@@ -1162,12 +1162,12 @@
     },
     {
       "id": "triage-f09",
-      "lane": "built",
+      "lane": "waiting-on-owner",
       "area": "rules",
       "since": "2026-11-28",
       "size": "medium",
       "title": "Ore transfer requests on bad links, upgrade-before-XP order, and pickup outcomes [F09, OC-26, OC-27]",
-      "state": "Built and reviewed (7 December, 08:00 UTC): mergeable. One tap of TRANSFER ORE gives exactly 5 ore whatever the connection does, and a level-up paid by your ore comes before your XP, as in the original. It is in rules batch 6, which is being put together now. One flag for you: the original plays a second pickup sound for a ship that takes nothing; it looks like an accident of the original, so ours keeps one sound unless you say otherwise.",
+      "state": "In main since landing 18 (7 December, 14:11 UTC): one tap of TRANSFER ORE gives exactly 5 ore whatever the connection does, and a level-up paid by your ore comes before your XP, as in the original. One call left for you: the original plays a second pickup sound for a ship that takes nothing; it looks like an accident of the original, so ours keeps one sound unless you say otherwise.",
       "why": "A player on a bad connection can lose ore he did not mean to give.",
       "detail": "11-28 rules audit fix #9 (covers findings 39, B30, B42, B55)."
     },
@@ -4573,6 +4573,10 @@
     {
       "at": "2026-12-07T14:13:24Z",
       "what": "Moved item triage-f03 (built -> to-do): Marksman mini-missile splits, crate single-blast guarantee, and duplicate script timers [F03, SH-12, SH-30, SH-31, MF-12, LS-12]"
+    },
+    {
+      "at": "2026-12-07T14:13:25Z",
+      "what": "Moved item triage-f09 (built -> waiting-on-owner): Ore transfer requests on bad links, upgrade-before-XP order, and pickup outcomes [F09, OC-26, OC-27]"
     }
   ]
 }
