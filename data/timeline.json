@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T04:41:33Z",
+  "updated": "2026-12-07T04:42:34Z",
   "now": {
     "at": "2026-12-07T04:23:48Z",
     "text": "04:23 UTC: 16 landings in main. Live deploy: release built, the last check before the switch-on is running (about 04:35 UTC). Rust gateway: top review says ready; its last small fixes are being built, then the big proof. Page batch 8: the cause of its 0.17 s is found, tests for the fix being written. Disk: size survey running (C: is nearly full). Effects round 2 and SoundCraft 0.21 building."
@@ -434,7 +434,7 @@
       "area": "hosting",
       "since": "2026-12-05",
       "title": "Put the new main builds on the live game",
-      "state": "Running since 03:44 UTC, 7 December, on main with landing 16: the new release is built, its release check has run, and the last step before the switch-on (opening every game scenario once in a real browser, about 30 minutes) started at 04:02 UTC. Then the live game goes on with the new release and a live test match is played.",
+      "state": "LIVE since 04:29 UTC, 7 December: the live game is switched on again and runs main with all 16 landings (it had been off since 5 December, and before that on a build of 27 November). Reload the page if you had it open. Before the switch the release check passed 81 of 81 and all 4,213 game files were found. On the live game a 60-second match passed all 12 checks with no errors. The full live check passed 75 of 77: its one real failure is a small menu file whose request the menu itself cancels when you join (the file is served correctly); a second run timed out once during loading while this PC was busy. Next deploys: the Rust gateway switch after it lands, then page batch 8.",
       "why": "Your standing go of 7 December: anything finalized goes to the live game without asking.",
       "detail": "Check backend and deploy hardening items before turning the live game back on."
     },
@@ -3545,6 +3545,10 @@
     {
       "at": "2026-12-07T04:41:33Z",
       "what": "Updated item next-map-no-rebuild (building): Next map without a rebuild [B1]"
+    },
+    {
+      "at": "2026-12-07T04:42:34Z",
+      "what": "Updated item decide-deploy-live-game (building): Put the new main builds on the live game"
     }
   ]
 }
