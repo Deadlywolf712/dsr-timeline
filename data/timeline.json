@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T05:00:24Z",
+  "updated": "2026-12-07T05:00:26Z",
   "now": {
     "at": "2026-12-07T04:42:36Z",
     "text": "04:42 UTC: THE LIVE GAME IS ON since 04:29 UTC with all 16 landings (reload the page). 60-second live match: 12 of 12 checks, no errors. Rust gateway: its last small fixes are being built, then the big proof. Page batch 8: one fix left (the 0.17 s), tests being written. Disk: survey done, 376 GB of old working folders on C: being checked for safe removal. Warden sound set and effects round 2 building."
@@ -566,7 +566,7 @@
       "since": "2026-12-05",
       "size": "large",
       "title": "Rust network gateway (WebTransport) becomes the default",
-      "state": "The top review (third pass) says it is ready to be the default: the three faults of the last review are fixed in the program itself, and memory levels off (not a leak). Before it lands: one old memory test is being replaced by the better one, three small safety checks are being added (so nobody can believe Rust is live while Go runs), and the docs. The merge with today's main is being prepared. Then the whole-suite proof with both gateways and both browsers, a playable match, main, and the switch on the live game (its own small step: settings written again, one restart).",
+      "state": "All fixes are built and tested: the three faults of the second review, plus three safety checks so nobody can believe Rust is live while Go runs (all 11 new tests pass). Memory: a 14,000-join run shows it growing ever more slowly (not a leak); the old 5,000-join memory test turned out to pass or fail by chance, so it is being replaced by a 12,000-join one. One review of the last small changes is running. Then: the whole-suite proof on the merge with main (already prepared), a playable match, main, and the switch on the live game.",
       "why": "Your word of 7 December: Rust WebTransport is to be the default, Go kept as the fallback.",
       "detail": ""
     },
@@ -3605,6 +3605,10 @@
     {
       "at": "2026-12-07T05:00:24Z",
       "what": "Added item hosting-rust-gateway-memory-soak (follow-up): Long memory soak of the Rust gateway (100,000 joins)"
+    },
+    {
+      "at": "2026-12-07T05:00:26Z",
+      "what": "Updated item hosting-rust-gateway (built): Rust network gateway (WebTransport) becomes the default"
     }
   ]
 }
