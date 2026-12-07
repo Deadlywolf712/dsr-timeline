@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T18:54:14Z",
+  "updated": "2026-12-07T18:54:15Z",
   "now": {
     "at": "2026-12-07T18:45:21Z",
     "text": "18:45 UTC: LANDING 19 (batch 7) is LIVE and CHECKED: on the game since 18:17 UTC on the Rust gateway; the whole live match check passed 9 of 9 at 18:44 UTC (one match played out, the next watched from start to its end screen, no errors; a Firefox session to the Rust gateway was ready in 132 ms). Working at this moment: the Rust gateway's final tuning proofs (main test server, free again); tests for the next rules batch (six differences a player can notice) and for eight visible page fixes; the review of the push fix for off-centre ships; the last proof runs for the tools that cut a landing's test run (reviewed: ready to merge); the prediction measurement's 60-second fights; the loading comparison of the shader-text change; the Sound Kit's improvement round; two design checks (shrinking the network update back under your size bar, four plain bot bugs); and a correction of the differences ledger (276 of 466 known differences are already closed in main). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted on 1 December; I let it through provisionally."
@@ -204,11 +204,11 @@
     },
     {
       "id": "fu-bot-inputs",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-12-06",
       "title": "Teammate bots' inputs are not sent to the page",
-      "state": "Known; an off-by-default bot-lead option exists for later measurement.",
+      "state": "Being measured (18:54 UTC, 7 December): the prediction report showed bots are the ships drawn least exactly (up to 5 units off at 200 ms, 14 with burst loss), because a bot's controls are unknown to your page until its state arrives. Measured now, before anything is built: the existing switch that lets bots decide a few ticks ahead, what that costs in how bots play, whether the server can simply send a bot's already-decided controls ahead (so the bot plays the same), and faster easing after a correction.",
       "why": "Touching a teammate bot can mispredict for a moment; design choice for the owner once measured.",
       "detail": ""
     },
@@ -4890,6 +4890,10 @@
     {
       "at": "2026-12-07T18:54:14Z",
       "what": "Moved item net-pred-quality-report (building -> built): Complete the 36-cell online hit-prediction quality report"
+    },
+    {
+      "at": "2026-12-07T18:54:15Z",
+      "what": "Moved item fu-bot-inputs (follow-up -> building): Teammate bots' inputs are not sent to the page"
     }
   ]
 }
