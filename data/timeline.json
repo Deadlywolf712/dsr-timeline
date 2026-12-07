@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T09:36:25Z",
+  "updated": "2026-12-07T09:36:27Z",
   "now": {
     "at": "2026-12-07T09:28:46Z",
     "text": "09:28 UTC: The live game runs on the Rust gateway; its first live hour was clean. RULES BATCH 6 (five reviewed fixes): recordings being re-made, then the whole test run, one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review done, one more fix round running, one question for you. Physics: tests for all 16 AI hulls locked against a new recording of the original; builder next. Page speed: cause of the early skipped picture named, first fix (cockpit text measuring) in tests. Lessons: two invisible 1/60 s differences being locked. Hosting: live whole-match check being built."
@@ -2658,7 +2658,7 @@
       "area": "sound",
       "size": "small",
       "title": "Destroyed turrets, crates and probes play their engine-stop tail twice",
-      "state": "Found 7 December while checking the lesson scripts: when a turret, cargo crate, probe, barrier generator or structure node is destroyed, the original plays its short engine-stop tail once (it deletes the sound object before the second stop sound is sent); our sound table plays it twice, the second copy higher and quieter, in every mode (43 destruction lists). Probably hidden under the explosion; not listened to. Tests are being written from the original's order (09:05 UTC), then the builder corrects the table's generator.",
+      "state": "Tests locked (7 December, 09:35 UTC) and the builder is at work: the generator of the sound table learns the original's order on a destruction, which drops the second engine-stop sound on 43 destroyed-object lists (turrets, crates, probes, the barrier generator, structure nodes) and 19 silent ones that follow the same rule; annihilations keep both sounds, as in the original. All 166 original packages the table names were read; none has a different order. Not listened to.",
       "why": "A rule difference in what you hear on every destroyed object; cheap to fix.",
       "detail": ""
     },
@@ -4221,6 +4221,10 @@
     {
       "at": "2026-12-07T09:36:25Z",
       "what": "Updated item triage-f13 (building): Due script messages, retired listeners, and tutorial death events [F13, LS-30]"
+    },
+    {
+      "at": "2026-12-07T09:36:27Z",
+      "what": "Updated item sound-destroyed-object-double-tail (building): Destroyed turrets, crates and probes play their engine-stop tail twice"
     }
   ]
 }
