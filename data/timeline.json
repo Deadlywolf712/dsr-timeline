@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T21:40:42Z",
+  "updated": "2026-12-07T21:40:43Z",
   "now": {
     "at": "2026-12-07T21:13:13Z",
     "text": "21:13 UTC: main = LANDING 21 since 21:11 UTC (the deploy's own quick check made steadier; no game code changed). Landing 20 (the tools that shorten a landing's test run) went in at 20:19 and those tools are being installed on the test servers now. Landing 19 is what is live on the game. Held: the Rust gateway tuning; its one red guard turned out to be a flaw in the test's simulated bad line, not in the gateway, and the corrected guard is being proven. Built and in review: five visible page fixes. Being built by the builder: the next rules batch and the first bot fixes (bots see only what a player could, Razor bots fire, bots give up on shield generators they cannot break). Tests being written: the Conquest results' Fame bars counting up with sound (your decision), and tighter packing of the network update (the fixed size limit is dropped, as you said). Sounds: seven kinds passed a blind listener and a page of about ten choices each is being prepared; explosions, debris, the alarm and a chirp are being redesigned with layers after research; a second opinion on layering every kind of sound is being written. Claude usage is about 88 % of the week; Claude work stops at the limit, about 22:45 UTC; the builder's jobs and the test servers keep running."
@@ -2842,6 +2842,16 @@
       "state": "Tests locked, build started (21:32 UTC, 7 December). The tests were written from the original: the Conquest results count each player's Fame up with the fill sound, its stop and the level-up chime. The builder reuses what the Escape Run results already do and only animates the Fame figures on the results look you picked. The data path is kept general so a second bar for account leveling can be added later. It lands with tomorrow's first batch and is then released.",
       "why": "The original counts Fame up at the end of every Conquest match; ours showed it still and silent.",
       "detail": ""
+    },
+    {
+      "id": "net-recovery-after-one-lost-packet",
+      "lane": "to-do",
+      "area": "netcode",
+      "size": "medium",
+      "title": "After one lost packet the page waits about a round trip for a usable update",
+      "state": "Found by the prediction follow-up measurement (7 December), not started: after a single lost packet the following updates all arrive, yet the page cannot build a complete state from them for about one round trip, because they are coded against an update the page never got; the server only learns of the loss later. These are the longest gaps in the measurements (16 to 25 updates), longer than a real burst of loss. The fix is on the sending side: what the server codes the next updates against after a loss. Also measured: an update that fits one packet would save 28 to 58 % of the updates lost in bursts and 59 to 97 % of those lost to single drops, which is what the network packing design is for.",
+      "why": "It is the largest source of long guessing on a lossy line, and it is a fixable behaviour, not bad luck.",
+      "detail": ""
     }
   ],
   "log": [
@@ -5084,6 +5094,10 @@
     {
       "at": "2026-12-07T21:40:42Z",
       "what": "Moved item fu-bot-inputs (building -> waiting-on-owner): Teammate bots' inputs are not sent to the page"
+    },
+    {
+      "at": "2026-12-07T21:40:43Z",
+      "what": "Added item net-recovery-after-one-lost-packet (to-do): After one lost packet the page waits about a round trip for a usable update"
     }
   ]
 }
