@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T20:56:20Z",
+  "updated": "2026-12-07T20:56:21Z",
   "now": {
     "at": "2026-12-07T20:21:25Z",
     "text": "20:21 UTC: main = LANDING 20 since 20:19 UTC (quick batch 8a: the tools that shorten a landing's test run; no game code changed, so nothing a player sees is different and nothing was released). Landing 19 is what is live on the game. Next into main: quick batch 8b (the Rust gateway tuned past Go, and a steadier deploy check): its runs end about 20:45 UTC; one loss guard on the Rust gateway was red in a shared run and is being run alone to see whether it was chance; if green it goes to main about 21:00 and is released to the live game. Being built by the builder: the next rules batch and six visible page fixes. Tests being written: the lossless shrink of the network update, and the first bot fixes. Measuring: bots' controls ahead and faster easing (prediction follow-ups); the loading comparison starts by itself when the landings' runs are done. The Sound Kit is running its checkpoint bench. Waiting for your word: the 12 v 12 network update is 2 % over the size you accepted (fix on its way), and whether the Conquest results should count Fame up with sound. Claude usage is about 80 % of the week; Claude work stops at the limit, about 22:15 UTC; the builder's jobs and the test servers keep running."
@@ -2760,7 +2760,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Design check done, tests being written (18:48 UTC, 7 December). The builder measured on main that the update can go back under your accepted figure with no change at all to what a page receives, predicts or shows: three lossless packing changes in the network code bring the 12 v 12 figure from 80,726 to about 78,660 bytes (your bar is 78,952). Correction to my earlier note: in this test the added bytes are a yaw value (56 %), each AI ship's spin (36 %) and a small mask (8 %); my first split came from a different measurement. Nothing in the simulation changes and no recorded fight moves. Also measured for the larger goal: a live 12 v 12 update takes 2.4 packets on average today, and more than half of its bytes are physics bookkeeping the page never draws; that is a later, separate proposal.",
+      "state": "Changed by your word (20:56 UTC, 7 December): the fixed size limit is gone; the job is to compress what can realistically be compressed, by design. Step one, in tests now: lossless packing of the physics values AI ships send since the rock-bounce fix: about 24 bytes per update today, about 5 after, with nothing a page receives or predicts changed. Step two: a design for sending only what a page needs. Measured on main: in a live 12 v 12 fight an update takes 2.4 packets on average and more than half of its bytes are physics bookkeeping the page never draws; an update that fits fewer packets is lost less often on a bad line. I bring you that design, not a byte target. The size tests stay as plain guards against growth nobody noticed.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -5063,6 +5063,10 @@
     {
       "at": "2026-12-07T20:56:20Z",
       "what": "Added item page-conquest-fame-count-up (building): Conquest results: the Fame bars count up with their sounds"
+    },
+    {
+      "at": "2026-12-07T20:56:21Z",
+      "what": "Updated item net-shrink-update-physics-columns (building): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
