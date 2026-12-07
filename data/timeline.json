@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T15:59:14Z",
+  "updated": "2026-12-07T15:59:21Z",
   "now": {
     "at": "2026-12-07T15:36:17Z",
     "text": "15:36 UTC: main = landing 18 (rules batch 6), live and checked on the game since 14:45 UTC. Batch 7 (six reviewed pieces) is in its whole test run on both test servers: the core checks passed (recorded fights as re-recorded, speed within spread); so far the run has shown no behaviour break, only values and file pins that the batch moves on purpose, which a test author is restating (one needs a reviewer's ruling first). Expected in main at about 17:40 UTC. Sound: the ledger is studio-built only and republished; the generator's improvement round (weak kinds, speed, Surge patch text, ten different choices per sound) is running. WebTransport tuning past Go: tests locked, builder at work. Page speed: tests for the loading's shader text are being written. Physics: the lock for pushes on off-centre hulls is in its last runs. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2787,6 +2787,16 @@
       "state": "To do (from Gemini's opinion, 7 December): every network test so far uses evenly spread loss over a local link. Real lines lose packets in bursts, reorder them, and have slow uplinks. Add those cases on the test server, check the known gap where an old input that arrives late can overwrite a newer one, and try Safari once. Starts after the gateway's first tuning round.",
       "why": "Players on Wi-Fi and mobile lines will hit what local tests cannot show.",
       "detail": ""
+    },
+    {
+      "id": "bots-four-plain-bugs",
+      "lane": "to-do",
+      "area": "bots",
+      "size": "medium",
+      "title": "Four plain bot bugs",
+      "state": "To do (from Gemini's opinion, 7 December; all four are written down in the bots document): a healer bot fires its gun at the teammate it is healing; bots spend 5 to 8 percent of a match pushing against scenery; a bot keeps shooting a barrier generator it cannot out-damage; bots see enemies and mines they should not. Starts when batch 7 has landed.",
+      "why": "They are visible in every match with bots.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4701,6 +4711,10 @@
     {
       "at": "2026-12-07T15:59:14Z",
       "what": "Added item hosting-real-internet-line-tests (to-do): Test the network code on bad real-world lines"
+    },
+    {
+      "at": "2026-12-07T15:59:21Z",
+      "what": "Added item bots-four-plain-bugs (to-do): Four plain bot bugs"
     }
   ]
 }
