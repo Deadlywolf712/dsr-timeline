@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T00:35:24Z",
+  "updated": "2026-12-07T00:39:29Z",
   "now": {
     "at": "2026-12-07T00:30:45Z",
     "text": "00:30 UTC: 14 landings in main. The ship-entry fix's last failing test was a stale test helper, now corrected and passing; the batch is being moved to the staging line for its playable match. The launch fix is three runs into six (verdict about 02:30 UTC). Effects: the rework pilot is on your rings page. Sound: the listening model shortlisted six sounds and is building one from scratch."
@@ -543,14 +543,14 @@
     },
     {
       "id": "hosting-rust-gateway",
-      "lane": "built",
+      "lane": "building",
       "area": "hosting",
       "since": "2026-12-05",
-      "title": "Rust network gateway alternative",
-      "state": "Built on its branch and held while the Go gateway remains the default.",
+      "size": "medium",
+      "title": "Rust network gateway (WebTransport), to replace the Go one",
+      "state": "Built by 5 December with its two review blockers fixed, then left parked for a day and a half. Picked up again on 7 December: its second review is running (both fixes, the whole gateway, and a trial merge with today's main). Next: it lands in main as a switchable option with Go still the default, one real match is played through it, and switching the default is your word.",
       "why": "Ready for final review and a later switch decision once higher-priority gameplay batches land.",
-      "detail": "",
-      "size": "medium"
+      "detail": ""
     },
     {
       "id": "fx-chips-firelight-colors",
@@ -3301,6 +3301,10 @@
     {
       "at": "2026-12-07T00:35:24Z",
       "what": "Moved item fx-pick-rings (waiting-on-owner -> building): Pick new look for rings, fields, cones, and turret shield dome [C1]"
+    },
+    {
+      "at": "2026-12-07T00:39:29Z",
+      "what": "Moved item hosting-rust-gateway (built -> building): Rust network gateway (WebTransport), to replace the Go one"
     }
   ]
 }
