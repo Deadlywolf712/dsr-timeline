@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T12:36:04Z",
+  "updated": "2026-12-07T12:50:21Z",
   "now": {
     "at": "2026-12-07T12:07:04Z",
     "text": "12:07 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): eight of twelve pieces of its whole test run have passed, plus the core checks and the gateway run; four pieces to go, then one playable match and into main. Ready for the batch after it: every AI ship on the original's physics path, lesson script timing, the destroyed-object sound fix, the live whole-match tool. Held for a fair measurement: the cockpit text fix (it halves the loading's memory churn but did not shorten the pause in play). Being built: the lost online input fixes, the Sound Kit's last fix round. In tests: certificate for account-linked servers. Effects round 3 is on your pages."
@@ -2504,11 +2504,11 @@
     },
     {
       "id": "net-input-fixes-leave-and-tab-return",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "size": "medium",
       "title": "Two online input bugs: a leaving ship goes early; first inputs lost after a hidden tab",
-      "state": "Tests locked (7 December, 12:00 UTC; 11 fail before the fix, 8 guards) and the builder is at work. All three November glitches are still in today's game, online only and rare: a leaving ship can stop or jump a moment early when anyone joins or tries to; a player back from another tab can lose his first moves (up to 0.1 s) when two packets arrive out of order; and the server sometimes throws away a correction for a move it never actually sent. The old fix cannot be copied as it was: it would now give a newcomer the player number a leaving ship is still flying under, and the tests forbid that. Then one review; lands in the batch after rules batch 6.",
+      "state": "Built (7 December, 13:10 UTC) and in its gate review: a leaving ship now finishes its last moves when someone joins, a player back from another tab keeps his first moves, and the server no longer throws away a correction for a move it never sent; a leaving ship keeps its player number until it is gone. Its own tests and the related ones pass. One older test of the player numbers expects the old behaviour; the reviewer decides whether that is the rule changing on purpose or a real fault. Lands in the batch after rules batch 6.",
       "why": "A leaving ship can go up to 0.13 s early when anyone asks to join, and a player back from a hidden tab can lose his first 1 to 3 inputs.",
       "detail": ""
     },
@@ -4443,6 +4443,10 @@
     {
       "at": "2026-12-07T12:36:04Z",
       "what": "Updated item decide-proof-speed-live-half (waiting-on-owner): A landing's whole test run takes 4 hours while the live game is up: pause the game for it when nobody plays?"
+    },
+    {
+      "at": "2026-12-07T12:50:21Z",
+      "what": "Moved item net-input-fixes-leave-and-tab-return (building -> built): Two online input bugs: a leaving ship goes early; first inputs lost after a hidden tab"
     }
   ]
 }
