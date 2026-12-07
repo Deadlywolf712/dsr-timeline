@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T20:56:19Z",
+  "updated": "2026-12-07T20:56:20Z",
   "now": {
     "at": "2026-12-07T20:21:25Z",
     "text": "20:21 UTC: main = LANDING 20 since 20:19 UTC (quick batch 8a: the tools that shorten a landing's test run; no game code changed, so nothing a player sees is different and nothing was released). Landing 19 is what is live on the game. Next into main: quick batch 8b (the Rust gateway tuned past Go, and a steadier deploy check): its runs end about 20:45 UTC; one loss guard on the Rust gateway was red in a shared run and is being run alone to see whether it was chance; if green it goes to main about 21:00 and is released to the live game. Being built by the builder: the next rules batch and six visible page fixes. Tests being written: the lossless shrink of the network update, and the first bot fixes. Measuring: bots' controls ahead and faster easing (prediction follow-ups); the loading comparison starts by itself when the landings' runs are done. The Sound Kit is running its checkpoint bench. Waiting for your word: the 12 v 12 network update is 2 % over the size you accepted (fix on its way), and whether the Conquest results should count Fame up with sound. Claude usage is about 80 % of the week; Claude work stops at the limit, about 22:15 UTC; the builder's jobs and the test servers keep running."
@@ -2843,6 +2843,16 @@
       "state": "To do (found 7 December while writing tests): the original plays the launch-points chime once when a match's first respawn menu opens, and once for a fresh page after a reconnect. Ours never plays it at a match's first menu. The list had this described the wrong way round (as a false chime on reconnect), so it was taken out of the page batch; it needs its own small test and fix in the next page batch.",
       "why": "Heard at the start of every match in the original.",
       "detail": ""
+    },
+    {
+      "id": "page-conquest-fame-count-up",
+      "lane": "building",
+      "area": "interface",
+      "size": "small",
+      "title": "Conquest results: the Fame bars count up with their sounds",
+      "state": "Your decision (20:56 UTC, 7 December): the Fame bars should count up. The tests are being written now from the original: when the count starts, how fast it runs, the fill sound, its stop and the level-up chime, also in split screen. It sits on the results look you picked and only animates the Fame figures already there. The Escape Run results already do this, so most of it is reused. Built so that a second bar for account leveling can be added later, as you plan.",
+      "why": "The original counts Fame up at the end of every Conquest match; ours showed it still and silent.",
+      "detail": ""
     }
   ],
   "log": [
@@ -5049,6 +5059,10 @@
     {
       "at": "2026-12-07T20:56:19Z",
       "what": "Removed item decide-conquest-results-fame-count (Conquest results: should the Fame bars count up with sound, as in the original?): Answered by you on 7 December: the Fame bars should count up; account leveling comes later."
+    },
+    {
+      "at": "2026-12-07T20:56:20Z",
+      "what": "Added item page-conquest-fame-count-up (building): Conquest results: the Fame bars count up with their sounds"
     }
   ]
 }
