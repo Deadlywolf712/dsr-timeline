@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T19:27:28Z",
+  "updated": "2026-12-07T19:37:55Z",
   "now": {
     "at": "2026-12-07T18:54:17Z",
     "text": "18:54 UTC: main = LANDING 19 (batch 7), live and checked since 18:44 UTC. YOUR PREDICTION QUESTION IS ANSWERED by measurement: predicting other ships is clearly better than drawing them in the past at every ping tested (bots 0.9 to 5.2 units off with prediction against 22 to 52 without; 94 to 100 % of the hits shown for your shots were real), so the netcode stays; details on the timeline item and soon on your Prediction Ledger. Also new: the push fix for off-centre ships passed its review and waits for batch 8; a lossless way to bring the network update back under your size bar is designed and its tests are being written. Working at this moment: quick batch 8a (the landing-speed tools, the deploy log, maybe the Rust gateway tuning; its whole test run starts about 20:00 UTC); tests for the next rules batch and for eight visible page fixes; the Rust gateway's final proofs; the loading comparison; the Sound Kit round; the bot-bugs design check; follow-up measurements for prediction (bots' controls ahead, faster easing). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted; I let it through provisionally."
@@ -2327,11 +2327,11 @@
     },
     {
       "id": "hosting-rust-gateway-past-go",
-      "lane": "built",
+      "lane": "on-its-way",
       "area": "hosting",
       "size": "medium",
       "title": "Tune the Rust gateway past what Go could do, stability kept",
-      "state": "Round one is built and its code is reviewed (7 December, 16:57 UTC): nothing to fix. The reviewer read the patch inside the network library line by line: loss recovery stays correct, nothing is dropped while a line is healthy, no update is sent torn, no input or reliable message can be lost, and the faster join opens no new hole. The verdict is conditional on the proof runs, which are still waiting on the main test server behind batch 7: every new row green against Go, the 128-player load row, and each guard failing against its deliberately wrong build. It then lands in the next batch and goes to the live game with a written watch list; switching back to the Go gateway stays one setting away. Measured over simulated lines, not the real internet.",
+      "state": "Reviewed and on its way to main (19:37 UTC, 7 December): the final review passed it with nothing to fix, on proofs run on the final version. Measured on the test server: the Rust gateway now joins as fast as the Go one (about 123 ms against 164 before, on a 20 ms line); through a 3-second freeze its slowest updates arrive in 22 ms where Go's take 71; no player input was lost in any freeze test; and with 128 sessions it needs about half of Go's processor time and memory. One optional test that plays a match through the gateway turned out to be broken in main already (it has never passed on record); the review ruled it does not block, the deploy's own live match check stands in for it, and repairing that test is its own small item. It is being assembled into quick batch 8b with the smoke-check fix; it goes live with the next release.",
       "why": "Your questions of 7 December: use the fact that it is Rust to get more than Go could, and tune it for connection stability, while keeping it stable.",
       "detail": ""
     },
@@ -4950,6 +4950,10 @@
     {
       "at": "2026-12-07T19:27:28Z",
       "what": "Updated item landing-batch-8a-quick (on-its-way): Quick batch 8a: the landing-speed tools, the deploy log, maybe the Rust gateway tuning"
+    },
+    {
+      "at": "2026-12-07T19:37:55Z",
+      "what": "Moved item hosting-rust-gateway-past-go (built -> on-its-way): Tune the Rust gateway past what Go could do, stability kept"
     }
   ]
 }
