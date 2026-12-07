@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T07:55:57Z",
+  "updated": "2026-12-07T07:55:58Z",
   "now": {
     "at": "2026-12-07T07:51:02Z",
     "text": "07:51 UTC: LANDED: the Rust network gateway is in main (landing 17, 07:49 UTC). The live game and site are being brought back now, first on Go, then switched to Rust after a green check. Rules batch 6: seed pod ready; crate, ore-transfer and drone fixes in review; upgrade timing being built. Physics: AI rock-bounce tests being written. Sound Kit tools in review; the SoundCraft 0.21 port is closed. Effects round 2 rendering. Branch sweep running."
@@ -2551,6 +2551,16 @@
       "state": "Found in the branch sweep of 7 December: built 4 to 12 November, never landed, although every helper is told to add what it learns to it. The cookbook rides into main with rules batch 6 after a check that no key is in it (started 08:00 UTC, 7 December); the wreck kit on the same branch waits for the late visual pass.",
       "why": "A helper following the rule found nothing to add to.",
       "detail": ""
+    },
+    {
+      "id": "net-go-gateway-lost-close",
+      "lane": "follow-up",
+      "area": "netcode",
+      "size": "small",
+      "title": "Go gateway: about 1 in 200 crossing closes stays open",
+      "state": "Found in the branch sweep of 7 December: a fix was built on 18 November and never landed. Probably no longer needed: Rust is the default gateway since landing 17 and Go is only the fallback. The branch is kept; reopened only if Go stays in public hosting.",
+      "why": "A connection that should end cleanly sometimes hangs on the Go gateway.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3929,6 +3939,10 @@
     {
       "at": "2026-12-07T07:55:57Z",
       "what": "Added item tools-tripo-cookbook (building): The Tripo cookbook (prompt patterns, limits, true credit costs) into main"
+    },
+    {
+      "at": "2026-12-07T07:55:58Z",
+      "what": "Added item net-go-gateway-lost-close (follow-up): Go gateway: about 1 in 200 crossing closes stays open"
     }
   ]
 }
