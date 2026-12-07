@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T20:05:34Z",
+  "updated": "2026-12-07T20:19:52Z",
   "now": {
     "at": "2026-12-07T19:58:57Z",
     "text": "19:58 UTC: main = LANDING 19 (batch 7), live and checked. LANDING 20 is being moved into main right now: quick batch 8a (the tools that shorten a landing's test run; no game code) passed its test run and is in its playable check. Next: quick batch 8b (the Rust gateway tuned past Go, and a steadier deploy check) is in its test run, expected in main about 21:00 UTC and then released to the live game. Being built by the builder now: the next rules batch (five differences from the original, read from the original one by one) and six visible page fixes. Tests being written: the lossless shrink of the network update back under your size bar, and the first bot fixes (bots that see too much, Razor bots that never fire, bots stuck on a barrier generator). Measured tonight: predicting other ships is clearly better than drawing them in the past (details on your Prediction Ledger); follow-up measurements for bots and easing are running. Waiting for your word: the 12 v 12 network update is 2 % over the size you accepted (fix on its way), and whether the Conquest results should count Fame up with sound. Claude usage is at 79 % of the week and rising about 9 % an hour: Claude work stops when it reaches the limit, about 22:15 UTC; the builder's jobs and the test servers keep running."
@@ -177,6 +177,15 @@
       "title": "AI ships now bounce and spin off rocks like player ships, as in the original; lesson script messages arrive in the original's order; destroyed turrets, crates and probes no longer play their engine-stop sound twice; three online input fixes; account-linked game servers can use the fast connection with the site's real certificate; a tool that watches a whole live match after a deploy",
       "detail": "The three online input fixes: a leaving ship finishes its last moves, the first moves after returning from another tab are kept, and the server counts a move as shown only when it really went out. One thing waits for your word: the network update grew about 2 % in 12 v 12 because AI ships now carry real physics state. That passed the size you accepted on 1 December; the coordinator let it through for now, and your answer on the item \"Your network size bar was passed by 2 %\" decides it. Batch 7 reached main after its whole suite on both test servers, eight test restatements proven on the main server, a new four-browser reference (all four agree) and a playable match.",
       "proof": "Whole suite and proofs: 20261207-151619-b7-suite-quiet-03e0, 20261207-151641-b7-suite-gateway-8831, 20261207-151659-b7-suite-longquick-1cee, 20261207-154550-b7-suite-alloc-a08b, 20261207-154553-b7-suite-mquiet1-a0bd, 20261207-154556-b7-suite-mquiet2-db36, 20261207-154558-b7-suite-mquiet3-4dd0, 20261207-154601-b7-suite-mquiet4-f6da, 20261207-154647-b7-suite-mquiet5-c12f, 20261207-151134-b7-suite-xq1-0e0a, 20261207-151221-b7-suite-xq2-f328, 20261207-151309-b7-suite-xq3-272a, 20261207-151357-b7-suite-xq4-303e, 20261207-151445-b7-suite-xq5-c75a, 20261207-151533-b7-suite-xq6-d059, 20261207-154538-b7-suite-xquiet1-1fdb, 20261207-153341-b7-rerun-prejoin-log-9d2b, 20261207-165107-b7-restated-quick-d4e0, 20261207-165115-b7-restated-quiet-c391, 20261207-165753-b7-interest-pin-proof-97db, 20261207-172719-b7-rerun-xquiet-reds-b6e6, 20261207-173640-b7-spb-provisional-proof-779b; playable match 20261207-174511-playable-a43c-cf36 passed."
+    },
+    {
+      "at": "2026-12-07T20:19:51Z",
+      "from": "a43cb278d",
+      "to": "9da395d16",
+      "commits": 117,
+      "title": "Landing 20 (quick batch 8a): the tools that shorten a landing's test run",
+      "detail": "In main: the tools that cut a landing's test run (the four-engine recording side by side, longest files first, the slow non-timing files off the exclusive lane, a script that lists every old test pinning a changed file, a stricter mover check for the cross-engine test), and the deploy log for landing 19. No game code changed, so nothing a player sees is different and no recorded fight moved. The tools are not installed on the test servers yet; that is the next step.",
+      "proof": "Whole suite and proofs: 20261207-185239-b8a-short-merge-e3f0, 20261207-185913-b8a-suite-xq1-f665, 20261207-185947-b8a-suite-xq2-8a5e, 20261207-190017-b8a-suite-xq3-5787, 20261207-190046-b8a-suite-xq4-63d2, 20261207-195020-b8a-suite-q5-1-a78b, 20261207-195039-b8a-suite-q5-2-fc94, 20261207-192143-b8a-suite-core-9320, 20261207-192154-b8a-suite-longquick-1a48, 20261207-192214-b8a-suite-gateway-8175, 20261207-192824-b8a-suite-q6-1-622a, 20261207-192847-b8a-suite-q6-2-10c1, 20261207-192910-b8a-suite-q6-3-0ca4, 20261207-192930-b8a-suite-q6-4-00b5; playable match 20261207-200054-playable-9da3-9d1b passed."
     }
   ],
   "items": [
@@ -2796,16 +2805,6 @@
       "detail": ""
     },
     {
-      "id": "landing-batch-8a-quick",
-      "lane": "on-its-way",
-      "area": "tools-and-tests",
-      "size": "medium",
-      "title": "Quick batch 8a: the landing-speed tools, the deploy log, maybe the Rust gateway tuning",
-      "state": "In its test run (19:27 UTC, 7 December). I cut one stage out of this batch's run: the slow, one-at-a-time stage that checks game code on a quiet machine would have held the main test server until about 22:15 UTC, and it could not say anything about this batch, because the batch changes no game code at all (checked file by file: only tools, their tests and docs differ from main, whose own run of that stage passed two hours ago). Everything the batch does touch is run: its own tests, every older test that pins a changed file, the whole quick stage, the cross-engine check, the recorded fights and the gateway run. Now expected in main about 20:30 UTC.",
-      "why": "The tools in it shorten every later landing, so it goes first.",
-      "detail": ""
-    },
-    {
       "id": "physics-asteroid-lever-and-vindicator-lanes",
       "lane": "follow-up",
       "area": "physics",
@@ -5026,6 +5025,10 @@
     {
       "at": "2026-12-07T20:05:34Z",
       "what": "Updated item sound-kit-project (building): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-07T20:19:52Z",
+      "what": "Landed a43cb278d..9da395d16 (117 commits): Landing 20 (quick batch 8a): the tools that shorten a landing's test run [removed landing-batch-8a-quick]"
     }
   ]
 }
