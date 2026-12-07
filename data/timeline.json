@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T04:50:29Z",
+  "updated": "2026-12-07T04:50:31Z",
   "now": {
     "at": "2026-12-07T04:42:36Z",
     "text": "04:42 UTC: THE LIVE GAME IS ON since 04:29 UTC with all 16 landings (reload the page). 60-second live match: 12 of 12 checks, no errors. Rust gateway: its last small fixes are being built, then the big proof. Page batch 8: one fix left (the 0.17 s), tests being written. Disk: survey done, 376 GB of old working folders on C: being checked for safe removal. Warden sound set and effects round 2 building."
@@ -2406,12 +2406,12 @@
     },
     {
       "id": "tools-disk-cleanup",
-      "lane": "building",
+      "lane": "waiting-on-owner",
       "area": "tools-and-tests",
       "size": "small",
       "title": "Free disk space on your PC, safely",
-      "state": "Started 04:10 UTC, 7 December, at your request. C: has 7.9 GB free and F: 79 GB. A read-only size survey of both drives is running. Already known: 464 working folders of branches exist (311 on C:, 120 on F:), and 1,569 of the 2,034 branches are already in main. You get a list with sizes first; only provably recreatable things go, and never the effects takes, the ledgers, the original game files or recent test results.",
-      "why": "You are running low on space, and a full disk would stop the builds.",
+      "state": "Survey and check done, 7 December; nothing deleted. 135 old working folders inside the game's folder on C: are provably safe to remove: 272 GB. Each one's branch is already in main, has no unsaved change, is not locked and has not been used for over 3 days; the branches stay in git, only built files and caches inside them are gone for good. Waiting for your yes. Your own big files are listed for you, not touched: the Dance Website videos are on both drives (279 GB each), the Recycle Bin holds 28 GB.",
+      "why": "C: had under 8 GB free, and a full disk would stop the builds.",
       "detail": ""
     },
     {
@@ -3575,6 +3575,10 @@
     {
       "at": "2026-12-07T04:50:29Z",
       "what": "Moved item triage-f09 (to-do -> building): Ore transfer requests on bad links, upgrade-before-XP order, and pickup outcomes [F09, OC-26, OC-27]"
+    },
+    {
+      "at": "2026-12-07T04:50:31Z",
+      "what": "Moved item tools-disk-cleanup (building -> waiting-on-owner): Free disk space on your PC, safely"
     }
   ]
 }
