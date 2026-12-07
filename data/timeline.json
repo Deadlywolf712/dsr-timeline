@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T19:52:18Z",
+  "updated": "2026-12-07T19:52:19Z",
   "now": {
     "at": "2026-12-07T18:54:17Z",
     "text": "18:54 UTC: main = LANDING 19 (batch 7), live and checked since 18:44 UTC. YOUR PREDICTION QUESTION IS ANSWERED by measurement: predicting other ships is clearly better than drawing them in the past at every ping tested (bots 0.9 to 5.2 units off with prediction against 22 to 52 without; 94 to 100 % of the hits shown for your shots were real), so the netcode stays; details on the timeline item and soon on your Prediction Ledger. Also new: the push fix for off-centre ships passed its review and waits for batch 8; a lossless way to bring the network update back under your size bar is designed and its tests are being written. Working at this moment: quick batch 8a (the landing-speed tools, the deploy log, maybe the Rust gateway tuning; its whole test run starts about 20:00 UTC); tests for the next rules batch and for eight visible page fixes; the Rust gateway's final proofs; the loading comparison; the Sound Kit round; the bot-bugs design check; follow-up measurements for prediction (bots' controls ahead, faster easing). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted; I let it through provisionally."
@@ -2854,6 +2854,16 @@
       "state": "Waiting for your word (19:52 UTC, 7 December). In the original the Conquest results screen counts each player's Fame up with a filling sound, a stop and a level-up chime. Ours shows the final Fame at once, silently, on the results look you picked (the Escape Run results already count with sound). Adding the count changes how that screen looks and moves, so it was held back from the page batch on the 6 December ruling that your picked look is not changed without you. Yes = build the count with its sounds on your look; no = keep it still and silent and record it as a deliberate difference.",
       "why": "It is your picked screen; the original's behaviour and your pick disagree.",
       "detail": ""
+    },
+    {
+      "id": "sound-first-respawn-menu-chime",
+      "lane": "to-do",
+      "area": "sound",
+      "size": "small",
+      "title": "The chime when a match's first respawn menu opens",
+      "state": "To do (found 7 December while writing tests): the original plays the launch-points chime once when a match's first respawn menu opens, and once for a fresh page after a reconnect. Ours never plays it at a match's first menu. The list had this described the wrong way round (as a false chime on reconnect), so it was taken out of the page batch; it needs its own small test and fix in the next page batch.",
+      "why": "Heard at the start of every match in the original.",
+      "detail": ""
     }
   ],
   "log": [
@@ -5004,6 +5014,10 @@
     {
       "at": "2026-12-07T19:52:18Z",
       "what": "Added item decide-conquest-results-fame-count (waiting-on-owner): Conquest results: should the Fame bars count up with sound, as in the original?"
+    },
+    {
+      "at": "2026-12-07T19:52:19Z",
+      "what": "Added item sound-first-respawn-menu-chime (to-do): The chime when a match's first respawn menu opens"
     }
   ]
 }
