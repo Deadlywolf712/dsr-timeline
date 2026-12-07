@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T11:20:43Z",
+  "updated": "2026-12-07T11:24:04Z",
   "now": {
     "at": "2026-12-07T11:05:13Z",
     "text": "11:05 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): core checks and the gateway run are green; nine more pieces of the whole test run to go, into the afternoon; then one playable match and into main. Reviewed and ready for the next batch: lesson script timing. In review: every AI ship on the original's physics path. Sound Kit: passed its third review, usable for the next ship's sounds; one short fix round running. Being built or proven: effects fix round, destroyed-object double sound, cockpit text measuring, live whole-match tool fixes. In tests: certificate for account-linked servers, lost online input fixes."
@@ -2648,7 +2648,7 @@
       "area": "sound",
       "size": "small",
       "title": "Destroyed turrets, crates and probes play their engine-stop tail twice",
-      "state": "Built (7 December, 11:25 UTC): the sound table's generator now follows the original's order, so a destroyed turret, crate, probe, barrier generator or structure node plays its engine-stop tail once; annihilations keep both sounds. Exactly 62 lists changed, each by that one sound; its tests pass on the test server. In its gate review now; not listened to. Lands in the batch after rules batch 6.",
+      "state": "Built and reviewed (7 December, 11:50 UTC): mergeable. A destroyed turret, crate, probe, barrier generator or structure node now plays its engine-stop tail once, as in the original; annihilations keep both sounds. The reviewer ran the table's generator on main and on the fix: exactly 62 lists lost exactly one sound each, the effect and light tables came out identical, and no sound is left playing. Nobody has listened to it yet. Lands in the batch after rules batch 6.",
       "why": "A rule difference in what you hear on every destroyed object; cheap to fix.",
       "detail": ""
     },
@@ -4367,6 +4367,10 @@
     {
       "at": "2026-12-07T11:20:43Z",
       "what": "Removed item fx-vault-second-drive (Effects vault: the owed copy on a second drive): Done 7 December, 11:20 UTC: the vault (every effect take, 9.0 GB, 19,311 files, all verified) now sits on the C: drive, a different drive from the takes; the earlier copy on F: is left in place. The check reads: none lost, none unregistered."
+    },
+    {
+      "at": "2026-12-07T11:24:04Z",
+      "what": "Updated item sound-destroyed-object-double-tail (built): Destroyed turrets, crates and probes play their engine-stop tail twice"
     }
   ]
 }
