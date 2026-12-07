@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T20:56:21Z",
+  "updated": "2026-12-07T21:11:55Z",
   "now": {
     "at": "2026-12-07T20:21:25Z",
     "text": "20:21 UTC: main = LANDING 20 since 20:19 UTC (quick batch 8a: the tools that shorten a landing's test run; no game code changed, so nothing a player sees is different and nothing was released). Landing 19 is what is live on the game. Next into main: quick batch 8b (the Rust gateway tuned past Go, and a steadier deploy check): its runs end about 20:45 UTC; one loss guard on the Rust gateway was red in a shared run and is being run alone to see whether it was chance; if green it goes to main about 21:00 and is released to the live game. Being built by the builder: the next rules batch and six visible page fixes. Tests being written: the lossless shrink of the network update, and the first bot fixes. Measuring: bots' controls ahead and faster easing (prediction follow-ups); the loading comparison starts by itself when the landings' runs are done. The Sound Kit is running its checkpoint bench. Waiting for your word: the 12 v 12 network update is 2 % over the size you accepted (fix on its way), and whether the Conquest results should count Fame up with sound. Claude usage is about 80 % of the week; Claude work stops at the limit, about 22:15 UTC; the builder's jobs and the test servers keep running."
@@ -186,6 +186,15 @@
       "title": "Landing 20 (quick batch 8a): the tools that shorten a landing's test run",
       "detail": "In main: the tools that cut a landing's test run (the four-engine recording side by side, longest files first, the slow non-timing files off the exclusive lane, a script that lists every old test pinning a changed file, a stricter mover check for the cross-engine test), and the deploy log for landing 19. No game code changed, so nothing a player sees is different and no recorded fight moved. The tools are not installed on the test servers yet; that is the next step.",
       "proof": "Whole suite and proofs: 20261207-185239-b8a-short-merge-e3f0, 20261207-185913-b8a-suite-xq1-f665, 20261207-185947-b8a-suite-xq2-8a5e, 20261207-190017-b8a-suite-xq3-5787, 20261207-190046-b8a-suite-xq4-63d2, 20261207-195020-b8a-suite-q5-1-a78b, 20261207-195039-b8a-suite-q5-2-fc94, 20261207-192143-b8a-suite-core-9320, 20261207-192154-b8a-suite-longquick-1a48, 20261207-192214-b8a-suite-gateway-8175, 20261207-192824-b8a-suite-q6-1-622a, 20261207-192847-b8a-suite-q6-2-10c1, 20261207-192910-b8a-suite-q6-3-0ca4, 20261207-192930-b8a-suite-q6-4-00b5; playable match 20261207-200054-playable-9da3-9d1b passed."
+    },
+    {
+      "at": "2026-12-07T21:11:54Z",
+      "from": "9da395d16",
+      "to": "1ac8f2fa0",
+      "commits": 4,
+      "title": "Landing 21 (quick batch 8b): a steadier deploy check",
+      "detail": "In main: the deploy's own quick live check no longer counts the menu's cancelled device check at Join as a failure (only that one request, only after Join is pressed), and it now fetches that file itself, so a file that is really missing, wrong or stalled still fails; plus two display fixes in the live-match check tool. No game code changed. The Rust gateway tuning that was meant to ride along is held: one loss guard was red twice and goes back to the test author.",
+      "proof": "Whole suite and proofs: 20261207-204918-b8b-smoke-core-377b, 20261207-204923-b8b-smoke-files-d79b; playable match 20261207-210138-playable-1ac8-2fbd passed."
     }
   ],
   "items": [
@@ -2395,16 +2404,6 @@
       "detail": ""
     },
     {
-      "id": "deploy-smoke-prejoin-request",
-      "lane": "built",
-      "area": "hosting",
-      "size": "small",
-      "title": "Live check counts a cancelled menu request as a failure",
-      "state": "Built and reviewed (19:19 UTC, 7 December): the deploy's quick live check no longer counts the menu's own cancelled device check at Join as a failure, and only that one request, only after Join is pressed. The check now also fetches that file itself, so a file that is really missing, wrong or stalled still fails. The review passed it twice with nothing to fix. It goes into the next quick batch; the live check will then show 79 rows instead of 78.",
-      "why": "A live check should come back clean, so a real failure is never waved through as the known one.",
-      "detail": ""
-    },
-    {
       "id": "hosting-rust-gateway-release-polish",
       "lane": "follow-up",
       "area": "hosting",
@@ -2812,16 +2811,6 @@
       "title": "The Renderer Ledger, rebuilt so it cannot be lost again",
       "state": "Rebuilt and published (19:15 UTC, 7 December). Like the Prediction Ledger, it now lives in a folder on your Desktop (Dead Star Renderer Ledger) that is the source of truth, with one page built from it, private on the account in use (I give you the link in chat). Saved from the old page: 84 of its 94 entries (measurements, commands sent to the card, where the time goes, before and after, open items, your decisions with your exact words). 10 entries could not be recovered: they sat in lists nobody could name, and the page says so instead of inventing them. The rows are as of 2 December; bringing them up to date is the next step.",
       "why": "The first version was published from another account and could no longer be opened.",
-      "detail": ""
-    },
-    {
-      "id": "landing-batch-8b-quick",
-      "lane": "on-its-way",
-      "area": "hosting",
-      "size": "medium",
-      "title": "Quick batch 8b: the Rust gateway tuned past Go, and a steadier deploy check",
-      "state": "Changed (20:48 UTC, 7 December): this batch now lands the fix for the deploy's quick live check alone. The Rust gateway tuning that was meant to ride along is held by one loss guard (see its own entry). The smoke-check fix gets a small proof of its own on the new version: its tests, every test that reads a changed file, the cross-engine check and the recorded fights; the whole quick stage ran green on the larger version 20 minutes earlier. Expected in main about 21:15 UTC. No release follows: nothing a player gets changes.",
-      "why": "The gateway change is finished and reviewed; landing it tonight puts it in front of players with the next release.",
       "detail": ""
     },
     {
@@ -5067,6 +5056,10 @@
     {
       "at": "2026-12-07T20:56:21Z",
       "what": "Updated item net-shrink-update-physics-columns (building): Shrink the network update: stop sending physics bookkeeping the page does not need"
+    },
+    {
+      "at": "2026-12-07T21:11:55Z",
+      "what": "Landed 9da395d16..1ac8f2fa0 (4 commits): Landing 21 (quick batch 8b): a steadier deploy check [removed landing-batch-8b-quick, deploy-smoke-prejoin-request]"
     }
   ]
 }
