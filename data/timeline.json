@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T09:36:27Z",
+  "updated": "2026-12-07T09:36:33Z",
   "now": {
     "at": "2026-12-07T09:28:46Z",
     "text": "09:28 UTC: The live game runs on the Rust gateway; its first live hour was clean. RULES BATCH 6 (five reviewed fixes): recordings being re-made, then the whole test run, one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review done, one more fix round running, one question for you. Physics: tests for all 16 AI hulls locked against a new recording of the original; builder next. Page speed: cause of the early skipped picture named, first fix (cockpit text measuring) in tests. Lessons: two invisible 1/60 s differences being locked. Hosting: live whole-match check being built."
@@ -2671,6 +2671,16 @@
       "state": "Named by the diagnostic run of 7 December: in play the page still makes 24 to 32 KB of small objects a picture (mostly boxed numbers) from about 20 functions, the biggest in the sound voices, the renderer's frame, the background, the pass cache and the interest list; plus about 50 browser objects a picture from the HUD overlay and render passes. Each breaks the zero-garbage rule. Next: after the word-width fix is measured, fix them in order of size, with a guard test for each.",
       "why": "Less garbage per picture means fewer and shorter browser tidy-ups, which is what holds a picture.",
       "detail": ""
+    },
+    {
+      "id": "fx-lights-destruction-order-check",
+      "lane": "follow-up",
+      "area": "effects",
+      "size": "small",
+      "title": "Do destroyed objects also send effect and light messages the original drops?",
+      "state": "From the sound finding of 7 December: the same generator also writes the effect and light tables, and its walk probably has the same order mistake (messages sent to an effects object after it was deleted). Not checked yet; one read after the sound fix lands.",
+      "why": "The same original rule may change which small effects play when a turret or crate is destroyed.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4225,6 +4235,10 @@
     {
       "at": "2026-12-07T09:36:27Z",
       "what": "Updated item sound-destroyed-object-double-tail (building): Destroyed turrets, crates and probes play their engine-stop tail twice"
+    },
+    {
+      "at": "2026-12-07T09:36:33Z",
+      "what": "Added item fx-lights-destruction-order-check (follow-up): Do destroyed objects also send effect and light messages the original drops?"
     }
   ]
 }
