@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T09:36:33Z",
+  "updated": "2026-12-07T09:42:45Z",
   "now": {
     "at": "2026-12-07T09:28:46Z",
     "text": "09:28 UTC: The live game runs on the Rust gateway; its first live hour was clean. RULES BATCH 6 (five reviewed fixes): recordings being re-made, then the whole test run, one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review done, one more fix round running, one question for you. Physics: tests for all 16 AI hulls locked against a new recording of the original; builder next. Page speed: cause of the early skipped picture named, first fix (cockpit text measuring) in tests. Lessons: two invisible 1/60 s differences being locked. Hosting: live whole-match check being built."
@@ -1059,7 +1059,7 @@
       "since": "2026-12-04",
       "size": "large",
       "title": "AI ships bounce and spin off rocks as in the original [PHY-44]",
-      "state": "Part 1 (the three AI scout hulls) is built and its tests pass on the builder's side; part 2 started 08:40 UTC, 7 December: tests for the other 13 AI hulls against the new recording of the original, then the same builder puts every AI ship on the one physics path the original uses, and the whole goes to one review. It shifts recorded bot matches, so it lands in the batch after rules batch 6.",
+      "state": "Part 2 is locked and being built (7 December, 09:45 UTC). The tests hold all 16 AI hulls to the original's own recorded physics, and a trial build that puts every AI ship on the player ships' path matches the original's motion exactly in all 2,310 recorded collisions; the frigate sits on its centre of mass from its first moment, as in the original. The builder now removes the separate AI path for ship hulls; then one review of the whole (scouts + the rest). It shifts recorded bot matches, so it lands in the batch after rules batch 6.",
       "why": "Escorts, pirates and Hunters still run an older physics path and can spin up to 0.4 rad/s off the original after a rock.",
       "detail": ""
     },
@@ -4239,6 +4239,10 @@
     {
       "at": "2026-12-07T09:36:33Z",
       "what": "Added item fx-lights-destruction-order-check (follow-up): Do destroyed objects also send effect and light messages the original drops?"
+    },
+    {
+      "at": "2026-12-07T09:42:45Z",
+      "what": "Updated item physics-ai-ship-rock-bounce (building): AI ships bounce and spin off rocks as in the original [PHY-44]"
     }
   ]
 }
