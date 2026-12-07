@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T05:19:54Z",
+  "updated": "2026-12-07T05:22:46Z",
   "now": {
     "at": "2026-12-07T05:19:54Z",
     "text": "05:19 UTC: 16 landings in main; the live game is on. Rust gateway: both reviews passed, its whole-suite landing proof has started. Page batch 8: fix built and reviewed, re-measurement running. Rules batch 6: seed pod being built, three sets of tests being written. Rust against Go measured: half the processor and memory per player; five tuning steps listed. Disk: 142 GB free on C: and rising. Warden sounds and effects round 2 building."
@@ -2453,6 +2453,16 @@
       "state": "From the review of 7 December, none blocking: the live check's hint should name the restart and the safe order of the switch; the server script should read a hand-edited gateway setting the way the system does (quotes, spaces); the film tool has the old gateway name fixed in; the status tool should say which gateway runs; the memory test should count only the program's own memory. One small batch, tests first, after the Rust gateway lands.",
       "why": "So the next person doing a release cannot switch gateways in the wrong order or be stopped by a harmless hand edit.",
       "detail": ""
+    },
+    {
+      "id": "tools-shard-suite-with-rust-stage",
+      "lane": "follow-up",
+      "area": "tools-and-tests",
+      "size": "small",
+      "title": "Let the test tool split a whole suite that includes the Rust stage",
+      "state": "Found 7 December at the Rust gateway's landing: the tool that sends work to the test server cannot split a whole-suite run into parallel parts when the Rust build stage is in it, and unsplit the suite no longer fits the time limit. The landing proof therefore ran as two runs. Fix the tool so one run does it.",
+      "why": "One run per landing proof is simpler to judge and to repeat.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3643,6 +3653,10 @@
     {
       "at": "2026-12-07T05:19:54Z",
       "what": "Now: 05:19 UTC: 16 landings in main; the live game is on. Rust gateway: both reviews passed, its whole-suite landing proof has started. Page batch 8: fix built and reviewed, re-measurement running. Rules batch 6: seed pod being built, three sets of tests being written. Rust against Go measured: half the processor and memory per player; five tuning steps listed. Disk: 142 GB free on C: and rising. Warden sounds and effects round 2 building."
+    },
+    {
+      "at": "2026-12-07T05:22:46Z",
+      "what": "Added item tools-shard-suite-with-rust-stage (follow-up): Let the test tool split a whole suite that includes the Rust stage"
     }
   ]
 }
