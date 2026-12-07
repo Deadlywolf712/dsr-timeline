@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T01:35:50Z",
+  "updated": "2026-12-07T01:44:49Z",
   "now": {
     "at": "2026-12-07T01:35:50Z",
     "text": "01:35 UTC: 15 landings in main; main is being put on the live game now. The wider next-match launch fix is two runs into its measurement and lands around 04:00 UTC. The Rust network gateway's second review found it is not ready to be the default yet (it pushes too hard on slow lines; one memory test grew); its tests and fixes are under way, about a day. Effects: hybrid pilot being made. Sound: the first sound page is being built; three more sounds are being built from scratch."
@@ -425,7 +425,7 @@
       "area": "hosting",
       "since": "2026-12-05",
       "title": "Put the new main builds on the live game",
-      "state": "Decided by you on 7 December: anything really finalized goes to the live game without asking. Main, with all 15 landings since 5 December, is being deployed now by the written deploy steps, with a live check and a played match afterwards. The live game had been on the 27 November build.",
+      "state": "First try on 7 December stopped before anything touched the server: the release built, but its own pre-deploy check failed 3 of 81 checks because of one new warning the page prints while a match loads. Players would see nothing wrong, but the same check would fail live, so it is being diagnosed and fixed properly first. The live game has been switched off since 5 December. The deploy follows as soon as the fix is in main, after the launch-fix measurement ends (about 04:00 UTC), since starting the live game would disturb that measurement.",
       "why": "No deploy or restart happens without your direct word.",
       "detail": "Check backend and deploy hardening items before turning the live game back on."
     },
@@ -3340,6 +3340,10 @@
     {
       "at": "2026-12-07T01:35:50Z",
       "what": "Now: 01:35 UTC: 15 landings in main; main is being put on the live game now. The wider next-match launch fix is two runs into its measurement and lands around 04:00 UTC. The Rust network gateway's second review found it is not ready to be the default yet (it pushes too hard on slow lines; one memory test grew); its tests and fixes are under way, about a day. Effects: hybrid pilot being made. Sound: the first sound page is being built; three more sounds are being built from scratch."
+    },
+    {
+      "at": "2026-12-07T01:44:49Z",
+      "what": "Updated item decide-deploy-live-game (building): Put the new main builds on the live game"
     }
   ]
 }
