@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T22:12:16Z",
+  "updated": "2026-12-07T22:18:35Z",
   "now": {
     "at": "2026-12-07T22:07:12Z",
     "text": "22:07 UTC: main = LANDING 21 (three landings today: 19, 20, 21; landing 19 is what is live). The landing-speed tools are installed on both test servers. Ready for tomorrow's first batch, with one test run and one release: five visible page fixes (reviewed), the Rust gateway tuning (cleared: its red guard was a flaw in the test, not the gateway), and, when built and reviewed, the Fame bars counting up and tighter network packing. Being built by the builder now: the next rules batch, the first bot fixes, the network packing, the Fame count-up. Your pick tonight: bots' controls are sent ahead so bots look right on a slow connection; that measurement is being reviewed by Mythos 5.2 at max and, independently, by a second model before anything is built. Sounds: seven kinds passed a blind listener and a page of about ten choices each is being prepared; then every recipe is rebuilt with properly separated layers, starting with explosions. Measuring now: the loading comparison of the shader-text change. Claude usage is 91 % of the week; Claude work stops at the limit, some time after midnight UTC; the builder's jobs and the test servers keep running."
@@ -2835,11 +2835,11 @@
     },
     {
       "id": "page-conquest-fame-count-up",
-      "lane": "building",
+      "lane": "built",
       "area": "interface",
       "size": "small",
       "title": "Conquest results: the Fame bars count up with their sounds",
-      "state": "Tests locked, build started (21:32 UTC, 7 December). The tests were written from the original: the Conquest results count each player's Fame up with the fill sound, its stop and the level-up chime. The builder reuses what the Escape Run results already do and only animates the Fame figures on the results look you picked. The data path is kept general so a second bar for account leveling can be added later. It lands with tomorrow's first batch and is then released.",
+      "state": "Built and in review (22:19 UTC, 7 December): the Conquest results count each player's Fame up with the fill sound and its stop; pressing A shows everything at once; in split screen one sound and one press cover every card. All its tests pass. The level-up chime is not in this piece: it belongs to the account's level, which comes with the account leveling you plan. The data path is general so that bar can be added later. It lands with tomorrow's first batch.",
       "why": "The original counts Fame up at the end of every Conquest match; ours showed it still and silent.",
       "detail": ""
     },
@@ -5114,6 +5114,10 @@
     {
       "at": "2026-12-07T22:12:16Z",
       "what": "Moved item net-shrink-update-physics-columns (building -> built): Shrink the network update: stop sending physics bookkeeping the page does not need"
+    },
+    {
+      "at": "2026-12-07T22:18:35Z",
+      "what": "Moved item page-conquest-fame-count-up (building -> built): Conquest results: the Fame bars count up with their sounds"
     }
   ]
 }
