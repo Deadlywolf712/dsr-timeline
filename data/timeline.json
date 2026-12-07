@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T09:09:02Z",
+  "updated": "2026-12-07T09:10:27Z",
   "now": {
     "at": "2026-12-07T08:52:14Z",
     "text": "08:52 UTC: The live game runs on the Rust gateway since 08:22 UTC (first hour clean so far). RULES BATCH 6: all five fixes are reviewed and merged (seed pod, crate grenade, ore transfer, Service Drone, upgrade timing) with the Rust memory counter and two recovered documents; the bot-match recordings are being re-made and the whole test run is starting; then one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review running, one question for you. Physics: every AI ship onto the original's one physics path, tests against the new recording being written. Page speed: diagnostic run. Lessons and lost input fixes: tests in progress."
@@ -2488,7 +2488,7 @@
       "area": "sound",
       "size": "large",
       "title": "The Sound Kit: make Neon very good at building our remastered sounds",
-      "state": "The fixes its review asked for are built (7 December, 08:50 UTC) and in their second review: the 'never the original again' check now compares each new sound with the original itself in memory (the builder's figures: 36 of 36 disguised copies refused, all 24 demo sounds still pass); the limiter release comes from the plugin's own scale; mono and 44.1 kHz originals work; a Surge patch that fails to load now stops the run instead of silently playing Surge's default sound. The kit builds no new sound set until that review is green. Waiting for you, one yes or no: may the kit write Surge XT's own patch text into the session (limited to Surge, checked on every run)? Your hard rule 9 says no plugin state is hand-written. Yes keeps Surge's curve modes and faster loading; no goes back to setting its parameters one by one (about 3.5 s more per render, Surge's own curve modes lost).",
+      "state": "Second review done (7 December, 09:15 UTC): the generator and the measurements are green; not yet for the next ship. Still to fix, and the builder is on it: the 'never the original again' check now catches pitched, filtered and echoed copies of the three test sounds, but on noisy sounds like explosions it misses a copy pitched by half a semitone, can reject an honest new sound, and does not notice an original hidden under a new sound or spliced into half of it; one library patch is not the take you heard; and the recipe book's commands must use the allowed route. No path in the kit puts an original into a new sound: this check is a safety net. Seven of the 24 demo sounds get re-mastered with the corrected limiter setting before anyone picks from them. Waiting for you, one yes or no: may the kit write Surge XT's own patch text into the session (limited to Surge, checked on every run)? Your hard rule 9 says no plugin state is hand-written. The kit will work under either answer; yes keeps Surge's curve modes and faster loading, no costs about 3.5 s more per render.",
       "why": "About 435 sounds to replace, and you like what it builds: a kit makes each ship faster and better instead of repeating the trial and error.",
       "detail": ""
     },
@@ -4201,6 +4201,10 @@
     {
       "at": "2026-12-07T09:09:02Z",
       "what": "Added item perf-steady-per-picture-garbage (to-do): About 20 places still create small objects every picture in play"
+    },
+    {
+      "at": "2026-12-07T09:10:27Z",
+      "what": "Updated item sound-kit-project (waiting-on-owner): The Sound Kit: make Neon very good at building our remastered sounds"
     }
   ]
 }
