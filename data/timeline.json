@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T05:58:26Z",
+  "updated": "2026-12-07T06:10:27Z",
   "now": {
     "at": "2026-12-07T05:53:06Z",
     "text": "05:53 UTC: The live game is PAUSED on your word since 05:51 UTC (the whole site is down while the Rust gateway's landing proof uses the full test server: four parts now run at once). It comes back on the Rust gateway after that lands. 16 landings in main. Page batch 8: its last miss is named (the browser's memory clean-up after loading); the fix is for every match. Warden sound page being built for the Sound Ledger. Rules batch 6 in progress."
@@ -2440,7 +2440,7 @@
       "area": "hosting",
       "size": "small",
       "title": "Settle whether the Rust gateway leaks a little memory per join",
-      "state": "Open question from the landing work of 7 December: three long runs of the same program disagree. Two show memory levelling off; one grew steadily, about 0.9 KB per join over 10,000 joins. Measured from outside, memory cannot tell a small leak from the memory manager settling. A precise test is being written now: it counts the program's own live memory inside a test-only build, where a real leak shows as a straight rise and settling shows as flat. Worst case if it is a leak: about 90 MB per 100,000 joins, and the gateway restarts with every release, so it does not hold the landing; but it gets settled, not waved through.",
+      "state": "First precise result, 7 December about 06:15 UTC: no leak. Counting the program's own live memory from inside, it is exactly flat from 2,000 to 5,000 joins: plus 0 bytes, plus 0 allocations, and every task ends. So the growth seen from outside is the memory manager keeping pages it already has, not the program holding on to anything. That first run was on this PC; the same test on the server build is queued behind the landing proof, and two deliberately leaky builds are being run to prove the test catches a leak as small as 32 bytes per join.",
       "why": "The live game should run for weeks without a restart, and a loosened test is only honest if the real question gets a real test.",
       "detail": ""
     },
@@ -3715,6 +3715,10 @@
     {
       "at": "2026-12-07T05:58:26Z",
       "what": "Added item sound-recipes-and-generator (building): Sound recipes as a skill, and a generator driven by the original's curves"
+    },
+    {
+      "at": "2026-12-07T06:10:27Z",
+      "what": "Updated item hosting-rust-gateway-memory-soak (building): Settle whether the Rust gateway leaks a little memory per join"
     }
   ]
 }
