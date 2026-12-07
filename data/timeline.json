@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T04:42:36Z",
+  "updated": "2026-12-07T04:50:28Z",
   "now": {
     "at": "2026-12-07T04:42:36Z",
     "text": "04:42 UTC: THE LIVE GAME IS ON since 04:29 UTC with all 16 landings (reload the page). 60-second live match: 12 of 12 checks, no errors. Rust gateway: its last small fixes are being built, then the big proof. Page batch 8: one fix left (the 0.17 s), tests being written. Disk: survey done, 376 GB of old working folders on C: being checked for safe removal. Warden sound set and effects round 2 building."
@@ -869,14 +869,14 @@
     },
     {
       "id": "rules-seed-pod-height-and-hit",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-12-05",
+      "size": "small",
       "title": "Consul Seed Pod spawn height and hit-registration timing [SH-51, SH-15]",
-      "state": "Checked 2026-12-06: the hit timing matches the original (no difference). Left: the pod is born on the plane instead of 6 units up for its first two updates, which nobody can see; ruled to ride with the 3D heights work, because the exact fix goes through the collision solver.",
-      "why": "Decide whether to fix or document the height offset and confirm whether pods really register hits a sixtieth late against stationary ships.",
-      "detail": "",
-      "size": "small"
+      "state": "Building since 04:55 UTC, 7 December: the pod is born at the gun's height (6 up) and pulled to the plane over two updates, as in the original; its tests were already written from a run of the original's own gun code. The hit timing was checked on 6 December and already matches. Goes into rules batch 6.",
+      "why": "Every found rule difference gets fixed; this one is invisible to players but changes the pod's first two updates.",
+      "detail": ""
     },
     {
       "id": "rules-vindicator-mg-muzzle",
@@ -3567,6 +3567,10 @@
     {
       "at": "2026-12-07T04:42:36Z",
       "what": "Now: 04:42 UTC: THE LIVE GAME IS ON since 04:29 UTC with all 16 landings (reload the page). 60-second live match: 12 of 12 checks, no errors. Rust gateway: its last small fixes are being built, then the big proof. Page batch 8: one fix left (the 0.17 s), tests being written. Disk: survey done, 376 GB of old working folders on C: being checked for safe removal. Warden sound set and effects round 2 building."
+    },
+    {
+      "at": "2026-12-07T04:50:28Z",
+      "what": "Moved item rules-seed-pod-height-and-hit (to-do -> building): Consul Seed Pod spawn height and hit-registration timing [SH-51, SH-15]"
     }
   ]
 }
