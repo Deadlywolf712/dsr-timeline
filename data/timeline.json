@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T19:37:58Z",
+  "updated": "2026-12-07T19:51:49Z",
   "now": {
     "at": "2026-12-07T18:54:17Z",
     "text": "18:54 UTC: main = LANDING 19 (batch 7), live and checked since 18:44 UTC. YOUR PREDICTION QUESTION IS ANSWERED by measurement: predicting other ships is clearly better than drawing them in the past at every ping tested (bots 0.9 to 5.2 units off with prediction against 22 to 52 without; 94 to 100 % of the hits shown for your shots were real), so the netcode stays; details on the timeline item and soon on your Prediction Ledger. Also new: the push fix for off-centre ships passed its review and waits for batch 8; a lossless way to bring the network update back under your size bar is designed and its tests are being written. Working at this moment: quick batch 8a (the landing-speed tools, the deploy log, maybe the Rust gateway tuning; its whole test run starts about 20:00 UTC); tests for the next rules batch and for eight visible page fixes; the Rust gateway's final proofs; the loading comparison; the Sound Kit round; the bot-bugs design check; follow-up measurements for prediction (bots' controls ahead, faster easing). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted; I let it through provisionally."
@@ -2781,7 +2781,7 @@
       "area": "rules",
       "size": "medium",
       "title": "Next rules batch: six differences a player can notice in a fight or a lesson",
-      "state": "Tests are being written (18:41 UTC, 7 December) after the builder's design check. In it: a blow that breaks the shield and reaches the armour shows and sounds only the shield hit (every fight); the Piloting lesson's start outpost should always be offered as a launch point; the Conquest lesson's helper ship never comes to follow you; the capital ship's warp core gives its crew a free scanner circle the original does not have; Marksman mini-missiles born from a hit start one step off; one respawn timing edge; plus the two small owed upgrade-timing checks. Each is pinned only after the original has been read for it. It will land together with the push fix for off-centre ships, so recorded fights are re-recorded once.",
+      "state": "Tests locked, build started (19:51 UTC, 7 December). The test writer read the original for every item and corrected the list: two of the seven were not real differences and are dropped (a shield-breaking blow's second hit event reaches nothing new in the original; the warp core's scanner circle is already shut out in effect). Being built now: the Piloting lesson's start outpost stays offered as a launch point; the Conquest lesson's helper ship comes to follow the nearest player, at once and then every half second; Marksman mini-missiles born from a hit start from the right place; one respawn timing edge; and the crash guard in both upgrade loops. It lands with the push fix in the next batch that re-records fights.",
       "why": "The builder's check found that all four differences I had named as visible are already fixed in main, and that of 466 known differences 276 are closed; these are the top open ones in the simulation.",
       "detail": ""
     },
@@ -4982,6 +4982,10 @@
     {
       "at": "2026-12-07T19:37:58Z",
       "what": "Added item hosting-gateway-smoke-match-row-repair (to-do): Repair the optional test that plays a match through the gateway"
+    },
+    {
+      "at": "2026-12-07T19:51:49Z",
+      "what": "Updated item rules-batch-8-visible-sim (building): Next rules batch: six differences a player can notice in a fight or a lesson"
     }
   ]
 }
