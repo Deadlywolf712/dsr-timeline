@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T14:04:41Z",
+  "updated": "2026-12-07T14:11:26Z",
   "now": {
     "at": "2026-12-07T13:57:48Z",
     "text": "13:57 UTC: main = landing 17, live on the Rust gateway. Rules batch 6 is re-proved: its recorded fights are unchanged, the reference is re-recorded (four engines agree), and one last cross-engine check is running; then it goes to main as landing 18 and is deployed. Batch 7 (lesson script messages, sound hook order, AI ships bouncing off rocks, the live-match check tool, online input fixes) is merged on top of it and is re-recording its fights now; its whole test run follows. WebTransport on the site's real certificate: both parts built, second review running. Sound Kit: packaged as a skill, benchmark set building; the Warden sound page was republished without the builder's lean. Physics: tests for pushes on off-centre hulls are being locked. Effects rounds 2 and 3 and the Warden sounds wait for the owner's picks."
@@ -159,6 +159,15 @@
       "title": "The Rust network gateway is the default (Go kept as the fallback)",
       "detail": "The Rust WebTransport gateway reached main after the whole suite with its own build and test stage, both gateways green and a playable match; the live server switches to it in its own step after the release.",
       "proof": "Whole suite and proofs: 20261207-052113-rgw-landing-suite-c079, 20261207-052121-rgw-landing-gw-a040, 20261207-064353-rgw-alone-gwbrowser-3a73, 20261207-064355-rgw-alone-colourtable-1f72, 20261207-054746-rgw-slope-final-cd34, 20261207-073122-rgw-alone-gwstability-l13-edec; playable match 20261207-074245-playable-db86-8ed9 passed."
+    },
+    {
+      "at": "2026-12-07T14:11:25Z",
+      "from": "db86a25a9",
+      "to": "3f8e51314",
+      "commits": 41,
+      "title": "The Consul's Seed Pod starts at the right height and hits at the original's moment; a crate's grenade explodes exactly once; one tap of TRANSFER ORE gives exactly 5 ore; a bumped Service Drone settles as in the original; bought upgrades apply at the original's moment",
+      "detail": "Rules batch 6 reached main after its whole suite, the re-proof of its one fix, a new four-browser reference (all four agree) and a playable match. Also in: the online contracts document and the cookbook for making models with Tripo.",
+      "proof": "Whole suite and proofs: 20261207-094803-rules-batch-6-suite-884d, 20261207-100608-rules-batch-6-core-86b1, 20261207-094814-rules-batch-6-rust-bbda, 20261207-115441-rb6-match-recorder-eb40, 20261207-123518-rb6-v610-d0bb, 20261207-132538-rb6-fix-core-6e61, 20261207-132632-rb6-fix-quick-d6b5, 20261207-132636-rb6-fix-quiet-975f, 20261207-135644-rb6-xengine-289c; playable match 20261207-140412-playable-3f8e-b0d6 passed."
     }
   ],
   "items": [
@@ -866,17 +875,6 @@
       "size": "large"
     },
     {
-      "id": "rules-seed-pod-height-and-hit",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-05",
-      "size": "small",
-      "title": "Consul Seed Pod spawn height and hit-registration timing [SH-51, SH-15]",
-      "state": "Built and reviewed (7 December): ready. It lands with rules batch 6, which is being put together on the new main now; the recorded bot matches are re-made once for the whole batch.",
-      "why": "Every found rule difference gets fixed; this one is invisible to players but changes the pod's first two updates.",
-      "detail": ""
-    },
-    {
       "id": "rules-vindicator-mg-muzzle",
       "lane": "to-do",
       "area": "rules",
@@ -897,17 +895,6 @@
       "why": "Confirms whether LOST OUTPOST should appear on neutralisation and UPGRADED only on level rises, then fixes or closes.",
       "detail": "",
       "size": "small"
-    },
-    {
-      "id": "bots-service-drone-tilt",
-      "lane": "built",
-      "area": "bots",
-      "since": "2026-12-04",
-      "size": "small",
-      "title": "Bumped Service Drone clears tilt and rise on the original update [ED-14]",
-      "state": "Built and reviewed (7 December, 08:05 UTC): mergeable. A bumped Service Drone now drops the bump's rise and tilt in the same update, as in the original. It is in rules batch 6, which is being put together now; it shifts recorded bot matches slightly, so the batch re-makes the recordings once.",
-      "why": "A lost November fix: a bumped drone should right itself on the same update as in the original. A Juggernaut's two rear drones kept a tiny rise for 30 or more updates.",
-      "detail": ""
     },
     {
       "id": "bots-physics-kill-ai-timing",
@@ -952,17 +939,6 @@
       "why": "Aligns five smaller credit and bookkeeping rules, including keeping a departed pilot's probe Health augment and ordering capture payouts.",
       "detail": "Planned to split into two small tests-first branches.",
       "size": "medium"
-    },
-    {
-      "id": "rules-upgrade-timing-in-think",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-04",
-      "size": "small",
-      "title": "Apply bought ship upgrades in the ship's own think after physics [SH-26]",
-      "state": "Fixed and re-reviewed (7 December, 13:29 UTC): mergeable. Correction to the earlier wording here: no real match could have hit this crash. It came from one test that builds an artificial state (a player's ship turned into an AI escort); the new before-the-match rank check reached it there. The fix is a six-line safety guard, it moves no fight, and the tests that broke are green again. The batch is being re-proved now (a reference re-recording on the PC plus the affected tests); then rules batch 6 goes to main.",
-      "why": "At the margin a lethal hit in the very update of the purchase meets different armour than in the original: 20 armour and a 20 hit killed you there, ours left you alive on 7.",
-      "detail": ""
     },
     {
       "id": "rules-seekers-mines-missiles",
@@ -2433,16 +2409,6 @@
       "detail": ""
     },
     {
-      "id": "hosting-rust-gateway-memory-soak",
-      "lane": "building",
-      "area": "hosting",
-      "size": "small",
-      "title": "Settle whether the Rust gateway leaks a little memory per join",
-      "state": "Settled on the server build, 7 December about 07:30 UTC: no leak. Counted from inside the program, its live memory is flat from 2,000 to 5,000 joins (plus 1.8 KB in total, under 1 byte per join), and two deliberately leaky builds (2 KB and 32 bytes per join) both make the test fail, so the test would catch a leak about 100 times smaller than the old one could. The growth seen from outside was the memory manager keeping pages. Left: the builder's permanent version of the counter, its review, and landing it as a small follow-up.",
-      "why": "The live game should run for weeks without a restart, and a loosened test is only honest if the real question gets a real test.",
-      "detail": ""
-    },
-    {
       "id": "hosting-rust-gateway-release-polish",
       "lane": "follow-up",
       "area": "hosting",
@@ -2530,16 +2496,6 @@
       "title": "The upgrade screen you picked on 4 November (#2 revised) as the default",
       "state": "Found in the branch sweep of 7 December: built as the default on 4 November, never merged; the game still shows the October screen. Next: re-base onto today's menus, typecheck and the interface tests, show it to you once, land.",
       "why": "It is your pick and it never reached the game.",
-      "detail": ""
-    },
-    {
-      "id": "docs-online-contracts",
-      "lane": "building",
-      "area": "hosting",
-      "size": "small",
-      "title": "Online contracts document with your 16 decisions of 28 October",
-      "state": "Found in the branch sweep of 7 December: written and reviewed on 28 October, never landed, while main's own documents point at it by branch name. It rides into main with rules batch 6 (documents only), started 08:00 UTC, 7 December.",
-      "why": "Deleting the branch would have lost those 16 decisions.",
       "detail": ""
     },
     {
@@ -4587,6 +4543,10 @@
     {
       "at": "2026-12-07T14:04:41Z",
       "what": "Updated item sound-kit-project (building): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-07T14:11:26Z",
+      "what": "Landed db86a25a9..3f8e51314 (41 commits): The Consul's Seed Pod starts at the right height and hits at the original's moment; a crate's grenade explodes exactly once; one tap of TRANSFER ORE gives exactly 5 ore; a bumped Service Drone settles as in the original; bought upgrades apply at the original's moment [removed rules-seed-pod-height-and-hit, bots-service-drone-tilt, rules-upgrade-timing-in-think, docs-online-contracts, hosting-rust-gateway-memory-soak]"
     }
   ]
 }
