@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T21:32:56Z",
+  "updated": "2026-12-07T21:40:42Z",
   "now": {
     "at": "2026-12-07T21:13:13Z",
     "text": "21:13 UTC: main = LANDING 21 since 21:11 UTC (the deploy's own quick check made steadier; no game code changed). Landing 20 (the tools that shorten a landing's test run) went in at 20:19 and those tools are being installed on the test servers now. Landing 19 is what is live on the game. Held: the Rust gateway tuning; its one red guard turned out to be a flaw in the test's simulated bad line, not in the gateway, and the corrected guard is being proven. Built and in review: five visible page fixes. Being built by the builder: the next rules batch and the first bot fixes (bots see only what a player could, Razor bots fire, bots give up on shield generators they cannot break). Tests being written: the Conquest results' Fame bars counting up with sound (your decision), and tighter packing of the network update (the fixed size limit is dropped, as you said). Sounds: seven kinds passed a blind listener and a page of about ten choices each is being prepared; explosions, debris, the alarm and a chirp are being redesigned with layers after research; a second opinion on layering every kind of sound is being written. Claude usage is about 88 % of the week; Claude work stops at the limit, about 22:45 UTC; the builder's jobs and the test servers keep running."
@@ -222,11 +222,11 @@
     },
     {
       "id": "fu-bot-inputs",
-      "lane": "building",
+      "lane": "waiting-on-owner",
       "area": "netcode",
       "since": "2026-12-06",
       "title": "Teammate bots' inputs are not sent to the page",
-      "state": "Being measured (18:54 UTC, 7 December): the prediction report showed bots are the ships drawn least exactly (up to 5 units off at 200 ms, 14 with burst loss), because a bot's controls are unknown to your page until its state arrives. Measured now, before anything is built: the existing switch that lets bots decide a few ticks ahead, what that costs in how bots play, whether the server can simply send a bot's already-decided controls ahead (so the bot plays the same), and faster easing after a correction.",
+      "state": "Measured (21:40 UTC, 7 December), waiting for your pick between two ways to make bots look right on a slow connection. Way 1: the server sends each bot's next controls ahead, as it already does for players. With 8 steps ahead, bots are drawn almost exactly at 100 ms (1.7 units off down to 0.03; visible jumps from 14 a minute to 0.3) and much better at 200 ms (5.2 down to 1.1; jumps from 55 a minute to 13). The cost: bots react 0.13 seconds later and land about 9 % fewer hits; kills and outposts held did not change measurably. Way 2: your page runs the bots' brains itself. Bots play exactly as today, jumps drop from 55 a minute to 9 at 200 ms, but positions are less exact than way 1 and it costs about 0.6 ms of the page's simulation time per frame. Faster easing was also measured and is not the fix: no variant shrinks the big misses, and the one that helps the average triples the visible sliding. I recommend way 1 with 8 steps.",
       "why": "Touching a teammate bot can mispredict for a moment; design choice for the owner once measured.",
       "detail": ""
     },
@@ -5080,6 +5080,10 @@
     {
       "at": "2026-12-07T21:32:56Z",
       "what": "Updated item page-conquest-fame-count-up (building): Conquest results: the Fame bars count up with their sounds"
+    },
+    {
+      "at": "2026-12-07T21:40:42Z",
+      "what": "Moved item fu-bot-inputs (building -> waiting-on-owner): Teammate bots' inputs are not sent to the page"
     }
   ]
 }
