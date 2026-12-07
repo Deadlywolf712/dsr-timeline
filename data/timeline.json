@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T12:07:04Z",
+  "updated": "2026-12-07T12:19:36Z",
   "now": {
     "at": "2026-12-07T12:07:04Z",
     "text": "12:07 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): eight of twelve pieces of its whole test run have passed, plus the core checks and the gateway run; four pieces to go, then one playable match and into main. Ready for the batch after it: every AI ship on the original's physics path, lesson script timing, the destroyed-object sound fix, the live whole-match tool. Held for a fair measurement: the cockpit text fix (it halves the loading's memory churn but did not shorten the pause in play). Being built: the lost online input fixes, the Sound Kit's last fix round. In tests: certificate for account-linked servers. Effects round 3 is on your pages."
@@ -2518,7 +2518,7 @@
       "area": "hosting",
       "size": "medium",
       "title": "WebTransport for account-linked game servers (real certificates)",
-      "state": "Started 10:10 UTC, 7 December: a test writer checks what of the November branch still applies and writes the tests for today's code, for both gateways (the branch only knew Go; Rust is the default since this morning): a gateway that loads a real certificate from files, picks up a renewed one, and fails loudly instead of falling back silently. All test certificates are throw-away ones made by the tests; the live server is not touched. Then the builder and one review.",
+      "state": "Tests locked (7 December, 12:40 UTC) and the builder is at work. What it gives you: a game server linked to player accounts can use the fast connection, using the site's own certificate (copied for the game every 15 minutes; a renewal is picked up without dropping anyone). Both gateways already load such a certificate; what was missing: the server's start check did not know the Rust gateway, error lines named the key file's path, and the deploy tools did not know the mode. A linked server that cannot do it refuses to start instead of quietly falling back. Nothing changes for today's password-gated game. Then one review; lands in a later batch.",
       "why": "Without it a server linked to player accounts cannot use WebTransport and falls back to the slower WebSocket; needed before the account play-test.",
       "detail": ""
     },
@@ -4431,6 +4431,10 @@
     {
       "at": "2026-12-07T12:07:04Z",
       "what": "Now: 12:07 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): eight of twelve pieces of its whole test run have passed, plus the core checks and the gateway run; four pieces to go, then one playable match and into main. Ready for the batch after it: every AI ship on the original's physics path, lesson script timing, the destroyed-object sound fix, the live whole-match tool. Held for a fair measurement: the cockpit text fix (it halves the loading's memory churn but did not shorten the pause in play). Being built: the lost online input fixes, the Sound Kit's last fix round. In tests: certificate for account-linked servers. Effects round 3 is on your pages."
+    },
+    {
+      "at": "2026-12-07T12:19:36Z",
+      "what": "Updated item hosting-webtransport-real-certificate (building): WebTransport for account-linked game servers (real certificates)"
     }
   ]
 }
