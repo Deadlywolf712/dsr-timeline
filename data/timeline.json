@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T15:18:16Z",
+  "updated": "2026-12-07T15:29:23Z",
   "now": {
     "at": "2026-12-07T15:03:35Z",
     "text": "15:03 UTC: main = landing 18 (rules batch 6), LIVE on the game since 14:45 UTC; its second smoke check was clean (78 of 78) and one whole live match is being watched until about 15:16. Batch 7 (six reviewed pieces) starts its whole test run right after that and should reach main at about 17:40 UTC. The Sound Ledger is now studio-built only and republished (the Warden set; everything else moved to an archive folder, nothing deleted); the generator is being improved on the twelve-sound benchmark and taught to give ten clearly different choices per sound. WebTransport tuning past Go: tests being locked. Page speed: the cockpit loading fix is parked (it made the early pause in play longer); the next candidate, the loading's shader text, has its tests being written. Physics: tests for pushes on off-centre hulls are being locked. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2344,7 +2344,7 @@
       "area": "hosting",
       "size": "medium",
       "title": "Tune the Rust gateway past what Go could do, stability kept",
-      "state": "Tuning started (7 December, 14:12 UTC): the tests for the first round are being written and locked. Measured this morning on the test server: Rust already uses about half the processor and memory per player and is steadier with 64 to 128 players. Go is still ahead in three places: joining or reconnecting is one network round trip faster, recovery after a 3-second freeze is a little better, and big downloads such as the join copy are faster. Round one takes the three safe steps: a faster join, the newest update first after a freeze, and bigger network buffers, each with the rule never worse than Go. The two steps that trade download speed for steadier play come in round two, after these are measured. Measured over simulated lines on the test server, not the real internet.",
+      "state": "Round one's tests are locked and the builder started (7 December, 15:29 UTC). The test writer traced each gap first: (1) Joining is one round trip slower on Rust because it sends its first settings only after the handshake has finished, where Go sends them inside it: 164 ms against 124 on a 40 ms line, 405 against 305 on a 100 ms line; the test fails today and passes when Rust is level with Go, with the anti-spoofing check untouched. (2) After a 3-second freeze Rust sends its oldest waiting updates first, so the stale stretch is longer (575 ms against 367 for Go); the test asks for the newest whole update first, with no input or reliable message lost. (3) Rust's network socket gets 208 KiB of buffer where Go's gets 8 MiB; the test asks for at least Go's. Being built in that order (join, buffers, freeze recovery); its proof runs go through after batch 7's whole test run. Measured over simulated lines on the test server, not the real internet.",
       "why": "Your questions of 7 December: use the fact that it is Rust to get more than Go could, and tune it for connection stability, while keeping it stable.",
       "detail": ""
     },
@@ -4635,6 +4635,10 @@
     {
       "at": "2026-12-07T15:18:16Z",
       "what": "Added item perf-join-running-match-load (to-do): Joining a match that is already running takes about twice as long"
+    },
+    {
+      "at": "2026-12-07T15:29:23Z",
+      "what": "Updated item hosting-rust-gateway-past-go (building): Tune the Rust gateway past what Go could do, stability kept"
     }
   ]
 }
