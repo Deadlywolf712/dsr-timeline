@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T15:18:07Z",
+  "updated": "2026-12-07T15:18:16Z",
   "now": {
     "at": "2026-12-07T15:03:35Z",
     "text": "15:03 UTC: main = landing 18 (rules batch 6), LIVE on the game since 14:45 UTC; its second smoke check was clean (78 of 78) and one whole live match is being watched until about 15:16. Batch 7 (six reviewed pieces) starts its whole test run right after that and should reach main at about 17:40 UTC. The Sound Ledger is now studio-built only and republished (the Warden set; everything else moved to an archive folder, nothing deleted); the generator is being improved on the twelve-sound benchmark and taught to give ten clearly different choices per sound. WebTransport tuning past Go: tests being locked. Page speed: the cockpit loading fix is parked (it made the early pause in play longer); the next candidate, the loading's shader text, has its tests being written. Physics: tests for pushes on off-centre hulls are being locked. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2747,6 +2747,16 @@
       "state": "Done and published (7 December, 14:42 UTC): the Sound Ledger now holds only studio-built sounds. Its front page shows one set, the Warden (13 sounds built entirely in the studio: checked from its build record, 207 studio steps and no other generator), and counts 13 sounds waiting for your pick and 422 with no studio-built take yet. Everything else moved to an archive folder on your Desktop (Dead Star Sound Archive (not SoundCraft)); nothing was deleted. The three lock-on takes on the old trial page turned out to be made by a script outside the studio and only shaped in it, so they left too. The old trial page itself is not deleted: it is unlinked, renamed Archived and says so at the top, because you made a pick on it at 14:08 UTC; that pick is saved. The page can now show the original plus ten or more choices per sound, in shuffled order with no ranking; the tools refuse any take that is not proven studio-built. Still to come: the ten choices themselves, from the generator.",
       "why": "You pick from this ledger; it should hold only what the studio built, with enough real choices per sound.",
       "detail": ""
+    },
+    {
+      "id": "perf-join-running-match-load",
+      "lane": "to-do",
+      "area": "graphics-and-speed",
+      "size": "medium",
+      "title": "Joining a match that is already running takes about twice as long",
+      "state": "Measured on the live game on 7 December: joining at the lobby takes 12 to 14 seconds; joining a match that is already running took 25 to 28 seconds (morning and afternoon deploys alike; the afternoon figure is one sample on a busy PC). Not started: first find where the extra 12 seconds go (the join copy, the catch-up, or the loading steps), then fix the largest part. Starts after the first-match late picture piece.",
+      "why": "A friend who joins your match in the middle should not wait half a minute.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4621,6 +4631,10 @@
     {
       "at": "2026-12-07T15:18:07Z",
       "what": "Moved item deploy-smoke-prejoin-request (follow-up -> to-do): Live check counts a cancelled menu request as a failure"
+    },
+    {
+      "at": "2026-12-07T15:18:16Z",
+      "what": "Added item perf-join-running-match-load (to-do): Joining a match that is already running takes about twice as long"
     }
   ]
 }
