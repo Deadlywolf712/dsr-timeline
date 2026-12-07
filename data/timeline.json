@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T00:40:07Z",
+  "updated": "2026-12-07T00:44:45Z",
   "now": {
     "at": "2026-12-07T00:30:45Z",
     "text": "00:30 UTC: 14 landings in main. The ship-entry fix's last failing test was a stale test helper, now corrected and passing; the batch is being moved to the staging line for its playable match. The launch fix is three runs into six (verdict about 02:30 UTC). Effects: the rework pilot is on your rings page. Sound: the listening model shortlisted six sounds and is building one from scratch."
@@ -132,6 +132,15 @@
       "title": "On 14 ships an EMP now drops the shields on the original's update; a leech kill heals as in the original; the lessons no longer show defenders Dead Star never had",
       "detail": "Rules batch 5 (F04 and the lesson defenders) reached main after its whole suite, its later proofs, a four-engine reference made again (all four browsers agree) and a playable match.",
       "proof": "Whole suite and proofs: 20261206-193430-rules-batch-5-suite-6f13, 20261206-195342-rules-batch-5-xengine-1937, 20261206-210425-rules-batch-5-delta-final-addd, 20261206-223716-rules-batch-5-restated-37e9; playable match 20261206-224636-playable-ef74-34c6 passed."
+    },
+    {
+      "at": "2026-12-07T00:44:44Z",
+      "from": "ef74dea56",
+      "to": "cb7a9d9a8",
+      "commits": 12,
+      "title": "A ship that comes into your view while braking or turning no longer jumps: the server now sends what it is touching or about to touch along with it",
+      "detail": "Page batch 12 reached main after its proof on both test servers and a playable match.",
+      "proof": "Whole suite and proofs: 20261206-233037-page-batch12-719a, 20261206-235418-page-batch12-back-74af, 20261207-002546-ien-anchor-proof-9a6f; playable match 20261207-003228-playable-cb7a-1544 passed."
     }
   ],
   "items": [
@@ -2205,16 +2214,6 @@
       "size": "small"
     },
     {
-      "id": "net-interest-entry-ships",
-      "lane": "built",
-      "area": "netcode",
-      "title": "A ship entering your view while braking is placed up to 14 units off for a moment",
-      "state": "Reviewed safe to merge at 22:28 UTC (6 December): no cloaked ship can be revealed, nothing is allocated per snapshot, and the extra data stays under half its budget in a 12 against 12 fight. Two small leftovers are being finished (a memory guard test and a wording fix); then it goes into the next page batch, after the shield and lessons batch.",
-      "why": "It is invisible today because it stays off screen, but it is a real gap between the two ways of seeing the match, and one test sits on its limit because of it.",
-      "detail": "",
-      "size": "small"
-    },
-    {
       "id": "net-glide-first-picture",
       "lane": "follow-up",
       "area": "netcode",
@@ -3313,6 +3312,10 @@
     {
       "at": "2026-12-07T00:40:07Z",
       "what": "Updated item hosting-rust-gateway (building): Rust network gateway (WebTransport) becomes the default"
+    },
+    {
+      "at": "2026-12-07T00:44:45Z",
+      "what": "Landed ef74dea56..cb7a9d9a8 (12 commits): A ship that comes into your view while braking or turning no longer jumps: the server now sends what it is touching or about to touch along with it [removed net-interest-entry-ships]"
     }
   ]
 }
