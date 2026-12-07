@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T09:59:57Z",
+  "updated": "2026-12-07T09:59:58Z",
   "now": {
     "at": "2026-12-07T09:51:27Z",
     "text": "09:51 UTC: The live game runs on the Rust gateway; first hour clean. RULES BATCH 6 (five reviewed fixes): recordings re-made and committed; its whole test run started 09:48 UTC and ends about 14:05 UTC (one piece at a time, because the live game holds half of the test server: one question for you about that); then one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: one more fix round running, one question for you. Physics: all 16 AI hulls onto the original's one physics path, being built. Page speed: first fix for the early skipped picture in tests. Lessons and sound: two small builds running. Hosting: live whole-match check built, its run is next."
@@ -2701,6 +2701,16 @@
       "state": "Seen 7 December: with the live game running, it holds half of the main test server, so a rules batch's whole test run goes one piece at a time: about 4.3 hours for batch 6 (93 minutes for batch 5, when you had the game paused). The game sat idle the whole time (no outside player all morning). One answer from you, as a standing rule: may I pause the live game for a landing's proof when nobody is connected and you are away, and bring it back right after (about 1.5 hours down per rules batch)? My advice: yes, while the site is still behind its password; the other way is to let test runs borrow the game's half of the server at lowest priority, which risks lag if someone joins mid-run.",
       "why": "It decides whether a rules batch reaches main in about 2 hours or about 5.",
       "detail": ""
+    },
+    {
+      "id": "perf-hud-text-tables-unbounded",
+      "lane": "follow-up",
+      "area": "graphics-and-speed",
+      "size": "small",
+      "title": "A few HUD text tables grow without limit over a long session",
+      "state": "Noticed 7 December while locking the cockpit text fix: the kill feed's name lists, the text tables kept per screen size across resizes, and the words each message table has banked are never pruned on main. Harmless in one match; over many matches and resizes they only grow. Not started; own small piece after the word-width fix lands.",
+      "why": "Memory that only grows is the kind of thing that ends in a browser tidy-up pause.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4279,6 +4289,10 @@
     {
       "at": "2026-12-07T09:59:57Z",
       "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
+    },
+    {
+      "at": "2026-12-07T09:59:58Z",
+      "what": "Added item perf-hud-text-tables-unbounded (follow-up): A few HUD text tables grow without limit over a long session"
     }
   ]
 }
