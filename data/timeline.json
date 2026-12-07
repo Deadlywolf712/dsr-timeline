@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T07:10:00Z",
+  "updated": "2026-12-07T07:10:38Z",
   "now": {
     "at": "2026-12-07T06:47:53Z",
     "text": "06:47 UTC: You switched accounts; everything is running again and continues overnight. 16 landings in main. The live game and site are paused (your word) while the Rust gateway's landing proof finishes; they come back on the Rust gateway, or as they were by about 09:00 UTC if that landing is late. Running: Rust landing and its memory test, rules batch 6 (seed pod in review, crate fix, ore transfer, upgrade timing), the memory-clean-up hitch design, effects round 2, the Sound Kit, drone and rock-bounce tests, your ledger pages on the new account."
@@ -2440,7 +2440,7 @@
       "area": "hosting",
       "size": "small",
       "title": "Settle whether the Rust gateway leaks a little memory per join",
-      "state": "First precise result, 7 December about 06:15 UTC: no leak. Counting the program's own live memory from inside, it is exactly flat from 2,000 to 5,000 joins: plus 0 bytes, plus 0 allocations, and every task ends. So the growth seen from outside is the memory manager keeping pages it already has, not the program holding on to anything. That first run was on this PC; the same test on the server build is queued behind the landing proof, and two deliberately leaky builds are being run to prove the test catches a leak as small as 32 bytes per join.",
+      "state": "Settled on the server build, 7 December about 07:30 UTC: no leak. Counted from inside the program, its live memory is flat from 2,000 to 5,000 joins (plus 1.8 KB in total, under 1 byte per join), and two deliberately leaky builds (2 KB and 32 bytes per join) both make the test fail, so the test would catch a leak about 100 times smaller than the old one could. The growth seen from outside was the memory manager keeping pages. Left: the builder's permanent version of the counter, its review, and landing it as a small follow-up.",
       "why": "The live game should run for weeks without a restart, and a loosened test is only honest if the real question gets a real test.",
       "detail": ""
     },
@@ -3797,6 +3797,10 @@
     {
       "at": "2026-12-07T07:10:00Z",
       "what": "Moved item sound-kit-project (building -> built): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-07T07:10:38Z",
+      "what": "Updated item hosting-rust-gateway-memory-soak (building): Settle whether the Rust gateway leaks a little memory per join"
     }
   ]
 }
