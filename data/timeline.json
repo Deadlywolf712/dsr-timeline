@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T09:04:35Z",
+  "updated": "2026-12-07T09:09:01Z",
   "now": {
     "at": "2026-12-07T08:52:14Z",
     "text": "08:52 UTC: The live game runs on the Rust gateway since 08:22 UTC (first hour clean so far). RULES BATCH 6: all five fixes are reviewed and merged (seed pod, crate grenade, ore transfer, Service Drone, upgrade timing) with the Rust memory counter and two recovered documents; the bot-match recordings are being re-made and the whole test run is starting; then one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review running, one question for you. Physics: every AI ship onto the original's one physics path, tests against the new recording being written. Page speed: diagnostic run. Lessons and lost input fixes: tests in progress."
@@ -2378,7 +2378,7 @@
       "area": "graphics-and-speed",
       "size": "large",
       "title": "One skipped picture early in every match (the browser tidying memory)",
-      "state": "The fix path started 08:25 UTC, 7 December: one diagnostic run on main names what the page allocates and frees around the end of loading and what the browser's memory tidy-up reacts to, so the pause can be shrunk at its source (you said: hold and fix). It runs on a free test lane, or on your PC without a window if the lanes are busy with rules batch 6. One answer from you is still open on the page batch held by this: land it with the tidy-up pause counted separately (my advice and the reviewer's), or keep it held until the pause is smaller.",
+      "state": "The diagnostic run is done (7 December, 09:05 UTC) and names the cause: a few seconds into every match the browser hands back to Windows the memory the loading used up (70 to 130 MB of script memory), and that holds one picture. The biggest single source of that loading waste: the cockpit message panels measure the width of the same words about 900,000 times per load, each leaving a small object behind. The first fix started 09:10 UTC: measure each word once and keep the width (tests being written, then the builder, then one measured comparison). Further down the list: the load's shader text and debris building, and about 20 places that still create small objects every picture in play. The run used your PC's graphics card for 26 minutes (08:36 to 09:02 UTC), without a window, because the test lanes were taken by rules batch 6. One answer from you is still open on the held page batch: land it with this pause counted separately (my advice), or keep it held until the pause is smaller.",
       "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
       "detail": ""
     },
@@ -4183,6 +4183,10 @@
     {
       "at": "2026-12-07T09:04:35Z",
       "what": "Added item sound-destroyed-object-double-tail (building): Destroyed turrets, crates and probes play their engine-stop tail twice"
+    },
+    {
+      "at": "2026-12-07T09:09:01Z",
+      "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
     }
   ]
 }
