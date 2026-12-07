@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T12:57:00Z",
+  "updated": "2026-12-07T13:08:37Z",
   "now": {
     "at": "2026-12-07T12:55:57Z",
     "text": "12:55 UTC: main = landing 17, live on the Rust gateway. Batch 6 (rules: seed pod, crate latch, ore requests, drone tilt, upgrade timing) passed its whole suite except one real break in the upgrade-timing piece; its builder is fixing it now, then a short re-proof and it goes to main as landing 18. Batch 7 is lined up behind it: lesson script messages, sound hook order, AI ships bouncing off rocks, the live-match check tool (all reviewed), online input fixes (in review), WebTransport on the site's real certificate (built, in review). Also running: Sound Kit fix round 4, the next physics recording (pushes on off-centre hulls), the cockpit loading comparison (waits for a free test server). Effects rounds 2 and 3 and the Warden sounds wait for the owner's picks."
@@ -2728,7 +2728,7 @@
       "area": "physics",
       "size": "small",
       "title": "Area pushes turn long ships about a point 2 units off their true centre",
-      "state": "Recording the original's push on an off-centre hull started 12:55 UTC (Gemini 4 Neon); then an Opus test writer, then the fix",
+      "state": "Recorded from the original (7 December, 13:07 UTC): a push turns a ship about its real centre of mass; ours uses a point further back on eight playable ship types and the AI frigates, so a shove spins them too much (a frigate 20 %, a Justicar up to 80 %, for about one update before steering takes over). The remaining hull types are being recorded now; then locked tests, then the fix.",
       "why": "A found rule difference in how explosions and shoves spin the long ships.",
       "detail": ""
     },
@@ -4467,6 +4467,10 @@
     {
       "at": "2026-12-07T12:57:00Z",
       "what": "Moved item hosting-webtransport-real-certificate (building -> built): WebTransport for account-linked game servers (real certificates)"
+    },
+    {
+      "at": "2026-12-07T13:08:37Z",
+      "what": "Updated item physics-push-lever-offset-hulls (building): Area pushes turn long ships about a point 2 units off their true centre"
     }
   ]
 }
