@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T18:54:13Z",
+  "updated": "2026-12-07T18:54:14Z",
   "now": {
     "at": "2026-12-07T18:45:21Z",
     "text": "18:45 UTC: LANDING 19 (batch 7) is LIVE and CHECKED: on the game since 18:17 UTC on the Rust gateway; the whole live match check passed 9 of 9 at 18:44 UTC (one match played out, the next watched from start to its end screen, no errors; a Firefox session to the Rust gateway was ready in 132 ms). Working at this moment: the Rust gateway's final tuning proofs (main test server, free again); tests for the next rules batch (six differences a player can notice) and for eight visible page fixes; the review of the push fix for off-centre ships; the last proof runs for the tools that cut a landing's test run (reviewed: ready to merge); the prediction measurement's 60-second fights; the loading comparison of the shader-text change; the Sound Kit's improvement round; two design checks (shrinking the network update back under your size bar, four plain bot bugs); and a correction of the differences ledger (276 of 466 known differences are already closed in main). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted on 1 December; I let it through provisionally."
@@ -544,12 +544,12 @@
     },
     {
       "id": "net-pred-quality-report",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-11-30",
       "size": "large",
       "title": "Complete the 36-cell online hit-prediction quality report",
-      "state": "Being finished now (7 December), after sitting unfinished since 1 December. Correction: 10 of its 36 cells had been measured, not 2 (the whole 12 v 12 fight set and one push cell), each a six-second fight on the code of that day. In those: your own shots 182 of 190 shown hits were real (about 96 %) and none was missed; hits on you 753 of 839 shown were real (about 90 %) and 8 real ones were missed; the worst cells were at 200 ms with bursts of loss (15 % of your shown hits wrong) and one at 50 ms with bursts (20 % of hits on you). Six seconds per cell is too little to decide on. Running now on today's code: all 36 cells, longer fights, how far each ship is drawn from where the server had it (other players, bots and AI apart), and the same computed for drawing ships in the past without prediction.",
+      "state": "Measured and answered (18:54 UTC, 7 December) on today's main: 36 six-second cells and 27 one-minute 12 v 12 fights, at 50, 100 and 200 ms, on clean and lossy lines. With prediction, in 95 % of frames another player is drawn within 0 to 0.8 units of where the server has it, AI ships within 0, bots within 0.9 to 5.2 units (a scout is 10 units long). Drawing ships in the past instead (computed from the same fights) would put bots 22 to 52 units off where your shot lands, other players 7 to 12, AI ships 9 to 22. Of the hits your screen showed for your shots, 94 to 100 % were real; of the hits shown on you, 86 to 98 %. So prediction is clearly better at every ping tested, and the netcode stays. Three things to improve came out of it: bots' controls reach the page late, a ship drawn wrongly eases back too slowly, and several lost packets in a row make the page guess for longer. Those are being measured now. The figures are going onto your Prediction Ledger page. Limits: the drawn-in-the-past figures are arithmetic on recorded fights, not a played build; the pilots are scripted.",
       "why": "Measures how often players see hits the server never counted (18 % own hits and 24.5 % hits taken extra in the 200 ms burst-loss Guard fight) so the worst causes can be fixed.",
       "detail": "Needs the remaining 34 cells run, hit-prediction data tables filled, weapon-inventory calibration finished, and extra-hit causes ranked."
     },
@@ -4886,6 +4886,10 @@
     {
       "at": "2026-12-07T18:54:13Z",
       "what": "Moved item physics-push-lever-offset-hulls (building -> built): Area pushes turn long ships about a point 2 units off their true centre"
+    },
+    {
+      "at": "2026-12-07T18:54:14Z",
+      "what": "Moved item net-pred-quality-report (building -> built): Complete the 36-cell online hit-prediction quality report"
     }
   ]
 }
