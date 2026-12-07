@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T07:55:54Z",
+  "updated": "2026-12-07T07:55:55Z",
   "now": {
     "at": "2026-12-07T07:51:02Z",
     "text": "07:51 UTC: LANDED: the Rust network gateway is in main (landing 17, 07:49 UTC). The live game and site are being brought back now, first on Go, then switched to Rust after a green check. Rules batch 6: seed pod ready; crate, ore-transfer and drone fixes in review; upgrade timing being built. Physics: AI rock-bounce tests being written. Sound Kit tools in review; the SoundCraft 0.21 port is closed. Effects round 2 rendering. Branch sweep running."
@@ -2511,6 +2511,16 @@
       "state": "Found in the branch sweep of 7 December: fixed on a branch on 18 November with tests, never landed. Started 08:00 UTC, 7 December: a test writer checks whether both bugs still exist on today's code and ports the branch's tests; then the builder re-applies the fixes and one review follows.",
       "why": "A leaving ship can go up to 0.13 s early when anyone asks to join, and a player back from a hidden tab can lose his first 1 to 3 inputs.",
       "detail": ""
+    },
+    {
+      "id": "hosting-webtransport-real-certificate",
+      "lane": "to-do",
+      "area": "hosting",
+      "size": "medium",
+      "title": "WebTransport for account-linked game servers (real certificates)",
+      "state": "Found in the branch sweep of 7 December: built 2 November with its own tests, never reviewed or landed (branch wt-ca-cert-1102). Next: re-base onto today's deploy tools and the Rust gateway, run its tests, one review. Starts once the Rust switch on the live game has settled.",
+      "why": "Without it a server linked to player accounts cannot use WebTransport and falls back to the slower WebSocket; needed before the account play-test.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3873,6 +3883,10 @@
     {
       "at": "2026-12-07T07:55:54Z",
       "what": "Added item net-input-fixes-leave-and-tab-return (building): Two online input bugs: a leaving ship goes early; first inputs lost after a hidden tab"
+    },
+    {
+      "at": "2026-12-07T07:55:55Z",
+      "what": "Added item hosting-webtransport-real-certificate (to-do): WebTransport for account-linked game servers (real certificates)"
     }
   ]
 }
