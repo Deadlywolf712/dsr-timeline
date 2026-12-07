@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T19:37:56Z",
+  "updated": "2026-12-07T19:37:58Z",
   "now": {
     "at": "2026-12-07T18:54:17Z",
     "text": "18:54 UTC: main = LANDING 19 (batch 7), live and checked since 18:44 UTC. YOUR PREDICTION QUESTION IS ANSWERED by measurement: predicting other ships is clearly better than drawing them in the past at every ping tested (bots 0.9 to 5.2 units off with prediction against 22 to 52 without; 94 to 100 % of the hits shown for your shots were real), so the netcode stays; details on the timeline item and soon on your Prediction Ledger. Also new: the push fix for off-centre ships passed its review and waits for batch 8; a lossless way to bring the network update back under your size bar is designed and its tests are being written. Working at this moment: quick batch 8a (the landing-speed tools, the deploy log, maybe the Rust gateway tuning; its whole test run starts about 20:00 UTC); tests for the next rules batch and for eight visible page fixes; the Rust gateway's final proofs; the loading comparison; the Sound Kit round; the bot-bugs design check; follow-up measurements for prediction (bots' controls ahead, faster easing). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted; I let it through provisionally."
@@ -2834,6 +2834,16 @@
       "state": "Being assembled (19:37 UTC, 7 December) on top of batch 8a. No game code changes, so it gets the reduced proof: its own tests, the gateway run with the load test switched on, the whole quick stage, the cross-engine check and the recorded fights. Expected in main about 21:00 UTC, then a release to the live game with its live match check.",
       "why": "The gateway change is finished and reviewed; landing it tonight puts it in front of players with the next release.",
       "detail": ""
+    },
+    {
+      "id": "hosting-gateway-smoke-match-row-repair",
+      "lane": "to-do",
+      "area": "hosting",
+      "size": "small",
+      "title": "Repair the optional test that plays a match through the gateway",
+      "state": "To do (found 7 December by the gateway review): the optional smoke-match test cannot run today and has never passed on record. Its Rust arm asks for a pairing the match server refuses since Rust became the default, the tool asks for a browser the test server does not have, and its Go arm's page never got ready. The fix is written down: three changes in the tool, one in the test, then one passing run on the server and one on your PC. Until then the deploy's own live match check covers the same ground.",
+      "why": "A test that cannot run protects nothing; the live match check covers it for now.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4968,6 +4978,10 @@
     {
       "at": "2026-12-07T19:37:56Z",
       "what": "Added item landing-batch-8b-quick (on-its-way): Quick batch 8b: the Rust gateway tuned past Go, and a steadier deploy check"
+    },
+    {
+      "at": "2026-12-07T19:37:58Z",
+      "what": "Added item hosting-gateway-smoke-match-row-repair (to-do): Repair the optional test that plays a match through the gateway"
     }
   ]
 }
