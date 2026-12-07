@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T10:05:22Z",
+  "updated": "2026-12-07T10:05:23Z",
   "now": {
     "at": "2026-12-07T10:00:50Z",
     "text": "10:00 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): its whole test run is going since 09:48 UTC and ends about 14:05 UTC (one piece at a time because the live game holds half of the test server: one question for you); then one playable match and into main. Six builders are at work: effects fix round, Sound Kit fixes, every AI ship onto the original's physics path, lesson script timing, the destroyed-object double sound, and the cockpit text measuring (first fix for the early skipped picture). Three questions wait for you: the Sound Kit's Surge patch rule, pausing the game for test runs, and the held page batch."
@@ -2514,11 +2514,11 @@
     },
     {
       "id": "hosting-webtransport-real-certificate",
-      "lane": "to-do",
+      "lane": "building",
       "area": "hosting",
       "size": "medium",
       "title": "WebTransport for account-linked game servers (real certificates)",
-      "state": "Found in the branch sweep of 7 December: built 2 November with its own tests, never reviewed or landed (branch wt-ca-cert-1102). Next: re-base onto today's deploy tools and the Rust gateway, run its tests, one review. Starts once the Rust switch on the live game has settled.",
+      "state": "Started 10:10 UTC, 7 December: a test writer checks what of the November branch still applies and writes the tests for today's code, for both gateways (the branch only knew Go; Rust is the default since this morning): a gateway that loads a real certificate from files, picks up a renewed one, and fails loudly instead of falling back silently. All test certificates are throw-away ones made by the tests; the live server is not touched. Then the builder and one review.",
       "why": "Without it a server linked to player accounts cannot use WebTransport and falls back to the slower WebSocket; needed before the account play-test.",
       "detail": ""
     },
@@ -4301,6 +4301,10 @@
     {
       "at": "2026-12-07T10:05:22Z",
       "what": "Moved item hosting-live-whole-match-check (building -> built): A whole live match and a Firefox join, checked by a tool"
+    },
+    {
+      "at": "2026-12-07T10:05:23Z",
+      "what": "Moved item hosting-webtransport-real-certificate (to-do -> building): WebTransport for account-linked game servers (real certificates)"
     }
   ]
 }
