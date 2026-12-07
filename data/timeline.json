@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T21:13:13Z",
+  "updated": "2026-12-07T21:20:15Z",
   "now": {
     "at": "2026-12-07T21:13:13Z",
     "text": "21:13 UTC: main = LANDING 21 since 21:11 UTC (the deploy's own quick check made steadier; no game code changed). Landing 20 (the tools that shorten a landing's test run) went in at 20:19 and those tools are being installed on the test servers now. Landing 19 is what is live on the game. Held: the Rust gateway tuning; its one red guard turned out to be a flaw in the test's simulated bad line, not in the gateway, and the corrected guard is being proven. Built and in review: five visible page fixes. Being built by the builder: the next rules batch and the first bot fixes (bots see only what a player could, Razor bots fire, bots give up on shield generators they cannot break). Tests being written: the Conquest results' Fame bars counting up with sound (your decision), and tighter packing of the network update (the fixed size limit is dropped, as you said). Sounds: seven kinds passed a blind listener and a page of about ten choices each is being prepared; explosions, debris, the alarm and a chirp are being redesigned with layers after research; a second opinion on layering every kind of sound is being written. Claude usage is about 88 % of the week; Claude work stops at the limit, about 22:45 UTC; the builder's jobs and the test servers keep running."
@@ -2759,7 +2759,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Changed by your word (20:56 UTC, 7 December): the fixed size limit is gone; the job is to compress what can realistically be compressed, by design. Step one, in tests now: lossless packing of the physics values AI ships send since the rock-bounce fix: about 24 bytes per update today, about 5 after, with nothing a page receives or predicts changed. Step two: a design for sending only what a page needs. Measured on main: in a live 12 v 12 fight an update takes 2.4 packets on average and more than half of its bytes are physics bookkeeping the page never draws; an update that fits fewer packets is lost less often on a bad line. I bring you that design, not a byte target. The size tests stay as plain guards against growth nobody noticed.",
+      "state": "Tests locked, build started (21:20 UTC, 7 December). Step one, being built: three lossless packing changes for the physics values AI ships send since the rock-bounce fix. Honest figure from the test writer's measurement with a real client at live settings in a 12 v 12 fight: this step alone takes an update from 1,359 to 1,327 bytes and from 1.80 to 1.78 packets, about 2 %. So it is tidy but small. Step two is where the gain is, and it is the design you asked for: about a quarter of every update is physics bookkeeping the page never draws and could work out for itself (each ship's collision box, values derived from that box, and fixed-step timers). Guessing those on the wire, still lossless, could take up to about 24 % off an update and put many of today's two-packet updates into one packet. The builder writes its design opinion on that with this build; I bring it to you before anything is locked. Nothing in the simulation changes and nothing a page shows changes, also while packets are lost.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -5064,6 +5064,10 @@
     {
       "at": "2026-12-07T21:13:13Z",
       "what": "Now: 21:13 UTC: main = LANDING 21 since 21:11 UTC (the deploy's own quick check made steadier; no game code changed). Landing 20 (the tools that shorten a landing's test run) went in at 20:19 and those tools are being installed on the test servers now. Landing 19 is what is live on the game. Held: the Rust gateway tuning; its one red guard turned out to be a flaw in the test's simulated bad line, not in the gateway, and the corrected guard is being proven. Built and in review: five visible page fixes. Being built by the builder: the next rules batch and the first bot fixes (bots see only what a player could, Razor bots fire, bots give up on shield generators they cannot break). Tests being written: the Conquest results' Fame bars counting up with sound (your decision), and tighter packing of the network update (the fixed size limit is dropped, as you said). Sounds: seven kinds passed a blind listener and a page of about ten choices each is being prepared; explosions, debris, the alarm and a chirp are being redesigned with layers after research; a second opinion on layering every kind of sound is being written. Claude usage is about 88 % of the week; Claude work stops at the limit, about 22:45 UTC; the builder's jobs and the test servers keep running."
+    },
+    {
+      "at": "2026-12-07T21:20:15Z",
+      "what": "Updated item net-shrink-update-physics-columns (building): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
