@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T16:17:31Z",
+  "updated": "2026-12-07T16:24:52Z",
   "now": {
     "at": "2026-12-07T16:12:09Z",
     "text": "16:12 UTC: main = landing 18 (rules batch 6), live and checked on the game. Batch 7 (six reviewed pieces) is in its whole test run on both servers; it should end at about 17:45 UTC and reach main at about 18:10 if clean. Three quick-file runs and the core checks passed; five tests are being restated for values the batch moves on purpose; one red is still being judged (an AI ship entering a player's view reads slightly off). Gemini gave its own top-level opinion on how we work and on each line's direction; its strongest point, the three-hour test run per landing, is being cut down now, and three questions from it wait for you on the timeline. Sound: the ledger is studio-built only; the generator's improvement round is running with Gemini's changes (routing by known kind, ten choices from different schools, measured checks beside its ear). WebTransport tuning past Go and the push-lever physics fix are being built against locked tests. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2354,7 +2354,7 @@
       "area": "graphics-and-speed",
       "size": "large",
       "title": "One skipped picture early in every match (the browser tidying memory)",
-      "state": "Measured on the test lane (7 December, 14:27 to 14:54 UTC, three builds side by side): the cockpit fix halves the loading's memory churn and loads about 0.8 s faster, but it makes the one pause early in play LONGER (57 to 59 ms against 39 to 40 on main), because its lighter load leaves more for the browser to tidy after play starts. Smooth play comes first, so that fix is parked, not landed. The next candidate started 15:02 UTC: the shader text the loading builds, about 40 % of everything the load allocates and exactly what that early pass tidies up. Its tests are being written; it lands only if the same lane run shows the pause no longer than today's.",
+      "state": "Measure first (7 December, 16:24 UTC): the cockpit fix is parked because it made the early pause in play longer. For the next candidate nothing is locked or built yet. A throwaway prototype cuts the memory the loading spends on building shader text by about three quarters in tests, with every shader byte for byte unchanged; building shader text turned out to be a quarter of the load's churn (340 MB), not 40 % as first read. One comparison on the test server decides, after batch 7 is through: today's game, the built-but-off switch that compiles only the shaders a match needs, and the prototype. A candidate is built for real only if the pause is not longer than today's 39 to 40 ms and loading is not slower.",
       "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
       "detail": ""
     },
@@ -4741,6 +4741,10 @@
     {
       "at": "2026-12-07T16:17:31Z",
       "what": "Updated item decide-proof-speed-live-half (waiting-on-owner): A landing's whole test run takes 4 hours while the live game is up: pause the game for it when nobody plays?"
+    },
+    {
+      "at": "2026-12-07T16:24:52Z",
+      "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
     }
   ]
 }
