@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T23:48:38Z",
+  "updated": "2026-12-07T23:49:16Z",
   "now": {
     "at": "2026-12-07T23:45:11Z",
     "text": "Owner answered 14 decisions at 23:36 UTC. Being acted on now: old branches deleted, bot-fix build under its one review, the seven taste rule rows in a design check, a review page of all open rule differences being built, tools being readied for the next landing (five visible page fixes, Fame bars counting up, Rust gateway tuning). In main: landing 21. Live: landing 19."
@@ -2852,6 +2852,16 @@
       "state": "Found by the prediction follow-up measurement (7 December), not started: after a single lost packet the following updates all arrive, yet the page cannot build a complete state from them for about one round trip, because they are coded against an update the page never got; the server only learns of the loss later. These are the longest gaps in the measurements (16 to 25 updates), longer than a real burst of loss. The fix is on the sending side: what the server codes the next updates against after a loss. Also measured: an update that fits one packet would save 28 to 58 % of the updates lost in bursts and 59 to 97 % of those lost to single drops, which is what the network packing design is for.",
       "why": "It is the largest source of long guessing on a lossy line, and it is a fixable behaviour, not bad luck.",
       "detail": ""
+    },
+    {
+      "id": "rules-open-differences-review-page",
+      "lane": "building",
+      "area": "decisions",
+      "size": "small",
+      "title": "A page where you review every open rule difference",
+      "state": "Asked by you (23:32 UTC, 7 December: you keep the bar that everything is fixed before the Rust rewrite, and want to review the differences yourself). Being built now: about 190 open differences in plain words, grouped by how visible they are, each with Fix it / Leave it / Not sure and a notes box. You get the link in the chat when it is checked.",
+      "why": "You decide which differences matter; the page saves your answers so nothing needs typing.",
+      "detail": ""
     }
   ],
   "log": [
@@ -5214,6 +5224,10 @@
     {
       "at": "2026-12-07T23:48:38Z",
       "what": "Updated item hosting-rust-gateway-past-go (on-its-way): Tune the Rust gateway past what Go could do, stability kept"
+    },
+    {
+      "at": "2026-12-07T23:49:16Z",
+      "what": "Added item rules-open-differences-review-page (building): A page where you review every open rule difference"
     }
   ]
 }
