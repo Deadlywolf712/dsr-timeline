@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T08:52:14Z",
+  "updated": "2026-12-07T09:04:34Z",
   "now": {
     "at": "2026-12-07T08:52:14Z",
     "text": "08:52 UTC: The live game runs on the Rust gateway since 08:22 UTC (first hour clean so far). RULES BATCH 6: all five fixes are reviewed and merged (seed pod, crate grenade, ore transfer, Service Drone, upgrade timing) with the Rust memory counter and two recovered documents; the bot-match recordings are being re-made and the whole test run is starting; then one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review running, one question for you. Physics: every AI ship onto the original's one physics path, tests against the new recording being written. Page speed: diagnostic run. Lessons and lost input fixes: tests in progress."
@@ -1224,7 +1224,7 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Due script messages, retired listeners, and tutorial death events [F13, LS-30]",
-      "state": "Started 08:25 UTC, 7 December: a test writer first checks which of the claimed differences still exist after the lesson work that landed on 5 and 6 December, then writes failing tests for those a player could notice (a lesson that stalls, a message that never comes or comes twice, a death that breaks a step). Then the builder and one review.",
+      "state": "Checked against today's game (7 December, 09:05 UTC). Your death in a lesson already works like the original: the lesson reacts in the same sixtieth, in the original's order. Two differences remain that nobody can see: timed lesson messages are handled just before the enemy AI decides instead of just after (the five enemy ships of the Piloting combat step start moving 1/60 s early), and objects a lesson deletes keep listening until the next update. A trial fix cost nothing (every recorded fight stayed the same), so both get fixed: the tests are being written, then the builder.",
       "why": "Runs AI, due script messages, and deletions in original order, stops firing deleted listeners, and delivers PlayerDied before PlayerDestroyed/PlayerAnnihilated in lessons.",
       "detail": "11-28 rules audit fix #13 (covers findings 24, B23)."
     },
@@ -4165,6 +4165,10 @@
     {
       "at": "2026-12-07T08:52:14Z",
       "what": "Now: 08:52 UTC: The live game runs on the Rust gateway since 08:22 UTC (first hour clean so far). RULES BATCH 6: all five fixes are reviewed and merged (seed pod, crate grenade, ore transfer, Service Drone, upgrade timing) with the Rust memory counter and two recovered documents; the bot-match recordings are being re-made and the whole test run is starting; then one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review running, one question for you. Physics: every AI ship onto the original's one physics path, tests against the new recording being written. Page speed: diagnostic run. Lessons and lost input fixes: tests in progress."
+    },
+    {
+      "at": "2026-12-07T09:04:34Z",
+      "what": "Updated item triage-f13 (building): Due script messages, retired listeners, and tutorial death events [F13, LS-30]"
     }
   ]
 }
