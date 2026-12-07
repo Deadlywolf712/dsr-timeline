@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T05:49:53Z",
+  "updated": "2026-12-07T05:49:55Z",
   "now": {
     "at": "2026-12-07T05:43:28Z",
     "text": "05:43 UTC: 16 landings in main; the live game is on. Rust gateway: both reviews passed, its landing proof is running (the long whole-suite part). Page batch 8: fix built and reviewed, re-measurement ending. Rules batch 6: one build and three sets of tests in progress. Warden sounds on your phone. Disk: 184 GB free on C:. This account's weekly usage is at 97 %: Claude helpers pause when it runs out; the Gemini builders and the test server keep going, and everything is written down."
@@ -2376,12 +2376,12 @@
     },
     {
       "id": "perf-first-match-late-picture",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "graphics-and-speed",
-      "size": "small",
-      "title": "One doubled picture in the first quarter minute of a first match",
-      "state": "Measured again on 7 December with a recorded run: it happens on every page, with or without page batch 8, 6 to 16 seconds after a first match starts. It is not the game's own work (that frame's work is only 4 to 11 ms): it is a gap between frames, so another task on the page, a memory collection or the graphics chip. Recording moves it, so it is not named yet; one more run with the recording started earlier names it.",
-      "why": "Steady pictures come first; this is a single repeatable hitch early in every first match, in main today.",
+      "size": "medium",
+      "title": "One skipped picture early in every match (a gap between frames)",
+      "state": "Being named since 06:05 UTC, 7 December, from recordings already on disk. Seen in every measured match, with or without page batch 8: 7 to 23 seconds after a match starts the page shows one picture late (33 to 48 ms) while the game's own work in that moment is only 2 to 8 ms. So the time goes somewhere outside the game's frame work: most likely the browser collecting memory left over from loading. Once named, the fix (for example getting that collection done behind the loading screen) is for all of main; it is also the last thing holding page batch 8.",
+      "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
       "detail": ""
     },
     {
@@ -3689,6 +3689,10 @@
     {
       "at": "2026-12-07T05:49:53Z",
       "what": "Updated item next-map-no-rebuild (building): Next map without a rebuild [B1]"
+    },
+    {
+      "at": "2026-12-07T05:49:55Z",
+      "what": "Moved item perf-first-match-late-picture (follow-up -> building): One skipped picture early in every match (a gap between frames)"
     }
   ]
 }
