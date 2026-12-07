@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T16:59:19Z",
+  "updated": "2026-12-07T16:59:21Z",
   "now": {
     "at": "2026-12-07T16:43:08Z",
     "text": "16:42 UTC: main = landing 18 (rules batch 6), live and checked. Batch 7 is in its whole test run: all quick files and three of five quiet groups on the main server are through with no behaviour break; six tests are being restated for values the batch moves on purpose; one red is still being judged (an AI ship entering a player's view reads slightly off). It should end at about 17:45 UTC. Your question of this afternoon, whether predicting other ships earns its cost, has no measured answer yet: the hit-rate grid was left unfinished on 1 December (2 of 36 cells) and is being measured now on today's code; the Prediction Ledger is being rebuilt from its saved copy so it cannot be lost again. Also running: the generator's improvement round (sound), the WebTransport tuning review, the push-lever physics build, the landing-proof speed-up, and the next page-speed comparison (queued behind batch 7). Waiting on you: Gemini's three questions, the pause question, and your picks on effects and the Warden sounds."
@@ -540,7 +540,7 @@
       "since": "2026-11-30",
       "size": "large",
       "title": "Complete the 36-cell online hit-prediction quality report",
-      "state": "Being finished now (7 December, 16:41 UTC), after sitting unfinished since 1 December: only 2 of its 36 cells were ever measured. Those two: at 100 ms with light loss in a two-ship push every hit shown was real and none was missed; at 200 ms with bursts of loss in a 12 v 12 fight about one hit in five shown on screen was not counted by the server (4 of 22 and 23 of 94), with other ships corrected by under one unit most of the time. Both were six-second fights, too small to decide anything. Running now on today's code: all 36 cells (four scenes, three pings, three line qualities), longer fights so the rates mean something, and a side-by-side of how far off other ships would be drawn without prediction. That is the evidence for your question whether predicting other ships earns its cost.",
+      "state": "Being finished now (7 December), after sitting unfinished since 1 December. Correction: 10 of its 36 cells had been measured, not 2 (the whole 12 v 12 fight set and one push cell), each a six-second fight on the code of that day. In those: your own shots 182 of 190 shown hits were real (about 96 %) and none was missed; hits on you 753 of 839 shown were real (about 90 %) and 8 real ones were missed; the worst cells were at 200 ms with bursts of loss (15 % of your shown hits wrong) and one at 50 ms with bursts (20 % of hits on you). Six seconds per cell is too little to decide on. Running now on today's code: all 36 cells, longer fights, how far each ship is drawn from where the server had it (other players, bots and AI apart), and the same computed for drawing ships in the past without prediction.",
       "why": "Measures how often players see hits the server never counted (18 % own hits and 24.5 % hits taken extra in the 200 ms burst-loss Guard fight) so the worst causes can be fixed.",
       "detail": "Needs the remaining 34 cells run, hit-prediction data tables filled, weapon-inventory calibration finished, and extra-hit causes ranked."
     },
@@ -4809,6 +4809,10 @@
     {
       "at": "2026-12-07T16:59:19Z",
       "what": "Moved item ledger-prediction-rebuild (building -> built): The Prediction Ledger, rebuilt so it cannot be lost again"
+    },
+    {
+      "at": "2026-12-07T16:59:21Z",
+      "what": "Updated item net-pred-quality-report (building): Complete the 36-cell online hit-prediction quality report"
     }
   ]
 }
