@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T06:13:41Z",
+  "updated": "2026-12-07T06:16:36Z",
   "now": {
     "at": "2026-12-07T06:13:41Z",
     "text": "06:13 UTC: 16 landings in main. The live game is PAUSED on your word since 05:51 UTC while the Rust gateway's landing proof runs four parts at once; it comes back on the Rust gateway. Rust memory: first precise test says no leak. Warden sounds are on the Sound Ledger for your picks. Page batch 8: last miss named, design question written for the top review. Rules batch 6: seed pod built, crate fix building, tests in progress. This account's weekly usage is at 99 %: Claude helpers pause when it runs out; Gemini builders and test runs continue; everything is written down."
@@ -2473,6 +2473,16 @@
       "state": "Started 06:00 UTC, 7 December, your two ideas. One: a recipe book of what worked in the sound studio (one recipe per kind of sound: hum, charge-up, chirp, impact, whoosh, loop), with the settings that worked and the ones that failed, packaged as a skill so the next ship does not repeat the 207 trial runs of the first. Two: a generator that measures an original's shape over time (loudness, pitch, brightness, where the hits fall) and renders many seeded variations from a recipe automatically, throwing out by measurement anything that misses length or loudness; a timed demo on three Warden sounds, eight candidates each. The original is only measured, never fed in as audio.",
       "why": "Your words of 7 December: note the settings so it takes less time next time, and generate many candidates from the original's curves instead of making each by hand.",
       "detail": ""
+    },
+    {
+      "id": "sound-rust-dsp-engine",
+      "lane": "follow-up",
+      "area": "sound",
+      "size": "large",
+      "title": "Our own small sound engine in Rust (a DS Synth)",
+      "state": "Your idea of 7 December. Not a replacement for Surge XT, which already does general synth work. A purpose-built engine that takes an original's measured curves (loudness, pitch, brightness, where the hits fall) directly as input, renders variations in milliseconds from a seed, and adds the ingredients we miss (bubbly organic chirps, gritty metal hits). It would be a plugin beside your DS plugins in the sound studio, and the same code could later run inside the game for sound that varies live. Decision point: after the generator demo built on the sound studio and Surge XT shows where that approach is too slow or too weak; that evidence sets the scope.",
+      "why": "Hundreds of candidates per sound instead of eight, sounds made the same way in the studio and in the game, and no dependence on a general synth's hundreds of settings.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3723,6 +3733,10 @@
     {
       "at": "2026-12-07T06:13:41Z",
       "what": "Now: 06:13 UTC: 16 landings in main. The live game is PAUSED on your word since 05:51 UTC while the Rust gateway's landing proof runs four parts at once; it comes back on the Rust gateway. Rust memory: first precise test says no leak. Warden sounds are on the Sound Ledger for your picks. Page batch 8: last miss named, design question written for the top review. Rules batch 6: seed pod built, crate fix building, tests in progress. This account's weekly usage is at 99 %: Claude helpers pause when it runs out; Gemini builders and test runs continue; everything is written down."
+    },
+    {
+      "at": "2026-12-07T06:16:36Z",
+      "what": "Added item sound-rust-dsp-engine (follow-up): Our own small sound engine in Rust (a DS Synth)"
     }
   ]
 }
