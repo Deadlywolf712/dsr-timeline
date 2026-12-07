@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T09:09:01Z",
+  "updated": "2026-12-07T09:09:02Z",
   "now": {
     "at": "2026-12-07T08:52:14Z",
     "text": "08:52 UTC: The live game runs on the Rust gateway since 08:22 UTC (first hour clean so far). RULES BATCH 6: all five fixes are reviewed and merged (seed pod, crate grenade, ore transfer, Service Drone, upgrade timing) with the Rust memory counter and two recovered documents; the bot-match recordings are being re-made and the whole test run is starting; then one playable match and into main. Effects round 2 is on your two effects pages; a fix round is rendering. Sound Kit: second review running, one question for you. Physics: every AI ship onto the original's one physics path, tests against the new recording being written. Page speed: diagnostic run. Lessons and lost input fixes: tests in progress."
@@ -2661,6 +2661,16 @@
       "state": "Found 7 December while checking the lesson scripts: when a turret, cargo crate, probe, barrier generator or structure node is destroyed, the original plays its short engine-stop tail once (it deletes the sound object before the second stop sound is sent); our sound table plays it twice, the second copy higher and quieter, in every mode (43 destruction lists). Probably hidden under the explosion; not listened to. Tests are being written from the original's order (09:05 UTC), then the builder corrects the table's generator.",
       "why": "A rule difference in what you hear on every destroyed object; cheap to fix.",
       "detail": ""
+    },
+    {
+      "id": "perf-steady-per-picture-garbage",
+      "lane": "to-do",
+      "area": "graphics-and-speed",
+      "size": "medium",
+      "title": "About 20 places still create small objects every picture in play",
+      "state": "Named by the diagnostic run of 7 December: in play the page still makes 24 to 32 KB of small objects a picture (mostly boxed numbers) from about 20 functions, the biggest in the sound voices, the renderer's frame, the background, the pass cache and the interest list; plus about 50 browser objects a picture from the HUD overlay and render passes. Each breaks the zero-garbage rule. Next: after the word-width fix is measured, fix them in order of size, with a guard test for each.",
+      "why": "Less garbage per picture means fewer and shorter browser tidy-ups, which is what holds a picture.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4187,6 +4197,10 @@
     {
       "at": "2026-12-07T09:09:01Z",
       "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
+    },
+    {
+      "at": "2026-12-07T09:09:02Z",
+      "what": "Added item perf-steady-per-picture-garbage (to-do): About 20 places still create small objects every picture in play"
     }
   ]
 }
