@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T18:54:15Z",
+  "updated": "2026-12-07T18:54:16Z",
   "now": {
     "at": "2026-12-07T18:45:21Z",
     "text": "18:45 UTC: LANDING 19 (batch 7) is LIVE and CHECKED: on the game since 18:17 UTC on the Rust gateway; the whole live match check passed 9 of 9 at 18:44 UTC (one match played out, the next watched from start to its end screen, no errors; a Firefox session to the Rust gateway was ready in 132 ms). Working at this moment: the Rust gateway's final tuning proofs (main test server, free again); tests for the next rules batch (six differences a player can notice) and for eight visible page fixes; the review of the push fix for off-centre ships; the last proof runs for the tools that cut a landing's test run (reviewed: ready to merge); the prediction measurement's 60-second fights; the loading comparison of the shader-text change; the Sound Kit's improvement round; two design checks (shrinking the network update back under your size bar, four plain bot bugs); and a correction of the differences ledger (276 of 466 known differences are already closed in main). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted on 1 December; I let it through provisionally."
@@ -2804,6 +2804,16 @@
       "state": "Being assembled (18:49 UTC, 7 December). No simulation change, so no recorded fight moves. One whole test run on the final head, starting about 20:00 UTC on the main test server (after the loading comparison, which needs the server quiet); expected in main about 21:45 UTC. The Rust gateway tuning joins only if its final verdict arrives before the run starts.",
       "why": "The tools in it shorten every later landing, so it goes first.",
       "detail": ""
+    },
+    {
+      "id": "physics-asteroid-lever-and-vindicator-lanes",
+      "lane": "follow-up",
+      "area": "physics",
+      "size": "small",
+      "title": "Two tiny push differences left: rocks, and one rounding lane on the Vindicator",
+      "state": "Found by the review of the push fix (7 December), not started: after their first update, rocks should also turn about their origin when pushed at a point (ours adds a small offset: 1 to 4 % of the spin from a push at the rim, invisible in play); and the Vindicator's push rounds differently in the last digit on about 3 % of pushes, in roll and pitch only. Each needs its own recording from the original first.",
+      "why": "Invisible to a player; kept on the list so they are not lost.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4894,6 +4904,10 @@
     {
       "at": "2026-12-07T18:54:15Z",
       "what": "Moved item fu-bot-inputs (follow-up -> building): Teammate bots' inputs are not sent to the page"
+    },
+    {
+      "at": "2026-12-07T18:54:16Z",
+      "what": "Added item physics-asteroid-lever-and-vindicator-lanes (follow-up): Two tiny push differences left: rocks, and one rounding lane on the Vindicator"
     }
   ]
 }
