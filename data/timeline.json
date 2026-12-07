@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T23:48:28Z",
+  "updated": "2026-12-07T23:48:30Z",
   "now": {
     "at": "2026-12-07T23:45:11Z",
     "text": "Owner answered 14 decisions at 23:36 UTC. Being acted on now: old branches deleted, bot-fix build under its one review, the seven taste rule rows in a design check, a review page of all open rule differences being built, tools being readied for the next landing (five visible page fixes, Fame bars counting up, Rust gateway tuning). In main: landing 21. Live: landing 19."
@@ -2359,7 +2359,7 @@
       "area": "graphics-and-speed",
       "size": "large",
       "title": "One skipped picture early in every match (the browser tidying memory)",
-      "state": "Measured (22:47 UTC, 7 December), and the answer is no: the change that builds less shader text during loading does what it was built for on memory (60 % less text built, the page's live memory 13 MB lower) but the late picture after a match starts is neither shorter nor rarer, and loading is not faster. So nothing is being built from it. Two loading cuts have now left that late picture unchanged, which points at the browser's own memory tidy-up after loading, not at how much the load allocates. Next is one cheap test run with that tidy-up switched off: if the late picture disappears, the fix is to make loading leave nothing to tidy (do the loading work in a helper that is thrown away before play); if not, no loading change will fix it.",
+      "state": "Your yes (23:36 UTC, 7 December) to one administrator click: a recording of the browser on your PC is being set up now, to name what the browser does in that skipped picture. Reading it fully needs the browser's debug symbol files, which wait for your yes to the download.",
       "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
       "detail": ""
     },
@@ -5194,6 +5194,10 @@
     {
       "at": "2026-12-07T23:48:28Z",
       "what": "Moved item rules-batch-8-visible-sim (building -> built): Next rules batch: six differences a player can notice in a fight or a lesson"
+    },
+    {
+      "at": "2026-12-07T23:48:30Z",
+      "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
     }
   ]
 }
