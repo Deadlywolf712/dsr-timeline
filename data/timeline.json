@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T16:24:52Z",
+  "updated": "2026-12-07T16:24:59Z",
   "now": {
     "at": "2026-12-07T16:12:09Z",
     "text": "16:12 UTC: main = landing 18 (rules batch 6), live and checked on the game. Batch 7 (six reviewed pieces) is in its whole test run on both servers; it should end at about 17:45 UTC and reach main at about 18:10 if clean. Three quick-file runs and the core checks passed; five tests are being restated for values the batch moves on purpose; one red is still being judged (an AI ship entering a player's view reads slightly off). Gemini gave its own top-level opinion on how we work and on each line's direction; its strongest point, the three-hour test run per landing, is being cut down now, and three questions from it wait for you on the timeline. Sound: the ledger is studio-built only; the generator's improvement round is running with Gemini's changes (routing by known kind, ten choices from different schools, measured checks beside its ear). WebTransport tuning past Go and the push-lever physics fix are being built against locked tests. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2797,16 +2797,6 @@
       "state": "To do (from Gemini's opinion, 7 December; all four are written down in the bots document): a healer bot fires its gun at the teammate it is healing; bots spend 5 to 8 percent of a match pushing against scenery; a bot keeps shooting a barrier generator it cannot out-damage; bots see enemies and mines they should not. Starts when batch 7 has landed.",
       "why": "They are visible in every match with bots.",
       "detail": ""
-    },
-    {
-      "id": "perf-scoped-gate-measure",
-      "lane": "to-do",
-      "area": "graphics-and-speed",
-      "size": "small",
-      "title": "Measure the built-but-off loading switch that builds only the shaders a match needs",
-      "state": "To do (7 December): a switch that makes the loading build about 200 drawing programs where it builds 600 to 700 today exists in the game, is off, and has never been measured in a browser. It goes into the next lane comparison beside the shader-text prototype; if it holds, it is turned on.",
-      "why": "It could shorten loading in every browser and remove most of the memory churn at its root.",
-      "detail": ""
     }
   ],
   "log": [
@@ -4745,6 +4735,10 @@
     {
       "at": "2026-12-07T16:24:52Z",
       "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
+    },
+    {
+      "at": "2026-12-07T16:24:59Z",
+      "what": "Removed item perf-scoped-gate-measure (Measure the built-but-off loading switch that builds only the shaders a match needs): Folded into the first-match late picture item: the switch is one arm of the same lane comparison."
     }
   ]
 }
