@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T13:08:39Z",
+  "updated": "2026-12-07T13:15:55Z",
   "now": {
     "at": "2026-12-07T12:55:57Z",
     "text": "12:55 UTC: main = landing 17, live on the Rust gateway. Batch 6 (rules: seed pod, crate latch, ore requests, drone tilt, upgrade timing) passed its whole suite except one real break in the upgrade-timing piece; its builder is fixing it now, then a short re-proof and it goes to main as landing 18. Batch 7 is lined up behind it: lesson script messages, sound hook order, AI ships bouncing off rocks, the live-match check tool (all reviewed), online input fixes (in review), WebTransport on the site's real certificate (built, in review). Also running: Sound Kit fix round 4, the next physics recording (pushes on off-centre hulls), the cockpit loading comparison (waits for a free test server). Effects rounds 2 and 3 and the Warden sounds wait for the owner's picks."
@@ -2508,7 +2508,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Two online input bugs: a leaving ship goes early; first inputs lost after a hidden tab",
-      "state": "Built (7 December, 12:49 UTC) and in its gate review: a leaving ship now finishes its last moves when someone joins, a player back from another tab keeps his first moves, and the server no longer throws away a correction for a move it never sent; a leaving ship keeps its player number until it is gone. Its own tests and the related ones pass. One older test of the player numbers expects the old behaviour; the reviewer decides whether that is the rule changing on purpose or a real fault. Lands in the batch after rules batch 6.",
+      "state": "Reviewed (7 December, 13:15 UTC): mergeable, nothing to fix in the code. A leaving ship now finishes its last moves when someone joins, a player back from another tab keeps his first moves, and the server counts a move as shown only once the message really went out. One rule changed on purpose: a leaving ship keeps its player number until it is gone, so a newcomer gets that number at most 0.13 s later; the older test that expected it instantly is being restated, and a new test covers a late joiner whose old ship is still flying. Lands in the batch after rules batch 6.",
       "why": "A leaving ship can go up to 0.13 s early when anyone asks to join, and a player back from a hidden tab can lose his first 1 to 3 inputs.",
       "detail": ""
     },
@@ -4475,6 +4475,10 @@
     {
       "at": "2026-12-07T13:08:39Z",
       "what": "Updated item sound-kit-project (building): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-07T13:15:55Z",
+      "what": "Updated item net-input-fixes-leave-and-tab-return (built): Two online input bugs: a leaving ship goes early; first inputs lost after a hidden tab"
     }
   ]
 }
