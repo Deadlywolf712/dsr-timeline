@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T00:39:30Z",
+  "updated": "2026-12-07T00:40:07Z",
   "now": {
     "at": "2026-12-07T00:30:45Z",
     "text": "00:30 UTC: 14 landings in main. The ship-entry fix's last failing test was a stale test helper, now corrected and passing; the batch is being moved to the staging line for its playable match. The launch fix is three runs into six (verdict about 02:30 UTC). Effects: the rework pilot is on your rings page. Sound: the listening model shortlisted six sounds and is building one from scratch."
@@ -547,8 +547,8 @@
       "area": "hosting",
       "since": "2026-12-05",
       "size": "medium",
-      "title": "Rust network gateway (WebTransport), to replace the Go one",
-      "state": "Built by 5 December with its two review blockers fixed, then left parked for a day and a half. Picked up again on 7 December: its second review is running (both fixes, the whole gateway, and a trial merge with today's main). Next: it lands in main as a switchable option with Go still the default, one real match is played through it, and switching the default is your word.",
+      "title": "Rust network gateway (WebTransport) becomes the default",
+      "state": "Your decision of 7 December: Rust is to be the default. It was built by 5 December with its two review blockers fixed. Its second review is running now. It becomes the default in main as soon as that review passes, the connection tests pass against both gateways, and one real match is played through it; the Go gateway stays as a fallback switch. Putting it on the live game is a separate word from you.",
       "why": "Ready for final review and a later switch decision once higher-priority gameplay batches land.",
       "detail": ""
     },
@@ -3309,6 +3309,10 @@
     {
       "at": "2026-12-07T00:39:30Z",
       "what": "Updated item sound-neon-listening (building): Let the listening model work on sound: shortlist each sound's takes, then finish picks by ear"
+    },
+    {
+      "at": "2026-12-07T00:40:07Z",
+      "what": "Updated item hosting-rust-gateway (building): Rust network gateway (WebTransport) becomes the default"
     }
   ]
 }
