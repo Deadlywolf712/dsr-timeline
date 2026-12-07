@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T20:44:37Z",
+  "updated": "2026-12-07T20:48:31Z",
   "now": {
     "at": "2026-12-07T20:21:25Z",
     "text": "20:21 UTC: main = LANDING 20 since 20:19 UTC (quick batch 8a: the tools that shorten a landing's test run; no game code changed, so nothing a player sees is different and nothing was released). Landing 19 is what is live on the game. Next into main: quick batch 8b (the Rust gateway tuned past Go, and a steadier deploy check): its runs end about 20:45 UTC; one loss guard on the Rust gateway was red in a shared run and is being run alone to see whether it was chance; if green it goes to main about 21:00 and is released to the live game. Being built by the builder: the next rules batch and six visible page fixes. Tests being written: the lossless shrink of the network update, and the first bot fixes. Measuring: bots' controls ahead and faster easing (prediction follow-ups); the loading comparison starts by itself when the landings' runs are done. The Sound Kit is running its checkpoint bench. Waiting for your word: the 12 v 12 network update is 2 % over the size you accepted (fix on its way), and whether the Conquest results should count Fame up with sound. Claude usage is about 80 % of the week; Claude work stops at the limit, about 22:15 UTC; the builder's jobs and the test servers keep running."
@@ -2336,11 +2336,11 @@
     },
     {
       "id": "hosting-rust-gateway-past-go",
-      "lane": "on-its-way",
+      "lane": "built",
       "area": "hosting",
       "size": "medium",
       "title": "Tune the Rust gateway past what Go could do, stability kept",
-      "state": "Reviewed and on its way to main (19:37 UTC, 7 December): the final review passed it with nothing to fix, on proofs run on the final version. Measured on the test server: the Rust gateway now joins as fast as the Go one (about 123 ms against 164 before, on a 20 ms line); through a 3-second freeze its slowest updates arrive in 22 ms where Go's take 71; no player input was lost in any freeze test; and with 128 sessions it needs about half of Go's processor time and memory. One optional test that plays a match through the gateway turned out to be broken in main already (it has never passed on record); the review ruled it does not block, the deploy's own live match check stands in for it, and repairing that test is its own small item. It is being assembled into quick batch 8b with the smoke-check fix; it goes live with the next release.",
+      "state": "Held (20:48 UTC, 7 December): built and reviewed, but NOT landing tonight. One guard stopped it: under 3 % random packet loss the Rust gateway missed slightly more snapshots than its bar allows, twice in a row on the landing version (about 4.1 % and 4.3 % missed, against about 2.4 % and 3.0 % for Go in the same runs; in the review's run Rust was the lower one). Over all the samples so far Rust looks about one point worse than Go on this one measure, on the old build as well as the tuned one, so it may be a real small weakness and not chance. It has gone back to the test writer to find out which, and to make the guard steadier either way. Everything else about the piece is proven on the landing version: joins as fast as Go (124 ms), steadier through freezes, no inputs lost, about half of Go's processor time and memory at 128 sessions. The live game keeps the Rust gateway of landing 19 meanwhile.",
       "why": "Your questions of 7 December: use the fact that it is Rust to get more than Go could, and tune it for connection stability, while keeping it stable.",
       "detail": ""
     },
@@ -5053,6 +5053,10 @@
     {
       "at": "2026-12-07T20:44:37Z",
       "what": "Updated item page-visible-batch (building): Eight visible page fixes: colours, a stuck bar, silent result bars, fake menu rows"
+    },
+    {
+      "at": "2026-12-07T20:48:31Z",
+      "what": "Moved item hosting-rust-gateway-past-go (on-its-way -> built): Tune the Rust gateway past what Go could do, stability kept"
     }
   ]
 }
