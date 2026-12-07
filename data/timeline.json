@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T15:16:27Z",
+  "updated": "2026-12-07T15:18:07Z",
   "now": {
     "at": "2026-12-07T15:03:35Z",
     "text": "15:03 UTC: main = landing 18 (rules batch 6), LIVE on the game since 14:45 UTC; its second smoke check was clean (78 of 78) and one whole live match is being watched until about 15:16. Batch 7 (six reviewed pieces) starts its whole test run right after that and should reach main at about 17:40 UTC. The Sound Ledger is now studio-built only and republished (the Warden set; everything else moved to an archive folder, nothing deleted); the generator is being improved on the twelve-sound benchmark and taught to give ten clearly different choices per sound. WebTransport tuning past Go: tests being locked. Page speed: the cockpit loading fix is parked (it made the early pause in play longer); the next candidate, the loading's shader text, has its tests being written. Physics: tests for pushes on off-centre hulls are being locked. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2400,11 +2400,11 @@
     },
     {
       "id": "deploy-smoke-prejoin-request",
-      "lane": "follow-up",
+      "lane": "to-do",
       "area": "hosting",
       "size": "small",
       "title": "Live check counts a cancelled menu request as a failure",
-      "state": "Found at the deploy of 7 December: when a player joins, the menu stops its device check and that cancels the request for one small file. The live check accepts only one kind of cancelled request, so it counted this as an error (75 of 77). The file is served correctly. Fix either how the menu stops that check or how the live check classifies it; no redeploy needed.",
+      "state": "Seen again at the deploy of landing 18 (7 December, 14:47 UTC): the first smoke run showed two red rows because the menu's small device check is stopped when Join is pressed and the smoke counts that one cancelled request as a failure; the second run was clean. The player is not affected. Decided fix (the release helper's recommendation): the smoke names exactly that one cancelled request as expected, and nothing else. It is built right after batch 7 lands, because batch 7 changes the same smoke files. Two small display slips in the live-match tool get fixed with it (it hides the browser's version number, and prints one misleading line after a partly watched match).",
       "why": "A live check should come back clean, so a real failure is never waved through as the known one.",
       "detail": ""
     },
@@ -4617,6 +4617,10 @@
     {
       "at": "2026-12-07T15:16:27Z",
       "what": "Updated item landing-batch-7 (building): Batch 7: five reviewed pieces being put together"
+    },
+    {
+      "at": "2026-12-07T15:18:07Z",
+      "what": "Moved item deploy-smoke-prejoin-request (follow-up -> to-do): Live check counts a cancelled menu request as a failure"
     }
   ]
 }
