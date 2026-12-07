@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T07:52:14Z",
+  "updated": "2026-12-07T07:55:54Z",
   "now": {
     "at": "2026-12-07T07:51:02Z",
     "text": "07:51 UTC: LANDED: the Rust network gateway is in main (landing 17, 07:49 UTC). The live game and site are being brought back now, first on Go, then switched to Rust after a green check. Rules batch 6: seed pod ready; crate, ore-transfer and drone fixes in review; upgrade timing being built. Physics: AI rock-bounce tests being written. Sound Kit tools in review; the SoundCraft 0.21 port is closed. Effects round 2 rendering. Branch sweep running."
@@ -2501,6 +2501,16 @@
       "state": "Started 07:00 UTC, 7 December, after you said how much lost work upsets you. Two parts. One: the roughly 1,500 old branches whose work is already in main are deleted, each name written down first so any can be brought back. Two: every one of the roughly 465 branches whose work is NOT in main gets a verdict: already in main another way, replaced by later work, a scratch branch, in progress, or unfinished. Every unfinished piece that nothing tracks goes on this timeline with a next step, the way the lost November drone fix did. Nothing unfinished is deleted before you have seen the list.",
       "why": "Your words of 7 December: AI starts on something but never finishes. This finds every such piece instead of waiting to stumble on them.",
       "detail": ""
+    },
+    {
+      "id": "net-input-fixes-leave-and-tab-return",
+      "lane": "building",
+      "area": "netcode",
+      "size": "medium",
+      "title": "Two online input bugs: a leaving ship goes early; first inputs lost after a hidden tab",
+      "state": "Found in the branch sweep of 7 December: fixed on a branch on 18 November with tests, never landed. Started 08:00 UTC, 7 December: a test writer checks whether both bugs still exist on today's code and ports the branch's tests; then the builder re-applies the fixes and one review follows.",
+      "why": "A leaving ship can go up to 0.13 s early when anyone asks to join, and a player back from a hidden tab can lose his first 1 to 3 inputs.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3859,6 +3869,10 @@
     {
       "at": "2026-12-07T07:52:14Z",
       "what": "Removed item hosting-rust-gateway (Rust network gateway (WebTransport) becomes the default): Landed in main at 07:49 UTC, 7 December (landing 17): the Rust gateway is the default, Go kept as the fallback."
+    },
+    {
+      "at": "2026-12-07T07:55:54Z",
+      "what": "Added item net-input-fixes-leave-and-tab-return (building): Two online input bugs: a leaving ship goes early; first inputs lost after a hidden tab"
     }
   ]
 }
