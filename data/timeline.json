@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T05:04:03Z",
+  "updated": "2026-12-07T05:19:51Z",
   "now": {
     "at": "2026-12-07T04:42:36Z",
     "text": "04:42 UTC: THE LIVE GAME IS ON since 04:29 UTC with all 16 landings (reload the page). 60-second live match: 12 of 12 checks, no errors. Rust gateway: its last small fixes are being built, then the big proof. Page batch 8: one fix left (the 0.17 s), tests being written. Disk: survey done, 376 GB of old working folders on C: being checked for safe removal. Warden sound set and effects round 2 building."
@@ -2443,6 +2443,16 @@
       "state": "From the landing work of 7 December: over 14,000 joins the gateway's memory grows more and more slowly (15 MB to 21 MB, the last 4,000 joins adding 0.7 MB), which reads as the memory manager settling, not a leak. A small leak under about 200 bytes a join cannot be ruled out at that length; at that rate 100,000 joins would cost about 17 MB. One long run off the landing path settles it.",
       "why": "The live game should run for weeks without a restart.",
       "detail": ""
+    },
+    {
+      "id": "hosting-rust-gateway-release-polish",
+      "lane": "follow-up",
+      "area": "hosting",
+      "size": "small",
+      "title": "Rust gateway: small release-tool fixes from its last review",
+      "state": "From the review of 7 December, none blocking: the live check's hint should name the restart and the safe order of the switch; the server script should read a hand-edited gateway setting the way the system does (quotes, spaces); the film tool has the old gateway name fixed in; the status tool should say which gateway runs; the memory test should count only the program's own memory. One small batch, tests first, after the Rust gateway lands.",
+      "why": "So the next person doing a release cannot switch gateways in the wrong order or be stopped by a harmless hand edit.",
+      "detail": ""
     }
   ],
   "log": [
@@ -3621,6 +3631,10 @@
     {
       "at": "2026-12-07T05:04:03Z",
       "what": "Updated item bots-service-drone-tilt (to-do): Bumped Service Drone clears tilt and rise on the original update [ED-14]"
+    },
+    {
+      "at": "2026-12-07T05:19:51Z",
+      "what": "Added item hosting-rust-gateway-release-polish (follow-up): Rust gateway: small release-tool fixes from its last review"
     }
   ]
 }
