@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T07:56:02Z",
+  "updated": "2026-12-07T07:56:03Z",
   "now": {
     "at": "2026-12-07T07:51:02Z",
     "text": "07:51 UTC: LANDED: the Rust network gateway is in main (landing 17, 07:49 UTC). The live game and site are being brought back now, first on Go, then switched to Rust after a green check. Rules batch 6: seed pod ready; crate, ore-transfer and drone fixes in review; upgrade timing being built. Physics: AI rock-bounce tests being written. Sound Kit tools in review; the SoundCraft 0.21 port is closed. Effects round 2 rendering. Branch sweep running."
@@ -2611,6 +2611,16 @@
       "state": "Found in the branch sweep of 7 December: a 23-line clean-up from 19 October, never landed. It rides with the next netcode batch after a check that nothing else uses the file.",
       "why": "313 unused lines in the network code.",
       "detail": ""
+    },
+    {
+      "id": "net-snapshot-send-speedups-1104",
+      "lane": "follow-up",
+      "area": "netcode",
+      "size": "small",
+      "title": "Two snapshot-sending speed-ups from 5 November, never measured",
+      "state": "Found in the branch sweep of 7 December: the files they touch were rewritten since, so it needs one read to see whether the idea still applies.",
+      "why": "A possible small saving on the server.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4013,6 +4023,10 @@
     {
       "at": "2026-12-07T07:56:02Z",
       "what": "Added item tools-remove-old-codec (to-do): Delete the unused old snapshot codec file"
+    },
+    {
+      "at": "2026-12-07T07:56:03Z",
+      "what": "Added item net-snapshot-send-speedups-1104 (follow-up): Two snapshot-sending speed-ups from 5 November, never measured"
     }
   ]
 }
