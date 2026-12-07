@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T16:43:15Z",
+  "updated": "2026-12-07T16:55:54Z",
   "now": {
     "at": "2026-12-07T16:43:08Z",
     "text": "16:42 UTC: main = landing 18 (rules batch 6), live and checked. Batch 7 is in its whole test run: all quick files and three of five quiet groups on the main server are through with no behaviour break; six tests are being restated for values the batch moves on purpose; one red is still being judged (an AI ship entering a player's view reads slightly off). It should end at about 17:45 UTC. Your question of this afternoon, whether predicting other ships earns its cost, has no measured answer yet: the hit-rate grid was left unfinished on 1 December (2 of 36 cells) and is being measured now on today's code; the Prediction Ledger is being rebuilt from its saved copy so it cannot be lost again. Also running: the generator's improvement round (sound), the WebTransport tuning review, the push-lever physics build, the landing-proof speed-up, and the next page-speed comparison (queued behind batch 7). Waiting on you: Gemini's three questions, the pause question, and your picks on effects and the Warden sounds."
@@ -2817,6 +2817,16 @@
       "state": "To do (7 December, from Gemini's opinion and batch 7's own numbers): internal physics bookkeeping makes each update about a third bigger, and the AI rock-bounce fix adds a little more (the join download +0.44 %, a full update +0.78 %). First measure which columns a page really needs to predict, then send only those, so an update needs fewer packets; prediction and the 60 a second stay. Starts after the prediction hit-rate grid, which shows how much each lost update costs.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
+    },
+    {
+      "id": "net-interest-entry-follower-leader",
+      "lane": "to-do",
+      "area": "netcode",
+      "size": "small",
+      "title": "An AI escort entering your view should know the leader it follows",
+      "state": "To do (found by batch 7's whole test run, 7 December): when an AI ship that follows a squad leader enters your view, your page is sent its attack target and its squad pick but not the leader, so for a quarter of a second it flies straight on where the server's ship turns with its leader: about one unit off, at the edge of the screen, then exact. Already so before batch 7. The fix sends the leader along; it needs its own test and a measure of the few extra bytes.",
+      "why": "A small prediction error of the kind your hit-rate question is about; cheap to remove.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4783,6 +4793,10 @@
     {
       "at": "2026-12-07T16:43:15Z",
       "what": "Updated item ledgers-backup-registry (building): Back up every page that holds your choices, with one registry"
+    },
+    {
+      "at": "2026-12-07T16:55:54Z",
+      "what": "Added item net-interest-entry-follower-leader (to-do): An AI escort entering your view should know the leader it follows"
     }
   ]
 }
