@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T20:48:31Z",
+  "updated": "2026-12-07T20:48:33Z",
   "now": {
     "at": "2026-12-07T20:21:25Z",
     "text": "20:21 UTC: main = LANDING 20 since 20:19 UTC (quick batch 8a: the tools that shorten a landing's test run; no game code changed, so nothing a player sees is different and nothing was released). Landing 19 is what is live on the game. Next into main: quick batch 8b (the Rust gateway tuned past Go, and a steadier deploy check): its runs end about 20:45 UTC; one loss guard on the Rust gateway was red in a shared run and is being run alone to see whether it was chance; if green it goes to main about 21:00 and is released to the live game. Being built by the builder: the next rules batch and six visible page fixes. Tests being written: the lossless shrink of the network update, and the first bot fixes. Measuring: bots' controls ahead and faster easing (prediction follow-ups); the loading comparison starts by itself when the landings' runs are done. The Sound Kit is running its checkpoint bench. Waiting for your word: the 12 v 12 network update is 2 % over the size you accepted (fix on its way), and whether the Conquest results should count Fame up with sound. Claude usage is about 80 % of the week; Claude work stops at the limit, about 22:15 UTC; the builder's jobs and the test servers keep running."
@@ -2830,7 +2830,7 @@
       "area": "hosting",
       "size": "medium",
       "title": "Quick batch 8b: the Rust gateway tuned past Go, and a steadier deploy check",
-      "state": "Being assembled (19:37 UTC, 7 December) on top of batch 8a. No game code changes, so it gets the reduced proof: its own tests, the gateway run with the load test switched on, the whole quick stage, the cross-engine check and the recorded fights. Expected in main about 21:00 UTC, then a release to the live game with its live match check.",
+      "state": "Changed (20:48 UTC, 7 December): this batch now lands the fix for the deploy's quick live check alone. The Rust gateway tuning that was meant to ride along is held by one loss guard (see its own entry). The smoke-check fix gets a small proof of its own on the new version: its tests, every test that reads a changed file, the cross-engine check and the recorded fights; the whole quick stage ran green on the larger version 20 minutes earlier. Expected in main about 21:15 UTC. No release follows: nothing a player gets changes.",
       "why": "The gateway change is finished and reviewed; landing it tonight puts it in front of players with the next release.",
       "detail": ""
     },
@@ -5057,6 +5057,10 @@
     {
       "at": "2026-12-07T20:48:31Z",
       "what": "Moved item hosting-rust-gateway-past-go (on-its-way -> built): Tune the Rust gateway past what Go could do, stability kept"
+    },
+    {
+      "at": "2026-12-07T20:48:33Z",
+      "what": "Updated item landing-batch-8b-quick (on-its-way): Quick batch 8b: the Rust gateway tuned past Go, and a steadier deploy check"
     }
   ]
 }
