@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T10:05:23Z",
+  "updated": "2026-12-07T10:29:17Z",
   "now": {
     "at": "2026-12-07T10:00:50Z",
     "text": "10:00 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): its whole test run is going since 09:48 UTC and ends about 14:05 UTC (one piece at a time because the live game holds half of the test server: one question for you); then one playable match and into main. Six builders are at work: effects fix round, Sound Kit fixes, every AI ship onto the original's physics path, lesson script timing, the destroyed-object double sound, and the cockpit text measuring (first fix for the early skipped picture). Three questions wait for you: the Sound Kit's Surge patch rule, pausing the game for test runs, and the held page batch."
@@ -1054,12 +1054,12 @@
     },
     {
       "id": "physics-ai-ship-rock-bounce",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-04",
       "size": "large",
       "title": "AI ships bounce and spin off rocks as in the original [PHY-44]",
-      "state": "Part 2 is locked and being built (7 December, 09:45 UTC). The tests hold all 16 AI hulls to the original's own recorded physics, and a trial build that puts every AI ship on the player ships' path matches the original's motion exactly in all 2,310 recorded collisions; the frigate sits on its centre of mass from its first moment, as in the original. The builder now removes the separate AI path for ship hulls; then one review of the whole (scouts + the rest). It shifts recorded bot matches, so it lands in the batch after rules batch 6.",
+      "state": "Built (7 December, 10:45 UTC): every AI ship hull is now on the one physics path the original uses, and the separate AI path is deleted. On the test server all 207 tests pass, including the original's recorded motion in all 2,310 collisions and the frigate sitting on its centre of mass from its first update. In its gate review now (the reviewer also checks that nothing still places a frigate's turrets, hit shape or model by the old pivot, and measures the speed). It shifts four recorded bot matches, so it lands in the batch after rules batch 6.",
       "why": "Escorts, pirates and Hunters still run an older physics path and can spin up to 0.4 rad/s off the original after a rock.",
       "detail": ""
     },
@@ -4305,6 +4305,10 @@
     {
       "at": "2026-12-07T10:05:23Z",
       "what": "Moved item hosting-webtransport-real-certificate (to-do -> building): WebTransport for account-linked game servers (real certificates)"
+    },
+    {
+      "at": "2026-12-07T10:29:17Z",
+      "what": "Moved item physics-ai-ship-rock-bounce (building -> built): AI ships bounce and spin off rocks as in the original [PHY-44]"
     }
   ]
 }
