@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T15:59:06Z",
+  "updated": "2026-12-07T15:59:07Z",
   "now": {
     "at": "2026-12-07T15:36:17Z",
     "text": "15:36 UTC: main = landing 18 (rules batch 6), live and checked on the game since 14:45 UTC. Batch 7 (six reviewed pieces) is in its whole test run on both test servers: the core checks passed (recorded fights as re-recorded, speed within spread); so far the run has shown no behaviour break, only values and file pins that the batch moves on purpose, which a test author is restating (one needs a reviewer's ruling first). Expected in main at about 17:40 UTC. Sound: the ledger is studio-built only and republished; the generator's improvement round (weak kinds, speed, Surge patch text, ten different choices per sound) is running. WebTransport tuning past Go: tests locked, builder at work. Page speed: tests for the loading's shader text are being written. Physics: the lock for pushes on off-centre hulls is in its last runs. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2767,6 +2767,16 @@
       "state": "Gemini's two opinions are in (7 December, 15:59 UTC); its full text is in the project's notes folder. Its verdict: the game engine is strong, but the safety work around it has grown heavier than the game: whole days go into proving details nobody can see while no outside player has tried the live game and about 30 items wait on your picks. Acted on at once: the three-hour test run per landing is being cut down (a tools helper is checking and building it); speed work is now measured and prototyped before it is locked and built; pieces that do not move fights no longer wait behind ones that do; the sound generator routes by each sound's known kind, builds its ten choices from different schools and gets measured checks beside its own ear; the gateway's buffers come first. Three questions for you, from Gemini, with my advice: (1) when do you want the first 10 to 20 real players, and what must be in before that; (2) may the differences nobody can see wait until after real people have played (my advice: yes, visible ones first; the others stay on the list), and should the planned Rust rewrite of the simulation be dropped unless the game proves too slow (my advice: decide after the first playtest; nothing is being spent on it now); (3) with about 30 items waiting on your picks, pause new effect and sound rounds until you catch up, or put sensible defaults in the game for you to veto while playing (my advice: defaults in the game).",
       "why": "A second, independent judgement on the direction, not only on the code.",
       "detail": ""
+    },
+    {
+      "id": "tools-landing-proof-30-min",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "size": "large",
+      "title": "A landing's test run in about 30 minutes, not 3 hours",
+      "state": "Started 7 December (15:59 UTC), from Gemini's opinion: its claims are being checked and what holds is being built. Claims: more than half of the slow tests wait for an exclusive lane only because they are slow, not because they are timing-sensitive, and could run side by side on both servers; the recorded fights are checked three times per landing; the four-engine recording runs its engines one after another and is re-made even when no fight moved; three known red tests are carried along instead of being fixed or marked. Nothing changes on the test servers until batch 7 is through.",
+      "why": "It is the longest step between a finished piece and main: two landings took most of today.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4673,6 +4683,10 @@
     {
       "at": "2026-12-07T15:59:06Z",
       "what": "Moved item advice-gemini-top-level-opinion (building -> waiting-on-owner): Gemini's own top-level opinion on how we do everything"
+    },
+    {
+      "at": "2026-12-07T15:59:07Z",
+      "what": "Added item tools-landing-proof-30-min (building): A landing's test run in about 30 minutes, not 3 hours"
     }
   ]
 }
