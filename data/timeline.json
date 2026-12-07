@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T04:10:46Z",
+  "updated": "2026-12-07T04:23:45Z",
   "now": {
     "at": "2026-12-07T03:47:46Z",
     "text": "03:47 UTC: 16 landings in main (newest: the loading-warning fix, 03:42 UTC). The live deploy is running: new release, its check, then the live game goes on. Page batch 8 is held by your word and its two small misses are being fixed. Rust gateway: built, in its top review; Rust-against-Go measurement running. Effects round 2 building. SoundCraft 0.21 port running."
@@ -160,7 +160,7 @@
       "since": "2026-12-04",
       "size": "medium",
       "title": "Next map without a rebuild [B1]",
-      "state": "Held by your word of 7 December until its two small fast-PC misses are fixed (it passes every bar on a slow PC, where the next match appears 2 seconds sooner). In progress: one recorded run that names the doubled picture about 14 seconds into a first match, and the builder is locating the 41-picture copy at the end of loading that adds 0.17 s. Then tests, the fix, one review, and the measurement again at full speed first.",
+      "state": "Held by your word until its two small fast-PC misses are fixed. The 0.17 s is found: when a teammate bot flies out of view the list of pilot names comes back in a different order, and the cockpit repaints everything a second time for nothing. Tests for the fix (a fixed name order) are being written; then the builder, one review and the measurement again. The recorded run that names the doubled picture 14 seconds into a first match is finishing; it may be the same cause.",
       "why": "After a match the next map should load on the same page instead of rebuilding everything: shorter waits, no long hitch.",
       "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
     },
@@ -3521,6 +3521,10 @@
     {
       "at": "2026-12-07T04:10:46Z",
       "what": "Added item net-repair-piece-per-snapshot (follow-up): One repair piece per game update, so lossy lines still get whole updates"
+    },
+    {
+      "at": "2026-12-07T04:23:45Z",
+      "what": "Updated item next-map-no-rebuild (building): Next map without a rebuild [B1]"
     }
   ]
 }
