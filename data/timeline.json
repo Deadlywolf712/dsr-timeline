@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T08:03:40Z",
+  "updated": "2026-12-07T08:03:41Z",
   "now": {
     "at": "2026-12-07T07:56:27Z",
     "text": "07:56 UTC: The Rust gateway is in main (landing 17). The live game and site are being brought back now: first on Go, then switched to Rust after a green check. Rules batch 6 is being put together: seed pod, crate and ore-transfer fixes reviewed and ready; drone fix in review; upgrade timing being built. The branch sweep is done: 1,281 old branches deleted, 11 unfinished pieces found and each is now on this timeline; the lost online input fixes are already restarted. Physics: AI rock-bounce tests being written. Sound Kit tools in review. Effects round 2 rendering."
@@ -2484,11 +2484,11 @@
     },
     {
       "id": "sound-kit-project",
-      "lane": "built",
+      "lane": "building",
       "area": "sound",
       "size": "large",
       "title": "The Sound Kit: make Neon very good at building our remastered sounds",
-      "state": "Phase 1 is built (7 December, about 07:05 UTC): a recipe book with nine ready templates, a saved Surge XT patch for each kind of sound (loading one cut a render from 9.9 to 6.5 seconds in the builder's timing), Surge's own curve tools following an original's shape, and the generator with its demo. It is NOT reviewed yet: you asked, and nobody had. Two Opus max reviews started at 07:25 UTC: one runs the kit's tools itself and checks that the originals are only measured, never fed in, and that the too-similar guard works; the other reads the sound studio's 0.21 port, which every sound goes through. The kit is not used for new sets until its review is in. Mythos at max reviews it after its third build pass.",
+      "state": "Phase 1 is built and was gate-reviewed (7 December 08:15 UTC): all five parts need fixes first, and the builder is on them now. What held up: the kit never copies an original (244 files checked), and its loudness, peak and length checks are exact. What did not: its 'never the original again' check lets a slightly pitched copy through; the limiter release was set by a guessed formula; one in five originals (mono or 44.1 kHz) could not be handled; two filters were mislabelled. Waiting for you, one yes or no: may the kit write Surge XT's own patch text into the session (limited to Surge, checked on every run)? Your hard rule 9 says no plugin state is hand-written. Yes keeps the curve modes and faster loading; no goes back to setting Surge's parameters one by one (loses two curve modes, about 3.5 s more per render).",
       "why": "About 435 sounds to replace, and you like what it builds: a kit makes each ship faster and better instead of repeating the trial and error.",
       "detail": ""
     },
@@ -4065,6 +4065,10 @@
     {
       "at": "2026-12-07T08:03:40Z",
       "what": "Updated item fx-pick-rings (building): Pick new look for rings, fields, cones, and turret shield dome [C1]"
+    },
+    {
+      "at": "2026-12-07T08:03:41Z",
+      "what": "Moved item sound-kit-project (built -> building): The Sound Kit: make Neon very good at building our remastered sounds"
     }
   ]
 }
