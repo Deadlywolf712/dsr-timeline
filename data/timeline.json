@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T11:04:32Z",
+  "updated": "2026-12-07T11:04:33Z",
   "now": {
     "at": "2026-12-07T10:32:12Z",
     "text": "10:32 UTC: The live game runs on the Rust gateway; a whole live match was played through it without errors. RULES BATCH 6 (five reviewed fixes): its core checks are green (recordings match, no slower than main); the rest of the whole test run continues into the afternoon, one piece at a time beside the live game (one question for you); then one playable match and into main. Built and in review: every AI ship on the original's physics path; the Sound Kit's second fix round. Being built: effects fix round, lesson script timing, the destroyed-object double sound, cockpit text measuring. In tests: certificate for account-linked servers, lost online input fixes."
@@ -2644,11 +2644,11 @@
     },
     {
       "id": "hosting-live-whole-match-check",
-      "lane": "built",
+      "lane": "building",
       "area": "hosting",
       "size": "small",
       "title": "A whole live match and a Firefox join, checked by a tool",
-      "state": "Built and run once on the live game (7 December, 09:46 to 10:02 UTC): 9 checks passed, none failed. Chrome played a whole match on the Rust gateway from 0:00 to its real end: it ended on tickets after 12:32, 700 to 408, with no errors, no disconnect and no fallback. Firefox without a window has no WebGPU, so the game stops at its no-WebGPU screen there; the tool proved Firefox's transport with one bare connection to the live gateway instead (ready in 125 ms). Gateway memory 4.3 to 4.5 MB throughout. The tool waits for its review and lands with the next batch. It cannot check: real hands on the controls, Firefox with WebGPU, many players, lag on a slow line.",
+      "state": "Reviewed (7 December, 11:20 UTC): the tool only reads the server and leaked nothing, but two small fixes come first, and its author is on them: it could report a pass without having watched a match if it joins just as one ends, and its instructions must say never to run it while a test run is on the game's server (that happened this morning). Its first live run stands: a whole match on the Rust gateway, 12:32 long, no errors.",
       "why": "The Rust gateway's review asked for a whole match on the live game; only a 60-second one could be run.",
       "detail": ""
     },
@@ -4339,6 +4339,10 @@
     {
       "at": "2026-12-07T11:04:32Z",
       "what": "Updated item triage-f13 (built): Due script messages, retired listeners, and tutorial death events [F13, LS-30]"
+    },
+    {
+      "at": "2026-12-07T11:04:33Z",
+      "what": "Moved item hosting-live-whole-match-check (built -> building): A whole live match and a Firefox join, checked by a tool"
     }
   ]
 }
