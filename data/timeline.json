@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T13:24:27Z",
+  "updated": "2026-12-07T13:29:19Z",
   "now": {
     "at": "2026-12-07T13:23:31Z",
     "text": "13:23 UTC: main = landing 17, live on the Rust gateway. Rules batch 6: the one break is fixed (six lines) and the batch is being re-proved now (about 45 minutes: a reference re-recording on the PC plus the affected tests on the main test server); then it goes to main as landing 18 and is deployed. Batch 7 behind it: lesson script messages, sound hook order, AI ships bouncing off rocks, the live-match check tool, online input fixes (all reviewed). WebTransport on the site's real certificate is reviewed and gets a small second part so page loads pay nothing for it. Sound Kit: Phase 1 passed its last check; the benchmark set is building and the kit is being packaged as a skill. Physics: the original's push on off-centre hulls is recorded; the remaining hull types are being recorded. Effects rounds 2 and 3 and the Warden sounds wait for the owner's picks."
@@ -960,7 +960,7 @@
       "since": "2026-12-04",
       "size": "small",
       "title": "Apply bought ship upgrades in the ship's own think after physics [SH-26]",
-      "state": "Fixed (7 December, 13:23 UTC): the rank check now skips hulls that are not player ships, in the two places that needed it (one file, six lines). The batch's integrator is stacking the fix and re-proving the affected parts now, and the piece's reviewer is reading the change; then rules batch 6 goes to main.",
+      "state": "Fixed and re-reviewed (7 December, 13:29 UTC): mergeable. Correction to the earlier wording here: no real match could have hit this crash. It came from one test that builds an artificial state (a player's ship turned into an AI escort); the new before-the-match rank check reached it there. The fix is a six-line safety guard, it moves no fight, and the tests that broke are green again. The batch is being re-proved now (a reference re-recording on the PC plus the affected tests); then rules batch 6 goes to main.",
       "why": "At the margin a lethal hit in the very update of the purchase meets different armour than in the original: 20 armour and a 20 hit killed you there, ours left you alive on 7.",
       "detail": ""
     },
@@ -4513,6 +4513,10 @@
     {
       "at": "2026-12-07T13:24:27Z",
       "what": "Updated item physics-push-lever-offset-hulls (building): Area pushes turn long ships about a point 2 units off their true centre"
+    },
+    {
+      "at": "2026-12-07T13:29:19Z",
+      "what": "Updated item rules-upgrade-timing-in-think (building): Apply bought ship upgrades in the ship's own think after physics [SH-26]"
     }
   ]
 }
