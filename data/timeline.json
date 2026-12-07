@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T02:53:18Z",
+  "updated": "2026-12-07T02:53:26Z",
   "now": {
     "at": "2026-12-07T02:52:49Z",
     "text": "02:52 UTC: 15 landings in main. Page batch 8 (next match on the same page) passed every weak-CPU bar; its last 45-minute full-speed run is on, then it lands. The loading-warning fix that unblocks the live deploy is in review. Effects: the hybrid pilot is on the rings page; round 2 (sharper rims and bands) is building. Sound: SoundCraft 0.21 port running."
@@ -425,8 +425,8 @@
       "area": "hosting",
       "since": "2026-12-05",
       "title": "Put the new main builds on the live game",
-      "state": "First try on 7 December stopped before anything touched the server: the release built, but its own pre-deploy check failed 3 of 81 checks because of one new warning the page prints while a match loads. Players would see nothing wrong, but the same check would fail live, so it is being diagnosed and fixed properly first. The live game has been switched off since 5 December. The deploy follows as soon as the fix is in main, after the launch-fix measurement ends (about 04:00 UTC), since starting the live game would disturb that measurement.",
-      "why": "No deploy or restart happens without your direct word.",
+      "state": "The one warning that stopped the release check is fixed (said at loading time by mistake; now quiet while loading, still said once in a fight). The fix passed its tests and is in review; then it lands in main and the release goes to the live game. The deploy runs right after page batch 8's measurement, so starting the live game cannot disturb it.",
+      "why": "Your standing go of 7 December: anything finalized goes to the live game without asking.",
       "detail": "Check backend and deploy hardening items before turning the live game back on."
     },
     {
@@ -3368,6 +3368,10 @@
     {
       "at": "2026-12-07T02:53:18Z",
       "what": "Updated item fx-pick-rings (building): Pick new look for rings, fields, cones, and turret shield dome [C1]"
+    },
+    {
+      "at": "2026-12-07T02:53:26Z",
+      "what": "Updated item decide-deploy-live-game (building): Put the new main builds on the live game"
     }
   ]
 }
