@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T11:33:32Z",
+  "updated": "2026-12-07T11:33:33Z",
   "now": {
     "at": "2026-12-07T11:05:13Z",
     "text": "11:05 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): core checks and the gateway run are green; nine more pieces of the whole test run to go, into the afternoon; then one playable match and into main. Reviewed and ready for the next batch: lesson script timing. In review: every AI ship on the original's physics path. Sound Kit: passed its third review, usable for the next ship's sounds; one short fix round running. Being built or proven: effects fix round, destroyed-object double sound, cockpit text measuring, live whole-match tool fixes. In tests: certificate for account-linked servers, lost online input fixes."
@@ -2721,6 +2721,16 @@
       "state": "Seen again 7 December in rules batch 6's test run: the Go gateway's first memory reading swings about two-fold from run to run (21 MB one time, 41 MB another) while the last reading is always about 29 to 30 MB, so its plus-25-percent bar trips by chance. The same code passed the same test an hour earlier. Go is only the fallback now; the Rust gateway's own test is steady. Next: make the test read a settled starting value (after a warm-up) or compare the last readings only.",
       "why": "A test that fails by chance costs every landing a second look.",
       "detail": ""
+    },
+    {
+      "id": "physics-push-lever-offset-hulls",
+      "lane": "to-do",
+      "area": "physics",
+      "size": "small",
+      "title": "Area pushes turn long ships about a point 2 units off their true centre",
+      "state": "Found 7 December by the AI-hull review, and it was already so on main for 8 player ships (Bulldog, Stalker, Warden, Trader, Vindicator, Justicar, Juggernaut, Consul); the 4 AI frigates now share it: when an area effect shoves such a ship, it turns about a point 2 units off its real centre and gets up to about a fifth too much spin for an update or two (measured: 2.95 instead of 2.46 rad/s on a frigate). Next, after rules batch 6 lands: record the original's push on such a hull, write the test, then one small fix for both push helpers.",
+      "why": "A found rule difference in how explosions and shoves spin the long ships.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4379,6 +4389,10 @@
     {
       "at": "2026-12-07T11:33:32Z",
       "what": "Updated item physics-ai-ship-rock-bounce (built): AI ships bounce and spin off rocks as in the original [PHY-44]"
+    },
+    {
+      "at": "2026-12-07T11:33:33Z",
+      "what": "Added item physics-push-lever-offset-hulls (to-do): Area pushes turn long ships about a point 2 units off their true centre"
     }
   ]
 }
