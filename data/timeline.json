@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T23:48:22Z",
+  "updated": "2026-12-07T23:48:24Z",
   "now": {
     "at": "2026-12-07T23:45:11Z",
     "text": "Owner answered 14 decisions at 23:36 UTC. Being acted on now: old branches deleted, bot-fix build under its one review, the seven taste rule rows in a design check, a review page of all open rule differences being built, tools being readied for the next landing (five visible page fixes, Fame bars counting up, Rust gateway tuning). In main: landing 21. Live: landing 19."
@@ -226,7 +226,7 @@
       "area": "netcode",
       "since": "2026-12-06",
       "title": "Teammate bots' inputs are not sent to the page",
-      "state": "Reviewed (22:27 UTC, 7 December) by Mythos 5.2 at max, as you asked, and independently by a second model; both recomputed the figures from the raw results and agree. The gain is real: bots sit where the server has them, by 4 to 30 times more than the spread between fights. Their changes to the plan: send 6 steps ahead, not 8 (an opponent's page is never told more than 6 steps about an enemy bot, so 8 only makes bots react later); switch it on in the live server's settings, so offline play keeps today's bots; land it after the bot fixes now being built; and fix one fault first, proven by a run: with the lead on, a player who takes over a dead bot's seat gets launched by the bot's leftover button press. The '9 % fewer hits' cost figure was not solid; how much worse bots play is small but not pinned down. Next: tests, the build, one review.",
+      "state": "Your pick (23:31 UTC, 7 December): 6 steps. Both reviews (Gemini and Mythos 5.2 at max) said yes with changes: 6 not 8, switched on in the live server's settings, and one fault fixed first (a player taking a dead bot's seat gets launched by the bot's leftover button press). Starts as soon as the bot-fix review is in; one confirming measurement at 6 steps is still owed.",
       "why": "Touching a teammate bot can mispredict for a moment; design choice for the owner once measured.",
       "detail": ""
     },
@@ -5182,6 +5182,10 @@
     {
       "at": "2026-12-07T23:48:22Z",
       "what": "Moved item decide-starting-crate-delay (waiting-on-owner -> to-do): Starting crates: keep instant spawn or match original 0.1 s delay? [OC-38]"
+    },
+    {
+      "at": "2026-12-07T23:48:24Z",
+      "what": "Updated item fu-bot-inputs (building): Teammate bots' inputs are not sent to the page"
     }
   ]
 }
