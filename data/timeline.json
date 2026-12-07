@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T23:48:36Z",
+  "updated": "2026-12-07T23:48:38Z",
   "now": {
     "at": "2026-12-07T23:45:11Z",
     "text": "Owner answered 14 decisions at 23:36 UTC. Being acted on now: old branches deleted, bot-fix build under its one review, the seven taste rule rows in a design check, a review page of all open rule differences being built, tools being readied for the next landing (five visible page fixes, Fame bars counting up, Rust gateway tuning). In main: landing 21. Live: landing 19."
@@ -2349,7 +2349,7 @@
       "area": "hosting",
       "size": "medium",
       "title": "Tune the Rust gateway past what Go could do, stability kept",
-      "state": "Cleared (21:41 UTC, 7 December): the reviewer ruled it ready to land. The guard that stopped it was reading a flaw in the test's simulated bad line, not a fault in the gateway: in every recorded run the Rust gateway passed on every snapshot, and over ten different loss patterns it missed 3.1 % of snapshots against Go's 3.4 %, all of them packets the line itself dropped. The corrected guard counts snapshots the gateway itself failed to send and requires zero; it passes on the landing version and fails on a deliberately broken one. It lands with tomorrow's first batch and reaches players with that release: joins as fast as Go (124 ms where it was 164), steadier through freezes, about half of Go's processor time and memory.",
+      "state": "Reviewed ready to land. Being assembled into the next landing (quick batch 8c) since 23:47 UTC, 7 December; its tests start when the test tools' last checks are in (about 00:30 UTC).",
       "why": "Your questions of 7 December: use the fact that it is Rust to get more than Go could, and tune it for connection stability, while keeping it stable.",
       "detail": ""
     },
@@ -5210,6 +5210,10 @@
     {
       "at": "2026-12-07T23:48:36Z",
       "what": "Moved item page-conquest-fame-count-up (built -> on-its-way): Conquest results: the Fame bars count up with their sounds"
+    },
+    {
+      "at": "2026-12-07T23:48:38Z",
+      "what": "Updated item hosting-rust-gateway-past-go (on-its-way): Tune the Rust gateway past what Go could do, stability kept"
     }
   ]
 }
