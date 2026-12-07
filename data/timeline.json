@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T11:00:10Z",
+  "updated": "2026-12-07T11:04:32Z",
   "now": {
     "at": "2026-12-07T10:32:12Z",
     "text": "10:32 UTC: The live game runs on the Rust gateway; a whole live match was played through it without errors. RULES BATCH 6 (five reviewed fixes): its core checks are green (recordings match, no slower than main); the rest of the whole test run continues into the afternoon, one piece at a time beside the live game (one question for you); then one playable match and into main. Built and in review: every AI ship on the original's physics path; the Sound Kit's second fix round. Being built: effects fix round, lesson script timing, the destroyed-object double sound, cockpit text measuring. In tests: certificate for account-linked servers, lost online input fixes."
@@ -1224,7 +1224,7 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Due script messages, retired listeners, and tutorial death events [F13, LS-30]",
-      "state": "Built (7 December, 10:55 UTC): timed lesson messages now wait until the enemy AI has decided in that sixtieth, and an object a lesson deletes stops hearing and acting at once. Its tests pass on the test server, every recorded fight stays identical, and it creates no garbage. In its gate review now, together with the live whole-match tool; lands in the batch after rules batch 6.",
+      "state": "Built and reviewed (7 December, 11:20 UTC): mergeable. Timed lesson messages wait until the enemy AI has decided in that sixtieth, and an object a lesson deletes stops reacting at once, as in the original; nobody can see or hear the difference, every lesson test passes, every recorded fight stays identical. Lands in the batch after rules batch 6.",
       "why": "Runs AI, due script messages, and deletions in original order, stops firing deleted listeners, and delivers PlayerDied before PlayerDestroyed/PlayerAnnihilated in lessons.",
       "detail": "11-28 rules audit fix #13 (covers findings 24, B23)."
     },
@@ -4335,6 +4335,10 @@
     {
       "at": "2026-12-07T11:00:10Z",
       "what": "Moved item sound-kit-project (waiting-on-owner -> building): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-07T11:04:32Z",
+      "what": "Updated item triage-f13 (built): Due script messages, retired listeners, and tutorial death events [F13, LS-30]"
     }
   ]
 }
