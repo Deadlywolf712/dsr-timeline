@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T18:58:56Z",
+  "updated": "2026-12-07T19:08:51Z",
   "now": {
     "at": "2026-12-07T18:54:17Z",
     "text": "18:54 UTC: main = LANDING 19 (batch 7), live and checked since 18:44 UTC. YOUR PREDICTION QUESTION IS ANSWERED by measurement: predicting other ships is clearly better than drawing them in the past at every ping tested (bots 0.9 to 5.2 units off with prediction against 22 to 52 without; 94 to 100 % of the hits shown for your shots were real), so the netcode stays; details on the timeline item and soon on your Prediction Ledger. Also new: the push fix for off-centre ships passed its review and waits for batch 8; a lossless way to bring the network update back under your size bar is designed and its tests are being written. Working at this moment: quick batch 8a (the landing-speed tools, the deploy log, maybe the Rust gateway tuning; its whole test run starts about 20:00 UTC); tests for the next rules batch and for eight visible page fixes; the Rust gateway's final proofs; the loading comparison; the Sound Kit round; the bot-bugs design check; follow-up measurements for prediction (bots' controls ahead, faster easing). One thing waits for your word: the 12 v 12 network update is about 2 % over the size you accepted; I let it through provisionally."
@@ -227,11 +227,11 @@
       "lane": "built",
       "area": "rules",
       "since": "2026-12-06",
+      "size": "small",
       "title": "Compile checked status of every known rule difference against the original",
-      "state": "Compiled against main (39 audit recommendations and 66 post-audit rule items verified); waiting for review and hand-off.",
+      "state": "Corrected (19:08 UTC, 7 December): the working list of 466 known differences from the original had fallen behind main. 198 rows are now marked from the code: 174 fixed in main, 20 registered as deliberate differences, 4 partly fixed, each with the commit and the file that shows it (checked by script that every commit is in main and every cited file exists; read by the builder model, not re-proved by a reviewer). With the rows marked earlier, about 276 of 466 are closed. Of the rest, 16 are plainly visible in ordinary play and are in the two batches being built now or the next network batch; about 120 are sub-frame or unreachable; a handful wait for your pick.",
       "why": "Provides one checked status list of every non-collision rule against the original game.",
-      "detail": "",
-      "size": "small"
+      "detail": ""
     },
     {
       "id": "solver-cost-follow-up",
@@ -4920,6 +4920,10 @@
     {
       "at": "2026-12-07T18:58:56Z",
       "what": "Updated item bots-four-plain-bugs (building): Four plain bot bugs"
+    },
+    {
+      "at": "2026-12-07T19:08:51Z",
+      "what": "Updated item rules-status (built): Compile checked status of every known rule difference against the original"
     }
   ]
 }
