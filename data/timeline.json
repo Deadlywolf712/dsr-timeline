@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T04:41:31Z",
+  "updated": "2026-12-07T04:41:33Z",
   "now": {
     "at": "2026-12-07T04:23:48Z",
     "text": "04:23 UTC: 16 landings in main. Live deploy: release built, the last check before the switch-on is running (about 04:35 UTC). Rust gateway: top review says ready; its last small fixes are being built, then the big proof. Page batch 8: the cause of its 0.17 s is found, tests for the fix being written. Disk: size survey running (C: is nearly full). Effects round 2 and SoundCraft 0.21 building."
@@ -160,7 +160,7 @@
       "since": "2026-12-04",
       "size": "medium",
       "title": "Next map without a rebuild [B1]",
-      "state": "Held by your word until its two small fast-PC misses are fixed. The 0.17 s is found: when a teammate bot flies out of view the list of pilot names comes back in a different order, and the cockpit repaints everything a second time for nothing. Tests for the fix (a fixed name order) are being written; then the builder, one review and the measurement again. The recorded run that names the doubled picture 14 seconds into a first match is finishing; it may be the same cause.",
+      "state": "Held by your word until fixed. Of its two fast-PC misses only one is its own: the 0.17 s, caused by the cockpit repainting twice when the list of pilot names comes back in a different order; the fix (a fixed name order) has its tests being written, then the builder, one review and the measurement again. The other miss, a doubled picture early in a first match, turned out to be in main with or without this change, equally often, so it is tracked separately.",
       "why": "After a match the next map should load on the same page instead of rebuilding everything: shorter waits, no long hitch.",
       "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
     },
@@ -3541,6 +3541,10 @@
     {
       "at": "2026-12-07T04:41:31Z",
       "what": "Updated item perf-first-match-late-picture (follow-up): One doubled picture in the first quarter minute of a first match"
+    },
+    {
+      "at": "2026-12-07T04:41:33Z",
+      "what": "Updated item next-map-no-rebuild (building): Next map without a rebuild [B1]"
     }
   ]
 }
