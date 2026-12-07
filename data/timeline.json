@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T15:59:07Z",
+  "updated": "2026-12-07T15:59:14Z",
   "now": {
     "at": "2026-12-07T15:36:17Z",
     "text": "15:36 UTC: main = landing 18 (rules batch 6), live and checked on the game since 14:45 UTC. Batch 7 (six reviewed pieces) is in its whole test run on both test servers: the core checks passed (recorded fights as re-recorded, speed within spread); so far the run has shown no behaviour break, only values and file pins that the batch moves on purpose, which a test author is restating (one needs a reviewer's ruling first). Expected in main at about 17:40 UTC. Sound: the ledger is studio-built only and republished; the generator's improvement round (weak kinds, speed, Surge patch text, ten different choices per sound) is running. WebTransport tuning past Go: tests locked, builder at work. Page speed: tests for the loading's shader text are being written. Physics: the lock for pushes on off-centre hulls is in its last runs. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2777,6 +2777,16 @@
       "state": "Started 7 December (15:59 UTC), from Gemini's opinion: its claims are being checked and what holds is being built. Claims: more than half of the slow tests wait for an exclusive lane only because they are slow, not because they are timing-sensitive, and could run side by side on both servers; the recorded fights are checked three times per landing; the four-engine recording runs its engines one after another and is re-made even when no fight moved; three known red tests are carried along instead of being fixed or marked. Nothing changes on the test servers until batch 7 is through.",
       "why": "It is the longest step between a finished piece and main: two landings took most of today.",
       "detail": ""
+    },
+    {
+      "id": "hosting-real-internet-line-tests",
+      "lane": "to-do",
+      "area": "netcode",
+      "size": "medium",
+      "title": "Test the network code on bad real-world lines",
+      "state": "To do (from Gemini's opinion, 7 December): every network test so far uses evenly spread loss over a local link. Real lines lose packets in bursts, reorder them, and have slow uplinks. Add those cases on the test server, check the known gap where an old input that arrives late can overwrite a newer one, and try Safari once. Starts after the gateway's first tuning round.",
+      "why": "Players on Wi-Fi and mobile lines will hit what local tests cannot show.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4687,6 +4697,10 @@
     {
       "at": "2026-12-07T15:59:07Z",
       "what": "Added item tools-landing-proof-30-min (building): A landing's test run in about 30 minutes, not 3 hours"
+    },
+    {
+      "at": "2026-12-07T15:59:14Z",
+      "what": "Added item hosting-real-internet-line-tests (to-do): Test the network code on bad real-world lines"
     }
   ]
 }
