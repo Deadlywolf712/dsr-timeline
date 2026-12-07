@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T05:25:01Z",
+  "updated": "2026-12-07T05:42:08Z",
   "now": {
     "at": "2026-12-07T05:19:54Z",
     "text": "05:19 UTC: 16 landings in main; the live game is on. Rust gateway: both reviews passed, its whole-suite landing proof has started. Page batch 8: fix built and reviewed, re-measurement running. Rules batch 6: seed pod being built, three sets of tests being written. Rust against Go measured: half the processor and memory per player; five tuning steps listed. Disk: 142 GB free on C: and rising. Warden sounds and effects round 2 building."
@@ -2436,12 +2436,12 @@
     },
     {
       "id": "hosting-rust-gateway-memory-soak",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "hosting",
       "size": "small",
-      "title": "Long memory soak of the Rust gateway (100,000 joins)",
-      "state": "From the landing work of 7 December: over 14,000 joins the gateway's memory grows more and more slowly (15 MB to 21 MB, the last 4,000 joins adding 0.7 MB), which reads as the memory manager settling, not a leak. A small leak under about 200 bytes a join cannot be ruled out at that length; at that rate 100,000 joins would cost about 17 MB. One long run off the landing path settles it.",
-      "why": "The live game should run for weeks without a restart.",
+      "title": "Settle whether the Rust gateway leaks a little memory per join",
+      "state": "Open question from the landing work of 7 December: three long runs of the same program disagree. Two show memory levelling off; one grew steadily, about 0.9 KB per join over 10,000 joins. Measured from outside, memory cannot tell a small leak from the memory manager settling. A precise test is being written now: it counts the program's own live memory inside a test-only build, where a real leak shows as a straight rise and settling shows as flat. Worst case if it is a leak: about 90 MB per 100,000 joins, and the gateway restarts with every release, so it does not hold the landing; but it gets settled, not waved through.",
+      "why": "The live game should run for weeks without a restart, and a loosened test is only honest if the real question gets a real test.",
       "detail": ""
     },
     {
@@ -3661,6 +3661,10 @@
     {
       "at": "2026-12-07T05:25:01Z",
       "what": "Moved item sound-neon-listening (building -> waiting-on-owner): Build the game's sounds in the sound studio, by ear"
+    },
+    {
+      "at": "2026-12-07T05:42:08Z",
+      "what": "Moved item hosting-rust-gateway-memory-soak (follow-up -> building): Settle whether the Rust gateway leaks a little memory per join"
     }
   ]
 }
