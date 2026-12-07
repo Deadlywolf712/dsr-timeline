@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T04:26:05Z",
+  "updated": "2026-12-07T04:41:31Z",
   "now": {
     "at": "2026-12-07T04:23:48Z",
     "text": "04:23 UTC: 16 landings in main. Live deploy: release built, the last check before the switch-on is running (about 04:35 UTC). Rust gateway: top review says ready; its last small fixes are being built, then the big proof. Page batch 8: the cause of its 0.17 s is found, tests for the fix being written. Disk: size survey running (C: is nearly full). Effects round 2 and SoundCraft 0.21 building."
@@ -2379,9 +2379,9 @@
       "lane": "follow-up",
       "area": "graphics-and-speed",
       "size": "small",
-      "title": "One doubled picture about 14 seconds into a first match",
-      "state": "Found 7 December while measuring page batch 8: one 33 ms picture falls 13 to 20 seconds after a first match starts, on a fast PC. It is in main today, with or without page batch 8 (the old build showed it on 4 pages of 6 in an earlier run). No recording covers that moment yet; one traced run over seconds 12 to 18 names it.",
-      "why": "Steady pictures come first; this is a single repeatable hitch at the same moment of every first match.",
+      "title": "One doubled picture in the first quarter minute of a first match",
+      "state": "Measured again on 7 December with a recorded run: it happens on every page, with or without page batch 8, 6 to 16 seconds after a first match starts. It is not the game's own work (that frame's work is only 4 to 11 ms): it is a gap between frames, so another task on the page, a memory collection or the graphics chip. Recording moves it, so it is not named yet; one more run with the recording started earlier names it.",
+      "why": "Steady pictures come first; this is a single repeatable hitch early in every first match, in main today.",
       "detail": ""
     },
     {
@@ -3537,6 +3537,10 @@
     {
       "at": "2026-12-07T04:26:05Z",
       "what": "Updated item sound-neon-listening (building): Build the game's sounds in the sound studio, by ear"
+    },
+    {
+      "at": "2026-12-07T04:41:31Z",
+      "what": "Updated item perf-first-match-late-picture (follow-up): One doubled picture in the first quarter minute of a first match"
     }
   ]
 }
