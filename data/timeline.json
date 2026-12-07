@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T01:06:47Z",
+  "updated": "2026-12-07T01:32:22Z",
   "now": {
     "at": "2026-12-07T01:05:06Z",
     "text": "01:05 UTC: 15 landings in main, and main is being put on the live game now (your decision: finalized work goes live without asking). The wider next-match launch fix is being measured (verdict about 04:00 UTC) and read by the top reviewer. The Rust network gateway is in its second review and becomes the default when it passes. Effects: hybrid pilot being made. Sound: the listening model built three lock-on tones from scratch; next it shortlists all the generated sounds."
@@ -555,9 +555,9 @@
       "lane": "building",
       "area": "hosting",
       "since": "2026-12-05",
-      "size": "medium",
+      "size": "large",
       "title": "Rust network gateway (WebTransport) becomes the default",
-      "state": "Your decision of 7 December: Rust is to be the default. It was built by 5 December with its two review blockers fixed. Its second review is running now. It becomes the default in main as soon as that review passes, the connection tests pass against both gateways, and one real match is played through it; the Go gateway stays as a fallback switch. Putting it on the live game is a separate word from you.",
+      "state": "Second review done on 7 December: not ready to be the default yet. On a slow line it pushes until packets drop where the Go one does not, and one memory test grew twice in a row. The two blockers from the first review are fixed and it merges cleanly with today's main. Being fixed now, tests first: the slow-line behaviour, the memory question, matching Go under packet loss, and the switch that makes it the default. About a day of work; then it becomes the default and goes to the live game.",
       "why": "Ready for final review and a later switch decision once higher-priority gameplay batches land.",
       "detail": ""
     },
@@ -3332,6 +3332,10 @@
     {
       "at": "2026-12-07T01:06:47Z",
       "what": "Updated item sound-one-ledger (building): One sound ledger: a page to hear the shortlists and pick"
+    },
+    {
+      "at": "2026-12-07T01:32:22Z",
+      "what": "Updated item hosting-rust-gateway (building): Rust network gateway (WebTransport) becomes the default"
     }
   ]
 }
