@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T22:07:12Z",
+  "updated": "2026-12-07T22:12:16Z",
   "now": {
     "at": "2026-12-07T22:07:12Z",
     "text": "22:07 UTC: main = LANDING 21 (three landings today: 19, 20, 21; landing 19 is what is live). The landing-speed tools are installed on both test servers. Ready for tomorrow's first batch, with one test run and one release: five visible page fixes (reviewed), the Rust gateway tuning (cleared: its red guard was a flaw in the test, not the gateway), and, when built and reviewed, the Fame bars counting up and tighter network packing. Being built by the builder now: the next rules batch, the first bot fixes, the network packing, the Fame count-up. Your pick tonight: bots' controls are sent ahead so bots look right on a slow connection; that measurement is being reviewed by Mythos 5.2 at max and, independently, by a second model before anything is built. Sounds: seven kinds passed a blind listener and a page of about ten choices each is being prepared; then every recipe is rebuilt with properly separated layers, starting with explosions. Measuring now: the loading comparison of the shader-text change. Claude usage is 91 % of the week; Claude work stops at the limit, some time after midnight UTC; the builder's jobs and the test servers keep running."
@@ -2755,11 +2755,11 @@
     },
     {
       "id": "net-shrink-update-physics-columns",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Tests locked, build started (21:20 UTC, 7 December). Step one, being built: three lossless packing changes for the physics values AI ships send since the rock-bounce fix. Honest figure from the test writer's measurement with a real client at live settings in a 12 v 12 fight: this step alone takes an update from 1,359 to 1,327 bytes and from 1.80 to 1.78 packets, about 2 %. So it is tidy but small. Step two is where the gain is, and it is the design you asked for: about a quarter of every update is physics bookkeeping the page never draws and could work out for itself (each ship's collision box, values derived from that box, and fixed-step timers). Guessing those on the wire, still lossless, could take up to about 24 % off an update and put many of today's two-packet updates into one packet. The builder writes its design opinion on that with this build; I bring it to you before anything is locked. Nothing in the simulation changes and nothing a page shows changes, also while packets are lost.",
+      "state": "Step one is built and in review (22:12 UTC, 7 December): the three lossless packing changes pass all their tests, with the simulation fingerprint and the recorded fights unchanged. A 12 v 12 update in the test scene goes from 80,726 to 78,663 bytes over 108 updates. The review now checks that every way a page decodes an update gives exactly the same values as before, also while packets are lost and in every browser. Step two, the design you asked for (packing the physics bookkeeping a page could work out for itself, up to about a quarter of each update): the builder has written its opinion; I read it and bring it to you in plain words before anything is locked.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -5110,6 +5110,10 @@
     {
       "at": "2026-12-07T22:07:12Z",
       "what": "Now: 22:07 UTC: main = LANDING 21 (three landings today: 19, 20, 21; landing 19 is what is live). The landing-speed tools are installed on both test servers. Ready for tomorrow's first batch, with one test run and one release: five visible page fixes (reviewed), the Rust gateway tuning (cleared: its red guard was a flaw in the test, not the gateway), and, when built and reviewed, the Fame bars counting up and tighter network packing. Being built by the builder now: the next rules batch, the first bot fixes, the network packing, the Fame count-up. Your pick tonight: bots' controls are sent ahead so bots look right on a slow connection; that measurement is being reviewed by Mythos 5.2 at max and, independently, by a second model before anything is built. Sounds: seven kinds passed a blind listener and a page of about ten choices each is being prepared; then every recipe is rebuilt with properly separated layers, starting with explosions. Measuring now: the loading comparison of the shader-text change. Claude usage is 91 % of the week; Claude work stops at the limit, some time after midnight UTC; the builder's jobs and the test servers keep running."
+    },
+    {
+      "at": "2026-12-07T22:12:16Z",
+      "what": "Moved item net-shrink-update-physics-columns (building -> built): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
