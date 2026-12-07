@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T10:32:12Z",
+  "updated": "2026-12-07T10:34:09Z",
   "now": {
     "at": "2026-12-07T10:32:12Z",
     "text": "10:32 UTC: The live game runs on the Rust gateway; a whole live match was played through it without errors. RULES BATCH 6 (five reviewed fixes): its core checks are green (recordings match, no slower than main); the rest of the whole test run continues into the afternoon, one piece at a time beside the live game (one question for you); then one playable match and into main. Built and in review: every AI ship on the original's physics path; the Sound Kit's second fix round. Being built: effects fix round, lesson script timing, the destroyed-object double sound, cockpit text measuring. In tests: certificate for account-linked servers, lost online input fixes."
@@ -2711,6 +2711,16 @@
       "state": "Noticed 7 December while locking the cockpit text fix: the kill feed's name lists, the text tables kept per screen size across resizes, and the words each message table has banked are never pruned on main. Harmless in one match; over many matches and resizes they only grow. Not started; own small piece after the word-width fix lands.",
       "why": "Memory that only grows is the kind of thing that ends in a browser tidy-up pause.",
       "detail": ""
+    },
+    {
+      "id": "tools-queue-freeze-no-verdict",
+      "lane": "to-do",
+      "area": "tools-and-tests",
+      "size": "small",
+      "title": "Test queue: a freeze for live players must never end a test piece without a verdict",
+      "state": "Found 7 December: our own live-match check put one player on the live game while rules batch 6's test run was on the same server; the watchdog froze the tests (as designed) and one piece ended as 'out of time' instead of being run again. Next, right after batch 6's test run ends: the queue script re-queues such a piece instead; and no live-game check runs while a landing's test run is on that server (my rule now).",
+      "why": "It cost batch 6 a re-run and about 20 minutes.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4313,6 +4323,10 @@
     {
       "at": "2026-12-07T10:32:12Z",
       "what": "Now: 10:32 UTC: The live game runs on the Rust gateway; a whole live match was played through it without errors. RULES BATCH 6 (five reviewed fixes): its core checks are green (recordings match, no slower than main); the rest of the whole test run continues into the afternoon, one piece at a time beside the live game (one question for you); then one playable match and into main. Built and in review: every AI ship on the original's physics path; the Sound Kit's second fix round. Being built: effects fix round, lesson script timing, the destroyed-object double sound, cockpit text measuring. In tests: certificate for account-linked servers, lost online input fixes."
+    },
+    {
+      "at": "2026-12-07T10:34:09Z",
+      "what": "Added item tools-queue-freeze-no-verdict (to-do): Test queue: a freeze for live players must never end a test piece without a verdict"
     }
   ]
 }
