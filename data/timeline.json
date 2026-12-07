@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T11:39:43Z",
+  "updated": "2026-12-07T11:50:13Z",
   "now": {
     "at": "2026-12-07T11:37:03Z",
     "text": "11:37 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): core checks and the gateway run are green; seven more pieces of the whole test run to go (into the afternoon); then one playable match and into main. Ready for the batch after it: every AI ship on the original's physics path, lesson script timing, the destroyed-object sound fix. In review: cockpit text measuring, the live whole-match tool. Being built: the lost online input fixes. In tests: certificate for account-linked servers. Effects round 3 is on your pages. Sound Kit: usable for the next ship; one short check running."
@@ -2634,11 +2634,11 @@
     },
     {
       "id": "hosting-live-whole-match-check",
-      "lane": "building",
+      "lane": "built",
       "area": "hosting",
       "size": "small",
       "title": "A whole live match and a Firefox join, checked by a tool",
-      "state": "Reviewed (7 December, 11:20 UTC): the tool only reads the server and leaked nothing, but two small fixes come first, and its author is on them: it could report a pass without having watched a match if it joins just as one ends, and its instructions must say never to run it while a test run is on the game's server (that happened this morning). Its first live run stands: a whole match on the Rust gateway, 12:32 long, no errors.",
+      "state": "Built and reviewed (7 December, 12:35 UTC): mergeable after three review rounds. The tool plays a whole match on the live game in Chrome and reads how it ended, tries one Firefox connection, reads the gateway's memory, and only reads the server. It can no longer report a pass for a match it did not watch from the start, a frozen page fails the run, it refuses to join when real players are connected or when it cannot tell, and its instructions say never to run it while a test run is on the game's server. Its first live run stands (a whole match on the Rust gateway, 12:32, no errors). Lands in the batch after rules batch 6; its next live run is the check after that batch is deployed.",
       "why": "The Rust gateway's review asked for a whole match on the live game; only a 60-second one could be run.",
       "detail": ""
     },
@@ -4415,6 +4415,10 @@
     {
       "at": "2026-12-07T11:39:43Z",
       "what": "Updated item perf-first-match-late-picture (built): One skipped picture early in every match (the browser tidying memory)"
+    },
+    {
+      "at": "2026-12-07T11:50:13Z",
+      "what": "Moved item hosting-live-whole-match-check (building -> built): A whole live match and a Firefox join, checked by a tool"
     }
   ]
 }
