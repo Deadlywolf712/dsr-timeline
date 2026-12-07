@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T13:18:36Z",
+  "updated": "2026-12-07T13:21:53Z",
   "now": {
     "at": "2026-12-07T12:55:57Z",
     "text": "12:55 UTC: main = landing 17, live on the Rust gateway. Batch 6 (rules: seed pod, crate latch, ore requests, drone tilt, upgrade timing) passed its whole suite except one real break in the upgrade-timing piece; its builder is fixing it now, then a short re-proof and it goes to main as landing 18. Batch 7 is lined up behind it: lesson script messages, sound hook order, AI ships bouncing off rocks, the live-match check tool (all reviewed), online input fixes (in review), WebTransport on the site's real certificate (built, in review). Also running: Sound Kit fix round 4, the next physics recording (pushes on off-centre hulls), the cockpit loading comparison (waits for a free test server). Effects rounds 2 and 3 and the Warden sounds wait for the owner's picks."
@@ -2518,7 +2518,7 @@
       "area": "hosting",
       "size": "medium",
       "title": "WebTransport for account-linked game servers (real certificates)",
-      "state": "Built (7 December, 12:53 UTC), green on both test servers, and in its one gate review. What it gives you: a game server linked to player accounts can use the fast connection with the site's own certificate (copied for the game every 15 minutes; a renewal is picked up without dropping anyone). A linked server that cannot do it refuses to start instead of quietly falling back. Nothing changes for today's password-gated game. Not yet checked on a real server with a real certificate: that happens at the first switch. Lands in the batch after rules batch 6.",
+      "state": "Reviewed (7 December, 13:21 UTC): mergeable, nothing to fix. With today's settings a deploy changes nothing on the server and nothing a player notices, except one tiny extra request at page load. Because loading speed is your bar, a small second part is being locked now so a returning player pays no extra round trip for it, plus four small tidy-ups from the review. A linked server can then use the fast connection with the site's own certificate. Not yet tried on a real server with a real certificate: the review wrote a ten-step checklist for the first switch. Lands with part 2, in the batch after rules batch 6 or the one after.",
       "why": "Without it a server linked to player accounts cannot use WebTransport and falls back to the slower WebSocket; needed before the account play-test.",
       "detail": ""
     },
@@ -4483,6 +4483,10 @@
     {
       "at": "2026-12-07T13:18:36Z",
       "what": "Updated item sound-kit-project (building): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-07T13:21:53Z",
+      "what": "Updated item hosting-webtransport-real-certificate (built): WebTransport for account-linked game servers (real certificates)"
     }
   ]
 }
