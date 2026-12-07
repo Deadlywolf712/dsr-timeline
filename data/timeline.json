@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T11:50:13Z",
+  "updated": "2026-12-07T12:01:07Z",
   "now": {
     "at": "2026-12-07T11:37:03Z",
     "text": "11:37 UTC: The live game runs on the Rust gateway. RULES BATCH 6 (five reviewed fixes): core checks and the gateway run are green; seven more pieces of the whole test run to go (into the afternoon); then one playable match and into main. Ready for the batch after it: every AI ship on the original's physics path, lesson script timing, the destroyed-object sound fix. In review: cockpit text measuring, the live whole-match tool. Being built: the lost online input fixes. In tests: certificate for account-linked servers. Effects round 3 is on your pages. Sound Kit: usable for the next ship; one short check running."
@@ -2374,11 +2374,11 @@
     },
     {
       "id": "perf-first-match-late-picture",
-      "lane": "built",
+      "lane": "building",
       "area": "graphics-and-speed",
       "size": "large",
       "title": "One skipped picture early in every match (the browser tidying memory)",
-      "state": "The first fix is built and reviewed (7 December, 12:05 UTC): mergeable. The HUD's message panels and the kill feed measure each text once and keep it: 2,619 measurements per load instead of 909,472, with exactly the same picture (checked on 50 drawn frames with odd names and split screen). The measured load on your PC's graphics card (no window) is running now and shows how much shorter the tidy-up pause a few seconds into every match gets; it will not vanish. Lands in the batch after rules batch 6. One answer from you is still open on the held page batch: land it with this pause counted separately (my advice), or keep it held until the pause is smaller.",
+      "state": "Measured 7 December, 12:00 UTC, and the result is mixed, so the fix is HELD out of the next batch until a fair comparison. What it does: the cockpit panels' text measuring is gone (30,148 measurements per load instead of about 870,000) and the loading's browser memory churn is halved. What it does not do: the tidy-up pause a few seconds into every match still comes and was not shorter on your busy PC; on the two traced pages its 'moving live objects' part was even longer (two pages, noisy timings). One possible cause sits in the fix itself (it forgets old widths at every roster change, which can leave half-empty memory pages). Next: a three-way comparison on the test server's quiet lane after rules batch 6's test run frees it: main, the fix, and the fix without that forgetting. Then I land the best of the three or drop it for the next source (the shader text building, about 40 % of the load's script memory). One answer from you is still open on the held page batch: land it with this pause counted separately (my advice), or keep it held.",
       "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
       "detail": ""
     },
@@ -4419,6 +4419,10 @@
     {
       "at": "2026-12-07T11:50:13Z",
       "what": "Moved item hosting-live-whole-match-check (building -> built): A whole live match and a Firefox join, checked by a tool"
+    },
+    {
+      "at": "2026-12-07T12:01:07Z",
+      "what": "Moved item perf-first-match-late-picture (built -> building): One skipped picture early in every match (the browser tidying memory)"
     }
   ]
 }
