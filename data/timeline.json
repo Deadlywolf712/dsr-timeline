@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T15:38:59Z",
+  "updated": "2026-12-07T15:43:11Z",
   "now": {
     "at": "2026-12-07T15:36:17Z",
     "text": "15:36 UTC: main = landing 18 (rules batch 6), live and checked on the game since 14:45 UTC. Batch 7 (six reviewed pieces) is in its whole test run on both test servers: the core checks passed (recorded fights as re-recorded, speed within spread); so far the run has shown no behaviour break, only values and file pins that the batch moves on purpose, which a test author is restating (one needs a reviewer's ruling first). Expected in main at about 17:40 UTC. Sound: the ledger is studio-built only and republished; the generator's improvement round (weak kinds, speed, Surge patch text, ten different choices per sound) is running. WebTransport tuning past Go: tests locked, builder at work. Page speed: tests for the loading's shader text are being written. Physics: the lock for pushes on off-centre hulls is in its last runs. Effects rounds 2 and 3 and the Warden sounds wait for your picks."
@@ -2757,6 +2757,16 @@
       "state": "Measured on the live game on 7 December: joining at the lobby takes 12 to 14 seconds; joining a match that is already running took 25 to 28 seconds (morning and afternoon deploys alike; the afternoon figure is one sample on a busy PC). Not started: first find where the extra 12 seconds go (the join copy, the catch-up, or the loading steps), then fix the largest part. Starts after the first-match late picture piece.",
       "why": "A friend who joins your match in the middle should not wait half a minute.",
       "detail": ""
+    },
+    {
+      "id": "advice-gemini-top-level-opinion",
+      "lane": "building",
+      "area": "decisions",
+      "size": "small",
+      "title": "Gemini's own top-level opinion on how we do everything",
+      "state": "Your request of 7 December (15:43 UTC): Gemini is always asked to build, never to question. Two reads by Gemini 4 Neon are running, read-only: one on how the project is run (tests first, reviews, batches, the three-hour test run per landing, the list of 466 differences), one on the technical direction of each line (accuracy method, netcode and the gateway, the early pause in play, the sound generator, effects, the architecture). Each must say what it would question, what it would do differently and where time is lost. You get its verdict in plain words with what changes because of it. From now on every builder brief also asks Gemini to challenge the plan before it builds.",
+      "why": "A second, independent judgement on the direction, not only on the code.",
+      "detail": ""
     }
   ],
   "log": [
@@ -4647,6 +4657,10 @@
     {
       "at": "2026-12-07T15:38:59Z",
       "what": "Updated item landing-batch-7 (building): Batch 7: five reviewed pieces being put together"
+    },
+    {
+      "at": "2026-12-07T15:43:11Z",
+      "what": "Added item advice-gemini-top-level-opinion (building): Gemini's own top-level opinion on how we do everything"
     }
   ]
 }
