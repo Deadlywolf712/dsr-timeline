@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-07T16:56:01Z",
+  "updated": "2026-12-07T16:57:51Z",
   "now": {
     "at": "2026-12-07T16:43:08Z",
     "text": "16:42 UTC: main = landing 18 (rules batch 6), live and checked. Batch 7 is in its whole test run: all quick files and three of five quiet groups on the main server are through with no behaviour break; six tests are being restated for values the batch moves on purpose; one red is still being judged (an AI ship entering a player's view reads slightly off). It should end at about 17:45 UTC. Your question of this afternoon, whether predicting other ships earns its cost, has no measured answer yet: the hit-rate grid was left unfinished on 1 December (2 of 36 cells) and is being measured now on today's code; the Prediction Ledger is being rebuilt from its saved copy so it cannot be lost again. Also running: the generator's improvement round (sound), the WebTransport tuning review, the push-lever physics build, the landing-proof speed-up, and the next page-speed comparison (queued behind batch 7). Waiting on you: Gemini's three questions, the pause question, and your picks on effects and the Warden sounds."
@@ -2344,7 +2344,7 @@
       "area": "hosting",
       "size": "medium",
       "title": "Tune the Rust gateway past what Go could do, stability kept",
-      "state": "Round one is built (7 December, 16:29 UTC) and in its gate review: a join one network round trip faster, 7 MiB network buffers asked and logged, and the newest whole update sent first during and after a freeze. Its own tests pass on Windows and Linux; the proof runs on the test server wait behind batch 7's whole run, so the head-to-head rows against Go are not in yet. The freeze fix needed a second small patch inside the network library, so the review is reading that line by line. It lands in a later batch, then goes to the live game with a watch list. Measured over simulated lines on the test server, not the real internet.",
+      "state": "Round one is built and its code is reviewed (7 December, 16:57 UTC): nothing to fix. The reviewer read the patch inside the network library line by line: loss recovery stays correct, nothing is dropped while a line is healthy, no update is sent torn, no input or reliable message can be lost, and the faster join opens no new hole. The verdict is conditional on the proof runs, which are still waiting on the main test server behind batch 7: every new row green against Go, the 128-player load row, and each guard failing against its deliberately wrong build. It then lands in the next batch and goes to the live game with a written watch list; switching back to the Go gateway stays one setting away. Measured over simulated lines, not the real internet.",
       "why": "Your questions of 7 December: use the fact that it is Rust to get more than Go could, and tune it for connection stability, while keeping it stable.",
       "detail": ""
     },
@@ -4801,6 +4801,10 @@
     {
       "at": "2026-12-07T16:56:01Z",
       "what": "Updated item landing-batch-7 (building): Batch 7: five reviewed pieces being put together"
+    },
+    {
+      "at": "2026-12-07T16:57:51Z",
+      "what": "Updated item hosting-rust-gateway-past-go (built): Tune the Rust gateway past what Go could do, stability kept"
     }
   ]
 }
