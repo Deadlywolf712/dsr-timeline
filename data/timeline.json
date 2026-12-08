@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T06:35:11Z",
+  "updated": "2026-12-08T06:41:56Z",
   "now": {
     "at": "2026-12-08T06:22:11Z",
     "text": "Right now (06:22 UTC, 8 December): landing 23 (rules batch 8, four bot fixes, the smaller network update) has its final content; its proof run is past half and one short cross-check is starting; then it moves to main and goes live, with your four taste choices right behind as a quick landing. Building: heights and physics rules (both halves), units that wait for the server, bots' controls sent ahead (verdict about 09:00 UTC), the Android phone fix (a phone page first), the six effect looks. Sound: the Warden's set is built, the Justicar's is under way."
@@ -204,6 +204,15 @@
       "title": "Landing 22 (quick batch 8c): five visible page fixes, the Fame bars count up, and the Rust gateway tuned past Go",
       "detail": "In main: five visible page fixes that now match Dead Star: turret platforms keep the capturer's colour after an outpost's core dies; the LEVELED UP bar hides under the comm wheel, the structure menu, the Start menu, the idle warning, a pop-up and the end banner; the respawn menu no longer lists grey \"home base (lost)\" or \"forward structure (none owned)\" rows; a mining colony's lamps stay on 0.1 s after its core dies; a neutral research station's lower panel glows full white. The Conquest results now count the Fame bars up with their sounds, as the original does. The fast connection's Rust gateway joins as fast as the Go one, rides out a freeze with fewer late updates and uses larger socket buffers. No fight changed. This is in main; it goes to the live game in a separate release step.",
       "proof": "Whole suite and proofs: 20261207-235503-b8c-gw-2c3b, 20261207-235507-b8c-suite-7f6f, 20261207-235511-b8c-q1-79fa, 20261207-235514-b8c-q2-beb8, 20261207-235520-b8c-q3-f29c, 20261207-235522-b8c-sim-5d21, 20261208-001831-b8c-pagesites-solo-d438, 20261208-001833-b8c-simworker-solo-0d2c, 20261208-002512-b8c-inputfix13-solo-74e1; playable match 20261208-010821-playable-ba51-cffc passed."
+    },
+    {
+      "at": "2026-12-08T06:41:56Z",
+      "from": "ba51d2c61",
+      "to": "529b2d2f7",
+      "commits": 82,
+      "title": "Landing 23 (batch 8): six fight rule fixes, pushes about the true centre, four bot bugs fixed, a smaller network update",
+      "detail": "In main: six rule differences fixed that a player can notice in a fight; a push turns a long ship about its true centre; four plain bot bugs fixed; a smaller network update. Open pages reload once, because the game's network version moves to 195 / 196. One honest note: a bump into a bot-flown ship shows more heading error for about a third of a second, until the bots' controls sent ahead land.",
+      "proof": "Whole suite and proofs: 20261208-033130-b8-suite-9b55, 20261208-034243-b8-suite-x1-7e8c, 20261208-034409-b8-suite-x2-dfa4, 20261208-034526-b8-suite-x3-95da, 20261208-034640-b8-suite-x4-8190, 20261208-034346-b8-suite-r-c08-ace7, 20261208-034355-b8-suite-r-c09-7374, 20261208-034417-b8-suite-r-c10-d6b8, 20261208-034426-b8-suite-r-c11-9f4b, 20261208-034604-b8-suite-r-c12-2b0b, 20261208-034615-b8-suite-r-c13-9584, 20261208-034548-b8-suite-r-longquick-4022, 20261208-034557-b8-suite-r-rq-rest-cacc, 20261208-051139-b8-twofix-8710, 20261208-053852-b8-rulesreds-aca1, 20261208-054919-b8-livespin-5beb, 20261208-055110-b8-kb-final-7062, 20261208-055133-b8-final-xnode-5220, 20261208-053156-b8-revert-reach-72f5; playable match 20261208-063135-playable-529b-4523 passed."
     }
   ],
   "items": [
@@ -2634,16 +2643,6 @@
       "detail": ""
     },
     {
-      "id": "physics-push-lever-offset-hulls",
-      "lane": "built",
-      "area": "physics",
-      "size": "small",
-      "title": "Area pushes turn long ships about a point 2 units off their true centre",
-      "state": "Built and reviewed (18:54 UTC, 7 December): the review passed it with nothing to fix. A push now turns every ship about the same centre the original uses, on every path that pushes at a point; the 91 cases recorded from the original all pass. It moves recorded fights, so it waits for the next fight-moving batch (batch 8, with the next rules fixes), where everything is re-recorded once. It adds nothing to the network update.",
-      "why": "A found rule difference in how explosions and shoves spin the long ships.",
-      "detail": ""
-    },
-    {
       "id": "tools-xeon-measure-core-pin",
       "lane": "follow-up",
       "area": "tools-and-tests",
@@ -2734,16 +2733,6 @@
       "detail": ""
     },
     {
-      "id": "bots-four-plain-bugs",
-      "lane": "on-its-way",
-      "area": "bots",
-      "size": "medium",
-      "title": "Four plain bot bugs",
-      "state": "Its tests are restated and proven (03:25 UTC, 8 December). It waits in the fight batch for the whole test run, then main.",
-      "why": "They are visible in every match with bots.",
-      "detail": ""
-    },
-    {
       "id": "ledger-prediction-rebuild",
       "lane": "built",
       "area": "netcode",
@@ -2771,16 +2760,6 @@
       "title": "An AI escort entering your view should know the leader it follows",
       "state": "To do (found by batch 7's whole test run, 7 December): when an AI ship that follows a squad leader enters your view, your page is sent its attack target and its squad pick but not the leader, so for a quarter of a second it flies straight on where the server's ship turns with its leader: about one unit off, at the edge of the screen, then exact. Already so before batch 7. The fix sends the leader along; it needs its own test and a measure of the few extra bytes.",
       "why": "A small prediction error of the kind your hit-rate question is about; cheap to remove.",
-      "detail": ""
-    },
-    {
-      "id": "rules-batch-8-visible-sim",
-      "lane": "on-its-way",
-      "area": "rules",
-      "size": "medium",
-      "title": "Next rules batch: six differences a player can notice in a fight or a lesson",
-      "state": "In the fight batch (landing 23). 03:39 UTC, 8 December: every test is restated, your taste rows are merged in, and the one whole test run is going on the final version, spread over both test servers; it should end about 05:30 UTC, then the playable check, then main.",
-      "why": "The builder's check found that all four differences I had named as visible are already fixed in main, and that of 466 known differences 276 are closed; these are the top open ones in the simulation.",
       "detail": ""
     },
     {
@@ -5592,6 +5571,10 @@
     {
       "at": "2026-12-08T06:35:11Z",
       "what": "Moved item tools-disk-cleanup (building -> built): Free disk space on your PC, safely"
+    },
+    {
+      "at": "2026-12-08T06:41:56Z",
+      "what": "Landed ba51d2c61..529b2d2f7 (82 commits): Landing 23 (batch 8): six fight rule fixes, pushes about the true centre, four bot bugs fixed, a smaller network update [removed bots-four-plain-bugs, rules-batch-8-visible-sim, physics-push-lever-offset-hulls]"
     }
   ]
 }
