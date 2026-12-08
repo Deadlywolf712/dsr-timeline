@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T11:48:45Z",
+  "updated": "2026-12-08T11:53:07Z",
   "now": {
     "at": "2026-12-08T11:48:45Z",
     "text": "Right now (11:48 UTC, 8 December): LANDING 25's last test runs end at about 12:20 UTC (no red so far beyond one flaky test that is being re-run alone); main then moves by itself and the release to the live game follows by itself (the lost-packet freeze fix and the Android phone fix). Passed review and waiting for the next quick landing: the fix for a page left open through an update. In review: your 22 picked sounds in the game; the ten HUD, sound and lesson rows. Cleared for the next fight batch: the heights and physics rules, units that wait for the server; the bots' controls sent ahead is on its last check. Building: rules batch 10 (both halves), timers left out of network updates. Sound: FOUR pages wait for your picks (Justicar, Leviathan, shared sounds, Razor); the builder is on the next ships. The account's meter is at 91 %: Claude work may stop at about 13:15 UTC; the landing, the release and the builders go on without it."
@@ -249,11 +249,11 @@
     },
     {
       "id": "fu-bot-inputs",
-      "lane": "building",
+      "lane": "on-its-way",
       "area": "netcode",
       "since": "2026-12-06",
       "title": "Teammate bots' inputs are not sent to the page",
-      "state": "Reviewer's reading (10:46 UTC, 8 December): the two failed cases are not the join. The joiner's ship is exact until it bumps into a bot, and the pictures that are off are the bump's (a known limit of guessing a collision ahead of the server, already named in the first review). The test is being rewritten to say that plainly: pictures with no bump must be exact, bump pictures get a measured ceiling. The builder is checking the reading on its side. The piece is cleared on its code and held until that rewritten test is green.",
+      "state": "In the next fight batch, being put together since 11:53 UTC, 8 December. The rewritten test is merged and green on the builder's run: pictures with no bump exact (4 of 4 join cases), the lobby rule (17 of 17), and the strict check that a page is never told its own dead ship (2 of 2). One check is still read before main moves: the reviewer's own run must confirm that the second seat's small error is a bump with a bot.",
       "why": "Touching a teammate bot can mispredict for a moment; design choice for the owner once measured.",
       "detail": ""
     },
@@ -5930,6 +5930,10 @@
     {
       "at": "2026-12-08T11:48:45Z",
       "what": "Now: Right now (11:48 UTC, 8 December): LANDING 25's last test runs end at about 12:20 UTC (no red so far beyond one flaky test that is being re-run alone); main then moves by itself and the release to the live game follows by itself (the lost-packet freeze fix and the Android phone fix). Passed review and waiting for the next quick landing: the fix for a page left open through an update. In review: your 22 picked sounds in the game; the ten HUD, sound and lesson rows. Cleared for the next fight batch: the heights and physics rules, units that wait for the server; the bots' controls sent ahead is on its last check. Building: rules batch 10 (both halves), timers left out of network updates. Sound: FOUR pages wait for your picks (Justicar, Leviathan, shared sounds, Razor); the builder is on the next ships. The account's meter is at 91 %: Claude work may stop at about 13:15 UTC; the landing, the release and the builders go on without it."
+    },
+    {
+      "at": "2026-12-08T11:53:07Z",
+      "what": "Moved item fu-bot-inputs (building -> on-its-way): Teammate bots' inputs are not sent to the page"
     }
   ]
 }
