@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T14:49:22Z",
+  "updated": "2026-12-08T14:49:26Z",
   "now": {
     "at": "2026-12-08T14:37:57Z",
     "text": "Landing 27 (fight batch 9): whole suite running, last part starts about 16:50 UTC. Release 28 is building. Reviews running: rules batch 10, network timers, escort fix, gamepad-join fix; design ruling for the early-match hitch. Sound builder: ten takes per sound, focus on variety and creativity."
@@ -2404,7 +2404,7 @@
       "area": "graphics-and-speed",
       "size": "large",
       "title": "One skipped picture early in every match (the browser tidying memory)",
-      "state": "Cause proven (10:21 UTC, 8 December). This morning's test run switched the browser's own memory tidy-up off: the skipped pictures in the first 20 seconds fell from 21 to 3 on 16 pages, and nothing took their place. So the skipped picture about 8 seconds into every match is the browser tidying up what the LOADING left behind. A page cannot switch that off, so the fix is to leave nothing to tidy: do the heavy loading work (ship debris, effect curves, asteroid break-ups) in a helper that is closed when loading ends. The design is being worked out now; it is built only if a measurement shows it pays.",
+      "state": "Cause proven: the browser's own memory tidy-up early in a match. A design to keep the load's leftovers out of it exists; its design ruling is running (started 14:31 UTC, 8 December).",
       "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
       "detail": ""
     },
@@ -6129,6 +6129,10 @@
     {
       "at": "2026-12-08T14:49:22Z",
       "what": "Updated item net-escort-blow-outside-hidden-commander (built): One test has been red in main since 5 December: escorts of a commander you cannot see"
+    },
+    {
+      "at": "2026-12-08T14:49:26Z",
+      "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
     }
   ]
 }
