@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T15:44:49Z",
+  "updated": "2026-12-08T15:47:06Z",
   "now": {
     "at": "2026-12-08T15:14:59Z",
     "text": "Live game: release 28 (the old-open-page fix) is live since 14:41 UTC. Its first check looked like a fault; later checks did not repeat it (joins and reloads work, slowly while the test machines are busy). One clean check after 17:00 UTC decides. Landing 27 (fight batch 9): whole suite running, last part starts about 16:50 UTC. Reviews running: rules batch 10, network timers, escort fix, gamepad-join fix. Sound builder: ten takes per sound."
@@ -2404,7 +2404,7 @@
       "area": "graphics-and-speed",
       "size": "large",
       "title": "One skipped picture early in every match (the browser tidying memory)",
-      "state": "Design ruling in (15:08 UTC, 8 December): the big helper-thread plan would not remove the hitch, so it is not built. One small thing is tested first: the page keeps its effects library instead of dropping it mid-load (about 50 MB more memory). The test build is being made; one test-server run follows after 17:00 UTC, and the change lands only if the hitch really shrinks.",
+      "state": "The test build is ready (16:05 UTC, 8 December): one switch that makes the page keep its effects library instead of dropping it mid-load. The four-way test-server run is queued behind fight batch 9's runs; the change lands only if the early-match hitch really shrinks.",
       "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
       "detail": ""
     },
@@ -6243,6 +6243,10 @@
     {
       "at": "2026-12-08T15:44:49Z",
       "what": "Moved item sound-original-switch-lost-at-join (built -> building): The switch that brings the original sounds back is lost when you press Join"
+    },
+    {
+      "at": "2026-12-08T15:47:06Z",
+      "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
     }
   ]
 }
