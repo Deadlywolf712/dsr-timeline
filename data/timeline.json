@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T12:02:04Z",
+  "updated": "2026-12-08T12:06:08Z",
   "now": {
     "at": "2026-12-08T11:48:45Z",
     "text": "Right now (11:48 UTC, 8 December): LANDING 25's last test runs end at about 12:20 UTC (no red so far beyond one flaky test that is being re-run alone); main then moves by itself and the release to the live game follows by itself (the lost-packet freeze fix and the Android phone fix). Passed review and waiting for the next quick landing: the fix for a page left open through an update. In review: your 22 picked sounds in the game; the ten HUD, sound and lesson rows. Cleared for the next fight batch: the heights and physics rules, units that wait for the server; the bots' controls sent ahead is on its last check. Building: rules batch 10 (both halves), timers left out of network updates. Sound: FOUR pages wait for your picks (Justicar, Leviathan, shared sounds, Razor); the builder is on the next ships. The account's meter is at 91 %: Claude work may stop at about 13:15 UTC; the landing, the release and the builders go on without it."
@@ -253,7 +253,7 @@
       "area": "netcode",
       "since": "2026-12-06",
       "title": "Teammate bots' inputs are not sent to the page",
-      "state": "In the next fight batch, being put together since 11:53 UTC, 8 December. The rewritten test is merged and green on the builder's run: pictures with no bump exact (4 of 4 join cases), the lobby rule (17 of 17), and the strict check that a page is never told its own dead ship (2 of 2). One check is still read before main moves: the reviewer's own run must confirm that the second seat's small error is a bump with a bot.",
+      "state": "In the next fight batch, with one question open (12:06 UTC, 8 December). The reviewer found a possible second cause for the small error on the second seat: that player is on a gamepad, and for the moment between taking over a bot's ship and his first own input the server and the page may fly different stick positions. The builder is measuring it now (the same case with a mouse, and a lone gamepad player touching nothing). If it is real it is fixed before the batch's whole test run; if the batch cannot wait, this piece comes out of it and lands in the next one.",
       "why": "Touching a teammate bot can mispredict for a moment; design choice for the owner once measured.",
       "detail": ""
     },
@@ -5958,6 +5958,10 @@
     {
       "at": "2026-12-08T12:02:04Z",
       "what": "Updated item sound-picks-into-game (on-its-way): Your 22 picked sounds: into the game"
+    },
+    {
+      "at": "2026-12-08T12:06:08Z",
+      "what": "Updated item fu-bot-inputs (on-its-way): Teammate bots' inputs are not sent to the page"
     }
   ]
 }
