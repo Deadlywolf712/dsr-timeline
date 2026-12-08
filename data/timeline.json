@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T11:55:45Z",
+  "updated": "2026-12-08T12:00:13Z",
   "now": {
     "at": "2026-12-08T11:48:45Z",
     "text": "Right now (11:48 UTC, 8 December): LANDING 25's last test runs end at about 12:20 UTC (no red so far beyond one flaky test that is being re-run alone); main then moves by itself and the release to the live game follows by itself (the lost-packet freeze fix and the Android phone fix). Passed review and waiting for the next quick landing: the fix for a page left open through an update. In review: your 22 picked sounds in the game; the ten HUD, sound and lesson rows. Cleared for the next fight batch: the heights and physics rules, units that wait for the server; the bots' controls sent ahead is on its last check. Building: rules batch 10 (both halves), timers left out of network updates. Sound: FOUR pages wait for your picks (Justicar, Leviathan, shared sounds, Razor); the builder is on the next ships. The account's meter is at 91 %: Claude work may stop at about 13:15 UTC; the landing, the release and the builders go on without it."
@@ -2743,11 +2743,11 @@
     },
     {
       "id": "net-shrink-update-physics-columns",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Step one is in main since landing 23 (06:42 UTC, 8 December): each network update is about 2.4 % smaller and nothing a player sees changes. Step two has its tests locked: fourteen countdown timers are left out of an update while the page can count them down itself (14 to 27 bytes less per update in a 12 against 12). It is built after the lost-packet freeze fix, on the same builder.",
+      "state": "Step two is BUILT (12:00 UTC, 8 December): fourteen countdown timers are left out of a network update while they count down the way the page can count them itself. Measured on the test scenes: 1,198 fewer bytes over 108 updates, exactly what the locked tests require, and every update still decodes bit for bit. Nothing a player sees changes. It waits for its review, which I am holding until the two landings in flight are armed (the account's meter is at 92 %). Step one has been in main since landing 23.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -5950,6 +5950,10 @@
     {
       "at": "2026-12-08T11:55:45Z",
       "what": "Moved item rules-batch-10-and-page-rows (building -> built): Bigger rules batches: about 20 fight rules next, and the small HUD and sound rows as quick landings"
+    },
+    {
+      "at": "2026-12-08T12:00:13Z",
+      "what": "Moved item net-shrink-update-physics-columns (building -> built): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
