@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T08:55:59Z",
+  "updated": "2026-12-08T08:56:01Z",
   "now": {
     "at": "2026-12-08T08:23:54Z",
     "text": "Right now (08:23 UTC, 8 December): LANDINGS 23 AND 24 ARE IN MAIN and are being released to the live game together. In review: the Android phone fix (proven on your phone), the bots' controls sent ahead, units that wait for the server, the heights and physics rules (three small fixes under way), your six effect looks (second look). Building: the lost-packet freeze fix. Tests being written: the next, bigger rules batch (22 fixes) and a quick landing of ten HUD and sound rows. Sound: your picks are saved; the Justicar's page is held until its last takes are clean."
@@ -2857,7 +2857,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Mines, probes and drones wait for the server before they die",
-      "state": "Built and in review (08:10 UTC, 8 December). On your screen nothing the server owns dies early any more: mines, probes, drones, cargo containers, crystal nodes, barrier generators, comets and rocks stay until the server says so, then go once with one effect and one sound; a ship's armour bar holds at its last point. No change to what is sent over the network. Two test cases still fail and are being checked for whether the test or the build is at fault.",
+      "state": "Reviewed (08:55 UTC, 8 December): the idea holds and nothing changes on the network, but three things must be fixed first: a rock lost from view could get a false break-up sound; on the game's shipped worker a dead ship, unit or rock could stay drawn after its explosion; and your own death over the fast link could flash the respawn menu before the death camera. Tests for all three are being written; the builder fixes them when its current build ends.",
       "why": "Today a mine your screen removed can pop back and still one-shot you.",
       "detail": ""
     },
@@ -5712,6 +5712,10 @@
     {
       "at": "2026-12-08T08:55:59Z",
       "what": "Updated item fu-bot-inputs (building): Teammate bots' inputs are not sent to the page"
+    },
+    {
+      "at": "2026-12-08T08:56:01Z",
+      "what": "Updated item net27-units-wait-for-server (building): Mines, probes and drones wait for the server before they die"
     }
   ]
 }
