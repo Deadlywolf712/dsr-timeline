@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T14:59:49Z",
+  "updated": "2026-12-08T15:10:07Z",
   "now": {
     "at": "2026-12-08T14:59:49Z",
     "text": "Live game: release 28 (the old-open-page fix) is live since 14:41 UTC, but its check found a fault: a reload of a match page can hang. Being traced now; join from the menu until it is fixed. Landing 27 (fight batch 9): whole suite running, last part starts about 16:50 UTC. Reviews running: rules batch 10, network timers, escort fix, gamepad-join fix. Sound builder: ten takes per sound."
@@ -2404,7 +2404,7 @@
       "area": "graphics-and-speed",
       "size": "large",
       "title": "One skipped picture early in every match (the browser tidying memory)",
-      "state": "Cause proven: the browser's own memory tidy-up early in a match. A design to keep the load's leftovers out of it exists; its design ruling is running (started 14:31 UTC, 8 December).",
+      "state": "Design ruling in (15:08 UTC, 8 December): the big helper-thread plan would not remove the hitch, so it is not built. One small thing is tested first: the page keeps its effects library instead of dropping it mid-load (about 50 MB more memory). The test build is being made; one test-server run follows after 17:00 UTC, and the change lands only if the hitch really shrinks.",
       "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
       "detail": ""
     },
@@ -6163,6 +6163,10 @@
     {
       "at": "2026-12-08T14:59:49Z",
       "what": "Now: Live game: release 28 (the old-open-page fix) is live since 14:41 UTC, but its check found a fault: a reload of a match page can hang. Being traced now; join from the menu until it is fixed. Landing 27 (fight batch 9): whole suite running, last part starts about 16:50 UTC. Reviews running: rules batch 10, network timers, escort fix, gamepad-join fix. Sound builder: ten takes per sound."
+    },
+    {
+      "at": "2026-12-08T15:10:07Z",
+      "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
     }
   ]
 }
