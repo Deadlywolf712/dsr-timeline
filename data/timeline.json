@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T12:06:08Z",
+  "updated": "2026-12-08T12:12:28Z",
   "now": {
     "at": "2026-12-08T11:48:45Z",
     "text": "Right now (11:48 UTC, 8 December): LANDING 25's last test runs end at about 12:20 UTC (no red so far beyond one flaky test that is being re-run alone); main then moves by itself and the release to the live game follows by itself (the lost-packet freeze fix and the Android phone fix). Passed review and waiting for the next quick landing: the fix for a page left open through an update. In review: your 22 picked sounds in the game; the ten HUD, sound and lesson rows. Cleared for the next fight batch: the heights and physics rules, units that wait for the server; the bots' controls sent ahead is on its last check. Building: rules batch 10 (both halves), timers left out of network updates. Sound: FOUR pages wait for your picks (Justicar, Leviathan, shared sounds, Razor); the builder is on the next ships. The account's meter is at 91 %: Claude work may stop at about 13:15 UTC; the landing, the release and the builders go on without it."
@@ -2873,11 +2873,11 @@
     },
     {
       "id": "release-old-open-page-join",
-      "lane": "built",
+      "lane": "on-its-way",
       "area": "hosting",
       "size": "small",
       "title": "A page left open through an update gets stuck when you press Join",
-      "state": "Passed its review (11:47 UTC, 8 December) with nothing to fix. A page left open through an update that presses Join reloads once and lands in the match on the new build, from every way into a match, with and without the download; a match that is already running is never reloaded; it cannot loop. One small round is running (the final tests merged, plus a check when a page starts directly at a match address). It lands in the next quick page-only landing, with your picked sounds and the HUD rows. Until then: reload the page once after an update.",
+      "state": "Passed its final review (12:12 UTC, 8 December) and is being landed, as quick landing 28, right behind your picked sounds. All 70 locked tests pass on the builder's run. What it does: the menu notices an update when you come back to the tab; pressing Join on an old page, or opening a match link or a restored tab, checks for an update (at most 2 seconds) and reloads once, straight into your match on the new build, with your room, seat and second player kept; a match that is already running is never reloaded; it cannot loop. A real browser going through a real update is checked at its release. Until it is live: reload the page once after an update.",
       "why": "You keep pages open for hours and the game is updated several times a day. A player who presses Join after an update must land in the match on the new build without reading an error.",
       "detail": ""
     },
@@ -5962,6 +5962,10 @@
     {
       "at": "2026-12-08T12:06:08Z",
       "what": "Updated item fu-bot-inputs (on-its-way): Teammate bots' inputs are not sent to the page"
+    },
+    {
+      "at": "2026-12-08T12:12:28Z",
+      "what": "Moved item release-old-open-page-join (built -> on-its-way): A page left open through an update gets stuck when you press Join"
     }
   ]
 }
