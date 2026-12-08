@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T15:59:58Z",
+  "updated": "2026-12-08T16:20:25Z",
   "now": {
     "at": "2026-12-08T15:50:41Z",
     "text": "Fight batch 9: its test run ends about 17:20 UTC; 22 test files are red and two reviewers are sorting expected changes from real faults before anything lands. Live game: release 28 is live; one clean check after the test run closes the slow-check question. Reviews done today: network timers (passed), rules batch 10 (two small fixes, round two running), gamepad-join fix (one gap, round two running). Tests being written for rules batch 11. Sound builder: ten takes per sound; the Trader page is online."
@@ -2884,7 +2884,7 @@
       "area": "netcode",
       "size": "small",
       "title": "One test has been red in main since 5 December: escorts of a commander you cannot see",
-      "state": "Built; its review is running (started 14:31 UTC, 8 December).",
+      "state": "PASSED ITS REVIEW (16:19 UTC, 8 December) with nothing to fix: escorts of a teammate's commander who is just off your screen now drop a hit when the real game does, and the server, offline play and replays are untouched. It lands in the small batch right after fight batch 9.",
       "why": "A test that is allowed to stay red hides the next real failure, and the case is a real prediction difference a player can meet.",
       "detail": ""
     },
@@ -6259,6 +6259,10 @@
     {
       "at": "2026-12-08T15:59:58Z",
       "what": "Updated item fx-pick-rings (building): Pick new look for rings, fields, cones, and turret shield dome [C1]"
+    },
+    {
+      "at": "2026-12-08T16:20:25Z",
+      "what": "Updated item net-escort-blow-outside-hidden-commander (built): One test has been red in main since 5 December: escorts of a commander you cannot see"
     }
   ]
 }
