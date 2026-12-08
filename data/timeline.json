@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T14:56:36Z",
+  "updated": "2026-12-08T14:59:47Z",
   "now": {
     "at": "2026-12-08T14:49:28Z",
     "text": "Release 28 (the old-open-page fix) is live since 14:41 UTC. Landing 27 (fight batch 9): whole suite running, last part starts about 16:50 UTC. Reviews running: rules batch 10, network timers, escort fix, gamepad-join fix; design ruling for the early-match hitch. Sound builder: ten takes per sound, a balanced range. Your five sound pages are being republished on the account now in use."
@@ -2926,6 +2926,16 @@
       "title": "Your five sound pages, republished on the account now in use",
       "state": "Found 14:50 UTC, 8 December: the five sound pages that wait for your picks (Justicar, Leviathan, shared sounds, Razor, Vindicator) were published on the account that ran out, so their links do not open on the account in use now. They are being republished from their folder on disk; new links follow.",
       "why": "A page and its picks belong to the account that published it; the folder on disk is the truth.",
+      "detail": ""
+    },
+    {
+      "id": "release-28-refused-files-and-reload",
+      "lane": "building",
+      "area": "hosting",
+      "size": "small",
+      "title": "Live game after release 28: some files refused, and a reload of a match page hangs",
+      "state": "Found by the release check (about 15:00 UTC, 8 December), right after the old-open-page fix went live at 14:41 UTC. A fresh Join and a match link reach the match. But the check's page was refused two kinds of files a few times (the release list and the texture decoder), and a RELOAD of a match page did not reach the match in six minutes. The cause is being traced by the builder of that fix and the release helper; the fix goes forward as its own small update. Until it is fixed: join from the menu rather than reloading a match page.",
+      "why": "A fault on the live game goes first; no rollback, fix forward.",
       "detail": ""
     }
   ],
@@ -6145,6 +6155,10 @@
     {
       "at": "2026-12-08T14:56:36Z",
       "what": "Moved item decide-deploy-live-game (building -> built): Put the new main builds on the live game"
+    },
+    {
+      "at": "2026-12-08T14:59:47Z",
+      "what": "Added item release-28-refused-files-and-reload (building): Live game after release 28: some files refused, and a reload of a match page hangs"
     }
   ]
 }
