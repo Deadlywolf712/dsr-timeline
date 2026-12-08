@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T13:33:01Z",
+  "updated": "2026-12-08T13:34:25Z",
   "now": {
     "at": "2026-12-08T13:23:14Z",
     "text": "Right now (13:23 UTC, 8 December): IN MAIN: landing 25 since 12:57 UTC (the lost-packet freeze fix and the Android phone fix). NOT ON THE LIVE GAME YET: its release is being built again and deploys by itself (the live game is still on landings 23 and 24). Landing 26 (your 22 picked sounds) is in its playable check again, now that the test servers have the sound files; landing 28 (the old-page fix) follows it; both move main by themselves if green. The fight batch (heights and physics, bots' controls ahead, units that wait for the server) starts its whole test run at 13:45 UTC or when those two are in; its results wait for my ruling. THE ACCOUNT'S METER IS AT 99 %: Claude work on this account stops now. What is armed goes on by itself; what stops writes its reason into its record; the Gemini builders and the sound job go on. Sound: FIVE pages wait for your picks (Justicar, Leviathan, shared sounds, Razor, Vindicator)."
@@ -240,6 +240,15 @@
       "title": "Landing 26: your 22 picked sounds are in the game",
       "detail": "In main: you hear your 22 picked sounds in the game by default. Adding ?soundlook=original to the game's address brings the originals back. Some of them are also heard on other ships that share the same sound (the Herald's and the Justicar's engines and warp-out, the Engineer's probe chime, the Marksman's missile explosion, small asteroids, and the lock-on loop on every ship).",
       "proof": "Whole suite and proofs: 20261208-115848-l26-core-quick-1a56, 20261208-115853-l26-quiet-a0d0, 20261208-115948-l26-fxflip-alone-70cb; playable match 20261208-131833-playable-ac07-1fe2 passed."
+    },
+    {
+      "at": "2026-12-08T13:34:24Z",
+      "from": "ac071718f",
+      "to": "798291c9d",
+      "commits": 13,
+      "title": "Landing 28: a page left open through an update now reloads once into your match",
+      "detail": "In main: a game page left open while a new version went live no longer fails or runs old code when you press Play or Join: it reloads once, by itself, straight into your match (same settings). A page on the menu also tells you, when you come back to it, that an update is available. A match that is already running is never reloaded.",
+      "proof": "Whole suite and proofs: 20261208-121456-l28-core-quick-x-e5ab, 20261208-121501-l28-quiet-x-526f, 20261208-121503-l28-ryzen-fc93, 20261208-121508-l28-fxflip-alone-0143; playable match 20261208-132709-playable-7982-b5f9 passed."
     }
   ],
   "items": [
@@ -2867,16 +2876,6 @@
       "title": "Bigger rules batches: about 20 fight rules next, and the small HUD and sound rows as quick landings",
       "state": "The ten HUD, sound and lesson rows PASSED THEIR REVIEW (13:33 UTC, 8 December), after three small rounds. In the respawn menu each launch point now shows its wave countdown, and both the station name and the countdown are whole in every layout (the longest name, the Construction Yard, is drawn about 5 % smaller instead of being cut). They land after the fight batch, because both change the same two page files. Rules batch 10 (22 fixes plus one found on the way) is built with every locked test green; its review has not started (the account's meter is at its limit).",
       "why": "A fight batch needs a whole test run of several hours whatever its size, so small batches waste the day. About 80 rows are still marked to fix.",
-      "detail": ""
-    },
-    {
-      "id": "release-old-open-page-join",
-      "lane": "on-its-way",
-      "area": "hosting",
-      "size": "small",
-      "title": "A page left open through an update gets stuck when you press Join",
-      "state": "Landing 28 is put together and approved (12:18 UTC, 8 December): the old-page fix alone. Its 70 locked tests passed on your PC; the remaining runs are on the test servers. It moves main by itself right after landing 26 (your picked sounds) has moved, if everything is green. Then it still needs its release to the live game, where a real browser is taken through a real update. Until it is live: reload the page once after an update.",
-      "why": "You keep pages open for hours and the game is updated several times a day. A player who presses Join after an update must land in the match on the new build without reading an error.",
       "detail": ""
     },
     {
@@ -6042,6 +6041,10 @@
     {
       "at": "2026-12-08T13:33:01Z",
       "what": "Moved item rules-batch-10-and-page-rows (building -> built): Bigger rules batches: about 20 fight rules next, and the small HUD and sound rows as quick landings"
+    },
+    {
+      "at": "2026-12-08T13:34:25Z",
+      "what": "Landed ac071718f..798291c9d (13 commits): Landing 28: a page left open through an update now reloads once into your match [removed release-old-open-page-join]"
     }
   ]
 }
