@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T13:07:24Z",
+  "updated": "2026-12-08T13:22:04Z",
   "now": {
     "at": "2026-12-08T13:07:24Z",
     "text": "Right now (13:07 UTC, 8 December): LANDING 25 IS IN MAIN since 12:57 UTC (the lost-packet freeze fix and the Android phone fix), and its release to the live game is running by itself. Landing 26 (your 22 picked sounds) stopped at its playable check at 13:05: the test server did not have the sound files; they are being copied there and the check runs again. Landing 28 (the old-page fix) waits behind it. The fight batch (heights and physics, bots' controls ahead, units that wait for the server) is re-recorded; its whole test run starts at 13:45 UTC or when landings 26 and 28 are in. Sound: FIVE pages wait for your picks (Justicar, Leviathan, shared sounds, Razor, Vindicator). The account's meter is at about 98 %: Claude work stops within minutes; what is armed goes on, and what stops says why in its record."
@@ -2888,6 +2888,16 @@
       "title": "One test has been red in main since 5 December: escorts of a commander you cannot see",
       "state": "Built (10:42 UTC, 8 December): the cause was found and fixed. When the page could not see an escort's commander, it threw away the commander's guard range after one update and guessed from there. The test that was red since 5 December now passes, with all 17 cases of its file green on the builder's run. It changes only what the page guesses, not the server. Waiting for its review; it lands with the next fight batch, because that landing re-makes the reference files this change touches.",
       "why": "A test that is allowed to stay red hides the next real failure, and the case is a real prediction difference a player can meet.",
+      "detail": ""
+    },
+    {
+      "id": "net-pad-profile-late-on-join",
+      "lane": "building",
+      "area": "netcode",
+      "size": "small",
+      "title": "A gamepad player who joins on a jittery connection is turned wrong for a moment",
+      "state": "Found on 8 December while testing the bots' controls sent ahead, and it is in the game today with or without that change: on a jittery connection a gamepad's first stick input can reach the server before the message that says 'this player is on a gamepad', and is thrown away; the ship is then turned wrong for about 20 pictures (a third of a second). Its failing test is being written now (13:22 UTC, 8 December); the fix (the server learns the gamepad at the welcome, before any input) is a small netcode piece after it.",
+      "why": "Gamepad players are a real part of the audience, and split-screen's second player is always on one.",
       "detail": ""
     }
   ],
@@ -6003,6 +6013,10 @@
     {
       "at": "2026-12-08T13:07:24Z",
       "what": "Now: Right now (13:07 UTC, 8 December): LANDING 25 IS IN MAIN since 12:57 UTC (the lost-packet freeze fix and the Android phone fix), and its release to the live game is running by itself. Landing 26 (your 22 picked sounds) stopped at its playable check at 13:05: the test server did not have the sound files; they are being copied there and the check runs again. Landing 28 (the old-page fix) waits behind it. The fight batch (heights and physics, bots' controls ahead, units that wait for the server) is re-recorded; its whole test run starts at 13:45 UTC or when landings 26 and 28 are in. Sound: FIVE pages wait for your picks (Justicar, Leviathan, shared sounds, Razor, Vindicator). The account's meter is at about 98 %: Claude work stops within minutes; what is armed goes on, and what stops says why in its record."
+    },
+    {
+      "at": "2026-12-08T13:22:04Z",
+      "what": "Added item net-pad-profile-late-on-join (building): A gamepad player who joins on a jittery connection is turned wrong for a moment"
     }
   ]
 }
