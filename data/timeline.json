@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T04:00:52Z",
+  "updated": "2026-12-08T04:08:50Z",
   "now": {
     "at": "2026-12-08T03:54:34Z",
     "text": "03:54 UTC, 8 December: landing 22 is live. Batch 8 (the fight batch, with your taste rows) is in its one whole test run on both servers; the first three parts passed; it should end about 05:50 UTC, then main. Android: diagnosis running, one test link for your phone to come. The rule-differences page is published: nothing needs your call. Next rules batch (heights and physics) is designed and being locked by tests. Sound: the workflow is saved; its proof on a new sound is staged."
@@ -2865,11 +2865,11 @@
     },
     {
       "id": "android-prop-program-refused",
-      "lane": "waiting-on-owner",
+      "lane": "building",
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "The game no longer draws on your Android phone",
-      "state": "Diagnosed (03:58 UTC, 8 December): two of our own graphics changes in November altered that structure program after the earlier fix and were never re-tried on a phone; your Chrome also moved from 156 to 158. A small test page is ready and published privately for you. Your part: open its link (sent in the chat) on the phone once and leave it about a minute; it tries the failing program and real fixes on your phone's driver and reports back by itself. Then the fix is built, reviewed, landed and deployed.",
+      "state": "Your phone run (04:08 UTC, 8 December) settled it: Chrome is innocent; a speed change of ours from 24 November pushed that structure program over the phone driver's limit, and the limit is erratic, so a small nudge would not hold. The real fix moves the per-object glow table out of the big settings block for every program that reads it; every version of that built on your phone, alone and under stress, and the picture does not change. Its tests are being written; a second short phone page tries the fix on every affected program before it lands.",
       "why": "It worked before; a failure on a phone is our bug to fix.",
       "detail": ""
     },
@@ -5500,6 +5500,10 @@
     {
       "at": "2026-12-08T04:00:52Z",
       "what": "Added item net27-units-wait-for-server (building): Mines, probes and drones wait for the server before they die"
+    },
+    {
+      "at": "2026-12-08T04:08:50Z",
+      "what": "Moved item android-prop-program-refused (waiting-on-owner -> building): The game no longer draws on your Android phone"
     }
   ]
 }
