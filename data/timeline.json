@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T09:44:42Z",
+  "updated": "2026-12-08T09:52:08Z",
   "now": {
     "at": "2026-12-08T09:41:39Z",
     "text": "Right now (09:41 UTC, 8 December): LANDINGS 23 AND 24 ARE ON THE LIVE GAME since 09:35 UTC; the live checks are still running. Next into main: the Android phone fix (passed review; its last two tests are being written). Ready for the next fight batch: the heights and physics rules. Being fixed after review: the bots' controls sent ahead (fix built), units that wait for the server (three fixes under way). In review: the lost-packet freeze fix. Tests being written: the next rules batch (22 fixes) and ten HUD and sound rows. Sound: the Justicar, Leviathan and shared-sounds pages are up for your picks; the builder is on the next ships. The test servers have about an hour of runs waiting: that is the slowest point right now."
@@ -2823,11 +2823,11 @@
     },
     {
       "id": "net-lossy-freeze-fix",
-      "lane": "building",
+      "lane": "on-its-way",
       "area": "netcode",
       "size": "small",
       "title": "Freezes of 0.3 to 2 seconds on slow, lossy connections",
-      "state": "Built and in review (09:14 UTC, 8 December). On the five bad-connection test cases the longest freeze fell from 633 to 167 ms, 617 to 267 ms, 1,600 to 133 ms and 1,167 to 167 ms; the fifth was already short at 67 ms. Nothing changes on a healthy connection and nothing changes on the network format. The review is running on Opus 5.5 at max.",
+      "state": "Passed its review (09:52 UTC, 8 December) and is being landed now, in landing 25 together with the Android phone fix. Measured on the five bad-connection test fights: the longest freeze fell from up to 1.6 seconds to at most 0.27 seconds, and every pause left is the connection itself dropping packets. Nothing in the rules moves and nothing new goes on the wire.",
       "why": "Players on bad connections can feel this one, so it goes before the invisible savings.",
       "detail": ""
     },
@@ -5766,6 +5766,10 @@
     {
       "at": "2026-12-08T09:44:42Z",
       "what": "Updated item decide-deploy-live-game (building): Put the new main builds on the live game"
+    },
+    {
+      "at": "2026-12-08T09:52:08Z",
+      "what": "Moved item net-lossy-freeze-fix (building -> on-its-way): Freezes of 0.3 to 2 seconds on slow, lossy connections"
     }
   ]
 }
