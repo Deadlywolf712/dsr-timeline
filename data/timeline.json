@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T10:14:35Z",
+  "updated": "2026-12-08T10:18:38Z",
   "now": {
     "at": "2026-12-08T10:13:30Z",
     "text": "Right now (10:13 UTC, 8 December): LANDING 25's whole test run is running since 10:08 UTC (the lost-packet freeze fix and the Android phone fix; both passed review). It takes about an hour beside the live game; then the playable check, main, and the release. Landings 23 and 24 are on the live game since 09:35 UTC. Being fixed: a page left open through an update gets stuck at Join (reload it once); the bots' controls sent ahead (one small fault); units that wait for the server (fixes in review). Building: the next rules batch, second half. Started: your 22 picked sounds into the game. Moved back until landing 25 is in: the trial of pausing the live game during test runs."
@@ -2893,11 +2893,11 @@
     },
     {
       "id": "net-escort-blow-outside-hidden-commander",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "size": "small",
       "title": "One test has been red in main since 5 December: escorts of a commander you cannot see",
-      "state": "Found left behind (10:12 UTC, 8 December). Three follow-ups were locked with tests on 5 December; two were built and are in main, the third never was, so its test has failed in main ever since and every landing has waved it through by name. The case: an enemy hits an escort from outside its hidden commander's guard range; the page then guesses that enemy's threat differently from the server for about two seconds. Next step: a design check and the build, started right after landing 25's test run is in the queue.",
+      "state": "Started (10:18 UTC, 8 December): a builder is finding the cause and building the fix to the test that was locked on 5 December. It reports whether the fix changes only what the page guesses (then it lands quickly) or what the server does (then it goes with a fight batch).",
       "why": "A test that is allowed to stay red hides the next real failure, and the case is a real prediction difference a player can meet.",
       "detail": ""
     }
@@ -5834,6 +5834,10 @@
     {
       "at": "2026-12-08T10:14:35Z",
       "what": "Updated item decide-deploy-live-game (built): Put the new main builds on the live game"
+    },
+    {
+      "at": "2026-12-08T10:18:38Z",
+      "what": "Moved item net-escort-blow-outside-hidden-commander (to-do -> building): One test has been red in main since 5 December: escorts of a commander you cannot see"
     }
   ]
 }
