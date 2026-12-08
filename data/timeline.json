@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T13:36:42Z",
+  "updated": "2026-12-08T13:36:43Z",
   "now": {
     "at": "2026-12-08T13:35:54Z",
     "text": "Right now (13:35 UTC, 8 December): IN MAIN since 13:34 UTC: landings 25, 26 and 28: the lost-packet freeze fix, the Android phone fix, your 22 picked sounds, and the fix for a page left open through an update. NOT ON THE LIVE GAME YET: the release is being built again and deploys by itself; the live game is still on landings 23 and 24. Next: the fight batch (heights and physics, bots' controls ahead, units that wait for the server): its whole test run starts now; its results wait for my ruling, and one prediction check in it is still being explained. Ready to land after it: the ten HUD, sound and lesson rows (passed review). Built, review not started: rules batch 10, the network timers, the escort fix. The account's meter is at its limit: Claude work stops; what is armed goes on. Sound: FIVE pages wait for your picks."
@@ -280,7 +280,7 @@
       "area": "netcode",
       "since": "2026-12-06",
       "title": "Teammate bots' inputs are not sent to the page",
-      "state": "In the next fight batch, with one question open (12:06 UTC, 8 December). The reviewer found a possible second cause for the small error on the second seat: that player is on a gamepad, and for the moment between taking over a bot's ship and his first own input the server and the page may fly different stick positions. The builder is measuring it now (the same case with a mouse, and a lone gamepad player touching nothing). If it is real it is fixed before the batch's whole test run; if the batch cannot wait, this piece comes out of it and lands in the next one.",
+      "state": "In the fight batch, with every review condition met (13:36 UTC, 8 December). The last test the reviewer asked for is in and passes: a player on a real gamepad taking over a bot's ship mid-match is exact on all 137 pictures of the first second, at both lead settings. The batch's whole test run is under way; main moves after I have ruled its results.",
       "why": "Touching a teammate bot can mispredict for a moment; design choice for the owner once measured.",
       "detail": ""
     },
@@ -6053,6 +6053,10 @@
     {
       "at": "2026-12-08T13:36:42Z",
       "what": "Updated item net-pad-profile-late-on-join (building): A gamepad player who joins on a jittery connection is turned wrong for a moment"
+    },
+    {
+      "at": "2026-12-08T13:36:43Z",
+      "what": "Updated item fu-bot-inputs (on-its-way): Teammate bots' inputs are not sent to the page"
     }
   ]
 }
