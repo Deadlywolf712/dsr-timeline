@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T03:26:03Z",
+  "updated": "2026-12-08T03:26:04Z",
   "now": {
     "at": "2026-12-08T03:13:52Z",
     "text": "03:13 UTC, 8 Dec: landing 22 is live. Batch 8 (the fight batch) is in its test-restating step with a clear queue; your taste rows (scanner art, crew marks, Freeplay chime, quick board) passed their gate and ride into the same landing. Sound: the builder is saving the ten-variations workflow, then goes through every sound in the game. Netcode: tests being written for the connection-freeze fix."
@@ -2842,6 +2842,16 @@
       "state": "All 164 open rows are now traced by two readers each (03:25 UTC, 8 December). A helper is bringing the page up to date with the agreed verdicts; then it is republished with a short count for you. You only override; the plan for every row is mine.",
       "why": "You decide which differences matter; the page saves your answers so nothing needs typing.",
       "detail": ""
+    },
+    {
+      "id": "net-lossy-freeze-fix",
+      "lane": "building",
+      "area": "netcode",
+      "size": "small",
+      "title": "Freezes of 0.3 to 2 seconds on slow, lossy connections",
+      "state": "Cause proven by measurement (03:25 UTC, 8 December): when one large update cannot be cut into small packets, every later update waits for it, although the page's previous copy was still usable. A server-only fix that costs no extra data is designed; its tests are being written, then it is built and reviewed.",
+      "why": "Players on bad connections can feel this one, so it goes before the invisible savings.",
+      "detail": ""
     }
   ],
   "log": [
@@ -5416,6 +5426,10 @@
     {
       "at": "2026-12-08T03:26:03Z",
       "what": "Updated item sound-kit-project (building): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-08T03:26:04Z",
+      "what": "Added item net-lossy-freeze-fix (building): Freezes of 0.3 to 2 seconds on slow, lossy connections"
     }
   ]
 }
