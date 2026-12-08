@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T10:08:41Z",
+  "updated": "2026-12-08T10:12:34Z",
   "now": {
     "at": "2026-12-08T10:03:36Z",
     "text": "Right now (10:03 UTC, 8 December): LANDING 25 is being put together: the lost-packet freeze fix and the Android phone fix, one whole test run for both. Landings 23 and 24 are on the live game since 09:35 UTC; their last two live checks wait for a measurement on the test server, which ends at about 10:20 UTC. Found by the release check and being fixed: a page left open through an update gets stuck at Join (reload it once). Bots' controls sent ahead: review found one more small fault, the fix is being built. Units that wait for the server: three fixes under way. Tests being written: the next rules batch (22 fixes), ten HUD and sound rows, the old-page fix. Sound: three pages wait for your picks; the builder is on the next ships."
@@ -2889,6 +2889,16 @@
       "title": "Your 22 picked sounds: into the game",
       "state": "Started (10:05 UTC, 8 December). First step, running now: a check of how a replacement sound gets into the game (where the files live, how the game finds them, the switch back to the original, clean loops), so the 18 Warden sounds, the three first-page sounds and the warp-out play in the game exactly as you picked them. Then tests, the build, one review, a quick landing.",
       "why": "You picked them on 8 December; finished content goes into the one game build, switched on. Nothing you picked is rebuilt or swapped for another take.",
+      "detail": ""
+    },
+    {
+      "id": "net-escort-blow-outside-hidden-commander",
+      "lane": "to-do",
+      "area": "netcode",
+      "size": "small",
+      "title": "One test has been red in main since 5 December: escorts of a commander you cannot see",
+      "state": "Found left behind (10:12 UTC, 8 December). Three follow-ups were locked with tests on 5 December; two were built and are in main, the third never was, so its test has failed in main ever since and every landing has waved it through by name. The case: an enemy hits an escort from outside its hidden commander's guard range; the page then guesses that enemy's threat differently from the server for about two seconds. Next step: a design check and the build, started right after landing 25's test run is in the queue.",
+      "why": "A test that is allowed to stay red hides the next real failure, and the case is a real prediction difference a player can meet.",
       "detail": ""
     }
   ],
@@ -5804,6 +5814,10 @@
     {
       "at": "2026-12-08T10:08:41Z",
       "what": "Updated item net27-units-wait-for-server (building): Mines, probes and drones wait for the server before they die"
+    },
+    {
+      "at": "2026-12-08T10:12:34Z",
+      "what": "Added item net-escort-blow-outside-hidden-commander (to-do): One test has been red in main since 5 December: escorts of a commander you cannot see"
     }
   ]
 }
