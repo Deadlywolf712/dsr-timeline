@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T18:03:11Z",
+  "updated": "2026-12-08T18:11:40Z",
   "now": {
     "at": "2026-12-08T16:53:47Z",
     "text": "Fight batch 9: its test run has ended; 34 test files are red and each is being re-run on its own (about two hours) while two reviewers sort expected changes from real faults. Nothing lands before that. Passed review and waiting behind it: network timers, escort fix, the ten HUD and sound rows, the menu switches fix. Effects: the engine trails pages are being built, and three engine looks you picked in November are being put into the game. All your old pages are being checked for picks that were never saved to disk."
@@ -2986,6 +2986,16 @@
       "title": "Input delay at high ping: does it remove the distracting corrections?",
       "state": "Design check done (18:05 UTC, 8 December): yes for steady 150 to 300 ms connections. The delay is spent on the laggy player's own screen: 0 frames up to 100 ms ping, 2 around 125 ms, 4 around 150 ms, 6 at 200 to 300 ms, as a per-player setting that never touches anyone else. It does not fix the very large jumps: those come from lost packets and need their own fix first. The measurement sweep is queued on the test servers; then you try it with a switch.",
       "why": "Decide the rule and its cap from numbers, then you try how it feels.",
+      "detail": ""
+    },
+    {
+      "id": "page-rows-p2",
+      "lane": "building",
+      "area": "rules",
+      "size": "medium",
+      "title": "Eight small effect and lesson fixes (second page group)",
+      "state": "Tests written and the build started (18:25 UTC, 8 December): Chain Lightning's arcs follow raised targets and keep their last sixtieth of a second; station lamps behave as in the original; a home base's final blast goes off above the base; the flashing stand-in box over the Escape Run warp core goes away; the Piloting lesson's waiting line is green; one stale glowing speck on the medium outpost is repainted.",
+      "why": "Rule differences in where and when effects appear; no effect's look changes.",
       "detail": ""
     }
   ],
@@ -6337,6 +6347,10 @@
     {
       "at": "2026-12-08T18:03:11Z",
       "what": "Moved item fx-ledger-engine-trails-pages (building -> waiting-on-owner): Effects ledger: the engine trails pages"
+    },
+    {
+      "at": "2026-12-08T18:11:40Z",
+      "what": "Added item page-rows-p2 (building): Eight small effect and lesson fixes (second page group)"
     }
   ]
 }
