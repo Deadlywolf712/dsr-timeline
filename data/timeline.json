@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T05:46:47Z",
+  "updated": "2026-12-08T05:46:49Z",
   "now": {
     "at": "2026-12-08T05:11:13Z",
     "text": "05:11 UTC, 8 December: landing 22 is live. Batch 8's whole test run is nearly through: three old tests failed; two are confirmed as tests that pin behaviour the batch changes on purpose and are restated; the third is a prediction-accuracy check whose cause is being found before anything moves, so landing 23 waits for that. Android: fix proven on your phone, its tests are being written. Sound: the Warden set is being built. Drive F: is full; a clean-up list with sizes is being made for your yes."
@@ -2385,11 +2385,11 @@
     },
     {
       "id": "tools-disk-cleanup",
-      "lane": "built",
+      "lane": "waiting-on-owner",
       "area": "tools-and-tests",
       "size": "small",
       "title": "Free disk space on your PC, safely",
-      "state": "Done 7 December, 05:50 UTC: 129 old working folders inside the game's folder removed; C: has 185 GB free (it had 7.9 GB). Every folder was re-checked right before removal (branch in main, nothing unsaved, not locked, unused over 3 days); none was forced; the branches stay in git; the list is in F:/DeadStarScratch/disk-survey-1207/removed.txt. Left alone: 162 folders whose branches are not in main, six that belong to Claude app sessions, and your own files (the Dance Website videos sit on both drives at 279 GB each; the Recycle Bin holds 28 GB): those are yours to decide.",
+      "state": "Drive F: went from 0.4 GB to 36 GB free (05:46 UTC, 8 December): 3,417 old test-run folders (18 to 30 November) and 17 finished work folders removed; nothing that cannot be rebuilt, nothing from December. About 320 GB more waits for your yes: build output from early November (122 GB), 104 release copies older than 1 December (about 110 GB) and four finished investigations from 2 to 9 November (85 GB). Old effects come as their own list, taken from the Effects Ledger.",
       "why": "C: had under 8 GB free, and a full disk would stop the builds.",
       "detail": ""
     },
@@ -5536,6 +5536,10 @@
     {
       "at": "2026-12-08T05:46:47Z",
       "what": "Updated item net27-units-wait-for-server (building): Mines, probes and drones wait for the server before they die"
+    },
+    {
+      "at": "2026-12-08T05:46:49Z",
+      "what": "Moved item tools-disk-cleanup (built -> waiting-on-owner): Free disk space on your PC, safely"
     }
   ]
 }
