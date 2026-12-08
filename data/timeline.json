@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T01:51:20Z",
+  "updated": "2026-12-08T01:54:48Z",
   "now": {
     "at": "2026-12-08T01:51:20Z",
     "text": "At 2026-12-08 01:51 UTC. In main: landing 22 (since 01:15 UTC). Live: landing 19; the release of landing 22 is still running. The fight batch (rules, bot fixes, network shrink, push fix) is assembled and waits on a few queued test runs. Sound: on your decision the replacements are now remasters made from the original sounds; a first set of five sounds at three strengths is being built with your elastique tools. Effects: your four picked looks are built and being tuned. Tests are being written for your rule choices, bots' controls sent ahead, and mines waiting for the server."
@@ -2758,7 +2758,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Step one is built and reviewed (review in at 22:33 UTC, 7 December; an earlier version of this entry gave a wrong time): the review passed it with nothing to fix. It read every way a page decodes an update and found the sender and receiver always work from the same data or refuse; the packing does no arithmetic, so every browser gets the same result; nothing is allocated per row. Because it changes the network code it gets the whole test run, so it lands with the batch that re-records fights; a page left open from before that release will be told to reload. Step two, the design for packing the physics bookkeeping a page could work out itself: the reviewer agrees with the direction but says one idea must be done on the wire only, not in the simulation; I bring you the design before anything is locked.",
+      "state": "Step one (about 2.4 % smaller, nothing a player sees changes) is reviewed and sits in the fight batch being readied. Step two is now designed and ruled (2026-12-08 01:54 UTC): the server stops sending what the page can work out itself (countdown timers, each ship's collision box, one counter), always sending the exact correction when a guess is wrong, so the page still holds exactly the server's numbers. Expected: 7 to 16 % smaller, 20 to 35 % with three server options that are already built, from one measured fight. A separate small fix for the short freeze after a lost packet on slow connections comes first.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -5343,6 +5343,10 @@
     {
       "at": "2026-12-08T01:51:20Z",
       "what": "Now: At 2026-12-08 01:51 UTC. In main: landing 22 (since 01:15 UTC). Live: landing 19; the release of landing 22 is still running. The fight batch (rules, bot fixes, network shrink, push fix) is assembled and waits on a few queued test runs. Sound: on your decision the replacements are now remasters made from the original sounds; a first set of five sounds at three strengths is being built with your elastique tools. Effects: your four picked looks are built and being tuned. Tests are being written for your rule choices, bots' controls sent ahead, and mines waiting for the server."
+    },
+    {
+      "at": "2026-12-08T01:54:48Z",
+      "what": "Updated item net-shrink-update-physics-columns (built): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
