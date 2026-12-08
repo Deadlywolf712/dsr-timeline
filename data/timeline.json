@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T09:44:35Z",
+  "updated": "2026-12-08T09:44:42Z",
   "now": {
     "at": "2026-12-08T09:41:39Z",
     "text": "Right now (09:41 UTC, 8 December): LANDINGS 23 AND 24 ARE ON THE LIVE GAME since 09:35 UTC; the live checks are still running. Next into main: the Android phone fix (passed review; its last two tests are being written). Ready for the next fight batch: the heights and physics rules. Being fixed after review: the bots' controls sent ahead (fix built), units that wait for the server (three fixes under way). In review: the lost-packet freeze fix. Tests being written: the next rules batch (22 fixes) and ten HUD and sound rows. Sound: the Justicar, Leviathan and shared-sounds pages are up for your picks; the builder is on the next ships. The test servers have about an hour of runs waiting: that is the slowest point right now."
@@ -507,7 +507,7 @@
       "since": "2026-12-05",
       "size": "small",
       "title": "Put the new main builds on the live game",
-      "state": "LANDINGS 23 AND 24 ARE ON THE LIVE GAME since 09:35 UTC, 8 December. The live checks are running now: a page left open on the old build pressed Join and hit two missing files, which is being watched to see that it reloads cleanly; then a Freeplay check and a live match with bots. This line is updated when the checks are done.",
+      "state": "LANDINGS 23 AND 24 ARE ON THE LIVE GAME since 09:35 UTC, 8 December. One thing found by the checks: a page that was already open on the old build's menu does not reload by itself, and pressing Join there fails to load the match (reload the page once and it works; the fix has its own line). The Freeplay check and a live match with bots are running now.",
       "why": "Your standing go of 7 December: anything finalized goes to the live game without asking.",
       "detail": "Follow-ups: the server tool should print the gateway's buffer line itself; watch whether ssh to the live box is slow at match starts. Report: claude-merge/release-landing-22-1208-opus.md; deploy log entry 63 on branch deploy-log-1208."
     },
@@ -5762,6 +5762,10 @@
     {
       "at": "2026-12-08T09:44:35Z",
       "what": "Added item release-old-open-page-join (building): A page left open through an update gets stuck when you press Join"
+    },
+    {
+      "at": "2026-12-08T09:44:42Z",
+      "what": "Updated item decide-deploy-live-game (building): Put the new main builds on the live game"
     }
   ]
 }
