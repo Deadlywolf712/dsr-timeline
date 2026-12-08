@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T05:46:45Z",
+  "updated": "2026-12-08T05:46:47Z",
   "now": {
     "at": "2026-12-08T05:11:13Z",
     "text": "05:11 UTC, 8 December: landing 22 is live. Batch 8's whole test run is nearly through: three old tests failed; two are confirmed as tests that pin behaviour the batch changes on purpose and are restated; the third is a prediction-accuracy check whose cause is being found before anything moves, so landing 23 waits for that. Android: fix proven on your phone, its tests are being written. Sound: the Warden set is being built. Drive F: is full; a clean-up list with sizes is being made for your yes."
@@ -2879,7 +2879,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Mines, probes and drones wait for the server before they die",
-      "state": "Your decision: match the original (a mine can one-shot you). Tests locked (04:00 UTC, 8 December): online, a mine, probe or drone your screen thinks it killed stays drawn, solid and on the radar until the server confirms, then goes with one explosion and one sound. The build has started; it also keeps a living ship's bar from ever showing 0 armour. A second test set extends it to crates, crystals, turrets and the other units.",
+      "state": "Second tests locked (05:46 UTC, 8 December): the same rule now covers everything the server owns that you can shoot (cargo containers, crystal nodes, barrier generators, comets, asteroids): nothing breaks, drops ore or lowers its walls on your screen until the server says so, then once, with one effect and one sound. A ship your shot would kill shows its armour bar drop to the last point at once and explodes in the frame the server's word arrives. The build is running on both locks.",
       "why": "Today a mine your screen removed can pop back and still one-shot you.",
       "detail": ""
     }
@@ -5532,6 +5532,10 @@
     {
       "at": "2026-12-08T05:46:45Z",
       "what": "Updated item rules-batch-9-heights-physics (building): Next rules batch: heights and physics close to the original"
+    },
+    {
+      "at": "2026-12-08T05:46:47Z",
+      "what": "Updated item net27-units-wait-for-server (building): Mines, probes and drones wait for the server before they die"
     }
   ]
 }
