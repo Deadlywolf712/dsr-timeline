@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T12:34:02Z",
+  "updated": "2026-12-08T12:34:08Z",
   "now": {
     "at": "2026-12-08T12:34:02Z",
     "text": "Right now (12:34 UTC, 8 December): LANDING 25 IS NOT IN MAIN YET. Its whole test run found two more red tests on the main test server, and its armed move is waiting on them; nothing moved. (1) A network bandwidth check counts 25 records as 'unpaired' with the freeze fix: the reviewer predicted this test would need rewriting for the fix, and is ruling now whether it is the test or a real fault. (2) A memory check in the join code that neither fix touches: being re-run alone. Three other reds today were flakes or main's own and are ruled. Because landings 26 (your picked sounds) and 28 (the old-page fix) are stacked on landing 25, they wait too; so do the two releases. The fight batch's test run is being prepared. The account's meter is at 96 %: Claude work stops at about 13:00 UTC; what is armed goes on by itself once landing 25 is cleared, but that clearing needs Claude."
@@ -2827,7 +2827,7 @@
       "area": "netcode",
       "size": "small",
       "title": "Freezes of 0.3 to 2 seconds on slow, lossy connections",
-      "state": "In landing 25's whole test run, together with the Android phone fix. Corrected time (10:46 UTC, 8 December): the last runs end at about 12:20 to 12:30 UTC and main should move at about 12:40 UTC. The move is armed to happen by itself: when every test is green it runs the playable check, moves main and writes this page's landed line, and it stops on any red that is not already ruled. Measured: the longest freeze on a bad connection fell from up to 1.6 seconds to at most 0.27 seconds; on a good connection the server sends the same bytes as today.",
+      "state": "Held at the last step (12:34 UTC, 8 December): landing 25's whole test run found a network bandwidth check that counts 25 records as 'unpaired' with this fix. The reviewer had named that test as one that would probably need rewriting for the fix; it is ruling now whether the test or the fix is wrong. Nothing moved; main is unchanged. If it is the test: a small rewrite, a re-run, and the landing goes on. If it is the fix: it goes back to its builder and the Android fix lands without it.",
       "why": "Players on bad connections can feel this one, so it goes before the invisible savings.",
       "detail": ""
     },
@@ -5982,6 +5982,10 @@
     {
       "at": "2026-12-08T12:34:02Z",
       "what": "Now: Right now (12:34 UTC, 8 December): LANDING 25 IS NOT IN MAIN YET. Its whole test run found two more red tests on the main test server, and its armed move is waiting on them; nothing moved. (1) A network bandwidth check counts 25 records as 'unpaired' with the freeze fix: the reviewer predicted this test would need rewriting for the fix, and is ruling now whether it is the test or a real fault. (2) A memory check in the join code that neither fix touches: being re-run alone. Three other reds today were flakes or main's own and are ruled. Because landings 26 (your picked sounds) and 28 (the old-page fix) are stacked on landing 25, they wait too; so do the two releases. The fight batch's test run is being prepared. The account's meter is at 96 %: Claude work stops at about 13:00 UTC; what is armed goes on by itself once landing 25 is cleared, but that clearing needs Claude."
+    },
+    {
+      "at": "2026-12-08T12:34:08Z",
+      "what": "Updated item net-lossy-freeze-fix (on-its-way): Freezes of 0.3 to 2 seconds on slow, lossy connections"
     }
   ]
 }
