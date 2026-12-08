@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T13:23:14Z",
+  "updated": "2026-12-08T13:25:46Z",
   "now": {
     "at": "2026-12-08T13:23:14Z",
     "text": "Right now (13:23 UTC, 8 December): IN MAIN: landing 25 since 12:57 UTC (the lost-packet freeze fix and the Android phone fix). NOT ON THE LIVE GAME YET: its release is being built again and deploys by itself (the live game is still on landings 23 and 24). Landing 26 (your 22 picked sounds) is in its playable check again, now that the test servers have the sound files; landing 28 (the old-page fix) follows it; both move main by themselves if green. The fight batch (heights and physics, bots' controls ahead, units that wait for the server) starts its whole test run at 13:45 UTC or when those two are in; its results wait for my ruling. THE ACCOUNT'S METER IS AT 99 %: Claude work on this account stops now. What is armed goes on by itself; what stops writes its reason into its record; the Gemini builders and the sound job go on. Sound: FIVE pages wait for your picks (Justicar, Leviathan, shared sounds, Razor, Vindicator)."
@@ -231,6 +231,15 @@
       "title": "Landing 25: no more long freezes on a bad connection, and the game draws on Android phones again",
       "detail": "In main: on a slow or lossy connection the picture no longer freezes for up to a second and a half; the short pauses left come from the connection itself. On Android phones the game draws again: the phone's graphics chip now accepts every program the game uses. Nothing about how a fight plays changes. After the release, one check only your phone can give: open the game with ?gpumanifest=sweep once, then play training mode for five minutes.",
       "proof": "Whole suite and proofs: 20261208-101841-l25-nff-ab-7015, 20261208-095928-r2-build-prio-74c2, 20261208-095934-r2-probe-prio-5329, 20261208-095931-r2-main-prio-12aa, 20261208-102005-l25-xq1-7e4f, 20261208-102143-l25-xq2-8897, 20261208-102256-l25-xq3-6ea8, 20261208-122145-l25-statepack-alone-8757, 20261208-102358-l25-xq4-ce09, 20261208-122412-l25-netinputs-alone-88d3, 20261208-102409-l25-rq-rest-99e6, 20261208-111352-l25-fxflip-alone-74c8, 20261208-123315-l25-joinalloc-alone-80e1, 20261208-104018-l25-gwbrowser-alone3-930c, 20261208-122927-l25-gwbrowser-main-a79c, 20261208-104021-l25-gpu-a-43d2, 20261208-104024-l25-gpu-b-7f5b, 20261208-100614-l25-suite-479f, 20261208-124112-ob43-restate-925f, 20261208-124152-l25-t25-rider-694d; playable match 20261208-125001-playable-154b-41e1 passed."
+    },
+    {
+      "at": "2026-12-08T13:25:46Z",
+      "from": "154b26dc6",
+      "to": "ac071718f",
+      "commits": 7,
+      "title": "Landing 26: your 22 picked sounds are in the game",
+      "detail": "In main: you hear your 22 picked sounds in the game by default. Adding ?soundlook=original to the game's address brings the originals back. Some of them are also heard on other ships that share the same sound (the Herald's and the Justicar's engines and warp-out, the Engineer's probe chime, the Marksman's missile explosion, small asteroids, and the lock-on loop on every ship).",
+      "proof": "Whole suite and proofs: 20261208-115848-l26-core-quick-1a56, 20261208-115853-l26-quiet-a0d0, 20261208-115948-l26-fxflip-alone-70cb; playable match 20261208-131833-playable-ac07-1fe2 passed."
     }
   ],
   "items": [
@@ -2868,16 +2877,6 @@
       "title": "A page left open through an update gets stuck when you press Join",
       "state": "Landing 28 is put together and approved (12:18 UTC, 8 December): the old-page fix alone. Its 70 locked tests passed on your PC; the remaining runs are on the test servers. It moves main by itself right after landing 26 (your picked sounds) has moved, if everything is green. Then it still needs its release to the live game, where a real browser is taken through a real update. Until it is live: reload the page once after an update.",
       "why": "You keep pages open for hours and the game is updated several times a day. A player who presses Join after an update must land in the match on the new build without reading an error.",
-      "detail": ""
-    },
-    {
-      "id": "sound-picks-into-game",
-      "lane": "on-its-way",
-      "area": "sound",
-      "size": "medium",
-      "title": "Your 22 picked sounds: into the game",
-      "state": "Stopped at its last step at 13:05 UTC and being re-run (13:07 UTC, 8 December). Every test passed; the playable check failed for a reason outside the game: the test server does not have your 22 sound files (they live outside the code repository, on your PC), so the test page asked for them, got 'not found' 22 times and fell back to the original sounds, as designed. The checker counts any page error as a failure, rightly. The files are being copied to the test servers now; then the playable check runs again and must show no page error at all. Main is on landing 25 meanwhile.",
-      "why": "You picked them on 8 December; finished content goes into the one game build, switched on. Nothing you picked is rebuilt or swapped for another take.",
       "detail": ""
     },
     {
@@ -6035,6 +6034,10 @@
     {
       "at": "2026-12-08T13:23:14Z",
       "what": "Now: Right now (13:23 UTC, 8 December): IN MAIN: landing 25 since 12:57 UTC (the lost-packet freeze fix and the Android phone fix). NOT ON THE LIVE GAME YET: its release is being built again and deploys by itself (the live game is still on landings 23 and 24). Landing 26 (your 22 picked sounds) is in its playable check again, now that the test servers have the sound files; landing 28 (the old-page fix) follows it; both move main by themselves if green. The fight batch (heights and physics, bots' controls ahead, units that wait for the server) starts its whole test run at 13:45 UTC or when those two are in; its results wait for my ruling. THE ACCOUNT'S METER IS AT 99 %: Claude work on this account stops now. What is armed goes on by itself; what stops writes its reason into its record; the Gemini builders and the sound job go on. Sound: FIVE pages wait for your picks (Justicar, Leviathan, shared sounds, Razor, Vindicator)."
+    },
+    {
+      "at": "2026-12-08T13:25:46Z",
+      "what": "Landed 154b26dc6..ac071718f (7 commits): Landing 26: your 22 picked sounds are in the game [removed sound-picks-into-game]"
     }
   ]
 }
