@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T10:42:58Z",
+  "updated": "2026-12-08T10:44:10Z",
   "now": {
     "at": "2026-12-08T10:39:19Z",
     "text": "Right now (10:39 UTC, 8 December): LANDING 25's whole test run is half way (the lost-packet freeze fix and the Android phone fix; no red so far; ends at about 11:50 UTC, then main moves by itself when everything is green). Cleared by review for the next fight batch: the heights and physics rules, the bots' controls sent ahead, units that wait for the server. Building: rules batch 10 (second half), ten HUD and sound rows, timers left out of network updates, the fix for the one test red in main. Tests being written: your 22 picked sounds into the game, the page left open through an update, rules batch 10 (first half). Sound: three pages wait for your picks; the builder is on the next ships. Both test servers are full until about 12:45 UTC."
@@ -253,7 +253,7 @@
       "area": "netcode",
       "since": "2026-12-06",
       "title": "Teammate bots' inputs are not sent to the page",
-      "state": "Passed its second review (10:32 UTC, 8 December), on one condition: the builder's runs of the newly locked tests must be green (running now). Both join faults are fixed: a player who takes over a bot's ship mid-match sees his own ship exactly, and a page seated before the match starts is told nothing of its own ship. It goes into the next fight batch with the heights and physics rules and the units that wait for the server.",
+      "state": "Not cleared yet (10:44 UTC, 8 December). The lobby fault is fixed and its new test passes (9 of 9). But the test for a player taking over a bot's ship mid-match failed 2 of its 10 cases on the test server, on an earlier version of the fix that had passed the builder's own check: on one seed the joiner's ship is turned wrong for 70 pictures. The builder is finding out now whether the fix is incomplete or the two cases count something else.",
       "why": "Touching a teammate bot can mispredict for a moment; design choice for the owner once measured.",
       "detail": ""
     },
@@ -5870,6 +5870,10 @@
     {
       "at": "2026-12-08T10:42:58Z",
       "what": "Moved item net-escort-blow-outside-hidden-commander (building -> built): One test has been red in main since 5 December: escorts of a commander you cannot see"
+    },
+    {
+      "at": "2026-12-08T10:44:10Z",
+      "what": "Updated item fu-bot-inputs (building): Teammate bots' inputs are not sent to the page"
     }
   ]
 }
