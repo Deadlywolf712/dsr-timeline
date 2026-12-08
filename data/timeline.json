@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T09:52:10Z",
+  "updated": "2026-12-08T10:00:48Z",
   "now": {
     "at": "2026-12-08T09:41:39Z",
     "text": "Right now (09:41 UTC, 8 December): LANDINGS 23 AND 24 ARE ON THE LIVE GAME since 09:35 UTC; the live checks are still running. Next into main: the Android phone fix (passed review; its last two tests are being written). Ready for the next fight batch: the heights and physics rules. Being fixed after review: the bots' controls sent ahead (fix built), units that wait for the server (three fixes under way). In review: the lost-packet freeze fix. Tests being written: the next rules batch (22 fixes) and ten HUD and sound rows. Sound: the Justicar, Leviathan and shared-sounds pages are up for your picks; the builder is on the next ships. The test servers have about an hour of runs waiting: that is the slowest point right now."
@@ -2877,7 +2877,7 @@
       "area": "hosting",
       "size": "small",
       "title": "A page left open through an update gets stuck when you press Join",
-      "state": "Found by the release check (09:44 UTC, 8 December) and being designed now. A page that sat on the menu while the game was updated does not reload by itself: pressing Join fails to load the match, and the 'A game update is available' note never showed. Until it is fixed: reload the page once after an update.",
+      "state": "Designed (10:00 UTC, 8 December); its tests are being written now. What the design found: a page left open through an update never notices it. Pressing Join there either fails to load (you saw nothing but a Reload button), or, if the game was downloaded, quietly runs the old code. The fix: the menu notices an update when you come back to the tab, and pressing Join on an old page reloads once, straight into your match on the new build, with your room, seat and second player kept. Never a reload loop. Until it is in: reload the page once after an update.",
       "why": "You keep pages open for hours and the game is updated several times a day. A player who presses Join after an update must land in the match on the new build without reading an error.",
       "detail": ""
     }
@@ -5774,6 +5774,10 @@
     {
       "at": "2026-12-08T09:52:10Z",
       "what": "Moved item android-prop-program-refused (built -> on-its-way): The game no longer draws on your Android phone"
+    },
+    {
+      "at": "2026-12-08T10:00:48Z",
+      "what": "Updated item release-old-open-page-join (building): A page left open through an update gets stuck when you press Join"
     }
   ]
 }
