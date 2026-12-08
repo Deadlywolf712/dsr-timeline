@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T22:23:28Z",
+  "updated": "2026-12-08T22:25:24Z",
   "now": {
     "at": "2026-12-08T22:14:14Z",
     "text": "Fight batch 9 is LIVE and working (22:14 UTC, 8 December): the fresh-join check passed 80 of 80. The quick batch behind it (16 small look and lesson fixes, the looks switches) passed all its tests, is approved, and is moving into main now. Rules batch 10 is back with its builder for a memory-garbage fault. Input delay: your rule is set (the smallest delay per ping that keeps taken-back hits under 5 %); the table is being measured."
@@ -258,6 +258,15 @@
       "title": "Landing 27: rocks and drops at the original's heights, bots that move smoothly, and mines, drones and rocks that no longer vanish and pop back",
       "detail": "In main: ten heights and physics rules now match the original (rocks and crates start at their real heights, ore pops out in 3D, guns fire from the hull's real height, a ship born against a wall behaves as in the original); the bots' controls reach your game a little ahead, so bots no longer jitter on your screen; and mines, probes, drones and rocks stay until the server says they are gone, so they no longer vanish and pop back on a slow connection.",
       "proof": "Whole suite and proofs: 20261208-182637-l27-merged-quick-0508, 20261208-182643-l27-merged-quiet-373b; playable match 20261208-203211-playable-7144-5e49 passed."
+    },
+    {
+      "at": "2026-12-08T22:25:23Z",
+      "from": "7144262f4",
+      "to": "9703729b4",
+      "commits": 48,
+      "title": "Landing 29: small look and lesson fixes, and the original-sounds switch kept through Join",
+      "detail": "In main: the respawn menu shows every launch point's countdown whole; result pages, node explosions and the respawn menu sound as in the original; the Piloting lesson stays quiet through its crate lines; station lamps, Chain Lightning arcs and a home base's last blast behave as in the original and a stray glowing speck is gone; the ?soundlook=original and ?fxlook=original switches set on the menu now stay on through Join, Play and back. No fight changed. Your six picked ring looks come with the next looks batch. It goes live with the next release.",
+      "proof": "Whole suite and proofs: 20261208-203212-l29-xa-89dc, 20261208-203239-l29-xb-639f, 20261208-205544-l29-ryq-efa0, 20261208-205557-l29-quiet-7d59, 20261208-214457-l29b-quick-b69d, 20261208-214505-l29b-quiet-c2e7; playable match 20261208-221635-playable-9703-08f9 passed."
     }
   ],
   "items": [
@@ -2878,26 +2887,6 @@
       "detail": ""
     },
     {
-      "id": "hosting-go-gateway-firefox-close",
-      "lane": "building",
-      "area": "hosting",
-      "size": "small",
-      "title": "The fallback gateway and Firefox: the close code is lost (a test red in main)",
-      "state": "Cause found (15:45 UTC, 8 December): a fault in the fallback gateway's network library; the live game runs the Rust gateway, which is clean on Chrome and Firefox. Decision: the test records this known fault of the fallback (tests only), so it no longer stops landings; patching the library is a later follow-up, only needed if the fallback is ever used for long.",
-      "why": "A test that stays red hides the next real failure, and the Go gateway is the fallback if the Rust one ever has to be switched off.",
-      "detail": ""
-    },
-    {
-      "id": "sound-original-switch-lost-at-join",
-      "lane": "built",
-      "area": "sound",
-      "size": "small",
-      "title": "The switch that brings the original sounds back is lost when you press Join",
-      "state": "PASSED ITS REVIEW (17:45 UTC, 8 December) with nothing to fix: the original-sounds switch, the effects-look switch and the art-group switch now carry on every road out of the menu, the ship gallery included. It goes in with the small batch right after fight batch 9.",
-      "why": "You were told this switch lets you compare your picks with the originals in the game; it has to work the way you would use it.",
-      "detail": ""
-    },
-    {
       "id": "sound-pages-republish-after-account-change",
       "lane": "built",
       "area": "sound",
@@ -2968,16 +2957,6 @@
       "detail": ""
     },
     {
-      "id": "page-rows-p2",
-      "lane": "building",
-      "area": "rules",
-      "size": "medium",
-      "title": "Eight small effect and lesson fixes (second page group)",
-      "state": "Tests written and the build started (18:25 UTC, 8 December): Chain Lightning's arcs follow raised targets and keep their last sixtieth of a second; station lamps behave as in the original; a home base's final blast goes off above the base; the flashing stand-in box over the Escape Run warp core goes away; the Piloting lesson's waiting line is green; one stale glowing speck on the medium outpost is repainted.",
-      "why": "Rule differences in where and when effects appear; no effect's look changes.",
-      "detail": ""
-    },
-    {
       "id": "fx-owner-picks-one-ledger",
       "lane": "waiting-on-owner",
       "area": "effects",
@@ -2995,16 +2974,6 @@
       "title": "Herald sound page (17 sounds, ten takes each)",
       "state": "Online and waiting for your picks (20:12 UTC, 8 December): 17 Herald sounds, ten takes each, from conservative to really different, each beside its original. Four sounds you already picked are left off and named at the top. The sound builder has moved on to the Juggernaut (22 sounds).",
       "why": "Remastered sounds from the originals, ship by ship; your ear picks.",
-      "detail": ""
-    },
-    {
-      "id": "quick-batch-29",
-      "lane": "on-its-way",
-      "area": "interface",
-      "size": "medium",
-      "title": "Next quick batch: small look and lesson fixes, your ring looks, steadier netcode",
-      "state": "Being put together since 20:16 UTC, 8 December, to land right behind fight batch 9: two batches of small look and lesson fixes (16 in all), your six picked ring looks, the original-sounds and looks switches surviving Join, steadier netcode timers and escorts. Every piece has passed its review.",
-      "why": "Finished, reviewed work goes into main in one batch with one test run.",
       "detail": ""
     },
     {
@@ -6510,6 +6479,10 @@
     {
       "at": "2026-12-08T22:23:28Z",
       "what": "Moved item fx-owner-picks-one-ledger (building -> waiting-on-owner): Every effect pick you ever made, on the one Effects Ledger"
+    },
+    {
+      "at": "2026-12-08T22:25:24Z",
+      "what": "Landed 7144262f4..9703729b4 (48 commits): Landing 29: small look and lesson fixes, and the original-sounds switch kept through Join [removed quick-batch-29, page-rows-p2, sound-original-switch-lost-at-join, hosting-go-gateway-firefox-close]"
     }
   ]
 }
