@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T14:49:18Z",
+  "updated": "2026-12-08T14:49:22Z",
   "now": {
     "at": "2026-12-08T14:37:57Z",
     "text": "Landing 27 (fight batch 9): whole suite running, last part starts about 16:50 UTC. Release 28 is building. Reviews running: rules batch 10, network timers, escort fix, gamepad-join fix; design ruling for the early-match hitch. Sound builder: ten takes per sound, focus on variety and creativity."
@@ -2884,7 +2884,7 @@
       "area": "netcode",
       "size": "small",
       "title": "One test has been red in main since 5 December: escorts of a commander you cannot see",
-      "state": "Built (10:42 UTC, 8 December): the cause was found and fixed. When the page could not see an escort's commander, it threw away the commander's guard range after one update and guessed from there. The test that was red since 5 December now passes, with all 17 cases of its file green on the builder's run. It changes only what the page guesses, not the server. Waiting for its review; it lands with the next fight batch, because that landing re-makes the reference files this change touches.",
+      "state": "Built; its review is running (started 14:31 UTC, 8 December).",
       "why": "A test that is allowed to stay red hides the next real failure, and the case is a real prediction difference a player can meet.",
       "detail": ""
     },
@@ -6125,6 +6125,10 @@
     {
       "at": "2026-12-08T14:49:18Z",
       "what": "Moved item sound-original-switch-lost-at-join (building -> built): The switch that brings the original sounds back is lost when you press Join"
+    },
+    {
+      "at": "2026-12-08T14:49:22Z",
+      "what": "Updated item net-escort-blow-outside-hidden-commander (built): One test has been red in main since 5 December: escorts of a commander you cannot see"
     }
   ]
 }
