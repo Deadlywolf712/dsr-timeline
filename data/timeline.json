@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T10:25:53Z",
+  "updated": "2026-12-08T10:32:41Z",
   "now": {
     "at": "2026-12-08T10:13:30Z",
     "text": "Right now (10:13 UTC, 8 December): LANDING 25's whole test run is running since 10:08 UTC (the lost-packet freeze fix and the Android phone fix; both passed review). It takes about an hour beside the live game; then the playable check, main, and the release. Landings 23 and 24 are on the live game since 09:35 UTC. Being fixed: a page left open through an update gets stuck at Join (reload it once); the bots' controls sent ahead (one small fault); units that wait for the server (fixes in review). Building: the next rules batch, second half. Started: your 22 picked sounds into the game. Moved back until landing 25 is in: the trial of pausing the live game during test runs."
@@ -253,7 +253,7 @@
       "area": "netcode",
       "since": "2026-12-06",
       "title": "Teammate bots' inputs are not sent to the page",
-      "state": "Fix built (09:41 UTC, 8 December): the one fault the review found (a player who joins mid-match saw his own ship turn wrong for a moment) is fixed; on the builder's check the joiner's ship is now exact on 57 of 57 and 58 of 58 pictures. Its locked tests are being written, then the same reviewer reads the fix. Prediction verdict from 08:55 UTC stays: good.",
+      "state": "Passed its second review (10:32 UTC, 8 December), on one condition: the builder's runs of the newly locked tests must be green (running now). Both join faults are fixed: a player who takes over a bot's ship mid-match sees his own ship exactly, and a page seated before the match starts is told nothing of its own ship. It goes into the next fight batch with the heights and physics rules and the units that wait for the server.",
       "why": "Touching a teammate bot can mispredict for a moment; design choice for the owner once measured.",
       "detail": ""
     },
@@ -5858,6 +5858,10 @@
     {
       "at": "2026-12-08T10:25:53Z",
       "what": "Updated item rules-batch-10-and-page-rows (building): Bigger rules batches: about 20 fight rules next, and the small HUD and sound rows as quick landings"
+    },
+    {
+      "at": "2026-12-08T10:32:41Z",
+      "what": "Updated item fu-bot-inputs (building): Teammate bots' inputs are not sent to the page"
     }
   ]
 }
