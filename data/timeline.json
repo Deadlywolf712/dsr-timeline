@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T06:46:07Z",
+  "updated": "2026-12-08T06:46:09Z",
   "now": {
     "at": "2026-12-08T06:22:11Z",
     "text": "Right now (06:22 UTC, 8 December): landing 23 (rules batch 8, four bot fixes, the smaller network update) has its final content; its proof run is past half and one short cross-check is starting; then it moves to main and goes live, with your four taste choices right behind as a quick landing. Building: heights and physics rules (both halves), units that wait for the server, bots' controls sent ahead (verdict about 09:00 UTC), the Android phone fix (a phone page first), the six effect looks. Sound: the Warden's set is built, the Justicar's is under way."
@@ -493,12 +493,12 @@
     },
     {
       "id": "decide-deploy-live-game",
-      "lane": "built",
+      "lane": "building",
       "area": "hosting",
       "since": "2026-12-05",
       "size": "small",
       "title": "Put the new main builds on the live game",
-      "state": "LANDING 22 IS ON THE LIVE GAME since 02:02 UTC, 8 December (release 20261208-013022-ba51d2c6, main ba51d2c61, on the Rust gateway; Go stays installed as the fallback). It brings the five page fixes, the Conquest Fame bars counting up with their sounds, the Rust gateway tuned past Go, and landings 20 and 21. Checked on the live game: the smoke was clean (79 of 79); a whole match was watched from its first second to its end (a strategic end on tickets, 600 to 479, at 14:13 on the match clock) and Chrome played it with no error; a Firefox session to the Rust gateway was ready in 98 ms; the gateway logged its one buffer line (8 MB each way), with 0 restarts and no bad lines. The match check's one red row was its own server read timing out over ssh, not the game.",
+      "state": "Landing 23 is in main (06:42 UTC, 8 December) and passed its playable check. It goes to the live game together with landing 24 (your four taste choices), whose short proof is running: one release and one page reload instead of two, expected about 07:25 UTC. Until then the live game is still landing 22.",
       "why": "Your standing go of 7 December: anything finalized goes to the live game without asking.",
       "detail": "Follow-ups: the server tool should print the gateway's buffer line itself; watch whether ssh to the live box is slow at match starts. Report: claude-merge/release-landing-22-1208-opus.md; deploy log entry 63 on branch deploy-log-1208."
     },
@@ -5579,6 +5579,10 @@
     {
       "at": "2026-12-08T06:46:07Z",
       "what": "Moved item net-shrink-update-physics-columns (on-its-way -> building): Shrink the network update: stop sending physics bookkeeping the page does not need"
+    },
+    {
+      "at": "2026-12-08T06:46:09Z",
+      "what": "Moved item decide-deploy-live-game (built -> building): Put the new main builds on the live game"
     }
   ]
 }
