@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T20:37:06Z",
+  "updated": "2026-12-08T20:55:13Z",
   "now": {
     "at": "2026-12-08T20:30:51Z",
     "text": "Fight batch 9 is approved and in its last check (a played test match); then it is in main and goes live. Next behind it: a quick batch with 16 small look and lesson fixes and your six ring looks. In review: both halves of rules batch 11, the gamepad-join fix. Being measured: input delay at 250 ms and up (target 2 to 4 small corrections a minute) and the right lead for bots."
@@ -249,6 +249,15 @@
       "title": "Landing 28: a page left open through an update now reloads once into your match",
       "detail": "In main: a game page left open while a new version went live no longer fails or runs old code when you press Play or Join: it reloads once, by itself, straight into your match (same settings). A page on the menu also tells you, when you come back to it, that an update is available. A match that is already running is never reloaded.",
       "proof": "Whole suite and proofs: 20261208-121456-l28-core-quick-x-e5ab, 20261208-121501-l28-quiet-x-526f, 20261208-121503-l28-ryzen-fc93, 20261208-121508-l28-fxflip-alone-0143; playable match 20261208-132709-playable-7982-b5f9 passed."
+    },
+    {
+      "at": "2026-12-08T20:55:12Z",
+      "from": "798291c9d",
+      "to": "7144262f4",
+      "commits": 133,
+      "title": "Landing 27: rocks and drops at the original's heights, bots that move smoothly, and mines, drones and rocks that no longer vanish and pop back",
+      "detail": "In main: ten heights and physics rules now match the original (rocks and crates start at their real heights, ore pops out in 3D, guns fire from the hull's real height, a ship born against a wall behaves as in the original); the bots' controls reach your game a little ahead, so bots no longer jitter on your screen; and mines, probes, drones and rocks stay until the server says they are gone, so they no longer vanish and pop back on a slow connection.",
+      "proof": "Whole suite and proofs: 20261208-182637-l27-merged-quick-0508, 20261208-182643-l27-merged-quiet-373b; playable match 20261208-203211-playable-7144-5e49 passed."
     }
   ],
   "items": [
@@ -273,16 +282,6 @@
       "why": "Frees server time during a whole suite. For landing checks the PC must first give the same result as the server on every file.",
       "detail": "Runs quick chunks at below-normal priority with no visible windows while keeping landing proofs, playable checks, and page measurements on the test server.",
       "size": "small"
-    },
-    {
-      "id": "fu-bot-inputs",
-      "lane": "on-its-way",
-      "area": "netcode",
-      "since": "2026-12-06",
-      "title": "Teammate bots' inputs are not sent to the page",
-      "state": "In the fight batch, with every review condition met (13:36 UTC, 8 December). The last test the reviewer asked for is in and passes: a player on a real gamepad taking over a bot's ship mid-match is exact on all 137 pictures of the first second, at both lead settings. The batch's whole test run is under way; main moves after I have ruled its results.",
-      "why": "Touching a teammate bot can mispredict for a moment; design choice for the owner once measured.",
-      "detail": ""
     },
     {
       "id": "trace-36-scenes",
@@ -1617,16 +1616,6 @@
       "detail": ""
     },
     {
-      "id": "net-predicted-last-armor-point",
-      "lane": "follow-up",
-      "area": "netcode",
-      "since": "2026-12-04",
-      "title": "Online predicted hit should not show 0 armor before server confirmation [NET-28]",
-      "state": "Traced (deaths already wait for the server; armor bar display has no plan).",
-      "why": "Prevents the armor bar from flashing 0 for a moment on an unconfirmed predicted hit.",
-      "detail": ""
-    },
-    {
       "id": "net-probe-wave-timer-cost",
       "lane": "follow-up",
       "area": "netcode",
@@ -2846,16 +2835,6 @@
       "title": "A page where you review every open rule difference",
       "state": "Published (03:52 UTC, 8 December): the page now shows my plan for all 145 open rows, each traced by two readers where it says verified (129 of them). 95 will be fixed, 43 are left as ours because nobody can meet or see them or you decided them, 7 are still being read. None needs your call; tap a row only if you disagree.",
       "why": "You decide which differences matter; the page saves your answers so nothing needs typing.",
-      "detail": ""
-    },
-    {
-      "id": "rules-batch-9-heights-physics",
-      "lane": "on-its-way",
-      "area": "rules",
-      "size": "large",
-      "title": "Next rules batch: heights and physics close to the original",
-      "state": "Both reviewers' verdicts are in (19:05 UTC, 8 December): no fault that blocks it. Ships, barriers, walls and mines all still collide as they should, and bots still break generators. It is being assembled now. Two small faults go in with it and are being fixed right behind it: Bulldog and Justicar bots give up on a generator too early, and one pellet in a hundred shows its hit flash without its sound on a lossy line. It lands once its last checks and the network measurement are in.",
-      "why": "Your word: height adjustment and physics close to 1:1.",
       "detail": ""
     },
     {
@@ -6473,6 +6452,10 @@
     {
       "at": "2026-12-08T20:37:06Z",
       "what": "Added item pad-join-fix (built): Gamepad players' first moves were dropped right after joining"
+    },
+    {
+      "at": "2026-12-08T20:55:13Z",
+      "what": "Landed 798291c9d..7144262f4 (133 commits): Landing 27: rocks and drops at the original's heights, bots that move smoothly, and mines, drones and rocks that no longer vanish and pop back [removed fu-bot-inputs, rules-batch-9-heights-physics, net-predicted-last-armor-point]"
     }
   ]
 }
