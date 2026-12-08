@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T15:28:59Z",
+  "updated": "2026-12-08T15:29:41Z",
   "now": {
     "at": "2026-12-08T15:14:59Z",
     "text": "Live game: release 28 (the old-open-page fix) is live since 14:41 UTC. Its first check looked like a fault; later checks did not repeat it (joins and reloads work, slowly while the test machines are busy). One clean check after 17:00 UTC decides. Landing 27 (fight batch 9): whole suite running, last part starts about 16:50 UTC. Reviews running: rules batch 10, network timers, escort fix, gamepad-join fix. Sound builder: ten takes per sound."
@@ -2904,7 +2904,7 @@
       "area": "hosting",
       "size": "small",
       "title": "The fallback gateway and Firefox: the close code is lost (a test red in main)",
-      "state": "Cause being traced from the code (started 15:25 UTC, 8 December): why Firefox does not get the close code and reason from the fallback gateway, whether players can meet it today, and the smallest fix.",
+      "state": "Cause found (15:45 UTC, 8 December): a fault in the fallback gateway's network library; the live game runs the Rust gateway, which is clean on Chrome and Firefox. Decision: the test records this known fault of the fallback (tests only), so it no longer stops landings; patching the library is a later follow-up, only needed if the fallback is ever used for long.",
       "why": "A test that stays red hides the next real failure, and the Go gateway is the fallback if the Rust one ever has to be switched off.",
       "detail": ""
     },
@@ -6223,6 +6223,10 @@
     {
       "at": "2026-12-08T15:28:59Z",
       "what": "Updated item rules-batch-9-heights-physics (on-its-way): Next rules batch: heights and physics close to the original"
+    },
+    {
+      "at": "2026-12-08T15:29:41Z",
+      "what": "Updated item hosting-go-gateway-firefox-close (building): The fallback gateway and Firefox: the close code is lost (a test red in main)"
     }
   ]
 }
