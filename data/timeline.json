@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T02:22:47Z",
+  "updated": "2026-12-08T02:35:55Z",
   "now": {
     "at": "2026-12-08T02:22:47Z",
     "text": "At 2026-12-08 02:22 UTC. In main and on the live game: landing 22 (five visible page fixes, Fame bars counting up, Rust gateway tuning); its last live check is running. Being built: ten variations for each of five sounds from the originals with all of your sound tools; your Overdrive and repair-ring looks (four other picked looks are built); your scoreboard and Freeplay choices. Waiting on queued test runs: the fight batch (rules, bot fixes, network shrink, push fix). Being checked: the last package of traced rule differences."
@@ -489,9 +489,9 @@
       "since": "2026-12-05",
       "size": "small",
       "title": "Put the new main builds on the live game",
-      "state": "LANDING 22 IS ON THE LIVE GAME since about 02:02 UTC, 8 December (release 20261208-013022, on the Rust gateway): five visible page fixes, the Conquest Fame bars counting up with their sounds, and the Rust gateway tuned to join as fast as Go and recover faster after a freeze. Its live checks (smoke, Chrome and Firefox joins, a whole match) are still running.",
-      "why": "Finished work goes live without waiting, by your standing go.",
-      "detail": "Check backend and deploy hardening items before turning the live game back on."
+      "state": "LANDING 22 IS ON THE LIVE GAME since 02:02 UTC, 8 December (release 20261208-013022-ba51d2c6, main ba51d2c61, on the Rust gateway; Go stays installed as the fallback). It brings the five page fixes, the Conquest Fame bars counting up with their sounds, the Rust gateway tuned past Go, and landings 20 and 21. Checked on the live game: the smoke was clean (79 of 79); a whole match was watched from its first second to its end (a strategic end on tickets, 600 to 479, at 14:13 on the match clock) and Chrome played it with no error; a Firefox session to the Rust gateway was ready in 98 ms; the gateway logged its one buffer line (8 MB each way), with 0 restarts and no bad lines. The match check's one red row was its own server read timing out over ssh, not the game.",
+      "why": "Your standing go of 7 December: anything finalized goes to the live game without asking.",
+      "detail": "Follow-ups: the server tool should print the gateway's buffer line itself; watch whether ssh to the live box is slow at match starts. Report: claude-merge/release-landing-22-1208-opus.md; deploy log entry 63 on branch deploy-log-1208."
     },
     {
       "id": "fx-regen-structure-families",
@@ -5364,6 +5364,10 @@
     {
       "at": "2026-12-08T02:22:47Z",
       "what": "Now: At 2026-12-08 02:22 UTC. In main and on the live game: landing 22 (five visible page fixes, Fame bars counting up, Rust gateway tuning); its last live check is running. Being built: ten variations for each of five sounds from the originals with all of your sound tools; your Overdrive and repair-ring looks (four other picked looks are built); your scoreboard and Freeplay choices. Waiting on queued test runs: the fight batch (rules, bot fixes, network shrink, push fix). Being checked: the last package of traced rule differences."
+    },
+    {
+      "at": "2026-12-08T02:35:55Z",
+      "what": "Updated item decide-deploy-live-game (built): Put the new main builds on the live game"
     }
   ]
 }
