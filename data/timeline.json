@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T21:53:41Z",
+  "updated": "2026-12-08T22:11:31Z",
   "now": {
     "at": "2026-12-08T21:37:09Z",
     "text": "Fight batch 9 is in main (20:55 UTC) and is being deployed to the live game now; its rehearsal passed. The quick batch behind it finished its tests with two red tests that are being traced before it may land. Rules batch 10 is back with its builder for two real faults its testing found. Rules batch 11: both halves passed their code review and wait for server runs. Being measured: input delay at high ping and what the bots' lead costs the bots."
@@ -2963,7 +2963,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Input delay at high ping: does it remove the distracting corrections?",
-      "state": "Measured (19:54 UTC, 8 December; 90 one-minute fights): with fight batch 9 the big jumps are gone at every ping up to 300 ms. Input delay then removes most of the small slides of bots: at 200 ms from 17 a minute to 2 with 4 frames. Next: the per-player setting is built so you can try it, then your one decision (on by default above about 130 ms, or off).",
+      "state": "Your rule is set (22:11 UTC, 8 December): for each ping, the smallest delay that keeps your taken-back hits under 5 %, above 6 frames where needed. So far: none needed up to 150 ms, 4 frames at 200 ms, 8 at 250 ms; 300 ms is being measured. When the table is complete the setting is built with it, and this is done.",
       "why": "Decide the rule and its cap from numbers, then you try how it feels.",
       "detail": ""
     },
@@ -6494,6 +6494,10 @@
     {
       "at": "2026-12-08T21:53:41Z",
       "what": "Updated item net-hits-taken-back-high-ping (building): Your own hits taken back at high ping: get it to 0 to 4 %"
+    },
+    {
+      "at": "2026-12-08T22:11:31Z",
+      "what": "Updated item net-input-delay-above-ping (building): Input delay at high ping: does it remove the distracting corrections?"
     }
   ]
 }
