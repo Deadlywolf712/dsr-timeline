@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T10:12:34Z",
+  "updated": "2026-12-08T10:13:27Z",
   "now": {
     "at": "2026-12-08T10:03:36Z",
     "text": "Right now (10:03 UTC, 8 December): LANDING 25 is being put together: the lost-packet freeze fix and the Android phone fix, one whole test run for both. Landings 23 and 24 are on the live game since 09:35 UTC; their last two live checks wait for a measurement on the test server, which ends at about 10:20 UTC. Found by the release check and being fixed: a page left open through an update gets stuck at Join (reload it once). Bots' controls sent ahead: review found one more small fault, the fix is being built. Units that wait for the server: three fixes under way. Tests being written: the next rules batch (22 fixes), ten HUD and sound rows, the old-page fix. Sound: three pages wait for your picks; the builder is on the next ships."
@@ -502,12 +502,12 @@
     },
     {
       "id": "decide-deploy-live-game",
-      "lane": "building",
+      "lane": "built",
       "area": "hosting",
       "since": "2026-12-05",
       "size": "small",
       "title": "Put the new main builds on the live game",
-      "state": "LANDINGS 23 AND 24 ARE ON THE LIVE GAME since 09:35 UTC, 8 December. One thing found by the checks: a page that was already open on the old build's menu does not reload by itself, and pressing Join there fails to load the match (reload the page once and it works; the fix has its own line). The Freeplay check and a live match with bots are running now.",
+      "state": "LANDINGS 23 AND 24 ARE ON THE LIVE GAME since 09:35 UTC, 8 December; the smoke test on the live build passed. One fault found (a page left open through the update gets stuck at Join; its fix has its own line). Not run, by my decision: the Freeplay check and the live match with bots, because landing 25's whole test run started on the test server and a player on the live game would disturb it. Both checks run with landing 25's release, about one and a half hours later.",
       "why": "Your standing go of 7 December: anything finalized goes to the live game without asking.",
       "detail": "Follow-ups: the server tool should print the gateway's buffer line itself; watch whether ssh to the live box is slow at match starts. Report: claude-merge/release-landing-22-1208-opus.md; deploy log entry 63 on branch deploy-log-1208."
     },
@@ -5818,6 +5818,10 @@
     {
       "at": "2026-12-08T10:12:34Z",
       "what": "Added item net-escort-blow-outside-hidden-commander (to-do): One test has been red in main since 5 December: escorts of a commander you cannot see"
+    },
+    {
+      "at": "2026-12-08T10:13:27Z",
+      "what": "Moved item decide-deploy-live-game (building -> built): Put the new main builds on the live game"
     }
   ]
 }
