@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T10:13:30Z",
+  "updated": "2026-12-08T10:14:35Z",
   "now": {
     "at": "2026-12-08T10:13:30Z",
     "text": "Right now (10:13 UTC, 8 December): LANDING 25's whole test run is running since 10:08 UTC (the lost-packet freeze fix and the Android phone fix; both passed review). It takes about an hour beside the live game; then the playable check, main, and the release. Landings 23 and 24 are on the live game since 09:35 UTC. Being fixed: a page left open through an update gets stuck at Join (reload it once); the bots' controls sent ahead (one small fault); units that wait for the server (fixes in review). Building: the next rules batch, second half. Started: your 22 picked sounds into the game. Moved back until landing 25 is in: the trial of pausing the live game during test runs."
@@ -507,9 +507,9 @@
       "since": "2026-12-05",
       "size": "small",
       "title": "Put the new main builds on the live game",
-      "state": "LANDINGS 23 AND 24 ARE ON THE LIVE GAME since 09:35 UTC, 8 December; the smoke test on the live build passed. One fault found (a page left open through the update gets stuck at Join; its fix has its own line). Not run, by my decision: the Freeplay check and the live match with bots, because landing 25's whole test run started on the test server and a player on the live game would disturb it. Both checks run with landing 25's release, about one and a half hours later.",
+      "state": "LANDINGS 23 AND 24 ARE ON THE LIVE GAME since 09:35 UTC, 8 December (release 20261208-083848-ca6159a8, main ca6159a88, on the Rust gateway): rules batch 8, the push lever, bots build A, the smaller network update, and your four taste choices. Checked: the live smoke was clean (79 of 79) and the gateway is healthy (0 restarts). One thing to fix: a page left open from before the update got stuck when it pressed Join (it shows a 'could not finish loading, Reload' panel instead of reloading by itself); the small fix is on its way. The Freeplay look and a whole live match were held back so as not to disturb landing 25's tests; they run with the next release.",
       "why": "Your standing go of 7 December: anything finalized goes to the live game without asking.",
-      "detail": "Follow-ups: the server tool should print the gateway's buffer line itself; watch whether ssh to the live box is slow at match starts. Report: claude-merge/release-landing-22-1208-opus.md; deploy log entry 63 on branch deploy-log-1208."
+      "detail": "Follow-ups: an open old page reloads by itself at Join (client fix); the menu's 'game update available' notice needs the release id stamped into the page; the gateway's buffer line in the server tool. Report: claude-merge/release-landing-23-24-1208-opus.md."
     },
     {
       "id": "fx-regen-structure-families",
@@ -5830,6 +5830,10 @@
     {
       "at": "2026-12-08T10:13:30Z",
       "what": "Now: Right now (10:13 UTC, 8 December): LANDING 25's whole test run is running since 10:08 UTC (the lost-packet freeze fix and the Android phone fix; both passed review). It takes about an hour beside the live game; then the playable check, main, and the release. Landings 23 and 24 are on the live game since 09:35 UTC. Being fixed: a page left open through an update gets stuck at Join (reload it once); the bots' controls sent ahead (one small fault); units that wait for the server (fixes in review). Building: the next rules batch, second half. Started: your 22 picked sounds into the game. Moved back until landing 25 is in: the trial of pausing the live game during test runs."
+    },
+    {
+      "at": "2026-12-08T10:14:35Z",
+      "what": "Updated item decide-deploy-live-game (built): Put the new main builds on the live game"
     }
   ]
 }
