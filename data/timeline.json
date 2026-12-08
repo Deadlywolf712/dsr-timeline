@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T10:03:36Z",
+  "updated": "2026-12-08T10:05:25Z",
   "now": {
     "at": "2026-12-08T10:03:36Z",
     "text": "Right now (10:03 UTC, 8 December): LANDING 25 is being put together: the lost-packet freeze fix and the Android phone fix, one whole test run for both. Landings 23 and 24 are on the live game since 09:35 UTC; their last two live checks wait for a measurement on the test server, which ends at about 10:20 UTC. Found by the release check and being fixed: a page left open through an update gets stuck at Join (reload it once). Bots' controls sent ahead: review found one more small fault, the fix is being built. Units that wait for the server: three fixes under way. Tests being written: the next rules batch (22 fixes), ten HUD and sound rows, the old-page fix. Sound: three pages wait for your picks; the builder is on the next ships."
@@ -2879,6 +2879,16 @@
       "title": "A page left open through an update gets stuck when you press Join",
       "state": "Designed (10:00 UTC, 8 December); its tests are being written now. What the design found: a page left open through an update never notices it. Pressing Join there either fails to load (you saw nothing but a Reload button), or, if the game was downloaded, quietly runs the old code. The fix: the menu notices an update when you come back to the tab, and pressing Join on an old page reloads once, straight into your match on the new build, with your room, seat and second player kept. Never a reload loop. Until it is in: reload the page once after an update.",
       "why": "You keep pages open for hours and the game is updated several times a day. A player who presses Join after an update must land in the match on the new build without reading an error.",
+      "detail": ""
+    },
+    {
+      "id": "sound-picks-into-game",
+      "lane": "building",
+      "area": "sound",
+      "size": "medium",
+      "title": "Your 22 picked sounds: into the game",
+      "state": "Started (10:05 UTC, 8 December). First step, running now: a check of how a replacement sound gets into the game (where the files live, how the game finds them, the switch back to the original, clean loops), so the 18 Warden sounds, the three first-page sounds and the warp-out play in the game exactly as you picked them. Then tests, the build, one review, a quick landing.",
+      "why": "You picked them on 8 December; finished content goes into the one game build, switched on. Nothing you picked is rebuilt or swapped for another take.",
       "detail": ""
     }
   ],
@@ -5782,6 +5792,10 @@
     {
       "at": "2026-12-08T10:03:36Z",
       "what": "Now: Right now (10:03 UTC, 8 December): LANDING 25 is being put together: the lost-packet freeze fix and the Android phone fix, one whole test run for both. Landings 23 and 24 are on the live game since 09:35 UTC; their last two live checks wait for a measurement on the test server, which ends at about 10:20 UTC. Found by the release check and being fixed: a page left open through an update gets stuck at Join (reload it once). Bots' controls sent ahead: review found one more small fault, the fix is being built. Units that wait for the server: three fixes under way. Tests being written: the next rules batch (22 fixes), ten HUD and sound rows, the old-page fix. Sound: three pages wait for your picks; the builder is on the next ships."
+    },
+    {
+      "at": "2026-12-08T10:05:25Z",
+      "what": "Added item sound-picks-into-game (building): Your 22 picked sounds: into the game"
     }
   ]
 }
