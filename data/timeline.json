@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T15:29:41Z",
+  "updated": "2026-12-08T15:34:52Z",
   "now": {
     "at": "2026-12-08T15:14:59Z",
     "text": "Live game: release 28 (the old-open-page fix) is live since 14:41 UTC. Its first check looked like a fault; later checks did not repeat it (joins and reloads work, slowly while the test machines are busy). One clean check after 17:00 UTC decides. Landing 27 (fight batch 9): whole suite running, last part starts about 16:50 UTC. Reviews running: rules batch 10, network timers, escort fix, gamepad-join fix. Sound builder: ten takes per sound."
@@ -2890,11 +2890,11 @@
     },
     {
       "id": "net-pad-profile-late-on-join",
-      "lane": "built",
+      "lane": "building",
       "area": "netcode",
       "size": "small",
       "title": "A gamepad player who joins on a jittery connection is turned wrong for a moment",
-      "state": "Built (gamepad announced at Welcome); its review is running",
+      "state": "Its review found one real gap (15:50 UTC, 8 December): the fix worked in the test but not in the order a real page joins, so a gamepad player would still be turned the wrong way for a moment on a jittery link. A second round is being built with a test that follows the real page's order.",
       "why": "Gamepad players are a real part of the audience, and split-screen's second player is always on one.",
       "detail": ""
     },
@@ -6227,6 +6227,10 @@
     {
       "at": "2026-12-08T15:29:41Z",
       "what": "Updated item hosting-go-gateway-firefox-close (building): The fallback gateway and Firefox: the close code is lost (a test red in main)"
+    },
+    {
+      "at": "2026-12-08T15:34:52Z",
+      "what": "Moved item net-pad-profile-late-on-join (built -> building): A gamepad player who joins on a jittery connection is turned wrong for a moment"
     }
   ]
 }
