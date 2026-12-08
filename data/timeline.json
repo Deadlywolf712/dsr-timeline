@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T12:55:17Z",
+  "updated": "2026-12-08T12:57:15Z",
   "now": {
     "at": "2026-12-08T12:38:18Z",
     "text": "Right now (12:38 UTC, 8 December): LANDING 25 IS NOT IN MAIN YET, and the reason is now known and small. The reviewer ruled that the red bandwidth check is the TEST's fault, not the freeze fix's: the test did not know about the fix's second way of cutting an update. A test writer is rewriting that one helper now. I approved in advance, on exact conditions, that landing 25, then landing 26 (your 22 picked sounds), then landing 28 (the old-page fix) move by themselves once that rewrite is in and green, and the release follows. The next fight batch is re-recorded (heights and physics, bots' controls ahead, units that wait for the server) and its whole test run starts after that. The account's meter is at about 97 %: Claude work stops within minutes; what is armed goes on without it, and anything that stops will say why in its record."
@@ -222,6 +222,15 @@
       "title": "Landing 24: your four taste choices are in",
       "detail": "In main: the scoreboard's Nemesis / Dominator mark is the small icon alone, without pushing the level and name aside; a visiting capital-ship crew sees only its own crew block on the score screen; Freeplay's minimap draws your home as the original's blue double-line home hex; Freeplay opens with the base-upgrade chime once, at your home, as the first picture appears. With it, a test-only fix for a measuring flake.",
       "proof": "Whole suite and proofs: 20261208-064404-l24-qa-3015, 20261208-064453-l24-qb-332c, 20261208-065539-l24-quiet-a-27ca, 20261208-071204-l24-quiet-b-x-7a97, 20261208-065509-l24-allocusers-x-7561, 20261208-070700-l24-kb-alone-c28b, 20261208-073027-l24-simworker-alone-584c, 20261208-075733-l24-xeonslow-rerun-d317; playable match 20261208-081011-playable-ca61-3290 passed."
+    },
+    {
+      "at": "2026-12-08T12:57:15Z",
+      "from": "ca6159a88",
+      "to": "154b26dc6",
+      "commits": 24,
+      "title": "Landing 25: no more long freezes on a bad connection, and the game draws on Android phones again",
+      "detail": "In main: on a slow or lossy connection the picture no longer freezes for up to a second and a half; the short pauses left come from the connection itself. On Android phones the game draws again: the phone's graphics chip now accepts every program the game uses. Nothing about how a fight plays changes. After the release, one check only your phone can give: open the game with ?gpumanifest=sweep once, then play training mode for five minutes.",
+      "proof": "Whole suite and proofs: 20261208-101841-l25-nff-ab-7015, 20261208-095928-r2-build-prio-74c2, 20261208-095934-r2-probe-prio-5329, 20261208-095931-r2-main-prio-12aa, 20261208-102005-l25-xq1-7e4f, 20261208-102143-l25-xq2-8897, 20261208-102256-l25-xq3-6ea8, 20261208-122145-l25-statepack-alone-8757, 20261208-102358-l25-xq4-ce09, 20261208-122412-l25-netinputs-alone-88d3, 20261208-102409-l25-rq-rest-99e6, 20261208-111352-l25-fxflip-alone-74c8, 20261208-123315-l25-joinalloc-alone-80e1, 20261208-104018-l25-gwbrowser-alone3-930c, 20261208-122927-l25-gwbrowser-main-a79c, 20261208-104021-l25-gpu-a-43d2, 20261208-104024-l25-gpu-b-7f5b, 20261208-100614-l25-suite-479f, 20261208-124112-ob43-restate-925f, 20261208-124152-l25-t25-rider-694d; playable match 20261208-125001-playable-154b-41e1 passed."
     }
   ],
   "items": [
@@ -2822,16 +2831,6 @@
       "detail": ""
     },
     {
-      "id": "net-lossy-freeze-fix",
-      "lane": "on-its-way",
-      "area": "netcode",
-      "size": "small",
-      "title": "Freezes of 0.3 to 2 seconds on slow, lossy connections",
-      "state": "Cleared again (12:38 UTC, 8 December): the reviewer ruled the red bandwidth check is the test's fault, not the fix's (the test did not know the fix's second way of cutting an update; the game's own records were right). One test helper is being rewritten; then landing 25 moves by itself. Nothing in main yet.",
-      "why": "Players on bad connections can feel this one, so it goes before the invisible savings.",
-      "detail": ""
-    },
-    {
       "id": "rules-batch-9-heights-physics",
       "lane": "on-its-way",
       "area": "rules",
@@ -2839,16 +2838,6 @@
       "title": "Next rules batch: heights and physics close to the original",
       "state": "In the next fight batch, being put together since 11:53 UTC, 8 December, with the bots' controls sent ahead and the units that wait for the server: one re-recording and one whole test run for the three. Its test run starts after landing 25's release has finished its live checks. Main moves only after I have ruled its results.",
       "why": "Your word: height adjustment and physics close to 1:1.",
-      "detail": ""
-    },
-    {
-      "id": "android-prop-program-refused",
-      "lane": "on-its-way",
-      "area": "graphics-and-speed",
-      "size": "medium",
-      "title": "The game no longer draws on your Android phone",
-      "state": "In landing 25's whole test run, together with the lost-packet freeze fix; main should move at about 12:40 UTC (10:46 UTC, 8 December), by itself when every test is green. Proven on your phone (146 of 146 drawing programs accepted). After the release to the live game: open the game once on the phone with ?gpumanifest=sweep at the end of the address, then play five minutes of training.",
-      "why": "It worked before; a failure on a phone is our bug to fix.",
       "detail": ""
     },
     {
@@ -5998,6 +5987,10 @@
     {
       "at": "2026-12-08T12:55:17Z",
       "what": "Updated item sound-kit-project (waiting-on-owner): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-08T12:57:15Z",
+      "what": "Landed ca6159a88..154b26dc6 (24 commits): Landing 25: no more long freezes on a bad connection, and the game draws on Android phones again [removed net-lossy-freeze-fix, android-prop-program-refused]"
     }
   ]
 }
