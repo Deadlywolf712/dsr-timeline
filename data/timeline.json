@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T03:25:58Z",
+  "updated": "2026-12-08T03:25:59Z",
   "now": {
     "at": "2026-12-08T03:13:52Z",
     "text": "03:13 UTC, 8 Dec: landing 22 is live. Batch 8 (the fight batch) is in its test-restating step with a clear queue; your taste rows (scanner art, crew marks, Freeplay chime, quick board) passed their gate and ride into the same landing. Sound: the builder is saving the ten-variations workflow, then goes through every sound in the game. Netcode: tests being written for the connection-freeze fix."
@@ -2755,11 +2755,11 @@
     },
     {
       "id": "net-shrink-update-physics-columns",
-      "lane": "built",
+      "lane": "on-its-way",
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Step one (about 2.4 % smaller, nothing a player sees changes) is reviewed and sits in the fight batch being readied. Step two is now designed and ruled (2026-12-08 01:54 UTC): the server stops sending what the page can work out itself (countdown timers, each ship's collision box, one counter), always sending the exact correction when a guess is wrong, so the page still holds exactly the server's numbers. Expected: 7 to 16 % smaller, 20 to 35 % with three server options that are already built, from one measured fight. A separate small fix for the short freeze after a lost packet on slow connections comes first.",
+      "state": "Step one (about 2.4 % smaller, nothing a player sees changes) sits in the fight batch (landing 23). Step two has started (03:25 UTC, 8 December): tests are being written for leaving 14 predictable countdown timers out of updates.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -5404,6 +5404,10 @@
     {
       "at": "2026-12-08T03:25:58Z",
       "what": "Updated item bots-four-plain-bugs (on-its-way): Four plain bot bugs"
+    },
+    {
+      "at": "2026-12-08T03:25:59Z",
+      "what": "Moved item net-shrink-update-physics-columns (built -> on-its-way): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
