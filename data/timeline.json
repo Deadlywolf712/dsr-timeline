@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T15:18:29Z",
+  "updated": "2026-12-08T15:20:35Z",
   "now": {
     "at": "2026-12-08T15:14:59Z",
     "text": "Live game: release 28 (the old-open-page fix) is live since 14:41 UTC. Its first check looked like a fault; later checks did not repeat it (joins and reloads work, slowly while the test machines are busy). One clean check after 17:00 UTC decides. Landing 27 (fight batch 9): whole suite running, last part starts about 16:50 UTC. Reviews running: rules batch 10, network timers, escort fix, gamepad-join fix. Sound builder: ten takes per sound."
@@ -2774,7 +2774,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Step two is BUILT (12:00 UTC, 8 December): fourteen countdown timers are left out of a network update while they count down the way the page can count them itself. Measured on the test scenes: 1,198 fewer bytes over 108 updates, exactly what the locked tests require, and every update still decodes bit for bit. Nothing a player sees changes. It waits for its review, which I am holding until the two landings in flight are armed (the account's meter is at 92 %). Step one has been in main since landing 23.",
+      "state": "Step two PASSED ITS REVIEW (15:30 UTC, 8 December): fourteen countdown timers are left out of a network update while they count down, and every update still decodes exactly, bit for bit. It lands in the small batch right after fight batch 9.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -6211,6 +6211,10 @@
     {
       "at": "2026-12-08T15:18:29Z",
       "what": "Added item rules-batch-11-design (building): Rules batch 11: design of the next about 20 rule fixes"
+    },
+    {
+      "at": "2026-12-08T15:20:35Z",
+      "what": "Updated item net-shrink-update-physics-columns (built): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
