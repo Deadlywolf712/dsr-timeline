@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T10:18:41Z",
+  "updated": "2026-12-08T10:21:27Z",
   "now": {
     "at": "2026-12-08T10:13:30Z",
     "text": "Right now (10:13 UTC, 8 December): LANDING 25's whole test run is running since 10:08 UTC (the lost-packet freeze fix and the Android phone fix; both passed review). It takes about an hour beside the live game; then the playable check, main, and the release. Landings 23 and 24 are on the live game since 09:35 UTC. Being fixed: a page left open through an update gets stuck at Join (reload it once); the bots' controls sent ahead (one small fault); units that wait for the server (fixes in review). Building: the next rules batch, second half. Started: your 22 picked sounds into the game. Moved back until landing 25 is in: the trial of pausing the live game during test runs."
@@ -2377,7 +2377,7 @@
       "area": "graphics-and-speed",
       "size": "large",
       "title": "One skipped picture early in every match (the browser tidying memory)",
-      "state": "Named (00:13 UTC, 8 December) from a recording on your PC: the skipped picture is the browser tidying its own memory after the load. About 38 % of that pause is handing memory back to Windows, 28 % is moving the load's leftovers, 22 % is the browser compacting its own heap. A page cannot switch this off; what it can do is leave less behind after loading. Next: one test run with the browser's memory tidying switched off, to confirm this is the whole cause, after tonight's landing frees the test server. One recording only, on a busy PC: the shares can be off by a few points.",
+      "state": "Cause proven (10:21 UTC, 8 December). This morning's test run switched the browser's own memory tidy-up off: the skipped pictures in the first 20 seconds fell from 21 to 3 on 16 pages, and nothing took their place. So the skipped picture about 8 seconds into every match is the browser tidying up what the LOADING left behind. A page cannot switch that off, so the fix is to leave nothing to tidy: do the heavy loading work (ship debris, effect curves, asteroid break-ups) in a helper that is closed when loading ends. The design is being worked out now; it is built only if a measurement shows it pays.",
       "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
       "detail": ""
     },
@@ -5846,6 +5846,10 @@
     {
       "at": "2026-12-08T10:18:41Z",
       "what": "Updated item net-lossy-freeze-fix (on-its-way): Freezes of 0.3 to 2 seconds on slow, lossy connections"
+    },
+    {
+      "at": "2026-12-08T10:21:27Z",
+      "what": "Updated item perf-first-match-late-picture (building): One skipped picture early in every match (the browser tidying memory)"
     }
   ]
 }
