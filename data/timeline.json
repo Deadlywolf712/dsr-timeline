@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T20:30:51Z",
+  "updated": "2026-12-08T20:37:04Z",
   "now": {
     "at": "2026-12-08T20:30:51Z",
     "text": "Fight batch 9 is approved and in its last check (a played test match); then it is in main and goes live. Next behind it: a quick batch with 16 small look and lesson fixes and your six ring looks. In review: both halves of rules batch 11, the gamepad-join fix. Being measured: input delay at 250 ms and up (target 2 to 4 small corrections a minute) and the right lead for bots."
@@ -3026,6 +3026,16 @@
       "title": "Next quick batch: small look and lesson fixes, your ring looks, steadier netcode",
       "state": "Being put together since 20:16 UTC, 8 December, to land right behind fight batch 9: two batches of small look and lesson fixes (16 in all), your six picked ring looks, the original-sounds and looks switches surviving Join, steadier netcode timers and escorts. Every piece has passed its review.",
       "why": "Finished, reviewed work goes into main in one batch with one test run.",
+      "detail": ""
+    },
+    {
+      "id": "early-match-pause",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "size": "medium",
+      "title": "The short pause early in a match (about 55 ms): find what causes it",
+      "state": "Measured (20:37 UTC, 8 December): keeping the effects library in memory does not shorten it, so that idea is dropped. Most of what remains is the browser tidying its own memory (11 to 19 ms). Next measurement, running: which of our objects cause that, and the one change to try first.",
+      "why": "One late picture early in a match on 7 of 8 pages; steady frames come first.",
       "detail": ""
     }
   ],
@@ -6445,6 +6455,10 @@
     {
       "at": "2026-12-08T20:30:51Z",
       "what": "Now: Fight batch 9 is approved and in its last check (a played test match); then it is in main and goes live. Next behind it: a quick batch with 16 small look and lesson fixes and your six ring looks. In review: both halves of rules batch 11, the gamepad-join fix. Being measured: input delay at 250 ms and up (target 2 to 4 small corrections a minute) and the right lead for bots."
+    },
+    {
+      "at": "2026-12-08T20:37:04Z",
+      "what": "Added item early-match-pause (building): The short pause early in a match (about 55 ms): find what causes it"
     }
   ]
 }
