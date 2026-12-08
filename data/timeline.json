@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T20:37:04Z",
+  "updated": "2026-12-08T20:37:06Z",
   "now": {
     "at": "2026-12-08T20:30:51Z",
     "text": "Fight batch 9 is approved and in its last check (a played test match); then it is in main and goes live. Next behind it: a quick batch with 16 small look and lesson fixes and your six ring looks. In review: both halves of rules batch 11, the gamepad-join fix. Being measured: input delay at 250 ms and up (target 2 to 4 small corrections a minute) and the right lead for bots."
@@ -3036,6 +3036,16 @@
       "title": "The short pause early in a match (about 55 ms): find what causes it",
       "state": "Measured (20:37 UTC, 8 December): keeping the effects library in memory does not shorten it, so that idea is dropped. Most of what remains is the browser tidying its own memory (11 to 19 ms). Next measurement, running: which of our objects cause that, and the one change to try first.",
       "why": "One late picture early in a match on 7 of 8 pages; steady frames come first.",
+      "detail": ""
+    },
+    {
+      "id": "pad-join-fix",
+      "lane": "built",
+      "area": "netcode",
+      "size": "small",
+      "title": "Gamepad players' first moves were dropped right after joining",
+      "state": "Fixed and reviewed (20:37 UTC, 8 December): the server now keeps a gamepad's first packets until it knows which gamepad it is, instead of dropping them. It goes into main with the next big batch (rules batch 10), which runs the whole test suite once.",
+      "why": "Found on the live game: a gamepad player's first seconds after Join could be ignored.",
       "detail": ""
     }
   ],
@@ -6459,6 +6469,10 @@
     {
       "at": "2026-12-08T20:37:04Z",
       "what": "Added item early-match-pause (building): The short pause early in a match (about 55 ms): find what causes it"
+    },
+    {
+      "at": "2026-12-08T20:37:06Z",
+      "what": "Added item pad-join-fix (built): Gamepad players' first moves were dropped right after joining"
     }
   ]
 }
