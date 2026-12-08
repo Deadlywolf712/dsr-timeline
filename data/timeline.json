@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T13:22:04Z",
+  "updated": "2026-12-08T13:22:11Z",
   "now": {
     "at": "2026-12-08T13:07:24Z",
     "text": "Right now (13:07 UTC, 8 December): LANDING 25 IS IN MAIN since 12:57 UTC (the lost-packet freeze fix and the Android phone fix), and its release to the live game is running by itself. Landing 26 (your 22 picked sounds) stopped at its playable check at 13:05: the test server did not have the sound files; they are being copied there and the check runs again. Landing 28 (the old-page fix) waits behind it. The fight batch (heights and physics, bots' controls ahead, units that wait for the server) is re-recorded; its whole test run starts at 13:45 UTC or when landings 26 and 28 are in. Sound: FIVE pages wait for your picks (Justicar, Leviathan, shared sounds, Razor, Vindicator). The account's meter is at about 98 %: Claude work stops within minutes; what is armed goes on, and what stops says why in its record."
@@ -2898,6 +2898,16 @@
       "title": "A gamepad player who joins on a jittery connection is turned wrong for a moment",
       "state": "Found on 8 December while testing the bots' controls sent ahead, and it is in the game today with or without that change: on a jittery connection a gamepad's first stick input can reach the server before the message that says 'this player is on a gamepad', and is thrown away; the ship is then turned wrong for about 20 pictures (a third of a second). Its failing test is being written now (13:22 UTC, 8 December); the fix (the server learns the gamepad at the welcome, before any input) is a small netcode piece after it.",
       "why": "Gamepad players are a real part of the audience, and split-screen's second player is always on one.",
+      "detail": ""
+    },
+    {
+      "id": "hosting-go-gateway-firefox-close",
+      "lane": "to-do",
+      "area": "hosting",
+      "size": "small",
+      "title": "The fallback gateway and Firefox: the close code is lost (a test red in main)",
+      "state": "Found on 8 December: a test of the fallback (Go) gateway with Firefox fails in main: Firefox does not read the server's close code and reason. The live game runs the Rust gateway, whose cases pass, so players are not affected today. It was allowed by name for landing 25 after it failed the same way on main without that landing. Next step: find the cause in the Go gateway or the test and fix it.",
+      "why": "A test that stays red hides the next real failure, and the Go gateway is the fallback if the Rust one ever has to be switched off.",
       "detail": ""
     }
   ],
@@ -6017,6 +6027,10 @@
     {
       "at": "2026-12-08T13:22:04Z",
       "what": "Added item net-pad-profile-late-on-join (building): A gamepad player who joins on a jittery connection is turned wrong for a moment"
+    },
+    {
+      "at": "2026-12-08T13:22:11Z",
+      "what": "Added item hosting-go-gateway-firefox-close (to-do): The fallback gateway and Firefox: the close code is lost (a test red in main)"
     }
   ]
 }
