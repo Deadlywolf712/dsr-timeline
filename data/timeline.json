@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T10:18:38Z",
+  "updated": "2026-12-08T10:18:39Z",
   "now": {
     "at": "2026-12-08T10:13:30Z",
     "text": "Right now (10:13 UTC, 8 December): LANDING 25's whole test run is running since 10:08 UTC (the lost-packet freeze fix and the Android phone fix; both passed review). It takes about an hour beside the live game; then the playable check, main, and the release. Landings 23 and 24 are on the live game since 09:35 UTC. Being fixed: a page left open through an update gets stuck at Join (reload it once); the bots' controls sent ahead (one small fault); units that wait for the server (fixes in review). Building: the next rules batch, second half. Started: your 22 picked sounds into the game. Moved back until landing 25 is in: the trial of pausing the live game during test runs."
@@ -2857,7 +2857,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Mines, probes and drones wait for the server before they die",
-      "state": "Fixes built (10:08 UTC, 8 December): the three faults the review found (a rock's end timer read backwards, the background worker forgetting confirmed deaths, your own death flashing the respawn menu) are fixed, and the same reviewer is reading them now. Its test runs wait in the queue.",
+      "state": "Second review (10:18 UTC, 8 December): the three fixes are right (lost rocks get only their flare, nothing dead stays drawn or blinks back, your own death shows the death camera) and nothing new blocks. It is cleared for the next fight batch once three queued test runs pass. One test scene moved with main and is being rewritten.",
       "why": "Today a mine your screen removed can pop back and still one-shot you.",
       "detail": ""
     },
@@ -5838,6 +5838,10 @@
     {
       "at": "2026-12-08T10:18:38Z",
       "what": "Moved item net-escort-blow-outside-hidden-commander (to-do -> building): One test has been red in main since 5 December: escorts of a commander you cannot see"
+    },
+    {
+      "at": "2026-12-08T10:18:39Z",
+      "what": "Updated item net27-units-wait-for-server (building): Mines, probes and drones wait for the server before they die"
     }
   ]
 }
