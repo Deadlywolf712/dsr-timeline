@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T01:08:49Z",
+  "updated": "2026-12-08T01:15:37Z",
   "now": {
     "at": "2026-12-08T01:08:49Z",
     "text": "At 2026-12-08 01:08 UTC. Claude work is running again at full speed. In main: landing 21. Live: landing 19. Tonight's landing (five visible page fixes, Fame bars counting up, Rust gateway tuning) is being finished now. Started: tests for the rules batch's fix, for your seven rule choices and the assist pop-up, and for the bots' controls sent ahead at 6 steps; a second reader is checking the first 37 traced rule differences (9 of them turned out not to be differences). Still building on Gemini: four of your picked effect looks, the sound builder's mass-production test, two more trace packages."
@@ -195,6 +195,15 @@
       "title": "Landing 21 (quick batch 8b): a steadier deploy check",
       "detail": "In main: the deploy's own quick live check no longer counts the menu's cancelled device check at Join as a failure (only that one request, only after Join is pressed), and it now fetches that file itself, so a file that is really missing, wrong or stalled still fails; plus two display fixes in the live-match check tool. No game code changed. The Rust gateway tuning that was meant to ride along is held: one loss guard was red twice and goes back to the test author.",
       "proof": "Whole suite and proofs: 20261207-204918-b8b-smoke-core-377b, 20261207-204923-b8b-smoke-files-d79b; playable match 20261207-210138-playable-1ac8-2fbd passed."
+    },
+    {
+      "at": "2026-12-08T01:15:37Z",
+      "from": "1ac8f2fa0",
+      "to": "ba51d2c61",
+      "commits": 54,
+      "title": "Landing 22 (quick batch 8c): five visible page fixes, the Fame bars count up, and the Rust gateway tuned past Go",
+      "detail": "In main: five visible page fixes that now match Dead Star: turret platforms keep the capturer's colour after an outpost's core dies; the LEVELED UP bar hides under the comm wheel, the structure menu, the Start menu, the idle warning, a pop-up and the end banner; the respawn menu no longer lists grey \"home base (lost)\" or \"forward structure (none owned)\" rows; a mining colony's lamps stay on 0.1 s after its core dies; a neutral research station's lower panel glows full white. The Conquest results now count the Fame bars up with their sounds, as the original does. The fast connection's Rust gateway joins as fast as the Go one, rides out a freeze with fewer late updates and uses larger socket buffers. No fight changed. This is in main; it goes to the live game in a separate release step.",
+      "proof": "Whole suite and proofs: 20261207-235503-b8c-gw-2c3b, 20261207-235507-b8c-suite-7f6f, 20261207-235511-b8c-q1-79fa, 20261207-235514-b8c-q2-beb8, 20261207-235520-b8c-q3-f29c, 20261207-235522-b8c-sim-5d21, 20261208-001831-b8c-pagesites-solo-d438, 20261208-001833-b8c-simworker-solo-0d2c, 20261208-002512-b8c-inputfix13-solo-74e1; playable match 20261208-010821-playable-ba51-cffc passed."
     }
   ],
   "items": [
@@ -2344,16 +2353,6 @@
       "detail": ""
     },
     {
-      "id": "hosting-rust-gateway-past-go",
-      "lane": "on-its-way",
-      "area": "hosting",
-      "size": "medium",
-      "title": "Tune the Rust gateway past what Go could do, stability kept",
-      "state": "Reviewed ready to land. Being assembled into the next landing (quick batch 8c) since 23:47 UTC, 7 December; its tests start when the test tools' last checks are in (about 00:30 UTC).",
-      "why": "Your questions of 7 December: use the fact that it is Rust to get more than Go could, and tune it for connection stability, while keeping it stable.",
-      "detail": ""
-    },
-    {
       "id": "perf-first-match-late-picture",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -2784,16 +2783,6 @@
       "detail": ""
     },
     {
-      "id": "page-visible-batch",
-      "lane": "on-its-way",
-      "area": "interface",
-      "size": "medium",
-      "title": "Eight visible page fixes: colours, a stuck bar, silent result bars, fake menu rows",
-      "state": "Reviewed with nothing to fix. Being assembled into the next landing (quick batch 8c) since 23:47 UTC, 7 December; its tests start when the test tools' last checks are in (about 00:30 UTC).",
-      "why": "These are the open differences a player notices most often, and none needs the simulation changed.",
-      "detail": ""
-    },
-    {
       "id": "physics-asteroid-lever-and-vindicator-lanes",
       "lane": "follow-up",
       "area": "physics",
@@ -2831,16 +2820,6 @@
       "title": "The chime when a match's first respawn menu opens",
       "state": "To do (found 7 December while writing tests): the original plays the launch-points chime once when a match's first respawn menu opens, and once for a fresh page after a reconnect. Ours never plays it at a match's first menu. The list had this described the wrong way round (as a false chime on reconnect), so it was taken out of the page batch; it needs its own small test and fix in the next page batch.",
       "why": "Heard at the start of every match in the original.",
-      "detail": ""
-    },
-    {
-      "id": "page-conquest-fame-count-up",
-      "lane": "on-its-way",
-      "area": "interface",
-      "size": "small",
-      "title": "Conquest results: the Fame bars count up with their sounds",
-      "state": "Reviewed and passed. Being assembled into the next landing (quick batch 8c) since 23:47 UTC, 7 December; its tests start when the test tools' last checks are in (about 00:30 UTC).",
-      "why": "The original counts Fame up at the end of every Conquest match; ours showed it still and silent.",
       "detail": ""
     },
     {
@@ -5332,6 +5311,10 @@
     {
       "at": "2026-12-08T01:08:49Z",
       "what": "Now: At 2026-12-08 01:08 UTC. Claude work is running again at full speed. In main: landing 21. Live: landing 19. Tonight's landing (five visible page fixes, Fame bars counting up, Rust gateway tuning) is being finished now. Started: tests for the rules batch's fix, for your seven rule choices and the assist pop-up, and for the bots' controls sent ahead at 6 steps; a second reader is checking the first 37 traced rule differences (9 of them turned out not to be differences). Still building on Gemini: four of your picked effect looks, the sound builder's mass-production test, two more trace packages."
+    },
+    {
+      "at": "2026-12-08T01:15:37Z",
+      "what": "Landed 1ac8f2fa0..ba51d2c61 (54 commits): Landing 22 (quick batch 8c): five visible page fixes, the Fame bars count up, and the Rust gateway tuned past Go [removed page-visible-batch, page-conquest-fame-count-up, hosting-rust-gateway-past-go]"
     }
   ]
 }
