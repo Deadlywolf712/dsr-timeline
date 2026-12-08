@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T06:41:56Z",
+  "updated": "2026-12-08T06:46:07Z",
   "now": {
     "at": "2026-12-08T06:22:11Z",
     "text": "Right now (06:22 UTC, 8 December): landing 23 (rules batch 8, four bot fixes, the smaller network update) has its final content; its proof run is past half and one short cross-check is starting; then it moves to main and goes live, with your four taste choices right behind as a quick landing. Building: heights and physics rules (both halves), units that wait for the server, bots' controls sent ahead (verdict about 09:00 UTC), the Android phone fix (a phone page first), the six effect looks. Sound: the Warden's set is built, the Justicar's is under way."
@@ -2744,11 +2744,11 @@
     },
     {
       "id": "net-shrink-update-physics-columns",
-      "lane": "on-its-way",
+      "lane": "building",
       "area": "netcode",
       "size": "medium",
       "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Step one (about 2.4 % smaller, nothing a player sees changes) sits in the fight batch (landing 23). Step two has started (03:25 UTC, 8 December): tests are being written for leaving 14 predictable countdown timers out of updates.",
+      "state": "Step one is in main since landing 23 (06:42 UTC, 8 December): each network update is about 2.4 % smaller and nothing a player sees changes. Step two has its tests locked: fourteen countdown timers are left out of an update while the page can count them down itself (14 to 27 bytes less per update in a 12 against 12). It is built after the lost-packet freeze fix, on the same builder.",
       "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
@@ -5575,6 +5575,10 @@
     {
       "at": "2026-12-08T06:41:56Z",
       "what": "Landed ba51d2c61..529b2d2f7 (82 commits): Landing 23 (batch 8): six fight rule fixes, pushes about the true centre, four bot bugs fixed, a smaller network update [removed bots-four-plain-bugs, rules-batch-8-visible-sim, physics-push-lever-offset-hulls]"
+    },
+    {
+      "at": "2026-12-08T06:46:07Z",
+      "what": "Moved item net-shrink-update-physics-columns (on-its-way -> building): Shrink the network update: stop sending physics bookkeeping the page does not need"
     }
   ]
 }
