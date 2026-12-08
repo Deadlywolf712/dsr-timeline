@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T15:20:35Z",
+  "updated": "2026-12-08T15:22:25Z",
   "now": {
     "at": "2026-12-08T15:14:59Z",
     "text": "Live game: release 28 (the old-open-page fix) is live since 14:41 UTC. Its first check looked like a fault; later checks did not repeat it (joins and reloads work, slowly while the test machines are busy). One clean check after 17:00 UTC decides. Landing 27 (fight batch 9): whole suite running, last part starts about 16:50 UTC. Reviews running: rules batch 10, network timers, escort fix, gamepad-join fix. Sound builder: ten takes per sound."
@@ -2934,7 +2934,7 @@
       "area": "hosting",
       "size": "small",
       "title": "Live game after release 28: some files refused, and a reload of a match page hangs",
-      "state": "Update (15:20 UTC, 8 December): the later checks did not repeat it. No file was refused again, and every Join and every Reload reached the match, only slowly (1 to 2.5 minutes). The slowness most likely comes from the busy test machines (a test run shares the server, and the checking PC was at full load), not from the update. One clean check after 17:00 UTC decides; the builder is reading the code for a real defect meanwhile.",
+      "state": "Update (15:40 UTC, 8 December): the builder read the update's code and found no defect; every new wait in it is capped at two seconds. The slow checks fit a busy checking PC plus the lobby countdown before a match. Joins and reloads work. One clean check after 17:00 UTC closes this.",
       "why": "A fault on the live game goes first; no rollback, fix forward.",
       "detail": ""
     },
@@ -6215,6 +6215,10 @@
     {
       "at": "2026-12-08T15:20:35Z",
       "what": "Updated item net-shrink-update-physics-columns (built): Shrink the network update: stop sending physics bookkeeping the page does not need"
+    },
+    {
+      "at": "2026-12-08T15:22:25Z",
+      "what": "Updated item release-28-refused-files-and-reload (building): Live game after release 28: some files refused, and a reload of a match page hangs"
     }
   ]
 }
