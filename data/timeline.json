@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T17:01:17Z",
+  "updated": "2026-12-08T17:10:04Z",
   "now": {
     "at": "2026-12-08T16:53:47Z",
     "text": "Fight batch 9: its test run has ended; 34 test files are red and each is being re-run on its own (about two hours) while two reviewers sort expected changes from real faults. Nothing lands before that. Passed review and waiting behind it: network timers, escort fix, the ten HUD and sound rows, the menu switches fix. Effects: the engine trails pages are being built, and three engine looks you picked in November are being put into the game. All your old pages are being checked for picks that were never saved to disk."
@@ -2976,6 +2976,16 @@
       "title": "Your picked engine looks, into the game",
       "state": "Found 8 December: you picked six engine looks in November and only two are in the game (Bulldog whip lash, Vindicator liquid fire). Leviathan arc-spine wake, Engineer energy filaments and Juggernaut multi-strand weave were picked and never put in; they are being wired in now (started 17:40 UTC). The Marksman waits for your choice between drift veil and the three combinations you asked for; its options will be first on its page.",
       "why": "Nothing you picked may be left behind.",
+      "detail": ""
+    },
+    {
+      "id": "net-input-delay-above-ping",
+      "lane": "building",
+      "area": "netcode",
+      "size": "medium",
+      "title": "Input delay at high ping: does it remove the distracting corrections?",
+      "state": "You asked on 8 December. Our own measurement of 7 December: your own ship is almost never corrected at any ping; what jumps are other ships whose steering your page learns late: about 11 a minute at 50 ms ping, 14 at 100 ms, 55 at 200 ms. So the threshold sits between 100 and 200 ms. A design check and a measurement plan are being written; the bots' controls sent ahead (in fight batch 9) is the first proof and is being measured now. Low ping stays as it is.",
+      "why": "Decide the rule and its cap from numbers, then you try how it feels.",
       "detail": ""
     }
   ],
@@ -6311,6 +6321,10 @@
     {
       "at": "2026-12-08T17:01:17Z",
       "what": "Updated item sound-pages-republish-after-account-change (built): Your five sound pages, republished on the account now in use"
+    },
+    {
+      "at": "2026-12-08T17:10:04Z",
+      "what": "Added item net-input-delay-above-ping (building): Input delay at high ping: does it remove the distracting corrections?"
     }
   ]
 }
