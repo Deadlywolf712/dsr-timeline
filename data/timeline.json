@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-08T11:22:45Z",
+  "updated": "2026-12-08T11:24:48Z",
   "now": {
     "at": "2026-12-08T10:39:19Z",
     "text": "Right now (10:39 UTC, 8 December): LANDING 25's whole test run is half way (the lost-packet freeze fix and the Android phone fix; no red so far; ends at about 11:50 UTC, then main moves by itself when everything is green). Cleared by review for the next fight batch: the heights and physics rules, the bots' controls sent ahead, units that wait for the server. Building: rules batch 10 (second half), ten HUD and sound rows, timers left out of network updates, the fix for the one test red in main. Tests being written: your 22 picked sounds into the game, the page left open through an update, rules batch 10 (first half). Sound: three pages wait for your picks; the builder is on the next ships. Both test servers are full until about 12:45 UTC."
@@ -2853,11 +2853,11 @@
     },
     {
       "id": "net27-units-wait-for-server",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "size": "medium",
       "title": "Mines, probes and drones wait for the server before they die",
-      "state": "Second review (10:18 UTC, 8 December): the three fixes are right (lost rocks get only their flare, nothing dead stays drawn or blinks back, your own death shows the death camera) and nothing new blocks. It is cleared for the next fight batch once three queued test runs pass. One test scene moved with main and is being rewritten.",
+      "state": "Cleared for the next fight batch (11:24 UTC, 8 December): the three fixes passed their second review, the rewritten test scene is merged, and all the locked tests are green on the builder's run (67 of 67 and 11 of 11). Its server runs are still queued and are read when the batch is put together. What you will notice: mines, probes, drones and rocks no longer vanish and pop back when the page guessed a kill the server did not confirm, and your own death shows the death camera, not a flash of the respawn menu.",
       "why": "Today a mine your screen removed can pop back and still one-shot you.",
       "detail": ""
     },
@@ -5902,6 +5902,10 @@
     {
       "at": "2026-12-08T11:22:45Z",
       "what": "Updated item sound-kit-project (waiting-on-owner): The Sound Kit: make Neon very good at building our remastered sounds"
+    },
+    {
+      "at": "2026-12-08T11:24:48Z",
+      "what": "Moved item net27-units-wait-for-server (building -> built): Mines, probes and drones wait for the server before they die"
     }
   ]
 }
