@@ -596,8 +596,8 @@ function buildPickGuardLookup(pickGuard) {
           exactRebuild = 'yes';
           rebuildFrom = `EffectCraft headless AE render (${seedLabel}) + gen-trail/tools/gen_trail.py fit + surviving run record / define-backup set JSON (frame-by-frame proof against your picked film required before acceptance).`;
         } else if (hasMotifField) {
-          exactRebuild = 'not known';
-          rebuildFrom = 'Exact field_body master is recovered by 60/60 replay of motif.before-rings-off-1124.py, but soft_field() uses Python process-salted hash(); exact match must be tested frame-by-frame against your picked film before acceptance.';
+          exactRebuild = 'no';
+          rebuildFrom = 'NOT ACCEPTED (stopped & kept on disk): 60/60 replay of motif.before-rings-off-1124.py recovers the exact field_body master and exact outer ribbons, but soft_field() (motif.py:869) modulates the field with Python process-salted hash(pid) (never recorded). Frame-by-frame game-film proof confirmed shifted 4x brightness patches on the center field (max luma diff 126.6/255 on Warden #46, 103.2/255 on Justicar #43); never substituted.';
         }
 
         const bucket = pickBucketByTake.get(entry.take) || (entry.kind === 'open-choice' ? 'open_choice' : 'unknown');
