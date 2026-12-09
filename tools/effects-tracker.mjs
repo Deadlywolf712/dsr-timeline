@@ -748,6 +748,13 @@ function inspectGameRef(gameRepo, ref) {
     }
   }
 
+  // Looks batches 2 and 3 (since landing 34 of 9 December): a picked shot or burst is recorded by its
+  // take id in these two files, not in fx-weapon-picks.ts. Without this the book kept counting them as waiting.
+  for (const f of ['fx-shot-looks.ts', 'fx-burst-looks.ts']) {
+    const ts = git(gameRepo, ['show', `${ref}:src/client/fx/${f}`], true) || '';
+    for (const m of ts.matchAll(/"id": *"([a-z0-9-]+)"/g)) weaponPicks.add(m[1]);
+  }
+
   const fxFilesRaw = git(gameRepo, ['ls-tree', '--name-only', ref, 'src/client/fx/'], true) || '';
   const fxFiles = new Set(fxFilesRaw.split(/\r?\n/).filter(Boolean).map((p) => path.posix.basename(p)));
 
@@ -1045,7 +1052,10 @@ function extractAllPicksAndChoices(catalog, mainState, landingState, landingInMa
     const words = mark.words || (effect?.ownerPick?.stopped ? extractOwnerQuote(effect.ownerPick.words) : null);
 
     if (isWiredInRef(mainState, { effectId, takeId, shipKey, scope })) {
-      return { bucket: 'in_game', reason: 'wired in main' };
+      // A pick that is in the game as picked can still carry his note asking for something on top
+      // (a refinement, more options). The note is never dropped from the book when the look lands.
+      const owed = Boolean(words) && !REJECT_WORDS_RE.test(words) && !effect?.ownerPick?.stopped;
+      return { bucket: 'in_game', reason: 'wired in main', ...(owed ? { quote: words, owedNote: true } : {}) };
     }
     if (!landingInMain && isWiredInRef(landingState, { effectId, takeId, shipKey, scope })) {
       return { bucket: 'lands_tonight', reason: 'wired in tonight landing' };
@@ -2189,9 +2199,13 @@ function buildRow(rowDef, ctx) {
         label: rowDef.label,
         statusKey: 'in_game',
         inGameNow: `your pick (${lookLabel})`,
-        pendingText: null,
+        pendingText: matched.some((p) => p.owedNote)
+          ? 'in the game as you picked it; what you asked for on top of it is still owed'
+          : null,
         takeKeys,
-        quote: primary.words && effect.id === 'cov-7' ? primary.words : null,
+        quote: primary.words && effect.id === 'cov-7'
+          ? primary.words
+          : (matched.find((p) => p.owedNote) || {}).quote || null,
         hubPage: null,
         filesGuard,
         isUnknown: false,
