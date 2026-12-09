@@ -814,7 +814,9 @@ function isWiredInRef(gameState, { effectId, takeId, shipKey, scope }) {
   if (shipKey && gameState.engineByShip[shipKey]) {
     const wiredLook = gameState.engineByShip[shipKey];
     if (!key) return true;
-    return ENGINE_LOOK_TO_TAKE_KEY[wiredLook] === key;
+    // Since looks batch 3 (landing 35 of 9 December) an engine look can be named by its take id itself
+    // (herald-s1-28, stinger-s1-10, warden-m1-29): the older looks keep their own names and the map above.
+    return ENGINE_LOOK_TO_TAKE_KEY[wiredLook] === key || wiredLook === key;
   }
   return false;
 }
