@@ -1094,3 +1094,34 @@ a.progress-key:focus-visible {
 .error-box p {
   margin: 0.3rem 0 0;
 }
+
+/* The two buttons at the top: where every sound is, where every effect is. */
+.tracker-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0 0 1.1rem;
+}
+
+.tracker-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.tracker-link:hover,
+.tracker-link:focus-visible {
+  border-color: var(--accent-way);
+  outline: 2px solid var(--accent-way);
+  outline-offset: 2px;
+}

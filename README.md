@@ -108,3 +108,13 @@ Replaces the single "Right now" line shown at the top of the page (stored as `no
 ```bash
 node tools/log.mjs check
 ```
+
+## Sound: where every sound is (`sound/`)
+
+`sound/index.html` and `sound/data.json` are generated; never edit them by hand. Regenerate with:
+
+```bash
+node tools/sound-tracker.mjs
+```
+
+It reads, and never changes, the Sound Ledger folder (pages, picks, the audio key of every original), the original game's sound list (titles and which ships use a sound), the sound studio's ship jobs (what is being built), and the game's `main` line through git (ship order and names, the picks wired into the game). Every status on the page is computed from those. The page holds no audio and no links to private pages. Folder flags: `--ledger`, `--catalog`, `--kit-output`, `--game-repo`, `--game-ref`.
