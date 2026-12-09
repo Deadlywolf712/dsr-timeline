@@ -2102,6 +2102,17 @@ function checkPublicText(label, text, isHtml) {
 // 11. HTML & Plain-Text Renderers (lightweight multi-page phone-first design)
 // ---------------------------------------------------------------------------
 
+// The page is PUBLIC and carries the owner's own words. His words stay his words, but swear words are
+// masked on the public page (the exact quotes live in the ledger folder on his PC). The coordinator's
+// decision of 2026-12-09; remove this call only on the owner's word.
+function publicWords(text) {
+  return String(text)
+    .replace(/(f)(uck|ucik|ukc|cuk|uk)([a-z]*)/gi, (m, a, b, c) => a + '***' + c)
+    .replace(/(s)(hit)([a-z]*)/gi, (m, a, b, c) => a + '***' + c)
+    .replace(/(b)(itch)([a-z]*)/gi, (m, a, b, c) => a + '****' + c)
+    .replace(/(god)?(d)(amn)([a-z]*)/gi, (m, g, a, b, c) => (g || '') + a + '***' + c);
+}
+
 function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -3296,7 +3307,7 @@ function main() {
   fs.mkdirSync(path.join(opts.outDir, 'ships'), { recursive: true });
   fs.mkdirSync(path.join(opts.outDir, 'groups'), { recursive: true });
   for (const o of outputs) {
-    fs.writeFileSync(path.join(opts.outDir, o.rel), o.content, 'utf8');
+    fs.writeFileSync(path.join(opts.outDir, o.rel), publicWords(o.content), 'utf8');
   }
   if (opts.plainOut) {
     fs.mkdirSync(path.dirname(path.resolve(opts.plainOut)), { recursive: true });
