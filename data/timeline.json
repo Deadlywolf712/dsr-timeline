@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T15:40:56Z",
+  "updated": "2026-12-09T15:40:57Z",
   "now": {
     "at": "2026-12-09T15:35:36Z",
     "text": "15:35 UTC, 9 December: LIVE since 15:35 UTC: rules batch 10 with the input-delay setting (Settings, Account and Network; Off by default). Its live check with a real join follows at about 15:50 UTC. Also live since 13:35 UTC: looks batch 2 (63 of your 75 picks are in the game) and your sound picks on shared recordings. On their way: looks batch 3 (5 more picks; in testing, about 17:00 UTC), rules batch 11 (in testing, about 19:00 UTC), the netcode fixes (passed their second review; they land after rules batch 11). Rules finish line: 489 differences found, 281 fixed, 39 in batches 11 and 12, 11 to 22 left after that. All 15 ships have their sounds on pick pages (240 sounds wait for you on 13 pages). The complete effects ledger is live (20 pages): please judge the Consul page first."
@@ -1720,16 +1720,6 @@
       "title": "Check turn order of player-owned drones, mines, fields, and blasts [ED-06, SH-22]",
       "state": "Traced open follow-up under OB-32.",
       "why": "Ours runs player drones, mines, fields, blasts, and rigid mini-missiles outside their owner's turn; each kind's original turn order is not yet verified.",
-      "detail": ""
-    },
-    {
-      "id": "rules-match-end-and-respawn-edges",
-      "lane": "follow-up",
-      "area": "rules",
-      "since": "2026-12-05",
-      "title": "Match-end launch refresh, visiting-core tie, and empty respawn-list fallback [MF-04, MF-05, MF-08]",
-      "state": "Traced edge follow-ups from F01 and defense-point reviews.",
-      "why": "Checks match-end launch-point refreshes, visiting capital core physics-kill ties, and returning a waiting pilot to the menu if no launch point remains.",
       "detail": ""
     },
     {
@@ -6917,6 +6907,10 @@
     {
       "at": "2026-12-09T15:40:56Z",
       "what": "Removed item rules-crate-reward-timing-read (Verify destroyed crate reward timing [MF-02]): Checked: not a difference; a destroyed crate gives its reward on the same update in both games."
+    },
+    {
+      "at": "2026-12-09T15:40:57Z",
+      "what": "Removed item rules-match-end-and-respawn-edges (Match-end launch refresh, visiting-core tie, and empty respawn-list fallback [MF-04, MF-05, MF-08]): Kept as ours on purpose: these only happen after the match has already ended, or cannot happen while a team still has its home base."
     }
   ]
 }
