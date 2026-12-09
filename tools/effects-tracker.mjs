@@ -477,15 +477,27 @@ function buildPickGuardLookup(pickGuard) {
 
   function formatGuard(entry) {
     if (!entry) return null;
+    if (entry.status === 'not-required') {
+      const reason = sanitizePublicEvidence(entry.notRequiredReason || 'not required: rejected by you');
+      const cleanMissing = sanitizePublicEvidence(entry.missing || '');
+      return {
+        ok: false,
+        notRequired: true,
+        status: 'not-required',
+        shortText: reason,
+        detailText: cleanMissing ? `${reason} (${cleanMissing})` : reason,
+      };
+    }
     if (entry.ok) {
       const hasRebuilt = (entry.deps || []).some((d) => /(?:^|:)rebuilt-/.test(String(d.role || '')));
       return {
         ok: true,
+        notRequired: false,
         status: 'whole',
         hasRebuilt,
         shortText: hasRebuilt
-          ? 'files whole (rebuilt, film-proven, catalogued & vaulted)'
-          : 'files whole (on disk, catalogued & vaulted)',
+          ? 'whole (rebuilt, film-proven, catalogued & vaulted)'
+          : 'whole (on disk, catalogued & vaulted)',
         detailText: hasRebuilt
           ? `All ${entry.depCount} raw/media/rebuilt files on disk, film-proven, catalogued and backed up in the vault.`
           : `All ${entry.depCount} raw/media files on disk, catalogued and backed up in the vault.`,
@@ -564,6 +576,7 @@ function buildPickGuardLookup(pickGuard) {
         if (p.takeId) pickBucketByTake.set(p.takeId, p.bucket);
       }
       const items = [];
+      const notRequiredItems = [];
       const rebuiltWhole = [];
       for (const entry of pickGuard.byPick) {
         const hasRebuilt = (entry.deps || []).some((d) => /(?:^|:)rebuilt-/.test(String(d.role || '')));
@@ -578,7 +591,8 @@ function buildPickGuardLookup(pickGuard) {
           });
           continue;
         }
-        if (entry.status !== 'missing-on-disk') continue;
+        const isNotReq = entry.status === 'not-required';
+        if (entry.status !== 'missing-on-disk' && !isNotReq) continue;
         const missingDeps = (entry.deps || []).filter((d) => !d.onDisk);
         const missingFiles = missingDeps.map((d) => sanitizePublicEvidence(d.relPath));
         const allPrunedFresh =
@@ -620,7 +634,7 @@ function buildPickGuardLookup(pickGuard) {
             : entry.kind === 'open-choice' ? 'Open choice (either-or)'
             : 'Queued';
 
-        items.push({
+        const card = {
           pick: entry.pick,
           kind: entry.kind,
           scope: entry.scope,
@@ -634,15 +648,21 @@ function buildPickGuardLookup(pickGuard) {
           missingSummary: sanitizePublicEvidence(entry.missing || ''),
           exactRebuild,
           rebuildFrom,
-        });
+          ...(isNotReq ? { notRequired: true, notRequiredReason: sanitizePublicEvidence(entry.notRequiredReason || 'not required: rejected by you') } : {}),
+        };
+        if (isNotReq) notRequiredItems.push(card);
+        else items.push(card);
       }
       items.sort((a, b) => a.priorityRank - b.priorityRank || a.pick.localeCompare(b.pick, undefined, { numeric: true }));
+      notRequiredItems.sort((a, b) => a.pick.localeCompare(b.pick, undefined, { numeric: true }));
       return {
         missingCount: items.length,
+        notRequiredCount: notRequiredItems.length,
         knownFiveRemainingCount: items.filter((x) => x.knownFive).length,
         newlyFoundCount: items.filter((x) => !x.knownFive).length,
         rebuiltWhole,
         items,
+        notRequiredItems,
       };
     },
   };
@@ -1637,7 +1657,7 @@ function buildAllTakesEnriched(catalog, picks, mainState, landingState, landingI
     }
     const guardHit = pickGuardLookup ? pickGuardLookup.forTakeId(take.id) : null;
     if (guardHit) {
-      vaultText += ` — Raw build files guard: ${guardHit.ok ? 'WHOLE (on disk, catalogued & vaulted)' : guardHit.detailText}`;
+      vaultText += ` — Raw build files guard: ${guardHit.ok ? 'whole (on disk, catalogued & vaulted)' : guardHit.detailText}`;
     } else {
       const missingDeps = batch3ByTakeId.get(take.id);
       if (missingDeps && missingDeps.length > 0) {
@@ -2014,8 +2034,10 @@ function buildRow(rowDef, ctx) {
     if (valid.length === 0) return null;
     const anyMissingDisk = valid.find((g) => g.status === 'missing-on-disk');
     if (anyMissingDisk) return anyMissingDisk;
-    const anyNotWhole = valid.find((g) => !g.ok);
-    if (anyNotWhole) return anyNotWhole;
+    const anyFailingReq = valid.find((g) => !g.ok && !g.notRequired);
+    if (anyFailingReq) return anyFailingReq;
+    const anyNotReq = valid.find((g) => g.notRequired);
+    if (anyNotReq) return anyNotReq;
     return valid[0];
   }
 
@@ -2812,6 +2834,7 @@ const PAGE_CSS = `
 
     .fx-files-line { margin-top: 0.16rem; font-size: 0.82rem; line-height: 1.38; }
     .fx-files-ok { color: var(--accent-main); font-weight: 600; }
+    .fx-files-muted { color: var(--text-secondary); font-weight: 600; }
     .fx-files-warn { color: var(--owner-accent); font-weight: 600; }
     .fx-files-miss { color: var(--error-text); font-weight: 700; }
 
@@ -2868,7 +2891,13 @@ const PAGE_CSS = `
 
 function renderFilesGuardHtml(guard, showFullDetail = false) {
   if (!guard) return '';
-  const cls = guard.ok ? 'fx-files-ok' : guard.status === 'missing-on-disk' ? 'fx-files-miss' : 'fx-files-warn';
+  const cls = guard.ok
+    ? 'fx-files-ok'
+    : guard.notRequired
+      ? 'fx-files-muted'
+      : guard.status === 'missing-on-disk'
+        ? 'fx-files-miss'
+        : 'fx-files-warn';
   const text = showFullDetail && !guard.ok ? guard.detailText : guard.shortText;
   return `\n              <div class="fx-files-line"><span class="${cls}">Files: ${esc(text)}</span></div>`;
 }
@@ -3198,8 +3227,9 @@ function renderIndexHtml(model) {
 
   const waitingTotal = waiting.eitherOr.length + waiting.refinements.length + waiting.readyOnPages.length;
 
-  const missingSectionHtml = missingFilesReport && (missingFilesReport.missingCount > 0 || missingFilesReport.rebuiltWhole.length > 0)
+  const missingSectionHtml = missingFilesReport && (missingFilesReport.missingCount > 0 || (missingFilesReport.notRequiredCount || 0) > 0 || missingFilesReport.rebuiltWhole.length > 0)
     ? (() => {
+        const nrItems = missingFilesReport.notRequiredItems || [];
         const rebuiltNote = missingFilesReport.rebuiltWhole.length > 0
           ? `<p class="fx-rules-intro"><strong>Already rebuilt, film-proven &amp; vaulted (${missingFilesReport.rebuiltWhole.length}):</strong> ${missingFilesReport.rebuiltWhole.map((r) => `${esc(r.pick)} ${esc(r.scope)} (${esc(r.take)}${r.knownFive ? ', known 5' : ''})`).join('; ')}.</p>`
           : '';
@@ -3220,21 +3250,41 @@ function renderIndexHtml(model) {
             <p class="fx-missing-meta"><strong>From what:</strong> ${esc(m.rebuildFrom)}</p>
           </li>`;
             }).join('\n')}\n        </ul>`
-          : '<p class="fx-rules-intro">Every picked look and open-choice side now has all required files whole on disk, catalogued and backed up in the vault.</p>';
+          : '';
+        const notReqHtml = nrItems.length > 0
+          ? `<p class="fx-rules-intro"><strong>Not required &mdash; rejected by you (${nrItems.length}, listed openly and not counted as a failure):</strong></p>
+        <ul class="fx-list">\n${nrItems.map((m) => `          <li class="fx-missing-card">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">${esc(m.pick)}</span>
+              <span class="fx-req-summary">${esc(m.scope)}</span>
+              <span class="fx-take">${esc(m.take)}</span>
+              <span class="fx-badge">Not required: rejected by you</span>
+            </div>
+            <p class="fx-missing-meta"><strong>Status:</strong> ${esc(m.notRequiredReason)}</p>
+            <p class="fx-missing-meta"><strong>Missing file${m.missingFiles.length === 1 ? '' : 's'}:</strong> <span class="fx-code-inline">${esc(m.missingFiles.join(', '))}</span></p>
+            <p class="fx-missing-meta"><strong>Detail:</strong> ${esc(m.rebuildFrom)}</p>
+          </li>`).join('\n')}\n        </ul>`
+          : '';
         const allUnrecovered = missingFilesReport.items.length > 0 && missingFilesReport.items.every((m) => m.exactRebuild === 'no');
         const sectionTitle = missingFilesReport.missingCount === 0
-          ? 'Picked looks missing source files on disk (all rebuilt)'
+          ? nrItems.length > 0
+            ? `Pick files guard: all required picks whole (${nrItems.length} not required)`
+            : 'Pick files guard: all picks whole'
           : allUnrecovered
             ? 'Picked looks missing source files on disk (not recovered)'
             : 'Picked looks missing source files on disk (being rebuilt)';
+        const introLine = missingFilesReport.missingCount === 0
+          ? `0 required picks are missing files on disk (0 remaining from the 5 known picks).${nrItems.length > 0 ? ` ${nrItems.length} rejected look is listed openly below as not required.` : ''} Every required pick and open-choice side is whole on disk, catalogued, and backed up in the vault.`
+          : `${missingFilesReport.missingCount} required picked ${missingFilesReport.missingCount === 1 ? 'look still has' : 'looks still have'} pruned source files missing on disk (${missingFilesReport.knownFiveRemainingCount} remaining from the 5 known picks + ${missingFilesReport.newlyFoundCount} newly found by the guard). Every surviving on-disk dependency of all other picked looks is catalogued and backed up in the vault. Ordered by game queue first.`;
         return `      <section class="timeline-section fx-missing-section" id="missing-files">
         <h2 class="section-heading">
           <span class="section-heading-title">${sectionTitle}</span>
           <span class="section-count">${missingFilesReport.missingCount}</span>
         </h2>
-        <p class="fx-rules-intro">${missingFilesReport.missingCount} picked ${missingFilesReport.missingCount === 1 ? 'look still has' : 'looks still have'} pruned source files missing on disk (${missingFilesReport.knownFiveRemainingCount} remaining from the 5 known picks + ${missingFilesReport.newlyFoundCount} newly found by the guard). Every surviving on-disk dependency of all other picked looks is catalogued and backed up in the vault. Ordered by game queue first.</p>
+        <p class="fx-rules-intro">${introLine}</p>
         ${rebuiltNote}
         ${cardsHtml}
+        ${notReqHtml}
       </section>\n\n`;
       })()
     : '';
@@ -3387,7 +3437,7 @@ ${legendHtml}
 
       <nav class="jump-nav" aria-label="Sections">
         <a class="jump-link is-owner" href="#waiting-on-you">Waiting on you <span class="jump-count">${waitingTotal}</span></a>
-        ${missingFilesReport && missingFilesReport.missingCount > 0 ? `<a class="jump-link" href="#missing-files">Missing files <span class="jump-count">${missingFilesReport.missingCount}</span></a>` : ''}
+        ${missingFilesReport && missingFilesReport.missingCount > 0 ? `<a class="jump-link" href="#missing-files">Missing files <span class="jump-count">${missingFilesReport.missingCount}</span></a>` : missingFilesReport && (missingFilesReport.notRequiredCount || 0) > 0 ? `<a class="jump-link" href="#missing-files">Files guard <span class="jump-count">${missingFilesReport.notRequiredCount} not req</span></a>` : ''}
         <a class="jump-link" href="#your-rules">Not met today <span class="jump-count">${ownerReqs.notMetCount}</span></a>
         <a class="jump-link" href="requirements.html">All ${ownerReqs.totalCount} requirements &rarr;</a>
         <a class="jump-link" href="#ships">15 Ships</a>
@@ -3552,8 +3602,8 @@ function renderPlainTextReport(model) {
   out.push('LEGEND');
   for (const l of LEGEND) out.push(`- ${mark[l.key]} — ${l.note}`);
   out.push('');
-  if (missingFilesReport && (missingFilesReport.missingCount > 0 || missingFilesReport.rebuiltWhole.length > 0)) {
-    out.push(`=== PICKED LOOKS MISSING SOURCE FILES ON DISK (${missingFilesReport.missingCount} REMAINING) ===`);
+  if (missingFilesReport && (missingFilesReport.missingCount > 0 || (missingFilesReport.notRequiredCount || 0) > 0 || missingFilesReport.rebuiltWhole.length > 0)) {
+    out.push(`=== PICK FILES GUARD (${missingFilesReport.missingCount} REQUIRED MISSING, ${missingFilesReport.notRequiredCount || 0} NOT REQUIRED) ===`);
     if (missingFilesReport.rebuiltWhole.length > 0) {
       out.push(`Already rebuilt, film-proven & vaulted (${missingFilesReport.rebuiltWhole.length}): ${missingFilesReport.rebuiltWhole.map((r) => `${r.pick} ${r.scope} (${r.take})`).join('; ')}`);
     }
@@ -3561,6 +3611,10 @@ function renderPlainTextReport(model) {
       out.push(`- ${m.pick} ${m.scope} [${m.take}] (${m.originLabel} | ${m.queueLabel}) — Exact rebuild: ${m.exactRebuild}`);
       out.push(`  Missing: ${m.missingFiles.join(', ')}`);
       out.push(`  From: ${m.rebuildFrom}`);
+    }
+    for (const m of missingFilesReport.notRequiredItems || []) {
+      out.push(`- ${m.pick} ${m.scope} [${m.take}] — ${m.notRequiredReason}`);
+      out.push(`  Missing: ${m.missingFiles.join(', ')}`);
     }
     out.push('');
   }
@@ -3909,8 +3963,10 @@ function main() {
   const guardSummaryLine = pickGuardLookup.loaded
     ? (() => {
         const g = pickGuardLookup.raw;
+        const nrCnt = g.notRequiredCount || 0;
+        const nrPart = nrCnt > 0 ? `, ${nrCnt} not required (rejected by you)` : '';
         if (g.ok) {
-          return `${g.wholeCount} of your ${g.picksChecked} picked looks have everything they need, with a second copy; 0 are missing files.`;
+          return `${g.wholeCount} of ${g.picksChecked} whole${nrPart} (${g.numberedWholeCount}/${g.numberedPicksChecked} numbered picks, ${g.openChoiceLooksWholeCount}/${g.openChoiceLooksChecked} open-choice sides — all required picks have every file on disk with a second copy in the vault; 0 required picks missing files).`;
         }
         const mCnt = g.missingOnDiskCount;
         const allUnrec = Boolean(missingFilesReport && missingFilesReport.items.length > 0 && missingFilesReport.items.every((m) => m.exactRebuild === 'no'));
@@ -3918,7 +3974,7 @@ function main() {
           ? `${mCnt} ${mCnt === 1 ? 'is' : 'are'} missing files and not recovered (never substituted)`
           : `${mCnt} ${mCnt === 1 ? 'is' : 'are'} missing files and ${mCnt === 1 ? 'is' : 'are'} being rebuilt`;
         const extraNeed = g.missingTakeCount + g.uncataloguedOrUnvaultedOnlyCount;
-        return `${g.wholeCount} of your ${g.picksChecked} picked looks have everything they need, with a second copy (${g.numberedWholeCount}/${g.numberedPicksChecked} numbered picks, ${g.openChoiceLooksWholeCount}/${g.openChoiceLooksChecked} open-choice sides); ${missPhrase}${extraNeed > 0 ? ` (${extraNeed} more need catalogue/vault entries)` : ''}.`;
+        return `${g.wholeCount} of ${g.picksChecked} whole${nrPart} (${g.numberedWholeCount}/${g.numberedPicksChecked} numbered picks, ${g.openChoiceLooksWholeCount}/${g.openChoiceLooksChecked} open-choice sides); ${missPhrase}${extraNeed > 0 ? ` (${extraNeed} more need catalogue/vault entries)` : ''}.`;
       })()
     : 'Files guard: not run yet (run the ledger health check).';
 
@@ -3958,10 +4014,19 @@ function main() {
             wholeCount: pickGuardLookup.raw.wholeCount,
             numberedWholeCount: pickGuardLookup.raw.numberedWholeCount,
             openChoiceLooksWholeCount: pickGuardLookup.raw.openChoiceLooksWholeCount,
+            notRequiredCount: pickGuardLookup.raw.notRequiredCount || 0,
+            notRequiredMissingOnDiskCount: pickGuardLookup.raw.notRequiredMissingOnDiskCount || 0,
             problemCount: pickGuardLookup.raw.problemCount,
             missingOnDiskCount: pickGuardLookup.raw.missingOnDiskCount,
             missingTakeCount: pickGuardLookup.raw.missingTakeCount,
             uncataloguedOrUnvaultedOnlyCount: pickGuardLookup.raw.uncataloguedOrUnvaultedOnlyCount,
+            notRequired: (pickGuardLookup.raw.notRequired || []).map((nr) => ({
+              pick: nr.pick,
+              scope: nr.scope,
+              take: nr.take,
+              reason: sanitizePublicEvidence(nr.reason || ''),
+              missing: sanitizePublicEvidence(nr.missing || ''),
+            })),
           }
         : null,
       requirements: {
