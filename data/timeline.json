@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T21:04:57Z",
+  "updated": "2026-12-09T21:12:24Z",
   "now": {
     "at": "2026-12-09T21:04:57Z",
     "text": "As of 21:04 UTC, 9 December. Rules batch 11 passed its whole test run on both test servers and is moving into main now: the last step, a played match on the new build, is running. Rules batch 12 (25 rules) is being built as one batch. The netcode stack is ready to land right after batch 11. Effects: the engine-trail fixes are built and wait for their check; in-game films of the picked looks are being made. Sound: 256 sounds wait for a pick on 14 pages."
@@ -312,6 +312,15 @@
       "title": "Looks batch 3 is in main: five more of your picked looks",
       "detail": "The Stalker's seed cannon (charged pods are drawn bigger, as the look's own record says), the Vindicator's death explosion (your picked look alone, without the original's second blast), and the Herald's, Stinger's and Warden's engines. All 28 pictures are your picked ones, byte for byte. No fight or network rule changed. Not on the live game yet: the release follows.",
       "proof": "Reviewed as one batch: all 28 pictures checked against your picks. The whole quick test stage, 67 slow tests, the graphics check (582 graphics programs, none outside the prepared list) and a browser run of the final build (the three engines at rest, cruise, boost and in a turn; the pod at three charges; the death) passed; the fight fingerprint is identical. A played check passed (5 windows of 60 seconds, no errors)."
+    },
+    {
+      "at": "2026-12-09T21:11:22Z",
+      "from": "bf9939b4a",
+      "to": "b941495e4",
+      "commits": 95,
+      "title": "Rules batch 11 is in main: 20 more rules match the original",
+      "detail": "20 differences from the original are fixed. Most are physics details of how bodies touch and settle; some are ship details, such as the Marksman's splitting missiles, whose ring is now 1.75 times wider, as in the original. One rule had been built the wrong way round; a second read of the original caught it and it was corrected inside this landing, before it reached main. The fights change, so the reference fights were recorded again. Not on the live game yet: the release follows, and because the network version changes, page and server go out together.",
+      "proof": "The whole test suite on both test servers (2,246 quick and 304 slow test files, every one with a result). The fight fingerprint measured three times, identical. The reference fights recorded twice, identical. Four browser engines agree on every recorded fight. Reviewed as one batch. Last step: a played match on the new build, five windows of 60 seconds, no errors."
     }
   ],
   "items": [
@@ -7092,6 +7101,10 @@
     {
       "at": "2026-12-09T21:04:57Z",
       "what": "Now: As of 21:04 UTC, 9 December. Rules batch 11 passed its whole test run on both test servers and is moving into main now: the last step, a played match on the new build, is running. Rules batch 12 (25 rules) is being built as one batch. The netcode stack is ready to land right after batch 11. Effects: the engine-trail fixes are built and wait for their check; in-game films of the picked looks are being made. Sound: 256 sounds wait for a pick on 14 pages."
+    },
+    {
+      "at": "2026-12-09T21:12:24Z",
+      "what": "Landed bf9939b4a..b941495e4 (95 commits): Rules batch 11 is in main: 20 more rules match the original"
     }
   ]
 }
