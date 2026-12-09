@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T15:40:47Z",
+  "updated": "2026-12-09T15:40:49Z",
   "now": {
     "at": "2026-12-09T15:35:36Z",
     "text": "15:35 UTC, 9 December: LIVE since 15:35 UTC: rules batch 10 with the input-delay setting (Settings, Account and Network; Off by default). Its live check with a real join follows at about 15:50 UTC. Also live since 13:35 UTC: looks batch 2 (63 of your 75 picks are in the game) and your sound picks on shared recordings. On their way: looks batch 3 (5 more picks; in testing, about 17:00 UTC), rules batch 11 (in testing, about 19:00 UTC), the netcode fixes (passed their second review; they land after rules batch 11). Rules finish line: 489 differences found, 281 fixed, 39 in batches 11 and 12, 11 to 22 left after that. All 15 ships have their sounds on pick pages (240 sounds wait for you on 13 pages). The complete effects ledger is live (20 pages): please judge the Consul page first."
@@ -1710,16 +1710,6 @@
       "title": "Global AI controller registration order and empty-squad rejoin alert timing [ED-17, ED-18]",
       "state": "Traced low-impact AI order differences.",
       "why": "Ours runs turrets, escorts, then drones instead of one registration list, and the first escort rejoining an empty squad reads an alert 1 update early.",
-      "detail": ""
-    },
-    {
-      "id": "rules-death-edges-minor-gaps",
-      "lane": "follow-up",
-      "area": "rules",
-      "since": "2026-12-04",
-      "title": "Unreachable health and status edge details [SH-34, SH-36, SH-37, SH-38]",
-      "state": "Traced low-impact edges left after the death-edges landing.",
-      "why": "Covers holding package-probe shields at 0 during build, full-ID status refresh comparison, Generic-health invulnerability checks, and crystal cargo drops.",
       "detail": ""
     },
     {
@@ -6947,6 +6937,10 @@
     {
       "at": "2026-12-09T15:40:47Z",
       "what": "Removed item rules-barrier-wall-birth-update (Check which update a Barrier Shields wall is born on [SH-17]): Checked: a Barrier Shields wall is born on the same update in both games."
+    },
+    {
+      "at": "2026-12-09T15:40:49Z",
+      "what": "Removed item rules-death-edges-minor-gaps (Unreachable health and status edge details [SH-34, SH-36, SH-37, SH-38]): Checked: three of these are not differences, and the fourth cannot happen in a real match, so we keep ours."
     }
   ]
 }
