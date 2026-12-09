@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T15:40:32Z",
+  "updated": "2026-12-09T15:40:34Z",
   "now": {
     "at": "2026-12-09T15:35:36Z",
     "text": "15:35 UTC, 9 December: LIVE since 15:35 UTC: rules batch 10 with the input-delay setting (Settings, Account and Network; Off by default). Its live check with a real join follows at about 15:50 UTC. Also live since 13:35 UTC: looks batch 2 (63 of your 75 picks are in the game) and your sound picks on shared recordings. On their way: looks batch 3 (5 more picks; in testing, about 17:00 UTC), rules batch 11 (in testing, about 19:00 UTC), the netcode fixes (passed their second review; they land after rules batch 11). Rules finish line: 489 differences found, 281 fixed, 39 in batches 11 and 12, 11 to 22 left after that. All 15 ships have their sounds on pick pages (240 sounds wait for you on 13 pages). The complete effects ledger is live (20 pages): please judge the Consul page first."
@@ -1209,17 +1209,6 @@
       "why": "Maps, events, regions, nebulae, tutorial data, masses, prop shapes, collision meshes, and touch bounds are still unread, and 376 structure objects differ in height.",
       "detail": "",
       "size": "large"
-    },
-    {
-      "id": "triage-f02",
-      "lane": "to-do",
-      "area": "rules",
-      "since": "2026-11-28",
-      "title": "Blocked respawns and missed respawn waves [F02, MF-09]",
-      "state": "Tests written (2026-12-06), build held back: the test writer measured that no normal match reaches the 5-second difference today, and the fix changes the respawn states every death goes through. Two reads of the original are owed first: what the crew sees while waiting at a jump start, and when a respawn request is handled. Then it is built on its tests.",
-      "why": "Prevents a blocked or just-chosen pilot or Escape Run crew from launching about 5 s (one full wave) earlier than in the original.",
-      "detail": "11-28 rules audit fix #2 (covers findings 42, B44).",
-      "size": "medium"
     },
     {
       "id": "triage-f03",
@@ -7019,6 +7008,10 @@
     {
       "at": "2026-12-09T15:40:32Z",
       "what": "Removed item physics-squeeze-ending-outliers (Trace the 12 multi-body squeeze captures still 2+ units off and 2 Justicar wedges [PHY-39]): Fixed and in the game since rules batch 9 (8 December): the first-update contact rule closed all 12 squeeze recordings that were still off."
+    },
+    {
+      "at": "2026-12-09T15:40:34Z",
+      "what": "Removed item triage-f02 (Blocked respawns and missed respawn waves [F02, MF-09]): Fixed and in the game since rules batch 8 (8 December): a pilot whose launch point was blocked no longer launches on a wave the original makes him miss."
     }
   ]
 }
