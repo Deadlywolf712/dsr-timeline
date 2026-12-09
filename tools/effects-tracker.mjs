@@ -164,117 +164,392 @@ function formatBytes(bytes) {
 }
 
 // ---------------------------------------------------------------------------
-// 0. Owner's standing rules for every effects page (verbatim quotes + dates)
-//    Taken directly from Dead Star Effects Ledger README and the owner's
-//    recorded feedback notes (read-only), plus 9 Dec 2026 orders.
-//    Never paraphrases his words; notes "as noted on <date>" where a record
-//    summarizes his words instead of quoting them directly.
+// 0. Owner's 111 requirements (parsed live from Dead Star Effects Ledger/OWNER-REQUIREMENTS.md)
+//    NEVER hardcoded, NEVER drifts from the ledger copy. Non-quote evidence notes
+//    are sanitized for public page hygiene; owner quotes are kept verbatim (with
+//    publicWords() swear-masking applied at file-write time).
 // ---------------------------------------------------------------------------
 
-const OWNER_RULES = [
-  {
-    date: '13 & 15 Oct 2026',
-    topic: 'Efficiency first — pre-drawn pictures and strips over heavy shaders',
-    verbatim: true,
-    text: '"we don\'t need to do it EXACTLY like the original but if we can get the same effect with higher effieincy that be great" (13 Oct 2026) · "the strip is indeed, cheaper. even though its tiny, you have to think about everything else in the game. it\'s going to add up if we use babylon to shade everything... if strips already look good at 4k, then, there is no real gain using babylon shading vs pictures." (15 Oct 2026)',
-  },
-  {
-    date: '23 Oct 2026',
-    topic: 'Include earlier live rounds on the same page; keep rejected rounds off',
-    verbatim: true,
-    text: '"WHEN YOU MAKE ROUND 4, YOU INCLUDE ROUND 3 ON THE SAME PAGE. THINK MAN THINK, YOU EXPECT ME TO GO BACK AND FORTH?" · "NO REJECTED SOUNDS FROM 1 AND 2. WE TAKE THE POSSIBLE CANDIDATES AND PUT THEM NEAR ROUND 4"',
-  },
-  {
-    date: '29 Oct 2026',
-    topic: 'Overview ledgers stay read-only unless picking is asked for',
-    verbatim: true,
-    text: '"i just wanted the overview in the ledger im not filling anything out."',
-  },
-  {
-    date: '24 Nov 2026',
-    topic: 'Show the original beside candidates to compare against',
-    verbatim: true,
-    text: '"Make sure there is an original that i can look at to compare it to."',
-  },
-  {
-    date: '1 Dec 2026',
-    topic: 'Check what already exists before generating new looks',
-    verbatim: true,
-    text: '"Im confused. What are we doing. I thought we had trails already made." · "We had effects already made so i was confused why we redoing work. Whats wrong with the old effects."',
-  },
-  {
-    date: '1 Dec 2026',
-    topic: 'Every ledger page must explain itself clearly',
-    verbatim: true,
-    text: '"can you please be clear with the entire ledger im tired of constantly asking. make the artifact more interactive. when i hover over something it clear explains what is better what is not. all of it." · "you need to be SUPER ULTRA fucking clear"',
-  },
-  {
-    date: '6 Dec 2026',
-    topic: 'One effects ledger that never gets lost, with films and standards shown',
-    verbatim: true,
-    text: '"I remember there being another ledger that was also neat and organized. Im getting frustrated of seeing lost effect ledgers. It gets extremely tiring and i cant tell which is which and which is made with the latest standards. That ledger, none of it is filmed." · "There needs to be an ultimate effects ledger that never gets lost or randomly forgotten." · "you need to figure our a way or system so these fucking effects ans ledgers dont get lost"',
-  },
-  {
-    date: '6 Dec 2026',
-    topic: 'Split by family so the browser stays fast, with pick buttons right on each look',
-    verbatim: true,
-    text: '"We might need to make multiple ledgers. You put that in 1 artifact with video playback its going to overwhelm the web browser. Also, the selection needs to be near the row or video not away from it so i dont have to scroll up and down. Please be considerate. Im a human reviewing this."',
-  },
-  {
-    date: '6 Dec 2026',
-    topic: 'Show what is already in the live game and separate challengers',
-    verbatim: true,
-    text: '"I do need to know which effects or merged with the live/main game as well ... there may have been a new effect made even though there was another effect that was already merged. It gets fucking annoying. The new effecf might be better too, so then i get overwelmed. This shit needs to be fixed, permenantly organized just like the timeline."',
-  },
-  {
-    date: '6–8 Dec 2026',
-    topic: 'Never rank or recommend picks; never guess missing standards',
-    verbatim: false,
-    text: 'As noted on 6–8 Dec 2026 (ledger rules): no picks or recommendations are made for you — picks are yours. Every take states its round, date and whether it meets the current standard; where the record does not say, it shows "not recorded" (never guessed).',
-  },
-  {
-    date: '8 Dec 2026',
-    topic: 'Easy to navigate for a human on a phone — plain order, no counting or hunting',
-    verbatim: true,
-    text: '"What the fuck is wrong with u. Ur not being considerate at all. NO fucking consideration no mindfulness at all. Dude im fucking human u gotta make this shit easy to navigate and understand." · "They are not on fucking order dude. Why it statts with 11 then go back to fucking 1" · "Which one has more than 10 takes? Dont make me count or have to scroll."',
-  },
-  {
-    date: '8 Dec 2026',
-    topic: 'Never re-offer something already picked',
-    verbatim: true,
-    text: '"???? I thougut i picked my boost sounds" · "Just go with my original picks dont over think it"',
-  },
-  {
-    date: '8 Dec 2026',
-    topic: 'Sort takes newest first by date and time made',
-    verbatim: true,
-    text: '"Can they be sorted by time and date made? The newest ones are probably made with better standards."',
-  },
-  {
-    date: '9 Dec 2026',
-    topic: 'Readable by a human, no AI slop, permanently organized on GitHub Pages',
-    verbatim: true,
-    text: '"Im just fucking pissed off about the effects. No organization i dont know where anything is at." · "Im a human needing to look at shit. No fucking ai slope." · "MAKE ... A GITHUB PAGE THAT TRACKS WHERE THE VISUAL EFFECTS ARE" · "IF YOU JUST STAY ORGANIZED THIS WOULD NEVER HAPPEN"',
-  },
-  {
-    date: '9 Dec 2026',
-    topic: 'Show the date AND time made visibly on every look',
-    verbatim: true,
-    text: '"there is also the fucking date and time made"',
-  },
-  {
-    date: '9 Dec 2026',
-    topic: 'Account for every look — when made, maker, standard, verdict, game tech & cost',
-    verbatim: true,
-    text: '"you WILL find and account for the effects, when the effects are made, which are made by gemini or not, which is made with the highest quality standards, which one i previously chose, which has an efficient tech stack suitable for the game, etc"',
-  },
-  {
-    date: '9 Dec 2026',
-    topic: 'Intuitive playback so looks are easy to compare side by side',
-    verbatim: false,
-    text: 'As noted on 9 Dec 2026: every pick page must have intuitive playback so looks are easy to compare side by side without hunting or fighting controls. (This public GitHub tracker is text only; video playback lives on the private effects hub pick pages.)',
-  },
+const REQ_HEADING_MAP = [
+  { match: /^1\.\s+NOTHING GETS LOST/i, id: 'nothing-gets-lost', title: 'Nothing gets lost' },
+  { match: /^2\.\s+HOW A PAGE MUST READ/i, id: 'how-a-page-must-read', title: 'How a page must read' },
+  { match: /^3\.\s+PLAYBACK AND COMPARING/i, id: 'playback-and-comparing', title: 'Playback and comparing' },
+  { match: /^4\.\s+PICKING/i, id: 'picking', title: 'Picking' },
+  { match: /^5\.\s+WHAT EVERY LOOK MUST KEEP/i, id: 'what-every-look-must-keep', title: 'What every look must keep' },
+  { match: /^6\.\s+STYLE AND QUALITY/i, id: 'style-and-quality', title: 'Style and quality' },
+  { match: /^7\.\s+VARIETY/i, id: 'variety', title: 'Variety' },
+  { match: /^8\.\s+WHICH TOOLS/i, id: 'which-tools', title: 'Which tools' },
+  { match: /^9\.\s+WHAT GOES INTO THE GAME/i, id: 'what-goes-into-the-game', title: 'What goes into the game and when' },
+  { match: /^10\.\s+HOW THE EFFECTS WORK IS RUN/i, id: 'how-the-work-is-run', title: 'How the work is run' },
+  { match: /^11\.\s+THINGS HE PRAISED/i, id: 'praised-and-kept', title: 'Praised and kept' },
+  { match: /^12\.\s+THINGS HE REJECTED/i, id: 'rejected', title: 'Rejected' },
 ];
+
+function sanitizePublicEvidence(text) {
+  return String(text || '')
+    .replace(/Desktop\/Dead Star Effects Ledger\/HEALTH\.txt/gi, 'the ledger health check')
+    .replace(/Desktop\/Dead Star Effects Ledger/gi, 'the effects ledger folder')
+    .replace(/\bDead Star Effects Ledger\b/gi, 'the effects ledger')
+    .replace(/\bDead Star Effects Vault\b/gi, 'the second-copy vault')
+    .replace(/\bfx-suite\s+LEDGER\.md\b/gi, 'the effects log')
+    .replace(/\bfx-suite\b/gi, 'the effects suite')
+    .replace(/\(catalogue\s+cov-\d+\)/gi, '(in the catalogue)')
+    .replace(/\(catalogue\s+cov-\d+:\s*([^)]+)\)/gi, '(in the catalogue: $1)')
+    .replace(/\bcov-\d+\b/gi, 'catalogue entry')
+    .replace(/\bthe account in use\b/gi, 'the current login')
+    .replace(/\bother claude\.ai accounts\b/gi, 'other logins')
+    .replace(/\bclaude\.ai\b/gi, 'external page');
+}
+
+function dropSensitiveQuotes(text, droppedList) {
+  const emailRe = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+  const keyRe = /\b(?:sk-[a-zA-Z0-9]{10,}|AIza[a-zA-Z0-9_-]{10,}|ghp_[a-zA-Z0-9]{10,}|Bearer\s+[a-zA-Z0-9._-]{16,})\b/;
+  return String(text || '').replace(/"([^"]+)"/g, (full, inner) => {
+    if (emailRe.test(inner) || keyRe.test(inner)) {
+      droppedList.push(inner.slice(0, 40));
+      return '[quote omitted: contained email or key]';
+    }
+    return full;
+  });
+}
+
+function parseOwnerRequirements(mdText) {
+  if (!mdText || !mdText.trim()) {
+    return {
+      loaded: false,
+      totalCount: 0,
+      daysCount: 0,
+      dateSpan: '',
+      notMetCount: 0,
+      partMetCount: 0,
+      introBullets: [],
+      howToRead: [],
+      sections: [],
+      conflicts: [],
+      notMet: [],
+      partMetNote: '',
+      couldNotRead: [],
+      droppedQuotes: [],
+    };
+  }
+
+  const lines = mdText.split(/\r?\n/);
+  const droppedQuotes = [];
+  let mode = 'head';
+  let currentSection = null;
+  let currentItem = null;
+  const sections = [];
+  const introBullets = [];
+  const howToRead = [];
+  const conflicts = [];
+  const notMet = [];
+  let partMetNote = '';
+  const couldNotRead = [];
+  let daysCount = 0;
+  let dateSpan = '';
+
+  function finalizeItem() {
+    if (!currentItem || !currentSection) return;
+    const rawBlock = currentItem.rawLines.join('\n').trim();
+    const num = currentItem.num;
+    // Extract STATUS: (last occurrence)
+    const statusIdx = rawBlock.lastIndexOf('STATUS:');
+    let mainPart = statusIdx >= 0 ? rawBlock.slice(0, statusIdx).trim() : rawBlock;
+    let statusRaw = statusIdx >= 0 ? rawBlock.slice(statusIdx + 'STATUS:'.length).trim() : 'NOT KNOWN';
+
+    // Extract repeat count "(N times)" before STATUS
+    let repeatCount = 1;
+    const mRep = /\((\d+)\s+times?\)\.?$/.exec(mainPart);
+    if (mRep) {
+      repeatCount = Number(mRep[1]);
+    }
+
+    // Earliest date in quotes
+    const dates = [...mainPart.matchAll(/\b(2026-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?)\b/g)].map((m) => m[1]).sort();
+    const earliestDate = dates.length > 0 ? (dates[0].includes(':') ? `${dates[0]} UTC` : dates[0]) : 'date not recorded';
+
+    // Split requirement sentence vs HIS WORDS
+    const hwIdx = mainPart.indexOf('HIS WORDS');
+    let summary = hwIdx >= 0 ? mainPart.slice(0, hwIdx).trim() : mainPart;
+    let wordsPart = hwIdx >= 0 ? mainPart.slice(hwIdx).trim() : '';
+
+    // Parse sub-bullets if present (items 110 & 111)
+    const subBullets = [];
+    if (wordsPart.includes('\n')) {
+      const wLines = wordsPart.split(/\r?\n/);
+      const headLines = [];
+      for (const wl of wLines) {
+        const bm = /^\s*-\s+(.*)$/.exec(wl);
+        if (bm) {
+          subBullets.push(sanitizePublicEvidence(dropSensitiveQuotes(bm[1].trim(), droppedQuotes)));
+        } else if (wl.trim()) {
+          headLines.push(wl.trim());
+        }
+      }
+      wordsPart = headLines.join(' ');
+    }
+
+    summary = sanitizePublicEvidence(dropSensitiveQuotes(summary, droppedQuotes));
+    wordsPart = sanitizePublicEvidence(dropSensitiveQuotes(wordsPart, droppedQuotes));
+    statusRaw = sanitizePublicEvidence(dropSensitiveQuotes(statusRaw, droppedQuotes));
+
+    let statusKey = 'not_known';
+    let statusBadge = 'NOT KNOWN';
+    if (/^BROKEN TODAY/i.test(statusRaw)) {
+      statusKey = 'broken';
+      statusBadge = 'BROKEN TODAY';
+    } else if (/^KEPT TODAY\s+(in part|on the six family pages only)/i.test(statusRaw) || /BROKEN TODAY/i.test(statusRaw)) {
+      statusKey = 'partial';
+      statusBadge = 'KEPT IN PART';
+    } else if (/^KEPT TODAY/i.test(statusRaw)) {
+      statusKey = 'kept';
+      statusBadge = 'KEPT TODAY';
+    }
+
+    currentSection.items.push({
+      num,
+      summary,
+      wordsText: wordsPart,
+      subBullets,
+      earliestDate,
+      repeatCount,
+      statusKey,
+      statusBadge,
+      statusText: statusRaw,
+    });
+    currentItem = null;
+  }
+
+  for (const line of lines) {
+    const h2 = /^##\s+(.+)$/.exec(line);
+    if (h2) {
+      finalizeItem();
+      const heading = h2[1].trim();
+      if (/^FOR THE OWNER/i.test(heading)) {
+        mode = 'for_owner';
+        currentSection = null;
+      } else if (/^HOW TO READ/i.test(heading)) {
+        mode = 'how_to_read';
+        currentSection = null;
+      } else if (/^CONFLICTS/i.test(heading)) {
+        mode = 'conflicts';
+        currentSection = null;
+      } else if (/^NOT MET TODAY/i.test(heading)) {
+        mode = 'not_met';
+        currentSection = null;
+      } else if (/^WHAT I COULD NOT READ/i.test(heading)) {
+        mode = 'could_not_read';
+        currentSection = null;
+      } else {
+        const mapped = REQ_HEADING_MAP.find((h) => h.match.test(heading));
+        currentSection = {
+          id: mapped ? mapped.id : slugify(heading),
+          title: mapped ? mapped.title : heading,
+          rawHeading: heading,
+          items: [],
+        };
+        sections.push(currentSection);
+        mode = 'section';
+      }
+      continue;
+    }
+
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+
+    if (mode === 'for_owner') {
+      const mDays = /from\s+(\d+)\s+different\s+days\s*\(([^)]+)\)/i.exec(trimmed);
+      if (mDays) {
+        daysCount = Number(mDays[1]);
+        dateSpan = mDays[2];
+      }
+      if (trimmed.startsWith('- ')) {
+        introBullets.push(sanitizePublicEvidence(dropSensitiveQuotes(trimmed.slice(2).trim(), droppedQuotes)));
+      }
+    } else if (mode === 'how_to_read') {
+      if (trimmed.startsWith('- ')) {
+        howToRead.push(sanitizePublicEvidence(dropSensitiveQuotes(trimmed.slice(2).trim(), droppedQuotes)));
+      }
+    } else if (mode === 'section') {
+      const mItem = /^(\d+)\.\s+(.*)$/.exec(line);
+      if (mItem) {
+        finalizeItem();
+        currentItem = { num: Number(mItem[1]), rawLines: [mItem[2]] };
+      } else if (currentItem) {
+        currentItem.rawLines.push(line);
+      }
+    } else if (mode === 'conflicts') {
+      if (trimmed.startsWith('- ')) {
+        conflicts.push(sanitizePublicEvidence(dropSensitiveQuotes(trimmed.slice(2).trim(), droppedQuotes)));
+      }
+    } else if (mode === 'not_met') {
+      const mNm = /^(\d+)\.\s+(.*)$/.exec(trimmed);
+      if (mNm) {
+        const text = sanitizePublicEvidence(dropSensitiveQuotes(mNm[2].trim(), droppedQuotes));
+        const mRef = /^Item\s+(\d+):/i.exec(text);
+        notMet.push({
+          rank: Number(mNm[1]),
+          itemNum: mRef ? Number(mRef[1]) : null,
+          text,
+        });
+      } else if (/^Met only in part:/i.test(trimmed)) {
+        partMetNote = sanitizePublicEvidence(dropSensitiveQuotes(trimmed, droppedQuotes));
+      }
+    } else if (mode === 'could_not_read') {
+      if (trimmed.startsWith('- ')) {
+        couldNotRead.push(sanitizePublicEvidence(dropSensitiveQuotes(trimmed.slice(2).trim(), droppedQuotes)));
+      }
+    }
+  }
+  finalizeItem();
+
+  const totalCount = sections.reduce((acc, s) => acc + s.items.length, 0);
+  if (!daysCount) {
+    const daySet = new Set();
+    for (const s of sections) {
+      for (const it of s.items) {
+        const d = (it.earliestDate || '').slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d)) daySet.add(d);
+      }
+    }
+    daysCount = daySet.size;
+  }
+  const partMetCount = partMetNote
+    ? (partMetNote.replace(/\([^)]*\)/g, '').match(/\b\d+\b/g) || []).filter((n) => Number(n) <= totalCount).length
+    : 0;
+
+  return {
+    loaded: true,
+    totalCount,
+    daysCount,
+    dateSpan,
+    notMetCount: notMet.length,
+    partMetCount,
+    introBullets,
+    howToRead,
+    sections,
+    conflicts,
+    notMet,
+    partMetNote,
+    couldNotRead,
+    droppedQuotes,
+  };
+}
+
+function buildPickGuardLookup(pickGuard) {
+  const byTakeId = new Map();
+  const byEffectAndScope = new Map();
+  const byScope = new Map();
+  const byOpenChoiceId = new Map();
+  const byPickId = new Map();
+
+  if (!pickGuard || !Array.isArray(pickGuard.byPick)) {
+    return {
+      loaded: false,
+      raw: null,
+      forPick: () => null,
+      forTakeId: () => null,
+      forOpenChoice: () => [],
+    };
+  }
+
+  for (const entry of pickGuard.byPick) {
+    byPickId.set(entry.pick, entry);
+    for (const tid of entry.takeIds || []) {
+      if (!byTakeId.has(tid)) byTakeId.set(tid, entry);
+    }
+    const sc = cleanSpaces(entry.scope || '').toLowerCase();
+    if (sc) {
+      if (!byScope.has(sc)) byScope.set(sc, []);
+      byScope.get(sc).push(entry);
+      if (entry.effectId) {
+        byEffectAndScope.set(`${entry.effectId}::${sc}`, entry);
+      }
+    }
+    if (entry.openChoiceId) {
+      if (!byOpenChoiceId.has(entry.openChoiceId)) byOpenChoiceId.set(entry.openChoiceId, []);
+      byOpenChoiceId.get(entry.openChoiceId).push(entry);
+    }
+  }
+
+  function formatGuard(entry) {
+    if (!entry) return null;
+    if (entry.ok) {
+      return {
+        ok: true,
+        status: 'whole',
+        shortText: 'files whole (on disk, catalogued & vaulted)',
+        detailText: `All ${entry.depCount} raw/media files on disk, catalogued and backed up in the vault.`,
+      };
+    }
+    const cleanMissing = sanitizePublicEvidence(entry.missing || 'missing required files');
+    if (entry.status === 'missing-on-disk') {
+      const firstClause = cleanMissing.split(';')[0].replace(/^MISSING ON DISK:\s*/i, '').trim();
+      return {
+        ok: false,
+        status: 'missing-on-disk',
+        shortText: `MISSING SOURCE ON DISK (${firstClause})`,
+        detailText: cleanMissing,
+      };
+    }
+    if (entry.rebuildableFromMasters) {
+      return {
+        ok: false,
+        status: 'not-catalogued-or-vaulted',
+        shortText: 'source masters on disk (rebuildable), not yet catalogued/vaulted',
+        detailText: cleanMissing,
+      };
+    }
+    if (entry.status === 'missing-take') {
+      return {
+        ok: false,
+        status: 'missing-take',
+        shortText: 'files on disk, take not yet in catalogue/vault',
+        detailText: cleanMissing,
+      };
+    }
+    return {
+      ok: false,
+      status: 'not-catalogued-or-vaulted',
+      shortText: 'raw files on disk, not yet catalogued/vaulted',
+      detailText: cleanMissing,
+    };
+  }
+
+  return {
+    loaded: true,
+    raw: pickGuard,
+    forTakeId(tid) {
+      return formatGuard(byTakeId.get(tid) || null);
+    },
+    forPick(p) {
+      if (!p) return null;
+      if (p.takeId && byTakeId.has(p.takeId)) return formatGuard(byTakeId.get(p.takeId));
+      const sc = cleanSpaces(p.scope || '').toLowerCase();
+      if (p.effectId && sc && byEffectAndScope.has(`${p.effectId}::${sc}`)) {
+        return formatGuard(byEffectAndScope.get(`${p.effectId}::${sc}`));
+      }
+      const list = sc ? byScope.get(sc) || [] : [];
+      if (list.length === 1) return formatGuard(list[0]);
+      if (list.length > 1) {
+        const rawL = cleanSpaces(p.rawLook || p.look || '').toLowerCase();
+        const hit = list.find((x) => cleanSpaces(x.look || '').toLowerCase() === rawL);
+        return formatGuard(hit || list[0]);
+      }
+      return null;
+    },
+    forOpenChoice(oc) {
+      if (!oc) return [];
+      const entries = byOpenChoiceId.get(oc.id) || [];
+      return entries.map((e) => ({
+        pick: e.pick,
+        sideLabel: e.sideLabel,
+        takeId: (e.takeIds || [])[0] || null,
+        guard: formatGuard(e),
+      }));
+    },
+  };
+}
 
 // ---------------------------------------------------------------------------
 // 1. Read game state directly from git (main + tonight's landing commit)
@@ -1081,7 +1356,7 @@ function buildVerdictIndex(catalog, picks) {
   };
 }
 
-function buildAllTakesEnriched(catalog, picks, mainState, landingState, landingInMain, vaultSet, jugMetricsById) {
+function buildAllTakesEnriched(catalog, picks, mainState, landingState, landingInMain, vaultSet, jugMetricsById, pickGuardLookup) {
   const verdictIndex = buildVerdictIndex(catalog, picks);
   const pickByTakeId = new Map(picks.filter((p) => p.takeId).map((p) => [p.takeId, p]));
   const batch3ByTakeId = new Map(
@@ -1263,9 +1538,14 @@ function buildAllTakesEnriched(catalog, picks, mainState, landingState, landingI
       stats.vaultMissing++;
       stats.missingFacts.vaultCopy++;
     }
-    const missingDeps = batch3ByTakeId.get(take.id);
-    if (missingDeps && missingDeps.length > 0) {
-      vaultText += ` — Note: ${missingDeps.length} source picture${missingDeps.length === 1 ? '' : 's'} needed to wire were pruned and are queued for rebuild`;
+    const guardHit = pickGuardLookup ? pickGuardLookup.forTakeId(take.id) : null;
+    if (guardHit) {
+      vaultText += ` — Raw build files guard: ${guardHit.ok ? 'WHOLE (on disk, catalogued & vaulted)' : guardHit.detailText}`;
+    } else {
+      const missingDeps = batch3ByTakeId.get(take.id);
+      if (missingDeps && missingDeps.length > 0) {
+        vaultText += ` — Note: ${missingDeps.length} source picture${missingDeps.length === 1 ? '' : 's'} needed to wire were pruned and are queued for rebuild`;
+      }
     }
 
     // Sanitize look display name (no internal raw PC paths or cov- ids)
@@ -1625,11 +1905,22 @@ function buildRow(rowDef, ctx) {
     hubLookup,
     mainState,
     takesByEffect,
+    pickGuardLookup,
     renderedPickIndices,
     renderedChoiceIds,
     accountedTakeIds,
     unknownReasons,
   } = ctx;
+
+  function combineGuards(guards) {
+    const valid = guards.filter(Boolean);
+    if (valid.length === 0) return null;
+    const anyMissingDisk = valid.find((g) => g.status === 'missing-on-disk');
+    if (anyMissingDisk) return anyMissingDisk;
+    const anyNotWhole = valid.find((g) => !g.ok);
+    if (anyNotWhole) return anyNotWhole;
+    return valid[0];
+  }
 
   const anchor = slugify(rowDef.label);
   const takes = selectTakesForRow(rowDef, takesByEffect, accountedTakeIds);
@@ -1680,6 +1971,7 @@ function buildRow(rowDef, ctx) {
       matchedTakes.push(ctx.enrichedById.get(p.takeId));
       accountedTakeIds.add(p.takeId);
     }
+    const guard = pickGuardLookup ? pickGuardLookup.forPick(p) : null;
     return {
       anchor,
       label: rowDef.label,
@@ -1689,6 +1981,7 @@ function buildRow(rowDef, ctx) {
       takeKeys: p.takeKey ? [p.takeKey] : [],
       quote: null,
       hubPage: null,
+      filesGuard: guard,
       isUnknown: p.bucket !== 'in_game',
       takes: matchedTakes,
     };
@@ -1723,6 +2016,7 @@ function buildRow(rowDef, ctx) {
     const tonightSide = oc.sides.find((s) => s.landsTonight);
     const optNames = oc.sides.map((s) => `"${s.look}"`).join(' or ');
     const tonightNote = tonightSide ? ` (${tonightSide.look} lands tonight)` : '';
+    const ocGuards = pickGuardLookup ? pickGuardLookup.forOpenChoice(oc).map((x) => x.guard) : [];
     return {
       anchor,
       label: rowDef.label,
@@ -1732,6 +2026,7 @@ function buildRow(rowDef, ctx) {
       takeKeys: oc.sides.map((s) => s.takeKey).filter(Boolean),
       quote: null,
       hubPage,
+      filesGuard: combineGuards(ocGuards),
       isUnknown: false,
       takes,
     };
@@ -1763,6 +2058,7 @@ function buildRow(rowDef, ctx) {
     const primary = matched.find((p) => p.bucket !== 'in_game') || matched[0];
     const takeKeys = [...new Set(matched.map((p) => p.takeKey).filter(Boolean))];
     const igDesc = describeCurrentInGame(effect, null, mainState);
+    const filesGuard = pickGuardLookup ? combineGuards(matched.map((p) => pickGuardLookup.forPick(p))) : null;
 
     if (primary.bucket === 'in_game') {
       const cleanLabels = [...new Set(matched.map((p) => p.look))].filter((lbl, _, arr) =>
@@ -1778,6 +2074,7 @@ function buildRow(rowDef, ctx) {
         takeKeys,
         quote: primary.words && effect.id === 'cov-7' ? primary.words : null,
         hubPage: null,
+        filesGuard,
         isUnknown: false,
         takes,
       };
@@ -1796,6 +2093,7 @@ function buildRow(rowDef, ctx) {
         takeKeys,
         quote: null,
         hubPage: null,
+        filesGuard,
         isUnknown: false,
         takes,
       };
@@ -1810,6 +2108,7 @@ function buildRow(rowDef, ctx) {
         takeKeys,
         quote: null,
         hubPage: null,
+        filesGuard,
         isUnknown: false,
         takes,
       };
@@ -1824,6 +2123,7 @@ function buildRow(rowDef, ctx) {
         takeKeys,
         quote: null,
         hubPage: null,
+        filesGuard,
         isUnknown: false,
         takes,
       };
@@ -1838,6 +2138,7 @@ function buildRow(rowDef, ctx) {
         takeKeys,
         quote: primary.quote || primary.words || null,
         hubPage,
+        filesGuard,
         isUnknown: false,
         takes,
       };
@@ -1852,6 +2153,7 @@ function buildRow(rowDef, ctx) {
         takeKeys,
         quote: null,
         hubPage,
+        filesGuard,
         isUnknown: false,
         takes,
       };
@@ -1867,6 +2169,7 @@ function buildRow(rowDef, ctx) {
         takeKeys,
         quote: primary.quote || primary.words || null,
         hubPage,
+        filesGuard,
         isUnknown: false,
         takes,
       };
@@ -1881,6 +2184,7 @@ function buildRow(rowDef, ctx) {
       takeKeys,
       quote: null,
       hubPage,
+      filesGuard,
       isUnknown: true,
       takes,
     };
@@ -1939,7 +2243,7 @@ function buildRow(rowDef, ctx) {
 // 9. Waiting-on-You lists (10 either-or choices FIRST)
 // ---------------------------------------------------------------------------
 
-function buildWaitingOnOwner(picks, openChoices, catalog, hubLookup, mainState) {
+function buildWaitingOnOwner(picks, openChoices, catalog, hubLookup, mainState, pickGuardLookup) {
   const effectsById = new Map(catalog.effects.map((e) => [e.id, e]));
   const shotsNewTakes = hubLookup.shotsNewTakes;
 
@@ -1957,19 +2261,24 @@ function buildWaitingOnOwner(picks, openChoices, catalog, hubLookup, mainState) 
     } else if (/redo both/i.test(oc.question || '')) {
       extraNote = 'You also asked to redo both Razor and Stalker trails ("Yes, redo both").';
     }
+    const ocGuards = pickGuardLookup ? pickGuardLookup.forOpenChoice(oc) : [];
     return {
       number: idx + 1,
       title: oc.scope,
       statusText: 'you picked two looks: choose one',
-      sides: oc.sides.map((s, si) => ({
-        label: si === 0 ? 'Option A' : 'Option B',
-        look: s.look,
-        takeKey: s.takeKey,
-        date: s.date,
-        words: s.words,
-        inMain: s.inMain,
-        landsTonight: s.landsTonight,
-      })),
+      sides: oc.sides.map((s, si) => {
+        const gHit = (s.takeId && pickGuardLookup ? pickGuardLookup.forTakeId(s.takeId) : null) || ocGuards[si]?.guard || null;
+        return {
+          label: si === 0 ? 'Option A' : 'Option B',
+          look: s.look,
+          takeKey: s.takeKey,
+          date: s.date,
+          words: s.words,
+          inMain: s.inMain,
+          landsTonight: s.landsTonight,
+          filesGuard: gHit,
+        };
+      }),
       inGameNow,
       tonightLook: tonightSide ? tonightSide.look : null,
       extraNote,
@@ -2107,7 +2416,7 @@ function checkPublicText(label, text, isHtml) {
 // decision of 2026-12-09; remove this call only on the owner's word.
 function publicWords(text) {
   return String(text)
-    .replace(/(f)(uck|ucik|ukc|cuk|uk)([a-z]*)/gi, (m, a, b, c) => a + '***' + c)
+    .replace(/(f)(uck|ucik|ukc|cuk|uk|uvckifnhg|uvck)([a-z]*)/gi, (m, a, b, c) => a + '***' + c)
     .replace(/(s)(hit)([a-z]*)/gi, (m, a, b, c) => a + '***' + c)
     .replace(/(b)(itch)([a-z]*)/gi, (m, a, b, c) => a + '****' + c)
     .replace(/(god)?(d)(amn)([a-z]*)/gi, (m, g, a, b, c) => (g || '') + a + '***' + c);
@@ -2396,7 +2705,49 @@ const PAGE_CSS = `
 
     .fx-group[hidden], .fx-row[hidden] { display: none; }
     .fx-footnote { margin: 1.5rem 0 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.45; }
+
+    .fx-files-line { margin-top: 0.16rem; font-size: 0.82rem; line-height: 1.38; }
+    .fx-files-ok { color: var(--accent-main); font-weight: 600; }
+    .fx-files-warn { color: var(--owner-accent); font-weight: 600; }
+    .fx-files-miss { color: var(--error-text); font-weight: 700; }
+
+    .fx-req-banner {
+      margin: 0.65rem 0 0.8rem;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--error-border);
+      border-radius: 0.55rem;
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.8rem;
+    }
+    .fx-req-banner p { margin: 0; font-size: 0.95rem; line-height: 1.44; color: var(--text); font-weight: 600; }
+    .fx-req-item { padding: 0.55rem 0.7rem; border-top: 1px solid var(--border); font-size: 0.88rem; line-height: 1.46; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .fx-req-item:first-child { border-top: 0; }
+    .fx-req-head-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.5rem; margin-bottom: 0.2rem; }
+    .fx-req-num { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--accent-way); }
+    .fx-req-summary { font-weight: 700; color: var(--text); }
+    .fx-req-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
+    .fx-req-words { margin: 0.2rem 0; color: var(--text); }
+    .fx-req-status-line { margin: 0.22rem 0 0; font-size: 0.84rem; color: var(--text-secondary); }
+    .fx-req-sub { margin: 0.28rem 0 0.2rem; padding-left: 1.15rem; color: var(--text); }
+    .fx-req-sub li { margin-bottom: 0.2rem; }
+    .fx-badge-broken { border-color: var(--error-border); background: var(--error-bg); color: var(--error-text); }
+    .fx-badge-partial { border-color: var(--owner-border); background: var(--owner-bg); color: var(--owner-accent); }
+    .fx-badge-kept { border-color: var(--accent-main-border); background: var(--accent-main-bg); color: var(--accent-main); }
+    .fx-notmet-link { color: var(--accent-way); text-decoration: none; font-weight: 700; }
+    .fx-notmet-link:hover, .fx-notmet-link:focus-visible { text-decoration: underline; }
 `;
+
+function renderFilesGuardHtml(guard, showFullDetail = false) {
+  if (!guard) return '';
+  const cls = guard.ok ? 'fx-files-ok' : guard.status === 'missing-on-disk' ? 'fx-files-miss' : 'fx-files-warn';
+  const text = showFullDetail && !guard.ok ? guard.detailText : guard.shortText;
+  return `\n              <div class="fx-files-line"><span class="${cls}">Files: ${esc(text)}</span></div>`;
+}
 
 function renderMapRowHtml(row, targetPage) {
   const takeHtml = row.takeKeys.length > 0
@@ -2415,7 +2766,7 @@ function renderMapRowHtml(row, targetPage) {
     ? `<span class="fx-sep">&middot;</span> <span class="fx-pending">${esc(row.pendingText)}</span>${quoteHtml}${pageHtml}`
     : (row.quote ? `<span class="fx-sep">&middot;</span> <span class="fx-note">Your note:</span>${quoteHtml}` : '');
 
-  const searchText = [row.label, row.inGameNow, row.pendingText, row.quote, row.hubPage, ...row.takeKeys]
+  const searchText = [row.label, row.inGameNow, row.pendingText, row.quote, row.hubPage, row.filesGuard?.shortText, ...row.takeKeys]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
@@ -2423,6 +2774,8 @@ function renderMapRowHtml(row, targetPage) {
   const nameEl = targetPage
     ? `<a class="fx-name-link" href="${esc(targetPage)}#${esc(row.anchor)}">${esc(row.label)}</a>`
     : `<span class="fx-name">${esc(row.label)}</span>`;
+
+  const guardHtml = renderFilesGuardHtml(row.filesGuard, false);
 
   return `          <li class="fx-row fx-st-${esc(row.statusKey)}" data-status="${esc(row.statusKey)}" data-search="${esc(searchText)}">
             <span class="fx-dot fx-dot-${esc(row.statusKey)}" aria-hidden="true"></span>
@@ -2432,7 +2785,7 @@ function renderMapRowHtml(row, targetPage) {
               </div>
               <div class="fx-row-meta">
                 <span class="fx-now">In game: ${esc(row.inGameNow)}</span> ${pendingHtml}
-              </div>
+              </div>${guardHtml}
             </div>
           </li>`;
 }
@@ -2495,6 +2848,8 @@ ${row.takes.map(renderTakeCardHtml).join('\n')}
               </details>`
     : '\n              <div class="fx-row-meta"><span class="fx-note">0 catalogue looks recorded for this effect.</span></div>';
 
+  const guardHtml = renderFilesGuardHtml(row.filesGuard, true);
+
   return `          <li class="fx-row fx-st-${esc(row.statusKey)}" id="${esc(row.anchor)}">
             <span class="fx-dot fx-dot-${esc(row.statusKey)}" aria-hidden="true"></span>
             <div class="fx-row-body">
@@ -2503,7 +2858,7 @@ ${row.takes.map(renderTakeCardHtml).join('\n')}
               </div>
               <div class="fx-row-meta">
                 <span class="fx-now">In game: ${esc(row.inGameNow)}</span> ${pendingHtml}
-              </div>${looksDetails}
+              </div>${guardHtml}${looksDetails}
             </div>
           </li>`;
 }
@@ -2576,11 +2931,139 @@ ${extraHtml}
 `;
 }
 
+function renderRequirementsPageHtml(ownerReqs, computed) {
+  const statusBadgeCls = {
+    kept: 'fx-badge-kept',
+    broken: 'fx-badge-broken',
+    partial: 'fx-badge-partial',
+    not_known: '',
+  };
+
+  const navLinks = [
+    '<a class="jump-link is-owner" href="#not-met-today">Not met today <span class="jump-count">' + ownerReqs.notMetCount + '</span></a>',
+    ...ownerReqs.sections.map((s) => `<a class="jump-link" href="#${esc(s.id)}">${esc(s.title)} <span class="jump-count">${s.items.length}</span></a>`),
+    `<a class="jump-link" href="#conflicts">Conflicts <span class="jump-count">${ownerReqs.conflicts.length}</span></a>`,
+  ].join('\n        ');
+
+  const notMetLis = ownerReqs.notMet
+    .map((nm) => {
+      const linkHtml = nm.itemNum
+        ? `<a class="fx-notmet-link" href="#req-${nm.itemNum}">Item ${nm.itemNum}</a> &mdash; ${esc(nm.text.replace(/^Item\s+\d+:\s*/i, ''))}`
+        : esc(nm.text);
+      return `          <li class="fx-req-item"><span class="fx-req-num">#${nm.rank}</span> ${linkHtml}</li>`;
+    })
+    .join('\n');
+
+  const sectionsHtml = ownerReqs.sections
+    .map((sec) => {
+      const itemsHtml = sec.items
+        .map((it) => {
+          const bCls = statusBadgeCls[it.statusKey] || '';
+          const repLabel = `${it.repeatCount} time${it.repeatCount === 1 ? '' : 's'}`;
+          const subsHtml = it.subBullets.length > 0
+            ? `\n            <ul class="fx-req-sub">\n${it.subBullets.map((b) => `              <li>${esc(b)}</li>`).join('\n')}\n            </ul>`
+            : '';
+          return `          <li class="fx-req-item" id="req-${it.num}">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#${it.num}</span>
+              <span class="fx-req-summary">${esc(it.summary)}</span>
+              <span class="fx-req-meta">${esc(it.earliestDate)} &middot; ${esc(repLabel)}</span>
+              <span class="fx-badge ${bCls}">${esc(it.statusBadge)}</span>
+            </div>
+            <p class="fx-req-words">${esc(it.wordsText)}</p>${subsHtml}
+            <p class="fx-req-status-line"><strong>Status today:</strong> ${esc(it.statusText)}</p>
+          </li>`;
+        })
+        .join('\n');
+      return `      <section class="fx-group" id="${esc(sec.id)}">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">${esc(sec.title)}</span>
+          <span class="fx-class-chip">${sec.items.length}</span>
+        </h2>
+        <ul class="fx-list">
+${itemsHtml}
+        </ul>
+      </section>`;
+    })
+    .join('\n');
+
+  const conflictsHtml = ownerReqs.conflicts
+    .map((c) => `          <li class="fx-req-item">${esc(c)}</li>`)
+    .join('\n');
+
+  const couldNotReadHtml = ownerReqs.couldNotRead.length > 0
+    ? `\n      <section class="fx-group" id="what-could-not-be-read">
+        <h2 class="fx-group-heading"><span class="fx-group-left">What could not be read</span></h2>
+        <ul class="fx-list">
+${ownerReqs.couldNotRead.map((c) => `          <li class="fx-req-item">${esc(c)}</li>`).join('\n')}
+        </ul>
+      </section>`
+    : '';
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Everything You Said About Visual Effects — Dead Star Remake</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <style>${PAGE_CSS}</style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="fx-back" href="index.html">&larr; Back to Visual Effects map</a>
+      <h1>Everything you have said about visual effects</h1>
+      <p class="updated-line"><strong>${ownerReqs.totalCount}</strong> requirements across <strong>${ownerReqs.daysCount}</strong> days${ownerReqs.dateSpan ? ` (${esc(ownerReqs.dateSpan)})` : ''} &middot; <strong>${ownerReqs.notMetCount}</strong> not met today &middot; Computed <strong>${esc(computed.display)}</strong></p>
+      <p class="fx-clock-note">All times are UTC. Generated directly from the ledger's verbatim OWNER-REQUIREMENTS.md (swear words masked on this public page only; unmasked verbatim text lives in the ledger on your PC).</p>
+      <section class="fx-summary" aria-label="Requirements overview">
+        <p class="fx-summary-label">Overview</p>
+${ownerReqs.introBullets.map((b) => `        <p>${esc(b)}</p>`).join('\n')}
+      </section>
+      <nav class="jump-nav" aria-label="Requirement sections">
+        ${navLinks}
+      </nav>
+    </header>
+
+    <main>
+      <section class="fx-group" id="not-met-today">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Not met today (most repeated first)</span>
+          <span class="fx-class-chip">${ownerReqs.notMetCount}</span>
+        </h2>
+        <ul class="fx-list">
+${notMetLis}
+        </ul>${ownerReqs.partMetNote ? `\n        <p class="fx-footnote">${esc(ownerReqs.partMetNote)}</p>` : ''}
+      </section>
+
+${sectionsHtml}
+
+      <section class="fx-group" id="conflicts">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Conflicts (both kept above; the later one stands unless you say otherwise)</span>
+          <span class="fx-class-chip">${ownerReqs.conflicts.length}</span>
+        </h2>
+        <ul class="fx-list">
+${conflictsHtml}
+        </ul>
+      </section>${couldNotReadHtml}
+    </main>
+  </div>
+</body>
+</html>
+`;
+}
+
 function renderIndexHtml(model) {
   const {
     computed,
     summaryLines,
     looksSummaryLines,
+    ownerReqs,
     waiting,
     ships,
     nonShipSections,
@@ -2594,9 +3077,14 @@ function renderIndexHtml(model) {
     (l) => `          <li class="fx-legend-item"><span class="fx-dot fx-dot-${esc(l.key)}" aria-hidden="true"></span><strong>${esc(l.label)}</strong> &mdash; ${esc(l.note)}</li>`,
   ).join('\n');
 
-  const rulesHtml = OWNER_RULES.map(
-    (r) => `          <li><span class="fx-rule-head">${esc(r.topic)}</span><span class="fx-rule-date">(${esc(r.date)})</span><span class="fx-rule-quote">${esc(r.text)}</span></li>`,
-  ).join('\n');
+  const notMetMainHtml = (ownerReqs.notMet || [])
+    .map((nm) => {
+      const linkHtml = nm.itemNum
+        ? `<a class="fx-notmet-link" href="requirements.html#req-${nm.itemNum}">Item ${nm.itemNum}</a>: ${esc(nm.text.replace(/^Item\s+\d+:\s*/i, ''))}`
+        : esc(nm.text);
+      return `          <li>${linkHtml}</li>`;
+    })
+    .join('\n');
 
   const eitherOrHtml = waiting.eitherOr
     .map((item) => {
@@ -2605,7 +3093,10 @@ function renderIndexHtml(model) {
           const tag = s.inMain ? ' (in the game now)' : s.landsTonight ? ' (lands tonight)' : '';
           const tk = s.takeKey ? ` <span class="fx-take">${esc(s.takeKey)}</span>` : '';
           const w = s.words ? ` <span class="fx-quote">&ldquo;${esc(s.words)}&rdquo;</span>` : '';
-          return `              <li><strong>${esc(s.label)}:</strong> ${esc(s.look)}${tk}${esc(tag)}${w}</li>`;
+          const fg = s.filesGuard
+            ? ` <span class="${s.filesGuard.ok ? 'fx-files-ok' : s.filesGuard.status === 'missing-on-disk' ? 'fx-files-miss' : 'fx-files-warn'}">[Files: ${esc(s.filesGuard.shortText)}]</span>`
+            : '';
+          return `              <li><strong>${esc(s.label)}:</strong> ${esc(s.look)}${tk}${esc(tag)}${w}${fg}</li>`;
         })
         .join('\n');
       const extra = item.extraNote ? `\n            <p class="fx-card-sub">${esc(item.extraNote)}</p>` : '';
@@ -2714,6 +3205,11 @@ ${rowsHtml}
 ${summaryLines.map((line) => `        <p>${esc(line)}</p>`).join('\n')}
       </section>
 
+      <section class="fx-req-banner" aria-label="Your requirements summary">
+        <p>${ownerReqs.totalCount} things you have said about effects, on ${ownerReqs.daysCount} days: ${ownerReqs.notMetCount} are not met today</p>
+        <a class="fx-page-link" href="requirements.html">Read all ${ownerReqs.totalCount} requirements &rarr;</a>
+      </section>
+
       <section class="fx-summary fx-summary-looks" aria-label="All looks totals">
         <p class="fx-summary-label">Every look in the catalogue accounted for</p>
 ${looksSummaryLines.map((line) => `        <p>${esc(line)}</p>`).join('\n')}
@@ -2725,7 +3221,8 @@ ${legendHtml}
 
       <nav class="jump-nav" aria-label="Sections">
         <a class="jump-link is-owner" href="#waiting-on-you">Waiting on you <span class="jump-count">${waitingTotal}</span></a>
-        <a class="jump-link" href="#your-rules">Your rules <span class="jump-count">${OWNER_RULES.length}</span></a>
+        <a class="jump-link" href="#your-rules">Not met today <span class="jump-count">${ownerReqs.notMetCount}</span></a>
+        <a class="jump-link" href="requirements.html">All ${ownerReqs.totalCount} requirements &rarr;</a>
         <a class="jump-link" href="#ships">15 Ships</a>
         <a class="jump-link" href="#sec-stations">Stations &amp; Outposts</a>
         <a class="jump-link" href="#sec-turrets">Turrets &amp; Defences</a>
@@ -2755,13 +3252,13 @@ ${legendHtml}
     <main>
       <section class="timeline-section fx-rules-section" id="your-rules">
         <h2 class="section-heading">
-          <span class="section-heading-title">How every effects page must work (your rules)</span>
-          <span class="section-count">${OWNER_RULES.length}</span>
+          <span class="section-heading-title">How every effects page must work (your rules) &mdash; Not met today</span>
+          <a class="fx-page-link" href="requirements.html">All ${ownerReqs.totalCount} requirements (14 headings) &rarr;</a>
         </h2>
-        <p class="fx-rules-intro">Every effects page is checked against these rules before you see it. Quoted in your own words with the day you said them.</p>
+        <p class="fx-rules-intro">${ownerReqs.totalCount} things you have said about effects across ${ownerReqs.daysCount} days${ownerReqs.dateSpan ? ` (${esc(ownerReqs.dateSpan)})` : ''}. Below are all ${ownerReqs.notMetCount} requirements not met today, most repeated first; tap any item or the link above for the full dated list in your own words.</p>
         <ol class="fx-rules-list">
-${rulesHtml}
-        </ol>
+${notMetMainHtml}
+        </ol>${ownerReqs.partMetNote ? `\n        <p class="fx-footnote">${esc(ownerReqs.partMetNote)}</p>` : ''}
       </section>
 
       <section class="timeline-section section-owner" id="waiting-on-you">
@@ -2864,7 +3361,7 @@ ${nonShipHtml}${unmatchedHtml}
 }
 
 function renderPlainTextReport(model) {
-  const { computed, summaryLines, looksSummaryLines, waiting, ships, nonShipSections, sharedLibraryCount, unmatchedNote } = model;
+  const { computed, summaryLines, looksSummaryLines, ownerReqs, waiting, ships, nonShipSections, sharedLibraryCount, unmatchedNote } = model;
   const mark = {
     in_game: '[GREEN: In the game]',
     on_its_way: '[BLUE: On its way]',
@@ -2880,6 +3377,7 @@ function renderPlainTextReport(model) {
   out.push('');
   out.push('WHERE YOUR 75 PICKS & 10 OPEN CHOICES STAND');
   for (const line of summaryLines) out.push(line);
+  out.push(`${ownerReqs.totalCount} things you have said about effects, on ${ownerReqs.daysCount} days: ${ownerReqs.notMetCount} are not met today (full list: requirements.html)`);
   out.push('');
   out.push('EVERY LOOK IN THE CATALOGUE ACCOUNTED FOR');
   for (const line of looksSummaryLines) out.push(line);
@@ -2887,10 +3385,11 @@ function renderPlainTextReport(model) {
   out.push('LEGEND');
   for (const l of LEGEND) out.push(`- ${mark[l.key]} — ${l.note}`);
   out.push('');
-  out.push(`=== HOW EVERY EFFECTS PAGE MUST WORK (YOUR RULES) (${OWNER_RULES.length}) ===`);
-  OWNER_RULES.forEach((r, i) => {
-    out.push(`${i + 1}. ${r.topic} (${r.date}): ${r.text}`);
-  });
+  out.push(`=== NOT MET TODAY — MOST REPEATED FIRST (${ownerReqs.notMetCount} of ${ownerReqs.totalCount} requirements -> requirements.html) ===`);
+  for (const nm of ownerReqs.notMet || []) {
+    out.push(`${nm.rank}. ${nm.text}`);
+  }
+  if (ownerReqs.partMetNote) out.push(ownerReqs.partMetNote);
   out.push('');
   const waitingTotal = waiting.eitherOr.length + waiting.refinements.length + waiting.readyOnPages.length;
   out.push(`=== WAITING ON YOU (${waitingTotal}) ===`);
@@ -2936,8 +3435,9 @@ function renderPlainTextReport(model) {
       const q = r.quote ? ` "${r.quote}"` : '';
       const pg = r.hubPage ? ` (${r.hubPage})` : '';
       const lc = r.takes.length ? ` {${r.takes.length} look${r.takes.length === 1 ? '' : 's'}}` : '';
+      const fg = r.filesGuard ? ` | Files: ${r.filesGuard.shortText}` : '';
       const tail = r.pendingText ? ` | ${r.pendingText}${q}${pg}` : (r.quote ? ` | Your note:${q}` : '');
-      out.push(`  ${mark[r.statusKey]} ${r.label}${tk}${lc} — In game: ${r.inGameNow}${tail}`);
+      out.push(`  ${mark[r.statusKey]} ${r.label}${tk}${lc} — In game: ${r.inGameNow}${tail}${fg}`);
     }
   });
   for (const sec of nonShipSections) {
@@ -2948,8 +3448,9 @@ function renderPlainTextReport(model) {
       const q = r.quote ? ` "${r.quote}"` : '';
       const pg = r.hubPage ? ` (${r.hubPage})` : '';
       const lc = r.takes.length ? ` {${r.takes.length} look${r.takes.length === 1 ? '' : 's'}}` : '';
+      const fg = r.filesGuard ? ` | Files: ${r.filesGuard.shortText}` : '';
       const tail = r.pendingText ? ` | ${r.pendingText}${q}${pg}` : (r.quote ? ` | Your note:${q}` : '');
-      out.push(`  ${mark[r.statusKey]} ${r.label}${tk}${lc} — In game: ${r.inGameNow}${tail}`);
+      out.push(`  ${mark[r.statusKey]} ${r.label}${tk}${lc} — In game: ${r.inGameNow}${tail}${fg}`);
     }
     if (sec.id === 'shared') {
       out.push(`  Plus: Shared Picture & Flip-Book Library (${sharedLibraryCount} unassigned looks -> groups/shared-library.html)`);
@@ -3015,6 +3516,11 @@ function main() {
   const pagesJson = safeReadJson(path.join(opts.ledgerDir, 'data', 'pages.json'));
   const ownerPicksMdPath = path.join(opts.ledgerDir, 'OWNER-PICKS.md');
   const ownerPicksMd = fs.existsSync(ownerPicksMdPath) ? fs.readFileSync(ownerPicksMdPath, 'utf8') : '';
+  const ownerReqsMdPath = path.join(opts.ledgerDir, 'OWNER-REQUIREMENTS.md');
+  const ownerReqsMd = fs.existsSync(ownerReqsMdPath) ? fs.readFileSync(ownerReqsMdPath, 'utf8') : '';
+  const ownerReqs = parseOwnerRequirements(ownerReqsMd);
+  const pickGuardRaw = safeReadJson(path.join(opts.ledgerDir, 'data', 'pick-guard.json'));
+  const pickGuardLookup = buildPickGuardLookup(pickGuardRaw);
 
   const vaultManifest = safeReadJson(path.join(opts.vaultDir, 'VAULT-MANIFEST.json'));
   const vaultSet = vaultManifest && Array.isArray(vaultManifest.files)
@@ -3057,6 +3563,7 @@ function main() {
     landingInMain,
     vaultSet,
     jugMetricsById,
+    pickGuardLookup,
   );
   const takesByEffect = new Map();
   for (const t of enrichedById.values()) {
@@ -3086,7 +3593,7 @@ function main() {
   const onTheirWay = counts.landsTonight + counts.batch2 + counts.batch3;
 
   // 5. Build waiting-on-you + 15 ships + non-ship sections
-  const waiting = buildWaitingOnOwner(picks, openChoices, catalog, hubLookup, mainState);
+  const waiting = buildWaitingOnOwner(picks, openChoices, catalog, hubLookup, mainState, pickGuardLookup);
   const waitingActionableCount = waiting.eitherOr.length + waiting.refinements.length + waiting.readyOnPages.length;
 
   const effectsById = new Map(catalog.effects.map((e) => [e.id, e]));
@@ -3102,6 +3609,7 @@ function main() {
     mainState,
     takesByEffect,
     enrichedById,
+    pickGuardLookup,
     renderedPickIndices,
     renderedChoiceIds,
     accountedTakeIds,
@@ -3178,11 +3686,18 @@ function main() {
   if (counts.openChoicesWithOneInGame > 0) choiceProgress.push(`${counts.openChoicesWithOneInGame} already has one look in the game`);
   if (counts.openChoicesWithOneLandingTonight > 0) choiceProgress.push(`${counts.openChoicesWithOneLandingTonight} more have one look landing tonight`);
 
+  const guardSummaryLine = pickGuardLookup.loaded
+    ? pickGuardLookup.raw.ok
+      ? `Files guard: all ${pickGuardLookup.raw.numberedPicksChecked} picks and all ${pickGuardLookup.raw.openChoiceLooksChecked} open-choice looks have every raw file whole on disk, catalogued and backed up in the vault.`
+      : `Files guard: ${pickGuardLookup.raw.numberedWholeCount} of your ${pickGuardLookup.raw.numberedPicksChecked} picks (and ${pickGuardLookup.raw.openChoiceLooksWholeCount} of ${pickGuardLookup.raw.openChoiceLooksChecked} open-choice looks) have every raw file whole on disk, catalogued and backed up in the vault; ${pickGuardLookup.raw.missingOnDiskCount} are missing pruned source files on disk, and ${pickGuardLookup.raw.missingTakeCount + pickGuardLookup.raw.uncataloguedOrUnvaultedOnlyCount} have files on disk still needing catalogue/vault entries.`
+    : 'Files guard: not run yet (run the ledger health check).';
+
   const summaryLines = [
     `${counts.inGame} of your ${counts.totalPicks} picks are in the game right now.`,
     `${onTheirWay} of your ${counts.totalPicks} picks are on their way and need nothing from you (${wayParts.join(', ')}).`,
     `${waitingActionableCount} things wait for you: ${waiting.eitherOr.length} either-or choices (${choiceProgress.join('; ')}), ${waiting.refinements.length} picks waiting on your note or where they go, and ${waiting.readyOnPages.length} effects on pick pages with ready looks and no pick yet (${waiting.readyOffPages.length} more original effects have ready looks not on a pick page yet).`,
     `${counts.stopped} picks you stopped or rejected are held back until you ask for new looks.${counts.unknown > 0 ? ` ${counts.unknown} picks are not known yet.` : ''}`,
+    guardSummaryLine,
   ];
 
   const pickedTakesCount = takeStats.byVerdict.picked + takeStats.byVerdict.picked_open;
@@ -3199,15 +3714,36 @@ function main() {
     : null;
 
   const model = {
-    schema: 'dead-star-effects-tracker-v2',
+    schema: 'dead-star-effects-tracker-v3',
     computed,
     clockNote: 'All look dates and times are in UTC (from each take\'s recorded file timestamp in the catalogue).',
     counts: {
       picks: { ...counts, onTheirWay, waitingActionable: waitingActionableCount, readyOffPages: waiting.readyOffPages.length },
       looks: takeStats,
+      pickGuard: pickGuardLookup.loaded
+        ? {
+            computedUtc: pickGuardLookup.raw.computedUtc,
+            ok: pickGuardLookup.raw.ok,
+            picksChecked: pickGuardLookup.raw.picksChecked,
+            wholeCount: pickGuardLookup.raw.wholeCount,
+            numberedWholeCount: pickGuardLookup.raw.numberedWholeCount,
+            openChoiceLooksWholeCount: pickGuardLookup.raw.openChoiceLooksWholeCount,
+            problemCount: pickGuardLookup.raw.problemCount,
+            missingOnDiskCount: pickGuardLookup.raw.missingOnDiskCount,
+            missingTakeCount: pickGuardLookup.raw.missingTakeCount,
+            uncataloguedOrUnvaultedOnlyCount: pickGuardLookup.raw.uncataloguedOrUnvaultedOnlyCount,
+          }
+        : null,
+      requirements: {
+        totalCount: ownerReqs.totalCount,
+        daysCount: ownerReqs.daysCount,
+        notMetCount: ownerReqs.notMetCount,
+        partMetCount: ownerReqs.partMetCount,
+        droppedQuotes: ownerReqs.droppedQuotes.length,
+      },
       hubPagesKnown: (pagesJson?.pages || []).length,
     },
-    ownerRules: OWNER_RULES,
+    ownerReqs,
     summaryLines,
     looksSummaryLines,
     legend: LEGEND,
@@ -3219,10 +3755,19 @@ function main() {
     unknownReasons,
   };
 
-  // Compact public data.json (strip full 3,931 take arrays from data.json so index stays light;
-  // every ship/group page holds its full looks list!)
+  // Compact public data.json (strip full 3,931 take arrays and full 111 requirement prose from data.json so index stays light)
   const publicData = {
     ...model,
+    ownerReqs: {
+      totalCount: ownerReqs.totalCount,
+      daysCount: ownerReqs.daysCount,
+      dateSpan: ownerReqs.dateSpan,
+      notMetCount: ownerReqs.notMetCount,
+      partMetCount: ownerReqs.partMetCount,
+      notMet: ownerReqs.notMet,
+      partMetNote: ownerReqs.partMetNote,
+      page: 'requirements.html',
+    },
     ships: ships.map((s) => ({
       ...s,
       rows: s.rows.map(({ takes, ...rest }) => ({ ...rest, looksCount: takes.length })),
@@ -3238,6 +3783,7 @@ function main() {
   const dataJsonText = JSON.stringify(publicData, null, 2) + '\n';
   outputs.push({ rel: 'data.json', content: dataJsonText, isHtml: false });
   outputs.push({ rel: 'index.html', content: renderIndexHtml(model), isHtml: true });
+  outputs.push({ rel: 'requirements.html', content: renderRequirementsPageHtml(ownerReqs, computed), isHtml: true });
 
   ships.forEach((ship, idx) => {
     const prev = idx > 0 ? { href: `${ships[idx - 1].slug}.html`, label: ships[idx - 1].name } : null;

@@ -1,0 +1,1642 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Everything You Said About Visual Effects — Dead Star Remake</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .fx-back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.3rem;
+      margin-bottom: 0.55rem;
+      color: var(--accent-way);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fx-back:hover, .fx-back:focus-visible { text-decoration: underline; outline: 2px solid var(--accent-way); outline-offset: 2px; }
+    .fx-clock-note { margin: 0 0 0.7rem; font-size: 0.84rem; color: var(--text-muted); }
+
+    .fx-summary {
+      margin: 0.65rem 0 0.8rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-main);
+      border-radius: 0.55rem;
+      background: var(--surface);
+    }
+    .fx-summary-looks { border-left-color: var(--accent-way); }
+    .fx-summary-label {
+      margin: 0 0 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .fx-summary p { margin: 0 0 0.38rem; font-size: 0.96rem; line-height: 1.46; color: var(--text); }
+    .fx-summary p:last-child { margin-bottom: 0; }
+
+    .fx-legend {
+      margin: 0.75rem 0 0;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.34rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+    .fx-legend-item { display: flex; align-items: baseline; gap: 0.5rem; line-height: 1.4; }
+    .fx-legend-item strong { color: var(--text); white-space: nowrap; }
+
+    .fx-dot {
+      display: inline-block;
+      width: 0.62rem;
+      height: 0.62rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transform: translateY(0.05rem);
+    }
+    .fx-dot-in_game { background: var(--accent-main); }
+    .fx-dot-on_its_way { background: var(--accent-way); }
+    .fx-dot-rebuilding { background: var(--accent-building); }
+    .fx-dot-waiting_owner { background: var(--owner-accent); }
+    .fx-dot-stopped { background: var(--error-border); }
+    .fx-dot-no_looks { background: var(--text-muted); }
+
+    .fx-rules-section {
+      padding: 0.9rem 0.95rem 1rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-building);
+      border-radius: 0.55rem;
+      background: var(--surface);
+    }
+    .fx-rules-intro { margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.45; }
+    .fx-rules-list { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .fx-rules-list li { font-size: 0.89rem; line-height: 1.45; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .fx-rule-head { color: var(--text); font-weight: 700; }
+    .fx-rule-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-left: 0.35rem; }
+    .fx-rule-quote { display: block; margin-top: 0.14rem; color: var(--text); }
+
+    .fx-wait-sub {
+      margin: 1rem 0 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f3d28a;
+    }
+    .fx-wait-sub:first-of-type { margin-top: 0.2rem; }
+    .fx-wait-title { font-size: 0.97rem; font-weight: 700; color: var(--owner-text); line-height: 1.35; }
+    .fx-look-inline { font-weight: 400; color: #f3d28a; }
+    .fx-wait-status { margin: 0.24rem 0 0.34rem; font-size: 0.91rem; color: var(--owner-accent); font-weight: 600; }
+    .fx-options { margin: 0.24rem 0 0.38rem; padding-left: 1.15rem; font-size: 0.89rem; color: var(--owner-text); line-height: 1.44; }
+    .fx-options li { margin-bottom: 0.2rem; }
+    .fx-card-sub { margin: 0.2rem 0; font-size: 0.86rem; color: #e6cfa3; line-height: 1.4; }
+    .fx-card-where { margin: 0.28rem 0 0; font-size: 0.86rem; color: var(--owner-text); }
+
+    .fx-offpage-details {
+      margin-top: 0.85rem;
+      padding: 0.6rem 0.8rem;
+      border: 1px dashed var(--owner-border);
+      border-radius: 0.45rem;
+      background: rgba(0, 0, 0, 0.16);
+      font-size: 0.86rem;
+      color: #e6cfa3;
+    }
+    .fx-offpage-details summary { cursor: pointer; font-weight: 700; color: var(--owner-text); padding: 0.15rem 0; }
+    .fx-offpage-list { margin: 0.5rem 0 0; padding-left: 1.15rem; line-height: 1.48; }
+    .fx-offpage-list li { margin-bottom: 0.22rem; }
+
+    .fx-ship-jumps { margin-top: 0.55rem; }
+    .fx-ship-jump { font-size: 0.8rem; padding: 0.2rem 0.5rem; min-height: 2rem; }
+
+    .fx-group { margin-bottom: 1.5rem; scroll-margin-top: 0.9rem; }
+    .fx-group-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 0.45rem;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 0.45rem;
+      background: var(--surface-raised);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .fx-group-left { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .fx-class-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 0.08rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    .fx-page-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0.15rem 0.55rem;
+      border: 1px solid var(--accent-way);
+      border-radius: 0.35rem;
+      color: var(--accent-way);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .fx-page-link:hover, .fx-page-link:focus-visible { background: #1d3a5c; color: #fff; outline: 2px solid var(--accent-way); outline-offset: 2px; }
+
+    .fx-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .fx-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-top: 1px solid var(--border);
+      min-width: 0;
+      scroll-margin-top: 0.9rem;
+    }
+    .fx-row:first-child { border-top: 0; }
+    .fx-row .fx-dot { margin-top: 0.38rem; }
+    .fx-row-body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+    .fx-row-top { font-size: 0.95rem; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; }
+    .fx-name { font-weight: 700; color: var(--text); }
+    .fx-name-link { color: var(--text); text-decoration: none; font-weight: 700; }
+    .fx-name-link:hover, .fx-name-link:focus-visible { color: var(--accent-way); text-decoration: underline; }
+    .fx-take {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+    .fx-looks-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-way);
+      text-decoration: none;
+      padding: 0.04rem 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-raised);
+    }
+    .fx-looks-pill:hover, .fx-looks-pill:focus-visible { border-color: var(--accent-way); color: #fff; }
+    .fx-row-meta { margin-top: 0.14rem; font-size: 0.87rem; line-height: 1.4; color: var(--text-secondary); }
+    .fx-now { color: var(--text-secondary); }
+    .fx-sep { margin: 0 0.25rem; color: var(--text-muted); }
+    .fx-st-on_its_way .fx-pending { color: var(--accent-way); font-weight: 600; }
+    .fx-st-rebuilding .fx-pending { color: var(--accent-building); font-weight: 600; }
+    .fx-st-waiting_owner .fx-pending { color: var(--owner-accent); font-weight: 600; }
+    .fx-st-stopped .fx-pending { color: var(--error-text); font-weight: 600; }
+    .fx-st-no_looks .fx-pending { color: var(--text-muted); }
+    .fx-quote { color: var(--text); font-style: italic; }
+    .fx-where { color: var(--text-muted); font-size: 0.83rem; }
+    .fx-note { color: var(--text-muted); }
+
+    /* Collapsed looks list on per-ship / per-group pages */
+    .fx-looks-details {
+      margin-top: 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      background: var(--bg);
+    }
+    .fx-looks-details summary {
+      cursor: pointer;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-way);
+      min-height: 2.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .fx-looks-details summary:hover { color: var(--text); }
+    .fx-take-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+    .fx-take-card {
+      padding: 0.55rem 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+    .fx-take-card:first-child { border-top: 0; }
+    .fx-take-card.is-live { background: rgba(74, 222, 128, 0.06); }
+    .fx-take-card.is-tonight { background: rgba(96, 165, 250, 0.06); }
+    .fx-take-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .fx-take-time {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--accent-way);
+      white-space: nowrap;
+    }
+    .fx-take-title { font-weight: 700; color: var(--text); }
+    .fx-badge {
+      display: inline-block;
+      padding: 0.03rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-raised);
+      color: var(--text-secondary);
+    }
+    .fx-badge-live { border-color: var(--accent-main-border); background: var(--accent-main-bg); color: var(--accent-main); }
+    .fx-badge-tonight { border-color: var(--accent-way); color: var(--accent-way); }
+    .fx-badge-picked { border-color: var(--owner-border); background: var(--owner-bg); color: var(--owner-accent); }
+    .fx-badge-rejected { border-color: var(--error-border); background: var(--error-bg); color: var(--error-text); }
+
+    .fx-facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.16rem; color: var(--text-secondary); }
+    .fx-facts strong { color: var(--text); font-weight: 600; }
+
+    .fx-group[hidden], .fx-row[hidden] { display: none; }
+    .fx-footnote { margin: 1.5rem 0 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.45; }
+
+    .fx-files-line { margin-top: 0.16rem; font-size: 0.82rem; line-height: 1.38; }
+    .fx-files-ok { color: var(--accent-main); font-weight: 600; }
+    .fx-files-warn { color: var(--owner-accent); font-weight: 600; }
+    .fx-files-miss { color: var(--error-text); font-weight: 700; }
+
+    .fx-req-banner {
+      margin: 0.65rem 0 0.8rem;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--error-border);
+      border-radius: 0.55rem;
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.8rem;
+    }
+    .fx-req-banner p { margin: 0; font-size: 0.95rem; line-height: 1.44; color: var(--text); font-weight: 600; }
+    .fx-req-item { padding: 0.55rem 0.7rem; border-top: 1px solid var(--border); font-size: 0.88rem; line-height: 1.46; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .fx-req-item:first-child { border-top: 0; }
+    .fx-req-head-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.5rem; margin-bottom: 0.2rem; }
+    .fx-req-num { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--accent-way); }
+    .fx-req-summary { font-weight: 700; color: var(--text); }
+    .fx-req-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
+    .fx-req-words { margin: 0.2rem 0; color: var(--text); }
+    .fx-req-status-line { margin: 0.22rem 0 0; font-size: 0.84rem; color: var(--text-secondary); }
+    .fx-req-sub { margin: 0.28rem 0 0.2rem; padding-left: 1.15rem; color: var(--text); }
+    .fx-req-sub li { margin-bottom: 0.2rem; }
+    .fx-badge-broken { border-color: var(--error-border); background: var(--error-bg); color: var(--error-text); }
+    .fx-badge-partial { border-color: var(--owner-border); background: var(--owner-bg); color: var(--owner-accent); }
+    .fx-badge-kept { border-color: var(--accent-main-border); background: var(--accent-main-bg); color: var(--accent-main); }
+    .fx-notmet-link { color: var(--accent-way); text-decoration: none; font-weight: 700; }
+    .fx-notmet-link:hover, .fx-notmet-link:focus-visible { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="fx-back" href="index.html">&larr; Back to Visual Effects map</a>
+      <h1>Everything you have said about visual effects</h1>
+      <p class="updated-line"><strong>111</strong> requirements across <strong>39</strong> days (13 Oct to 9 Dec 2026) &middot; <strong>17</strong> not met today &middot; Computed <strong>9 Dec 2026, 1:39 AM (9 Dec 2026 06:39 UTC)</strong></p>
+      <p class="fx-clock-note">All times are UTC. Generated directly from the ledger's verbatim OWNER-REQUIREMENTS.md (swear words masked on this public page only; unmasked verbatim text lives in the ledger on your PC).</p>
+      <section class="fx-summary" aria-label="Requirements overview">
+        <p class="fx-summary-label">Overview</p>
+        <p>I found 111 separate requirements you gave about effects, from 39 different days (13 Oct to 9 Dec 2026).</p>
+        <p>Said most often: remaster, not remake: clearly different, judged by eye, never measured against the original (23 times, 24 Oct to 29 Nov); nothing gets lost and every effect is accounted for (21 times, 29 Nov to 9 Dec); a fast automatic generator, never hand-made (14 times); the aiming line and charge-ups seen by everyone (12 times, all on 13 Nov); many clearly different options to choose from (8 times).</p>
+        <p>17 of the 111 are not met today, and 5 more only in part. The biggest: the effects GitHub page and the complete effects ledger do not exist yet, 34 of your 75 picks are not in the game, and the pages have no drag-able playback and no note box.</p>
+        <p>Everything in quotes below is your own words with the date you said it. Nothing in quotes is reworded.</p>
+      </section>
+      <nav class="jump-nav" aria-label="Requirement sections">
+        <a class="jump-link is-owner" href="#not-met-today">Not met today <span class="jump-count">17</span></a>
+        <a class="jump-link" href="#nothing-gets-lost">Nothing gets lost <span class="jump-count">15</span></a>
+        <a class="jump-link" href="#how-a-page-must-read">How a page must read <span class="jump-count">12</span></a>
+        <a class="jump-link" href="#playback-and-comparing">Playback and comparing <span class="jump-count">4</span></a>
+        <a class="jump-link" href="#picking">Picking <span class="jump-count">7</span></a>
+        <a class="jump-link" href="#what-every-look-must-keep">What every look must keep <span class="jump-count">14</span></a>
+        <a class="jump-link" href="#style-and-quality">Style and quality <span class="jump-count">33</span></a>
+        <a class="jump-link" href="#variety">Variety <span class="jump-count">4</span></a>
+        <a class="jump-link" href="#which-tools">Which tools <span class="jump-count">11</span></a>
+        <a class="jump-link" href="#what-goes-into-the-game">What goes into the game and when <span class="jump-count">6</span></a>
+        <a class="jump-link" href="#how-the-work-is-run">How the work is run <span class="jump-count">3</span></a>
+        <a class="jump-link" href="#praised-and-kept">Praised and kept <span class="jump-count">1</span></a>
+        <a class="jump-link" href="#rejected">Rejected <span class="jump-count">1</span></a>
+        <a class="jump-link" href="#conflicts">Conflicts <span class="jump-count">9</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="fx-group" id="not-met-today">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Not met today (most repeated first)</span>
+          <span class="fx-class-chip">17</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item"><span class="fx-req-num">#1</span> <a class="fx-notmet-link" href="#req-56">Item 56</a> &mdash; never measure against the original; judge by eye (13 times). The ledger's 6 to 7 December standard gates every take on numbers measured against the original.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#2</span> <a class="fx-notmet-link" href="#req-1">Item 1</a> &mdash; effects and ledgers never lost; organising them is Claude's job (12 times). Working files behind five picks were pruned; pick dependencies are not catalogued; his verdict tonight.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#3</span> <a class="fx-notmet-link" href="#req-15">Item 15</a> &mdash; be thoughtful; no micromanaging (6 times).</li>
+          <li class="fx-req-item"><span class="fx-req-num">#4</span> <a class="fx-notmet-link" href="#req-29">Item 29</a> &mdash; pause, play and drag the timeline; compare easily (6 times). Pages loop gif-like strips.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#5</span> <a class="fx-notmet-link" href="#req-81">Item 81</a> &mdash; every ship its own engine trail (6 times). Only 2 of 15 ships in the game.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#6</span> <a class="fx-notmet-link" href="#req-102">Item 102</a> &mdash; every effect replaced (6 times). 59 still the original with no candidates.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#7</span> <a class="fx-notmet-link" href="#req-108">Item 108</a> &mdash; never freeze his PC (6 times).</li>
+          <li class="fx-req-item"><span class="fx-req-num">#8</span> <a class="fx-notmet-link" href="#req-101">Item 101</a> &mdash; his picks into the game (5 times). 34 of 75 not in the game.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#9</span> <a class="fx-notmet-link" href="#req-83">Item 83</a> &mdash; special-handling picks (dome, cones, buff aura) in the game (5 times).</li>
+          <li class="fx-req-item"><span class="fx-req-num">#10</span> <a class="fx-notmet-link" href="#req-24">Item 24</a> &mdash; a note box on the pages (4 times). None on the six family pages.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#11</span> <a class="fx-notmet-link" href="#req-78">Item 78</a> &mdash; the Herald's shock cannon varies per shot (4 times). His pick is not wired.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#12</span> <a class="fx-notmet-link" href="#req-4">Item 4</a> &mdash; the effects GitHub page (3 times). Not live.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#13</span> <a class="fx-notmet-link" href="#req-5">Item 5</a> &mdash; the complete effects ledger as artifacts (3 times). 47 of 247 effects are on pages.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#14</span> <a class="fx-notmet-link" href="#req-16">Item 16</a> &mdash; a ledger a human reads easily (3 times).</li>
+          <li class="fx-req-item"><span class="fx-req-num">#15</span> <a class="fx-notmet-link" href="#req-35">Item 35</a> &mdash; one final polish of picked looks (3 times). None exists.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#16</span> <a class="fx-notmet-link" href="#req-33">Item 33</a> &mdash; never pick twice (2 times). 10 open choices.</li>
+          <li class="fx-req-item"><span class="fx-req-num">#17</span> <a class="fx-notmet-link" href="#req-10">Item 10</a> &mdash; each look's tech-stack efficiency shown (1 time). On no page.</li>
+        </ul>
+        <p class="fx-footnote">Met only in part: items 6, 7 and 8 (only on the six family pages), item 26 (page 3 has stills), item 82 (the inner saw blade waits for him).</p>
+      </section>
+
+      <section class="fx-group" id="nothing-gets-lost">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Nothing gets lost</span>
+          <span class="fx-class-chip">15</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-1">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#1</span>
+              <span class="fx-req-summary">Effects, takes and ledgers are never lost or forgotten; keeping them organised is Claude's job, without being told.</span>
+              <span class="fx-req-meta">2026-12-06 05:41 UTC &middot; 12 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Im getting frustrated of seeing lost effect ledgers. It gets extremely tiring and i cant tell which is which and which is made with the latest standards.&quot; (2026-12-06 05:41). Again: 2026-12-06 05:55 &quot;Also you need to figure our a way or system so these f***ing effects ans ledgers dont get lost.&quot;; 2026-12-08 19:15 &quot;Effects for weapons and stuff ia going to be a f***ing messy because of this issue of randomly losing ledgers&quot;; 2026-12-09 05:22 &quot;effects, effects is mainly organization issues and possibly standard/quality issues.&quot;; 2026-12-09 05:30 &quot;the organization may have gotten so f***ing bad, ledgers and generated effects being lost&quot;; 2026-12-09 05:35 &quot;this is mainly your f***ing fault ok , you make effects and you just randomly forget and lose them. that s*** f***ing pisses me off ok.&quot;; 2026-12-09 05:44 &quot;Im just f***ing pissed off about the effects. No organization i dont know where anything is at.&quot;; 2026-12-09 05:49 &quot;IM STILL F***ING PISSED WITH A LL THE F***ING EFFECTS. IF YOU JUST STAY ORGANIZED THIS WOULD NEVER HAPPEN.&quot;; 2026-12-09 05:54 &quot;YES, DO YOU HAVE A F***ING PLAN TO ORGANIZE ALL THE F***ING EFFECTS.&quot;; 2026-12-09 05:59 &quot;do you UNDERSTAND why i'm irritated about the visual effects being lost and forgotten.&quot;; 2026-12-09 06:02 &quot;count how many times i emphasize how pissed i am about lost visual effects.&quot;; 2026-12-09 06:04 &quot;EVERYTHING KEEPS GETTING F***ING LOST.&quot; (12 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. E1 says no take is lost, but a cleanup pruned the working files behind five of his picks and pick dependencies are still not catalogued (README &quot;Follow-ups&quot; item 1); his own verdict tonight is that effects are not organised.</p>
+          </li>
+          <li class="fx-req-item" id="req-2">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#2</span>
+              <span class="fx-req-summary">Effects already made are never ditched, forgotten or made again; before generating, check what exists and note overlaps; new takes only for effects not yet done.</span>
+              <span class="fx-req-meta">2026-11-29 06:02 UTC &middot; 9 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;some of them might collide with trails we already made so we need to mark down or note what's already been done with them.&quot; (2026-11-29 06:02). Again: 2026-12-01 21:16 &quot;Im confused.  What are we doing. I thought we had trails already made.&quot;; 2026-12-01 21:17 &quot;Use card. We had effects already made so i was confused why we redoing work. Whats wrong with the old effects.&quot;; 2026-12-01 21:18 &quot;I mean when i saw old effects i mean the super fsncy ones we made foe ships already.&quot;; 2026-12-02 02:52 &quot;my initial confusion is that we made beams for some of these ships already and its like we ditched them or forgot them.&quot;; 2026-12-05 20:08 &quot;btw i feel like effects were swept under the rug, what the f*** happen to that.&quot;; 2026-12-06 04:08 &quot;Are flipbooks in the game. We had an orchestrator doing effects. Whatever happen to that.&quot;; 2026-12-08 16:43 &quot;Effects, what about trails? I KNOW we made lots of engine trails wtf happen to them?&quot;; the scope, 2026-12-01 21:18: &quot;I mean i still want new ones generated for ones we havent done dude.&quot; (9 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN. The catalogue lists challengers and a lock per effect, but I found no check that stops a session from generating for an effect that is already done.</p>
+          </li>
+          <li class="fx-req-item" id="req-3">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#3</span>
+              <span class="fx-req-summary">One ultimate effects ledger (one system); never a second, separate effects page.</span>
+              <span class="fx-req-meta">2026-12-06 05:41 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;I remember there being another ledger that was also neat and organized.&quot; (2026-12-06 05:41). Again: 2026-12-06 05:43 &quot;There needs to be an ultimate effects ledger that never gets lost or randomly forgotten.&quot;; 2026-12-06 23:44 (about sound) &quot;d***. there should only be one ledger.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. One folder (the effects ledger folder), one hub, six family pages built from it.</p>
+          </li>
+          <li class="fx-req-item" id="req-4">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#4</span>
+              <span class="fx-req-summary">A GitHub page that tracks where every visual effect is: strict bookkeeping that is never lost (one of three: sound, effects, timeline).</span>
+              <span class="fx-req-meta">2026-12-09 05:49 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;MAKE A F***ING GITHUB PAGE FOR SOUND, AND A GITHUB PAGE THAT TRACKS WHERE THE VISUAL EFFECTS ARE.&quot; (2026-12-09 05:49). Again: 2026-12-09 06:08 &quot;the github stuff is strict hardcore bookeeping you never lose.&quot;; 2026-12-09 06:10 &quot;there are typically 3 githubs you will keep track of. the sound, visual effects, and a clear timeline. all 3 githubs NEVER EVER forgotten no matter what, they are immortal and bulletproof.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. Not live yet (promised for when he wakes); the only such repository on disk is dsr-timeline.</p>
+          </li>
+          <li class="fx-req-item" id="req-5">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#5</span>
+              <span class="fx-req-summary">The complete visual effects ledger as artifact page(s), rich and interactive, where he previews and picks.</span>
+              <span class="fx-req-meta">2026-12-06 04:26 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;U can use a claude artifact for the effects i can choose from&quot; (2026-12-06 04:26). Again: 2026-12-09 06:08 &quot;you'll typically make artifacts that are richer and interactive, where i can make my choices or preview my options.&quot;; 2026-12-09 06:10 &quot;i need TWO BIG things [...] the github visual effects, and artifact/artifacts of the complete visual effects ledger.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. E3: six family pages cover 47 of 247 effects (rings, fields and cones, engines, shots); none yet for beams, explosions, flip-books, shields and walls, the maze gate, the new looks.</p>
+          </li>
+          <li class="fx-req-item" id="req-6">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#6</span>
+              <span class="fx-req-summary">Every look shows the date and time it was made.</span>
+              <span class="fx-req-meta">2026-12-08 18:12 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-partial">KEPT IN PART</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Can they be sorted by time and date made? The newest ones are probably made with better standards.&quot; (2026-12-08 18:12). Again: 2026-12-09 06:02 &quot;when the effects are made&quot;; 2026-12-09 06:03 &quot;there is also the f***ing date and time made&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY on the six family pages only (E3: every take has its date made); missing wherever item 5 is missing.</p>
+          </li>
+          <li class="fx-req-item" id="req-7">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#7</span>
+              <span class="fx-req-summary">Every look shows who made it (Gemini or not).</span>
+              <span class="fx-req-meta">2026-12-09 06:02 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-partial">KEPT IN PART</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;which are made by gemini or not&quot; (2026-12-09 06:02).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY on the six family pages only (maker badge on every take).</p>
+          </li>
+          <li class="fx-req-item" id="req-8">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#8</span>
+              <span class="fx-req-summary">Every look shows whether it meets the latest, highest standard.</span>
+              <span class="fx-req-meta">2026-12-06 05:41 UTC &middot; 2 times</span>
+              <span class="fx-badge fx-badge-partial">KEPT IN PART</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i cant tell which is which and which is made with the latest standards.&quot; (2026-12-06 05:41). Again: 2026-12-09 06:02 &quot;which is made with the highest quality standards&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY on the six family pages only (standard label on every take).</p>
+          </li>
+          <li class="fx-req-item" id="req-9">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#9</span>
+              <span class="fx-req-summary">Every look shows which one he chose before.</span>
+              <span class="fx-req-meta">2026-11-28 23:37 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i made some picks from my artifact right....?&quot; (2026-11-28 23:37). Again: 2026-12-08 16:48 &quot;What about my selections for engine trails ? I thought i made a few of them. Any of them made with gemini?&quot;; 2026-12-09 06:02 &quot;which one i previously chose&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. E2 holds 75 picks from every old page; the family pages pin them.</p>
+          </li>
+          <li class="fx-req-item" id="req-10">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#10</span>
+              <span class="fx-req-summary">Every look shows whether its tech stack is efficient and suitable for the game.</span>
+              <span class="fx-req-meta">2026-12-09 06:02 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;which has an efficient tech stack suitable for the game&quot; (2026-12-09 06:02).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. No cost or route field on the family pages (E3).</p>
+          </li>
+          <li class="fx-req-item" id="req-11">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#11</span>
+              <span class="fx-req-summary">The ledger shows which effects are merged into main and live, and flags new looks made for an effect already merged.</span>
+              <span class="fx-req-meta">2026-12-06 06:01 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;I do need to know which effects or merged with the live/main game as well. Does the ledger show that. I also notice there may have been a new effect made even though there was another effect that was already merged. It gets f***ing annoying.  The new effecf might be better too, so then i get overwelmed. This s*** needs to be fixed, permenantly organized just like the timeline.&quot; (2026-12-06 06:01).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. Each family page shows &quot;in the game now&quot;, the last deploy, and the challengers.</p>
+          </li>
+          <li class="fx-req-item" id="req-12">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#12</span>
+              <span class="fx-req-summary">A ledger that marks which effects are replaced and which are still the original, before and after.</span>
+              <span class="fx-req-meta">2026-11-28 23:38 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;a ledger that marks up which is replaced would be nice.&quot; (2026-11-28 23:38). Again: 2026-11-28 23:42 &quot;that actual shows the original and after effects or whatever ledger correct?&quot;; 2026-12-06 05:49 &quot;that was one of the newer ones i liked because it keeps track of what is replaced and what is not.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. The hub marks replaced pieces.</p>
+          </li>
+          <li class="fx-req-item" id="req-13">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#13</span>
+              <span class="fx-req-summary">Pages and his picks reach him on whatever account he is using.</span>
+              <span class="fx-req-meta">2026-10-24 01:05 UTC &middot; 4 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i can't access the artifacts because i'm on a different account can you make them available on this account.&quot; (2026-10-24 01:05). Again: 2026-11-05 06:24 &quot;can you make artifacts for my current account login btw.&quot;; 2026-11-13 23:45 &quot;U can duplicate the artifacts and make it ur own so i can see them.&quot;; 2026-12-07 06:39 &quot;artifacts may need to be rebuilt for this account.&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. Republished on the current login on 12-08 from the folder; picks restored from data/db.</p>
+          </li>
+          <li class="fx-req-item" id="req-14">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#14</span>
+              <span class="fx-req-summary">Every assignment he gives is tracked and never silently dropped (said about all work).</span>
+              <span class="fx-req-meta">2026-10-23 04:16 UTC &middot; 2 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;why are these tasks getting lost???????????????&quot; (2026-10-23 04:16). Again: 2026-10-23 04:19 &quot;TRACE ALL F***ING ASSIGNMENTS I GIVE YOU. I GIVE YOU ASSIGNMENT, THEY AREN'T SUPPOSE TO GET LOST.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN for effects.</p>
+          </li>
+          <li class="fx-req-item" id="req-15">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#15</span>
+              <span class="fx-req-summary">Be thoughtful: he should not have to tell, pry or micromanage.</span>
+              <span class="fx-req-meta">2026-11-21 17:39 UTC &middot; 6 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Dont make me babysit or micromanage you.&quot; (2026-11-21 17:39). Again: 2026-11-25 17:06 &quot;don't make me pry dude.&quot;; 2026-12-01 21:19 &quot;Why do i need to tell you all of this.&quot;; 2026-12-05 20:13 &quot;why do i have to tell you ANYTHING, like you are not being thoughtful. why do i need to micromanage you.&quot;; 2026-12-09 06:04 &quot;WHY DO I HAVE TO MENTION ANYTHING OR MICROMANAGE ANYTHING? I SHOULD NOT HAVE TO TELL YOU ANYTHING. IF THINGS WERE DONE PROPERLY, EFFECTS WOULD BE ALL ORGANIZED IN FRONT OF ME.&quot;; 2026-12-09 06:05 &quot;DO YOU UNDERSTAND WHY THIS IS ONLY 2%? THE OTHER 98% IS THE LOST THOUGHTUFLNESS FROM YOU. BE THOUGHTFUL&quot; (6 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY (his verdict tonight).</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="how-a-page-must-read">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">How a page must read</span>
+          <span class="fx-class-chip">12</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-16">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#16</span>
+              <span class="fx-req-summary">Easy for a human to read; plain and clear; no AI slop.</span>
+              <span class="fx-req-meta">2026-12-01 04:00 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;can you please be clear with the entire ledger im tired of constantly asking. make the artifact more interactive. when i hover over something it clear explains what is better what is not. all of it.&quot; (2026-12-01 04:00, about the Prediction Ledger). Again: 2026-12-08 07:13 (a sound page, as recorded in memory) &quot;Dude im f***ing human u gotta make this s*** easy to navigate and understand.&quot;; 2026-12-09 06:03 &quot;you also need to make the f***ing ledger EASILY readable by a human, no f***ing ai slope i need to easily read and look at it&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY (his verdict tonight).</p>
+          </li>
+          <li class="fx-req-item" id="req-17">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#17</span>
+              <span class="fx-req-summary">One clear page, one column, each clip big; nothing to click to enlarge.</span>
+              <span class="fx-req-meta">2026-11-24 23:08 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;make ONE artifact that is clear ok. and plus use only 1 column, i hit having to click enlarge to see anything, keep it f***ing simple ok.&quot; (2026-11-24 23:08). CONFLICT: item 18 (later) replaces &quot;ONE artifact&quot; with several small pages; one column and no enlarge-click still stand.</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. One effect at a time, full width.</p>
+          </li>
+          <li class="fx-req-item" id="req-18">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#18</span>
+              <span class="fx-req-summary">Several smaller pages so video does not overwhelm the browser; the choice sits beside the clip; be considerate of a human reviewer.</span>
+              <span class="fx-req-meta">2026-12-06 05:53 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;We might need to make multiple ledgers. You out that in 1 artifact with video playback its going to overwelm the web browser. Also, the selection needs to be near the row or video not away from it so i dont have to scroll up and down. Please be considerate. Im a human reviewing this s***.&quot; (2026-12-06 05:53).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. Hub plus family pages, at most 450 files a page, a choice button on each take.</p>
+          </li>
+          <li class="fx-req-item" id="req-19">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#19</span>
+              <span class="fx-req-summary">Never make him scroll, count or hunt; the page says what is new and jumps to it.</span>
+              <span class="fx-req-meta">2026-12-01 06:38 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;?????? Where is it. Is it in artifact? Can u make it clear i dont want to have to scroll dude.&quot; (2026-12-01 06:38). Again: 2026-12-06 05:53 &quot;so i dont have to scroll up and down&quot;; 2026-12-08 07:10 (a sound page, as recorded in memory) &quot;Which one has more than 10 takes? Dont make me count or have to scroll.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY on the family pages (a top box with jump buttons).</p>
+          </li>
+          <li class="fx-req-item" id="req-20">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#20</span>
+              <span class="fx-req-summary">Newest takes first.</span>
+              <span class="fx-req-meta">2026-12-08 18:12 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Can they be sorted by time and date made? The newest ones are probably made with better standards.&quot; (2026-12-08 18:12).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY on the family pages (&quot;listed newest first by date made&quot;).</p>
+          </li>
+          <li class="fx-req-item" id="req-21">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#21</span>
+              <span class="fx-req-summary">Every live round on the same page, beside the newest round; rejected ones left off.</span>
+              <span class="fx-req-meta">2026-10-23 04:49 UTC &middot; 2 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;WHEN YOU MAKE ROUND 4, YOU INCLUDE F*** YOU INCLUDE F***ING ROUND 3 ON THE SAME PAGE. THINK MAN THINK YOU EXPECT ME TO GO BACK AND FORTH? YOUR SO F***ING STUPID&quot; (2026-10-23 04:49, a sound page). Again: 2026-10-23 04:51 &quot;NO REJECTED SOUNDS FROM 1 AND 2. WE TAKE THE POSSIBLE CANDIDATES AND PUT THEM NEAR ROUND 4.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. Family pages hold every round, labelled.</p>
+          </li>
+          <li class="fx-req-item" id="req-22">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#22</span>
+              <span class="fx-req-summary">Only relevant picks on a page.</span>
+              <span class="fx-req-meta">2026-11-24 23:04 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;make sure oyu only give me picks that are relevant.&quot; (2026-11-24 23:04).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-23">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#23</span>
+              <span class="fx-req-summary">Overview pages are read-only; no forms to fill in.</span>
+              <span class="fx-req-meta">2026-10-29 06:46 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i just wanted the overview in the ledger im not filling anything out.&quot; (2026-10-29 06:46).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. The hub is read-only apart from picks and notes.</p>
+          </li>
+          <li class="fx-req-item" id="req-24">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#24</span>
+              <span class="fx-req-summary">A note box where he can write comments on looks.</span>
+              <span class="fx-req-meta">2026-11-05 15:53 UTC &middot; 4 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;I was thinking a ledger where i can add comments and notes.&quot; (2026-11-05 15:53). Again: 2026-11-13 02:02 &quot;oh i see the ledger, let me make my marks. can you add a note text box please.&quot;; 2026-11-29 00:31 &quot;edit the ledger so i can make comments on them. some of them need adjustments&quot;; 2026-12-07 23:21 &quot;make a claude artifact where i can enter notes i'm too lazy to type here.&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY on the six family pages (no note box, E3); only the hub and the separate decisions page take notes.</p>
+          </li>
+          <li class="fx-req-item" id="req-25">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#25</span>
+              <span class="fx-req-summary">Show him things as an artifact, with the original before and after.</span>
+              <span class="fx-req-meta">2026-11-26 00:53 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Frigate, i need to see original.  Show me a separate artifact please.&quot; (2026-11-26 00:53). Again: 2026-11-29 06:52 &quot;you need to make an artifact bro. with the original before and after too.&quot;; 2026-11-30 02:30 &quot;just make a new artifact dude...&quot; (3 times). Note: since 2026-12-06 new effects pages belong to the one ledger (items 3 and 18).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY.</p>
+          </li>
+          <li class="fx-req-item" id="req-26">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#26</span>
+              <span class="fx-req-summary">Every look on a page is filmed and moves; no still-only pages.</span>
+              <span class="fx-req-meta">2026-11-25 22:06 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-partial">KEPT IN PART</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;is there a video?&quot; (2026-11-25 22:06). Again: 2026-11-29 22:50 &quot;I need it filmed&quot;; 2026-12-06 05:41 &quot;That ledger, none of it is filmed&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY in part: family pages play strips cut from films, but page 3 (shots) shows some single pictures as stills and says so.</p>
+          </li>
+          <li class="fx-req-item" id="req-27">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#27</span>
+              <span class="fx-req-summary">Clips framed so he can tell what he is looking at, and big enough to judge.</span>
+              <span class="fx-req-meta">2026-11-06 &middot; 2 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;I don't know what I'm looking at&quot; (note on the effects board, 2026-11-06, as recorded in memory). Again: 2026-11-24 14:53 &quot;I made some marks but dont use them yet i want to review it again on my desktop its too small on my phone to see.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="playback-and-comparing">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Playback and comparing</span>
+          <span class="fx-class-chip">4</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-28">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#28</span>
+              <span class="fx-req-summary">The original beside every take, to compare.</span>
+              <span class="fx-req-meta">2026-11-23 22:17 UTC &middot; 4 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Make sure there is an original that i can look at to compare it to.&quot; (2026-11-23 22:17). Again: 2026-11-26 00:53 &quot;Frigate, i need to see original.&quot;; 2026-11-29 06:52 &quot;with the original before and after too.&quot;; 2026-12-09 06:03 &quot;the playback needs to be intutive so its easy to compare&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. Every take on the family pages has the original's strip beside it.</p>
+          </li>
+          <li class="fx-req-item" id="req-29">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#29</span>
+              <span class="fx-req-summary">Pause, play and drag the timeline back and forth on every clip, responsive; one bar that plays, pauses and moves all clips of an effect together.</span>
+              <span class="fx-req-meta">2026-11-20 23:47 UTC &middot; 6 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;please let me pause and play them.&quot; (2026-11-20 23:47). Again: 2026-11-20 23:58 &quot;dude, let me f***ing drag the play time back and forth, what is with you, think like a human ok make this easy for me to use. jesus f***ing christ.&quot;; 2026-11-20 23:59 &quot;the part where it shows all of the at the same time, have a play button for that too so i can pause or move or play all of the them.&quot;; 2026-11-21 00:06 &quot;when i drag the play button its not responsive, something isn't right with it. are they gifs or something? it needs something different when i drag the timestamp&quot;; 2026-11-21 00:07 &quot;its just not responsive ok, you REALLY need to do better. use a better tech stack or something if possible i don't know, just do something.&quot;; 2026-12-09 06:03 &quot;the playback needs to be intutive so its easy to compare&quot; (6 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. E3: today's pages loop .webp strips (like gifs); the large view has only Play/Pause and Previous/Next look; no drag-able timeline, no all-clips bar.</p>
+          </li>
+          <li class="fx-req-item" id="req-30">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#30</span>
+              <span class="fx-req-summary">Looks are judged in the game, as finished game films made out of his sight; never run the game in front of him.</span>
+              <span class="fx-req-meta">2026-11-13 04:12 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;it looks a lot better in game than in suite preview, so i guess its important to actually see it in game.&quot; (2026-11-13 04:12). Again: 2026-11-13 06:28 &quot;-sigh-, i'll be honest why are we running the game. other agents just kinda show the effect. whats going on here.&quot;; 2026-11-13 06:32 &quot;i see other agents showing game renders without actually me seeing them run the game and see it.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. The family pages use in-game films.</p>
+          </li>
+          <li class="fx-req-item" id="req-31">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#31</span>
+              <span class="fx-req-summary">When he disputes what the game shows, prove it with a video, not a trace.</span>
+              <span class="fx-req-meta">2026-11-13 05:31 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;I NEED F***ING VIDEO PROOF. STOP F***ING TRACING AND PLAY OUT THE SCENARIO IN THE VIDEO. WHAT THE F*** MAN.&quot; (2026-11-13 05:31).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="picking">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Picking</span>
+          <span class="fx-class-chip">7</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-32">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#32</span>
+              <span class="fx-req-summary">He picks the looks himself; Claude decides only what he explicitly hands back.</span>
+              <span class="fx-req-meta">2026-11-05 18:21 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS (earlier, handing it over): &quot;I wont have time to say what i want for unchosen effects, i was wondering if you can just go for it and decide what looks good. What do u think. I just want to see something.&quot; (2026-11-05 18:21); 2026-11-13 16:24 &quot;Pick the best effects for me.&quot;; 2026-11-14 01:23 &quot;U can go with recommended pics i trust u.&quot;; 2026-11-29 17:51 &quot;Go with the expensive latest and greatest take.&quot;; 2026-12-06 16:17 (structure blasts, as recorded in memory) &quot;Thats fine just figure it.&quot; HIS WORDS (later): &quot;i think a lot of it is just me making picking effects, but everything else ya it does need my discretion.&quot; (2026-12-07 23:21). CONFLICT: the later one stands: he picks; a hand-back counts only for the thing he named.</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. The ledger's rule is that the owner picks.</p>
+          </li>
+          <li class="fx-req-item" id="req-33">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#33</span>
+              <span class="fx-req-summary">Never make him pick the same thing twice.</span>
+              <span class="fx-req-meta">2026-12-08 23:58 UTC &middot; 2 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;???? I thougut i picked my boost sounds&quot; (2026-12-08 23:58, sounds). Again: 2026-12-09 05:30 &quot;i may have made selections for effects that were already made. its f***ing annoying.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. E2: 10 open choices (two picks of his for one effect) still wait on him.</p>
+          </li>
+          <li class="fx-req-item" id="req-34">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#34</span>
+              <span class="fx-req-summary">When two of his picks collide, his original pick stands without a question.</span>
+              <span class="fx-req-meta">2026-12-09 00:06 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Just go with my original picks dont over think it&quot; (2026-12-09 00:06, said about the boost sounds).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN for effects. The effects pages show his LATER pick as &quot;the plan&quot; and still list the 10 collisions for him to settle; he has not said which rule applies to effects.</p>
+          </li>
+          <li class="fx-req-item" id="req-35">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#35</span>
+              <span class="fx-req-summary">Fine-tune only what he picked; candidates need no polishing first; picked looks get one final polish if they are not polished.</span>
+              <span class="fx-req-meta">2026-11-05 00:40 UTC &middot; 3 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Contiue making for other ships they look good. All of them will need final tuning if i pick one of them or combine some of them. But i like the effort.&quot; (2026-11-23 21:24). Again: 2026-11-05 00:40 (rocks) &quot;keep trying to make it look perfect. once its perfect with reasonable eyes just use it ok. of course make a ledger so i know what else you passed off.&quot;; 2026-12-09 05:30 &quot;all the effects, after i pick them, they maybe supposingly need to go through 1 more final polish maybe if they are not polished. talk to me.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. No final-polish pass exists (the plan at 12-09 05:36: &quot;polish: NONE today&quot;).</p>
+          </li>
+          <li class="fx-req-item" id="req-36">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#36</span>
+              <span class="fx-req-summary">He may combine looks; keep the parts separable.</span>
+              <span class="fx-req-meta">2026-11-23 21:24 UTC &middot; 2 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i like particle led from picks 6 but i already pick drift veil for marksman. maybe try to combine them together.&quot; (2026-11-24 23:06). Again: 2026-11-23 21:24 &quot;if i pick one of them or combine some of them&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. &quot;stream inside veil&quot; was made and picked.</p>
+          </li>
+          <li class="fx-req-item" id="req-37">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#37</span>
+              <span class="fx-req-summary">Parts of an effect (charge-up, body, hit) are judged and picked separately; quality varies inside one take.</span>
+              <span class="fx-req-meta">2026-11-13 16:21 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;My issue is quality varies, the beam is high quality but the charge up or hit looks like s***. The charge up looks good but beam looks like s*** / Or hit looks good but beam and charge up looks like s***&quot; (2026-11-13 16:21).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-38">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#38</span>
+              <span class="fx-req-summary">His notes written on a pick are instructions for that look.</span>
+              <span class="fx-req-meta">date not recorded &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS (page notes, 23 to 26 Nov): &quot;maybe a little thick and big? double check, it looks good though.&quot; (Trader Defense Transfer); &quot;make it smaller and skinnier though,&quot; (Consul bolt); &quot;smaller footprint please....&quot; (Leviathan swarm); &quot;make it more bold&quot; (Marksman missile); &quot;polish it some more.&quot; (Vindicator missile explosion); &quot;Needs to be brighter and more punchy&quot; (Juggernaut cannon orb).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN. Most of these looks are not in the game yet (E2).</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="what-every-look-must-keep">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">What every look must keep</span>
+          <span class="fx-class-chip">14</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-39">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#39</span>
+              <span class="fx-req-summary">Gameplay signals are never dropped: the faint aiming line and every charge-up show, to every team.</span>
+              <span class="fx-req-meta">2026-11-13 &middot; 12 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;It looks gimmicky, in the start, you need to show the faint laser light beam, it is a functional gameplay mechanic because it tells teammates and alarms enemy players where the path of the big laser beam is going to be.&quot; (2026-11-13 01:56). Again, all 2026-11-13: 01:59 &quot;but the initial laser line is a gameplay indicator.&quot;; 05:19 &quot;YOU HOLD DOWN THE BUTTON, GUN CHARGES UP, YOU SEE LIKE A LASER LIGHT, LIKE YOUR ABOUT TO FIRE&quot;; 05:21 &quot;THE LEVIATHAN'S RAIL GUN, THE BULLDOGS SNIPER CANNON IS VERY SIMILAR.&quot;; 05:22 &quot;WHEN I SAY WARN ENEMIES, I MEAN LIKE, ITS SHOWS YOUR TRYING TO FIRE, PLAYERS CAN SEE THE CHARGE UP HAPPENING.&quot;; 05:28 &quot;WHAT IF THE CHARGING IS IN THE F***ING EFFECT?&quot;; 05:29 &quot;HAVE YOU CONSIDERED THAT ITS IN THE F***ING EFFECT?&quot;; 05:31 &quot;WHAT IF ITS AN EFFECT YOU F***ING DUMBASS.&quot;; 05:35 &quot;ITS FROM THE CHARGE UP&quot;; 06:08 &quot;wait, the red isn't getting equal treatment dude. there is no faint red line before the shot.&quot;; 06:15 &quot;the faint line is ALWAYS f***ing visible.&quot;; 06:31 &quot;those charge ups and faint line charge ups, should be visible to everyone, both enemy and you and your current team. this is good. very good....&quot; (12 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY (E5: OB-35 in main).</p>
+          </li>
+          <li class="fx-req-item" id="req-40">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#40</span>
+              <span class="fx-req-summary">A look is never drawn wider than what it hits; sized to the gameplay.</span>
+              <span class="fx-req-meta">2026-11-15 21:23 UTC &middot; 3 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;leviathan laser beam the blast looks very thick, does that match the hitbox? if not that needs to be fixed it can be very misleading to players.&quot; (2026-11-15 21:23). Again: 2026-11-21 17:33 &quot;reasonably sized and creatively designed to match gameplay hitboxes and mechanics.&quot;; 2026-11-21 17:36 &quot;U understand they need to be different but reasonably sized with gameplay yes?&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-41">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#41</span>
+              <span class="fx-req-summary">The red, blue and yellow (capital ship team) versions of a look match.</span>
+              <span class="fx-req-meta">2026-11-13 17:14 UTC &middot; 5 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;You have blue and red counterparts right...?&quot; (2026-11-13 17:14). Again: 2026-11-15 17:04 &quot;the seeker beam, why does it look different for red and blue team? red team its much wider.&quot;; 2026-11-15 17:07 &quot;stinger welding beam for blue team, it looks very white, no sign of blue at all. btw, is yellow team(capital ship team), is capital ship team accounted for...?&quot;; 2026-11-15 21:21 &quot;blue and red team should look like is matching these are careless mistakes.&quot;; 2026-11-15 21:57 &quot;you aren't forgetting capital ship team correct?&quot; (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-42">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#42</span>
+              <span class="fx-req-summary">Effects are symmetrical about the ship or the shot (a top-down shooter).</span>
+              <span class="fx-req-meta">2026-11-06 &middot; 2 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;this is a top down shooter. common sense&quot; (Sparkle Lab note, 2026-11-06, as recorded in memory). Again: 2026-11-25 18:07 &quot;symmetry on some of them looks poor.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-43">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#43</span>
+              <span class="fx-req-summary">The centre stays clear so the ship can be seen.</span>
+              <span class="fx-req-meta">2026-11-29 08:54 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;don't you think the center has to be somewhat clear so you can see the f***ing ship.&quot; (2026-11-29 08:54).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-44">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#44</span>
+              <span class="fx-req-summary">Effects face the right way; the muzzle flash starts at the gun, not the nose.</span>
+              <span class="fx-req-meta">2026-10-22 23:22 UTC &middot; 3 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i think with effects and sprites, visual orientation matters.&quot; (2026-10-22 23:22). Again: 2026-11-02 13:59 &quot;Are we locked in on effects 1:1 orientation, brightness and transparency?&quot;; 2026-11-05 15:20 &quot;Emitting muzzle flash on the marksman should not always be near the nose. It should start from the gun fire the marksman shoots from the center.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-45">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#45</span>
+              <span class="fx-req-summary">Exactness only for gameplay (and lighting); everything custom is ours.</span>
+              <span class="fx-req-meta">2026-10-25 13:52 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Only gameplay stuff and lighting needs to be 1:1 with og og dead star.&quot; (2026-10-25 13:52).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-46">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#46</span>
+              <span class="fx-req-summary">Buff and debuff effects at the right transparency and brightness, and not overwhelming where they overlap.</span>
+              <span class="fx-req-meta">2026-10-23 03:00 UTC &middot; 3 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;also i feel like some effects like debuff or buff rings when they over lap they get overwelming. did the original ever had a visual check on that?&quot; (2026-10-23 03:00). Again: 2026-11-01 16:23 &quot;Also buff and debuff effects, is their transparency correct? They looked brightlwe and solid last time i checked.&quot;; 2026-11-02 06:59 &quot;Btw did we ever figure out the transparency stuff on effects?&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-47">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#47</span>
+              <span class="fx-req-summary">Shields show a hit from the direction it came from, like the original.</span>
+              <span class="fx-req-meta">2026-11-02 07:03 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;if i get hit from a direction i did see the shield have an effect from that direction as well as general shield appearance. But in our remake, last time i saw it, it didnt have that directional shield effect.&quot; (2026-11-02 07:03).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-48">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#48</span>
+              <span class="fx-req-summary">What the enemy may or may not see is audited for effects.</span>
+              <span class="fx-req-meta">2026-11-13 06:01 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;we will need a visibility audit, what the enemy can or cannot suppose to see which relates to effects. [...] an effect audit needs to be in place.&quot; (2026-11-13 06:01).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN (the aiming lines are settled, item 39).</p>
+          </li>
+          <li class="fx-req-item" id="req-49">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#49</span>
+              <span class="fx-req-summary">No effect the original has may be missing, and no stray or placeholder effects; when one is missing, check the similar ones too.</span>
+              <span class="fx-req-meta">2026-11-04 04:05 UTC &middot; 5 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;there are trails that existed that i notice isn't in the game.&quot; (2026-11-04 04:05). Again: 2026-11-09 23:39 &quot;random stray laser beams floating?&quot;; 2026-11-13 05:44 &quot;the herald is missing a charge up effect for its shock cannon.&quot;; 2026-11-25 13:08 &quot;The graviton charge explosion effect, i dont think it exist? Can you double check.&quot;; 2026-11-25 15:26 &quot;look at other effects similiar to graviton charge and see what is effected.&quot; (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN overall; the Herald's charge-up is in the game as the original (in the catalogue).</p>
+          </li>
+          <li class="fx-req-item" id="req-50">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#50</span>
+              <span class="fx-req-summary">Effects move smoothly; trails and other effects stay clean through corrections.</span>
+              <span class="fx-req-meta">2026-10-21 &middot; 4 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;the hardest part is definitely going to be sound and individual effects. but the animation smoothness of those [trails] are important too&quot; (2026-10-21, as recorded in memory). Again: 2026-11-24 06:12 &quot;the trails are so jittery&quot;; 2026-12-03 14:36 &quot;i also want the effects within the easing to look clean and smooth.&quot;; 2026-12-03 14:49 &quot;If it happens to trails it needs to be applied everywhere else?&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-51">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#51</span>
+              <span class="fx-req-summary">Readability signals stay easy to see: the time-bomb lights.</span>
+              <span class="fx-req-meta">2026-11-06 &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;a gameplay functional issue&quot; (note on the effects board, 2026-11-06, as recorded in memory).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN. The time bomb's blink is still the original (in the catalogue).</p>
+          </li>
+          <li class="fx-req-item" id="req-52">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#52</span>
+              <span class="fx-req-summary">Where a hit or a trail behaves differently from the original, investigate it.</span>
+              <span class="fx-req-meta">2026-11-06 00:10 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;the asteroids we shoot at, in our game the flash white but im trying the original game, it does not do that. also, the missiles from the marksman, they often times have an arc, in the original the trails is always straight, can u investigate that? it looks cool but it doesn't look original. as long the missile hitbox behavior is the same i might not mind but i need investigation.&quot; (2026-11-06 00:10).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="style-and-quality">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Style and quality</span>
+          <span class="fx-class-chip">33</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-53">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#53</span>
+              <span class="fx-req-summary">Remaster, not remake: every effect gets its own look, clearly different from the original (copyright), with character.</span>
+              <span class="fx-req-meta">2026-10-24 03:23 UTC &middot; 10 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;for the most part, almost everything has to be remastered, only reason for that is to avoid copyright take down. [...] a lot of the original effects look beautiful already but they just need to look different.&quot; (2026-10-24 03:23). Again: 2026-11-06 (board note, as recorded in memory) &quot;i can barely tell the difference&quot;; 2026-11-20 17:20 &quot;Ur npt tryinf to make effects look exactly like original right? They still need to look different with character.&quot;; 2026-11-20 17:31 &quot;The engineer attack needs to have characyer not look sxactlg the sams.&quot;; 2026-11-21 17:33 &quot;we have remasters with are suppose to look different from originals&quot;; 2026-11-21 17:39 &quot;I have to repeat over and over again this is a remaster not a remake.&quot;; 2026-11-24 22:00 &quot;Remember, a remaster not a remake.&quot;; 2026-11-25 13:15 &quot;They need to look different.&quot;; 2026-11-25 13:24 &quot;They look almost the f***ing same???&quot;; 2026-11-25 13:39 &quot;They look clearly different but they are suitable replacements yes?&quot; (10 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN overall; 82 effects show our own look in the game (E1).</p>
+          </li>
+          <li class="fx-req-item" id="req-54">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#54</span>
+              <span class="fx-req-summary">Not too different: still that effect, looking like we made it.</span>
+              <span class="fx-req-meta">2026-11-25 13:23 UTC &middot; 2 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;The flip books, dont make them too similiar, they need to look different, but not too different. They need to look like we made our  dude.&quot; (2026-11-25 13:23). Again: 2026-12-07 00:33 &quot;You could do a tasteful hybrid approach ok.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-55">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#55</span>
+              <span class="fx-req-summary">Tasteful and good-looking, by common sense.</span>
+              <span class="fx-req-meta">2026-10-24 03:23 UTC &middot; 5 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;the most important part is to be tasteful though.&quot; (2026-10-24 03:23). Again: 2026-11-06 (Sparkle Lab note, as recorded in memory) &quot;These are just principles but don't make them EXACTLY like this, make sure the taste and final result is independently deemed to look good.&quot;; 2026-11-18 03:41 &quot;we do need remakes and remastered. just wondering what you are doing. they do need to look good.&quot;; 2026-11-21 01:31 &quot;just make it look good and common sense.&quot;; 2026-11-21 17:40 &quot;But it has to look good.&quot; (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-56">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#56</span>
+              <span class="fx-req-summary">Never measure or match looks against the original; judge by eye; no overengineering; mind the tokens.</span>
+              <span class="fx-req-meta">2026-11-20 17:31 UTC &middot; 13 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;You are overengineering something f***ing stupid.&quot; (2026-11-20 17:31). Again: 2026-11-20 17:34 &quot;What else did u do this overengineer nonsense on?????&quot;; 2026-11-21 17:33 &quot;how can you make it look different when you spend so much time testing against the original?&quot;; 2026-11-21 17:35 &quot;Continue working, but just be f***ing mindful ok dont irritate me.&quot;; 2026-11-21 17:37 &quot;But ur testing against original, thats what i question about and how much time and effort that goes into it.&quot;; 2026-11-21 17:39 &quot;Would checking against real hit width make u save on tokens? There has to be balance.&quot;; 2026-11-21 17:43 &quot;F***ing write this down somewhere, a hard write down or memory. Dont overengineer my s*** or waste f***ing time.&quot;; 2026-11-24 22:00 &quot;How do you know there are not good? Whats the metric you are aiming for.&quot;; 2026-11-24 22:13 &quot;dont spend so much time trying to f***ing measure it and look like the original.&quot;; 2026-11-25 14:00 &quot;I dont trust you u f***ing over engineer this s***.&quot;; 2026-11-25 17:40 &quot;they DON'T need to be exact ok. Most of them are fine.&quot;; 2026-11-25 17:45 &quot;most of them look f***ing fine dude i don't know what the f*** you are measuring bro.&quot;; 2026-11-29 00:41 &quot;don't overengineer it ok. it should just eyeball it for fast results, still want good quality.&quot; (13 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. E4: the ledger's own standard gates every new take on numbers measured against the original (hue within 3 degrees, pace 0.80 to 1.05, correlation gates).</p>
+          </li>
+          <li class="fx-req-item" id="req-57">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#57</span>
+              <span class="fx-req-summary">At least as good as the original; mediocre takes do not count; say so when the original is better.</span>
+              <span class="fx-req-meta">2026-11-20 03:56 UTC &middot; 5 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;the original looks better you gotta try harder to make our lighting look epic.&quot; (2026-11-20 03:56). Again: 2026-11-25 03:44 &quot;no wait, they don't look a lot better, still mediocore. the trader original bolts, it looks way better then what you put up are you paying attetion at all.&quot;; page notes 24 to 25 Nov: &quot;bro, they all f***ing suck you need to make it better.&quot; (Marksman MG hit), &quot;they all f***ing suck bro.&quot; (Trader missiles), &quot;none of them is as good as original&quot; (Justicar engines) (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-58">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#58</span>
+              <span class="fx-req-summary">Never cheap or plain; professional elegance.</span>
+              <span class="fx-req-meta">2026-11-03 04:31 UTC &middot; 4 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;The rods look super cheap.&quot; (2026-11-03 04:31, the outpost shield walls). Again: 2026-11-13 04:12 &quot;I know its missing something the quality is getting close but its just missing that professional elegance.&quot;; 2026-11-29 16:47 &quot;Are those exiting pics generated by openai? They look kinda cheap&quot;; 2026-12-01 21:08 &quot;??? We made beams for ships that look super nice. These look quite plain?&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-59">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#59</span>
+              <span class="fx-req-summary">Bold, creative, not constrained.</span>
+              <span class="fx-req-meta">2026-10-24 &middot; 5 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;bold and good balance&quot; (calibration answer, 2026-10-24, as recorded in memory). Again: 2026-11-13 00:49 &quot;don't be afraid to get super creative. I really want to get those beautiful effects and maximize the power and efficiency of effect craft and all the plugins we have.&quot;; 2026-11-13 01:59 &quot;i like how it tried really hard to be bold&quot;; 2026-11-23 22:18 &quot;But the creativity looks solid, looks like you aren't limiting yourself too much.&quot;; 2026-12-01 00:46 &quot;rings feel complicating. i just think, the overall look feels constrained.&quot; (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-60">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#60</span>
+              <span class="fx-req-summary">Colour: two or three tones and gradients inside the team colour's family; a fresh palette where the effect has nothing to do with team colour.</span>
+              <span class="fx-req-meta">2026-10-24 &middot; 4 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;push for three tone as well. or fresh palette if the effect has nothing to do with team colors&quot; (calibration answer, 2026-10-24, as recorded in memory). Again: 2026-11-13 00:48 &quot;colour can still be achieved, we have blue, but who says we can't do cyan to blue to dark blue to blue-purple? [...] so don't be afraid to play around with gradients.&quot;; 2026-11-13 15:36 &quot;Yes more color gradiant would be nice, too much alike&quot;; 2026-11-13 (Ether board note) &quot;Color gradiant and blur looks great. shape should depend on the attack.&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-61">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#61</span>
+              <span class="fx-req-summary">Sparkles and particles: wanted on trails, engines and shots, as an addition to a look, not the whole look.</span>
+              <span class="fx-req-meta">2026-11-05 15:53 UTC &middot; 5 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;I love the sparkling effects from missile trails and engine.&quot; (2026-11-05 15:53). Again: 2026-11-06 04:13 &quot;when it comes to trails i want to see more use of sparkles or something.&quot;; 2026-11-23 22:18 &quot;Anything you can do to experiment with particles or anything? Ether? Etc&quot;; 2026-11-25 15:32 &quot;i think the particle swarm should be an addition, not the only thing about the effect.&quot;; 2026-11-25 15:34 &quot;there are some effects where the particle swarm looks amazing, like the shockwave ring&quot; (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-62">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#62</span>
+              <span class="fx-req-summary">Keep depth: contrast in shading and brightness; no anime cel.</span>
+              <span class="fx-req-meta">2026-11-25 15:32 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;I don't like anime cel at all because it simplifes the shading the depth of the animation too much. [...] certain to be careful about is you don't want to lose the contrast in shading or brightness, like anime cel consistently does this and it sucks.&quot; (2026-11-25 15:32).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. Silk &amp; embers was chosen; no cel look is in the game.</p>
+          </li>
+          <li class="fx-req-item" id="req-63">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#63</span>
+              <span class="fx-req-summary">One ultimate flip-book style, silk &amp; embers, made at maximum size and quality and scaled down.</span>
+              <span class="fx-req-meta">2026-11-25 15:19 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;it's probably better to just pick 1 style i like and stick with it to save a lot of time.&quot; (2026-11-25 15:19). Again: 2026-11-25 15:33 &quot;we need a monolith ultimate style that looks very very cool ok.&quot;; 2026-11-25 15:55 &quot;lets go with silk and embers.&quot;; 2026-11-25 16:17 &quot;i think its better to start big and scale down then to start small and be stuck with it. lets do it, max resolution, max quality, max complexity.&quot; (4 times). CONFLICT: earlier the same day &quot;Maybe 3 variations each.&quot; (13:15) and &quot;can we do a total of 6 style methods?&quot; (14:51); the later &quot;pick 1 style&quot; stands.</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. 140 masters made; silk &amp; embers used by 54 effects in the game (E2).</p>
+          </li>
+          <li class="fx-req-item" id="req-64">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#64</span>
+              <span class="fx-req-summary">Toning: usually less white; colour only what should be coloured; eyeball it, fast.</span>
+              <span class="fx-req-meta">2026-11-25 22:25 UTC &middot; 4 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;is there other effects that we mislook in terms of tone of the shading?&quot; (2026-11-25 22:25). Again: 2026-11-25 22:33 &quot;Im only concerned about the ones where it takes a white/grey tone and colors it.&quot;; 2026-11-29 page notes &quot;Toning needs adjustment&quot; (12 flip-books); 2026-11-29 00:41 &quot;when i say toning adjustments, 99% of the time i think it needs less white or something. i think nebula affects visibility and gameplay.&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY (toning merged into main on 11-29, the effects log). One note NOT KNOWN: t_supressionprobe &quot;it looks alright could be nicer or may need a new generation.&quot;</p>
+          </li>
+          <li class="fx-req-item" id="req-65">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#65</span>
+              <span class="fx-req-summary">No gimmicks or ornaments around an attack; calm; the attack reads as itself.</span>
+              <span class="fx-req-meta">2026-11-13 01:56 UTC &middot; 3 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;It looks gimmicky&quot; (2026-11-13 01:56). Again: 2026-11-13 02:08 &quot;maybe it needs to be more calm and less gimmicky?&quot;; 2026-11-13 14:14 &quot;A01 is s bit much but u like thr tools behind it. The ring on hit and charge needs to br calmer.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-66">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#66</span>
+              <span class="fx-req-summary">The shape comes from the attack: straight beams with a surrounding aura, at a mostly constant width and range.</span>
+              <span class="fx-req-meta">2026-11-13 &middot; 4 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;for this attack specifically i think the attack needs to be mostly straight&quot; (2026-11-13 02:08). Again: 2026-11-13 (Beam Cannon board, overall note) &quot;Look into laser beams that are straight but has a &quot;surrounding aura&quot; effect, like coolant surge or aether blade or any of the beams&quot;; 2026-11-13 14:18 &quot;The beam should stay at a mosyly consistent width and range.&quot;; 2026-11-13 (Ether note) &quot;shape should depend on the attack.&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-67">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#67</span>
+              <span class="fx-req-summary">Charge-ups grow from small to large; never a big circle shrinking onto the gun.</span>
+              <span class="fx-req-meta">2026-11-13 16:22 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Rule of them, i think from charge up, it should build from small to large like a glow up, no big circle turning small. I dont like that s***.&quot; (2026-11-13 16:22).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-68">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#68</span>
+              <span class="fx-req-summary">Rings are fine when tasteful; no rigid bans.</span>
+              <span class="fx-req-meta">2026-11-24 22:13 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Rings CAN be find if tasteful not so rigid. How much time was wasted.&quot; (2026-11-24 22:13). CONFLICT: the 11-06 board notes (as recorded in memory) said rings and circles looked cheap; the later word stands.</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-69">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#69</span>
+              <span class="fx-req-summary">Takes of one effect animate differently from each other; where the original has a kind of motion (a pulse), it is respected.</span>
+              <span class="fx-req-meta">2026-11-13 17:32 UTC &middot; 4 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Are u taking animation into consideration? Rail gun and sniper cannon, its like suddenly bolt then it fades and shrinks.&quot; (2026-11-13 17:32). Again: 2026-11-13 17:46 &quot;Ur taking animation into consideration and they way it looks??????&quot;; 2026-12-06 22:52 &quot;i feel like the ring effect for healing, why do they all rotate? the original has it pulsing in and out. there is no variety in how it animates.&quot;; 2026-12-08 00:58 (decisions page, as recorded in memory) &quot;My issue was lack of variety when i told u that.&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-70">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#70</span>
+              <span class="fx-req-summary">Speeds are right: trails and missiles not too fast; check every one, no hand-waving.</span>
+              <span class="fx-req-meta">2026-11-25 03:44 UTC &middot; 4 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;also, check the razor/leviathan/stalker race, their trails wiggle kinda fast are you sure they are at proper speeds.&quot; (2026-11-25 03:44). Again: 2026-11-25 04:46 &quot;check other trails too you might have made others too fast.&quot;; 2026-11-25 04:52 &quot;check missiles too. please don't handwave ok.&quot;; 2026-11-25 05:53 &quot;Yes, rebuild&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN (the 11-25 rebuild put the original's clocks back on the options).</p>
+          </li>
+          <li class="fx-req-item" id="req-71">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#71</span>
+              <span class="fx-req-summary">New, more detailed looks are tuned to themselves; the original's pace suits only the original's art.</span>
+              <span class="fx-req-meta">2026-12-07 00:33 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Original looks good but the new ones comes off fast and unbalanced.&quot; (2026-12-07 00:33), corrected by him two minutes later: &quot;What im trying to say is that the speed and pacing fits original, but when used on something custom and new it doesnt look as good or needs more adjustments.&quot; (2026-12-07 00:35). CONFLICT: his correction stands.</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-72">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#72</span>
+              <span class="fx-req-summary">The fancy style art (fractal, stardust and the like) stays clearly visible; hybrid never means plain.</span>
+              <span class="fx-req-meta">2026-12-07 02:53 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;where is all the pretty fancy stuff? like the fractral graphicss and stardust and whatever and before...&quot; (2026-12-07 02:53).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN for the look; his 12-07 picks of that kind are not in the game (item 101).</p>
+          </li>
+          <li class="fx-req-item" id="req-73">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#73</span>
+              <span class="fx-req-summary">Look at the original before generating, and build around each original's distinction (the fish-like trails, the 3D-shaded cone, the yo-yo saw).</span>
+              <span class="fx-req-meta">2026-11-13 17:39 UTC &middot; 6 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Are u taking a look at the original effect b4 u generate.&quot; (2026-11-13 17:39). Again: 2026-11-13 17:42 &quot;Im frustrated ok. I know ur trying to save time but at peast glance at the effect.&quot;; 2026-11-24 18:42 &quot;The razor trails and missile razor trail, same with leviathan and stalker, they have a defined fish like trail did you notice that. I dont notice any creativity involving around that concept.&quot;; 2026-11-24 18:43 &quot;Every other trail might have aome distinction too, please investigate and implement.&quot;; 2026-11-25 12:56 &quot;The cone, i remeber the game had a 3d looking cone. The pic i saw looks very 2d.&quot;; 2026-11-25 19:27 &quot;the original blade looks like a yo yo.&quot; (6 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-74">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#74</span>
+              <span class="fx-req-summary">His shape ideas are built literally, and explored widely.</span>
+              <span class="fx-req-meta">2026-11-14 04:00 UTC &middot; 4 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;I was thinking about the entire laser itself being dna, not dna within the zigzag.&quot; (2026-11-14 04:00). Again: 2026-11-14 04:48 &quot;No dude. I mean, the actual beam being dna, not wrapping around the zig zag. Are understanding me???????&quot;; 2026-11-14 04:49 &quot;They dont have to twist along the straight line. And explore helix concepts.  Dna/helix shape. Stop trying to wrap it around the current zig zag ur pissing me off.&quot;; 2026-11-14 04:50 &quot;Im very f***ing clear dude what the f***.&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY. The Seeker helix is in the game (E2).</p>
+          </li>
+          <li class="fx-req-item" id="req-75">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#75</span>
+              <span class="fx-req-summary">Detail over intensity: the shape's detail must read; some parts stay sharp.</span>
+              <span class="fx-req-meta">2026-11-14 01:24 UTC &middot; 2 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Seeker beam is too intense we need more detail to be seen on the zig zag beam.&quot; (2026-11-14 01:24). Again: 2026-11-14 02:20 &quot;Maybe u can do a gradiant or have a rhtyhmic glow flowing alone, for the seeker beams or future beams. But yes for the most part some of it needs to stay sharp.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-76">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#76</span>
+              <span class="fx-req-summary">Effort in proportion to the original: a stripe stays a stripe.</span>
+              <span class="fx-req-meta">2026-11-13 02:14 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;if the OG dead star just had it as a stripe, maybe it's not worth nuking our tokens to make one attack super fancy. we might be overengineering at that point.&quot; (2026-11-13 02:14).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-77">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#77</span>
+              <span class="fx-req-summary">Animation inside the animation is allowed (glow, flicker, particle light), as long as the rules are untouched.</span>
+              <span class="fx-req-meta">2026-11-13 00:24 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;and i also want to allow flexibility with animation. if there is an animation in our game, maybe we can put animations within the animation, like machine gun having radiating glow or flicker or particle lighting spread. as long it doesn't interfer with rules.&quot; (2026-11-13 00:24).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-78">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#78</span>
+              <span class="fx-req-summary">The Herald's shock cannon looks different with each shot, without a doubled attack.</span>
+              <span class="fx-req-meta">2026-11-20 03:56 UTC &middot; 4 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;doesn't the original have variations?&quot; (2026-11-20 03:56). Again: 2026-11-20 23:49 &quot;the herald shock lightning, why am i seeing double lighting? that's not how it suppose to look there is like an animation that plays.&quot;; 2026-11-20 23:50 &quot;also, herald should of variations of the shock cannon it doesn't always look the same everytime u shoot.&quot;; 2026-11-21 01:31 &quot;i don't mean double lines i mean like, a double attack, the thing looked like it was attacking twice.&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. His pick (hc-06 cascade creep) is not in the game (in the catalogue: picked, waiting to be wired).</p>
+          </li>
+          <li class="fx-req-item" id="req-79">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#79</span>
+              <span class="fx-req-summary">Explosions: debris from our own models, the original's second blast, structures breaking apart like the original.</span>
+              <span class="fx-req-meta">2026-11-05 15:54 UTC &middot; 5 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;We should probably have those debris and maybe use our current models as donor pieces. It looks immersice.&quot; (2026-11-05 15:54). Again: 2026-11-09 23:39 &quot;the explosion animation of the base, its not using donor pieces of the homebase output and the home base isn't breaking apart into pieces like the original game did it.&quot;; 2026-11-26 01:09 &quot;It does need a 2nd blast cant u just generate?&quot;; 2026-11-26 01:16 &quot;Origibal it just shows the same flip book twice. So whats the f***ing problem just f***ing show it again&quot;; 2026-11-27 03:47 &quot;did the debris carry over like in the original? it looks cool it does kinda make sense&quot; (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-80">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#80</span>
+              <span class="fx-req-summary">Smoke: no cheap smoke on aftermaths; ship-death smoke lingers like the original; smokes need not be exact; no stray background.</span>
+              <span class="fx-req-meta">2026-11-06 &middot; 5 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS (board notes, 2026-11-06, as recorded in memory): &quot;looks cheap&quot; (cooldown smoke), &quot;let the smoke linger longer&quot;, &quot;the original is higher quality&quot;. Again: 2026-11-25 17:32 &quot;the smoke effects look like they have a background just wondering if thats a mistake or something you put in.&quot;; 2026-11-25 17:40 &quot;the majority of the smokes look fine.&quot; (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-81">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#81</span>
+              <span class="fx-req-summary">Engine trails: very creative and stylistic; size, shape and flow are free; every ship its own look; no two ships alike.</span>
+              <span class="fx-req-meta">2026-11-23 16:35 UTC &middot; 6 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;We can get really creative on engine trails. Are u understanding how current ones look like? There is all kinda of possibilities. Like fractal or ether or stardust graphics , etc.&quot; (2026-11-23 16:35). Again: 2026-11-23 18:37 &quot;The sizing or shaping or the flow of the engine trail can deviate.&quot;; 2026-11-23 18:40 &quot;Yes volna or dopletree, those 2 exact plugins is kinda what i was looking for. I was hoping for very stylistic looks.&quot;; 2026-11-24 23:07 &quot;is the effects for the rest, did you take their ships into consideration or are these old i'm annoyed ok.&quot;; 2026-11-25 19:00 &quot;stalker engine trail and razor trail looks the same to me?&quot;; 2026-11-25 19:25 &quot;Yes, redo both&quot; (6 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. Only the Bulldog and the Vindicator have their own engine look in the game; the other 13 ships use shared pictures (E2, family pages 2a and 2b).</p>
+          </li>
+          <li class="fx-req-item" id="req-82">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#82</span>
+              <span class="fx-req-summary">The saw: ring still, stable and thinner; blades smaller and hollow like the original's yo-yo; no painted blur; the inner blade spins.</span>
+              <span class="fx-req-meta">2026-11-25 17:45 UTC &middot; 6 times</span>
+              <span class="fx-badge fx-badge-partial">KEPT IN PART</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;the saw spin could use an adjustment that blur doesn't need to be there i think it blurs itself because it goes fast.&quot; (2026-11-25 17:45). Again: 2026-11-25 17:56 &quot;the ring needs to be still and more stable&quot;; 2026-11-25 19:27 &quot;footprint and size of the blades should probably be smaller.&quot;; 2026-11-25 19:30 &quot;the ring could be a bit thinner too.&quot;; 2026-11-25 21:31 &quot;i think the ring, needs to be copied.&quot;; 2026-12-02 19:11 &quot;Inner part of the saw blade doesnt rotate? I feel like it should?&quot; (6 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY in part: the outer saw (g2) is in the game; the inner blade waits for his choice (catalogue energy-saw-blade).</p>
+          </li>
+          <li class="fx-req-item" id="req-83">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#83</span>
+              <span class="fx-req-summary">Special handling where one recipe does not fit: the turret dome, the cones, the Stinger's buff cone, the Juggernaut's buff aura, some EffectCraft pieces.</span>
+              <span class="fx-req-meta">2026-11-29 18:15 UTC &middot; 5 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Some effectcraft stuff require special handling.&quot; (2026-11-29 18:15). Again: 2026-11-29 23:24 &quot;Doesnt the juggernaut have a yellow buff aura. Where is that.&quot;; 2026-12-06 22:51 &quot;turret shield dome needs special handling. the purple thing is very strong and every effect i look at looks the same to me.&quot;; 2026-12-07 00:33 &quot;Also the cones should get special handling too.&quot;; 2026-12-07 01:17 &quot;there is also the buff beam from the stinger too. don't forget that cone thing too.&quot; (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. His 12-07 picks for the dome, the fields and cones and the overdrive are not in the game (E2 items 47 to 52).</p>
+          </li>
+          <li class="fx-req-item" id="req-84">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#84</span>
+              <span class="fx-req-summary">A fault he finds in some takes is fixed across the whole family.</span>
+              <span class="fx-req-meta">2026-12-06 22:47 UTC &middot; 2 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;the ring effects, there is something weird going on here, on the bottom left. some pointy thing.&quot; (2026-12-06 22:47). Again: 2026-12-07 00:09 &quot;It should include the buff ring and other stuff in general as well.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-85">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#85</span>
+              <span class="fx-req-summary">A UI or world marker he knows from the original (the lock-on cone) keeps the original's look.</span>
+              <span class="fx-req-meta">2026-11-25 03:51 UTC &middot; 2 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;we also need a UI audit, when i lock in to enemies with targeting beacon or razors missiles, a ui cone is suppose to show up but it is not there.&quot; (2026-11-25 03:51). Again: 2026-11-25 12:56 &quot;The cone, i remeber the game had a 3d looking cone. The pic i saw looks very 2d.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="variety">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Variety</span>
+          <span class="fx-class-chip">4</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-86">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#86</span>
+              <span class="fx-req-summary">Many clearly different, strong options per effect (about ten at first, then 30 to 60).</span>
+              <span class="fx-req-meta">2026-11-13 00:13 UTC &middot; 8 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;like for example, marksman machine gun, we could potentially have like 10 variations I could choose from and they would all look insane and beautiful, and those variations could be made efficiently and quickly.&quot; (2026-11-13 00:13). Again: 2026-11-13 00:19 &quot;maybe we can make 10 on the 1st one, i looked at it and we can dial in the style, then expand and then make 30.&quot;; 2026-11-13 14:18 &quot;im begging to see real variation. I cant point out what i want unless i see variations of the same thing.&quot;; 2026-11-13 15:35 &quot;u create a generator for it, generate 30 or maybe 50 random effects. Boom.&quot;; 2026-11-23 22:57 &quot;Yes please so i have more options to choose from.&quot;; 2026-11-24 (Stalker quill page note) &quot;you didn't leave me many options here....&quot;; 2026-12-01 01:04 &quot;like i like variety, like stuff like particle stardust or fractral graphics or ember light saber cool beams or fuzzy beams or whatever.&quot;; 2026-12-01 01:05 &quot;can you generate 60 ish? use scripted generation?&quot; (8 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY (1,158 takes on the six pages, 3,931 catalogued).</p>
+          </li>
+          <li class="fx-req-item" id="req-87">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#87</span>
+              <span class="fx-req-summary">Variety comes from many different tools combined in each take.</span>
+              <span class="fx-req-meta">2026-11-13 04:12 UTC &middot; 2 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i still think volna filaments, and maybe motion curves and other plugins needs to get involved though.&quot; (2026-11-13 04:12). Again: 2026-11-13 14:18 &quot;Im talking about the tools used. Its gimmicky but i can tell its the most thought out because of variety of tools used.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-88">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#88</span>
+              <span class="fx-req-summary">A fast, automatic, procedural or random generator makes the takes; never by hand; there are over 500 effects.</span>
+              <span class="fx-req-meta">2026-11-13 04:18 UTC &middot; 14 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;can you research online for faster effect generation? maybe we need something procedural or something that automatically generates a large range of selection in a very short amount of time without nuking tokens.&quot; (2026-11-13 04:18). Again: 2026-11-13 05:08 &quot;all i wanted is auto generator what is with the live effect mixer.&quot;; 2026-11-13 05:10 &quot;we have like over 500 effects. I need effects extremely fast. we spend like hours on one f***ing laser beam. I asked for a fast generator.&quot;; 2026-11-13 05:15 &quot;you understand the extreme importance of a fast work flow?&quot;; 2026-11-13 14:36 &quot;Ok....are they making each effect hand? I asked for a generator that is automated and fast.&quot;; 2026-11-13 14:39 &quot;i said repeatedly rhe effects are coming in too slow.  I said repeatedly i need some kind of generator, like procedural or random or whatever&quot;; 2026-11-13 14:46 &quot;We cant affors to make all of them by hand. [...] I mention this before, i asked for a generator. What happened. Are u ignoring me&quot;; 2026-11-13 15:13 &quot;Is the effects generator getting worked on.&quot;; 2026-11-13 15:35 &quot;If the random generator can make many of them super quick, then that is good for future effects.&quot;; 2026-11-20 17:36 &quot;Are you using the  procedural generator???? Thats where i got to choose character and variation.&quot;; 2026-11-23 22:56 &quot;Is it just 1 type for each ship? How are u deciding the effects. No generator?&quot;; 2026-12-01 01:05 &quot;use scripted generation?&quot;; 2026-12-01 06:57 &quot;see if you can use effectcraft + procedural/random generator.&quot;; 2026-12-01 21:19 &quot;You using the effect generator? Are you awake?&quot; (14 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN. Generators exist (gen-attack, gen-trail, gen-shot, scripted ring rounds); I found no check that every new family starts with one.</p>
+          </li>
+          <li class="fx-req-item" id="req-89">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#89</span>
+              <span class="fx-req-summary">The first-time setup per effect is quick, then generation runs smoothly; find the &quot;magic&quot; workflow (recipes).</span>
+              <span class="fx-req-meta">2026-11-13 00:40 UTC &middot; 3 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;there is SOMETHING to be discovered. I don't know what it is. maybe its the recipe system or a plugin that enhances the recipe system [...] we need to find it.&quot; (2026-11-13 00:40). Again: 2026-11-13 15:35 &quot;My issue here is making the initial investment fast.&quot;; 2026-12-07 23:50 &quot;made some pics on effects. ok, there should be an initial big time investment dialing it in, but after that though it should be smooth.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="which-tools">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Which tools</span>
+          <span class="fx-class-chip">11</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-90">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#90</span>
+              <span class="fx-req-summary">EffectCraft and its plugin suite are the main tool (change the suite as needed); Houdini for certain cases.</span>
+              <span class="fx-req-meta">2026-10-24 03:48 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;effectcraft is open source. they recently released open source products that are extremely similiar to adobe. i want to go with it ok. im extremely excited.&quot; (2026-10-24 03:58). Again: 2026-10-24 19:08 &quot;New missile model, yes to effectcrafts and houdini for certain cases.&quot;; 2026-11-05 15:53 &quot;the effect craft, it does seem to work the quality is very good.&quot;; 2026-11-13 00:13 &quot;You may change the suite and do whatever you want with it.&quot;; 2026-12-01 21:15 &quot;We have an effectcraft plugin with alll the fancy crazy s***.&quot; (5 times). CONFLICT: 2026-10-24 03:48 &quot;we might not even need houdini.&quot; was replaced the same day by &quot;houdini for certain cases&quot;.</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY (the generators render with the suite).</p>
+          </li>
+          <li class="fx-req-item" id="req-91">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#91</span>
+              <span class="fx-req-summary">Favourite ingredients: Ether, Stardust, Fractal, Volna, Dropletee, Motion Curves.</span>
+              <span class="fx-req-meta">2026-11-13 00:19 UTC &middot; 4 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;do you think motion flow will help at all? our easing plugin?&quot; (2026-11-13 00:19). Again: 2026-11-13 02:01 &quot;I'm looking at the ether presets, a lot of them are actually good candidates, the ember fuse looks interesting, aether blade, plasma  coolant, ion filament gradient, the anti matter, pretty much almost all of them look insane. play around with it more.&quot;; 2026-11-20 04:02 &quot;maybe try ether and stardust. i like fractal effects and ether effects from ether.&quot;; 2026-11-23 18:40 &quot;Yes volna or dopletree, those 2 exact plugins is kinda what i was looking for.&quot; (4 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-92">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#92</span>
+              <span class="fx-req-summary">Flip-books are made by image generation (Sunburst 2.6 only), from a grid reference of the original.</span>
+              <span class="fx-req-meta">2026-11-13 04:42 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i want to use only sunburst 2.6.&quot; (2026-11-25 06:08). Again: 2026-11-25 06:18 &quot;using codex api key, see if you can generate any explosion animations or flip books using only the gif or whatever [...] you give a reference image of what you want to remaster.&quot;; 2026-11-25 06:28 &quot;not just explosions, also look into other things that use a flip book explosion.&quot;; 2026-11-25 13:05 &quot;The flipbooks, surprisingly,  it might be cheaper and better to image generate them than to tinker with effect craft or houdini.&quot;; 2026-11-25 13:15 &quot;Anything flip book related, please generate remastered pieces for them.&quot;; 2026-11-29 16:50 &quot;Drop all of them except silk and embers and use openai cli, make sure it uses prompting guidelines. Lets make some better quality s***.&quot; (6 times). CONFLICT: 2026-11-13 04:42 &quot;hm. but there is no control though. no. i think we just need to keep pushing what we have.&quot; (against AI-generated effects); the later word stands for flip-books.</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY (silk &amp; embers masters are in the game).</p>
+          </li>
+          <li class="fx-req-item" id="req-93">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#93</span>
+              <span class="fx-req-summary">Free candidates until a look is locked; then the paid API at its best settings.</span>
+              <span class="fx-req-meta">2026-11-29 06:02 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;we don't need to spend api credits yet until we lock down a specific look.&quot; (2026-11-29 06:02). Later: 2026-11-29 17:02 &quot;I think we should try api.&quot;; 2026-11-29 17:51 &quot;Go with the expensive latest and greatest take.&quot; CONFLICT: the later word stands.</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-94">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#94</span>
+              <span class="fx-req-summary">Gemini Neon does creative effect work and the flip-books, with real autonomy (Opus 5.5 xhigh while Neon is out).</span>
+              <span class="fx-req-meta">2026-11-25 05:54 UTC &middot; 5 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;ok. gemini seems way more creative then you, from what i'm observing.&quot; (2026-11-25 05:54). Again: 2026-11-25 05:58 &quot;ask gemini, and give it as much autonomy as you can, to play with the procedural/random generator. [...] it can make modifications to the plugin if it wants to exceed limitations of creativity.&quot;; 2026-11-25 14:00 &quot;Get neon to make flipbooks. I dont trust you u f***ing over engineer this s***. Give it some autonomy.&quot;; 2026-12-01 06:57 &quot;see if you can make custom rings and all other effects with gemini&quot;; 2026-12-03 15:07 &quot;Opus 5.5 xhigh.&quot; (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY (most recent takes carry Gemini's maker badge).</p>
+          </li>
+          <li class="fx-req-item" id="req-95">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#95</span>
+              <span class="fx-req-summary">Pictures and strips before live shaders; baked, KTX2, cheap on memory and clock.</span>
+              <span class="fx-req-meta">2026-10-15 &middot; 3 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;the strip is indeed, cheaper. even though its tiny, you have to think about everything else in the game. it's going to add up if we use babylon to shade everything... if strips already look good at 4k, then, there is no real gain using babylon shading vs pictures.&quot; (2026-10-15, as recorded in memory). Again: 2026-11-05 15:55 &quot;The effects are efficiently implemeted correct? Ktx2 or whatever compression for the web?&quot;; 2026-11-06 04:33 &quot;you might have to bake them into an image or find a clever way to implement it or whatever ktx2 style so we don't waste clock speeds and memory so much.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN today (a record of 11-22 found 165 of 167 shipped pictures with a KTX2 twin).</p>
+          </li>
+          <li class="fx-req-item" id="req-96">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#96</span>
+              <span class="fx-req-summary">The same effect more efficiently beats an exact copy; use Babylon's own features and native shaders.</span>
+              <span class="fx-req-meta">2026-10-13 &middot; 3 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;we don't need to do it EXACTLY like the original but if we can get the same effect with higher effieincy that be great&quot; (2026-10-13, as recorded in memory). Again: 2026-10-15 (as recorded in memory) &quot;i want to take advantage of the fact i'm using babylon and not have to rely on that shader.&quot;; 2026-10-26 23:44 &quot;I want native babylon.js shaders.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-97">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#97</span>
+              <span class="fx-req-summary">Effect and cloud particles run on the graphics card.</span>
+              <span class="fx-req-meta">2026-11-25 17:06 UTC &middot; 2 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;ok so cloud particles and effect particles, put them in gpu if they are not already. don't make me pry dude.&quot; (2026-11-25 17:06). Again: 2026-11-25 17:20 &quot;just put them in the gpu ok. [...] but they MUST be in gpu ok. i keep asking over and over again.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY (E5: fxgpu and clouds ON since 11-25).</p>
+          </li>
+          <li class="fx-req-item" id="req-98">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#98</span>
+              <span class="fx-req-summary">Raise the effect limit; future-proof it.</span>
+              <span class="fx-req-meta">2026-12-03 06:35 UTC &middot; 2 times</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Effect limit is there a way to raise the limit. F*** it just do what it recommends ok.&quot; (2026-12-03 06:35). Again: 2026-12-03 06:36 &quot;1024 would be nice. If i want more custom effects or players, i would need a higher limit correct?&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY (E5: MAX_EFFECTS = 2048).</p>
+          </li>
+          <li class="fx-req-item" id="req-99">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#99</span>
+              <span class="fx-req-summary">No benchmark runs for effects unless the change is about performance.</span>
+              <span class="fx-req-meta">2026-11-05 22:56 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Effects are just effects so we dont need benchmarks unless the patch is exclusively about performance.&quot; (2026-11-05 22:56).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-100">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#100</span>
+              <span class="fx-req-summary">Renderer and effect code is clean and makes sense when read; no AI slop.</span>
+              <span class="fx-req-meta">2026-11-29 01:56 UTC &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i want don't no ai slope in my renderer or effect stuff. don't rely test on so much make sure the static code makes sense.&quot; (2026-11-29 01:56).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="what-goes-into-the-game">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">What goes into the game and when</span>
+          <span class="fx-class-chip">6</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-101">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#101</span>
+              <span class="fx-req-summary">His picks go into main and the live game as concrete progress, not left on side branches.</span>
+              <span class="fx-req-meta">2026-11-24 18:31 UTC &middot; 5 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Please get the newest and greatest stuff merged i don't like to hear something is on then all of the sudden its not.&quot; (2026-11-24 18:31, said about all work). Again: 2026-12-01 02:41 &quot;Wire it in&quot;; 2026-12-05 20:08 &quot;we are build and building, complete it but that s*** doesn't f***ing get merged with our main code. CONCRETE, well definied progress, your not here to just generate code and not create a product you know.&quot;; 2026-12-06 04:08 &quot;Are flipbooks in the game.&quot;; 2026-12-06 06:01 &quot;I do need to know which effects or merged with the live/main game&quot; (5 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. E2: 34 of his 75 picks are not in the game; E1: 33 effects are picked and waiting to be wired.</p>
+          </li>
+          <li class="fx-req-item" id="req-102">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#102</span>
+              <span class="fx-req-summary">Every effect is replaced eventually; every flip-book remastered.</span>
+              <span class="fx-req-meta">2026-11-04 15:55 UTC &middot; 6 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;Looks like the final step before rust simulation is replacing every sound and effect i think..&quot; (2026-11-04 15:55). Again: 2026-11-05 15:53 &quot;would you be able to replace and remaaster every effect?&quot;; 2026-11-13 16:24 &quot;generate effects for every effect in the game.&quot;; 2026-11-23 15:24 &quot;We need to replace all effects eventually&quot;; 2026-11-25 13:15 &quot;Anything flip book related, please generate remastered pieces for them.&quot;; 2026-12-01 21:18 &quot;I mean i still want new ones generated for ones we havent done dude.&quot; (6 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY. E1: 59 effects are still the original with no candidates.</p>
+          </li>
+          <li class="fx-req-item" id="req-103">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#103</span>
+              <span class="fx-req-summary">Choose the route per piece: our own EffectCraft layers or the original's way (strip and toning), whichever fits; a rich look at low cost.</span>
+              <span class="fx-req-meta">2026-11-29 10:22 UTC &middot; 3 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;but i think the way the original does it, it achieves a somewhat rich aura with minimum usage. what do you think.&quot; (2026-11-29 10:22). Again: 2026-11-29 18:15 &quot;for certain beams custom effect will be better, but other aspects it may be better to do it how the original does it.&quot;; 2026-12-02 02:58 &quot;We use part of the original but we definitely have to custom scaffold it to make it work well.&quot; (3 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-104">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#104</span>
+              <span class="fx-req-summary">One version with everything in and on by default.</span>
+              <span class="fx-req-meta">2026-10-19 &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i want all effects&quot; (2026-10-19, as recorded in memory).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY for what is wired (the catalogue reads the in-game look of every effect from main).</p>
+          </li>
+          <li class="fx-req-item" id="req-105">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#105</span>
+              <span class="fx-req-summary">Effect lights on by default.</span>
+              <span class="fx-req-meta">2026-10-15 &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i want it on by default, especially if thats what the original have and it looks better&quot; (2026-10-15, as recorded in memory).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-106">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#106</span>
+              <span class="fx-req-summary">No lower-quality fallback because a browser struggles.</span>
+              <span class="fx-req-meta">2026-10-25 &middot; 1 time</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;is there a way to not make it fallback? i don't want to compromise quality of the game just because someone's web browser doesn't want to do something.&quot; (2026-10-25, as recorded in memory).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="how-the-work-is-run">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">How the work is run</span>
+          <span class="fx-class-chip">3</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-107">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#107</span>
+              <span class="fx-req-summary">The effects session does effects only; sessions talk to each other only when they must.</span>
+              <span class="fx-req-meta">2026-11-28 06:13 UTC &middot; 2 times</span>
+              <span class="fx-badge ">NOT KNOWN</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;i thought this session was effects only, so, why is the other agent messaging you. i don't want to waste tokens. this session should only be about effects. [...] yall should only communicate if you have too. i'm annoyed right now.&quot; (2026-11-28 06:13). Again: 2026-11-28 06:14 &quot;question, why are you communicating with the effect craft integration session. i'm trying to save tokens here.&quot; (2 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> NOT KNOWN.</p>
+          </li>
+          <li class="fx-req-item" id="req-108">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#108</span>
+              <span class="fx-req-summary">Effects work never freezes his PC; watch the CPU load; use the servers for test runs.</span>
+              <span class="fx-req-meta">2026-11-25 18:01 UTC &middot; 6 times</span>
+              <span class="fx-badge fx-badge-broken">BROKEN TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;you remember you can do these test runs on the servers right?&quot; (2026-11-25 18:01). Again: 2026-12-09 05:37 &quot;My computer is too f***ing laggy dude what the f***&quot;; 2026-12-09 05:44 &quot;Why do i have to tell you not to freeze my computer. Im just f***ing pissed off about the effects. [...] Why dont u f***ing pay attetion to the cpu load. U should have thought about this earlier.&quot;; 2026-12-09 05:46 &quot;ITS STILL F***ING LAGGING FOR ME GOD F***ING D***IT DUDE.&quot;; 2026-12-09 05:50 &quot;PAY F***ING ATTETION TO THE F***ING CPU USAGE TOO.&quot;; 2026-12-09 06:12 &quot;don't pause things too much and don't freeze the computer.&quot; (6 times).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> BROKEN TODAY (his PC lagged tonight).</p>
+          </li>
+          <li class="fx-req-item" id="req-109">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#109</span>
+              <span class="fx-req-summary">Ask Gemini for a second opinion on the effects disorganisation.</span>
+              <span class="fx-req-meta">2026-12-09 06:03 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS: &quot;ASK GEMINI FOR A 2ND OPINION AND MAKE GEMINI UNDERSTAND THE GRAVITY OF THIS EXTREME LACK OF ACCOUNTABILITY AND DISORGANIZATION AND DISTHOUGHTFULNESS.&quot; (2026-12-09 06:03).</p>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY (the Gemini opinion job was running at 06:10, per the plan).</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="praised-and-kept">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Praised and kept</span>
+          <span class="fx-class-chip">1</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-110">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#110</span>
+              <span class="fx-req-summary">The looks he praised stay as he saw them.</span>
+              <span class="fx-req-meta">2026-11-05 15:53 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-kept">KEPT TODAY</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS, by look:</p>
+            <ul class="fx-req-sub">
+              <li>Explosions kit: &quot;Explosion looks good.&quot; (2026-11-05 18:21). In the game.</li>
+              <li>Sparkles: &quot;I love the sparkling effects from missile trails and engine.&quot; (2026-11-05 15:53).</li>
+              <li>Ether presets on the Beam Cannon board (page notes, 2026-11-13): Ember Fuse &quot;look into this one more, i think there is huge potential with this one. it has like a particle surrounding look to it. maybe there is potential&quot;; the lightning presets &quot;maybe herald or justicar stuff, maybe future use for background or aesthtic effcts or emp or explosion stuff.&quot;; 21 presets marked loved (E2). Four are in the game (aether blade, coolant surge, antimatter thread, cryogenic stream).</li>
+              <li>The charge-up and faint-line fix: &quot;this is good. very good....&quot; (2026-11-13 06:31). In the game.</li>
+              <li>Engine trails: &quot;Contiue making for other ships they look good.&quot; (2026-11-23 21:24); &quot;maybe the leviathan is kinda nice&quot; (2026-11-24 23:39); his engine picks &quot;this one for vindicator.&quot; and &quot;This for bulldog&quot; (page notes, 24 Nov). Both in the game.</li>
+              <li>Flip-books: &quot;the flip books, they ain't half bad.&quot; (2026-11-25 14:47); styles: &quot;stylyzed painting looks nice, it looks bold, but still has some contrast.&quot; and &quot;luminous silk looks really cool, good contrast, some particles, it looks nice.&quot; (2026-11-25 15:32); &quot;the quality is definitely there&quot; (2026-11-25 16:06). Silk &amp; embers is in the game.</li>
+              <li>The saw: &quot;i think option 3 looks nice. it looks a lot nicer.&quot; (2026-11-25 22:25). In the game.</li>
+              <li>Hazard hex art: &quot;it looks pretty good, just commenting. from what i saw.&quot; (2026-11-29 04:27).</li>
+              <li>Shield bubble: &quot;i like the energy filaments one.&quot; (2026-11-29 07:00). In the game.</li>
+              <li>Maze shock gate: &quot;woah, they look f***ing sick. i like double thunder arc. holy s***. d*** bro nice.&quot; (2026-12-01 02:39). In the game.</li>
+              <li>Structure beams: &quot;These look good.&quot; (2026-12-02 02:52); &quot;I like em give me some time ok.&quot; (2026-12-02 02:56). Seven picks in the game.</li>
+            </ul>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY for the looks marked &quot;in the game&quot;; NOT KNOWN for the rest (the two 12-02 &quot;liked&quot; marks, cloak-break flash and EMP turret cone, are not in the game).</p>
+          </li>
+        </ul>
+      </section>
+      <section class="fx-group" id="rejected">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Rejected</span>
+          <span class="fx-class-chip">1</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item" id="req-111">
+            <div class="fx-req-head-row">
+              <span class="fx-req-num">#111</span>
+              <span class="fx-req-summary">Do not bring back what he rejected.</span>
+              <span class="fx-req-meta">2026-11-13 01:56 UTC &middot; 1 time</span>
+              <span class="fx-badge fx-badge-partial">KEPT IN PART</span>
+            </div>
+            <p class="fx-req-words">HIS WORDS, by look:</p>
+            <ul class="fx-req-sub">
+              <li>Anime cel, and partly comic ink: &quot;comic ink it looks cool but it suffers some animal cel simplification side effects.&quot; (2026-11-25 15:32).</li>
+              <li>The storm-caged lance (A01): &quot;i'm not sure why you think that looks good. its impressive but not that great.&quot; (2026-11-13 01:56); &quot;i'm not too happy with that one ok.&quot; (2026-11-13 01:56).</li>
+              <li>A live effect mixer instead of a generator: &quot;we started another treee, the beam live effect mixer, what was the purpose of that? i thought we were making a generator.&quot; (2026-11-13 05:07).</li>
+              <li>AI video generation for effects: &quot;hm. but there is no control though. no.&quot; (2026-11-13 04:42).</li>
+              <li>The ten &quot;wire-ours&quot; pictures: &quot;They look kinda cheap&quot; (2026-11-29 16:47).</li>
+              <li>Stalker and Razor trails: &quot;stalker looks f***ing terrible&quot; and &quot;razor doesn't look that great.&quot; (page notes, 25 Nov); &quot;Yes, redo both&quot; (2026-11-25 19:25).</li>
+              <li>The rings round of 6 Dec: the spike (&quot;some pointy thing&quot;, 2026-12-06 22:47), every take rotating alike (2026-12-06 22:52), the dome takes all alike (2026-12-06 22:51).</li>
+              <li>Measuring and copying the original instead of designing (item 56): &quot;Dont overengineer my s*** or waste f***ing time.&quot; (2026-11-21 17:43).</li>
+            </ul>
+            <p class="fx-req-status-line"><strong>Status today:</strong> KEPT TODAY for anime cel, the mixer and AI video (none in use); BROKEN TODAY for measuring against the original (E4); NOT KNOWN whether the Razor and Stalker redo reached him (open choices 5 and 6 carry no pick of the redo, E2).</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="fx-group" id="conflicts">
+        <h2 class="fx-group-heading">
+          <span class="fx-group-left">Conflicts (both kept above; the later one stands unless you say otherwise)</span>
+          <span class="fx-class-chip">9</span>
+        </h2>
+        <ul class="fx-list">
+          <li class="fx-req-item">One artifact, one column (2026-11-24 23:08) against several small pages (2026-12-06 05:53): several small pages and one hub; one column stays.</li>
+          <li class="fx-req-item">Claude picks for him (2026-11-05, 11-13, 11-14, 11-29) against &quot;a lot of it is just me making picking effects&quot; (2026-12-07 23:21): he picks.</li>
+          <li class="fx-req-item">Three variations, then six styles, then one style, all on 2026-11-25: one style (silk &amp; embers).</li>
+          <li class="fx-req-item">No API until a look is locked (2026-11-29 06:02) against &quot;Go with the expensive latest and greatest take.&quot; (2026-11-29 17:51): the API.</li>
+          <li class="fx-req-item">No AI-generated effects (2026-11-13 04:42) against image-generated flip-books (2026-11-25): image generation for flip-books.</li>
+          <li class="fx-req-item">&quot;the new ones comes off fast&quot; (2026-12-07 00:33) against &quot;the speed and pacing fits original, but when used on something custom and new it doesnt look as good&quot; (2026-12-07 00:35): his correction.</li>
+          <li class="fx-req-item">Rings looked cheap (11-06 board, as recorded in memory) against &quot;Rings CAN be find if tasteful&quot; (2026-11-24 22:13): rings allowed when tasteful.</li>
+          <li class="fx-req-item">&quot;we might not even need houdini&quot; against &quot;houdini for certain cases&quot; (both 2026-10-24): Houdini for certain cases.</li>
+          <li class="fx-req-item">Colliding picks: for sounds, &quot;Just go with my original picks&quot; (2026-12-09 00:06); the effects pages show his later pick as the plan. Not settled for effects (item 34).</li>
+        </ul>
+      </section>
+      <section class="fx-group" id="what-could-not-be-read">
+        <h2 class="fx-group-heading"><span class="fx-group-left">What could not be read</span></h2>
+        <ul class="fx-list">
+          <li class="fx-req-item">No chat transcripts exist on disk for 12 to 21 October or for sessions held on other logins; those days come only from memory notes.</li>
+          <li class="fx-req-item">Notes he typed on pages that live on other accounts (the 11-06 effects board with about 40 notes, the decisions page answers) could not be read; only what memory notes and the data/db exports recorded.</li>
+          <li class="fx-req-item">Statuses marked NOT KNOWN need a look at the game or its films; I ran nothing.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

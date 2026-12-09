@@ -284,6 +284,41 @@
 
     .fx-group[hidden], .fx-row[hidden] { display: none; }
     .fx-footnote { margin: 1.5rem 0 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.45; }
+
+    .fx-files-line { margin-top: 0.16rem; font-size: 0.82rem; line-height: 1.38; }
+    .fx-files-ok { color: var(--accent-main); font-weight: 600; }
+    .fx-files-warn { color: var(--owner-accent); font-weight: 600; }
+    .fx-files-miss { color: var(--error-text); font-weight: 700; }
+
+    .fx-req-banner {
+      margin: 0.65rem 0 0.8rem;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--error-border);
+      border-radius: 0.55rem;
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.8rem;
+    }
+    .fx-req-banner p { margin: 0; font-size: 0.95rem; line-height: 1.44; color: var(--text); font-weight: 600; }
+    .fx-req-item { padding: 0.55rem 0.7rem; border-top: 1px solid var(--border); font-size: 0.88rem; line-height: 1.46; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .fx-req-item:first-child { border-top: 0; }
+    .fx-req-head-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.5rem; margin-bottom: 0.2rem; }
+    .fx-req-num { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--accent-way); }
+    .fx-req-summary { font-weight: 700; color: var(--text); }
+    .fx-req-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
+    .fx-req-words { margin: 0.2rem 0; color: var(--text); }
+    .fx-req-status-line { margin: 0.22rem 0 0; font-size: 0.84rem; color: var(--text-secondary); }
+    .fx-req-sub { margin: 0.28rem 0 0.2rem; padding-left: 1.15rem; color: var(--text); }
+    .fx-req-sub li { margin-bottom: 0.2rem; }
+    .fx-badge-broken { border-color: var(--error-border); background: var(--error-bg); color: var(--error-text); }
+    .fx-badge-partial { border-color: var(--owner-border); background: var(--owner-bg); color: var(--owner-accent); }
+    .fx-badge-kept { border-color: var(--accent-main-border); background: var(--accent-main-bg); color: var(--accent-main); }
+    .fx-notmet-link { color: var(--accent-way); text-decoration: none; font-weight: 700; }
+    .fx-notmet-link:hover, .fx-notmet-link:focus-visible { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -291,7 +326,7 @@
     <header class="site-header">
       <a class="fx-back" href="../">&larr; Back to progress timeline</a>
       <h1>Dead Star Remake &mdash; Visual Effects</h1>
-      <p class="updated-line">Computed <strong>9 Dec 2026, 1:20 AM (9 Dec 2026 06:20 UTC)</strong></p>
+      <p class="updated-line">Computed <strong>9 Dec 2026, 1:39 AM (9 Dec 2026 06:39 UTC)</strong></p>
       <p class="fx-clock-note">All look dates and times on these pages are in UTC (from each take's recorded file timestamp in the catalogue). Tap any ship or effect to see every look ever made for it.</p>
 
       <section class="fx-summary" aria-label="Your picks summary">
@@ -300,6 +335,12 @@
         <p>26 of your 75 picks are on their way and need nothing from you (11 land tonight, 10 in looks batch 2, 5 getting pictures rebuilt for looks batch 3).</p>
         <p>19 things wait for you: 10 either-or choices (1 already has one look in the game; 2 more have one look landing tonight), 4 picks waiting on your note or where they go, and 5 effects on pick pages with ready looks and no pick yet (10 more original effects have ready looks not on a pick page yet).</p>
         <p>4 picks you stopped or rejected are held back until you ask for new looks.</p>
+        <p>Files guard: 11 of your 75 picks (and 0 of 20 open-choice looks) have every raw file whole on disk, catalogued and backed up in the vault; 17 are missing pruned source files on disk, and 67 have files on disk still needing catalogue/vault entries.</p>
+      </section>
+
+      <section class="fx-req-banner" aria-label="Your requirements summary">
+        <p>111 things you have said about effects, on 39 days: 17 are not met today</p>
+        <a class="fx-page-link" href="requirements.html">Read all 111 requirements &rarr;</a>
       </section>
 
       <section class="fx-summary fx-summary-looks" aria-label="All looks totals">
@@ -321,7 +362,8 @@
 
       <nav class="jump-nav" aria-label="Sections">
         <a class="jump-link is-owner" href="#waiting-on-you">Waiting on you <span class="jump-count">19</span></a>
-        <a class="jump-link" href="#your-rules">Your rules <span class="jump-count">17</span></a>
+        <a class="jump-link" href="#your-rules">Not met today <span class="jump-count">17</span></a>
+        <a class="jump-link" href="requirements.html">All 111 requirements &rarr;</a>
         <a class="jump-link" href="#ships">15 Ships</a>
         <a class="jump-link" href="#sec-stations">Stations &amp; Outposts</a>
         <a class="jump-link" href="#sec-turrets">Turrets &amp; Defences</a>
@@ -351,29 +393,30 @@
     <main>
       <section class="timeline-section fx-rules-section" id="your-rules">
         <h2 class="section-heading">
-          <span class="section-heading-title">How every effects page must work (your rules)</span>
-          <span class="section-count">17</span>
+          <span class="section-heading-title">How every effects page must work (your rules) &mdash; Not met today</span>
+          <a class="fx-page-link" href="requirements.html">All 111 requirements (14 headings) &rarr;</a>
         </h2>
-        <p class="fx-rules-intro">Every effects page is checked against these rules before you see it. Quoted in your own words with the day you said them.</p>
+        <p class="fx-rules-intro">111 things you have said about effects across 39 days (13 Oct to 9 Dec 2026). Below are all 17 requirements not met today, most repeated first; tap any item or the link above for the full dated list in your own words.</p>
         <ol class="fx-rules-list">
-          <li><span class="fx-rule-head">Efficiency first — pre-drawn pictures and strips over heavy shaders</span><span class="fx-rule-date">(13 &amp; 15 Oct 2026)</span><span class="fx-rule-quote">&quot;we don't need to do it EXACTLY like the original but if we can get the same effect with higher effieincy that be great&quot; (13 Oct 2026) · &quot;the strip is indeed, cheaper. even though its tiny, you have to think about everything else in the game. it's going to add up if we use babylon to shade everything... if strips already look good at 4k, then, there is no real gain using babylon shading vs pictures.&quot; (15 Oct 2026)</span></li>
-          <li><span class="fx-rule-head">Include earlier live rounds on the same page; keep rejected rounds off</span><span class="fx-rule-date">(23 Oct 2026)</span><span class="fx-rule-quote">&quot;WHEN YOU MAKE ROUND 4, YOU INCLUDE ROUND 3 ON THE SAME PAGE. THINK MAN THINK, YOU EXPECT ME TO GO BACK AND FORTH?&quot; · &quot;NO REJECTED SOUNDS FROM 1 AND 2. WE TAKE THE POSSIBLE CANDIDATES AND PUT THEM NEAR ROUND 4&quot;</span></li>
-          <li><span class="fx-rule-head">Overview ledgers stay read-only unless picking is asked for</span><span class="fx-rule-date">(29 Oct 2026)</span><span class="fx-rule-quote">&quot;i just wanted the overview in the ledger im not filling anything out.&quot;</span></li>
-          <li><span class="fx-rule-head">Show the original beside candidates to compare against</span><span class="fx-rule-date">(24 Nov 2026)</span><span class="fx-rule-quote">&quot;Make sure there is an original that i can look at to compare it to.&quot;</span></li>
-          <li><span class="fx-rule-head">Check what already exists before generating new looks</span><span class="fx-rule-date">(1 Dec 2026)</span><span class="fx-rule-quote">&quot;Im confused. What are we doing. I thought we had trails already made.&quot; · &quot;We had effects already made so i was confused why we redoing work. Whats wrong with the old effects.&quot;</span></li>
-          <li><span class="fx-rule-head">Every ledger page must explain itself clearly</span><span class="fx-rule-date">(1 Dec 2026)</span><span class="fx-rule-quote">&quot;can you please be clear with the entire ledger im tired of constantly asking. make the artifact more interactive. when i hover over something it clear explains what is better what is not. all of it.&quot; · &quot;you need to be SUPER ULTRA f***ing clear&quot;</span></li>
-          <li><span class="fx-rule-head">One effects ledger that never gets lost, with films and standards shown</span><span class="fx-rule-date">(6 Dec 2026)</span><span class="fx-rule-quote">&quot;I remember there being another ledger that was also neat and organized. Im getting frustrated of seeing lost effect ledgers. It gets extremely tiring and i cant tell which is which and which is made with the latest standards. That ledger, none of it is filmed.&quot; · &quot;There needs to be an ultimate effects ledger that never gets lost or randomly forgotten.&quot; · &quot;you need to figure our a way or system so these f***ing effects ans ledgers dont get lost&quot;</span></li>
-          <li><span class="fx-rule-head">Split by family so the browser stays fast, with pick buttons right on each look</span><span class="fx-rule-date">(6 Dec 2026)</span><span class="fx-rule-quote">&quot;We might need to make multiple ledgers. You put that in 1 artifact with video playback its going to overwhelm the web browser. Also, the selection needs to be near the row or video not away from it so i dont have to scroll up and down. Please be considerate. Im a human reviewing this.&quot;</span></li>
-          <li><span class="fx-rule-head">Show what is already in the live game and separate challengers</span><span class="fx-rule-date">(6 Dec 2026)</span><span class="fx-rule-quote">&quot;I do need to know which effects or merged with the live/main game as well ... there may have been a new effect made even though there was another effect that was already merged. It gets f***ing annoying. The new effecf might be better too, so then i get overwelmed. This s*** needs to be fixed, permenantly organized just like the timeline.&quot;</span></li>
-          <li><span class="fx-rule-head">Never rank or recommend picks; never guess missing standards</span><span class="fx-rule-date">(6–8 Dec 2026)</span><span class="fx-rule-quote">As noted on 6–8 Dec 2026 (ledger rules): no picks or recommendations are made for you — picks are yours. Every take states its round, date and whether it meets the current standard; where the record does not say, it shows &quot;not recorded&quot; (never guessed).</span></li>
-          <li><span class="fx-rule-head">Easy to navigate for a human on a phone — plain order, no counting or hunting</span><span class="fx-rule-date">(8 Dec 2026)</span><span class="fx-rule-quote">&quot;What the f*** is wrong with u. Ur not being considerate at all. NO f***ing consideration no mindfulness at all. Dude im f***ing human u gotta make this s*** easy to navigate and understand.&quot; · &quot;They are not on f***ing order dude. Why it statts with 11 then go back to f***ing 1&quot; · &quot;Which one has more than 10 takes? Dont make me count or have to scroll.&quot;</span></li>
-          <li><span class="fx-rule-head">Never re-offer something already picked</span><span class="fx-rule-date">(8 Dec 2026)</span><span class="fx-rule-quote">&quot;???? I thougut i picked my boost sounds&quot; · &quot;Just go with my original picks dont over think it&quot;</span></li>
-          <li><span class="fx-rule-head">Sort takes newest first by date and time made</span><span class="fx-rule-date">(8 Dec 2026)</span><span class="fx-rule-quote">&quot;Can they be sorted by time and date made? The newest ones are probably made with better standards.&quot;</span></li>
-          <li><span class="fx-rule-head">Readable by a human, no AI slop, permanently organized on GitHub Pages</span><span class="fx-rule-date">(9 Dec 2026)</span><span class="fx-rule-quote">&quot;Im just f***ing pissed off about the effects. No organization i dont know where anything is at.&quot; · &quot;Im a human needing to look at s***. No f***ing ai slope.&quot; · &quot;MAKE ... A GITHUB PAGE THAT TRACKS WHERE THE VISUAL EFFECTS ARE&quot; · &quot;IF YOU JUST STAY ORGANIZED THIS WOULD NEVER HAPPEN&quot;</span></li>
-          <li><span class="fx-rule-head">Show the date AND time made visibly on every look</span><span class="fx-rule-date">(9 Dec 2026)</span><span class="fx-rule-quote">&quot;there is also the f***ing date and time made&quot;</span></li>
-          <li><span class="fx-rule-head">Account for every look — when made, maker, standard, verdict, game tech &amp; cost</span><span class="fx-rule-date">(9 Dec 2026)</span><span class="fx-rule-quote">&quot;you WILL find and account for the effects, when the effects are made, which are made by gemini or not, which is made with the highest quality standards, which one i previously chose, which has an efficient tech stack suitable for the game, etc&quot;</span></li>
-          <li><span class="fx-rule-head">Intuitive playback so looks are easy to compare side by side</span><span class="fx-rule-date">(9 Dec 2026)</span><span class="fx-rule-quote">As noted on 9 Dec 2026: every pick page must have intuitive playback so looks are easy to compare side by side without hunting or fighting controls. (This public GitHub tracker is text only; video playback lives on the private effects hub pick pages.)</span></li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-56">Item 56</a>: never measure against the original; judge by eye (13 times). The ledger's 6 to 7 December standard gates every take on numbers measured against the original.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-1">Item 1</a>: effects and ledgers never lost; organising them is Claude's job (12 times). Working files behind five picks were pruned; pick dependencies are not catalogued; his verdict tonight.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-15">Item 15</a>: be thoughtful; no micromanaging (6 times).</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-29">Item 29</a>: pause, play and drag the timeline; compare easily (6 times). Pages loop gif-like strips.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-81">Item 81</a>: every ship its own engine trail (6 times). Only 2 of 15 ships in the game.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-102">Item 102</a>: every effect replaced (6 times). 59 still the original with no candidates.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-108">Item 108</a>: never freeze his PC (6 times).</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-101">Item 101</a>: his picks into the game (5 times). 34 of 75 not in the game.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-83">Item 83</a>: special-handling picks (dome, cones, buff aura) in the game (5 times).</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-24">Item 24</a>: a note box on the pages (4 times). None on the six family pages.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-78">Item 78</a>: the Herald's shock cannon varies per shot (4 times). His pick is not wired.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-4">Item 4</a>: the effects GitHub page (3 times). Not live.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-5">Item 5</a>: the complete effects ledger as artifacts (3 times). 47 of 247 effects are on pages.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-16">Item 16</a>: a ledger a human reads easily (3 times).</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-35">Item 35</a>: one final polish of picked looks (3 times). None exists.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-33">Item 33</a>: never pick twice (2 times). 10 open choices.</li>
+          <li><a class="fx-notmet-link" href="requirements.html#req-10">Item 10</a>: each look's tech-stack efficiency shown (1 time). On no page.</li>
         </ol>
+        <p class="fx-footnote">Met only in part: items 6, 7 and 8 (only on the six family pages), item 26 (page 3 has stills), item 82 (the inner saw blade waits for him).</p>
       </section>
 
       <section class="timeline-section section-owner" id="waiting-on-you">
@@ -388,8 +431,8 @@
             <div class="fx-wait-title">1. Juggernaut Energy Cannon shot</div>
             <p class="fx-wait-status">you picked two looks: choose one</p>
             <ul class="fx-options">
-              <li><strong>Option A:</strong> shard / blade <span class="fx-take">juggernaut-energy-cannon-s2-11</span></li>
-              <li><strong>Option B:</strong> arc-cage plasma orb <span class="fx-take">lab-jug-3</span> <span class="fx-quote">&ldquo;Needs to be brighter and more punchy&rdquo;</span></li>
+              <li><strong>Option A:</strong> shard / blade <span class="fx-take">juggernaut-energy-cannon-s2-11</span> <span class="fx-files-miss">[Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render ffb-04 (jet, seed 1125))]</span></li>
+              <li><strong>Option B:</strong> arc-cage plasma orb <span class="fx-take">lab-jug-3</span> <span class="fx-quote">&ldquo;Needs to be brighter and more punchy&rdquo;</span> <span class="fx-files-warn">[Files: raw files on disk, not yet catalogued/vaulted]</span></li>
             </ul>
             <p class="fx-card-sub"><strong>In the game now:</strong> your approved Silk &amp; Embers style</p>
             <p class="fx-card-sub">3 newer brighter takes are also on the page.</p>
@@ -399,8 +442,8 @@
             <div class="fx-wait-title">2. Stinger Graviton Charge shot</div>
             <p class="fx-wait-status">you picked two looks: choose one</p>
             <ul class="fx-options">
-              <li><strong>Option A:</strong> tracer streak <span class="fx-take">stinger-graviton-charge-s2-42</span></li>
-              <li><strong>Option B:</strong> torsion gravity well <span class="fx-take">lab-grav-2</span> (lands tonight)</li>
+              <li><strong>Option A:</strong> tracer streak <span class="fx-take">stinger-graviton-charge-s2-42</span> <span class="fx-files-warn">[Files: source masters on disk (rebuildable), not yet catalogued/vaulted]</span></li>
+              <li><strong>Option B:</strong> torsion gravity well <span class="fx-take">lab-grav-2</span> (lands tonight) <span class="fx-files-warn">[Files: raw files on disk, not yet catalogued/vaulted]</span></li>
             </ul>
             <p class="fx-card-sub"><strong>In the game now:</strong> your approved Silk &amp; Embers style &middot; torsion gravity well lands tonight</p>
             <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, weapon shots page</p>
@@ -409,8 +452,8 @@
             <div class="fx-wait-title">3. Marksman engines</div>
             <p class="fx-wait-status">you picked two looks: choose one</p>
             <ul class="fx-options">
-              <li><strong>Option A:</strong> stream inside veil <span class="fx-take">combo-marksman-1</span></li>
-              <li><strong>Option B:</strong> bowed flames <span class="fx-take">marksman-m1-40</span></li>
+              <li><strong>Option A:</strong> stream inside veil <span class="fx-take">combo-marksman-1</span> <span class="fx-files-warn">[Files: source masters on disk (rebuildable), not yet catalogued/vaulted]</span></li>
+              <li><strong>Option B:</strong> bowed flames <span class="fx-take">marksman-m1-40</span> <span class="fx-files-miss">[Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fd-01 (body, seed 1124), pruned EffectCraft fresh render fd-01 (shed, seed 1124), pruned EffectCraft fresh render fd-01 (glow, seed 1124))]</span></li>
             </ul>
             <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
             <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 1 page</p>
@@ -419,8 +462,8 @@
             <div class="fx-wait-title">4. Bulldog engines</div>
             <p class="fx-wait-status">you picked two looks: choose one</p>
             <ul class="fx-options">
-              <li><strong>Option A:</strong> ex-07 whip lash <span class="fx-take">ex-07</span> (in the game now) <span class="fx-quote">&ldquo;This for bulldog&rdquo;</span></li>
-              <li><strong>Option B:</strong> swallow tail <span class="fx-take">bulldog-m1-47</span></li>
+              <li><strong>Option A:</strong> ex-07 whip lash <span class="fx-take">ex-07</span> (in the game now) <span class="fx-quote">&ldquo;This for bulldog&rdquo;</span> <span class="fx-files-warn">[Files: raw files on disk, not yet catalogued/vaulted]</span></li>
+              <li><strong>Option B:</strong> swallow tail <span class="fx-take">bulldog-m1-47</span> <span class="fx-files-miss">[Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fd-04 (jet, seed 1124), pruned EffectCraft fresh render ffb-04 (glow, seed 1125))]</span></li>
             </ul>
             <p class="fx-card-sub"><strong>In the game now:</strong> your pick (ex-07 whip lash)</p>
             <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 1 page</p>
@@ -429,8 +472,8 @@
             <div class="fx-wait-title">5. Razor engines</div>
             <p class="fx-wait-status">you picked two looks: choose one</p>
             <ul class="fx-options">
-              <li><strong>Option A:</strong> liquid / ink <span class="fx-take">razor-s1-52</span></li>
-              <li><strong>Option B:</strong> jellyfish tentacles <span class="fx-take">razor-m1-09</span> <span class="fx-quote">&ldquo;razor doesn't look that great.&rdquo;</span></li>
+              <li><strong>Option A:</strong> liquid / ink <span class="fx-take">razor-s1-52</span> <span class="fx-files-warn">[Files: source masters on disk (rebuildable), not yet catalogued/vaulted]</span></li>
+              <li><strong>Option B:</strong> jellyfish tentacles <span class="fx-take">razor-m1-09</span> <span class="fx-quote">&ldquo;razor doesn't look that great.&rdquo;</span> <span class="fx-files-warn">[Files: source masters on disk (rebuildable), not yet catalogued/vaulted]</span></li>
             </ul>
             <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
             <p class="fx-card-sub">You also asked to redo both Razor and Stalker trails (&quot;Yes, redo both&quot;).</p>
@@ -440,8 +483,8 @@
             <div class="fx-wait-title">6. Stalker engines</div>
             <p class="fx-wait-status">you picked two looks: choose one</p>
             <ul class="fx-options">
-              <li><strong>Option A:</strong> multi-strand weave / fan <span class="fx-take">stalker-s1-35</span></li>
-              <li><strong>Option B:</strong> jellyfish tentacles <span class="fx-take">stalker-m1-75</span></li>
+              <li><strong>Option A:</strong> multi-strand weave / fan <span class="fx-take">stalker-s1-35</span> <span class="fx-files-miss">[Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fvb-10 (shed, seed 1125))]</span></li>
+              <li><strong>Option B:</strong> jellyfish tentacles <span class="fx-take">stalker-m1-75</span> <span class="fx-files-miss">[Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render ffb-03 (glow, seed 1125))]</span></li>
             </ul>
             <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
             <p class="fx-card-sub">You also asked to redo both Razor and Stalker trails (&quot;Yes, redo both&quot;).</p>
@@ -451,8 +494,8 @@
             <div class="fx-wait-title">7. Leviathan engines</div>
             <p class="fx-wait-status">you picked two looks: choose one</p>
             <ul class="fx-options">
-              <li><strong>Option A:</strong> jellyfish tentacles <span class="fx-take">leviathan-m1-33</span></li>
-              <li><strong>Option B:</strong> arc-spine wake <span class="fx-take">lab-lev-3</span> (lands tonight)</li>
+              <li><strong>Option A:</strong> jellyfish tentacles <span class="fx-take">leviathan-m1-33</span> <span class="fx-files-warn">[Files: source masters on disk (rebuildable), not yet catalogued/vaulted]</span></li>
+              <li><strong>Option B:</strong> arc-spine wake <span class="fx-take">lab-lev-3</span> (lands tonight) <span class="fx-files-warn">[Files: raw files on disk, not yet catalogued/vaulted]</span></li>
             </ul>
             <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures &middot; arc-spine wake lands tonight</p>
             <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 1 page</p>
@@ -461,8 +504,8 @@
             <div class="fx-wait-title">8. Seeker engines</div>
             <p class="fx-wait-status">you picked two looks: choose one</p>
             <ul class="fx-options">
-              <li><strong>Option A:</strong> designed ribbon / stripes <span class="fx-take">seeker-s1-36</span></li>
-              <li><strong>Option B:</strong> plasma hooks <span class="fx-take">seeker-m1-29</span></li>
+              <li><strong>Option A:</strong> designed ribbon / stripes <span class="fx-take">seeker-s1-36</span> <span class="fx-files-miss">[Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fvb-05 (body, seed 1125), pruned EffectCraft fresh render fvb-05 (glow, seed 1125))]</span></li>
+              <li><strong>Option B:</strong> plasma hooks <span class="fx-take">seeker-m1-29</span> <span class="fx-files-miss">[Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fd-01 (glow, seed 1124))]</span></li>
             </ul>
             <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
             <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 2 page</p>
@@ -471,8 +514,8 @@
             <div class="fx-wait-title">9. Trader engines</div>
             <p class="fx-wait-status">you picked two looks: choose one</p>
             <ul class="fx-options">
-              <li><strong>Option A:</strong> particle-led <span class="fx-take">trader-s1-63</span></li>
-              <li><strong>Option B:</strong> kinked ribbon <span class="fx-take">trader-m1-18</span></li>
+              <li><strong>Option A:</strong> particle-led <span class="fx-take">trader-s1-63</span> <span class="fx-files-warn">[Files: raw files on disk, not yet catalogued/vaulted]</span></li>
+              <li><strong>Option B:</strong> kinked ribbon <span class="fx-take">trader-m1-18</span> <span class="fx-files-warn">[Files: raw files on disk, not yet catalogued/vaulted]</span></li>
             </ul>
             <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
             <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 2 page</p>
@@ -481,8 +524,8 @@
             <div class="fx-wait-title">10. Consul engines</div>
             <p class="fx-wait-status">you picked two looks: choose one</p>
             <ul class="fx-options">
-              <li><strong>Option A:</strong> liquid / ink <span class="fx-take">consul-s1-02</span></li>
-              <li><strong>Option B:</strong> kinked ribbon <span class="fx-take">consul-m1-48</span></li>
+              <li><strong>Option A:</strong> liquid / ink <span class="fx-take">consul-s1-02</span> <span class="fx-files-warn">[Files: source masters on disk (rebuildable), not yet catalogued/vaulted]</span></li>
+              <li><strong>Option B:</strong> kinked ribbon <span class="fx-take">consul-m1-48</span> <span class="fx-files-miss">[Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fv-01 (jet, seed 1124))]</span></li>
             </ul>
             <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
             <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 2 page</p>
@@ -597,7 +640,7 @@
           <a class="fx-page-link" href="ships/marksman.html">All 101 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="machine guns — bullets shared pictures your pick (needle), on its way (looks batch 2) marksman-machine-guns-s2-40">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="machine guns — bullets shared pictures your pick (needle), on its way (looks batch 2) raw files on disk, not yet catalogued/vaulted marksman-machine-guns-s2-40">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -606,9 +649,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (needle), on its way (looks batch 2)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="machine guns — hit your approved explosions kit you stopped this one bro, they all f***ing suck you need to make it better. marksman-mg-hit-s3-10">
+          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="machine guns — hit your approved explosions kit you stopped this one bro, they all f***ing suck you need to make it better. missing source on disk (pruned effectcraft fresh render ff-04 (glow, seed 1124)) marksman-mg-hit-s3-10">
             <span class="fx-dot fx-dot-stopped" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -617,9 +661,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you stopped this one</span> <span class="fx-quote">&ldquo;bro, they all f***ing suck you need to make it better.&rdquo;</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render ff-04 (glow, seed 1124))</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="missile launcher — missile your approved silk &amp; embers style your pick (ion vector), lands tonight rb-marksman-2">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="missile launcher — missile your approved silk &amp; embers style your pick (ion vector), lands tonight raw files on disk, not yet catalogued/vaulted rb-marksman-2">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -628,6 +673,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (ion vector), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="missile launcher — explosion your approved explosions kit 14 looks ready, no pick yet not on a pick page yet">
@@ -663,7 +709,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;stream inside veil&quot; or &quot;bowed flames&quot; the effects hub, engine trails part 1 page combo-marksman-1 marksman-m1-40">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;stream inside veil&quot; or &quot;bowed flames&quot; the effects hub, engine trails part 1 page missing source on disk (pruned effectcraft fresh render fd-01 (body, seed 1124), pruned effectcraft fresh render fd-01 (shed, seed 1124), pruned effectcraft fresh render fd-01 (glow, seed 1124)) combo-marksman-1 marksman-m1-40">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -672,6 +718,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;stream inside veil&quot; or &quot;bowed flames&quot;</span> <span class="fx-where">(the effects hub, engine trails part 1 page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fd-01 (body, seed 1124), pruned EffectCraft fresh render fd-01 (shed, seed 1124), pruned EffectCraft fresh render fd-01 (glow, seed 1124))</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 15 looks ready, no pick yet not on a pick page yet">
@@ -693,7 +740,7 @@
           <a class="fx-page-link" href="ships/bulldog.html">All 251 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="blast cannon — shot shared pictures your pick (shard / blade), on its way (looks batch 2) bulldog-blast-cannon-s2-66">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="blast cannon — shot shared pictures your pick (shard / blade), on its way (looks batch 2) source masters on disk (rebuildable), not yet catalogued/vaulted bulldog-blast-cannon-s2-66">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -702,9 +749,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (shard / blade), on its way (looks batch 2)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: source masters on disk (rebuildable), not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="blast cannon — muzzle flash shared pictures your pick (swelling glow), on its way (looks batch 2) bulldog-muzzle-s3-21">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="blast cannon — muzzle flash shared pictures your pick (swelling glow), on its way (looks batch 2) raw files on disk, not yet catalogued/vaulted bulldog-muzzle-s3-21">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -713,6 +761,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (swelling glow), on its way (looks batch 2)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="blast cannon — hit your approved explosions kit">
@@ -726,7 +775,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="sniper cannon — beam your pick (bm-05 · sparkle trail) bm-05">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="sniper cannon — beam your pick (bm-05 · sparkle trail) files on disk, take not yet in catalogue/vault bm-05">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -735,6 +784,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (bm-05 · sparkle trail)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="sniper cannon — charge the original no new looks made yet">
@@ -759,7 +809,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="time bomb — fuse, warning &amp; blast rings the original your pick (#06 stardust — starlight warning ring (full strength)), lands tonight 06-stardust-starlight-ring-full">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="time bomb — fuse, warning &amp; blast rings the original your pick (#06 stardust — starlight warning ring (full strength)), lands tonight raw files on disk, not yet catalogued/vaulted 06-stardust-starlight-ring-full">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -768,6 +818,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#06 Stardust — starlight warning ring (Full strength)), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="time bomb — blast your approved explosions kit 56 looks ready, no pick yet the effects hub, weapon shots page">
@@ -792,7 +843,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines your pick (ex-07 whip lash) you picked two looks: choose one — &quot;ex-07 whip lash&quot; or &quot;swallow tail&quot; the effects hub, engine trails part 1 page ex-07 bulldog-m1-47">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines your pick (ex-07 whip lash) you picked two looks: choose one — &quot;ex-07 whip lash&quot; or &quot;swallow tail&quot; the effects hub, engine trails part 1 page missing source on disk (pruned effectcraft fresh render fd-04 (jet, seed 1124), pruned effectcraft fresh render ffb-04 (glow, seed 1125)) ex-07 bulldog-m1-47">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -801,6 +852,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (ex-07 whip lash)</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;ex-07 whip lash&quot; or &quot;swallow tail&quot;</span> <span class="fx-where">(the effects hub, engine trails part 1 page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fd-04 (jet, seed 1124), pruned EffectCraft fresh render ffb-04 (glow, seed 1125))</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 50 looks ready, no pick yet not on a pick page yet">
@@ -822,7 +874,7 @@
           <a class="fx-page-link" href="ships/vindicator.html">All 138 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="beam cannon — beam your pick (rm-08 · spiral ribbon) rm-08">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="beam cannon — beam your pick (rm-08 · spiral ribbon) files on disk, take not yet in catalogue/vault rm-08">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -831,6 +883,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (rm-08 · spiral ribbon)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="beam cannon — charge the original no new looks made yet">
@@ -844,7 +897,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="heavy machine gun — bullets shared pictures your pick (comet (hot head, shedding tail)), on its way (looks batch 2) vindicator-heavy-machine-gun-s2-45">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="heavy machine gun — bullets shared pictures your pick (comet (hot head, shedding tail)), on its way (looks batch 2) raw files on disk, not yet catalogued/vaulted vindicator-heavy-machine-gun-s2-45">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -853,6 +906,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (comet (hot head, shedding tail)), on its way (looks batch 2)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="heavy machine gun — hit your approved explosions kit">
@@ -866,7 +920,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="missile turrets — missile your approved silk &amp; embers style your pick (energy orb with crackle), on its way (looks batch 2) vindicator-missile-turrets-s2-11">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="missile turrets — missile your approved silk &amp; embers style your pick (energy orb with crackle), on its way (looks batch 2) source masters on disk (rebuildable), not yet catalogued/vaulted vindicator-missile-turrets-s2-11">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -875,9 +929,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (energy orb with crackle), on its way (looks batch 2)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: source masters on disk (rebuildable), not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="missile turrets — explosion your approved explosions kit being refined the way you asked polish it some more. vindicator-missile-explosion-s3-38">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="missile turrets — explosion your approved explosions kit being refined the way you asked polish it some more. missing source on disk (pruned effectcraft fresh render fd-06 (glow, seed 1124)) vindicator-missile-explosion-s3-38">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -886,6 +941,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">being refined the way you asked</span> <span class="fx-quote">&ldquo;polish it some more.&rdquo;</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fd-06 (glow, seed 1124))</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="quantum shield the original no new looks made yet">
@@ -899,7 +955,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="engines your pick (ex-03 liquid fire) ex-03">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="engines your pick (ex-03 liquid fire) raw files on disk, not yet catalogued/vaulted ex-03">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -908,9 +964,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (ex-03 liquid fire)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="death explosion your approved explosions kit your pick (hull cracks open), its pictures are being rebuilt (looks batch 3) vindicator-destruction-s4-15">
+          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="death explosion your approved explosions kit your pick (hull cracks open), its pictures are being rebuilt (looks batch 3) missing source on disk (pruned effectcraft fresh render ffb-03 (shed, seed 1125)) vindicator-destruction-s4-15">
             <span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -919,6 +976,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (hull cracks open), its pictures are being rebuilt (looks batch 3)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render ffb-03 (shed, seed 1125))</span></div>
             </div>
           </li>
         </ul>
@@ -929,7 +987,7 @@
           <a class="fx-page-link" href="ships/razor.html">All 143 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="blade launcher — missile your approved silk &amp; embers style your pick (eel ripple), on its way (looks batch 2) razor-blade-launcher-m1-34">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="blade launcher — missile your approved silk &amp; embers style your pick (eel ripple), on its way (looks batch 2) raw files on disk, not yet catalogued/vaulted razor-blade-launcher-m1-34">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -938,6 +996,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (eel ripple), on its way (looks batch 2)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="blade launcher — explosion your approved explosions kit">
@@ -951,7 +1010,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="energy saw — outer ring your pick (saw g2 (hollow s-blades, brighter tips, soft))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="energy saw — outer ring your pick (saw g2 (hollow s-blades, brighter tips, soft)) files whole (on disk, catalogued &amp; vaulted)">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -960,6 +1019,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (Saw g2 (hollow S-blades, brighter tips, soft))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="energy saw — inner blade the original 50 looks ready, no pick yet the effects hub, weapon shots page">
@@ -995,7 +1055,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;jellyfish tentacles&quot; the effects hub, engine trails part 1 page razor-s1-52 razor-m1-09">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;jellyfish tentacles&quot; the effects hub, engine trails part 1 page source masters on disk (rebuildable), not yet catalogued/vaulted razor-s1-52 razor-m1-09">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1004,6 +1064,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;jellyfish tentacles&quot;</span> <span class="fx-where">(the effects hub, engine trails part 1 page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: source masters on disk (rebuildable), not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit">
@@ -1025,7 +1086,7 @@
           <a class="fx-page-link" href="ships/stalker.html">All 159 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="quill blaster — quills your approved silk &amp; embers style being refined the way you asked you didn't leave me many options here.... the effects hub, weapon shots page stalker-quill-blaster-s2-65">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="quill blaster — quills your approved silk &amp; embers style being refined the way you asked you didn't leave me many options here.... the effects hub, weapon shots page raw files on disk, not yet catalogued/vaulted stalker-quill-blaster-s2-65">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1034,6 +1095,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">being refined the way you asked</span> <span class="fx-quote">&ldquo;you didn't leave me many options here....&rdquo;</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="quill blaster — hit your approved silk &amp; embers style 19 looks ready, no pick yet not on a pick page yet">
@@ -1047,7 +1109,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="seed cannon — seed pod your approved silk &amp; embers style your pick (shard / blade), its pictures are being rebuilt (looks batch 3) stalker-seed-cannon-s2-81">
+          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="seed cannon — seed pod your approved silk &amp; embers style your pick (shard / blade), its pictures are being rebuilt (looks batch 3) missing source on disk (pruned effectcraft fresh render fd-06 (shed, seed 1124)) stalker-seed-cannon-s2-81">
             <span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1056,9 +1118,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (shard / blade), its pictures are being rebuilt (looks batch 3)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fd-06 (shed, seed 1124))</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="seed cannon — field your pick (#21 seed cannon field t1) #21 t1">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="seed cannon — field your pick (#21 seed cannon field t1) files whole (on disk, catalogued &amp; vaulted) #21 t1">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1067,6 +1130,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (#21 Seed Cannon field t1)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="seed cannon — flash your approved explosions kit 10 looks ready, no pick yet not on a pick page yet">
@@ -1124,7 +1188,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;multi-strand weave / fan&quot; or &quot;jellyfish tentacles&quot; the effects hub, engine trails part 1 page stalker-s1-35 stalker-m1-75">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;multi-strand weave / fan&quot; or &quot;jellyfish tentacles&quot; the effects hub, engine trails part 1 page missing source on disk (pruned effectcraft fresh render fvb-10 (shed, seed 1125)) stalker-s1-35 stalker-m1-75">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1133,6 +1197,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;multi-strand weave / fan&quot; or &quot;jellyfish tentacles&quot;</span> <span class="fx-where">(the effects hub, engine trails part 1 page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fvb-10 (shed, seed 1125))</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 18 looks ready, no pick yet not on a pick page yet">
@@ -1154,7 +1219,7 @@
           <a class="fx-page-link" href="ships/leviathan.html">All 76 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="rail cannon — beam your pick (rr-04 · arc crackle) rr-04">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="rail cannon — beam your pick (rr-04 · arc crackle) files on disk, take not yet in catalogue/vault rr-04">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1163,6 +1228,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (rr-04 · arc crackle)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="rail cannon — charge the original no new looks made yet">
@@ -1176,7 +1242,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="swarm launcher — pods your approved silk &amp; embers style your pick (ember swarm), lands tonight rb-swarm-3">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="swarm launcher — pods your approved silk &amp; embers style your pick (ember swarm), lands tonight raw files on disk, not yet catalogued/vaulted rb-swarm-3">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1185,6 +1251,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (ember swarm), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="swarm launcher — explosion your approved explosions kit">
@@ -1220,7 +1287,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;jellyfish tentacles&quot; or &quot;arc-spine wake&quot; (arc-spine wake lands tonight) the effects hub, engine trails part 1 page leviathan-m1-33 lab-lev-3">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;jellyfish tentacles&quot; or &quot;arc-spine wake&quot; (arc-spine wake lands tonight) the effects hub, engine trails part 1 page source masters on disk (rebuildable), not yet catalogued/vaulted leviathan-m1-33 lab-lev-3">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1229,6 +1296,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;jellyfish tentacles&quot; or &quot;arc-spine wake&quot; (arc-spine wake lands tonight)</span> <span class="fx-where">(the effects hub, engine trails part 1 page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: source masters on disk (rebuildable), not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 14 looks ready, no pick yet not on a pick page yet">
@@ -1250,7 +1318,7 @@
           <a class="fx-page-link" href="ships/herald.html">All 249 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="emp spark — missile your approved silk &amp; embers style your pick (forked bolt), on its way (looks batch 2) herald-emp-spark-m1-46">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="emp spark — missile your approved silk &amp; embers style your pick (forked bolt), on its way (looks batch 2) raw files on disk, not yet catalogued/vaulted herald-emp-spark-m1-46">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1259,6 +1327,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (forked bolt), on its way (looks batch 2)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="emp spark — muzzle flash your approved silk &amp; embers style 17 looks ready, no pick yet not on a pick page yet">
@@ -1283,7 +1352,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="shock cannon — cone strike the original you stopped this one double attack ... looked like it was attacking twice hc-06">
+          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="shock cannon — cone strike the original you stopped this one double attack ... looked like it was attacking twice files on disk, take not yet in catalogue/vault hc-06">
             <span class="fx-dot fx-dot-stopped" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1292,6 +1361,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you stopped this one</span> <span class="fx-quote">&ldquo;double attack ... looked like it was attacking twice&rdquo;</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="shock cannon — charge the original no new looks made yet">
@@ -1316,7 +1386,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="repair field — cone &amp; rings the original your pick (#05 stardust — radiant vitality stardust (rich strength)), lands tonight 05-stardust-vitality-rich">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="repair field — cone &amp; rings the original your pick (#05 stardust — radiant vitality stardust (rich strength)), lands tonight raw files on disk, not yet catalogued/vaulted 05-stardust-vitality-rich">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1325,9 +1395,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#05 Stardust — radiant vitality stardust (Rich strength)), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="engines shared pictures your pick (particle-led), its pictures are being rebuilt (looks batch 3) herald-s1-28">
+          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="engines shared pictures your pick (particle-led), its pictures are being rebuilt (looks batch 3) missing source on disk (pruned effectcraft fresh render fvb-01 (body, seed 1125), pruned effectcraft fresh render fvb-01 (jet, seed 1125), pruned effectcraft fresh render fdb-02 (glow, seed 1125)) herald-s1-28">
             <span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1336,6 +1407,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (particle-led), its pictures are being rebuilt (looks batch 3)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fvb-01 (body, seed 1125), pruned EffectCraft fresh render fvb-01 (jet, seed 1125), pruned EffectCraft fresh render fdb-02 (glow, seed 1125))</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 7 looks ready, no pick yet not on a pick page yet">
@@ -1357,7 +1429,7 @@
           <a class="fx-page-link" href="ships/warden.html">All 180 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shock launcher — electric ball your pick (corona vortex) rb-warden-3">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shock launcher — electric ball your pick (corona vortex) raw files on disk, not yet catalogued/vaulted rb-warden-3">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1366,9 +1438,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (corona vortex)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shock launcher — zap your pick (warden-zap-final) warden-zap-final">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shock launcher — zap your pick (warden-zap-final) raw files on disk, not yet catalogued/vaulted warden-zap-final">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1377,9 +1450,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (warden-zap-final)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="plasma trail your pick (#33 plasma trail t1) #33 t1">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="plasma trail your pick (#33 plasma trail t1) files whole (on disk, catalogued &amp; vaulted) #33 t1">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1388,6 +1462,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (#33 Plasma Trail t1)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="sabotage pulse — cone your approved silk &amp; embers style 9 looks ready, no pick yet not on a pick page yet">
@@ -1423,7 +1498,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="engines shared pictures your pick (fanned field), its pictures are being rebuilt (looks batch 3) warden-m1-29">
+          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="engines shared pictures your pick (fanned field), its pictures are being rebuilt (looks batch 3) missing source on disk (pruned motif field texture gt_field/warden-m1-29.png, pruned motif run record warden-m1/keep.json) warden-m1-29">
             <span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1432,6 +1507,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (fanned field), its pictures are being rebuilt (looks batch 3)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned motif field texture gt_field/warden-m1-29.png, pruned motif run record warden-m1/keep.json)</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 30 looks ready, no pick yet not on a pick page yet">
@@ -1453,7 +1529,7 @@
           <a class="fx-page-link" href="ships/justicar.html">All 235 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="lightning cannon — beam your pick (rl-04 · curl wisps) rl-04">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="lightning cannon — beam your pick (rl-04 · curl wisps) files on disk, take not yet in catalogue/vault rl-04">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1462,6 +1538,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (rl-04 · curl wisps)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="lightning cannon — charge the original no new looks made yet">
@@ -1475,7 +1552,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="chain lightning — beam your pick (rm-04 · arc crackle) rm-04">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="chain lightning — beam your pick (rm-04 · arc crackle) files on disk, take not yet in catalogue/vault rm-04">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1484,6 +1561,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (rm-04 · arc crackle)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="chain lightning — charge the original no new looks made yet">
@@ -1508,7 +1586,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="repair field — ring the original your pick (#05 stardust — radiant vitality stardust (rich strength)), lands tonight 05-stardust-vitality-rich">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="repair field — ring the original your pick (#05 stardust — radiant vitality stardust (rich strength)), lands tonight raw files on disk, not yet catalogued/vaulted 05-stardust-vitality-rich">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1517,9 +1595,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#05 Stardust — radiant vitality stardust (Rich strength)), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="engines shared pictures you stopped this one none of them is as good as original the effects hub, engine trails part 2 page justicar-m1-10">
+          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="engines shared pictures you stopped this one none of them is as good as original the effects hub, engine trails part 2 page missing source on disk (pruned motif field texture gt_field/justicar-m1-10.png, pruned motif run record justicar-m1/keep.json) justicar-m1-10">
             <span class="fx-dot fx-dot-stopped" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1528,6 +1607,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you stopped this one</span> <span class="fx-quote">&ldquo;none of them is as good as original&rdquo;</span> <span class="fx-where">(the effects hub, engine trails part 2 page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned motif field texture gt_field/justicar-m1-10.png, pruned motif run record justicar-m1/keep.json)</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 2 looks ready, no pick yet not on a pick page yet">
@@ -1549,7 +1629,7 @@
           <a class="fx-page-link" href="ships/stinger.html">All 282 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="welding beam your pick (st-01 · arc crackle) st-01">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="welding beam your pick (st-01 · arc crackle) raw files on disk, not yet catalogued/vaulted st-01">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1558,9 +1638,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (st-01 · arc crackle)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="graviton charge — shot your approved silk &amp; embers style you picked two looks: choose one — &quot;tracer streak&quot; or &quot;torsion gravity well&quot; (torsion gravity well lands tonight) the effects hub, weapon shots page stinger-graviton-charge-s2-42 lab-grav-2">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="graviton charge — shot your approved silk &amp; embers style you picked two looks: choose one — &quot;tracer streak&quot; or &quot;torsion gravity well&quot; (torsion gravity well lands tonight) the effects hub, weapon shots page source masters on disk (rebuildable), not yet catalogued/vaulted stinger-graviton-charge-s2-42 lab-grav-2">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1569,6 +1650,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;tracer streak&quot; or &quot;torsion gravity well&quot; (torsion gravity well lands tonight)</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: source masters on disk (rebuildable), not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="graviton charge — blast your approved explosions kit 9 looks ready, no pick yet not on a pick page yet">
@@ -1582,7 +1664,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="overdrive field — cone the original your pick (30 · plasma islands), lands tonight 30-plasma-islands">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="overdrive field — cone the original your pick (30 · plasma islands), lands tonight raw files on disk, not yet catalogued/vaulted 30-plasma-islands">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1591,9 +1673,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (30 · plasma islands), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="service drones — repair beam your pick (sd-02 · healing motes) sd-02">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="service drones — repair beam your pick (sd-02 · healing motes) raw files on disk, not yet catalogued/vaulted sd-02">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1602,9 +1685,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (sd-02 · healing motes)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="engines shared pictures your pick (multi-strand weave / fan), its pictures are being rebuilt (looks batch 3) stinger-s1-10">
+          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="engines shared pictures your pick (multi-strand weave / fan), its pictures are being rebuilt (looks batch 3) missing source on disk (pruned effectcraft fresh render fvb-10 (jet, seed 1125)) stinger-s1-10">
             <span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1613,6 +1697,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (multi-strand weave / fan), its pictures are being rebuilt (looks batch 3)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fvb-10 (jet, seed 1125))</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit">
@@ -1634,7 +1719,7 @@
           <a class="fx-page-link" href="ships/engineer.html">All 80 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="engineer beam your pick (em-01 · arc crackle) em-01">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="engineer beam your pick (em-01 · arc crackle) files on disk, take not yet in catalogue/vault em-01">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1643,9 +1728,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (em-01 · arc crackle)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="turret probe — bullets your approved silk &amp; embers style your pick (crackle orb), on its way (looks batch 2) engineer-turret-probe-s2-03">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="turret probe — bullets your approved silk &amp; embers style your pick (crackle orb), on its way (looks batch 2) raw files on disk, not yet catalogued/vaulted engineer-turret-probe-s2-03">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1654,6 +1740,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (crackle orb), on its way (looks batch 2)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="fabrication probe — repair field shared pictures no new looks made yet">
@@ -1667,7 +1754,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="proximity mine — blast your approved explosions kit your pick (rolling fireball), on its way (looks batch 2) engineer-mine-blast-s4-20">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="proximity mine — blast your approved explosions kit your pick (rolling fireball), on its way (looks batch 2) raw files on disk, not yet catalogued/vaulted engineer-mine-blast-s4-20">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1676,6 +1763,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (rolling fireball), on its way (looks batch 2)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="proximity mine — body the original no new looks made yet">
@@ -1689,7 +1777,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="engines shared pictures your pick (particle-led), lands tonight engineer-s1-28">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="engines shared pictures your pick (particle-led), lands tonight source masters on disk (rebuildable), not yet catalogued/vaulted engineer-s1-28">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1698,6 +1786,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (particle-led), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: source masters on disk (rebuildable), not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit">
@@ -1719,7 +1808,7 @@
           <a class="fx-page-link" href="ships/juggernaut.html">All 326 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="energy cannon — shot your approved silk &amp; embers style you picked two looks: choose one — &quot;shard / blade&quot; or &quot;arc-cage plasma orb&quot; the effects hub, weapon shots page juggernaut-energy-cannon-s2-11 lab-jug-3">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="energy cannon — shot your approved silk &amp; embers style you picked two looks: choose one — &quot;shard / blade&quot; or &quot;arc-cage plasma orb&quot; the effects hub, weapon shots page missing source on disk (pruned effectcraft fresh render ffb-04 (jet, seed 1125)) juggernaut-energy-cannon-s2-11 lab-jug-3">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1728,9 +1817,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;shard / blade&quot; or &quot;arc-cage plasma orb&quot;</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render ffb-04 (jet, seed 1125))</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="graviton field — cone the original your pick (#05 stardust — radiant vitality stardust (rich strength)), lands tonight 05-stardust-vitality-rich">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="graviton field — cone the original your pick (#05 stardust — radiant vitality stardust (rich strength)), lands tonight raw files on disk, not yet catalogued/vaulted 05-stardust-vitality-rich">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1739,9 +1829,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#05 Stardust — radiant vitality stardust (Rich strength)), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="overdrive field — aura the original your pick (30 · plasma islands), lands tonight 30-plasma-islands">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="overdrive field — aura the original your pick (30 · plasma islands), lands tonight raw files on disk, not yet catalogued/vaulted 30-plasma-islands">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1750,9 +1841,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (30 · plasma islands), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="service drones — repair beam your pick (sd-02 · healing motes) sd-02">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="service drones — repair beam your pick (sd-02 · healing motes) raw files on disk, not yet catalogued/vaulted sd-02">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1761,9 +1853,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (sd-02 · healing motes)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="engines shared pictures your pick (multi-strand weave / fan), lands tonight juggernaut-s1-30">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="engines shared pictures your pick (multi-strand weave / fan), lands tonight raw files on disk, not yet catalogued/vaulted juggernaut-s1-30">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1772,6 +1865,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (multi-strand weave / fan), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit">
@@ -1793,7 +1887,7 @@
           <a class="fx-page-link" href="ships/seeker.html">All 270 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="choking beam your pick (seeker-helix-final) seeker-helix-final">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="choking beam your pick (seeker-helix-final) raw files on disk, not yet catalogued/vaulted seeker-helix-final">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1802,9 +1896,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (seeker-helix-final)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="corrosive bolts — shot your approved silk &amp; embers style your pick (shard / blade), on its way (looks batch 2) seeker-corrosive-bolts-s2-11">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="corrosive bolts — shot your approved silk &amp; embers style your pick (shard / blade), on its way (looks batch 2) source masters on disk (rebuildable), not yet catalogued/vaulted seeker-corrosive-bolts-s2-11">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1813,9 +1908,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (shard / blade), on its way (looks batch 2)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: source masters on disk (rebuildable), not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="hunter mine — saw outer ring your pick (saw g2 (hollow s-blades, brighter tips, soft))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="hunter mine — saw outer ring your pick (saw g2 (hollow s-blades, brighter tips, soft)) files whole (on disk, catalogued &amp; vaulted)">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1824,6 +1920,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (Saw g2 (hollow S-blades, brighter tips, soft))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="hunter mine — saw inner blade the original 50 looks ready, no pick yet the effects hub, weapon shots page">
@@ -1848,7 +1945,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;designed ribbon / stripes&quot; or &quot;plasma hooks&quot; the effects hub, engine trails part 2 page seeker-s1-36 seeker-m1-29">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;designed ribbon / stripes&quot; or &quot;plasma hooks&quot; the effects hub, engine trails part 2 page missing source on disk (pruned effectcraft fresh render fvb-05 (body, seed 1125), pruned effectcraft fresh render fvb-05 (glow, seed 1125)) seeker-s1-36 seeker-m1-29">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1857,6 +1954,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;designed ribbon / stripes&quot; or &quot;plasma hooks&quot;</span> <span class="fx-where">(the effects hub, engine trails part 2 page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fvb-05 (body, seed 1125), pruned EffectCraft fresh render fvb-05 (glow, seed 1125))</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 15 looks ready, no pick yet not on a pick page yet">
@@ -1878,7 +1976,7 @@
           <a class="fx-page-link" href="ships/trader.html">All 170 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="leech beam your pick (lm-03 · arc crackle) lm-03">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="leech beam your pick (lm-03 · arc crackle) files on disk, take not yet in catalogue/vault lm-03">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1887,9 +1985,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (lm-03 · arc crackle)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="grasping missiles — missile your approved silk &amp; embers style you stopped this one they all f***ing suck bro. the effects hub, weapon shots page trader-grasping-missiles-m1-20">
+          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="grasping missiles — missile your approved silk &amp; embers style you stopped this one they all f***ing suck bro. the effects hub, weapon shots page raw files on disk, not yet catalogued/vaulted trader-grasping-missiles-m1-20">
             <span class="fx-dot fx-dot-stopped" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1898,6 +1997,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you stopped this one</span> <span class="fx-quote">&ldquo;they all f***ing suck bro.&rdquo;</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="grasping missiles — explosion your approved explosions kit">
@@ -1911,7 +2011,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="defense transfer — beam your pick (dt-04 (plasma transfer)) maybe a little thick and big? double check, it looks good though. dt-04">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="defense transfer — beam your pick (dt-04 (plasma transfer)) maybe a little thick and big? double check, it looks good though. raw files on disk, not yet catalogued/vaulted dt-04">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1920,6 +2020,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (dt-04 (plasma transfer))</span> <span class="fx-sep">&middot;</span> <span class="fx-note">Your note:</span> <span class="fx-quote">&ldquo;maybe a little thick and big? double check, it looks good though.&rdquo;</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="repair pulse shared pictures no new looks made yet">
@@ -1933,7 +2034,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;particle-led&quot; or &quot;kinked ribbon&quot; the effects hub, engine trails part 2 page trader-s1-63 trader-m1-18">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;particle-led&quot; or &quot;kinked ribbon&quot; the effects hub, engine trails part 2 page raw files on disk, not yet catalogued/vaulted trader-s1-63 trader-m1-18">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1942,6 +2043,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;particle-led&quot; or &quot;kinked ribbon&quot;</span> <span class="fx-where">(the effects hub, engine trails part 2 page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 50 looks ready, no pick yet not on a pick page yet">
@@ -1963,7 +2065,7 @@
           <a class="fx-page-link" href="ships/consul.html">All 103 looks &rarr;</a>
         </h3>
         <ul class="fx-list">
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="bolt launcher — shot shared pictures being refined the way you asked make it smaller and skinnier though, the effects hub, weapon shots page consul-bolt-launcher-s2-14">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="bolt launcher — shot shared pictures being refined the way you asked make it smaller and skinnier though, the effects hub, weapon shots page missing source on disk (pruned effectcraft fresh render fdb-01 (body, seed 1125)) consul-bolt-launcher-s2-14">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -1972,6 +2074,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">being refined the way you asked</span> <span class="fx-quote">&ldquo;make it smaller and skinnier though,&rdquo;</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fdb-01 (body, seed 1125))</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="bolt launcher — hit your approved explosions kit 10 looks ready, no pick yet not on a pick page yet">
@@ -2018,7 +2121,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="leech field — beams your pick (lm-03 · arc crackle) lm-03">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="leech field — beams your pick (lm-03 · arc crackle) files on disk, take not yet in catalogue/vault lm-03">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2027,6 +2130,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (lm-03 · arc crackle)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="leech field — field visual the original no new looks made yet">
@@ -2051,7 +2155,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;kinked ribbon&quot; the effects hub, engine trails part 2 page consul-s1-02 consul-m1-48">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;kinked ribbon&quot; the effects hub, engine trails part 2 page missing source on disk (pruned effectcraft fresh render fv-01 (jet, seed 1124)) consul-s1-02 consul-m1-48">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2060,6 +2164,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;kinked ribbon&quot;</span> <span class="fx-where">(the effects hub, engine trails part 2 page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING SOURCE ON DISK (pruned EffectCraft fresh render fv-01 (jet, seed 1124))</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 2 looks ready, no pick yet not on a pick page yet">
@@ -2084,7 +2189,7 @@
         <a class="fx-page-link" href="groups/stations.html">All 353 looks &rarr;</a>
       </h2>
       <ul class="fx-list">
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="outpost &amp; station capture rings the original your pick (#06 stardust — constellation stardust drift (full strength)), lands tonight 06-stardust-constellation-full">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="outpost &amp; station capture rings the original your pick (#06 stardust — constellation stardust drift (full strength)), lands tonight raw files on disk, not yet catalogued/vaulted 06-stardust-constellation-full">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2093,9 +2198,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#06 Stardust — constellation stardust drift (Full strength)), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="research station — pulse rings the original your pick (#04 fractal — carved station rune rings (full strength, original's timing)), lands tonight 04-fractal-station-runes-full-orig-timing">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="research station — pulse rings the original your pick (#04 fractal — carved station rune rings (full strength, original's timing)), lands tonight raw files on disk, not yet catalogued/vaulted 04-fractal-station-runes-full-orig-timing">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2104,9 +2210,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#04 Fractal — carved station rune rings (Full strength, original's timing)), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="research station — shield tethers your pick (stills3 #85-#89 (silk &amp; embers))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="research station — shield tethers your pick (stills3 #85-#89 (silk &amp; embers)) files whole (on disk, catalogued &amp; vaulted)">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2115,6 +2222,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (stills3 #85-#89 (Silk &amp; Embers))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="research station — barrier dome &amp; core glow the original 30 looks ready, no pick yet not on a pick page yet">
@@ -2150,7 +2258,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="maze shock gate — lightning arc &amp; kill-zone fill your pick (take 57 thunder double arc + cue a &quot;hot core&quot;) 57-thunder-double-arc cue-a">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="maze shock gate — lightning arc &amp; kill-zone fill your pick (take 57 thunder double arc + cue a &quot;hot core&quot;) raw files on disk, not yet catalogued/vaulted 57-thunder-double-arc cue-a">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2159,9 +2267,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (take 57 thunder double arc + cue A &quot;hot core&quot;)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="structure, generator &amp; asteroid blasts your pick (explosions kit (structures, capital ship, asteroids, batch 5))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="structure, generator &amp; asteroid blasts your pick (explosions kit (structures, capital ship, asteroids, batch 5)) files on disk, take not yet in catalogue/vault">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2170,6 +2279,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (Explosions Kit (structures, capital ship, asteroids, batch 5))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
       </ul>
@@ -2180,7 +2290,7 @@
         <a class="fx-page-link" href="groups/turrets.html">All 276 looks &rarr;</a>
       </h2>
       <ul class="fx-list">
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="medium turret beam your pick (round 3 take 06) 06-graviton-coil-caustic">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="medium turret beam your pick (round 3 take 06) raw files on disk, not yet catalogued/vaulted 06-graviton-coil-caustic">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2189,9 +2299,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (round 3 take 06)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="small turret beam your pick (round 3 take 05) 05-prism-needle-caustic">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="small turret beam your pick (round 3 take 05) raw files on disk, not yet catalogued/vaulted 05-prism-needle-caustic">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2200,9 +2311,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (round 3 take 05)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="station / outpost defender node zap your pick (round 3 take 05) 05-ion-filament-cage-tendrils">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="station / outpost defender node zap your pick (round 3 take 05) raw files on disk, not yet catalogued/vaulted 05-ion-filament-cage-tendrils">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2211,9 +2323,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (round 3 take 05)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="turret invulnerability dome the original your pick (#02 fractal — geodesic crystal triangle lattice (full strength)), lands tonight 02-fractal-geodesic-lattice-full">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="turret invulnerability dome the original your pick (#02 fractal — geodesic crystal triangle lattice (full strength)), lands tonight raw files on disk, not yet catalogued/vaulted 02-fractal-geodesic-lattice-full">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2222,9 +2335,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#02 Fractal — geodesic crystal triangle lattice (Full strength)), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="turret &amp; mining colony shield walls the original your pick (aurora weave), lands tonight wl-turret-aurora-weave">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="turret &amp; mining colony shield walls the original your pick (aurora weave), lands tonight raw files on disk, not yet catalogued/vaulted wl-turret-aurora-weave">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2233,6 +2347,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (aurora weave), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="medium emp turret — discharge cone the original 14 looks ready, no pick yet not on a pick page yet">
@@ -2268,7 +2383,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="turret glow picture your pick (#73 turret glow t3) #73 t3">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="turret glow picture your pick (#73 turret glow t3) files whole (on disk, catalogued &amp; vaulted) #73 t3">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2277,6 +2392,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (#73 turret glow t3)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
       </ul>
@@ -2287,7 +2403,7 @@
         <a class="fx-page-link" href="groups/ai-ships.html">All 275 looks &rarr;</a>
       </h2>
       <ul class="fx-list">
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — arc laser your pick (round 3 take 06) 06-twin-helix-caustic">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — arc laser your pick (round 3 take 06) raw files on disk, not yet catalogued/vaulted 06-twin-helix-caustic">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2296,9 +2412,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (round 3 take 06)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — rail cannon your pick (round 3 take 01) 01-tesla-rail-streaks">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — rail cannon your pick (round 3 take 01) raw files on disk, not yet catalogued/vaulted 01-tesla-rail-streaks">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2307,9 +2424,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (round 3 take 01)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — leech beam your pick (round 3 take 03) 03-braid-siphon-plasma">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — leech beam your pick (round 3 take 03) raw files on disk, not yet catalogued/vaulted 03-braid-siphon-plasma">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2318,9 +2436,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (round 3 take 03)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — orb zaps your pick (round 3 take 03) 03-orb-filament-cage">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — orb zaps your pick (round 3 take 03) raw files on disk, not yet catalogued/vaulted 03-orb-filament-cage">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2329,9 +2448,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (round 3 take 03)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="capital ship — orb fuse &amp; warning rings the original your pick (#06 stardust — starlight warning ring (full strength)), lands tonight 06-stardust-starlight-ring-full">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="capital ship — orb fuse &amp; warning rings the original your pick (#06 stardust — starlight warning ring (full strength)), lands tonight raw files on disk, not yet catalogued/vaulted 06-stardust-starlight-ring-full">
             <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2340,9 +2460,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#06 Stardust — starlight warning ring (Full strength)), lands tonight</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — destruction blasts your pick (explosions kit (structures, capital ship, asteroids, batch 5))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — destruction blasts your pick (explosions kit (structures, capital ship, asteroids, batch 5)) files on disk, take not yet in catalogue/vault">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2351,9 +2472,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (Explosions Kit (structures, capital ship, asteroids, batch 5))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="phalanx (ai ship) — shield wall your pick (ember lattice) wl-phalanx-ember-lattice">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="phalanx (ai ship) — shield wall your pick (ember lattice) raw files on disk, not yet catalogued/vaulted wl-phalanx-ember-lattice">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2362,6 +2484,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (ember lattice)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="other old empire ai ships (escort &amp; sector squads) not known yet not known yet">
@@ -2383,7 +2506,7 @@
         <a class="fx-page-link" href="groups/shared.html">All 157 looks &rarr;</a>
       </h2>
       <ul class="fx-list">
-          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="any-ship engine look shared engine pictures waiting on your call — all 15 ships already have their own engine pick or choice the effects hub, any-ship engines and other trails page en-04">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="any-ship engine look shared engine pictures waiting on your call — all 15 ships already have their own engine pick or choice the effects hub, any-ship engines and other trails page raw files on disk, not yet catalogued/vaulted en-04">
             <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2392,6 +2515,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared engine pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">waiting on your call — all 15 ships already have their own engine pick or choice</span> <span class="fx-where">(the effects hub, any-ship engines and other trails page)</span>
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: raw files on disk, not yet catalogued/vaulted</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="shared weapon muzzle flashes shared pictures 37 looks ready, no pick yet not on a pick page yet">
@@ -2405,7 +2529,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="silk &amp; embers flip-book style (across 54 effects) your pick (silk &amp; embers (style 7 / 7max))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="silk &amp; embers flip-book style (across 54 effects) your pick (silk &amp; embers (style 7 / 7max)) files whole (on disk, catalogued &amp; vaulted)">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2414,9 +2538,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (Silk &amp; Embers (style 7 / 7max))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — ship deaths (11 effects) your pick (explosions kit (ship deaths, batch 1))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — ship deaths (11 effects) your pick (explosions kit (ship deaths, batch 1)) files on disk, take not yet in catalogue/vault">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2425,9 +2550,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (Explosions Kit (ship deaths, batch 1))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — blasts (6 effects) your pick (explosions kit (blasts, batch 2))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — blasts (6 effects) your pick (explosions kit (blasts, batch 2)) files on disk, take not yet in catalogue/vault">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2436,9 +2562,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (Explosions Kit (blasts, batch 2))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — impacts (19 effects) your pick (explosions kit (impacts, batch 4))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — impacts (19 effects) your pick (explosions kit (impacts, batch 4)) files on disk, take not yet in catalogue/vault">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2447,9 +2574,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (Explosions Kit (impacts, batch 4))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — structures, capital ship &amp; asteroids (batch 5) your pick (explosions kit (structures, capital ship, asteroids, batch 5))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — structures, capital ship &amp; asteroids (batch 5) your pick (explosions kit (structures, capital ship, asteroids, batch 5)) files on disk, take not yet in catalogue/vault">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2458,6 +2586,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (Explosions Kit (structures, capital ship, asteroids, batch 5))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shield bubble texture — energy filaments (13 effects) your pick (energy filaments)">
@@ -2471,7 +2600,7 @@
               </div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shared round glow picture (engines &amp; more) your pick (#31 round glow t2) #31 t2">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shared round glow picture (engines &amp; more) your pick (#31 round glow t2) files whole (on disk, catalogued &amp; vaulted) #31 t2">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2480,9 +2609,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (#31 round glow t2)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="needle armor ring picture your pick (ring b (308ce2b6))">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="needle armor ring picture your pick (ring b (308ce2b6)) files on disk, take not yet in catalogue/vault">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2491,9 +2621,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (Ring B (308ce2b6))</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-warn">Files: files on disk, take not yet in catalogue/vault</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="crawler explosion picture your pick (#38 crawler explosion t2) #38 t2">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="crawler explosion picture your pick (#38 crawler explosion t2) files whole (on disk, catalogued &amp; vaulted) #38 t2">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2502,9 +2633,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (#38 Crawler explosion t2)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="frozen nebula picture b your pick (#161 frozen nebula b t3) #161 t3">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="frozen nebula picture b your pick (#161 frozen nebula b t3) files whole (on disk, catalogued &amp; vaulted) #161 t3">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2513,9 +2645,10 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (#161 Frozen nebula B t3)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
-          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="frozen nebula picture c your pick (#162 frozen nebula c t2) #162 t2">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="frozen nebula picture c your pick (#162 frozen nebula c t2) files whole (on disk, catalogued &amp; vaulted) #162 t2">
             <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
             <div class="fx-row-body">
               <div class="fx-row-top">
@@ -2524,6 +2657,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (#162 Frozen nebula C t2)</span> 
               </div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
             </div>
           </li>
           <li class="fx-row fx-st-in_game" data-status="in_game" data-search="repair sparks (ships &amp; station nodes) our baked repair sparks">
