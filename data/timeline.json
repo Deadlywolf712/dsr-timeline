@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T02:07:11Z",
+  "updated": "2026-12-09T02:10:16Z",
   "now": {
     "at": "2026-12-09T01:49:31Z",
     "text": "01:49 UTC, 9 December: the live game runs everything in main; launching was checked on it tonight and works. Landing now: your 22 new sound picks (passed review, test runs being queued). Held: rules batch 10, for two small defects and one open question; the builder is on it. In review or being fixed: the input-delay setting, your picked looks (rings, engine trails, shots and walls: being put into one build), the hit-flash fix. A live re-test of prediction is running. The Stalker's sound page waits for your picks; the Consul is being built."
@@ -3044,6 +3044,16 @@
       "title": "Landing: your 22 new sound picks (Justicar and Leviathan)",
       "state": "Passed review with nothing to fix. Being landed on its own (01:58 UTC, 9 December): the new sound files are on both test servers and the test runs are queued; an unattended check reads them. Then one final check of the files and it moves into main and onto the live game.",
       "why": "You picked them on the evening of 8 December. Landing them alone means they do not wait for the held rules batch.",
+      "detail": ""
+    },
+    {
+      "id": "net-live-other-ship-jumps",
+      "lane": "building",
+      "area": "netcode",
+      "size": "medium",
+      "title": "Other ships jumping on the live game",
+      "state": "Tonight's live re-test (02:10 UTC, 9 December): your own ship was clean; other ships jumped 16 times in nine minutes, a few noticeably. A second opinion on the recording says the connection is fine and the cause is in our page: its catch-up work is spread over several frames and falls behind when the page is busy, which our controlled tests never exercised. It also found why destroyed guards can flash back for a moment. Tests to prove both are being written; the fix adds no delay.",
+      "why": "You asked why prediction on the live game is not as good as in the controlled tests.",
       "detail": ""
     }
   ],
@@ -6623,6 +6633,10 @@
     {
       "at": "2026-12-09T02:07:11Z",
       "what": "Updated item net-input-delay-setting (built): Input delay setting (per player, Auto by ping)"
+    },
+    {
+      "at": "2026-12-09T02:10:16Z",
+      "what": "Added item net-live-other-ship-jumps (building): Other ships jumping on the live game"
     }
   ]
 }
