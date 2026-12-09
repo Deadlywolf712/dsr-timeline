@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T04:14:21Z",
+  "updated": "2026-12-09T04:15:26Z",
   "now": {
     "at": "2026-12-09T04:14:21Z",
     "text": "04:14 UTC, 9 December: your 22 new sound picks are in main (landed 04:05 UTC); their release to the live game is running. Landing next: your picked looks (test runs under way), then rules batch 10 with the input-delay setting (re-recording done, final test run next). Rules batch 11 is with the Mythos 5.2 max reviewer, the first whole-batch review. Netcode: the busy-page fix is built; the hit-mark fix has its tests being written. Sounds: the Stalker waits for your picks, the Consul's page is being published, the Bulldog is being built."
@@ -3048,11 +3048,11 @@
     },
     {
       "id": "net-live-other-ship-jumps",
-      "lane": "built",
+      "lane": "building",
       "area": "netcode",
       "size": "medium",
       "title": "Other ships jumping on the live game",
-      "state": "The fix is built (03:46 UTC, 9 December) and meets every bar in the test rig: on a busy page other ships are shown at most 3 frames behind (was 7), on a weaker PC 4 (was 10); a revived ship is never drawn at its old wreck; your own hits taken back stay at 0. No delay added, nothing changes for other players. Its server runs are queued; then it goes to the Mythos 5.2 max reviewer with the hit-flash fix, and after it lands the live re-test is repeated.",
+      "state": "Sent back for one more round (04:15 UTC, 9 December). The fix met every bar, but the next set of tests caught that on a half-speed PC it did so partly by skipping the work that makes other ships' shot sounds and hit effects. That is not acceptable: shots must always be heard and seen. The builder is correcting it so both hold; then it goes to the Mythos 5.2 max reviewer.",
       "why": "You asked why prediction on the live game is not as good as in the controlled tests.",
       "detail": ""
     },
@@ -6707,6 +6707,10 @@
     {
       "at": "2026-12-09T04:14:21Z",
       "what": "Now: 04:14 UTC, 9 December: your 22 new sound picks are in main (landed 04:05 UTC); their release to the live game is running. Landing next: your picked looks (test runs under way), then rules batch 10 with the input-delay setting (re-recording done, final test run next). Rules batch 11 is with the Mythos 5.2 max reviewer, the first whole-batch review. Netcode: the busy-page fix is built; the hit-mark fix has its tests being written. Sounds: the Stalker waits for your picks, the Consul's page is being published, the Bulldog is being built."
+    },
+    {
+      "at": "2026-12-09T04:15:26Z",
+      "what": "Moved item net-live-other-ship-jumps (built -> building): Other ships jumping on the live game"
     }
   ]
 }
