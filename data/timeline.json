@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T00:59:52Z",
+  "updated": "2026-12-09T01:07:58Z",
   "now": {
     "at": "2026-12-09T00:59:52Z",
     "text": "00:59 UTC, 9 December: the live game runs everything in main. The next landing (rules batch 10 with four riders) is held: its pre-test found a real fault in batch 10 (with two local players, the second player's ship is predicted slightly wrong while touching another ship); the builder is on it now. Built and in review or waiting on tests: your picked shot and wall looks, your picked engine trails, the input-delay setting, your 22 new sound picks. Running: the hit-mark fix measurement, the Stalker's sounds."
@@ -3024,6 +3024,16 @@
       "title": "Input delay setting (per player, Auto by ping)",
       "state": "Built (00:32 UTC, 9 December) and in review. Auto picks the smallest delay that keeps your own taken-back hits under 5 %: 1 frame at 100 ms, 2 at 150, 6 at 200, 8 at 250 and 300 (first table; one more measurement may change it). It only changes the delayed player's own screen. Ships switched off until your play test.",
       "why": "Your order: more than 6 frames at high ping; calibrate for under 5 % and done.",
+      "detail": ""
+    },
+    {
+      "id": "live-launch-check",
+      "lane": "building",
+      "area": "netcode",
+      "size": "small",
+      "title": "Does a ship launch on the live game?",
+      "state": "An automated check on the live game could not launch its ship (01:07 UTC, 9 December): one Enter press on the launch screen changed nothing. Not known yet whether it is the game or the check's own browser, which has no real graphics card. Being traced now; if it is the game, it gets fixed ahead of everything else.",
+      "why": "Our after-release check never launched a ship, so nothing proved it works. Found while preparing the quiet live re-test.",
       "detail": ""
     }
   ],
@@ -6563,6 +6573,10 @@
     {
       "at": "2026-12-09T00:59:52Z",
       "what": "Now: 00:59 UTC, 9 December: the live game runs everything in main. The next landing (rules batch 10 with four riders) is held: its pre-test found a real fault in batch 10 (with two local players, the second player's ship is predicted slightly wrong while touching another ship); the builder is on it now. Built and in review or waiting on tests: your picked shot and wall looks, your picked engine trails, the input-delay setting, your 22 new sound picks. Running: the hit-mark fix measurement, the Stalker's sounds."
+    },
+    {
+      "at": "2026-12-09T01:07:58Z",
+      "what": "Added item live-launch-check (building): Does a ship launch on the live game?"
     }
   ]
 }
