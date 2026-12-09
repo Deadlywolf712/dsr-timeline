@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T03:37:04Z",
+  "updated": "2026-12-09T03:46:59Z",
   "now": {
     "at": "2026-12-09T03:36:11Z",
     "text": "03:36 UTC, 9 December: limits reset; all hands back. Reviews now go to one Mythos 5.2 max reviewer in bigger batches (your decision). Landing: your 22 sound picks (two red tests being shown to be main's own old ones), then your picked looks, then rules batch 10 with the input-delay setting (cleared for its final run). Being built: the busy-page fix for other ships jumping, the hit-flash fix, rules batch 11 onto batch 10's fix, the Consul's sounds. Being tested first: the hit-mark fix that takes your own taken-back hits under 5 %."
@@ -3049,11 +3049,11 @@
     },
     {
       "id": "net-live-other-ship-jumps",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "size": "medium",
       "title": "Other ships jumping on the live game",
-      "state": "Measured and confirmed (03:02 UTC, 9 December): on a quiet page other ships are always shown from the newest state; on a busy page they are drawn from a state up to 0.12 seconds old, and up to 0.6 seconds on a weaker PC. A revived guard can be drawn at its old wreck for a moment. Your connection is not the cause. The bar for the fix is set (including a weaker PC) and its tests are being finished; then the builder fixes it. It adds no delay and changes nothing for other players.",
+      "state": "The fix is built (03:46 UTC, 9 December) and meets every bar in the test rig: on a busy page other ships are shown at most 3 frames behind (was 7), on a weaker PC 4 (was 10); a revived ship is never drawn at its old wreck; your own hits taken back stay at 0. No delay added, nothing changes for other players. Its server runs are queued; then it goes to the Mythos 5.2 max reviewer with the hit-flash fix, and after it lands the live re-test is repeated.",
       "why": "You asked why prediction on the live game is not as good as in the controlled tests.",
       "detail": ""
     }
@@ -6678,6 +6678,10 @@
     {
       "at": "2026-12-09T03:37:04Z",
       "what": "Updated item landing-31-sound-picks (building): Landing: your 22 new sound picks (Justicar and Leviathan)"
+    },
+    {
+      "at": "2026-12-09T03:46:59Z",
+      "what": "Moved item net-live-other-ship-jumps (building -> built): Other ships jumping on the live game"
     }
   ]
 }
