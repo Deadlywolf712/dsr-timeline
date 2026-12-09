@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T15:41:23Z",
+  "updated": "2026-12-09T15:41:24Z",
   "now": {
     "at": "2026-12-09T15:35:36Z",
     "text": "15:35 UTC, 9 December: LIVE since 15:35 UTC: rules batch 10 with the input-delay setting (Settings, Account and Network; Off by default). Its live check with a real join follows at about 15:50 UTC. Also live since 13:35 UTC: looks batch 2 (63 of your 75 picks are in the game) and your sound picks on shared recordings. On their way: looks batch 3 (5 more picks; in testing, about 17:00 UTC), rules batch 11 (in testing, about 19:00 UTC), the netcode fixes (passed their second review; they land after rules batch 11). Rules finish line: 489 differences found, 281 fixed, 39 in batches 11 and 12, 11 to 22 left after that. All 15 ships have their sounds on pick pages (240 sounds wait for you on 13 pages). The complete effects ledger is live (20 pages): please judge the Consul page first."
@@ -1061,11 +1061,11 @@
       "lane": "to-do",
       "area": "rules",
       "since": "2026-12-04",
-      "title": "Mine, seeker, and missile edge rules: chase pose, single-precision chase range, spin, and Plasma Trail [SH-05, SH-06, SH-08, SH-24, SH-25]",
-      "state": "Traced (partial November code exists), not started.",
-      "why": "Fixes Hunter Mine and Seeker pre-physics chase position (up to 1.9 units off) and binary32 chase range, disabled missile spin, Plasma Trail node timing, no-bearing steering, and chase epsilon.",
-      "detail": "Needs a read on the original pre-physics chase pose and two small tests-first branches.",
-      "size": "medium"
+      "size": "medium",
+      "title": "A chasing mine's view of its target",
+      "state": "Mine chase, missile spin and Plasma Trail are fixed or land in rules batch 11 tonight. Still open, not in any batch: a chasing mine should also read its target's position from before the update, not after (found by the batch 10 review; 1/60 s, rarely visible).",
+      "why": "Where a mine steers decides whether it hits.",
+      "detail": "Needs a read on the original pre-physics chase pose and two small tests-first branches."
     },
     {
       "id": "rules-walls-orbit-angle",
@@ -6965,6 +6965,10 @@
     {
       "at": "2026-12-09T15:41:23Z",
       "what": "Updated item rules-career-credit-and-order (to-do): Career totals that no screen shows yet"
+    },
+    {
+      "at": "2026-12-09T15:41:24Z",
+      "what": "Updated item rules-seekers-mines-missiles (to-do): A chasing mine's view of its target"
     }
   ]
 }
