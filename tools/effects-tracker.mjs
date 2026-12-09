@@ -478,7 +478,7 @@ function buildPickGuardLookup(pickGuard) {
   function formatGuard(entry) {
     if (!entry) return null;
     if (entry.ok) {
-      const hasRebuilt = (entry.deps || []).some((d) => String(d.role || '').startsWith('rebuilt-'));
+      const hasRebuilt = (entry.deps || []).some((d) => /(?:^|:)rebuilt-/.test(String(d.role || '')));
       return {
         ok: true,
         status: 'whole',
@@ -566,7 +566,7 @@ function buildPickGuardLookup(pickGuard) {
       const items = [];
       const rebuiltWhole = [];
       for (const entry of pickGuard.byPick) {
-        const hasRebuilt = (entry.deps || []).some((d) => String(d.role || '').startsWith('rebuilt-'));
+        const hasRebuilt = (entry.deps || []).some((d) => /(?:^|:)rebuilt-/.test(String(d.role || '')));
         if (entry.ok && hasRebuilt) {
           rebuiltWhole.push({
             pick: entry.pick,
@@ -599,7 +599,7 @@ function buildPickGuardLookup(pickGuard) {
           rebuildFrom = `EffectCraft headless AE render (${seedLabel}) + gen-trail/tools/gen_trail.py fit + surviving run record / define-backup set JSON (frame-by-frame proof against your picked film required before acceptance).`;
         } else if (hasMotifField) {
           exactRebuild = 'no';
-          rebuildFrom = 'NOT ACCEPTED (stopped & kept on disk): 60/60 replay of motif.before-rings-off-1124.py recovers the exact field_body master and exact outer ribbons, but soft_field() (motif.py:869) modulates the field with Python process-salted hash(pid) (never recorded). Frame-by-frame game-film proof confirmed shifted 4x brightness patches on the center field (max luma diff 126.6/255 on Warden #46, 103.2/255 on Justicar #43); never substituted.';
+          rebuildFrom = 'NOT RECOVERED (kept on disk, never substituted): soft_field() modulates the field texture with Python\'s unrecorded per-process hash(pid). Unlike #46 Warden (whose exact seed 582925880 was uniquely recovered from 10 shared candidates and 3 pairwise log distances), only 1 Justicar candidate uses this field with 1 two-decimal score (~1 in 10 of 2^31 seeds match, 0 isolating pairwise distances), so no single original hash can be proven. Closest replay stays on disk untouched (worst frame: faint diamond-shaped brightness ripple down the centre band on turn/boost; subtle at game size).';
         }
 
         const bucket = pickBucketByTake.get(entry.take) || (entry.kind === 'open-choice' ? 'open_choice' : 'unknown');
@@ -3221,12 +3221,18 @@ function renderIndexHtml(model) {
           </li>`;
             }).join('\n')}\n        </ul>`
           : '<p class="fx-rules-intro">Every picked look and open-choice side now has all required files whole on disk, catalogued and backed up in the vault.</p>';
+        const allUnrecovered = missingFilesReport.items.length > 0 && missingFilesReport.items.every((m) => m.exactRebuild === 'no');
+        const sectionTitle = missingFilesReport.missingCount === 0
+          ? 'Picked looks missing source files on disk (all rebuilt)'
+          : allUnrecovered
+            ? 'Picked looks missing source files on disk (not recovered)'
+            : 'Picked looks missing source files on disk (being rebuilt)';
         return `      <section class="timeline-section fx-missing-section" id="missing-files">
         <h2 class="section-heading">
-          <span class="section-heading-title">Picked looks missing source files on disk (being rebuilt)</span>
+          <span class="section-heading-title">${sectionTitle}</span>
           <span class="section-count">${missingFilesReport.missingCount}</span>
         </h2>
-        <p class="fx-rules-intro">${missingFilesReport.missingCount} picked looks still have pruned source files missing on disk (${missingFilesReport.knownFiveRemainingCount} remaining from the 5 known picks + ${missingFilesReport.newlyFoundCount} newly found by the guard). Every surviving on-disk dependency of all other picked looks is catalogued and backed up in the vault. Ordered by game queue first.</p>
+        <p class="fx-rules-intro">${missingFilesReport.missingCount} picked ${missingFilesReport.missingCount === 1 ? 'look still has' : 'looks still have'} pruned source files missing on disk (${missingFilesReport.knownFiveRemainingCount} remaining from the 5 known picks + ${missingFilesReport.newlyFoundCount} newly found by the guard). Every surviving on-disk dependency of all other picked looks is catalogued and backed up in the vault. Ordered by game queue first.</p>
         ${rebuiltNote}
         ${cardsHtml}
       </section>\n\n`;
@@ -3899,12 +3905,22 @@ function main() {
   if (counts.openChoicesWithOneInGame > 0) choiceProgress.push(`${counts.openChoicesWithOneInGame} already has one look in the game`);
   if (counts.openChoicesWithOneLandingTonight > 0) choiceProgress.push(`${counts.openChoicesWithOneLandingTonight} more have one look landing tonight`);
 
-  const guardSummaryLine = pickGuardLookup.loaded
-    ? pickGuardLookup.raw.ok
-      ? `${pickGuardLookup.raw.wholeCount} of your ${pickGuardLookup.raw.picksChecked} picked looks have everything they need, with a second copy; 0 are missing files.`
-      : `${pickGuardLookup.raw.wholeCount} of your ${pickGuardLookup.raw.picksChecked} picked looks have everything they need, with a second copy (${pickGuardLookup.raw.numberedWholeCount}/${pickGuardLookup.raw.numberedPicksChecked} numbered picks, ${pickGuardLookup.raw.openChoiceLooksWholeCount}/${pickGuardLookup.raw.openChoiceLooksChecked} open-choice sides); ${pickGuardLookup.raw.missingOnDiskCount} are missing files and are being rebuilt${(pickGuardLookup.raw.missingTakeCount + pickGuardLookup.raw.uncataloguedOrUnvaultedOnlyCount) > 0 ? ` (${pickGuardLookup.raw.missingTakeCount + pickGuardLookup.raw.uncataloguedOrUnvaultedOnlyCount} more need catalogue/vault entries)` : ''}.`
-    : 'Files guard: not run yet (run the ledger health check).';
   const missingFilesReport = pickGuardLookup.loaded ? pickGuardLookup.missingReport(picks) : null;
+  const guardSummaryLine = pickGuardLookup.loaded
+    ? (() => {
+        const g = pickGuardLookup.raw;
+        if (g.ok) {
+          return `${g.wholeCount} of your ${g.picksChecked} picked looks have everything they need, with a second copy; 0 are missing files.`;
+        }
+        const mCnt = g.missingOnDiskCount;
+        const allUnrec = Boolean(missingFilesReport && missingFilesReport.items.length > 0 && missingFilesReport.items.every((m) => m.exactRebuild === 'no'));
+        const missPhrase = allUnrec
+          ? `${mCnt} ${mCnt === 1 ? 'is' : 'are'} missing files and not recovered (never substituted)`
+          : `${mCnt} ${mCnt === 1 ? 'is' : 'are'} missing files and ${mCnt === 1 ? 'is' : 'are'} being rebuilt`;
+        const extraNeed = g.missingTakeCount + g.uncataloguedOrUnvaultedOnlyCount;
+        return `${g.wholeCount} of your ${g.picksChecked} picked looks have everything they need, with a second copy (${g.numberedWholeCount}/${g.numberedPicksChecked} numbered picks, ${g.openChoiceLooksWholeCount}/${g.openChoiceLooksChecked} open-choice sides); ${missPhrase}${extraNeed > 0 ? ` (${extraNeed} more need catalogue/vault entries)` : ''}.`;
+      })()
+    : 'Files guard: not run yet (run the ledger health check).';
 
   const summaryLines = [
     `${counts.inGame} of your ${counts.totalPicks} picks are in the game right now.`,
