@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T15:39:25Z",
+  "updated": "2026-12-09T15:40:31Z",
   "now": {
     "at": "2026-12-09T15:35:36Z",
     "text": "15:35 UTC, 9 December: LIVE since 15:35 UTC: rules batch 10 with the input-delay setting (Settings, Account and Network; Off by default). Its live check with a real join follows at about 15:50 UTC. Also live since 13:35 UTC: looks batch 2 (63 of your 75 picks are in the game) and your sound picks on shared recordings. On their way: looks batch 3 (5 more picks; in testing, about 17:00 UTC), rules batch 11 (in testing, about 19:00 UTC), the netcode fixes (passed their second review; they land after rules batch 11). Rules finish line: 489 differences found, 281 fixed, 39 in batches 11 and 12, 11 to 22 left after that. All 15 ships have their sounds on pick pages (240 sounds wait for you on 13 pages). The complete effects ledger is live (20 pages): please judge the Consul page first."
@@ -1187,17 +1187,6 @@
       "state": "The first recording is done (7 December, 08:36 UTC): the original's physics for the 13 AI hulls that had never been recorded (8 raiders, 4 frigates, the Mining Colony swarmer), 2,310 scenes. The recording tool first reproduced the existing Marksman recording bit for bit, and two full runs were identical. It also settles how the original turns an AI frigate: about its centre of mass (its reported position jumps 2 units back along the hull on the first update and then stays on the centre). Tests against this recording are being written now. The other recordings on this list (D3, D7, D10, E3) are still owed, one at a time.",
       "why": "Settles unmeasured crate/drone birth spin, capsule end-points, AI capsule hulls, Maze posts, home-ring height, and remaining single-precision boxes.",
       "detail": ""
-    },
-    {
-      "id": "physics-map-rock-stream-and-barriers",
-      "lane": "to-do",
-      "area": "physics",
-      "since": "2026-12-05",
-      "title": "Sector-local rock spin random stream and barrier spawn order [PHY-31, PHY-34]",
-      "state": "Traced and noted open for placement work, not started.",
-      "why": "Makes map rock spins match each sector's original random stream and spawns layout barrier/maze parts first in their sector.",
-      "detail": "",
-      "size": "medium"
     },
     {
       "id": "physics-squeeze-ending-outliers",
@@ -7033,6 +7022,10 @@
     {
       "at": "2026-12-09T15:39:25Z",
       "what": "Removed item rules-capital-core-radar (Check whether the capital ship warp core grants radar to its crew [ER-19]): Checked: the original's capital ship warp core has no radar, and ours never runs one either, so no player or AI sees a difference."
+    },
+    {
+      "at": "2026-12-09T15:40:31Z",
+      "what": "Removed item physics-map-rock-stream-and-barriers (Sector-local rock spin random stream and barrier spawn order [PHY-31, PHY-34]): Fixed and in the game since rules batch 9 (8 December): map rocks spin from their own sector's random draws and wreck pods are made in the original's order."
     }
   ]
 }
