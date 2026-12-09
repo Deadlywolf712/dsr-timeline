@@ -43,7 +43,7 @@ const DEFAULTS = {
 };
 
 function parseArgs(argv) {
-  const opts = { ...DEFAULTS, plainOut: null };
+  const opts = { ...DEFAULTS, plainOut: null, fullJsonOut: null, noWriteSite: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--ledger' && argv[i + 1]) opts.ledgerDir = argv[++i];
@@ -53,6 +53,8 @@ function parseArgs(argv) {
     else if (a === '--landing' && argv[i + 1]) opts.landingRef = argv[++i];
     else if (a === '--out' && argv[i + 1]) opts.outDir = argv[++i];
     else if (a === '--plain-out' && argv[i + 1]) opts.plainOut = argv[++i];
+    else if (a === '--full-json' && argv[i + 1]) opts.fullJsonOut = argv[++i];
+    else if (a === '--no-write-site') opts.noWriteSite = true;
   }
   return opts;
 }
@@ -2372,12 +2374,15 @@ function buildWaitingOnOwner(picks, openChoices, catalog, hubLookup, mainState, 
           inMain: s.inMain,
           landsTonight: s.landsTonight,
           filesGuard: gHit,
+          _takeId: s.takeId || null,
         };
       }),
       inGameNow,
       tonightLook: tonightSide ? tonightSide.look : null,
       extraNote,
       hubPage,
+      _id: oc.id,
+      _effectId: oc.effectId,
     };
   });
 
@@ -2399,6 +2404,8 @@ function buildWaitingOnOwner(picks, openChoices, catalog, hubLookup, mainState, 
           ? 'shared engine pictures'
           : (effect ? describeCurrentInGame(effect, null, mainState).text : 'shared engine pictures'),
         hubPage,
+        _effectId: p.effectId || null,
+        _takeId: p.takeId || null,
       };
     });
 
@@ -2426,6 +2433,7 @@ function buildWaitingOnOwner(picks, openChoices, catalog, hubLookup, mainState, 
       inGameNow: describeCurrentInGame(e, null, mainState).text,
       statusText: `${e.challengers.length} looks ready, no pick yet`,
       hubPage,
+      _effectId: eid,
     });
   }
 
@@ -2452,6 +2460,7 @@ function buildWaitingOnOwner(picks, openChoices, catalog, hubLookup, mainState, 
       inGameNow: 'the original',
       statusText: `${e.challengers.length} looks ready, no pick yet`,
       hubPage: 'not on a pick page yet',
+      _effectId: e.id,
     });
   }
 
@@ -3685,6 +3694,22 @@ function main() {
   const ownerReqs = parseOwnerRequirements(ownerReqsMd);
   const pickGuardRaw = safeReadJson(path.join(opts.ledgerDir, 'data', 'pick-guard.json'));
   const pickGuardLookup = buildPickGuardLookup(pickGuardRaw);
+  const pickLogPath = path.join(opts.ledgerDir, 'data', 'pick-log.jsonl');
+  const pickLogEvents = [];
+  if (fs.existsSync(pickLogPath)) {
+    for (const line of fs.readFileSync(pickLogPath, 'utf8').split(/\r?\n/)) {
+      const t = line.trim();
+      if (!t.startsWith('{')) continue;
+      try { pickLogEvents.push(JSON.parse(t)); } catch { /* ignore malformed trailing line */ }
+    }
+  }
+  const pickLogPublic = {
+    totalEvents: pickLogEvents.length,
+    latestAt: pickLogEvents.length ? pickLogEvents.map((e) => String(e.at || '')).sort().at(-1) : null,
+    picksLogged: pickLogEvents.filter((e) => e.action === 'pick' || e.action === 'either-or').length,
+    noneLogged: pickLogEvents.filter((e) => e.action === 'none').length,
+    notesLogged: pickLogEvents.filter((e) => e.action === 'note').length,
+  };
 
   const vaultManifest = safeReadJson(path.join(opts.vaultDir, 'VAULT-MANIFEST.json'));
   const vaultSet = vaultManifest && Array.isArray(vaultManifest.files)
@@ -3783,7 +3808,19 @@ function main() {
   const ships = mainState.ships.map((s) => {
     const slug = slugify(s.name);
     const defs = SHIP_LOADOUT_ROWS[s.key] || [];
-    const rows = defs.map((d) => buildRow(d, ctx));
+    const rows = defs.map((d) => {
+      const r = buildRow(d, ctx);
+      r._rowDef = {
+        effectId: d.effectId || null,
+        markScope: d.markScope || null,
+        pickScope: d.pickScope || null,
+        setLookPrefix: d.setLookPrefix || null,
+        shotShip: d.shotShip || null,
+        takePrefixes: d.takePrefixes || null,
+        takeExcludePrefixes: d.takeExcludePrefixes || null,
+      };
+      return r;
+    });
     const uniqueLooks = new Set(rows.flatMap((r) => r.takes.map((t) => t.id))).size;
     return {
       type: s.type,
@@ -3797,7 +3834,19 @@ function main() {
   });
 
   const nonShipSections = NON_SHIP_SECTIONS.map((sec) => {
-    const rows = sec.rows.map((d) => buildRow(d, ctx));
+    const rows = sec.rows.map((d) => {
+      const r = buildRow(d, ctx);
+      r._rowDef = {
+        effectId: d.effectId || null,
+        markScope: d.markScope || null,
+        pickScope: d.pickScope || null,
+        setLookPrefix: d.setLookPrefix || null,
+        shotShip: d.shotShip || null,
+        takePrefixes: d.takePrefixes || null,
+        takeExcludePrefixes: d.takeExcludePrefixes || null,
+      };
+      return r;
+    });
     const uniqueLooks = new Set(rows.flatMap((r) => r.takes.map((t) => t.id))).size;
     return {
       id: sec.id,
@@ -3921,9 +3970,38 @@ function main() {
     unknownReasons,
   };
 
-  // Compact public data.json (strip full 3,931 take arrays and full 111 requirement prose from data.json so index stays light)
+  // Helper to strip private _* metadata fields from publicData so GitHub public hygiene stays strict
+  function stripPrivateKeys(obj) {
+    if (Array.isArray(obj)) return obj.map(stripPrivateKeys);
+    if (obj && typeof obj === 'object') {
+      const out = {};
+      for (const [k, v] of Object.entries(obj)) {
+        if (k.startsWith('_')) continue;
+        out[k] = stripPrivateKeys(v);
+      }
+      return out;
+    }
+    return obj;
+  }
+
+  // Optional full private JSON export for the owner's interactive Effects Ledger (same computation, two views!)
+  if (opts.fullJsonOut) {
+    const fullExport = {
+      ...model,
+      schema: 'dead-star-effects-tracker-full-v3',
+      pickLog: pickLogPublic,
+      sharedLibrarySections,
+      picks,
+      openChoices,
+    };
+    fs.mkdirSync(path.dirname(path.resolve(opts.fullJsonOut)), { recursive: true });
+    fs.writeFileSync(opts.fullJsonOut, JSON.stringify(fullExport, null, 2) + '\n', 'utf8');
+  }
+
+  // Compact public data.json (strip full 3,931 take arrays, private _* keys, and full 111 requirement prose so index stays light)
   const publicData = {
     ...model,
+    waiting: stripPrivateKeys(waiting),
     ownerReqs: {
       totalCount: ownerReqs.totalCount,
       daysCount: ownerReqs.daysCount,
@@ -3936,11 +4014,11 @@ function main() {
     },
     ships: ships.map((s) => ({
       ...s,
-      rows: s.rows.map(({ takes, ...rest }) => ({ ...rest, looksCount: takes.length })),
+      rows: s.rows.map(({ takes, _rowDef, ...rest }) => ({ ...rest, looksCount: takes.length })),
     })),
     nonShipSections: nonShipSections.map((sec) => ({
       ...sec,
-      rows: sec.rows.map(({ takes, ...rest }) => ({ ...rest, looksCount: takes.length })),
+      rows: sec.rows.map(({ takes, _rowDef, ...rest }) => ({ ...rest, looksCount: takes.length })),
     })),
   };
 
@@ -4015,11 +4093,13 @@ function main() {
     throw new Error(`PUBLIC HYGIENE CHECK FAILED (${allErrors.length} issues):\n- ${allErrors.slice(0, 25).join('\n- ')}`);
   }
 
-  // 8. Write all files under effects/
-  fs.mkdirSync(path.join(opts.outDir, 'ships'), { recursive: true });
-  fs.mkdirSync(path.join(opts.outDir, 'groups'), { recursive: true });
-  for (const o of outputs) {
-    fs.writeFileSync(path.join(opts.outDir, o.rel), publicWords(o.content), 'utf8');
+  // 8. Write all files under effects/ (unless --no-write-site was passed)
+  if (!opts.noWriteSite) {
+    fs.mkdirSync(path.join(opts.outDir, 'ships'), { recursive: true });
+    fs.mkdirSync(path.join(opts.outDir, 'groups'), { recursive: true });
+    for (const o of outputs) {
+      fs.writeFileSync(path.join(opts.outDir, o.rel), publicWords(o.content), 'utf8');
+    }
   }
   if (opts.plainOut) {
     fs.mkdirSync(path.dirname(path.resolve(opts.plainOut)), { recursive: true });
