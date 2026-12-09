@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T01:58:43Z",
+  "updated": "2026-12-09T02:07:11Z",
   "now": {
     "at": "2026-12-09T01:49:31Z",
     "text": "01:49 UTC, 9 December: the live game runs everything in main; launching was checked on it tonight and works. Landing now: your 22 new sound picks (passed review, test runs being queued). Held: rules batch 10, for two small defects and one open question; the builder is on it. In review or being fixed: the input-delay setting, your picked looks (rings, engine trails, shots and walls: being put into one build), the hit-flash fix. A live re-test of prediction is running. The Stalker's sound page waits for your picks; the Consul is being built."
@@ -3022,7 +3022,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Input delay setting (per player, Auto by ping)",
-      "state": "Built (00:32 UTC, 9 December) and in review. Auto picks the smallest delay that keeps your own taken-back hits under 5 %: 1 frame at 100 ms, 2 at 150, 6 at 200, 8 at 250 and 300 (first table; one more measurement may change it). It only changes the delayed player's own screen. Ships switched off until your play test.",
+      "state": "Passed review (02:07 UTC, 9 December): the one fault found (a change in Settings taking effect mid-life) is fixed; a change now waits for your next launch. It changes nothing for other players. It goes into main together with rules batch 10, switched off until your play test. Auto picks 1 frame at 100 ms, 2 at 150, 6 at 200, 8 at 250 and 300 (first table; one more measurement may change it).",
       "why": "Your order: more than 6 frames at high ping; calibrate for under 5 % and done.",
       "detail": ""
     },
@@ -6619,6 +6619,10 @@
     {
       "at": "2026-12-09T01:58:43Z",
       "what": "Added item landing-31-sound-picks (building): Landing: your 22 new sound picks (Justicar and Leviathan)"
+    },
+    {
+      "at": "2026-12-09T02:07:11Z",
+      "what": "Updated item net-input-delay-setting (built): Input delay setting (per player, Auto by ping)"
     }
   ]
 }
