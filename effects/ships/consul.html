@@ -319,6 +319,26 @@
     .fx-badge-kept { border-color: var(--accent-main-border); background: var(--accent-main-bg); color: var(--accent-main); }
     .fx-notmet-link { color: var(--accent-way); text-decoration: none; font-weight: 700; }
     .fx-notmet-link:hover, .fx-notmet-link:focus-visible { text-decoration: underline; }
+
+    .fx-missing-section {
+      padding: 0.9rem 0.95rem 1rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--error-border);
+      border-radius: 0.55rem;
+      background: var(--surface);
+    }
+    .fx-missing-card {
+      padding: 0.55rem 0.7rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.87rem;
+      line-height: 1.44;
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+    .fx-missing-card:first-child { border-top: 0; }
+    .fx-missing-meta { margin: 0.18rem 0 0; font-size: 0.84rem; color: var(--text-secondary); }
+    .fx-missing-meta strong { color: var(--text); }
+    .fx-code-inline { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text); }
 </style>
 </head>
 <body>
@@ -326,7 +346,7 @@
     <header class="site-header">
       <a class="fx-back" href="../index.html">&larr; Back to Visual Effects map</a>
       <h1>15. Consul (Frigate)</h1>
-      <p class="updated-line">Every effect and every catalogued look for Consul &middot; <strong>103</strong> looks on this page &middot; Computed <strong>9 Dec 2026, 2:26 AM (9 Dec 2026 07:26 UTC)</strong></p>
+      <p class="updated-line">Every effect and every catalogued look for Consul &middot; <strong>109</strong> looks on this page &middot; Computed <strong>9 Dec 2026, 2:39 AM (9 Dec 2026 07:39 UTC)</strong></p>
       <p class="fx-clock-note">All look dates and times are in UTC (from each take's recorded file timestamp in the catalogue). Tap any effect's list to open every look ever made for it.</p>
       <nav class="jump-nav" aria-label="Page navigation">
         <a class="jump-link" href="../index.html">&larr; Visual Effects Map</a>
@@ -346,7 +366,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">being refined the way you asked</span> <span class="fx-quote">&ldquo;make it smaller and skinnier though,&rdquo;</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
               </div>
-              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING ON DISK: pruned EffectCraft fresh render fdb-01 (body, seed 1125); on disk but not in catalogue or vault (3): gen-shot/consul-bolt-launcher-s2/candidates.json, gen-shot/consul-bolt-launcher-s2/keep.json, master EXR ma-stardust-space-dust-copper-haze (960x540-1f/f_0015.exr)</span></div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING ON DISK: pruned EffectCraft fresh render fdb-01 (body, seed 1125)</span></div>
               <details class="fx-looks-details">
                 <summary>All 4 looks made for this effect (newest first — tap to open)</summary>
                 <ul class="fx-take-list">
@@ -362,8 +382,8 @@
                   <li><strong>2. Maker:</strong> EffectCraft / After Effects shots generator (gen-shots) — run: gen-shots-s1</li>
                   <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
                   <li><strong>4. Your verdict:</strong> Picked (current pick) (24 Nov 2026) — &quot;make it smaller and skinnier though,&quot;</li>
-                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 2.29 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
-                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-shots/film/page (3 files: consul-bolt-launcher-s2-14-game.jpg, consul-bolt-launcher-s2-14-game.mp4, consul-bolt-launcher-s2-14-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive) — Raw build files guard: MISSING ON DISK: pruned EffectCraft fresh render fdb-01 (body, seed 1125); on disk but not in catalogue or vault (3): gen-shot/consul-bolt-launcher-s2/candidates.json, gen-shot/consul-bolt-launcher-s2/keep.json, master EXR ma-stardust-space-dust-copper-haze (960x540-1f/f_0015.exr)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 6 files, 3.40 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-shots/film/page (6 files: consul-bolt-launcher-s2-14-game.jpg, consul-bolt-launcher-s2-14-game.mp4, consul-bolt-launcher-s2-14-game-k4.mp4, ...) &middot; Second copy: Yes (6/6 files in vault on separate drive) — Raw build files guard: MISSING ON DISK: pruned EffectCraft fresh render fdb-01 (body, seed 1125)</li>
                   <li><strong>7. In the game now:</strong> Not in the game</li>
                 </ul>
               </li>
@@ -1056,10 +1076,27 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: your pick (lm-03 · arc crackle)</span> 
               </div>
-              <div class="fx-files-line"><span class="fx-files-warn">Files: no catalogue take (board/remaster/merged/leech films not scanned); on disk but not in catalogue or vault (7): board/remaster/merged/leech/leech-lm-03-5290bfc5-parts-k4.mp4, board/remaster/merged/leech/leech-lm-03-5290bfc5-parts.webm, board/remaster/merged/leech/leech-lm-03-cedd8cd0-poster.jpg, board/remaster/merged/leech/leech-lm-03-cedd8cd0-stack-k4.mp4 (+3 more)</span></div>
+              <div class="fx-files-line"><span class="fx-files-ok">Files: files whole (on disk, catalogued &amp; vaulted)</span></div>
               <details class="fx-looks-details">
-                <summary>All 43 looks made for this effect (newest first — tap to open)</summary>
+                <summary>All 49 looks made for this effect (newest first — tap to open)</summary>
                 <ul class="fx-take-list">
+              <li class="fx-take-card is-live">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-21 00:14 UTC</span>
+                  <span class="fx-take-title">leech / leech-lm-03</span>
+                  <span class="fx-take">leech-lm-03</span>
+                  <span class="fx-badge fx-badge-live">In the game</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-21 00:14 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: remaster-merged</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Finished look wired in main (archive: 7 files, 2.98 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> board/remaster/merged/leech (7 files: leech-lm-03-5290bfc5-parts-k4.mp4, leech-lm-03-5290bfc5-parts.webm, leech-lm-03-cedd8cd0-poster.jpg, ...) &middot; Second copy: Yes (7/7 files in vault on separate drive) — Raw build files guard: WHOLE (on disk, catalogued &amp; vaulted)</li>
+                  <li><strong>7. In the game now:</strong> In the game now</li>
+                </ul>
+              </li>
               <li class="fx-take-card">
                 <div class="fx-take-line">
                   <span class="fx-take-time">2026-11-29 17:44 UTC</span>
@@ -1108,6 +1145,91 @@
                   <li><strong>4. Your verdict:</strong> no verdict recorded</li>
                   <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 5.66 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
                   <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/stills/20 (2 files: pulse_laser_large--t1-game.png, pulse_laser_large--t1.png) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-21 00:14 UTC</span>
+                  <span class="fx-take-title">leech / leech-lm-06</span>
+                  <span class="fx-take">leech-lm-06</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-21 00:14 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: remaster-merged</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 11 files, 5.91 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> board/remaster/merged/leech (11 files: leech-lm-06-1d9b08c6-poster.jpg, leech-lm-06-1d9b08c6-stack-k4.mp4, leech-lm-06-1d9b08c6-stack.webm, ...) &middot; Second copy: Yes (11/11 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-21 00:14 UTC</span>
+                  <span class="fx-take-title">leech / leech-lm-05</span>
+                  <span class="fx-take">leech-lm-05</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-21 00:14 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: remaster-merged</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 5 files, 2.16 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> board/remaster/merged/leech (5 files: leech-lm-05-25a9a3fe-parts-k4.mp4, leech-lm-05-25a9a3fe-parts.webm, leech-lm-05-4692b45f-poster.jpg, ...) &middot; Second copy: Yes (5/5 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-21 00:14 UTC</span>
+                  <span class="fx-take-title">leech / leech-lm-04</span>
+                  <span class="fx-take">leech-lm-04</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-21 00:14 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: remaster-merged</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 5 files, 1.87 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> board/remaster/merged/leech (5 files: leech-lm-04-328c33af-parts-k4.mp4, leech-lm-04-328c33af-parts.webm, leech-lm-04-d0e25dba-poster.jpg, ...) &middot; Second copy: Yes (5/5 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-21 00:14 UTC</span>
+                  <span class="fx-take-title">leech / leech-lm-02</span>
+                  <span class="fx-take">leech-lm-02</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-21 00:14 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: remaster-merged</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 5 files, 4.23 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> board/remaster/merged/leech (5 files: leech-lm-02-196be50c-parts-k4.mp4, leech-lm-02-196be50c-parts.webm, leech-lm-02-5e5d5e0a-poster.jpg, ...) &middot; Second copy: Yes (5/5 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-21 00:14 UTC</span>
+                  <span class="fx-take-title">leech / leech-lm-01</span>
+                  <span class="fx-take">leech-lm-01</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-21 00:14 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: remaster-merged</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 5 files, 2.95 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> board/remaster/merged/leech (5 files: leech-lm-01-1afc30de-poster.jpg, leech-lm-01-1afc30de-stack-k4.mp4, leech-lm-01-1afc30de-stack.webm, ...) &middot; Second copy: Yes (5/5 files in vault on separate drive)</li>
                   <li><strong>7. In the game now:</strong> Not in the game</li>
                 </ul>
               </li>
@@ -1828,7 +1950,7 @@
               <div class="fx-row-meta">
                 <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;kinked ribbon&quot;</span> <span class="fx-where">(the effects hub, engine trails part 2 page)</span>
               </div>
-              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING ON DISK: pruned EffectCraft fresh render fv-01 (jet, seed 1124); on disk but not in catalogue or vault (6): trail set consul-m1-48.json, lk-en-02 (ribbon/en-02.png), lk-en-02 (sparkle/en-02.png), lk-sh-consul (engine_glow/sh-consul.png) (+2 more)</span></div>
+              <div class="fx-files-line"><span class="fx-files-miss">Files: MISSING ON DISK: pruned EffectCraft fresh render fv-01 (jet, seed 1124)</span></div>
               <details class="fx-looks-details">
                 <summary>All 21 looks made for this effect (newest first — tap to open)</summary>
                 <ul class="fx-take-list">
@@ -1844,8 +1966,8 @@
                   <li><strong>2. Maker:</strong> EffectCraft / After Effects trail-motifs generator — run: trail-motifs-r1</li>
                   <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
                   <li><strong>4. Your verdict:</strong> Picked (one of two picks — open choice) (25 Nov 2026)</li>
-                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 2.18 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
-                  <li><strong>6. Files &amp; second copy:</strong> helpers/trail-motifs/for-one-page (3 files: consul-m1-48-game-k8.mp4, consul-m1-48-game.jpg, consul-m1-48-game.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive) — Raw build files guard: MISSING ON DISK: pruned EffectCraft fresh render fv-01 (jet, seed 1124); on disk but not in catalogue or vault (6): trail set consul-m1-48.json, lk-en-02 (ribbon/en-02.png), lk-en-02 (sparkle/en-02.png), lk-sh-consul (engine_glow/sh-consul.png) (+2 more)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 9 files, 2.20 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/trail-motifs/for-one-page (9 files: consul-m1-48-game-k8.mp4, consul-m1-48-game.jpg, consul-m1-48-game.mp4, ...) &middot; Second copy: Yes (9/9 files in vault on separate drive) — Raw build files guard: MISSING ON DISK: pruned EffectCraft fresh render fv-01 (jet, seed 1124)</li>
                   <li><strong>7. In the game now:</strong> Not in the game</li>
                 </ul>
               </li>
@@ -1861,8 +1983,8 @@
                   <li><strong>2. Maker:</strong> EffectCraft / After Effects trails generator (gen-trails) — run: gen-trails-s1</li>
                   <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
                   <li><strong>4. Your verdict:</strong> Picked (one of two picks — open choice) (24 Nov 2026)</li>
-                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 3.42 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
-                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-trails/film/page (3 files: consul-s1-02-game.jpg, consul-s1-02-game.mp4, consul-s1-02-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive) — Raw build files guard: raw files on disk (rebuildable from master: ma-ether-energy-lightning-glass-tendril (glow)), not catalogued or vaulted (5): trail set consul-s1-02.json, lk-sh-leviathan (ribbon/sh-leviathan.png), lk-sh-leviathan (sparkle/sh-leviathan.png), lk-sh-leviathan (engine_jet/sh-leviathan.png) (+1 more)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 8 files, 4.19 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-trails/film/page (8 files: consul-s1-02-game.jpg, consul-s1-02-game.mp4, consul-s1-02-game-k4.mp4, ...) &middot; Second copy: Yes (8/8 files in vault on separate drive) — Raw build files guard: WHOLE (on disk, catalogued &amp; vaulted)</li>
                   <li><strong>7. In the game now:</strong> Not in the game</li>
                 </ul>
               </li>
