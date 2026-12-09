@@ -110,6 +110,9 @@ function pageLabel(slug) {
     const n = slug.slice("remaster-ship-".length).replace(/-/g, " ");
     return `the ${n.replace(/\b\w/g, (c) => c.toUpperCase())} page`;
   }
+  // any other page (interface, turrets, environment...): its own set name, as its page.json gives it
+  const set = pageData(slug)?.pj?.set;
+  if (set) return `the ${set} page`;
   return "an earlier page";
 }
 const takeOf = (pick) => String(pick || "").split(":").pop();
