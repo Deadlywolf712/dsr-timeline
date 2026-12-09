@@ -1,0 +1,2662 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Dead Star Remake — Visual Effects</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .fx-back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.3rem;
+      margin-bottom: 0.55rem;
+      color: var(--accent-way);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fx-back:hover, .fx-back:focus-visible { text-decoration: underline; outline: 2px solid var(--accent-way); outline-offset: 2px; }
+    .fx-clock-note { margin: 0 0 0.7rem; font-size: 0.84rem; color: var(--text-muted); }
+
+    .fx-summary {
+      margin: 0.65rem 0 0.8rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-main);
+      border-radius: 0.55rem;
+      background: var(--surface);
+    }
+    .fx-summary-looks { border-left-color: var(--accent-way); }
+    .fx-summary-label {
+      margin: 0 0 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .fx-summary p { margin: 0 0 0.38rem; font-size: 0.96rem; line-height: 1.46; color: var(--text); }
+    .fx-summary p:last-child { margin-bottom: 0; }
+
+    .fx-legend {
+      margin: 0.75rem 0 0;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.34rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+    .fx-legend-item { display: flex; align-items: baseline; gap: 0.5rem; line-height: 1.4; }
+    .fx-legend-item strong { color: var(--text); white-space: nowrap; }
+
+    .fx-dot {
+      display: inline-block;
+      width: 0.62rem;
+      height: 0.62rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transform: translateY(0.05rem);
+    }
+    .fx-dot-in_game { background: var(--accent-main); }
+    .fx-dot-on_its_way { background: var(--accent-way); }
+    .fx-dot-rebuilding { background: var(--accent-building); }
+    .fx-dot-waiting_owner { background: var(--owner-accent); }
+    .fx-dot-stopped { background: var(--error-border); }
+    .fx-dot-no_looks { background: var(--text-muted); }
+
+    .fx-rules-section {
+      padding: 0.9rem 0.95rem 1rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-building);
+      border-radius: 0.55rem;
+      background: var(--surface);
+    }
+    .fx-rules-intro { margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.45; }
+    .fx-rules-list { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .fx-rules-list li { font-size: 0.89rem; line-height: 1.45; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .fx-rule-head { color: var(--text); font-weight: 700; }
+    .fx-rule-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-left: 0.35rem; }
+    .fx-rule-quote { display: block; margin-top: 0.14rem; color: var(--text); }
+
+    .fx-wait-sub {
+      margin: 1rem 0 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f3d28a;
+    }
+    .fx-wait-sub:first-of-type { margin-top: 0.2rem; }
+    .fx-wait-title { font-size: 0.97rem; font-weight: 700; color: var(--owner-text); line-height: 1.35; }
+    .fx-look-inline { font-weight: 400; color: #f3d28a; }
+    .fx-wait-status { margin: 0.24rem 0 0.34rem; font-size: 0.91rem; color: var(--owner-accent); font-weight: 600; }
+    .fx-options { margin: 0.24rem 0 0.38rem; padding-left: 1.15rem; font-size: 0.89rem; color: var(--owner-text); line-height: 1.44; }
+    .fx-options li { margin-bottom: 0.2rem; }
+    .fx-card-sub { margin: 0.2rem 0; font-size: 0.86rem; color: #e6cfa3; line-height: 1.4; }
+    .fx-card-where { margin: 0.28rem 0 0; font-size: 0.86rem; color: var(--owner-text); }
+
+    .fx-offpage-details {
+      margin-top: 0.85rem;
+      padding: 0.6rem 0.8rem;
+      border: 1px dashed var(--owner-border);
+      border-radius: 0.45rem;
+      background: rgba(0, 0, 0, 0.16);
+      font-size: 0.86rem;
+      color: #e6cfa3;
+    }
+    .fx-offpage-details summary { cursor: pointer; font-weight: 700; color: var(--owner-text); padding: 0.15rem 0; }
+    .fx-offpage-list { margin: 0.5rem 0 0; padding-left: 1.15rem; line-height: 1.48; }
+    .fx-offpage-list li { margin-bottom: 0.22rem; }
+
+    .fx-ship-jumps { margin-top: 0.55rem; }
+    .fx-ship-jump { font-size: 0.8rem; padding: 0.2rem 0.5rem; min-height: 2rem; }
+
+    .fx-group { margin-bottom: 1.5rem; scroll-margin-top: 0.9rem; }
+    .fx-group-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 0.45rem;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 0.45rem;
+      background: var(--surface-raised);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .fx-group-left { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .fx-class-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 0.08rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    .fx-page-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0.15rem 0.55rem;
+      border: 1px solid var(--accent-way);
+      border-radius: 0.35rem;
+      color: var(--accent-way);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .fx-page-link:hover, .fx-page-link:focus-visible { background: #1d3a5c; color: #fff; outline: 2px solid var(--accent-way); outline-offset: 2px; }
+
+    .fx-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .fx-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-top: 1px solid var(--border);
+      min-width: 0;
+      scroll-margin-top: 0.9rem;
+    }
+    .fx-row:first-child { border-top: 0; }
+    .fx-row .fx-dot { margin-top: 0.38rem; }
+    .fx-row-body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+    .fx-row-top { font-size: 0.95rem; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; }
+    .fx-name { font-weight: 700; color: var(--text); }
+    .fx-name-link { color: var(--text); text-decoration: none; font-weight: 700; }
+    .fx-name-link:hover, .fx-name-link:focus-visible { color: var(--accent-way); text-decoration: underline; }
+    .fx-take {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+    .fx-looks-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-way);
+      text-decoration: none;
+      padding: 0.04rem 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-raised);
+    }
+    .fx-looks-pill:hover, .fx-looks-pill:focus-visible { border-color: var(--accent-way); color: #fff; }
+    .fx-row-meta { margin-top: 0.14rem; font-size: 0.87rem; line-height: 1.4; color: var(--text-secondary); }
+    .fx-now { color: var(--text-secondary); }
+    .fx-sep { margin: 0 0.25rem; color: var(--text-muted); }
+    .fx-st-on_its_way .fx-pending { color: var(--accent-way); font-weight: 600; }
+    .fx-st-rebuilding .fx-pending { color: var(--accent-building); font-weight: 600; }
+    .fx-st-waiting_owner .fx-pending { color: var(--owner-accent); font-weight: 600; }
+    .fx-st-stopped .fx-pending { color: var(--error-text); font-weight: 600; }
+    .fx-st-no_looks .fx-pending { color: var(--text-muted); }
+    .fx-quote { color: var(--text); font-style: italic; }
+    .fx-where { color: var(--text-muted); font-size: 0.83rem; }
+    .fx-note { color: var(--text-muted); }
+
+    /* Collapsed looks list on per-ship / per-group pages */
+    .fx-looks-details {
+      margin-top: 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      background: var(--bg);
+    }
+    .fx-looks-details summary {
+      cursor: pointer;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-way);
+      min-height: 2.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .fx-looks-details summary:hover { color: var(--text); }
+    .fx-take-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+    .fx-take-card {
+      padding: 0.55rem 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+    .fx-take-card:first-child { border-top: 0; }
+    .fx-take-card.is-live { background: rgba(74, 222, 128, 0.06); }
+    .fx-take-card.is-tonight { background: rgba(96, 165, 250, 0.06); }
+    .fx-take-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .fx-take-time {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--accent-way);
+      white-space: nowrap;
+    }
+    .fx-take-title { font-weight: 700; color: var(--text); }
+    .fx-badge {
+      display: inline-block;
+      padding: 0.03rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-raised);
+      color: var(--text-secondary);
+    }
+    .fx-badge-live { border-color: var(--accent-main-border); background: var(--accent-main-bg); color: var(--accent-main); }
+    .fx-badge-tonight { border-color: var(--accent-way); color: var(--accent-way); }
+    .fx-badge-picked { border-color: var(--owner-border); background: var(--owner-bg); color: var(--owner-accent); }
+    .fx-badge-rejected { border-color: var(--error-border); background: var(--error-bg); color: var(--error-text); }
+
+    .fx-facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.16rem; color: var(--text-secondary); }
+    .fx-facts strong { color: var(--text); font-weight: 600; }
+
+    .fx-group[hidden], .fx-row[hidden] { display: none; }
+    .fx-footnote { margin: 1.5rem 0 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="fx-back" href="../">&larr; Back to progress timeline</a>
+      <h1>Dead Star Remake &mdash; Visual Effects</h1>
+      <p class="updated-line">Computed <strong>9 Dec 2026, 1:17 AM (9 Dec 2026 06:17 UTC)</strong></p>
+      <p class="fx-clock-note">All look dates and times on these pages are in UTC (from each take's recorded file timestamp in the catalogue). Tap any ship or effect to see every look ever made for it.</p>
+
+      <section class="fx-summary" aria-label="Your picks summary">
+        <p class="fx-summary-label">Where your 75 picks &amp; 10 open choices stand</p>
+        <p>41 of your 75 picks are in the game right now.</p>
+        <p>26 of your 75 picks are on their way and need nothing from you (11 land tonight, 10 in looks batch 2, 5 getting pictures rebuilt for looks batch 3).</p>
+        <p>19 things wait for you: 10 either-or choices (1 already has one look in the game; 2 more have one look landing tonight), 4 picks waiting on your note or where they go, and 5 effects on pick pages with ready looks and no pick yet (10 more original effects have ready looks not on a pick page yet).</p>
+        <p>4 picks you stopped or rejected are held back until you ask for new looks.</p>
+      </section>
+
+      <section class="fx-summary fx-summary-looks" aria-label="All looks totals">
+        <p class="fx-summary-label">Every look in the catalogue accounted for</p>
+        <p>3,931 looks exist in the catalogue in all (3,931 have their second copy verified in the vault on a separate drive).</p>
+        <p>By maker: 2,142 by Gemini, 1,543 by EffectCraft / After Effects generators, 167 by Codex, and 79 maker not recorded.</p>
+        <p>By quality standard: 104 meet the highest 7 Dec Hybrid standard (H1–H5), 1,156 meet the current pick-page standard (made before the 6 Dec review), 2,650 are earlier rounds, and 21 have standard not recorded.</p>
+        <p>Your verdicts on catalogued takes: 80 picked (60 current picks, 20 open-choice sides), 58 praised, 16 maybe, 4 stopped/rejected, 19 earlier picks replaced by your later picks. In the game: 77 catalogued takes live now, 13 landing tonight.</p>
+      </section>
+
+      <ul class="fx-legend" aria-label="Status legend">
+          <li class="fx-legend-item"><span class="fx-dot fx-dot-in_game" aria-hidden="true"></span><strong>In the game</strong> &mdash; your pick or approved style plays right now</li>
+          <li class="fx-legend-item"><span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span><strong>On its way</strong> &mdash; lands tonight or coming in looks batch 2</li>
+          <li class="fx-legend-item"><span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span><strong>Rebuilding pictures</strong> &mdash; your pick, pictures being rebuilt (looks batch 3)</li>
+          <li class="fx-legend-item"><span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span><strong>Waiting on you</strong> &mdash; two picks to choose between, being refined, or ready looks</li>
+          <li class="fx-legend-item"><span class="fx-dot fx-dot-stopped" aria-hidden="true"></span><strong>Stopped</strong> &mdash; you stopped or rejected this one</li>
+          <li class="fx-legend-item"><span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span><strong>No new looks yet</strong> &mdash; still original or shared pictures, no new looks made</li>
+      </ul>
+
+      <nav class="jump-nav" aria-label="Sections">
+        <a class="jump-link is-owner" href="#waiting-on-you">Waiting on you <span class="jump-count">19</span></a>
+        <a class="jump-link" href="#your-rules">Your rules <span class="jump-count">17</span></a>
+        <a class="jump-link" href="#ships">15 Ships</a>
+        <a class="jump-link" href="#sec-stations">Stations &amp; Outposts</a>
+        <a class="jump-link" href="#sec-turrets">Turrets &amp; Defences</a>
+        <a class="jump-link" href="#sec-ai-ships">Capital &amp; AI Ships</a>
+        <a class="jump-link" href="#sec-shared">Shared Effects &amp; Kits</a>
+      </nav>
+
+      <section class="filter-bar" id="fx-filter-bar" aria-label="Filter effects">
+        <div class="area-filters" role="group" aria-label="Filter by status">
+          <button type="button" class="area-btn is-active" data-filter="all">All</button>
+          <button type="button" class="area-btn" data-filter="waiting_owner">Waiting on you</button>
+          <button type="button" class="area-btn" data-filter="on_its_way">On its way</button>
+          <button type="button" class="area-btn" data-filter="rebuilding">Rebuilding</button>
+          <button type="button" class="area-btn" data-filter="stopped">Stopped</button>
+          <button type="button" class="area-btn" data-filter="in_game">In the game</button>
+          <button type="button" class="area-btn" data-filter="no_looks">No new looks</button>
+        </div>
+        <div class="search-row">
+          <label class="search-label" for="fx-search">Find</label>
+          <input type="search" id="fx-search" class="search-input" placeholder="Ship, weapon, engine, ring…" autocomplete="off" spellcheck="false">
+          <button type="button" id="fx-clear" class="clear-filters" hidden>Clear</button>
+        </div>
+        <p class="filter-status" id="fx-filter-status" hidden></p>
+      </section>
+    </header>
+
+    <main>
+      <section class="timeline-section fx-rules-section" id="your-rules">
+        <h2 class="section-heading">
+          <span class="section-heading-title">How every effects page must work (your rules)</span>
+          <span class="section-count">17</span>
+        </h2>
+        <p class="fx-rules-intro">Every effects page is checked against these rules before you see it. Quoted in your own words with the day you said them.</p>
+        <ol class="fx-rules-list">
+          <li><span class="fx-rule-head">Efficiency first — pre-drawn pictures and strips over heavy shaders</span><span class="fx-rule-date">(13 &amp; 15 Oct 2026)</span><span class="fx-rule-quote">&quot;we don't need to do it EXACTLY like the original but if we can get the same effect with higher effieincy that be great&quot; (13 Oct 2026) · &quot;the strip is indeed, cheaper. even though its tiny, you have to think about everything else in the game. it's going to add up if we use babylon to shade everything... if strips already look good at 4k, then, there is no real gain using babylon shading vs pictures.&quot; (15 Oct 2026)</span></li>
+          <li><span class="fx-rule-head">Include earlier live rounds on the same page; keep rejected rounds off</span><span class="fx-rule-date">(23 Oct 2026)</span><span class="fx-rule-quote">&quot;WHEN YOU MAKE ROUND 4, YOU INCLUDE ROUND 3 ON THE SAME PAGE. THINK MAN THINK, YOU EXPECT ME TO GO BACK AND FORTH?&quot; · &quot;NO REJECTED SOUNDS FROM 1 AND 2. WE TAKE THE POSSIBLE CANDIDATES AND PUT THEM NEAR ROUND 4&quot;</span></li>
+          <li><span class="fx-rule-head">Overview ledgers stay read-only unless picking is asked for</span><span class="fx-rule-date">(29 Oct 2026)</span><span class="fx-rule-quote">&quot;i just wanted the overview in the ledger im not filling anything out.&quot;</span></li>
+          <li><span class="fx-rule-head">Show the original beside candidates to compare against</span><span class="fx-rule-date">(24 Nov 2026)</span><span class="fx-rule-quote">&quot;Make sure there is an original that i can look at to compare it to.&quot;</span></li>
+          <li><span class="fx-rule-head">Check what already exists before generating new looks</span><span class="fx-rule-date">(1 Dec 2026)</span><span class="fx-rule-quote">&quot;Im confused. What are we doing. I thought we had trails already made.&quot; · &quot;We had effects already made so i was confused why we redoing work. Whats wrong with the old effects.&quot;</span></li>
+          <li><span class="fx-rule-head">Every ledger page must explain itself clearly</span><span class="fx-rule-date">(1 Dec 2026)</span><span class="fx-rule-quote">&quot;can you please be clear with the entire ledger im tired of constantly asking. make the artifact more interactive. when i hover over something it clear explains what is better what is not. all of it.&quot; · &quot;you need to be SUPER ULTRA fucking clear&quot;</span></li>
+          <li><span class="fx-rule-head">One effects ledger that never gets lost, with films and standards shown</span><span class="fx-rule-date">(6 Dec 2026)</span><span class="fx-rule-quote">&quot;I remember there being another ledger that was also neat and organized. Im getting frustrated of seeing lost effect ledgers. It gets extremely tiring and i cant tell which is which and which is made with the latest standards. That ledger, none of it is filmed.&quot; · &quot;There needs to be an ultimate effects ledger that never gets lost or randomly forgotten.&quot; · &quot;you need to figure our a way or system so these fucking effects ans ledgers dont get lost&quot;</span></li>
+          <li><span class="fx-rule-head">Split by family so the browser stays fast, with pick buttons right on each look</span><span class="fx-rule-date">(6 Dec 2026)</span><span class="fx-rule-quote">&quot;We might need to make multiple ledgers. You put that in 1 artifact with video playback its going to overwhelm the web browser. Also, the selection needs to be near the row or video not away from it so i dont have to scroll up and down. Please be considerate. Im a human reviewing this.&quot;</span></li>
+          <li><span class="fx-rule-head">Show what is already in the live game and separate challengers</span><span class="fx-rule-date">(6 Dec 2026)</span><span class="fx-rule-quote">&quot;I do need to know which effects or merged with the live/main game as well ... there may have been a new effect made even though there was another effect that was already merged. It gets fucking annoying. The new effecf might be better too, so then i get overwelmed. This shit needs to be fixed, permenantly organized just like the timeline.&quot;</span></li>
+          <li><span class="fx-rule-head">Never rank or recommend picks; never guess missing standards</span><span class="fx-rule-date">(6–8 Dec 2026)</span><span class="fx-rule-quote">As noted on 6–8 Dec 2026 (ledger rules): no picks or recommendations are made for you — picks are yours. Every take states its round, date and whether it meets the current standard; where the record does not say, it shows &quot;not recorded&quot; (never guessed).</span></li>
+          <li><span class="fx-rule-head">Easy to navigate for a human on a phone — plain order, no counting or hunting</span><span class="fx-rule-date">(8 Dec 2026)</span><span class="fx-rule-quote">&quot;What the fuck is wrong with u. Ur not being considerate at all. NO fucking consideration no mindfulness at all. Dude im fucking human u gotta make this shit easy to navigate and understand.&quot; · &quot;They are not on fucking order dude. Why it statts with 11 then go back to fucking 1&quot; · &quot;Which one has more than 10 takes? Dont make me count or have to scroll.&quot;</span></li>
+          <li><span class="fx-rule-head">Never re-offer something already picked</span><span class="fx-rule-date">(8 Dec 2026)</span><span class="fx-rule-quote">&quot;???? I thougut i picked my boost sounds&quot; · &quot;Just go with my original picks dont over think it&quot;</span></li>
+          <li><span class="fx-rule-head">Sort takes newest first by date and time made</span><span class="fx-rule-date">(8 Dec 2026)</span><span class="fx-rule-quote">&quot;Can they be sorted by time and date made? The newest ones are probably made with better standards.&quot;</span></li>
+          <li><span class="fx-rule-head">Readable by a human, no AI slop, permanently organized on GitHub Pages</span><span class="fx-rule-date">(9 Dec 2026)</span><span class="fx-rule-quote">&quot;Im just fucking pissed off about the effects. No organization i dont know where anything is at.&quot; · &quot;Im a human needing to look at shit. No fucking ai slope.&quot; · &quot;MAKE ... A GITHUB PAGE THAT TRACKS WHERE THE VISUAL EFFECTS ARE&quot; · &quot;IF YOU JUST STAY ORGANIZED THIS WOULD NEVER HAPPEN&quot;</span></li>
+          <li><span class="fx-rule-head">Show the date AND time made visibly on every look</span><span class="fx-rule-date">(9 Dec 2026)</span><span class="fx-rule-quote">&quot;there is also the fucking date and time made&quot;</span></li>
+          <li><span class="fx-rule-head">Account for every look — when made, maker, standard, verdict, game tech &amp; cost</span><span class="fx-rule-date">(9 Dec 2026)</span><span class="fx-rule-quote">&quot;you WILL find and account for the effects, when the effects are made, which are made by gemini or not, which is made with the highest quality standards, which one i previously chose, which has an efficient tech stack suitable for the game, etc&quot;</span></li>
+          <li><span class="fx-rule-head">Intuitive playback so looks are easy to compare side by side</span><span class="fx-rule-date">(9 Dec 2026)</span><span class="fx-rule-quote">As noted on 9 Dec 2026: every pick page must have intuitive playback so looks are easy to compare side by side without hunting or fighting controls. (This public GitHub tracker is text only; video playback lives on the private effects hub pick pages.)</span></li>
+        </ol>
+      </section>
+
+      <section class="timeline-section section-owner" id="waiting-on-you">
+        <h2 class="section-heading">
+          <span class="section-heading-title"><span class="section-dot" aria-hidden="true"></span>Waiting on you</span>
+          <span class="section-count">19</span>
+        </h2>
+
+        <h3 class="fx-wait-sub">Your 10 either-or choices (two picks from separate sessions — choose which one goes in)</h3>
+        <ul class="card-list">
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">1. Juggernaut Energy Cannon shot</div>
+            <p class="fx-wait-status">you picked two looks: choose one</p>
+            <ul class="fx-options">
+              <li><strong>Option A:</strong> shard / blade <span class="fx-take">juggernaut-energy-cannon-s2-11</span></li>
+              <li><strong>Option B:</strong> arc-cage plasma orb <span class="fx-take">lab-jug-3</span> <span class="fx-quote">&ldquo;Needs to be brighter and more punchy&rdquo;</span></li>
+            </ul>
+            <p class="fx-card-sub"><strong>In the game now:</strong> your approved Silk &amp; Embers style</p>
+            <p class="fx-card-sub">3 newer brighter takes are also on the page.</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, weapon shots page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">2. Stinger Graviton Charge shot</div>
+            <p class="fx-wait-status">you picked two looks: choose one</p>
+            <ul class="fx-options">
+              <li><strong>Option A:</strong> tracer streak <span class="fx-take">stinger-graviton-charge-s2-42</span></li>
+              <li><strong>Option B:</strong> torsion gravity well <span class="fx-take">lab-grav-2</span> (lands tonight)</li>
+            </ul>
+            <p class="fx-card-sub"><strong>In the game now:</strong> your approved Silk &amp; Embers style &middot; torsion gravity well lands tonight</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, weapon shots page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">3. Marksman engines</div>
+            <p class="fx-wait-status">you picked two looks: choose one</p>
+            <ul class="fx-options">
+              <li><strong>Option A:</strong> stream inside veil <span class="fx-take">combo-marksman-1</span></li>
+              <li><strong>Option B:</strong> bowed flames <span class="fx-take">marksman-m1-40</span></li>
+            </ul>
+            <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 1 page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">4. Bulldog engines</div>
+            <p class="fx-wait-status">you picked two looks: choose one</p>
+            <ul class="fx-options">
+              <li><strong>Option A:</strong> ex-07 whip lash <span class="fx-take">ex-07</span> (in the game now) <span class="fx-quote">&ldquo;This for bulldog&rdquo;</span></li>
+              <li><strong>Option B:</strong> swallow tail <span class="fx-take">bulldog-m1-47</span></li>
+            </ul>
+            <p class="fx-card-sub"><strong>In the game now:</strong> your pick (ex-07 whip lash)</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 1 page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">5. Razor engines</div>
+            <p class="fx-wait-status">you picked two looks: choose one</p>
+            <ul class="fx-options">
+              <li><strong>Option A:</strong> liquid / ink <span class="fx-take">razor-s1-52</span></li>
+              <li><strong>Option B:</strong> jellyfish tentacles <span class="fx-take">razor-m1-09</span> <span class="fx-quote">&ldquo;razor doesn't look that great.&rdquo;</span></li>
+            </ul>
+            <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
+            <p class="fx-card-sub">You also asked to redo both Razor and Stalker trails (&quot;Yes, redo both&quot;).</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 1 page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">6. Stalker engines</div>
+            <p class="fx-wait-status">you picked two looks: choose one</p>
+            <ul class="fx-options">
+              <li><strong>Option A:</strong> multi-strand weave / fan <span class="fx-take">stalker-s1-35</span></li>
+              <li><strong>Option B:</strong> jellyfish tentacles <span class="fx-take">stalker-m1-75</span></li>
+            </ul>
+            <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
+            <p class="fx-card-sub">You also asked to redo both Razor and Stalker trails (&quot;Yes, redo both&quot;).</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 1 page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">7. Leviathan engines</div>
+            <p class="fx-wait-status">you picked two looks: choose one</p>
+            <ul class="fx-options">
+              <li><strong>Option A:</strong> jellyfish tentacles <span class="fx-take">leviathan-m1-33</span></li>
+              <li><strong>Option B:</strong> arc-spine wake <span class="fx-take">lab-lev-3</span> (lands tonight)</li>
+            </ul>
+            <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures &middot; arc-spine wake lands tonight</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 1 page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">8. Seeker engines</div>
+            <p class="fx-wait-status">you picked two looks: choose one</p>
+            <ul class="fx-options">
+              <li><strong>Option A:</strong> designed ribbon / stripes <span class="fx-take">seeker-s1-36</span></li>
+              <li><strong>Option B:</strong> plasma hooks <span class="fx-take">seeker-m1-29</span></li>
+            </ul>
+            <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 2 page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">9. Trader engines</div>
+            <p class="fx-wait-status">you picked two looks: choose one</p>
+            <ul class="fx-options">
+              <li><strong>Option A:</strong> particle-led <span class="fx-take">trader-s1-63</span></li>
+              <li><strong>Option B:</strong> kinked ribbon <span class="fx-take">trader-m1-18</span></li>
+            </ul>
+            <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 2 page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">10. Consul engines</div>
+            <p class="fx-wait-status">you picked two looks: choose one</p>
+            <ul class="fx-options">
+              <li><strong>Option A:</strong> liquid / ink <span class="fx-take">consul-s1-02</span></li>
+              <li><strong>Option B:</strong> kinked ribbon <span class="fx-take">consul-m1-48</span></li>
+            </ul>
+            <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, engine trails part 2 page</p>
+          </li>
+        </ul>
+
+        <h3 class="fx-wait-sub">Being refined or needing your call (4)</h3>
+        <ul class="card-list">
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">Vindicator Missile Turrets explosion <span class="fx-look-inline">&mdash; implode and burst</span> <span class="fx-take">vindicator-missile-explosion-s3-38</span></div>
+            <p class="fx-wait-status">being refined the way you asked <span class="fx-quote">&ldquo;polish it some more.&rdquo;</span></p>
+            <p class="fx-card-sub"><strong>In the game now:</strong> your approved Explosions Kit</p>
+            <p class="fx-card-where"><strong>Where to act:</strong> not on a pick page yet</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">Consul Bolt Launcher shot <span class="fx-look-inline">&mdash; twin / helix bolt</span> <span class="fx-take">consul-bolt-launcher-s2-14</span></div>
+            <p class="fx-wait-status">being refined the way you asked <span class="fx-quote">&ldquo;make it smaller and skinnier though,&rdquo;</span></p>
+            <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
+            <p class="fx-card-where"><strong>Where to act:</strong> the effects hub, weapon shots page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">Stalker Quill Blaster quills <span class="fx-look-inline">&mdash; liquid glob / drip</span> <span class="fx-take">stalker-quill-blaster-s2-65</span></div>
+            <p class="fx-wait-status">being refined the way you asked <span class="fx-quote">&ldquo;you didn't leave me many options here....&rdquo;</span></p>
+            <p class="fx-card-sub"><strong>In the game now:</strong> your approved Silk &amp; Embers style</p>
+            <p class="fx-card-where"><strong>Where to act:</strong> the effects hub, weapon shots page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">Any-ship engine look <span class="fx-look-inline">&mdash; en-04 arc wake</span> <span class="fx-take">en-04</span></div>
+            <p class="fx-wait-status">waiting on your call — every ship already has its own engine pick or choice</p>
+            <p class="fx-card-sub"><strong>In the game now:</strong> shared engine pictures</p>
+            <p class="fx-card-where"><strong>Where to act:</strong> the effects hub, any-ship engines and other trails page</p>
+          </li>
+        </ul>
+
+        <h3 class="fx-wait-sub">Ready looks on a pick page, no pick yet (5)</h3>
+        <ul class="card-list">
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">Consul — Plasma Cannon trail</div>
+            <p class="fx-wait-status">8 looks ready, no pick yet</p>
+            <p class="fx-card-sub"><strong>In the game now:</strong> shared pictures</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, any-ship engines and other trails page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">Bulldog — Time Bomb blast</div>
+            <p class="fx-wait-status">52 looks ready, no pick yet</p>
+            <p class="fx-card-sub"><strong>In the game now:</strong> your approved Explosions Kit</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, weapon shots page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">Razor Energy Saw &amp; Seeker Hunter Mine — inner blade</div>
+            <p class="fx-wait-status">50 looks ready, no pick yet</p>
+            <p class="fx-card-sub"><strong>In the game now:</strong> the original</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, weapon shots page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">Seeker — Hunter Mine blast</div>
+            <p class="fx-wait-status">6 looks ready, no pick yet</p>
+            <p class="fx-card-sub"><strong>In the game now:</strong> your approved Explosions Kit</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, weapon shots page</p>
+          </li>
+          <li class="item-card fx-wait-card">
+            <div class="fx-wait-title">Consul — Plasma Cannon shot</div>
+            <p class="fx-wait-status">4 looks ready, no pick yet</p>
+            <p class="fx-card-sub"><strong>In the game now:</strong> your approved Silk &amp; Embers style</p>
+            <p class="fx-card-where"><strong>Where to pick:</strong> the effects hub, weapon shots page</p>
+          </li>
+        </ul>
+
+        <details class="fx-offpage-details">
+          <summary>Also ready on disk, not on a pick page yet (10 original effects)</summary>
+          <ul class="fx-offpage-list">
+            <li><strong>Stalker — EMP Field charge</strong> &mdash; 4 looks ready, no pick yet (in the game now: the original)</li>
+            <li><strong>Warden — Defense Probe shield bubble</strong> &mdash; 30 looks ready, no pick yet (in the game now: the original)</li>
+            <li><strong>Bulldog — Time Bomb range ring</strong> &mdash; 4 looks ready, no pick yet (in the game now: the original)</li>
+            <li><strong>Home Base — 16-segment outer barrier</strong> &mdash; 30 looks ready, no pick yet (in the game now: the original)</li>
+            <li><strong>Sector Gates — barrier walls</strong> &mdash; 30 looks ready, no pick yet (in the game now: the original)</li>
+            <li><strong>Research Station — barrier dome &amp; core glow</strong> &mdash; 30 looks ready, no pick yet (in the game now: the original)</li>
+            <li><strong>Medium EMP Turret — discharge cone</strong> &mdash; 14 looks ready, no pick yet (in the game now: the original)</li>
+            <li><strong>Cloak-break flash &amp; pre-fire popflare</strong> &mdash; 14 looks ready, no pick yet (in the game now: the original)</li>
+            <li><strong>Structure Defence Respawn Lamps</strong> &mdash; 12 looks ready, no pick yet (in the game now: the original)</li>
+            <li><strong>Deployable status glows (bomb, mines, probes)</strong> &mdash; 14 looks ready, no pick yet (in the game now: the original)</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="timeline-section" id="ships">
+        <h2 class="section-heading">
+          <span class="section-heading-title">By Ship (Game Order)</span>
+          <span class="section-count">15</span>
+        </h2>
+        <nav class="jump-nav fx-ship-jumps" aria-label="Jump to ship">
+        <a class="jump-link fx-ship-jump" href="#ship-marksman">Marksman</a>
+        <a class="jump-link fx-ship-jump" href="#ship-bulldog">Bulldog</a>
+        <a class="jump-link fx-ship-jump" href="#ship-vindicator">Vindicator</a>
+        <a class="jump-link fx-ship-jump" href="#ship-razor">Razor</a>
+        <a class="jump-link fx-ship-jump" href="#ship-stalker">Stalker</a>
+        <a class="jump-link fx-ship-jump" href="#ship-leviathan">Leviathan</a>
+        <a class="jump-link fx-ship-jump" href="#ship-herald">Herald</a>
+        <a class="jump-link fx-ship-jump" href="#ship-warden">Warden</a>
+        <a class="jump-link fx-ship-jump" href="#ship-justicar">Justicar</a>
+        <a class="jump-link fx-ship-jump" href="#ship-stinger">Stinger</a>
+        <a class="jump-link fx-ship-jump" href="#ship-engineer">Engineer</a>
+        <a class="jump-link fx-ship-jump" href="#ship-juggernaut">Juggernaut</a>
+        <a class="jump-link fx-ship-jump" href="#ship-seeker">Seeker</a>
+        <a class="jump-link fx-ship-jump" href="#ship-trader">Trader</a>
+        <a class="jump-link fx-ship-jump" href="#ship-consul">Consul</a>
+        </nav>
+        <div style="margin-top: 0.9rem;">
+      <article class="fx-group" id="ship-marksman" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">1. Marksman <span class="fx-class-chip">Scout</span></span>
+          <a class="fx-page-link" href="ships/marksman.html">All 101 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="machine guns — bullets shared pictures your pick (needle), on its way (looks batch 2) marksman-machine-guns-s2-40">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/marksman.html#machine-guns-bullets">Machine Guns — bullets</a> <span class="fx-take">marksman-machine-guns-s2-40</span> <a class="fx-looks-pill" href="ships/marksman.html#machine-guns-bullets">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (needle), on its way (looks batch 2)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="machine guns — hit your approved explosions kit you stopped this one bro, they all fucking suck you need to make it better. marksman-mg-hit-s3-10">
+            <span class="fx-dot fx-dot-stopped" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/marksman.html#machine-guns-hit">Machine Guns — hit</a> <span class="fx-take">marksman-mg-hit-s3-10</span> <a class="fx-looks-pill" href="ships/marksman.html#machine-guns-hit">34 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you stopped this one</span> <span class="fx-quote">&ldquo;bro, they all fucking suck you need to make it better.&rdquo;</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="missile launcher — missile your approved silk &amp; embers style your pick (ion vector), lands tonight rb-marksman-2">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/marksman.html#missile-launcher-missile">Missile Launcher — missile</a> <span class="fx-take">rb-marksman-2</span> <a class="fx-looks-pill" href="ships/marksman.html#missile-launcher-missile">7 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (ion vector), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="missile launcher — explosion your approved explosions kit 14 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/marksman.html#missile-launcher-explosion">Missile Launcher — explosion</a>  <a class="fx-looks-pill" href="ships/marksman.html#missile-launcher-explosion">14 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">14 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="quantum shield the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/marksman.html#quantum-shield">Quantum Shield</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="targeting beacon your approved silk &amp; embers style 4 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/marksman.html#targeting-beacon">Targeting Beacon</a>  <a class="fx-looks-pill" href="ships/marksman.html#targeting-beacon">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">4 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;stream inside veil&quot; or &quot;bowed flames&quot; the effects hub, engine trails part 1 page combo-marksman-1 marksman-m1-40">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/marksman.html#engines">Engines</a> <span class="fx-take">combo-marksman-1, marksman-m1-40</span> <a class="fx-looks-pill" href="ships/marksman.html#engines">23 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;stream inside veil&quot; or &quot;bowed flames&quot;</span> <span class="fx-where">(the effects hub, engine trails part 1 page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 15 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/marksman.html#death-explosion">Death explosion</a>  <a class="fx-looks-pill" href="ships/marksman.html#death-explosion">15 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">15 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-bulldog" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">2. Bulldog <span class="fx-class-chip">Raider</span></span>
+          <a class="fx-page-link" href="ships/bulldog.html">All 251 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="blast cannon — shot shared pictures your pick (shard / blade), on its way (looks batch 2) bulldog-blast-cannon-s2-66">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#blast-cannon-shot">Blast Cannon — shot</a> <span class="fx-take">bulldog-blast-cannon-s2-66</span> <a class="fx-looks-pill" href="ships/bulldog.html#blast-cannon-shot">3 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (shard / blade), on its way (looks batch 2)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="blast cannon — muzzle flash shared pictures your pick (swelling glow), on its way (looks batch 2) bulldog-muzzle-s3-21">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#blast-cannon-muzzle-flash">Blast Cannon — muzzle flash</a> <span class="fx-take">bulldog-muzzle-s3-21</span> <a class="fx-looks-pill" href="ships/bulldog.html#blast-cannon-muzzle-flash">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (swelling glow), on its way (looks batch 2)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="blast cannon — hit your approved explosions kit">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#blast-cannon-hit">Blast Cannon — hit</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="sniper cannon — beam your pick (bm-05 · sparkle trail) bm-05">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#sniper-cannon-beam">Sniper Cannon — beam</a> <span class="fx-take">bm-05</span> <a class="fx-looks-pill" href="ships/bulldog.html#sniper-cannon-beam">32 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (bm-05 · sparkle trail)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="sniper cannon — charge the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#sniper-cannon-charge">Sniper Cannon — charge</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="suppression probe — field your approved silk &amp; embers style 7 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#suppression-probe-field">Suppression Probe — field</a>  <a class="fx-looks-pill" href="ships/bulldog.html#suppression-probe-field">7 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">7 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="time bomb — fuse, warning &amp; blast rings the original your pick (#06 stardust — starlight warning ring (full strength)), lands tonight 06-stardust-starlight-ring-full">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#time-bomb-fuse-warning-blast-rings">Time Bomb — fuse, warning &amp; blast rings</a> <span class="fx-take">06-stardust-starlight-ring-full</span> <a class="fx-looks-pill" href="ships/bulldog.html#time-bomb-fuse-warning-blast-rings">86 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#06 Stardust — starlight warning ring (Full strength)), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="time bomb — blast your approved explosions kit 56 looks ready, no pick yet the effects hub, weapon shots page">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#time-bomb-blast">Time Bomb — blast</a>  <a class="fx-looks-pill" href="ships/bulldog.html#time-bomb-blast">56 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">56 looks ready, no pick yet</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="time bomb — range ring the original 4 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#time-bomb-range-ring">Time Bomb — range ring</a>  <a class="fx-looks-pill" href="ships/bulldog.html#time-bomb-range-ring">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">4 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines your pick (ex-07 whip lash) you picked two looks: choose one — &quot;ex-07 whip lash&quot; or &quot;swallow tail&quot; the effects hub, engine trails part 1 page ex-07 bulldog-m1-47">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#engines">Engines</a> <span class="fx-take">ex-07, bulldog-m1-47</span> <a class="fx-looks-pill" href="ships/bulldog.html#engines">9 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (ex-07 whip lash)</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;ex-07 whip lash&quot; or &quot;swallow tail&quot;</span> <span class="fx-where">(the effects hub, engine trails part 1 page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 50 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/bulldog.html#death-explosion">Death explosion</a>  <a class="fx-looks-pill" href="ships/bulldog.html#death-explosion">50 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">50 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-vindicator" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">3. Vindicator <span class="fx-class-chip">Frigate</span></span>
+          <a class="fx-page-link" href="ships/vindicator.html">All 138 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="beam cannon — beam your pick (rm-08 · spiral ribbon) rm-08">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/vindicator.html#beam-cannon-beam">Beam Cannon — beam</a> <span class="fx-take">rm-08</span> <a class="fx-looks-pill" href="ships/vindicator.html#beam-cannon-beam">111 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (rm-08 · spiral ribbon)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="beam cannon — charge the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/vindicator.html#beam-cannon-charge">Beam Cannon — charge</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="heavy machine gun — bullets shared pictures your pick (comet (hot head, shedding tail)), on its way (looks batch 2) vindicator-heavy-machine-gun-s2-45">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/vindicator.html#heavy-machine-gun-bullets">Heavy Machine Gun — bullets</a> <span class="fx-take">vindicator-heavy-machine-gun-s2-45</span> <a class="fx-looks-pill" href="ships/vindicator.html#heavy-machine-gun-bullets">3 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (comet (hot head, shedding tail)), on its way (looks batch 2)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="heavy machine gun — hit your approved explosions kit">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/vindicator.html#heavy-machine-gun-hit">Heavy Machine Gun — hit</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="missile turrets — missile your approved silk &amp; embers style your pick (energy orb with crackle), on its way (looks batch 2) vindicator-missile-turrets-s2-11">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/vindicator.html#missile-turrets-missile">Missile Turrets — missile</a> <span class="fx-take">vindicator-missile-turrets-s2-11</span> <a class="fx-looks-pill" href="ships/vindicator.html#missile-turrets-missile">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (energy orb with crackle), on its way (looks batch 2)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="missile turrets — explosion your approved explosions kit being refined the way you asked polish it some more. vindicator-missile-explosion-s3-38">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/vindicator.html#missile-turrets-explosion">Missile Turrets — explosion</a> <span class="fx-take">vindicator-missile-explosion-s3-38</span> <a class="fx-looks-pill" href="ships/vindicator.html#missile-turrets-explosion">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">being refined the way you asked</span> <span class="fx-quote">&ldquo;polish it some more.&rdquo;</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="quantum shield the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/vindicator.html#quantum-shield">Quantum Shield</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="engines your pick (ex-03 liquid fire) ex-03">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/vindicator.html#engines">Engines</a> <span class="fx-take">ex-03</span> <a class="fx-looks-pill" href="ships/vindicator.html#engines">5 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (ex-03 liquid fire)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="death explosion your approved explosions kit your pick (hull cracks open), its pictures are being rebuilt (looks batch 3) vindicator-destruction-s4-15">
+            <span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/vindicator.html#death-explosion">Death explosion</a> <span class="fx-take">vindicator-destruction-s4-15</span> <a class="fx-looks-pill" href="ships/vindicator.html#death-explosion">11 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (hull cracks open), its pictures are being rebuilt (looks batch 3)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-razor" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">4. Razor <span class="fx-class-chip">Scout</span></span>
+          <a class="fx-page-link" href="ships/razor.html">All 143 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="blade launcher — missile your approved silk &amp; embers style your pick (eel ripple), on its way (looks batch 2) razor-blade-launcher-m1-34">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/razor.html#blade-launcher-missile">Blade Launcher — missile</a> <span class="fx-take">razor-blade-launcher-m1-34</span> <a class="fx-looks-pill" href="ships/razor.html#blade-launcher-missile">6 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (eel ripple), on its way (looks batch 2)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="blade launcher — explosion your approved explosions kit">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/razor.html#blade-launcher-explosion">Blade Launcher — explosion</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="energy saw — outer ring your pick (saw g2 (hollow s-blades, brighter tips, soft))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/razor.html#energy-saw-outer-ring">Energy Saw — outer ring</a>  <a class="fx-looks-pill" href="ships/razor.html#energy-saw-outer-ring">41 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Saw g2 (hollow S-blades, brighter tips, soft))</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="energy saw — inner blade the original 50 looks ready, no pick yet the effects hub, weapon shots page">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/razor.html#energy-saw-inner-blade">Energy Saw — inner blade</a>  <a class="fx-looks-pill" href="ships/razor.html#energy-saw-inner-blade">50 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">50 looks ready, no pick yet</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shift slicer — dash &amp; warp your approved silk &amp; embers style 8 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/razor.html#shift-slicer-dash-warp">Shift Slicer — dash &amp; warp</a>  <a class="fx-looks-pill" href="ships/razor.html#shift-slicer-dash-warp">8 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">8 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="spy probe — field the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/razor.html#spy-probe-field">Spy Probe — field</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;jellyfish tentacles&quot; the effects hub, engine trails part 1 page razor-s1-52 razor-m1-09">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/razor.html#engines">Engines</a> <span class="fx-take">razor-s1-52, razor-m1-09</span> <a class="fx-looks-pill" href="ships/razor.html#engines">38 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;jellyfish tentacles&quot;</span> <span class="fx-where">(the effects hub, engine trails part 1 page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/razor.html#death-explosion">Death explosion</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> 
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-stalker" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">5. Stalker <span class="fx-class-chip">Raider</span></span>
+          <a class="fx-page-link" href="ships/stalker.html">All 159 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="quill blaster — quills your approved silk &amp; embers style being refined the way you asked you didn't leave me many options here.... the effects hub, weapon shots page stalker-quill-blaster-s2-65">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#quill-blaster-quills">Quill Blaster — quills</a> <span class="fx-take">stalker-quill-blaster-s2-65</span> <a class="fx-looks-pill" href="ships/stalker.html#quill-blaster-quills">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">being refined the way you asked</span> <span class="fx-quote">&ldquo;you didn't leave me many options here....&rdquo;</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="quill blaster — hit your approved silk &amp; embers style 19 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#quill-blaster-hit">Quill Blaster — hit</a>  <a class="fx-looks-pill" href="ships/stalker.html#quill-blaster-hit">19 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">19 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="seed cannon — seed pod your approved silk &amp; embers style your pick (shard / blade), its pictures are being rebuilt (looks batch 3) stalker-seed-cannon-s2-81">
+            <span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#seed-cannon-seed-pod">Seed Cannon — seed pod</a> <span class="fx-take">stalker-seed-cannon-s2-81</span> <a class="fx-looks-pill" href="ships/stalker.html#seed-cannon-seed-pod">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (shard / blade), its pictures are being rebuilt (looks batch 3)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="seed cannon — field your pick (#21 seed cannon field t1) #21 t1">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#seed-cannon-field">Seed Cannon — field</a> <span class="fx-take">#21 t1</span> <a class="fx-looks-pill" href="ships/stalker.html#seed-cannon-field">41 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (#21 Seed Cannon field t1)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="seed cannon — flash your approved explosions kit 10 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#seed-cannon-flash">Seed Cannon — flash</a>  <a class="fx-looks-pill" href="ships/stalker.html#seed-cannon-flash">10 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">10 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="seed cannon — charge your approved silk &amp; embers style 7 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#seed-cannon-charge">Seed Cannon — charge</a>  <a class="fx-looks-pill" href="ships/stalker.html#seed-cannon-charge">7 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">7 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="emp field — pulse &amp; field your approved silk &amp; embers style 14 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#emp-field-pulse-field">EMP Field — pulse &amp; field</a>  <a class="fx-looks-pill" href="ships/stalker.html#emp-field-pulse-field">14 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">14 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="emp field — charge the original 4 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#emp-field-charge">EMP Field — charge</a>  <a class="fx-looks-pill" href="ships/stalker.html#emp-field-charge">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">4 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="cloaking membrane your approved silk &amp; embers style 9 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#cloaking-membrane">Cloaking Membrane</a>  <a class="fx-looks-pill" href="ships/stalker.html#cloaking-membrane">9 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">9 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;multi-strand weave / fan&quot; or &quot;jellyfish tentacles&quot; the effects hub, engine trails part 1 page stalker-s1-35 stalker-m1-75">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#engines">Engines</a> <span class="fx-take">stalker-s1-35, stalker-m1-75</span> <a class="fx-looks-pill" href="ships/stalker.html#engines">29 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;multi-strand weave / fan&quot; or &quot;jellyfish tentacles&quot;</span> <span class="fx-where">(the effects hub, engine trails part 1 page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 18 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stalker.html#death-explosion">Death explosion</a>  <a class="fx-looks-pill" href="ships/stalker.html#death-explosion">18 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">18 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-leviathan" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">6. Leviathan <span class="fx-class-chip">Frigate</span></span>
+          <a class="fx-page-link" href="ships/leviathan.html">All 76 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="rail cannon — beam your pick (rr-04 · arc crackle) rr-04">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/leviathan.html#rail-cannon-beam">Rail Cannon — beam</a> <span class="fx-take">rr-04</span> <a class="fx-looks-pill" href="ships/leviathan.html#rail-cannon-beam">33 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (rr-04 · arc crackle)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="rail cannon — charge the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/leviathan.html#rail-cannon-charge">Rail Cannon — charge</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="swarm launcher — pods your approved silk &amp; embers style your pick (ember swarm), lands tonight rb-swarm-3">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/leviathan.html#swarm-launcher-pods">Swarm Launcher — pods</a> <span class="fx-take">rb-swarm-3</span> <a class="fx-looks-pill" href="ships/leviathan.html#swarm-launcher-pods">6 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (ember swarm), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="swarm launcher — explosion your approved explosions kit">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/leviathan.html#swarm-launcher-explosion">Swarm Launcher — explosion</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="cloaking field the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/leviathan.html#cloaking-field">Cloaking Field</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shift maneuver — slow field &amp; dash your approved shield filaments">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/leviathan.html#shift-maneuver-slow-field-dash">Shift Maneuver — slow field &amp; dash</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved shield filaments</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;jellyfish tentacles&quot; or &quot;arc-spine wake&quot; (arc-spine wake lands tonight) the effects hub, engine trails part 1 page leviathan-m1-33 lab-lev-3">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/leviathan.html#engines">Engines</a> <span class="fx-take">leviathan-m1-33, lab-lev-3</span> <a class="fx-looks-pill" href="ships/leviathan.html#engines">23 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;jellyfish tentacles&quot; or &quot;arc-spine wake&quot; (arc-spine wake lands tonight)</span> <span class="fx-where">(the effects hub, engine trails part 1 page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 14 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/leviathan.html#death-explosion">Death explosion</a>  <a class="fx-looks-pill" href="ships/leviathan.html#death-explosion">14 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">14 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-herald" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">7. Herald <span class="fx-class-chip">Scout</span></span>
+          <a class="fx-page-link" href="ships/herald.html">All 249 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="emp spark — missile your approved silk &amp; embers style your pick (forked bolt), on its way (looks batch 2) herald-emp-spark-m1-46">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/herald.html#emp-spark-missile">EMP Spark — missile</a> <span class="fx-take">herald-emp-spark-m1-46</span> <a class="fx-looks-pill" href="ships/herald.html#emp-spark-missile">10 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (forked bolt), on its way (looks batch 2)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="emp spark — muzzle flash your approved silk &amp; embers style 17 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/herald.html#emp-spark-muzzle-flash">EMP Spark — muzzle flash</a>  <a class="fx-looks-pill" href="ships/herald.html#emp-spark-muzzle-flash">17 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">17 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="emp spark — explosion your approved silk &amp; embers style">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/herald.html#emp-spark-explosion">EMP Spark — explosion</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="shock cannon — cone strike the original you stopped this one double attack ... looked like it was attacking twice hc-06">
+            <span class="fx-dot fx-dot-stopped" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/herald.html#shock-cannon-cone-strike">Shock Cannon — cone strike</a> <span class="fx-take">hc-06</span> <a class="fx-looks-pill" href="ships/herald.html#shock-cannon-cone-strike">78 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you stopped this one</span> <span class="fx-quote">&ldquo;double attack ... looked like it was attacking twice&rdquo;</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="shock cannon — charge the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/herald.html#shock-cannon-charge">Shock Cannon — charge</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="absorption barrier your approved shield filaments">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/herald.html#absorption-barrier">Absorption Barrier</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved shield filaments</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="repair field — cone &amp; rings the original your pick (#05 stardust — radiant vitality stardust (rich strength)), lands tonight 05-stardust-vitality-rich">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/herald.html#repair-field-cone-rings">Repair Field — cone &amp; rings</a> <span class="fx-take">05-stardust-vitality-rich</span> <a class="fx-looks-pill" href="ships/herald.html#repair-field-cone-rings">120 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#05 Stardust — radiant vitality stardust (Rich strength)), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="engines shared pictures your pick (particle-led), its pictures are being rebuilt (looks batch 3) herald-s1-28">
+            <span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/herald.html#engines">Engines</a> <span class="fx-take">herald-s1-28</span> <a class="fx-looks-pill" href="ships/herald.html#engines">17 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (particle-led), its pictures are being rebuilt (looks batch 3)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 7 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/herald.html#death-explosion">Death explosion</a>  <a class="fx-looks-pill" href="ships/herald.html#death-explosion">7 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">7 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-warden" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">8. Warden <span class="fx-class-chip">Raider</span></span>
+          <a class="fx-page-link" href="ships/warden.html">All 180 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shock launcher — electric ball your pick (corona vortex) rb-warden-3">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/warden.html#shock-launcher-electric-ball">Shock Launcher — electric ball</a> <span class="fx-take">rb-warden-3</span> <a class="fx-looks-pill" href="ships/warden.html#shock-launcher-electric-ball">17 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (corona vortex)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shock launcher — zap your pick (warden-zap-final) warden-zap-final">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/warden.html#shock-launcher-zap">Shock Launcher — zap</a> <span class="fx-take">warden-zap-final</span> <a class="fx-looks-pill" href="ships/warden.html#shock-launcher-zap">64 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (warden-zap-final)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="plasma trail your pick (#33 plasma trail t1) #33 t1">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/warden.html#plasma-trail">Plasma Trail</a> <span class="fx-take">#33 t1</span> <a class="fx-looks-pill" href="ships/warden.html#plasma-trail">7 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (#33 Plasma Trail t1)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="sabotage pulse — cone your approved silk &amp; embers style 9 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/warden.html#sabotage-pulse-cone">Sabotage Pulse — cone</a>  <a class="fx-looks-pill" href="ships/warden.html#sabotage-pulse-cone">9 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">9 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="sabotage pulse — charge the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/warden.html#sabotage-pulse-charge">Sabotage Pulse — charge</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="defense probe — shield bubble the original 30 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/warden.html#defense-probe-shield-bubble">Defense Probe — shield bubble</a>  <a class="fx-looks-pill" href="ships/warden.html#defense-probe-shield-bubble">30 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">30 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="engines shared pictures your pick (fanned field), its pictures are being rebuilt (looks batch 3) warden-m1-29">
+            <span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/warden.html#engines">Engines</a> <span class="fx-take">warden-m1-29</span> <a class="fx-looks-pill" href="ships/warden.html#engines">23 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (fanned field), its pictures are being rebuilt (looks batch 3)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 30 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/warden.html#death-explosion">Death explosion</a>  <a class="fx-looks-pill" href="ships/warden.html#death-explosion">30 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">30 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-justicar" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">9. Justicar <span class="fx-class-chip">Frigate</span></span>
+          <a class="fx-page-link" href="ships/justicar.html">All 235 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="lightning cannon — beam your pick (rl-04 · curl wisps) rl-04">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/justicar.html#lightning-cannon-beam">Lightning Cannon — beam</a> <span class="fx-take">rl-04</span> <a class="fx-looks-pill" href="ships/justicar.html#lightning-cannon-beam">35 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (rl-04 · curl wisps)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="lightning cannon — charge the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/justicar.html#lightning-cannon-charge">Lightning Cannon — charge</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="chain lightning — beam your pick (rm-04 · arc crackle) rm-04">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/justicar.html#chain-lightning-beam">Chain Lightning — beam</a> <span class="fx-take">rm-04</span> <a class="fx-looks-pill" href="ships/justicar.html#chain-lightning-beam">51 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (rm-04 · arc crackle)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="chain lightning — charge the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/justicar.html#chain-lightning-charge">Chain Lightning — charge</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="barrier shields your approved shield filaments 6 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/justicar.html#barrier-shields">Barrier Shields</a>  <a class="fx-looks-pill" href="ships/justicar.html#barrier-shields">6 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved shield filaments</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">6 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="repair field — ring the original your pick (#05 stardust — radiant vitality stardust (rich strength)), lands tonight 05-stardust-vitality-rich">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/justicar.html#repair-field-ring">Repair Field — ring</a> <span class="fx-take">05-stardust-vitality-rich</span> <a class="fx-looks-pill" href="ships/justicar.html#repair-field-ring">120 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#05 Stardust — radiant vitality stardust (Rich strength)), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="engines shared pictures you stopped this one none of them is as good as original the effects hub, engine trails part 2 page justicar-m1-10">
+            <span class="fx-dot fx-dot-stopped" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/justicar.html#engines">Engines</a> <span class="fx-take">justicar-m1-10</span> <a class="fx-looks-pill" href="ships/justicar.html#engines">21 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you stopped this one</span> <span class="fx-quote">&ldquo;none of them is as good as original&rdquo;</span> <span class="fx-where">(the effects hub, engine trails part 2 page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 2 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/justicar.html#death-explosion">Death explosion</a>  <a class="fx-looks-pill" href="ships/justicar.html#death-explosion">2 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">2 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-stinger" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">10. Stinger <span class="fx-class-chip">Scout</span></span>
+          <a class="fx-page-link" href="ships/stinger.html">All 282 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="welding beam your pick (st-01 · arc crackle) st-01">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stinger.html#welding-beam">Welding Beam</a> <span class="fx-take">st-01</span> <a class="fx-looks-pill" href="ships/stinger.html#welding-beam">62 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (st-01 · arc crackle)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="graviton charge — shot your approved silk &amp; embers style you picked two looks: choose one — &quot;tracer streak&quot; or &quot;torsion gravity well&quot; (torsion gravity well lands tonight) the effects hub, weapon shots page stinger-graviton-charge-s2-42 lab-grav-2">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stinger.html#graviton-charge-shot">Graviton Charge — shot</a> <span class="fx-take">stinger-graviton-charge-s2-42, lab-grav-2</span> <a class="fx-looks-pill" href="ships/stinger.html#graviton-charge-shot">17 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;tracer streak&quot; or &quot;torsion gravity well&quot; (torsion gravity well lands tonight)</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="graviton charge — blast your approved explosions kit 9 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stinger.html#graviton-charge-blast">Graviton Charge — blast</a>  <a class="fx-looks-pill" href="ships/stinger.html#graviton-charge-blast">9 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">9 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="overdrive field — cone the original your pick (30 · plasma islands), lands tonight 30-plasma-islands">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stinger.html#overdrive-field-cone">Overdrive Field — cone</a> <span class="fx-take">30-plasma-islands</span> <a class="fx-looks-pill" href="ships/stinger.html#overdrive-field-cone">102 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (30 · plasma islands), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="service drones — repair beam your pick (sd-02 · healing motes) sd-02">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stinger.html#service-drones-repair-beam">Service Drones — repair beam</a> <span class="fx-take">sd-02</span> <a class="fx-looks-pill" href="ships/stinger.html#service-drones-repair-beam">76 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (sd-02 · healing motes)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-rebuilding" data-status="rebuilding" data-search="engines shared pictures your pick (multi-strand weave / fan), its pictures are being rebuilt (looks batch 3) stinger-s1-10">
+            <span class="fx-dot fx-dot-rebuilding" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stinger.html#engines">Engines</a> <span class="fx-take">stinger-s1-10</span> <a class="fx-looks-pill" href="ships/stinger.html#engines">16 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (multi-strand weave / fan), its pictures are being rebuilt (looks batch 3)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/stinger.html#death-explosion">Death explosion</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> 
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-engineer" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">11. Engineer <span class="fx-class-chip">Raider</span></span>
+          <a class="fx-page-link" href="ships/engineer.html">All 80 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="engineer beam your pick (em-01 · arc crackle) em-01">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/engineer.html#engineer-beam">Engineer Beam</a> <span class="fx-take">em-01</span> <a class="fx-looks-pill" href="ships/engineer.html#engineer-beam">33 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (em-01 · arc crackle)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="turret probe — bullets your approved silk &amp; embers style your pick (crackle orb), on its way (looks batch 2) engineer-turret-probe-s2-03">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/engineer.html#turret-probe-bullets">Turret Probe — bullets</a> <span class="fx-take">engineer-turret-probe-s2-03</span> <a class="fx-looks-pill" href="ships/engineer.html#turret-probe-bullets">24 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (crackle orb), on its way (looks batch 2)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="fabrication probe — repair field shared pictures no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/engineer.html#fabrication-probe-repair-field">Fabrication Probe — repair field</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="proximity mine — blast your approved explosions kit your pick (rolling fireball), on its way (looks batch 2) engineer-mine-blast-s4-20">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/engineer.html#proximity-mine-blast">Proximity Mine — blast</a> <span class="fx-take">engineer-mine-blast-s4-20</span> <a class="fx-looks-pill" href="ships/engineer.html#proximity-mine-blast">7 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (rolling fireball), on its way (looks batch 2)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="proximity mine — body the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/engineer.html#proximity-mine-body">Proximity Mine — body</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="engines shared pictures your pick (particle-led), lands tonight engineer-s1-28">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/engineer.html#engines">Engines</a> <span class="fx-take">engineer-s1-28</span> <a class="fx-looks-pill" href="ships/engineer.html#engines">16 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (particle-led), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/engineer.html#death-explosion">Death explosion</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> 
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-juggernaut" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">12. Juggernaut <span class="fx-class-chip">Frigate</span></span>
+          <a class="fx-page-link" href="ships/juggernaut.html">All 326 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="energy cannon — shot your approved silk &amp; embers style you picked two looks: choose one — &quot;shard / blade&quot; or &quot;arc-cage plasma orb&quot; the effects hub, weapon shots page juggernaut-energy-cannon-s2-11 lab-jug-3">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/juggernaut.html#energy-cannon-shot">Energy Cannon — shot</a> <span class="fx-take">juggernaut-energy-cannon-s2-11, lab-jug-3</span> <a class="fx-looks-pill" href="ships/juggernaut.html#energy-cannon-shot">11 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;shard / blade&quot; or &quot;arc-cage plasma orb&quot;</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="graviton field — cone the original your pick (#05 stardust — radiant vitality stardust (rich strength)), lands tonight 05-stardust-vitality-rich">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/juggernaut.html#graviton-field-cone">Graviton Field — cone</a> <span class="fx-take">05-stardust-vitality-rich</span> <a class="fx-looks-pill" href="ships/juggernaut.html#graviton-field-cone">120 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#05 Stardust — radiant vitality stardust (Rich strength)), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="overdrive field — aura the original your pick (30 · plasma islands), lands tonight 30-plasma-islands">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/juggernaut.html#overdrive-field-aura">Overdrive Field — aura</a> <span class="fx-take">30-plasma-islands</span> <a class="fx-looks-pill" href="ships/juggernaut.html#overdrive-field-aura">102 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (30 · plasma islands), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="service drones — repair beam your pick (sd-02 · healing motes) sd-02">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/juggernaut.html#service-drones-repair-beam">Service Drones — repair beam</a> <span class="fx-take">sd-02</span> <a class="fx-looks-pill" href="ships/juggernaut.html#service-drones-repair-beam">76 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (sd-02 · healing motes)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="engines shared pictures your pick (multi-strand weave / fan), lands tonight juggernaut-s1-30">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/juggernaut.html#engines">Engines</a> <span class="fx-take">juggernaut-s1-30</span> <a class="fx-looks-pill" href="ships/juggernaut.html#engines">17 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (multi-strand weave / fan), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/juggernaut.html#death-explosion">Death explosion</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> 
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-seeker" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">13. Seeker <span class="fx-class-chip">Scout</span></span>
+          <a class="fx-page-link" href="ships/seeker.html">All 270 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="choking beam your pick (seeker-helix-final) seeker-helix-final">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/seeker.html#choking-beam">Choking Beam</a> <span class="fx-take">seeker-helix-final</span> <a class="fx-looks-pill" href="ships/seeker.html#choking-beam">132 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (seeker-helix-final)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="corrosive bolts — shot your approved silk &amp; embers style your pick (shard / blade), on its way (looks batch 2) seeker-corrosive-bolts-s2-11">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/seeker.html#corrosive-bolts-shot">Corrosive Bolts — shot</a> <span class="fx-take">seeker-corrosive-bolts-s2-11</span> <a class="fx-looks-pill" href="ships/seeker.html#corrosive-bolts-shot">3 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (shard / blade), on its way (looks batch 2)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="hunter mine — saw outer ring your pick (saw g2 (hollow s-blades, brighter tips, soft))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/seeker.html#hunter-mine-saw-outer-ring">Hunter Mine — saw outer ring</a>  <a class="fx-looks-pill" href="ships/seeker.html#hunter-mine-saw-outer-ring">41 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Saw g2 (hollow S-blades, brighter tips, soft))</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="hunter mine — saw inner blade the original 50 looks ready, no pick yet the effects hub, weapon shots page">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/seeker.html#hunter-mine-saw-inner-blade">Hunter Mine — saw inner blade</a>  <a class="fx-looks-pill" href="ships/seeker.html#hunter-mine-saw-inner-blade">50 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">50 looks ready, no pick yet</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="hunter mine — blast your approved explosions kit 6 looks ready, no pick yet the effects hub, weapon shots page">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/seeker.html#hunter-mine-blast">Hunter Mine — blast</a>  <a class="fx-looks-pill" href="ships/seeker.html#hunter-mine-blast">6 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">6 looks ready, no pick yet</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;designed ribbon / stripes&quot; or &quot;plasma hooks&quot; the effects hub, engine trails part 2 page seeker-s1-36 seeker-m1-29">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/seeker.html#engines">Engines</a> <span class="fx-take">seeker-s1-36, seeker-m1-29</span> <a class="fx-looks-pill" href="ships/seeker.html#engines">23 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;designed ribbon / stripes&quot; or &quot;plasma hooks&quot;</span> <span class="fx-where">(the effects hub, engine trails part 2 page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 15 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/seeker.html#death-explosion">Death explosion</a>  <a class="fx-looks-pill" href="ships/seeker.html#death-explosion">15 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">15 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-trader" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">14. Trader <span class="fx-class-chip">Raider</span></span>
+          <a class="fx-page-link" href="ships/trader.html">All 170 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="leech beam your pick (lm-03 · arc crackle) lm-03">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/trader.html#leech-beam">Leech Beam</a> <span class="fx-take">lm-03</span> <a class="fx-looks-pill" href="ships/trader.html#leech-beam">43 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (lm-03 · arc crackle)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-stopped" data-status="stopped" data-search="grasping missiles — missile your approved silk &amp; embers style you stopped this one they all fucking suck bro. the effects hub, weapon shots page trader-grasping-missiles-m1-20">
+            <span class="fx-dot fx-dot-stopped" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/trader.html#grasping-missiles-missile">Grasping Missiles — missile</a> <span class="fx-take">trader-grasping-missiles-m1-20</span> <a class="fx-looks-pill" href="ships/trader.html#grasping-missiles-missile">10 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you stopped this one</span> <span class="fx-quote">&ldquo;they all fucking suck bro.&rdquo;</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="grasping missiles — explosion your approved explosions kit">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/trader.html#grasping-missiles-explosion">Grasping Missiles — explosion</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="defense transfer — beam your pick (dt-04 (plasma transfer)) maybe a little thick and big? double check, it looks good though. dt-04">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/trader.html#defense-transfer-beam">Defense Transfer — beam</a> <span class="fx-take">dt-04</span> <a class="fx-looks-pill" href="ships/trader.html#defense-transfer-beam">49 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (dt-04 (plasma transfer))</span> <span class="fx-sep">&middot;</span> <span class="fx-note">Your note:</span> <span class="fx-quote">&ldquo;maybe a little thick and big? double check, it looks good though.&rdquo;</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="repair pulse shared pictures no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/trader.html#repair-pulse">Repair Pulse</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;particle-led&quot; or &quot;kinked ribbon&quot; the effects hub, engine trails part 2 page trader-s1-63 trader-m1-18">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/trader.html#engines">Engines</a> <span class="fx-take">trader-s1-63, trader-m1-18</span> <a class="fx-looks-pill" href="ships/trader.html#engines">18 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;particle-led&quot; or &quot;kinked ribbon&quot;</span> <span class="fx-where">(the effects hub, engine trails part 2 page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 50 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/trader.html#death-explosion">Death explosion</a>  <a class="fx-looks-pill" href="ships/trader.html#death-explosion">50 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">50 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+      <article class="fx-group" id="ship-consul" data-group="ship">
+        <h3 class="fx-group-heading">
+          <span class="fx-group-left">15. Consul <span class="fx-class-chip">Frigate</span></span>
+          <a class="fx-page-link" href="ships/consul.html">All 103 looks &rarr;</a>
+        </h3>
+        <ul class="fx-list">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="bolt launcher — shot shared pictures being refined the way you asked make it smaller and skinnier though, the effects hub, weapon shots page consul-bolt-launcher-s2-14">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/consul.html#bolt-launcher-shot">Bolt Launcher — shot</a> <span class="fx-take">consul-bolt-launcher-s2-14</span> <a class="fx-looks-pill" href="ships/consul.html#bolt-launcher-shot">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">being refined the way you asked</span> <span class="fx-quote">&ldquo;make it smaller and skinnier though,&rdquo;</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="bolt launcher — hit your approved explosions kit 10 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/consul.html#bolt-launcher-hit">Bolt Launcher — hit</a>  <a class="fx-looks-pill" href="ships/consul.html#bolt-launcher-hit">10 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">10 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="plasma cannon — shot your approved silk &amp; embers style 4 looks ready, no pick yet the effects hub, weapon shots page">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/consul.html#plasma-cannon-shot">Plasma Cannon — shot</a>  <a class="fx-looks-pill" href="ships/consul.html#plasma-cannon-shot">4 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">4 looks ready, no pick yet</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="plasma cannon — trail shared pictures 8 looks ready, no pick yet the effects hub, any-ship engines and other trails page">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/consul.html#plasma-cannon-trail">Plasma Cannon — trail</a>  <a class="fx-looks-pill" href="ships/consul.html#plasma-cannon-trail">8 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">8 looks ready, no pick yet</span> <span class="fx-where">(the effects hub, any-ship engines and other trails page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="plasma cannon — charge our swapped pictures 11 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/consul.html#plasma-cannon-charge">Plasma Cannon — charge</a>  <a class="fx-looks-pill" href="ships/consul.html#plasma-cannon-charge">11 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: our swapped pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">11 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="leech field — beams your pick (lm-03 · arc crackle) lm-03">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/consul.html#leech-field-beams">Leech Field — beams</a> <span class="fx-take">lm-03</span> <a class="fx-looks-pill" href="ships/consul.html#leech-field-beams">43 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (lm-03 · arc crackle)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="leech field — field visual the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/consul.html#leech-field-field-visual">Leech Field — field visual</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="citadel — shield bubble your approved shield filaments">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/consul.html#citadel-shield-bubble">Citadel — shield bubble</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved shield filaments</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="engines shared pictures you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;kinked ribbon&quot; the effects hub, engine trails part 2 page consul-s1-02 consul-m1-48">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/consul.html#engines">Engines</a> <span class="fx-take">consul-s1-02, consul-m1-48</span> <a class="fx-looks-pill" href="ships/consul.html#engines">21 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;kinked ribbon&quot;</span> <span class="fx-where">(the effects hub, engine trails part 2 page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="death explosion your approved explosions kit 2 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="ships/consul.html#death-explosion">Death explosion</a>  <a class="fx-looks-pill" href="ships/consul.html#death-explosion">2 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">2 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </article>
+        </div>
+      </section>
+
+    <section class="timeline-section fx-group" id="sec-stations" data-group="other">
+      <h2 class="section-heading">
+        <span class="section-heading-title">Stations &amp; Outposts</span>
+        <a class="fx-page-link" href="groups/stations.html">All 353 looks &rarr;</a>
+      </h2>
+      <ul class="fx-list">
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="outpost &amp; station capture rings the original your pick (#06 stardust — constellation stardust drift (full strength)), lands tonight 06-stardust-constellation-full">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/stations.html#outpost-station-capture-rings">Outpost &amp; Station Capture Rings</a> <span class="fx-take">06-stardust-constellation-full</span> <a class="fx-looks-pill" href="groups/stations.html#outpost-station-capture-rings">93 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#06 Stardust — constellation stardust drift (Full strength)), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="research station — pulse rings the original your pick (#04 fractal — carved station rune rings (full strength, original's timing)), lands tonight 04-fractal-station-runes-full-orig-timing">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/stations.html#research-station-pulse-rings">Research Station — pulse rings</a> <span class="fx-take">04-fractal-station-runes-full-orig-timing</span> <a class="fx-looks-pill" href="groups/stations.html#research-station-pulse-rings">65 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#04 Fractal — carved station rune rings (Full strength, original's timing)), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="research station — shield tethers your pick (stills3 #85-#89 (silk &amp; embers))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/stations.html#research-station-shield-tethers">Research Station — shield tethers</a>  <a class="fx-looks-pill" href="groups/stations.html#research-station-shield-tethers">18 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (stills3 #85-#89 (Silk &amp; Embers))</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="research station — barrier dome &amp; core glow the original 30 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/stations.html#research-station-barrier-dome-core-glow">Research Station — barrier dome &amp; core glow</a>  <a class="fx-looks-pill" href="groups/stations.html#research-station-barrier-dome-core-glow">30 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">30 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="home base — 16-segment outer barrier the original 30 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/stations.html#home-base-16-segment-outer-barrier">Home Base — 16-segment outer barrier</a>  <a class="fx-looks-pill" href="groups/stations.html#home-base-16-segment-outer-barrier">30 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">30 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="sector gates — barrier walls the original 30 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/stations.html#sector-gates-barrier-walls">Sector Gates — barrier walls</a>  <a class="fx-looks-pill" href="groups/stations.html#sector-gates-barrier-walls">30 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">30 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="maze shock gate — lightning arc &amp; kill-zone fill your pick (take 57 thunder double arc + cue a &quot;hot core&quot;) 57-thunder-double-arc cue-a">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/stations.html#maze-shock-gate-lightning-arc-kill-zone-fill">Maze Shock Gate — lightning arc &amp; kill-zone fill</a> <span class="fx-take">57-thunder-double-arc, cue-A</span> <a class="fx-looks-pill" href="groups/stations.html#maze-shock-gate-lightning-arc-kill-zone-fill">70 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (take 57 thunder double arc + cue A &quot;hot core&quot;)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="structure, generator &amp; asteroid blasts your pick (explosions kit (structures, capital ship, asteroids, batch 5))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/stations.html#structure-generator-asteroid-blasts">Structure, Generator &amp; Asteroid Blasts</a>  <a class="fx-looks-pill" href="groups/stations.html#structure-generator-asteroid-blasts">17 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Explosions Kit (structures, capital ship, asteroids, batch 5))</span> 
+              </div>
+            </div>
+          </li>
+      </ul>
+    </section>
+    <section class="timeline-section fx-group" id="sec-turrets" data-group="other">
+      <h2 class="section-heading">
+        <span class="section-heading-title">Turrets &amp; Defences</span>
+        <a class="fx-page-link" href="groups/turrets.html">All 276 looks &rarr;</a>
+      </h2>
+      <ul class="fx-list">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="medium turret beam your pick (round 3 take 06) 06-graviton-coil-caustic">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/turrets.html#medium-turret-beam">Medium Turret Beam</a> <span class="fx-take">06-graviton-coil-caustic</span> <a class="fx-looks-pill" href="groups/turrets.html#medium-turret-beam">43 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (round 3 take 06)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="small turret beam your pick (round 3 take 05) 05-prism-needle-caustic">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/turrets.html#small-turret-beam">Small Turret Beam</a> <span class="fx-take">05-prism-needle-caustic</span> <a class="fx-looks-pill" href="groups/turrets.html#small-turret-beam">43 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (round 3 take 05)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="station / outpost defender node zap your pick (round 3 take 05) 05-ion-filament-cage-tendrils">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/turrets.html#station-outpost-defender-node-zap">Station / Outpost Defender Node Zap</a> <span class="fx-take">05-ion-filament-cage-tendrils</span> <a class="fx-looks-pill" href="groups/turrets.html#station-outpost-defender-node-zap">43 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (round 3 take 05)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="turret invulnerability dome the original your pick (#02 fractal — geodesic crystal triangle lattice (full strength)), lands tonight 02-fractal-geodesic-lattice-full">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/turrets.html#turret-invulnerability-dome">Turret Invulnerability Dome</a> <span class="fx-take">02-fractal-geodesic-lattice-full</span> <a class="fx-looks-pill" href="groups/turrets.html#turret-invulnerability-dome">114 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#02 Fractal — geodesic crystal triangle lattice (Full strength)), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="turret &amp; mining colony shield walls the original your pick (aurora weave), lands tonight wl-turret-aurora-weave">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/turrets.html#turret-mining-colony-shield-walls">Turret &amp; Mining Colony Shield Walls</a> <span class="fx-take">wl-turret-aurora-weave</span> <a class="fx-looks-pill" href="groups/turrets.html#turret-mining-colony-shield-walls">6 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (aurora weave), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="medium emp turret — discharge cone the original 14 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/turrets.html#medium-emp-turret-discharge-cone">Medium EMP Turret — discharge cone</a>  <a class="fx-looks-pill" href="groups/turrets.html#medium-emp-turret-discharge-cone">14 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">14 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="turret telegraph &amp; lock-on cones the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/turrets.html#turret-telegraph-lock-on-cones">Turret Telegraph &amp; Lock-On Cones</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="structure defence respawn lamps the original 12 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/turrets.html#structure-defence-respawn-lamps">Structure Defence Respawn Lamps</a>  <a class="fx-looks-pill" href="groups/turrets.html#structure-defence-respawn-lamps">12 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">12 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="turret glow picture your pick (#73 turret glow t3) #73 t3">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/turrets.html#turret-glow-picture">Turret glow picture</a> <span class="fx-take">#73 t3</span> <a class="fx-looks-pill" href="groups/turrets.html#turret-glow-picture">1 look &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (#73 turret glow t3)</span> 
+              </div>
+            </div>
+          </li>
+      </ul>
+    </section>
+    <section class="timeline-section fx-group" id="sec-ai-ships" data-group="other">
+      <h2 class="section-heading">
+        <span class="section-heading-title">Capital Ship &amp; AI Ships</span>
+        <a class="fx-page-link" href="groups/ai-ships.html">All 275 looks &rarr;</a>
+      </h2>
+      <ul class="fx-list">
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — arc laser your pick (round 3 take 06) 06-twin-helix-caustic">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/ai-ships.html#capital-ship-arc-laser">Capital Ship — Arc Laser</a> <span class="fx-take">06-twin-helix-caustic</span> <a class="fx-looks-pill" href="groups/ai-ships.html#capital-ship-arc-laser">43 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (round 3 take 06)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — rail cannon your pick (round 3 take 01) 01-tesla-rail-streaks">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/ai-ships.html#capital-ship-rail-cannon">Capital Ship — Rail Cannon</a> <span class="fx-take">01-tesla-rail-streaks</span> <a class="fx-looks-pill" href="groups/ai-ships.html#capital-ship-rail-cannon">43 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (round 3 take 01)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — leech beam your pick (round 3 take 03) 03-braid-siphon-plasma">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/ai-ships.html#capital-ship-leech-beam">Capital Ship — Leech Beam</a> <span class="fx-take">03-braid-siphon-plasma</span> <a class="fx-looks-pill" href="groups/ai-ships.html#capital-ship-leech-beam">43 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (round 3 take 03)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — orb zaps your pick (round 3 take 03) 03-orb-filament-cage">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/ai-ships.html#capital-ship-orb-zaps">Capital Ship — Orb Zaps</a> <span class="fx-take">03-orb-filament-cage</span> <a class="fx-looks-pill" href="groups/ai-ships.html#capital-ship-orb-zaps">34 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (round 3 take 03)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-on_its_way" data-status="on_its_way" data-search="capital ship — orb fuse &amp; warning rings the original your pick (#06 stardust — starlight warning ring (full strength)), lands tonight 06-stardust-starlight-ring-full">
+            <span class="fx-dot fx-dot-on_its_way" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/ai-ships.html#capital-ship-orb-fuse-warning-rings">Capital Ship — Orb fuse &amp; warning rings</a> <span class="fx-take">06-stardust-starlight-ring-full</span> <a class="fx-looks-pill" href="groups/ai-ships.html#capital-ship-orb-fuse-warning-rings">86 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">your pick (#06 Stardust — starlight warning ring (Full strength)), lands tonight</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="capital ship — destruction blasts your pick (explosions kit (structures, capital ship, asteroids, batch 5))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/ai-ships.html#capital-ship-destruction-blasts">Capital Ship — destruction blasts</a>  <a class="fx-looks-pill" href="groups/ai-ships.html#capital-ship-destruction-blasts">17 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Explosions Kit (structures, capital ship, asteroids, batch 5))</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="phalanx (ai ship) — shield wall your pick (ember lattice) wl-phalanx-ember-lattice">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/ai-ships.html#phalanx-ai-ship-shield-wall">Phalanx (AI Ship) — Shield Wall</a> <span class="fx-take">wl-phalanx-ember-lattice</span> <a class="fx-looks-pill" href="groups/ai-ships.html#phalanx-ai-ship-shield-wall">9 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (ember lattice)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="other old empire ai ships (escort &amp; sector squads) not known yet not known yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/ai-ships.html#other-old-empire-ai-ships-escort-sector-squads">Other Old Empire AI Ships (escort &amp; sector squads)</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: not known yet</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">not known yet</span>
+              </div>
+            </div>
+          </li>
+      </ul>
+    </section>
+    <section class="timeline-section fx-group" id="sec-shared" data-group="other">
+      <h2 class="section-heading">
+        <span class="section-heading-title">Shared Effects &amp; Kits</span>
+        <a class="fx-page-link" href="groups/shared.html">All 157 looks &rarr;</a>
+      </h2>
+      <ul class="fx-list">
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="any-ship engine look shared engine pictures waiting on your call — all 15 ships already have their own engine pick or choice the effects hub, any-ship engines and other trails page en-04">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#any-ship-engine-look">Any-ship engine look</a> <span class="fx-take">en-04</span> <a class="fx-looks-pill" href="groups/shared.html#any-ship-engine-look">18 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared engine pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">waiting on your call — all 15 ships already have their own engine pick or choice</span> <span class="fx-where">(the effects hub, any-ship engines and other trails page)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="shared weapon muzzle flashes shared pictures 37 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#shared-weapon-muzzle-flashes">Shared weapon muzzle flashes</a>  <a class="fx-looks-pill" href="groups/shared.html#shared-weapon-muzzle-flashes">37 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">37 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="silk &amp; embers flip-book style (across 54 effects) your pick (silk &amp; embers (style 7 / 7max))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#silk-embers-flip-book-style-across-54-effects">Silk &amp; Embers flip-book style (across 54 effects)</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Silk &amp; Embers (style 7 / 7max))</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — ship deaths (11 effects) your pick (explosions kit (ship deaths, batch 1))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#explosions-kit-ship-deaths-11-effects">Explosions Kit — ship deaths (11 effects)</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Explosions Kit (ship deaths, batch 1))</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — blasts (6 effects) your pick (explosions kit (blasts, batch 2))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#explosions-kit-blasts-6-effects">Explosions Kit — blasts (6 effects)</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Explosions Kit (blasts, batch 2))</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — impacts (19 effects) your pick (explosions kit (impacts, batch 4))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#explosions-kit-impacts-19-effects">Explosions Kit — impacts (19 effects)</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Explosions Kit (impacts, batch 4))</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="explosions kit — structures, capital ship &amp; asteroids (batch 5) your pick (explosions kit (structures, capital ship, asteroids, batch 5))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#explosions-kit-structures-capital-ship-asteroids-batch-5">Explosions Kit — structures, capital ship &amp; asteroids (batch 5)</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Explosions Kit (structures, capital ship, asteroids, batch 5))</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shield bubble texture — energy filaments (13 effects) your pick (energy filaments)">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#shield-bubble-texture-energy-filaments-13-effects">Shield bubble texture — Energy filaments (13 effects)</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Energy filaments)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="shared round glow picture (engines &amp; more) your pick (#31 round glow t2) #31 t2">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#shared-round-glow-picture-engines-more">Shared round glow picture (engines &amp; more)</a> <span class="fx-take">#31 t2</span> <a class="fx-looks-pill" href="groups/shared.html#shared-round-glow-picture-engines-more">1 look &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (#31 round glow t2)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="needle armor ring picture your pick (ring b (308ce2b6))">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#needle-armor-ring-picture">Needle armor ring picture</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (Ring B (308ce2b6))</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="crawler explosion picture your pick (#38 crawler explosion t2) #38 t2">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#crawler-explosion-picture">Crawler explosion picture</a> <span class="fx-take">#38 t2</span> <a class="fx-looks-pill" href="groups/shared.html#crawler-explosion-picture">1 look &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (#38 Crawler explosion t2)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="frozen nebula picture b your pick (#161 frozen nebula b t3) #161 t3">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#frozen-nebula-picture-b">Frozen nebula picture B</a> <span class="fx-take">#161 t3</span> <a class="fx-looks-pill" href="groups/shared.html#frozen-nebula-picture-b">1 look &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (#161 Frozen nebula B t3)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="frozen nebula picture c your pick (#162 frozen nebula c t2) #162 t2">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#frozen-nebula-picture-c">Frozen nebula picture C</a> <span class="fx-take">#162 t2</span> <a class="fx-looks-pill" href="groups/shared.html#frozen-nebula-picture-c">1 look &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (#162 Frozen nebula C t2)</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="repair sparks (ships &amp; station nodes) our baked repair sparks">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#repair-sparks-ships-station-nodes">Repair sparks (ships &amp; station nodes)</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: our baked repair sparks</span> 
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="cloak-break flash &amp; pre-fire popflare the original 14 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#cloak-break-flash-pre-fire-popflare">Cloak-break flash &amp; pre-fire popflare</a>  <a class="fx-looks-pill" href="groups/shared.html#cloak-break-flash-pre-fire-popflare">14 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">14 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" data-status="waiting_owner" data-search="deployable status glows (bomb, mines, probes) the original 14 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#deployable-status-glows-bomb-mines-probes">Deployable status glows (bomb, mines, probes)</a>  <a class="fx-looks-pill" href="groups/shared.html#deployable-status-glows-bomb-mines-probes">14 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">14 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="ship warp in / warp out your approved silk &amp; embers style 30 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#ship-warp-in-warp-out">Ship warp in / warp out</a>  <a class="fx-looks-pill" href="groups/shared.html#ship-warp-in-warp-out">30 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">30 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="level-up pulse your approved silk &amp; embers style 10 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#level-up-pulse">Level-up pulse</a>  <a class="fx-looks-pill" href="groups/shared.html#level-up-pulse">10 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">10 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" data-status="in_game" data-search="weapon overheat / cooldown your approved silk &amp; embers style 30 looks ready, no pick yet not on a pick page yet">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#weapon-overheat-cooldown">Weapon overheat / cooldown</a>  <a class="fx-looks-pill" href="groups/shared.html#weapon-overheat-cooldown">30 looks &rarr;</a>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">30 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" data-status="no_looks" data-search="ship hull debris chunks (all 15 ships) the original no new looks made yet">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <a class="fx-name-link" href="groups/shared.html#ship-hull-debris-chunks-all-15-ships">Ship hull debris chunks (all 15 ships)</a>  
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+            </div>
+          </li>
+      </ul>
+      <p class="fx-footnote">Plus <a class="fx-page-link" href="groups/shared-library.html">Shared Picture &amp; Flip-Book Library (833 unassigned looks) &rarr;</a> (multi-effect flip-book styles, shared pictures and early lab trials, all accounted for with 7 facts each).</p>
+    </section>
+    <p class="fx-footnote">Note: 1 older ledger mark (station beams picture) is not linked to a single take in the catalogue yet; the Research Station shield tethers are already live in the game.</p>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const btns = Array.from(document.querySelectorAll('#fx-filter-bar .area-btn'));
+      const input = document.getElementById('fx-search');
+      const clearBtn = document.getElementById('fx-clear');
+      const statusEl = document.getElementById('fx-filter-status');
+      const rows = Array.from(document.querySelectorAll('.fx-row'));
+      const groups = Array.from(document.querySelectorAll('.fx-group'));
+      let activeStatus = 'all';
+
+      function apply() {
+        const q = (input.value || '').trim().toLowerCase();
+        let shown = 0;
+        for (const r of rows) {
+          const stOk = activeStatus === 'all' || r.dataset.status === activeStatus;
+          const qOk = !q || (r.dataset.search || '').includes(q);
+          const vis = stOk && qOk;
+          r.hidden = !vis;
+          if (vis) shown++;
+        }
+        for (const g of groups) {
+          const anyVis = g.querySelector('.fx-row:not([hidden])') !== null;
+          g.hidden = !anyVis;
+        }
+        const filtering = activeStatus !== 'all' || q.length > 0;
+        clearBtn.hidden = !filtering;
+        statusEl.hidden = !filtering;
+        if (filtering) {
+          statusEl.textContent = 'Showing ' + shown + ' of ' + rows.length + ' effect lines.';
+        }
+      }
+
+      for (const b of btns) {
+        b.addEventListener('click', function () {
+          activeStatus = b.dataset.filter || 'all';
+          for (const x of btns) x.classList.toggle('is-active', x === b);
+          apply();
+        });
+      }
+      input.addEventListener('input', apply);
+      clearBtn.addEventListener('click', function () {
+        activeStatus = 'all';
+        input.value = '';
+        for (const x of btns) x.classList.toggle('is-active', x.dataset.filter === 'all');
+        apply();
+      });
+    })();
+  </script>
+</body>
+</html>

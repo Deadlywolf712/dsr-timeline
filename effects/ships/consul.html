@@ -1,0 +1,2213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>15. Consul (Frigate) — Dead Star Remake Visual Effects</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .fx-back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.3rem;
+      margin-bottom: 0.55rem;
+      color: var(--accent-way);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .fx-back:hover, .fx-back:focus-visible { text-decoration: underline; outline: 2px solid var(--accent-way); outline-offset: 2px; }
+    .fx-clock-note { margin: 0 0 0.7rem; font-size: 0.84rem; color: var(--text-muted); }
+
+    .fx-summary {
+      margin: 0.65rem 0 0.8rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-main);
+      border-radius: 0.55rem;
+      background: var(--surface);
+    }
+    .fx-summary-looks { border-left-color: var(--accent-way); }
+    .fx-summary-label {
+      margin: 0 0 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .fx-summary p { margin: 0 0 0.38rem; font-size: 0.96rem; line-height: 1.46; color: var(--text); }
+    .fx-summary p:last-child { margin-bottom: 0; }
+
+    .fx-legend {
+      margin: 0.75rem 0 0;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.34rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+    .fx-legend-item { display: flex; align-items: baseline; gap: 0.5rem; line-height: 1.4; }
+    .fx-legend-item strong { color: var(--text); white-space: nowrap; }
+
+    .fx-dot {
+      display: inline-block;
+      width: 0.62rem;
+      height: 0.62rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transform: translateY(0.05rem);
+    }
+    .fx-dot-in_game { background: var(--accent-main); }
+    .fx-dot-on_its_way { background: var(--accent-way); }
+    .fx-dot-rebuilding { background: var(--accent-building); }
+    .fx-dot-waiting_owner { background: var(--owner-accent); }
+    .fx-dot-stopped { background: var(--error-border); }
+    .fx-dot-no_looks { background: var(--text-muted); }
+
+    .fx-rules-section {
+      padding: 0.9rem 0.95rem 1rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-building);
+      border-radius: 0.55rem;
+      background: var(--surface);
+    }
+    .fx-rules-intro { margin: 0 0 0.65rem; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.45; }
+    .fx-rules-list { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .fx-rules-list li { font-size: 0.89rem; line-height: 1.45; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .fx-rule-head { color: var(--text); font-weight: 700; }
+    .fx-rule-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-left: 0.35rem; }
+    .fx-rule-quote { display: block; margin-top: 0.14rem; color: var(--text); }
+
+    .fx-wait-sub {
+      margin: 1rem 0 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f3d28a;
+    }
+    .fx-wait-sub:first-of-type { margin-top: 0.2rem; }
+    .fx-wait-title { font-size: 0.97rem; font-weight: 700; color: var(--owner-text); line-height: 1.35; }
+    .fx-look-inline { font-weight: 400; color: #f3d28a; }
+    .fx-wait-status { margin: 0.24rem 0 0.34rem; font-size: 0.91rem; color: var(--owner-accent); font-weight: 600; }
+    .fx-options { margin: 0.24rem 0 0.38rem; padding-left: 1.15rem; font-size: 0.89rem; color: var(--owner-text); line-height: 1.44; }
+    .fx-options li { margin-bottom: 0.2rem; }
+    .fx-card-sub { margin: 0.2rem 0; font-size: 0.86rem; color: #e6cfa3; line-height: 1.4; }
+    .fx-card-where { margin: 0.28rem 0 0; font-size: 0.86rem; color: var(--owner-text); }
+
+    .fx-offpage-details {
+      margin-top: 0.85rem;
+      padding: 0.6rem 0.8rem;
+      border: 1px dashed var(--owner-border);
+      border-radius: 0.45rem;
+      background: rgba(0, 0, 0, 0.16);
+      font-size: 0.86rem;
+      color: #e6cfa3;
+    }
+    .fx-offpage-details summary { cursor: pointer; font-weight: 700; color: var(--owner-text); padding: 0.15rem 0; }
+    .fx-offpage-list { margin: 0.5rem 0 0; padding-left: 1.15rem; line-height: 1.48; }
+    .fx-offpage-list li { margin-bottom: 0.22rem; }
+
+    .fx-ship-jumps { margin-top: 0.55rem; }
+    .fx-ship-jump { font-size: 0.8rem; padding: 0.2rem 0.5rem; min-height: 2rem; }
+
+    .fx-group { margin-bottom: 1.5rem; scroll-margin-top: 0.9rem; }
+    .fx-group-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 0.45rem;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 0.45rem;
+      background: var(--surface-raised);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .fx-group-left { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .fx-class-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 0.08rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    .fx-page-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0.15rem 0.55rem;
+      border: 1px solid var(--accent-way);
+      border-radius: 0.35rem;
+      color: var(--accent-way);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .fx-page-link:hover, .fx-page-link:focus-visible { background: #1d3a5c; color: #fff; outline: 2px solid var(--accent-way); outline-offset: 2px; }
+
+    .fx-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .fx-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-top: 1px solid var(--border);
+      min-width: 0;
+      scroll-margin-top: 0.9rem;
+    }
+    .fx-row:first-child { border-top: 0; }
+    .fx-row .fx-dot { margin-top: 0.38rem; }
+    .fx-row-body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+    .fx-row-top { font-size: 0.95rem; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; }
+    .fx-name { font-weight: 700; color: var(--text); }
+    .fx-name-link { color: var(--text); text-decoration: none; font-weight: 700; }
+    .fx-name-link:hover, .fx-name-link:focus-visible { color: var(--accent-way); text-decoration: underline; }
+    .fx-take {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+    .fx-looks-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-way);
+      text-decoration: none;
+      padding: 0.04rem 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-raised);
+    }
+    .fx-looks-pill:hover, .fx-looks-pill:focus-visible { border-color: var(--accent-way); color: #fff; }
+    .fx-row-meta { margin-top: 0.14rem; font-size: 0.87rem; line-height: 1.4; color: var(--text-secondary); }
+    .fx-now { color: var(--text-secondary); }
+    .fx-sep { margin: 0 0.25rem; color: var(--text-muted); }
+    .fx-st-on_its_way .fx-pending { color: var(--accent-way); font-weight: 600; }
+    .fx-st-rebuilding .fx-pending { color: var(--accent-building); font-weight: 600; }
+    .fx-st-waiting_owner .fx-pending { color: var(--owner-accent); font-weight: 600; }
+    .fx-st-stopped .fx-pending { color: var(--error-text); font-weight: 600; }
+    .fx-st-no_looks .fx-pending { color: var(--text-muted); }
+    .fx-quote { color: var(--text); font-style: italic; }
+    .fx-where { color: var(--text-muted); font-size: 0.83rem; }
+    .fx-note { color: var(--text-muted); }
+
+    /* Collapsed looks list on per-ship / per-group pages */
+    .fx-looks-details {
+      margin-top: 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      background: var(--bg);
+    }
+    .fx-looks-details summary {
+      cursor: pointer;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-way);
+      min-height: 2.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .fx-looks-details summary:hover { color: var(--text); }
+    .fx-take-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+    .fx-take-card {
+      padding: 0.55rem 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+    .fx-take-card:first-child { border-top: 0; }
+    .fx-take-card.is-live { background: rgba(74, 222, 128, 0.06); }
+    .fx-take-card.is-tonight { background: rgba(96, 165, 250, 0.06); }
+    .fx-take-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .fx-take-time {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--accent-way);
+      white-space: nowrap;
+    }
+    .fx-take-title { font-weight: 700; color: var(--text); }
+    .fx-badge {
+      display: inline-block;
+      padding: 0.03rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-raised);
+      color: var(--text-secondary);
+    }
+    .fx-badge-live { border-color: var(--accent-main-border); background: var(--accent-main-bg); color: var(--accent-main); }
+    .fx-badge-tonight { border-color: var(--accent-way); color: var(--accent-way); }
+    .fx-badge-picked { border-color: var(--owner-border); background: var(--owner-bg); color: var(--owner-accent); }
+    .fx-badge-rejected { border-color: var(--error-border); background: var(--error-bg); color: var(--error-text); }
+
+    .fx-facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.16rem; color: var(--text-secondary); }
+    .fx-facts strong { color: var(--text); font-weight: 600; }
+
+    .fx-group[hidden], .fx-row[hidden] { display: none; }
+    .fx-footnote { margin: 1.5rem 0 0; font-size: 0.84rem; color: var(--text-muted); line-height: 1.45; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="fx-back" href="../index.html">&larr; Back to Visual Effects map</a>
+      <h1>15. Consul (Frigate)</h1>
+      <p class="updated-line">Every effect and every catalogued look for Consul &middot; <strong>103</strong> looks on this page &middot; Computed <strong>9 Dec 2026, 1:17 AM (9 Dec 2026 06:17 UTC)</strong></p>
+      <p class="fx-clock-note">All look dates and times are in UTC (from each take's recorded file timestamp in the catalogue). Tap any effect's list to open every look ever made for it.</p>
+      <nav class="jump-nav" aria-label="Page navigation">
+        <a class="jump-link" href="../index.html">&larr; Visual Effects Map</a>
+        <a class="jump-link" href="trader.html">&larr; Trader</a>
+        <a class="jump-link" href="../groups/stations.html">Stations &amp; Outposts &rarr;</a>
+      </nav>
+    </header>
+
+    <main>
+      <ul class="fx-list">
+          <li class="fx-row fx-st-waiting_owner" id="bolt-launcher-shot">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <span class="fx-name">Bolt Launcher — shot</span> <span class="fx-take">consul-bolt-launcher-s2-14</span>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">being refined the way you asked</span> <span class="fx-quote">&ldquo;make it smaller and skinnier though,&rdquo;</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+              <details class="fx-looks-details">
+                <summary>All 4 looks made for this effect (newest first — tap to open)</summary>
+                <ul class="fx-take-list">
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 17:52 UTC</span>
+                  <span class="fx-take-title">consul-bolt-launcher-s2-14</span>
+                  <span class="fx-take">consul-bolt-launcher-s2-14</span>
+                  <span class="fx-badge fx-badge-picked">Your pick</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 17:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects shots generator (gen-shots) — run: gen-shots-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> Picked (current pick) (24 Nov 2026) — &quot;make it smaller and skinnier though,&quot;</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 2.29 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-shots/film/page (3 files: consul-bolt-launcher-s2-14-game.jpg, consul-bolt-launcher-s2-14-game.mp4, consul-bolt-launcher-s2-14-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 17:52 UTC</span>
+                  <span class="fx-take-title">consul-bolt-launcher-s2-08</span>
+                  <span class="fx-take">consul-bolt-launcher-s2-08</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 17:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects shots generator (gen-shots) — run: gen-shots-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 2.18 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-shots/film/page (3 files: consul-bolt-launcher-s2-08-game.jpg, consul-bolt-launcher-s2-08-game.mp4, consul-bolt-launcher-s2-08-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 17:52 UTC</span>
+                  <span class="fx-take-title">consul-bolt-launcher-s2-44</span>
+                  <span class="fx-take">consul-bolt-launcher-s2-44</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 17:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects shots generator (gen-shots) — run: gen-shots-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 2.19 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-shots/film/page (3 files: consul-bolt-launcher-s2-44-game.jpg, consul-bolt-launcher-s2-44-game.mp4, consul-bolt-launcher-s2-44-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 17:52 UTC</span>
+                  <span class="fx-take-title">consul-bolt-launcher-s2-18</span>
+                  <span class="fx-take">consul-bolt-launcher-s2-18</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 17:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects shots generator (gen-shots) — run: gen-shots-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 2.13 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-shots/film/page (3 files: consul-bolt-launcher-s2-18-game.jpg, consul-bolt-launcher-s2-18-game.mp4, consul-bolt-launcher-s2-18-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" id="bolt-launcher-hit">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <span class="fx-name">Bolt Launcher — hit</span> 
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">10 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+              <details class="fx-looks-details">
+                <summary>All 10 looks made for this effect (newest first — tap to open)</summary>
+                <ul class="fx-take-list">
+              <li class="fx-take-card is-live">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 16:40 UTC</span>
+                  <span class="fx-take-title">t_missilecenterpuff_gray_8x8 (style 7max)</span>
+                  <span class="fx-take">t_missilecenterpuff_gray_8x8--7max</span>
+                  <span class="fx-badge fx-badge-live">In the game</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 16:40 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: silk-and-embers-7max</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Pre-drawn 2D flip-book texture sheet (texture swap on existing recipe, zero new shaders; archive: 1 file, 5.61 MB). In-game VRAM, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/out/t_missilecenterpuff_gray_8x8--7max.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> In the game now</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 15:28 UTC</span>
+                  <span class="fx-take-title">t_missilecenterpuff_gray_8x8 (style 3)</span>
+                  <span class="fx-take">t_missilecenterpuff_gray_8x8--3</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 15:28 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: flipbooks-style-3</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Pre-drawn 2D flip-book texture sheet (texture swap on existing recipe, zero new shaders; archive: 1 file, 2.82 MB). In-game VRAM, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/out/t_missilecenterpuff_gray_8x8--3.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 15:28 UTC</span>
+                  <span class="fx-take-title">t_missilecenterpuff_gray_8x8 (style 2)</span>
+                  <span class="fx-take">t_missilecenterpuff_gray_8x8--2</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 15:28 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: flipbooks-style-2</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Pre-drawn 2D flip-book texture sheet (texture swap on existing recipe, zero new shaders; archive: 1 file, 1.67 MB). In-game VRAM, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/out/t_missilecenterpuff_gray_8x8--2.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 15:28 UTC</span>
+                  <span class="fx-take-title">t_missilecenterpuff_gray_8x8 (style 1)</span>
+                  <span class="fx-take">t_missilecenterpuff_gray_8x8--1</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 15:28 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: flipbooks-style-1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Pre-drawn 2D flip-book texture sheet (texture swap on existing recipe, zero new shaders; archive: 1 file, 3.19 MB). In-game VRAM, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/out/t_missilecenterpuff_gray_8x8--1.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 20:57 UTC</span>
+                  <span class="fx-take-title">t_missilecenterpuff_gray_8x8 (fractalnoise3d-twisted-plume)</span>
+                  <span class="fx-take">t_missilecenterpuff_gray_8x8/fractalnoise3d-twisted-plume</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 20:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 373.2 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_missilecenterpuff_gray_8x8/fractalnoise3d-twisted-plume.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 20:57 UTC</span>
+                  <span class="fx-take-title">t_missilecenterpuff_gray_8x8 (plumebus-original-smoke-default)</span>
+                  <span class="fx-take">t_missilecenterpuff_gray_8x8/plumebus-original-smoke-default</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 20:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 242.3 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_missilecenterpuff_gray_8x8/plumebus-original-smoke-default.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 20:57 UTC</span>
+                  <span class="fx-take-title">t_missilecenterpuff_gray_8x8 (fractalnoise3d-low-mist)</span>
+                  <span class="fx-take">t_missilecenterpuff_gray_8x8/fractalnoise3d-low-mist</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 20:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 230.7 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_missilecenterpuff_gray_8x8/fractalnoise3d-low-mist.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 20:57 UTC</span>
+                  <span class="fx-take-title">t_missilecenterpuff_gray_8x8 (plumebus-aftermath-recalled-cloud)</span>
+                  <span class="fx-take">t_missilecenterpuff_gray_8x8/plumebus-aftermath-recalled-cloud</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 20:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 444.7 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_missilecenterpuff_gray_8x8/plumebus-aftermath-recalled-cloud.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 20:57 UTC</span>
+                  <span class="fx-take-title">t_missilecenterpuff_gray_8x8 (stardust-smoke-plume)</span>
+                  <span class="fx-take">t_missilecenterpuff_gray_8x8/stardust-smoke-plume</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 20:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 361.4 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_missilecenterpuff_gray_8x8/stardust-smoke-plume.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 20:57 UTC</span>
+                  <span class="fx-take-title">t_missilecenterpuff_gray_8x8 (fractalnoise3d-silver-cloud)</span>
+                  <span class="fx-take">t_missilecenterpuff_gray_8x8/fractalnoise3d-silver-cloud</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 20:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 415.1 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_missilecenterpuff_gray_8x8/fractalnoise3d-silver-cloud.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" id="plasma-cannon-shot">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <span class="fx-name">Plasma Cannon — shot</span> 
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Silk &amp; Embers style</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">4 looks ready, no pick yet</span> <span class="fx-where">(the effects hub, weapon shots page)</span>
+              </div>
+              <details class="fx-looks-details">
+                <summary>All 4 looks made for this effect (newest first — tap to open)</summary>
+                <ul class="fx-take-list">
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 17:53 UTC</span>
+                  <span class="fx-take-title">consul-plasma-cannon-s2-10</span>
+                  <span class="fx-take">consul-plasma-cannon-s2-10</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 17:53 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects shots generator (gen-shots) — run: gen-shots-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 1.92 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-shots/film/page (3 files: consul-plasma-cannon-s2-10-game.jpg, consul-plasma-cannon-s2-10-game.mp4, consul-plasma-cannon-s2-10-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 17:53 UTC</span>
+                  <span class="fx-take-title">consul-plasma-cannon-s2-42</span>
+                  <span class="fx-take">consul-plasma-cannon-s2-42</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 17:53 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects shots generator (gen-shots) — run: gen-shots-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 1.92 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-shots/film/page (3 files: consul-plasma-cannon-s2-42-game.jpg, consul-plasma-cannon-s2-42-game.mp4, consul-plasma-cannon-s2-42-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 17:53 UTC</span>
+                  <span class="fx-take-title">consul-plasma-cannon-s2-15</span>
+                  <span class="fx-take">consul-plasma-cannon-s2-15</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 17:53 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects shots generator (gen-shots) — run: gen-shots-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 1.94 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-shots/film/page (3 files: consul-plasma-cannon-s2-15-game.jpg, consul-plasma-cannon-s2-15-game.mp4, consul-plasma-cannon-s2-15-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 17:53 UTC</span>
+                  <span class="fx-take-title">consul-plasma-cannon-s2-47</span>
+                  <span class="fx-take">consul-plasma-cannon-s2-47</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 17:53 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects shots generator (gen-shots) — run: gen-shots-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 1.94 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-shots/film/page (3 files: consul-plasma-cannon-s2-47-game.jpg, consul-plasma-cannon-s2-47-game.mp4, consul-plasma-cannon-s2-47-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" id="plasma-cannon-trail">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <span class="fx-name">Plasma Cannon — trail</span> 
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">8 looks ready, no pick yet</span> <span class="fx-where">(the effects hub, any-ship engines and other trails page)</span>
+              </div>
+              <details class="fx-looks-details">
+                <summary>All 8 looks made for this effect (newest first — tap to open)</summary>
+                <ul class="fx-take-list">
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 10:37 UTC</span>
+                  <span class="fx-take-title">plasmatrail_texture_02 (ether-energy-plasma-coolant-surge)</span>
+                  <span class="fx-take">plasmatrail_texture_02/ether-energy-plasma-coolant-surge</span>
+                  <span class="fx-badge">Praised</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 10:37 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> Praised (Loved — Ether preset) (13 Nov 2026)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 47.0 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/plasmatrail_texture_02/ether-energy-plasma-coolant-surge.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 10:37 UTC</span>
+                  <span class="fx-take-title">plasmatrail_texture_02 (ether-energy-warp-split-spectrum-wake)</span>
+                  <span class="fx-take">plasmatrail_texture_02/ether-energy-warp-split-spectrum-wake</span>
+                  <span class="fx-badge">Praised</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 10:37 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> Praised (Loved — Ether preset) (13 Nov 2026)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 21.9 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/plasmatrail_texture_02/ether-energy-warp-split-spectrum-wake.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 10:37 UTC</span>
+                  <span class="fx-take-title">plasmatrail_texture_02 (ether-default-neon)</span>
+                  <span class="fx-take">plasmatrail_texture_02/ether-default-neon</span>
+                  <span class="fx-badge">Praised</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 10:37 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> Praised (Loved — Ether preset) (13 Nov 2026)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 12.1 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/plasmatrail_texture_02/ether-default-neon.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 10:37 UTC</span>
+                  <span class="fx-take-title">plasmatrail_texture_02 (ether-weapons-beam-arc-welder)</span>
+                  <span class="fx-take">plasmatrail_texture_02/ether-weapons-beam-arc-welder</span>
+                  <span class="fx-badge">Praised</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 10:37 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> Praised (Loved — Ether preset) (13 Nov 2026)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 22.6 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/plasmatrail_texture_02/ether-weapons-beam-arc-welder.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 10:37 UTC</span>
+                  <span class="fx-take-title">plasmatrail_texture_02 (ether-weapons-beam-corrosive-jet)</span>
+                  <span class="fx-take">plasmatrail_texture_02/ether-weapons-beam-corrosive-jet</span>
+                  <span class="fx-badge">Praised</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 10:37 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> Praised (Loved — Ether preset) (13 Nov 2026)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 49.1 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/plasmatrail_texture_02/ether-weapons-beam-corrosive-jet.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 10:37 UTC</span>
+                  <span class="fx-take-title">plasmatrail_texture_02 (ether-weapons-beam-sniper-discharge)</span>
+                  <span class="fx-take">plasmatrail_texture_02/ether-weapons-beam-sniper-discharge</span>
+                  <span class="fx-badge">Praised</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 10:37 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> Praised (Loved — Ether preset) (13 Nov 2026)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 9.2 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/plasmatrail_texture_02/ether-weapons-beam-sniper-discharge.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 10:37 UTC</span>
+                  <span class="fx-take-title">plasmatrail_texture_02 (ether-weapons-beam-antimatter-thread)</span>
+                  <span class="fx-take">plasmatrail_texture_02/ether-weapons-beam-antimatter-thread</span>
+                  <span class="fx-badge">Praised</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 10:37 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> Praised (Loved — Ether preset) (13 Nov 2026)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 42.8 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/plasmatrail_texture_02/ether-weapons-beam-antimatter-thread.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 10:37 UTC</span>
+                  <span class="fx-take-title">plasmatrail_texture_02 (ether-weapons-beam-azure-siege)</span>
+                  <span class="fx-take">plasmatrail_texture_02/ether-weapons-beam-azure-siege</span>
+                  <span class="fx-badge">Praised</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 10:37 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> Praised (Loved — Ether preset) (13 Nov 2026)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 11.6 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/plasmatrail_texture_02/ether-weapons-beam-azure-siege.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" id="plasma-cannon-charge">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <span class="fx-name">Plasma Cannon — charge</span> 
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: our swapped pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">11 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+              <details class="fx-looks-details">
+                <summary>All 11 looks made for this effect (newest first — tap to open)</summary>
+                <ul class="fx-take-list">
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-26 14:12 UTC</span>
+                  <span class="fx-take-title">preview-t_energydome_dots_big_liquid_gray_8x4</span>
+                  <span class="fx-take">preview-t_energydome_dots_big_liquid_gray_8x4</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-26 14:12 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: flipbooks-retone</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Pre-drawn 2D flip-book texture sheet (texture swap on existing recipe, zero new shaders; archive: 1 file, 199.1 KB). In-game VRAM, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/out/retone/preview-t_energydome_dots_big_liquid_gray_8x4.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 16:30 UTC</span>
+                  <span class="fx-take-title">t_energydome_dots_big_liquid_gray_8x4 (style 7max)</span>
+                  <span class="fx-take">t_energydome_dots_big_liquid_gray_8x4--7max</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 16:30 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: silk-and-embers-7max</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Pre-drawn 2D flip-book texture sheet (texture swap on existing recipe, zero new shaders; archive: 1 file, 6.93 MB). In-game VRAM, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/out/t_energydome_dots_big_liquid_gray_8x4--7max.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 15:27 UTC</span>
+                  <span class="fx-take-title">t_energydome_dots_big_liquid_gray_8x4 (style 3)</span>
+                  <span class="fx-take">t_energydome_dots_big_liquid_gray_8x4--3</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 15:27 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: flipbooks-style-3</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Pre-drawn 2D flip-book texture sheet (texture swap on existing recipe, zero new shaders; archive: 1 file, 1.52 MB). In-game VRAM, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/out/t_energydome_dots_big_liquid_gray_8x4--3.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 15:27 UTC</span>
+                  <span class="fx-take-title">t_energydome_dots_big_liquid_gray_8x4 (style 2)</span>
+                  <span class="fx-take">t_energydome_dots_big_liquid_gray_8x4--2</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 15:27 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: flipbooks-style-2</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Pre-drawn 2D flip-book texture sheet (texture swap on existing recipe, zero new shaders; archive: 1 file, 1.48 MB). In-game VRAM, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/out/t_energydome_dots_big_liquid_gray_8x4--2.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 15:27 UTC</span>
+                  <span class="fx-take-title">t_energydome_dots_big_liquid_gray_8x4 (style 1)</span>
+                  <span class="fx-take">t_energydome_dots_big_liquid_gray_8x4--1</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 15:27 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: flipbooks-style-1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Pre-drawn 2D flip-book texture sheet (texture swap on existing recipe, zero new shaders; archive: 1 file, 1.51 MB). In-game VRAM, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/out/t_energydome_dots_big_liquid_gray_8x4--1.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-14 08:57 UTC</span>
+                  <span class="fx-take-title">t_energydome_dots_big_liquid_gray_8x4 (aeflame-shield-vortex-jade-maelstrom)</span>
+                  <span class="fx-take">t_energydome_dots_big_liquid_gray_8x4/aeflame-shield-vortex-jade-maelstrom</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-14 08:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 3.05 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_energydome_dots_big_liquid_gray_8x4/aeflame-shield-vortex-jade-maelstrom.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-14 08:57 UTC</span>
+                  <span class="fx-take-title">t_energydome_dots_big_liquid_gray_8x4 (fractalnoise-shield-veins)</span>
+                  <span class="fx-take">t_energydome_dots_big_liquid_gray_8x4/fractalnoise-shield-veins</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-14 08:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 1.92 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_energydome_dots_big_liquid_gray_8x4/fractalnoise-shield-veins.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-14 08:57 UTC</span>
+                  <span class="fx-take-title">t_energydome_dots_big_liquid_gray_8x4 (fractalnoise-shield-interference)</span>
+                  <span class="fx-take">t_energydome_dots_big_liquid_gray_8x4/fractalnoise-shield-interference</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-14 08:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 1.98 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_energydome_dots_big_liquid_gray_8x4/fractalnoise-shield-interference.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-14 08:57 UTC</span>
+                  <span class="fx-take-title">t_energydome_dots_big_liquid_gray_8x4 (fractalnoise-barrier-curtain)</span>
+                  <span class="fx-take">t_energydome_dots_big_liquid_gray_8x4/fractalnoise-barrier-curtain</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-14 08:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 2.02 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_energydome_dots_big_liquid_gray_8x4/fractalnoise-barrier-curtain.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-14 08:57 UTC</span>
+                  <span class="fx-take-title">t_energydome_dots_big_liquid_gray_8x4 (aeflame-warp-portal-amber-honeycomb)</span>
+                  <span class="fx-take">t_energydome_dots_big_liquid_gray_8x4/aeflame-warp-portal-amber-honeycomb</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-14 08:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 1.91 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_energydome_dots_big_liquid_gray_8x4/aeflame-warp-portal-amber-honeycomb.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-14 08:57 UTC</span>
+                  <span class="fx-take-title">t_energydome_dots_big_liquid_gray_8x4 (fractalnoise-force-field-cells)</span>
+                  <span class="fx-take">t_energydome_dots_big_liquid_gray_8x4/fractalnoise-force-field-cells</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-14 08:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 1.98 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/t_energydome_dots_big_liquid_gray_8x4/fractalnoise-force-field-cells.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" id="leech-field-beams">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <span class="fx-name">Leech Field — beams</span> <span class="fx-take">lm-03</span>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your pick (lm-03 · arc crackle)</span> 
+              </div>
+              <details class="fx-looks-details">
+                <summary>All 43 looks made for this effect (newest first — tap to open)</summary>
+                <ul class="fx-take-list">
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-29 17:44 UTC</span>
+                  <span class="fx-take-title">#20 pulse_laser_large--t3</span>
+                  <span class="fx-take">#20-pulse_laser_large--t3</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-29 17:44 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: gemini-stills</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 6.77 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/stills/20 (2 files: pulse_laser_large--t3-game.png, pulse_laser_large--t3.png) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-29 17:44 UTC</span>
+                  <span class="fx-take-title">#20 pulse_laser_large--t2</span>
+                  <span class="fx-take">#20-pulse_laser_large--t2</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-29 17:44 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: gemini-stills</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 6.28 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/stills/20 (2 files: pulse_laser_large--t2-game.png, pulse_laser_large--t2.png) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-29 17:44 UTC</span>
+                  <span class="fx-take-title">#20 pulse_laser_large--t1</span>
+                  <span class="fx-take">#20-pulse_laser_large--t1</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-29 17:44 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini (image generator) — run: gemini-stills</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 5.66 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-flipbooks/stills/20 (2 files: pulse_laser_large--t1-game.png, pulse_laser_large--t1.png) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-17 20:57 UTC</span>
+                  <span class="fx-take-title">trader-leech-band / lb-03</span>
+                  <span class="fx-take">lb-03</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-17 20:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-band</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 104.7 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-band/media (2 files: lb-03.webm, lb-03.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-17 20:57 UTC</span>
+                  <span class="fx-take-title">trader-leech-band / lb-02</span>
+                  <span class="fx-take">lb-02</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-17 20:57 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-band</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 113.7 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-band/media (2 files: lb-02.webm, lb-02.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-17 20:56 UTC</span>
+                  <span class="fx-take-title">trader-leech-band / lb-01</span>
+                  <span class="fx-take">lb-01</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-17 20:56 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-band</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 114.1 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-band/media (2 files: lb-01.webm, lb-01.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-17 20:56 UTC</span>
+                  <span class="fx-take-title">trader-leech-band / original</span>
+                  <span class="fx-take">original</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-17 20:56 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-band</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 124.3 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-band (2 files: original.webm, original.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-14 07:56 UTC</span>
+                  <span class="fx-take-title">pulse_laser_large (lightflares-star-blue-dwarf-cross)</span>
+                  <span class="fx-take">pulse_laser_large/lightflares-star-blue-dwarf-cross</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-14 07:56 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 7.5 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/pulse_laser_large/lightflares-star-blue-dwarf-cross.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-14 07:56 UTC</span>
+                  <span class="fx-take-title">pulse_laser_large (lightflares-preset-28-native)</span>
+                  <span class="fx-take">pulse_laser_large/lightflares-preset-28-native</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-14 07:56 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 939 B). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/pulse_laser_large/lightflares-preset-28-native.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-14 07:56 UTC</span>
+                  <span class="fx-take-title">pulse_laser_large (lightflares-preset-28)</span>
+                  <span class="fx-take">pulse_laser_large/lightflares-preset-28</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-14 07:56 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects picture generator — run: pictures-options-1114</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 6.1 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> pictures/options/pulse_laser_large/lightflares-preset-28.png &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 19:48 UTC</span>
+                  <span class="fx-take-title">trader-leech-final / trader-leech-final</span>
+                  <span class="fx-take">trader-leech-final</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 19:48 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-final</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 132.7 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-final/media (2 files: trader-leech-final.webm, trader-leech-final.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 19:48 UTC</span>
+                  <span class="fx-take-title">trader-leech-final / original</span>
+                  <span class="fx-take">original</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 19:48 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-final</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 124.3 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-final (2 files: original.webm, original.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:56 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-30</span>
+                  <span class="fx-take">s1-30</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:56 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 169.9 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-30.webm, s1-30.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:55 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-29</span>
+                  <span class="fx-take">s1-29</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:55 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 261.8 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-29.webm, s1-29.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:55 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-28</span>
+                  <span class="fx-take">s1-28</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:55 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 172.2 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-28.webm, s1-28.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:55 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-27</span>
+                  <span class="fx-take">s1-27</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:55 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 186.5 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-27.webm, s1-27.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:55 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-26</span>
+                  <span class="fx-take">s1-26</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:55 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 103.2 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-26.webm, s1-26.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:54 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-25</span>
+                  <span class="fx-take">s1-25</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:54 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 154.8 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-25.webm, s1-25.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:54 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-24</span>
+                  <span class="fx-take">s1-24</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:54 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 203.0 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-24.webm, s1-24.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:53 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-23</span>
+                  <span class="fx-take">s1-23</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:53 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 169.4 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-23.webm, s1-23.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:53 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-22</span>
+                  <span class="fx-take">s1-22</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:53 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 198.0 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-22.webm, s1-22.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:53 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-21</span>
+                  <span class="fx-take">s1-21</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:53 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 109.1 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-21.webm, s1-21.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:53 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-20</span>
+                  <span class="fx-take">s1-20</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:53 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 191.0 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-20.webm, s1-20.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:52 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-19</span>
+                  <span class="fx-take">s1-19</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 240.0 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-19.webm, s1-19.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:52 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-18</span>
+                  <span class="fx-take">s1-18</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 151.4 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-18.webm, s1-18.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:52 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-17</span>
+                  <span class="fx-take">s1-17</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 189.1 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-17.webm, s1-17.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:52 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-16</span>
+                  <span class="fx-take">s1-16</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 143.7 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-16.webm, s1-16.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:51 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-15</span>
+                  <span class="fx-take">s1-15</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:51 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 205.4 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-15.webm, s1-15.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:51 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-14</span>
+                  <span class="fx-take">s1-14</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:51 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 225.2 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-14.webm, s1-14.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:50 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-13</span>
+                  <span class="fx-take">s1-13</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:50 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 218.7 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-13.webm, s1-13.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:50 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-12</span>
+                  <span class="fx-take">s1-12</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:50 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 202.4 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-12.webm, s1-12.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:50 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-11</span>
+                  <span class="fx-take">s1-11</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:50 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 168.5 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-11.webm, s1-11.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:49 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-10</span>
+                  <span class="fx-take">s1-10</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:49 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 221.6 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-10.webm, s1-10.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:49 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-09</span>
+                  <span class="fx-take">s1-09</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:49 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 171.5 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-09.webm, s1-09.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:49 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-08</span>
+                  <span class="fx-take">s1-08</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:49 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 117.9 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-08.webm, s1-08.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:48 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-07</span>
+                  <span class="fx-take">s1-07</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:48 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 195.6 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-07.webm, s1-07.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:48 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-06</span>
+                  <span class="fx-take">s1-06</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:48 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 125.8 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-06.webm, s1-06.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:47 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-05</span>
+                  <span class="fx-take">s1-05</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:47 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 131.5 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-05.webm, s1-05.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:47 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-04</span>
+                  <span class="fx-take">s1-04</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:47 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 229.6 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-04.webm, s1-04.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:46 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-03</span>
+                  <span class="fx-take">s1-03</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:46 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 157.1 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-03.webm, s1-03.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:45 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-02</span>
+                  <span class="fx-take">s1-02</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:45 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 265.6 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-02.webm, s1-02.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:45 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / s1-01</span>
+                  <span class="fx-take">s1-01</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:45 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 137.7 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1/media (2 files: s1-01.webm, s1-01.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-13 18:44 UTC</span>
+                  <span class="fx-take-title">trader-leech-beam-s1 / original</span>
+                  <span class="fx-take">original</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-13 18:44 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects beam generator (gen-attack) — run: trader-leech-beam-s1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 2 files, 124.3 KB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> gen-attack/sheet/trader-leech-beam-s1 (2 files: original.webm, original.jpg) &middot; Second copy: Yes (2/2 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li class="fx-row fx-st-no_looks" id="leech-field-field-visual">
+            <span class="fx-dot fx-dot-no_looks" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <span class="fx-name">Leech Field — field visual</span> 
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: the original</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">no new looks made yet</span>
+              </div>
+              <div class="fx-row-meta"><span class="fx-note">0 catalogue looks recorded for this effect.</span></div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" id="citadel-shield-bubble">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <span class="fx-name">Citadel — shield bubble</span> 
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved shield filaments</span> 
+              </div>
+              <div class="fx-row-meta"><span class="fx-note">0 catalogue looks recorded for this effect.</span></div>
+            </div>
+          </li>
+          <li class="fx-row fx-st-waiting_owner" id="engines">
+            <span class="fx-dot fx-dot-waiting_owner" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <span class="fx-name">Engines</span> <span class="fx-take">consul-s1-02, consul-m1-48</span>
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: shared pictures</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">you picked two looks: choose one — &quot;liquid / ink&quot; or &quot;kinked ribbon&quot;</span> <span class="fx-where">(the effects hub, engine trails part 2 page)</span>
+              </div>
+              <details class="fx-looks-details">
+                <summary>All 21 looks made for this effect (newest first — tap to open)</summary>
+                <ul class="fx-take-list">
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 03:09 UTC</span>
+                  <span class="fx-take-title">kinked ribbon</span>
+                  <span class="fx-take">consul-m1-48</span>
+                  <span class="fx-badge fx-badge-picked">Your pick</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 03:09 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects trail-motifs generator — run: trail-motifs-r1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> Picked (one of two picks — open choice) (25 Nov 2026)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 2.18 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/trail-motifs/for-one-page (3 files: consul-m1-48-game-k8.mp4, consul-m1-48-game.jpg, consul-m1-48-game.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 08:52 UTC</span>
+                  <span class="fx-take-title">consul-s1-02</span>
+                  <span class="fx-take">consul-s1-02</span>
+                  <span class="fx-badge fx-badge-picked">Your pick</span>
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 08:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects trails generator (gen-trails) — run: gen-trails-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> Picked (one of two picks — open choice) (24 Nov 2026)</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 3.42 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-trails/film/page (3 files: consul-s1-02-game.jpg, consul-s1-02-game.mp4, consul-s1-02-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 18:08 UTC</span>
+                  <span class="fx-take-title">12-prism-monolith</span>
+                  <span class="fx-take">12</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 18:08 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.11 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 12.mp4, 12.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 18:07 UTC</span>
+                  <span class="fx-take-title">11-mercury-monolith</span>
+                  <span class="fx-take">11</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 18:07 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.06 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 11.mp4, 11.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 18:05 UTC</span>
+                  <span class="fx-take-title">10-harmonic-storm</span>
+                  <span class="fx-take">10</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 18:05 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.10 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 10.mp4, 10.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 18:02 UTC</span>
+                  <span class="fx-take-title">09-sovereign-void</span>
+                  <span class="fx-take">09</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 18:02 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.00 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 09.mp4, 09.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 18:01 UTC</span>
+                  <span class="fx-take-title">08-celestial-orbit</span>
+                  <span class="fx-take">08</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 18:01 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.16 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 08.mp4, 08.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 17:59 UTC</span>
+                  <span class="fx-take-title">07-rift-drapery</span>
+                  <span class="fx-take">07</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 17:59 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.06 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 07.mp4, 07.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 17:56 UTC</span>
+                  <span class="fx-take-title">06-phase-monolith</span>
+                  <span class="fx-take">06</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 17:56 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.19 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 06.mp4, 06.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 17:55 UTC</span>
+                  <span class="fx-take-title">05-obelisk-beacons</span>
+                  <span class="fx-take">05</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 17:55 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.08 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 05.mp4, 05.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 17:53 UTC</span>
+                  <span class="fx-take-title">04-astral-tide</span>
+                  <span class="fx-take">04</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 17:53 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.10 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 04.mp4, 04.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 17:50 UTC</span>
+                  <span class="fx-take-title">03-archaic-surge</span>
+                  <span class="fx-take">03</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 17:50 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.19 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 03.mp4, 03.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 17:20 UTC</span>
+                  <span class="fx-take-title">02-void-curtain</span>
+                  <span class="fx-take">02</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 17:20 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.12 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 02.mp4, 02.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-12-01 17:18 UTC</span>
+                  <span class="fx-take-title">01-monolith-corridor</span>
+                  <span class="fx-take">01</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-12-01 17:18 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: engine-films-r1</li>
+                  <li><strong>3. Standard:</strong> Earlier round (made before 6 Dec standard)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 12 files, 4.09 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/codex-styles/engine-films/round1-consul (12 files: 01.mp4, 01.png, glow-master.png, ...) &middot; Second copy: Yes (12/12 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 03:09 UTC</span>
+                  <span class="fx-take-title">staggered strands</span>
+                  <span class="fx-take">consul-m1-17</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 03:09 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects trail-motifs generator — run: trail-motifs-r1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 2.16 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/trail-motifs/for-one-page (3 files: consul-m1-17-game-k8.mp4, consul-m1-17-game.jpg, consul-m1-17-game.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 03:09 UTC</span>
+                  <span class="fx-take-title">scissor flick</span>
+                  <span class="fx-take">consul-m1-10</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 03:09 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects trail-motifs generator — run: trail-motifs-r1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 2.15 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/trail-motifs/for-one-page (3 files: consul-m1-10-game-k8.mp4, consul-m1-10-game.jpg, consul-m1-10-game.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-25 03:09 UTC</span>
+                  <span class="fx-take-title">plasma hooks</span>
+                  <span class="fx-take">consul-m1-24</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-25 03:09 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects trail-motifs generator — run: trail-motifs-r1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 2.19 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/trail-motifs/for-one-page (3 files: consul-m1-24-game-k8.mp4, consul-m1-24-game.jpg, consul-m1-24-game.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 08:52 UTC</span>
+                  <span class="fx-take-title">consul-s1-16</span>
+                  <span class="fx-take">consul-s1-16</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 08:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects trails generator (gen-trails) — run: gen-trails-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 3.47 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-trails/film/page (3 files: consul-s1-16-game.jpg, consul-s1-16-game.mp4, consul-s1-16-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 08:52 UTC</span>
+                  <span class="fx-take-title">consul-s1-13</span>
+                  <span class="fx-take">consul-s1-13</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 08:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects trails generator (gen-trails) — run: gen-trails-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 3.45 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-trails/film/page (3 files: consul-s1-13-game.jpg, consul-s1-13-game.mp4, consul-s1-13-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-24 08:52 UTC</span>
+                  <span class="fx-take-title">consul-s1-15</span>
+                  <span class="fx-take">consul-s1-15</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-24 08:52 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft / After Effects trails generator (gen-trails) — run: gen-trails-s1</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 3 files, 3.56 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gen-trails/film/page (3 files: consul-s1-15-game.jpg, consul-s1-15-game.mp4, consul-s1-15-game-k4.mp4) &middot; Second copy: Yes (3/3 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-23 21:51 UTC</span>
+                  <span class="fx-take-title">sh-consul</span>
+                  <span class="fx-take">sh-consul</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-23 21:51 UTC</li>
+                  <li><strong>2. Maker:</strong> EffectCraft engines generator — run: fx-engines-pages-3-4-5</li>
+                  <li><strong>3. Standard:</strong> Current pick-page standard (made before 6 Dec review)</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 6 files, 6.51 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/fx-engines/film/page (6 files: sh-consul-game.jpg, sh-consul-game.mp4, sh-consul-close.jpg, ...) &middot; Second copy: Yes (6/6 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li class="fx-row fx-st-in_game" id="death-explosion">
+            <span class="fx-dot fx-dot-in_game" aria-hidden="true"></span>
+            <div class="fx-row-body">
+              <div class="fx-row-top">
+                <span class="fx-name">Death explosion</span> 
+              </div>
+              <div class="fx-row-meta">
+                <span class="fx-now">In game: your approved Explosions Kit</span> <span class="fx-sep">&middot;</span> <span class="fx-pending">2 looks ready, no pick yet</span> <span class="fx-where">(not on a pick page yet)</span>
+              </div>
+              <details class="fx-looks-details">
+                <summary>All 2 looks made for this effect (newest first — tap to open)</summary>
+                <ul class="fx-take-list">
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-26 00:23 UTC</span>
+                  <span class="fx-take-title">frigate-death-after</span>
+                  <span class="fx-take">frigate-death-after</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-26 00:23 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: gemini-trails-p4</li>
+                  <li><strong>3. Standard:</strong> not recorded</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 1.36 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-trails/for-one-page-4/frigate-death-after-game-k8.mp4 &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+              <li class="fx-take-card">
+                <div class="fx-take-line">
+                  <span class="fx-take-time">2026-11-26 00:23 UTC</span>
+                  <span class="fx-take-title">frigate-death-before</span>
+                  <span class="fx-take">frigate-death-before</span>
+                  
+                </div>
+                <ul class="fx-facts">
+                  <li><strong>1. Made:</strong> 2026-11-26 00:23 UTC</li>
+                  <li><strong>2. Maker:</strong> Gemini — run: gemini-trails-p4</li>
+                  <li><strong>3. Standard:</strong> not recorded</li>
+                  <li><strong>4. Your verdict:</strong> no verdict recorded</li>
+                  <li><strong>5. Tech &amp; game cost:</strong> Technique: not recorded (preview archive only: 1 file, 1.34 MB). In-game pictures/memory, draws &amp; 60 fps budget check: not recorded.</li>
+                  <li><strong>6. Files &amp; second copy:</strong> helpers/gemini-trails/for-one-page-4/frigate-death-before-game-k8.mp4 &middot; Second copy: Yes (1/1 files in vault on separate drive)</li>
+                  <li><strong>7. In the game now:</strong> Not in the game</li>
+                </ul>
+              </li>
+                </ul>
+              </details>
+            </div>
+          </li>
+      </ul>
+
+    </main>
+  </div>
+</body>
+</html>
