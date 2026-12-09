@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T03:02:43Z",
+  "updated": "2026-12-09T03:36:09Z",
   "now": {
     "at": "2026-12-09T02:18:35Z",
     "text": "02:18 UTC, 9 December: the live game runs everything in main; launching works. Landing now: your 22 new sound picks (review passed, first checks green, server test runs at the front of the queue). Held: rules batch 10 with the input-delay setting riding along; the builder is fixing two small defects. Your picked looks are stacked into one build and getting their final test update. Other ships jumping on the live game: the cause looks to be in our page when it is busy, not your connection; tests are being written. The design for rules batch 12 is written. Sounds: the Stalker waits for your picks, the Consul is being built."
@@ -2953,7 +2953,7 @@
       "area": "netcode",
       "size": "medium",
       "title": "Input delay at high ping: does it remove the distracting corrections?",
-      "state": "Your rule is set (22:11 UTC, 8 December): for each ping, the smallest delay that keeps your taken-back hits under 5 %, above 6 frames where needed. So far: none needed up to 150 ms, 4 frames at 200 ms, 8 at 250 ms; 300 ms is being measured. When the table is complete the setting is built with it, and this is done.",
+      "state": "Measured with the hit-mark fix (03:36 UTC, 9 December): your own shown hits taken back drop to 1.5 % at 100 ms, 2.3 % at 150 and 3.3 % at 200 with no input delay at all; at 250 and 300 ms, 8 frames of delay give 1.8 % and 2.9 %. Only a wobbly 200 ms line sits just over your 5 % bar (5 to 6 %). The fix adds no lag: a hit mark on a ship that has just died waits for the server's word. Its tests are being written; then Auto becomes no delay up to 200 ms and 8 frames above.",
       "why": "Decide the rule and its cap from numbers, then you try how it feels.",
       "detail": ""
     },
@@ -6666,6 +6666,10 @@
     {
       "at": "2026-12-09T03:02:43Z",
       "what": "Updated item net-live-other-ship-jumps (building): Other ships jumping on the live game"
+    },
+    {
+      "at": "2026-12-09T03:36:09Z",
+      "what": "Updated item net-input-delay-above-ping (building): Input delay at high ping: does it remove the distracting corrections?"
     }
   ]
 }
