@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T15:40:39Z",
+  "updated": "2026-12-09T15:40:41Z",
   "now": {
     "at": "2026-12-09T15:35:36Z",
     "text": "15:35 UTC, 9 December: LIVE since 15:35 UTC: rules batch 10 with the input-delay setting (Settings, Account and Network; Off by default). Its live check with a real join follows at about 15:50 UTC. Also live since 13:35 UTC: looks batch 2 (63 of your 75 picks are in the game) and your sound picks on shared recordings. On their way: looks batch 3 (5 more picks; in testing, about 17:00 UTC), rules batch 11 (in testing, about 19:00 UTC), the netcode fixes (passed their second review; they land after rules batch 11). Rules finish line: 489 differences found, 281 fixed, 39 in batches 11 and 12, 11 to 22 left after that. All 15 ships have their sounds on pick pages (240 sounds wait for you on 13 pages). The complete effects ledger is live (20 pages): please judge the Consul page first."
@@ -1000,17 +1000,6 @@
       "why": "Covers first-show audit of every in-match HUD piece (B3), re-recording sweep (B4), skipping unchanged uploads (R4a), uniform slab (R4b), and executed bundles (R6).",
       "detail": "R3 was dropped after measuring 2.1 % slower. Rerun the R4a/R4b censuses first, then build one measured branch per item.",
       "size": "large"
-    },
-    {
-      "id": "rules-vindicator-mg-muzzle",
-      "lane": "to-do",
-      "area": "rules",
-      "since": "2026-12-05",
-      "title": "Check Vindicator machine-gun bullet start position against the original [SH-16]",
-      "state": "Traced on our side only (2.6 units forward and 0.14 left of the authored gun spot); original turret path not yet run.",
-      "why": "Verifies whether Vindicator bullets leave from the exact same spot as the original.",
-      "detail": "",
-      "size": "small"
     },
     {
       "id": "hud-outpost-alert-read",
@@ -6980,6 +6969,10 @@
     {
       "at": "2026-12-09T15:40:39Z",
       "what": "Removed item rules-revived-turret-same-tick-hits (Check whether revived or newly bought ring turrets can be hit in their birth update [OC-14, OC-34]): Fixed and in the game since rules batch 10 (9 December): shots can hit a turret on the very update it comes back, as in the original."
+    },
+    {
+      "at": "2026-12-09T15:40:41Z",
+      "what": "Removed item rules-vindicator-mg-muzzle (Check Vindicator machine-gun bullet start position against the original [SH-16]): Checked twice: in both games the Vindicator's machine-gun bullets start at the same spot, so there is nothing to change."
     }
   ]
 }
