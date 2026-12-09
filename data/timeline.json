@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T15:41:14Z",
+  "updated": "2026-12-09T15:41:16Z",
   "now": {
     "at": "2026-12-09T15:35:36Z",
     "text": "15:35 UTC, 9 December: LIVE since 15:35 UTC: rules batch 10 with the input-delay setting (Settings, Account and Network; Off by default). Its live check with a real join follows at about 15:50 UTC. Also live since 13:35 UTC: looks batch 2 (63 of your 75 picks are in the game) and your sound picks on shared recordings. On their way: looks batch 3 (5 more picks; in testing, about 17:00 UTC), rules batch 11 (in testing, about 19:00 UTC), the netcode fixes (passed their second review; they land after rules batch 11). Rules finish line: 489 differences found, 281 fixed, 39 in batches 11 and 12, 11 to 22 left after that. All 15 ships have their sounds on pick pages (240 sounds wait for you on 13 pages). The complete effects ledger is live (20 pages): please judge the Consul page first."
@@ -333,9 +333,9 @@
       "lane": "follow-up",
       "area": "physics",
       "since": "2026-12-06",
-      "title": "The 36 recorded collision scenes not yet exact: traced",
-      "state": "Traced 2026-12-06 (not yet checked by a reviewer): all 36 are ships against static wreckage; every position, rotation, speed, spin, contact and bounce matches the original to the last bit. Only one internal bookkeeping flag differs, on one or two updates per scene.",
-      "why": "Open: mirror the original's quirk (it keeps a stale triangle list for a moment) or stop comparing that flag. A player cannot see either.",
+      "title": "Wreck collisions: one internal bookkeeping flag",
+      "state": "Still open, not in any batch: every position, speed and bounce of the 36 wreck recordings matches the original, and only one internal flag differs on one or two updates. Nobody can see it: we either copy the original's quirk or record it as ours.",
+      "why": "Keeps the physics comparison complete.",
       "detail": ""
     },
     {
@@ -6937,6 +6937,10 @@
     {
       "at": "2026-12-09T15:41:14Z",
       "what": "Moved item rules-player-owned-units-turn-order (follow-up -> to-do): A pilot's mines, bombs and fields act in his own turn"
+    },
+    {
+      "at": "2026-12-09T15:41:16Z",
+      "what": "Updated item trace-36-scenes (follow-up): Wreck collisions: one internal bookkeeping flag"
     }
   ]
 }
