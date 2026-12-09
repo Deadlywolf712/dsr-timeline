@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T05:05:58Z",
+  "updated": "2026-12-09T05:15:16Z",
   "now": {
     "at": "2026-12-09T05:05:58Z",
     "text": "05:05 UTC, 9 December: your 22 new sound picks are live and checked. Both test servers are now used side by side: rules batch 10 with the input-delay setting should finish its test run about 09:00 UTC, your picked looks about 08:15 UTC; each then gets my file check and moves into main. Rules batch 11 passed its whole-batch review and is being prepared to land after that. Netcode: the busy-page fix is in a correction round; the hit-mark fix has its tests running. Sounds: the Stalker and the Consul wait for your picks; the Bulldog is being built."
@@ -3064,6 +3064,16 @@
       "title": "Rules batch 11: first whole-batch review",
       "state": "Reviewed (04:48 UTC, 9 December) by one Mythos 5.2 reviewer at maximum effort, both halves together: safe to land, nothing to fix first. You will notice: a Mining Colony keeps its three shield walls through its drill cycle; a Justicar's walls tilt and lift with the ship; grenades and EMP crates go off at their real height; the Marksman's upgraded scatter missile splits wider; a Research Station knocked down twice in two seconds fires both EMPs. It lands after rules batch 10; the combined branch is being prepared.",
       "why": "Your decision of 9 December: one Mythos 5.2 max reviewer for bigger batches instead of an Opus 5.5 max review per piece.",
+      "detail": ""
+    },
+    {
+      "id": "test-bottleneck-audit",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "size": "medium",
+      "title": "Make landings' tests faster",
+      "state": "Started (05:15 UTC, 9 December). Test-server time is what limits how fast work reaches main: three kinds of test must run alone, one at a time, and one of those stages has grown to about 290 files and three hours per landing. An audit from past runs is sorting which of them truly need to run alone; the rest move to the parallel stage. Also being set up: browser checks with software graphics on the second server, and landings now split their tests across both servers.",
+      "why": "You asked whether the test servers are really the bottleneck. They are, and the cause is how the tests are cut, not the hardware.",
       "detail": ""
     }
   ],
@@ -6743,6 +6753,10 @@
     {
       "at": "2026-12-09T05:05:58Z",
       "what": "Now: 05:05 UTC, 9 December: your 22 new sound picks are live and checked. Both test servers are now used side by side: rules batch 10 with the input-delay setting should finish its test run about 09:00 UTC, your picked looks about 08:15 UTC; each then gets my file check and moves into main. Rules batch 11 passed its whole-batch review and is being prepared to land after that. Netcode: the busy-page fix is in a correction round; the hit-mark fix has its tests running. Sounds: the Stalker and the Consul wait for your picks; the Bulldog is being built."
+    },
+    {
+      "at": "2026-12-09T05:15:16Z",
+      "what": "Added item test-bottleneck-audit (building): Make landings' tests faster"
     }
   ]
 }
