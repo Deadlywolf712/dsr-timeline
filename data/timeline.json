@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-09T12:46:43Z",
+  "updated": "2026-12-09T13:07:25Z",
   "now": {
     "at": "2026-12-09T09:53:14Z",
     "text": "09:53 UTC, 9 December: LIVE since 09:29 UTC: the first batch of your picked looks (release 32), checked on the live game: the after-release check passed 80 of 80, a ship launches with F, and adding ?fxlook=original still brings back every original look. In the test queue: one landing with looks batch 2 (11 more of your picks), your sound picks on shared recordings, the after-release launch check and a hit-flash fix, expected about 11:00 UTC; rules batch 10 with the input-delay setting, early afternoon UTC. Four sound pages wait for your picks: the Stalker, the Consul, the Bulldog and the Seeker. Being built: the complete effects ledger for you, one ship first."
@@ -285,6 +285,15 @@
       "title": "Your picked looks, first batch, are in main",
       "detail": "Eleven of your picked looks are now in the game together: the six ring looks, the Engineer's and the Juggernaut's engine trails, the Leviathan's swarm pods and arc-spine engine wake, the Marksman's missile, the Stinger's torsion gravity well and the turret's shield wall. Adding ?fxlook=original to the address still brings back every original look. No fight or network rule changed. Not on the live game yet: the release follows.",
       "proof": "The whole quick test stage, the quiet tests, the allocation tests and the graphics check on all 19 scenes passed; the final head passed its delta tests and a played check (5 windows of 60 seconds, no errors) before main moved. The only tests still red are two that were already red in main; their fixes ride the next rules landing."
+    },
+    {
+      "at": "2026-12-09T13:07:00Z",
+      "from": "ac026842a",
+      "to": "8e3e050f2",
+      "commits": 49,
+      "title": "Looks batch 2, shared sound picks, the launch check and a hit-flash fix are in main",
+      "detail": "Eleven more of your picked looks are in the game: Bulldog blast cannon shot and muzzle flash, Engineer mine blast and turret probe shot, Herald EMP spark, Marksman machine guns, Razor blade launcher, Seeker corrosive bolts, Stalker quill blaster, Vindicator heavy machine gun and missile turrets. Your sound picks now also play on the twelve other files that hold the same recording (Stinger, Herald, Stalker, Bulldog and six AI ships). The check after every release now launches a ship with F. Two shots ending in the same picture each get their flash and sound. No fight or network rule changed. Not on the live game yet: the release follows.",
+      "proof": "Reviewed as two whole batches by one Mythos reviewer. The whole quick test stage, 91 slow tests, the graphics check (582 graphics programs, none outside the prepared list) and a played check (5 windows of 60 seconds, no errors) passed; the fight fingerprint is identical."
     }
   ],
   "items": [
@@ -3083,16 +3092,6 @@
       "title": "Make landings' tests faster",
       "state": "Started (05:15 UTC, 9 December). Test-server time is what limits how fast work reaches main: three kinds of test must run alone, one at a time, and one of those stages has grown to about 290 files and three hours per landing. An audit from past runs is sorting which of them truly need to run alone; the rest move to the parallel stage. Also being set up: browser checks with software graphics on the second server, and landings now split their tests across both servers.",
       "why": "You asked whether the test servers are really the bottleneck. They are, and the cause is how the tests are cut, not the hardware.",
-      "detail": ""
-    },
-    {
-      "id": "fx-looks-batch-2",
-      "lane": "on-its-way",
-      "area": "effects",
-      "size": "medium",
-      "title": "Your remaining picked looks (batch 2)",
-      "state": "Reviewed and on its way (09:04 UTC, 9 December): all 11 are exactly your picks (the reviewer compared every number and every picture with your picked takes). Bulldog blast cannon shot and muzzle flash, Engineer mine blast and turret probe shot, Herald EMP spark, Marksman machine guns, Razor blade launcher, Seeker corrosive bolts, Stalker quill blaster, Vindicator heavy machine gun and missile turrets. It is being assembled into one landing with your sound picks on shared recordings, the after-release launch check and a hit-flash fix, and proved on the test servers.",
-      "why": "Every look you picked goes into the game. Three of these were first rebuilt slightly wrong; the tests caught it and they were replaced with the exact pictures before review.",
       "detail": ""
     },
     {
@@ -6982,6 +6981,10 @@
     {
       "at": "2026-12-09T12:46:43Z",
       "what": "Added item sound-finish-line (waiting-on-owner): FINISH LINE: sound"
+    },
+    {
+      "at": "2026-12-09T13:07:25Z",
+      "what": "Landed ac026842a..8e3e050f2 (49 commits): Looks batch 2, shared sound picks, the launch check and a hit-flash fix are in main [removed fx-looks-batch-2]"
     }
   ]
 }
