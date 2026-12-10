@@ -1,10 +1,10 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-10T22:36:44Z",
+  "updated": "2026-12-10T23:36:02Z",
   "now": {
-    "at": "2026-12-10T22:36:44Z",
-    "text": "The engine pull-back fix is now in main (316214b7e). Rules batch 12 is getting its round-2 review on Fable 5.2 max (covering all 8 server runs and the netcode merge); once its fixes land, we will deploy live (fixing Release 37's six late turret sounds) and kick off the streamlined finish plan."
+    "at": "2026-12-10T23:36:02Z",
+    "text": "Timeline triaged (80 already-landed/superseded items cleared: 259 -> 179). Finishing Batch 12 fixes & 9900X verification (next: Codex gpt-6.2-astra review, land & deploy live), Local Pick Studio live, and generating remaining 17 UI SFX in SoundCraft."
   },
   "landed": [
     {
@@ -354,17 +354,6 @@
       "detail": "Going to the next map without a page reload keeps the floor grid, map outline, and screen panels instead of rebuilding them. Holds about 120 to 130 MB more memory per match page for kept music."
     },
     {
-      "id": "pc-test-lane",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-06",
-      "title": "Run test suite pieces on the owner's PC",
-      "state": "Switched on 2026-12-06 for pieces of a whole test suite, at low priority with no windows. Not used for landing checks yet: in one piece six test files ran out of time on the PC.",
-      "why": "Frees server time during a whole suite. For landing checks the PC must first give the same result as the server on every file.",
-      "detail": "Runs quick chunks at below-normal priority with no visible windows while keeping landing proofs, playable checks, and page measurements on the test server.",
-      "size": "small"
-    },
-    {
       "id": "trace-36-scenes",
       "lane": "follow-up",
       "area": "physics",
@@ -372,17 +361,6 @@
       "title": "Wreck collisions: one internal bookkeeping flag",
       "state": "Still open, not in any batch: every position, speed and bounce of the 36 wreck recordings matches the original, and only one internal flag differs on one or two updates. Nobody can see it: we either copy the original's quirk or record it as ours.",
       "why": "Keeps the physics comparison complete.",
-      "detail": ""
-    },
-    {
-      "id": "rules-status",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-06",
-      "size": "small",
-      "title": "Compile checked status of every known rule difference against the original",
-      "state": "Corrected (19:08 UTC, 7 December): the working list of 466 known differences from the original had fallen behind main. 198 rows are now marked from the code: 174 fixed in main, 20 registered as deliberate differences, 4 partly fixed, each with the commit and the file that shows it (checked by script that every commit is in main and every cited file exists; read by the builder model, not re-proved by a reviewer). With the rows marked earlier, about 276 of 466 are closed. Of the rest, 16 are plainly visible in ordinary play and are in the two batches being built now or the next network batch; about 120 are sub-frame or unreachable; a handful wait for your pick.",
-      "why": "Provides one checked status list of every non-collision rule against the original game.",
       "detail": ""
     },
     {
@@ -407,17 +385,6 @@
       "detail": "In its 150 s measurement, one hazard instanced pipeline was not ready before the loading screen lifted; adding it to the scoped set resolves the block."
     },
     {
-      "id": "fx-pick-rings",
-      "lane": "building",
-      "area": "effects",
-      "since": "2026-12-01",
-      "size": "large",
-      "title": "Pick new look for rings, fields, cones, and turret shield dome [C1]",
-      "state": "Held back from the quick batch (21:40 UTC, 8 December): your six ring looks are unchanged and reviewed, but one recorded data set they ship with was made from an unclean build, and a test caught it. It is being recorded again cleanly; the looks then go into main with the next looks batch (with your engine and shot picks).",
-      "why": "You said the original looks good while the new ones came off fast and unbalanced, asked for a tasteful hybrid, and on 7 December asked where the pretty fancy styles went.",
-      "detail": "Includes 60 round-2 takes, 200 round-3 takes across 5 scenes, earlier filaments/silk-and-embers/glass looks, and rotating-relief/counterflow treatments. Wiring starts once picked."
-    },
-    {
       "id": "fx-pick-shields",
       "lane": "waiting-on-owner",
       "area": "effects",
@@ -426,17 +393,6 @@
       "state": "120 finished takes across 4 shield families built (edges within 2 %, both team hues) waiting for your pick.",
       "why": "The home base outer barrier, sector walls, research dome, and quantum/probe dome still use original art.",
       "detail": "Wiring into the game needs a state-mesh shield route once a look is chosen."
-    },
-    {
-      "id": "fx-pick-new-looks",
-      "lane": "building",
-      "area": "effects",
-      "since": "2026-12-02",
-      "size": "medium",
-      "title": "Your picked looks into the game (rings, engine trails, shots and walls)",
-      "state": "Passed review as one build (02:33 UTC, 9 December): every look matches your picked take; nothing to fix. Being landed now on its own, right behind your sound picks. One small difference from a take, on purpose: the Leviathan swarm's sparks stop when a pod dies. After it lands you get short in-game films of each look.",
-      "why": "These are the looks you picked on the effects pages; they go into the one version of the game, switched on.",
-      "detail": "EMP turret discharge has 6 takes; cloak-break flash has varied takes (two gold takes risk looking like a third team); respawn lamps recommend take 01, 05, or current; telegraph cones ask whether colours may change; non-beam muzzle/hit/vent/warp flashes await round-3 film."
     },
     {
       "id": "fx-pick-engine-trails",
@@ -509,66 +465,6 @@
       "detail": ""
     },
     {
-      "id": "decide-starting-crate-delay",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-12-05",
-      "title": "Starting crates: keep instant spawn or match original 0.1 s delay? [OC-38]",
-      "state": "Decided by you (23:34 UTC, 7 December): accept ours. To do: write it down as a deliberate difference.",
-      "why": "Decides whether to document instant crate spawning as deliberate or add the 0.1 s delay.",
-      "detail": "Applies to outpost starting crates and Discovery start sectors."
-    },
-    {
-      "id": "decide-local-respawn-rules",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-12-05",
-      "title": "Local Freeplay and lessons: keep 10 s under-attack waves and long-distance respawn? [MF-03]",
-      "state": "Decided by you (23:33 UTC, 7 December): keep ours. To do: write it down as a deliberate difference.",
-      "why": "Whether the original's local matches used those live-server switches is unknown, so it needs your preference.",
-      "detail": ""
-    },
-    {
-      "id": "decide-discovery-loss-scripts",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-12-05",
-      "title": "Lost Discovery jump: keep scripts stopped at the end or copy original bug? [ER-12]",
-      "state": "Double check done (00:09 UTC, 8 December), as you asked: ours is not a bug. Stopping the stage scripts at the end only prevents pop-ups, chimes and respawns on a ship that is already lost; the defeat sequence, Fame and the crew drop are untouched. Stays as a fix; to do: one guard test and the line that writes it down.",
-      "why": "Flagged as a possible original bug; needs your word on whether to keep ours or copy the original.",
-      "detail": ""
-    },
-    {
-      "id": "decide-freeplay-home-mark",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-12-05",
-      "title": "Freeplay home HUD and minimap mark: nothing, protected, or exposed? [HUD-08]",
-      "state": "The original is read (00:09 UTC, 8 December): on the minimap it draws the hollow double-line hex for the Freeplay home in the team's blue, without flashing, and it shows no HUD text at all. So: one small page change to the minimap mark, no text. Next: tests, build, review.",
-      "why": "Decides what Freeplay players see for their home base on the HUD and minimap.",
-      "detail": "The original takes its exposed display path for the Freeplay home; what that draws has not been traced yet."
-    },
-    {
-      "id": "decide-scoreboard-versus-word",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-12-05",
-      "title": "Scoreboard VERSUS view: drop the NEMESIS/DOMINATING word beside the icon? [HUD-15]",
-      "state": "Design check done (00:09 UTC, 8 December): a small page change, with the rows kept from jumping sideways online and offline. Next: tests, build, review.",
-      "why": "Keeping the word makes player levels and names shift sideways each time you toggle between SCORE and VERSUS.",
-      "detail": ""
-    },
-    {
-      "id": "decide-freeplay-upgrade-chime",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-12-05",
-      "title": "Freeplay start: stay silent or play the UPGRADED OUTPOST chime? [SND-08]",
-      "state": "The original is read (00:09 UTC, 8 December): the words UPGRADED OUTPOST can never be seen in Freeplay there (the HUD is hidden while loading), but the chime does play once under the loading screen. So 'like the original' means the chime alone, no text. Next: tests, build, review. Say so on your decisions page if you would rather keep it silent.",
-      "why": "Decides whether to leave Freeplay silent at start or attempt to mirror the original's loading-time chime.",
-      "detail": ""
-    },
-    {
       "id": "decide-structure-shortcuts-online",
       "lane": "waiting-on-owner",
       "area": "decisions",
@@ -576,16 +472,6 @@
       "title": "Structure shortcuts online: keep free or add menu-like drawback? [OC-20]",
       "state": "Optional open question: the off-by-default Structure shortcuts setting lets a pilot hand over ore while flying and shooting, including online.",
       "why": "In the original, opening the structure menu stops firing and leaves the ship drifting; decide if online shortcuts should carry a cost.",
-      "detail": ""
-    },
-    {
-      "id": "decide-crew-scoreboard-visit",
-      "lane": "building",
-      "area": "decisions",
-      "since": "2026-12-05",
-      "title": "Capital-visit crew SCORE board: show all teams or only the crew? [HUD-17]",
-      "state": "Cleared (05:50 UTC, 8 December): the red test that got your four taste choices pulled from landing 23 was a flaky test, not this change: the very same code passed when the test ran a second time. They are reviewed and ready, and go into main in a quick landing right behind landing 23. The flaky test itself is being fixed.",
-      "why": "The earlier crew-scoreboard choice covered Conquest pilots only; decide whether to register ours or match the original for the visiting crew.",
       "detail": ""
     },
     {
@@ -609,17 +495,6 @@
       "detail": ""
     },
     {
-      "id": "decide-deploy-live-game",
-      "lane": "built",
-      "area": "hosting",
-      "since": "2026-12-05",
-      "size": "small",
-      "title": "Put the new main builds on the live game",
-      "state": "YOUR 22 NEW SOUND PICKS ARE LIVE since 04:46 UTC, 9 December (landing 31: 13 Justicar and 9 Leviathan). Checked on the live game: the smoke passed 80 of 80; all 44 remastered sound files answer (the 22 new ones among them), with no sound fallback; with ?soundlook=original the page asks for none of them, and that option (and ?fxlook=original) is kept when you join from the menu. Launching a ship with F was proven on the release before this one (the launch code did not change). Add ?soundlook=original to the address to hear the originals.",
-      "why": "Your standing go of 7 December: anything finalized goes to the live game without asking.",
-      "detail": "Report: claude-merge/release-landing-31-1209-opus.md."
-    },
-    {
       "id": "fx-regen-structure-families",
       "lane": "built",
       "area": "effects",
@@ -629,17 +504,6 @@
       "why": "Restores the two tier I EMP turrets' charge cones to their authored brightness (currently dim) and updates ten structure effect families.",
       "detail": "Should be regenerated with the structure conversion tool on main-next rather than merging old generated files, keeping its test and verifying all 6,288 catalogue IDs.",
       "size": "medium"
-    },
-    {
-      "id": "fx-gpu-loading-hold",
-      "lane": "built",
-      "area": "effects",
-      "since": "2026-11-28",
-      "title": "Loading screen waits for particle compute programs with fast CPU fallback [A8]",
-      "state": "Built on a branch after the shader split merged; needs its round-4 fix pass (including the online no-match bind gap) and a review.",
-      "why": "Prevents effects from being missing or late in the first seconds of a match without ever hanging the loading screen.",
-      "detail": "Needs tests first for device loss before lift, online no-match bind gap, Firefox and WebKit fallback paths, and loading tests.",
-      "size": "large"
     },
     {
       "id": "gpu-cmd-diet",
@@ -697,17 +561,6 @@
       "size": "medium"
     },
     {
-      "id": "net-pred-quality-report",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-11-30",
-      "size": "large",
-      "title": "Complete the 36-cell online hit-prediction quality report",
-      "state": "Measured and answered (18:54 UTC, 7 December) on today's main: 36 six-second cells and 27 one-minute 12 v 12 fights, at 50, 100 and 200 ms, on clean and lossy lines. With prediction, in 95 % of frames another player is drawn within 0 to 0.8 units of where the server has it, AI ships within 0, bots within 0.9 to 5.2 units (a scout is 10 units long). Drawing ships in the past instead (computed from the same fights) would put bots 22 to 52 units off where your shot lands, other players 7 to 12, AI ships 9 to 22. Of the hits your screen showed for your shots, 94 to 100 % were real; of the hits shown on you, 86 to 98 %. So prediction is clearly better at every ping tested, and the netcode stays. Three things to improve came out of it: bots' controls reach the page late, a ship drawn wrongly eases back too slowly, and several lost packets in a row make the page guess for longer. Those are being measured now. The figures are going onto your Prediction Ledger page. Limits: the drawn-in-the-past figures are arithmetic on recorded fights, not a played build; the pilots are scripted.",
-      "why": "Measures how often players see hits the server never counted (18 % own hits and 24.5 % hits taken extra in the 200 ms burst-loss Guard fight) so the worst causes can be fixed.",
-      "detail": "Needs the remaining 34 cells run, hit-prediction data tables filled, weapon-inventory calibration finished, and extra-hit causes ranked."
-    },
-    {
       "id": "tools-rules-replay",
       "lane": "built",
       "area": "tools-and-tests",
@@ -726,17 +579,6 @@
       "title": "Decide to land or archive three built test harnesses",
       "state": "Built and used for earlier runs (stage-6 random capture generator, test-line receipt checker, background/scene shot harness), not on main.",
       "why": "Prevents useful test tools from sitting orphaned on old branches.",
-      "detail": "",
-      "size": "small"
-    },
-    {
-      "id": "tools-long-lane-and-rust-stage",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-05",
-      "title": "Land test-server long-lane and Rust-stage runner branches",
-      "state": "Rust-stage branch is reviewed mergeable and long-lane branch has fixes in progress; neither is merged to main.",
-      "why": "Keeps test-runner tooling in version control alongside the game.",
       "detail": "",
       "size": "small"
     },
@@ -917,28 +759,6 @@
       "size": "large"
     },
     {
-      "id": "fx-turret-platform-team-color",
-      "lane": "to-do",
-      "area": "effects",
-      "since": "2026-12-05",
-      "title": "Keep mini-turret platforms in the last capturer's colour after an outpost core dies [FX-03]",
-      "state": "Traced, no tests or fix yet; one client parent-chain link needs checking first.",
-      "why": "Currently turns mini-turret platforms amber while their guns stay blue or red, a visible mismatch in matches.",
-      "detail": "",
-      "size": "small"
-    },
-    {
-      "id": "fx-ownerless-structure-lamps",
-      "lane": "to-do",
-      "area": "effects",
-      "since": "2026-12-05",
-      "title": "Ownerless research station, sensor relay, and mining colony lamp details [FX-04, FX-05, FX-12, FX-13]",
-      "state": "Traced (draft test written for research panel brightness), not built.",
-      "why": "Matches ownerless research-station lower panel brightness (plain white vs 0.4), 0.1 s lamp-off delay on research stations and turret-less mining colonies, and ownerless sensor relay lamps.",
-      "detail": "",
-      "size": "medium"
-    },
-    {
       "id": "fx-shield-break-dual-hit",
       "lane": "to-do",
       "area": "effects",
@@ -1049,17 +869,6 @@
       "size": "small"
     },
     {
-      "id": "bots-physics-kill-ai-timing",
-      "lane": "to-do",
-      "area": "bots",
-      "since": "2026-12-05",
-      "title": "AI targeting on the update a ship dies to a direct physics hit [ED-05]",
-      "state": "Traced, not started; rigid-shot collision timing needs one direct read.",
-      "why": "In the original, escorts, turrets, and drones still see a physics-killed target for that update instead of dropping it early and locking another ship for 2 s.",
-      "detail": "",
-      "size": "medium"
-    },
-    {
       "id": "rules-assist-award-edges",
       "lane": "to-do",
       "area": "rules",
@@ -1126,17 +935,6 @@
       "size": "medium"
     },
     {
-      "id": "lessons-cut-crate07-trace",
-      "lane": "to-do",
-      "area": "lessons",
-      "since": "2026-12-05",
-      "title": "Check whether a cut Crate07 line can block spending a point in Piloting [LS-04]",
-      "state": "Traced as unsettled; listener sits outside the lesson packages.",
-      "why": "Needs one trace to confirm whether cutting Crate07 creates a fifth Piloting dead end.",
-      "detail": "",
-      "size": "small"
-    },
-    {
       "id": "ui-leveled-up-focus-and-tips",
       "lane": "to-do",
       "area": "interface",
@@ -1146,17 +944,6 @@
       "why": "Currently leaves the LEVELED UP bar visible while its ping is paused under the comm wheel, idle warning, pop-up, structure menu, options, or end banner.",
       "detail": "Also checks the capital-ship destroyed-within-5-s tip [HUD-23] and late-joiner/start Upgrade Outposts tip rules [HUD-05, HUD-06].",
       "size": "medium"
-    },
-    {
-      "id": "physics-free-rows-and-mine-torque",
-      "lane": "on-its-way",
-      "area": "physics",
-      "since": "2026-12-04",
-      "size": "large",
-      "title": "Free-flying shots and drones, and the Engineer mine's push",
-      "state": "In rules batch 11, landing tonight: free-flying shots keep the original's locked rotation (a spent missile that hits a wreck now nearly stops). The Engineer mine's tipping push is in the game since rules batch 10; one recording from the original to confirm shots and drones follows in rules batch 12.",
-      "why": "You asked for physics close to 1:1.",
-      "detail": ""
     },
     {
       "id": "physics-tilted-hull-and-3d-mounts",
@@ -1214,28 +1001,6 @@
       "size": "large"
     },
     {
-      "id": "triage-f03",
-      "lane": "on-its-way",
-      "area": "rules",
-      "since": "2026-11-28",
-      "size": "medium",
-      "title": "Marksman scatter missile split, crate single blast, lesson script timers",
-      "state": "In rules batch 11, landing tonight: the Marksman II to IV scatter missile splits on the original's wider ring. The crate's single blast and the mini-missile timing are in the game since rules batch 8; the lesson script timers were checked and are not a difference.",
-      "why": "Changes where scatter missiles hit.",
-      "detail": "11-28 rules audit fix #3 (covers findings 29, B22, B45)."
-    },
-    {
-      "id": "triage-f09",
-      "lane": "waiting-on-owner",
-      "area": "rules",
-      "since": "2026-11-28",
-      "size": "medium",
-      "title": "Ore transfer requests on bad links, upgrade-before-XP order, and pickup outcomes [F09, OC-26, OC-27]",
-      "state": "In main since landing 18 (7 December, 14:11 UTC): one tap of TRANSFER ORE gives exactly 5 ore whatever the connection does, and a level-up paid by your ore comes before your XP, as in the original. One call left for you: the original plays a second pickup sound for a ship that takes nothing; it looks like an accident of the original, so ours keeps one sound unless you say otherwise.",
-      "why": "A player on a bad connection can lose ore he did not mean to give.",
-      "detail": "11-28 rules audit fix #9 (covers findings 39, B30, B42, B55)."
-    },
-    {
       "id": "triage-f10",
       "lane": "to-do",
       "area": "rules",
@@ -1278,61 +1043,6 @@
       "state": "The lesson voice rules are in the game. In rules batch 12, designed: after an Escape Run ends, the crew stays connected until the result is saved, as in the original.",
       "why": "A result should never be lost because players were dropped too early.",
       "detail": "11-28 rules audit fix #19 (covers finding B49)."
-    },
-    {
-      "id": "triage-d01",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-11-28",
-      "title": "Document equal-type collision body order after a freed slot is reused [D01]",
-      "state": "Decided by owner (approved 2026-12-02, narrowed 2026-12-03 with C3 fixes on their way); still needs its row written into the deliberate-differences register.",
-      "why": "Records keeping stable remake ordering for the unlearnable equal-type recycled-slot tie while plain capsule and station-ball rules match the original.",
-      "detail": "11-28 rules audit documentation choice #1 (covers finding B01).",
-      "size": "small"
-    },
-    {
-      "id": "triage-d02",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-11-28",
-      "title": "Document simultaneous collision callback order across different partners [D02]",
-      "state": "Decided by owner (approved 2026-12-02); still needs its row written into the deliberate-differences register.",
-      "why": "Records keeping remake collector order when a shot touches multiple independent partners on the exact same update.",
-      "detail": "11-28 rules audit documentation choice #2 (covers finding B07).",
-      "size": "small"
-    },
-    {
-      "id": "triage-d03",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-11-28",
-      "title": "Document opaque world IDs and compact storage slots [D03]",
-      "state": "Decided by owner (approved 2026-12-02); still needs its row written into the deliberate-differences register.",
-      "why": "Records that internal entity IDs and compact storage slots need not mirror original memory addresses while visible gameplay rules match.",
-      "detail": "11-28 rules audit documentation choice #3 (covers finding B15).",
-      "size": "small"
-    },
-    {
-      "id": "triage-d04",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-11-28",
-      "title": "Document separate gameplay random streams instead of one shared global stream [D04, MF-10]",
-      "state": "Decided by owner (approved 2026-12-02, separate guard-ship dice confirmed 2026-12-03); register still prints OPEN and needs updating.",
-      "why": "Keeps weapon spread and mid-match random rolls locally repeatable across online prediction and rewind.",
-      "detail": "11-28 rules audit documentation choice #4 (covers finding B19).",
-      "size": "small"
-    },
-    {
-      "id": "triage-d05",
-      "lane": "to-do",
-      "area": "decisions",
-      "since": "2026-11-28",
-      "title": "Document network publication at the post-step host boundary [D05]",
-      "state": "Decided by owner (approved 2026-12-02); still needs its row written into the deliberate-differences register.",
-      "why": "Records publishing snapshots and events at the remake's post-step host boundary while preserving causal event order.",
-      "detail": "11-28 rules audit documentation choice #5 (covers finding B57).",
-      "size": "small"
     },
     {
       "id": "triage-h01",
@@ -1549,16 +1259,6 @@
       "detail": ""
     },
     {
-      "id": "fx-stale-outpost-glow-mask",
-      "lane": "follow-up",
-      "area": "effects",
-      "since": "2026-12-05",
-      "title": "Repaint stale medium-outpost spire glow mask [FX-14]",
-      "state": "Traced; faint speck below the play plane sits where the original is dark.",
-      "why": "Keeps regenerated outpost glow masks matching the original assets.",
-      "detail": ""
-    },
-    {
       "id": "fx-chain-arc-visual-edges",
       "lane": "follow-up",
       "area": "effects",
@@ -1566,16 +1266,6 @@
       "title": "Chain Lightning arc visual edge details [FX-01, FX-02, FX-10, FX-11]",
       "state": "Traced low-impact visual edges, not started.",
       "why": "Covers drawing arcs at a raised drill's real height, verifying cloaked-target arcs, matching chain origin position, and keeping arcs for 1 update when a beam loses its target.",
-      "detail": ""
-    },
-    {
-      "id": "fx-escape-destruction-field-art",
-      "lane": "follow-up",
-      "area": "effects",
-      "since": "2026-12-05",
-      "title": "Escape Run destruction field placeholder box [FX-09]",
-      "state": "Traced; no original art for the field has been found yet.",
-      "why": "Currently flashes a placeholder box for 0.2 s after an Escape Run jump ends.",
       "detail": ""
     },
     {
@@ -1629,16 +1319,6 @@
       "detail": ""
     },
     {
-      "id": "net-offscreen-drone-threat-fade",
-      "lane": "follow-up",
-      "area": "netcode",
-      "since": "2026-12-05",
-      "title": "Drones under an off-screen leader hold hit threat ~0.07 s too long on clients [NET-20]",
-      "state": "Known failing test kept by design after Rules Batch 1.",
-      "why": "Closes once client prediction shares the server's threat-fade timing for off-screen drone squads.",
-      "detail": ""
-    },
-    {
       "id": "net-chain-arcs-byte-note",
       "lane": "follow-up",
       "area": "netcode",
@@ -1676,16 +1356,6 @@
       "title": "Respawn list can stay up to 1 s stale if a launch-list message drops [NET-06]",
       "state": "Accepted by the far-launch ruling; original per-packet resend unread.",
       "why": "A dropped launch-list update can briefly leave a gone probe listed or delay showing a newly placed one.",
-      "detail": ""
-    },
-    {
-      "id": "net-disconnect-buffered-inputs",
-      "lane": "follow-up",
-      "area": "netcode",
-      "since": "2026-12-05",
-      "title": "Disconnected pilot's ship flies up to 0.13 s of buffered inputs before removal [NET-08]",
-      "state": "Kept by review without a register line.",
-      "why": "Original removes a dropped ship immediately; ours plays up to 8 already-sent inputs before bot takeover or clearing the seat.",
       "detail": ""
     },
     {
@@ -1729,16 +1399,6 @@
       "detail": ""
     },
     {
-      "id": "bots-tilted-drone-lock-cone",
-      "lane": "follow-up",
-      "area": "bots",
-      "since": "2026-12-05",
-      "title": "Service Drone lock cone on tilted Stinger or Juggernaut hulls [ED-16]",
-      "state": "Traced, needs second read and lock.",
-      "why": "Original builds the lock cone from the ship's full 3D orientation rather than gun yaw alone.",
-      "detail": ""
-    },
-    {
       "id": "bots-ai-registration-and-rejoin",
       "lane": "follow-up",
       "area": "bots",
@@ -1759,16 +1419,6 @@
       "detail": ""
     },
     {
-      "id": "rules-escape-run-clock-and-end-order",
-      "lane": "on-its-way",
-      "area": "rules",
-      "since": "2026-12-05",
-      "title": "Escape Run clock order and the last update of a run",
-      "state": "In rules batch 11, landing tonight: Escape Run updates its clock and probe waves before respawns, as the original does. The two end-of-run cases were checked and kept as ours: the run has already ended, so nothing changes.",
-      "why": "Discovery's probe waves come 1/60 s earlier, as in the original.",
-      "detail": ""
-    },
-    {
       "id": "rules-escape-battery-and-far-launch-check",
       "lane": "follow-up",
       "area": "rules",
@@ -1786,16 +1436,6 @@
       "title": "Small code tidy-ups from rule reviews",
       "state": "No difference from the original is left here: the rows were checked (one kept as ours, two not differences). Only small tidy-ups of our own code remain; they do not count toward the rules finish line.",
       "why": "Keeps the code easy to extend.",
-      "detail": ""
-    },
-    {
-      "id": "lessons-upgrade-objective-text",
-      "lane": "follow-up",
-      "area": "lessons",
-      "since": "2026-12-05",
-      "title": "Piloting upgrade-step objective text and menu-focus refresh [LS-05 to LS-07, LS-22, LS-23]",
-      "state": "Traced small lesson UI follow-ups, not locked.",
-      "why": "Matches objective text updates after the first Mags press and pad REVERT, re-runs upgrade restrictions when switching pause tabs, and checks live menu state.",
       "detail": ""
     },
     {
@@ -1829,16 +1469,6 @@
       "detail": ""
     },
     {
-      "id": "ui-respawn-placeholder-and-always-launch",
-      "lane": "follow-up",
-      "area": "interface",
-      "since": "2026-12-05",
-      "title": "Remove grey respawn placeholder rows and offer always-launchable outposts [HUD-25, HUD-26]",
-      "state": "Traced in the launch-every-mode review, needs locks and a page builder.",
-      "why": "Hides placeholder lines like 'forward structure (none owned)' and offers both outposts after capturing in Piloting.",
-      "detail": ""
-    },
-    {
       "id": "ui-respawn-timer-and-scoreboard-level",
       "lane": "follow-up",
       "area": "interface",
@@ -1856,16 +1486,6 @@
       "title": "Far launch-list probe naming and departed-owner label [HUD-04, HUD-21]",
       "state": "Traced follow-ups from the far-launch reviews.",
       "why": "Checks how unchosen far probes display owner names and UNDER ATTACK, and keeps a departed owner's pilot number on surviving probes.",
-      "detail": ""
-    },
-    {
-      "id": "ui-radar-selectable-launch-only",
-      "lane": "follow-up",
-      "area": "interface",
-      "since": "2026-12-05",
-      "title": "Mark only selectable launch points on radar when long-distance respawn is off [HUD-27]",
-      "state": "Traced backlog follow-up (only affects servers with long-distance respawn turned off).",
-      "why": "Matches the original's scanner and radar marks when long-distance respawn is disabled.",
       "detail": ""
     },
     {
@@ -1916,26 +1536,6 @@
       "title": "Minor HUD chime timing edges: death update, post-launch 0.1 s, end banner [SND-09 to SND-12]",
       "state": "Traced tiny audio timing edges (barely noticeable).",
       "why": "Checks whether a level-up ping fires on the death tick, matches the 0.1 s post-launch cue delay, and checks muting behind the match-end banner.",
-      "detail": ""
-    },
-    {
-      "id": "sound-false-launch-points-chime",
-      "lane": "follow-up",
-      "area": "sound",
-      "since": "2026-12-05",
-      "title": "Suppress false launch-points-changed chime on reconnect or seat change [SND-14]",
-      "state": "Noted follow-up from the far-launch list landing.",
-      "why": "A dead player with far launch points can hear a false chime while the list empties briefly on reconnect, seat change, or next match.",
-      "detail": ""
-    },
-    {
-      "id": "physics-margin-compare-capture",
-      "lane": "on-its-way",
-      "area": "physics",
-      "since": "2026-12-05",
-      "title": "Contact check asks 'close enough?' once, as the original",
-      "state": "In rules batch 11, landing tonight: the physics contact check asks 'close enough?' once, the original's way, instead of twice. Nobody can see it; it keeps contacts exact to the last digit.",
-      "why": "You asked for physics close to 1:1.",
       "detail": ""
     },
     {
@@ -2031,15 +1631,6 @@
       "size": "large"
     },
     {
-      "id": "effect-pick-ledger",
-      "lane": "built",
-      "area": "effects",
-      "title": "Effects ledger: try the first page (rings and fields)",
-      "state": "Tried by you on 7 December: six picks made on the rings and fields pages and saved into the ledger folder.",
-      "why": "The first family page (rings and fields) is built first so you can try it and correct it before the other six are made.",
-      "detail": ""
-    },
-    {
       "id": "silent-mine-blast-conquest",
       "lane": "follow-up",
       "area": "sound",
@@ -2118,16 +1709,6 @@
       "size": "medium"
     },
     {
-      "id": "sound-conquest-results-fame-count",
-      "lane": "follow-up",
-      "area": "interface",
-      "size": "medium",
-      "title": "Conquest results: the Fame count and its sounds",
-      "state": "In main since landing 22 (8 December, 01:15 UTC): the Conquest results count the Fame bars up with their filling and stop sounds, as the original does. Still open by your decision: the level-up chime, which waits for account leveling.",
-      "why": "A difference from the original that is seen after every Conquest match.",
-      "detail": ""
-    },
-    {
       "id": "sound-results-review-followups",
       "lane": "follow-up",
       "area": "sound",
@@ -2201,46 +1782,6 @@
       "detail": ""
     },
     {
-      "id": "sound-neon-listening",
-      "lane": "built",
-      "area": "sound",
-      "size": "medium",
-      "title": "The Warden's sounds: your picks",
-      "state": "Done (07:33 UTC, 8 December): your picks for the Warden's 18 sounds are in, including the two you moved to first-page takes (probe ready again: take 12; shock cannon firing: take 18). Next for these 18: the picked takes are polished and put into the game as the Warden's sounds.",
-      "why": "Your direction of 7 December: the sound studio comes first; the generated sounds may be dropped if building works.",
-      "detail": ""
-    },
-    {
-      "id": "sound-one-ledger",
-      "lane": "waiting-on-owner",
-      "area": "sound",
-      "size": "medium",
-      "title": "One sound ledger: a page to hear the shortlists and pick",
-      "state": "The first sound page is up for you to try (7 December): six sounds, one on screen at a time, the listening model's shortlist on top, every other take still playable, three lock-on tones built from scratch, and your picks saved as you tap. Tell me if the format works; the next pages (12 more sounds are ready, the rest are being listened to) are published in the same form once it does.",
-      "why": "You picked sounds before and must never have to pick them twice. A page and its picks belong to the account that published it, so the real copy has to live on your disk.",
-      "detail": ""
-    },
-    {
-      "id": "ledgers-backup-registry",
-      "lane": "building",
-      "area": "tools-and-tests",
-      "size": "small",
-      "title": "Back up every page that holds your choices, with one registry",
-      "state": "Every page database reachable on 6 December is saved in a folder on your Desktop (Dead Star Ledger Backups), with a list of every page. Four ledgers were live on the other account and cannot be opened from this one: the Effects Art Ledger and its first family page (both already rebuilt on this account), the Prediction Ledger (being rebuilt now, 7 December) and the Renderer Ledger (94 rows saved; rebuilt next, the same way: a folder on your Desktop that is the truth, and a page published from it).",
-      "why": "Effects was fixed this way in the morning and sound was not; the same protection now covers every ledger, so an account change costs a republish and never your choices.",
-      "detail": ""
-    },
-    {
-      "id": "perf-first-match-late-picture",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "size": "large",
-      "title": "One skipped picture early in every match (the browser tidying memory)",
-      "state": "The test build is ready (16:05 UTC, 8 December): one switch that makes the page keep its effects library instead of dropping it mid-load. The four-way test-server run is queued behind fight batch 9's runs; the change lands only if the early-match hitch really shrinks.",
-      "why": "Steady pictures come first; this is one repeatable hitch early in every match.",
-      "detail": ""
-    },
-    {
       "id": "perf-lift-gpu-answer-slower",
       "lane": "follow-up",
       "area": "graphics-and-speed",
@@ -2248,26 +1789,6 @@
       "title": "The graphics chip answers 0.2 s later at a match start than a day ago",
       "state": "Found 7 December: at the moment a match appears, the graphics chip's answer now takes about 0.3 s where it took under 0.1 s on main of the day before (measured on the test server, with and without page batch 8). Something landed in between made it slower; not traced yet. It costs every match start about 0.2 s.",
       "why": "Loading time: every match start waits for that answer.",
-      "detail": ""
-    },
-    {
-      "id": "load-gate-end-readbacks",
-      "lane": "follow-up",
-      "area": "graphics-and-speed",
-      "size": "small",
-      "title": "Move page batch 8's picture warm-up out of the launch wait",
-      "state": "Found 7 December: at the end of loading, page batch 8 copies 41 small pictures back from the graphics chip in one 0.2 s step. On a fast PC that step now falls inside the short quiet wait before the match appears and adds about 0.17 s. Move it earlier or split it. Belongs to Next map without a rebuild [B1].",
-      "why": "It is the whole cause of page batch 8 showing the next match 0.17 s later than the old build on a fast PC.",
-      "detail": ""
-    },
-    {
-      "id": "tools-disk-cleanup",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "size": "small",
-      "title": "Free disk space on your PC, safely",
-      "state": "Done (06:35 UTC, 8 December): drive F: has 371 GB free (0.4 GB this morning). Deleted: 314 GB of old, rebuildable build output and 34 GB of effects leftovers that were not looks (caches, page copies, and raw frame dumps whose finished film sits beside them). Untouched: every take, pick, film and render master; the Effects Ledger's check reads the same before and after. Still to do, later: about 65 GB of effects material that no ledger knows about gets registered in the Effects Ledger before anything is decided about it.",
-      "why": "C: had under 8 GB free, and a full disk would stop the builds.",
       "detail": ""
     },
     {
@@ -2331,16 +1852,6 @@
       "detail": ""
     },
     {
-      "id": "tools-branch-sweep",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "size": "medium",
-      "title": "Find every piece of work that was started and never finished",
-      "state": "Your yes (23:31 UTC, 7 December): 234 old branches whose work is in main another way, replaced, or scratch were deleted at 23:50 UTC (none refused). Each one is recorded with the command that brings it back. 593 branches remain: work in flight, unfinished work, and branches still checked out.",
-      "why": "Your words of 7 December: AI starts on something but never finishes. This finds every such piece instead of waiting to stumble on them.",
-      "detail": ""
-    },
-    {
       "id": "ui-upgrade-screen-your-pick",
       "lane": "to-do",
       "area": "interface",
@@ -2348,16 +1859,6 @@
       "title": "The upgrade screen you picked on 4 November (#2 revised) as the default",
       "state": "Found in the branch sweep of 7 December: built as the default on 4 November, never merged; the game still shows the October screen. Next: re-base onto today's menus, typecheck and the interface tests, show it to you once, land.",
       "why": "It is your pick and it never reached the game.",
-      "detail": ""
-    },
-    {
-      "id": "tools-tripo-cookbook",
-      "lane": "follow-up",
-      "area": "tools-and-tests",
-      "size": "small",
-      "title": "The Tripo cookbook (prompt patterns, limits, true credit costs) into main",
-      "state": "The Tripo cookbook is in main since landing 18 (7 December, 14:11 UTC). Left from the same old branch: the wreck kit, which waits for the late visual pass.",
-      "why": "A helper following the rule found nothing to add to.",
       "detail": ""
     },
     {
@@ -2501,16 +2002,6 @@
       "detail": ""
     },
     {
-      "id": "hosting-go-leak-row-swings",
-      "lane": "follow-up",
-      "area": "hosting",
-      "size": "small",
-      "title": "The Go fallback gateway's memory test still trips now and then",
-      "state": "Seen again 7 December in rules batch 6's test run: the Go gateway's first memory reading swings about two-fold from run to run (21 MB one time, 41 MB another) while the last reading is always about 29 to 30 MB, so its plus-25-percent bar trips by chance. The same code passed the same test an hour earlier. Go is only the fallback now; the Rust gateway's own test is steady. Next: make the test read a settled starting value (after a warm-up) or compare the last readings only.",
-      "why": "A test that fails by chance costs every landing a second look.",
-      "detail": ""
-    },
-    {
       "id": "tools-xeon-measure-core-pin",
       "lane": "follow-up",
       "area": "tools-and-tests",
@@ -2528,26 +2019,6 @@
       "title": "Harden the certificate copy before the first real switch",
       "state": "To do before a site is first switched to its real certificate: tighter limits on the small copy service, check every certificate in the chain, a lock against two copies at once, a steadier expiry warning, and two small tool fixes. From the gate review of 7 December.",
       "why": "The copy runs as root on the server every 15 minutes; it should have the smallest possible reach before it is first used for real.",
-      "detail": ""
-    },
-    {
-      "id": "tools-reference-capture-faster",
-      "lane": "to-do",
-      "area": "tools-and-tests",
-      "size": "small",
-      "title": "Make the four-engine reference recording faster",
-      "state": "To do after batch 7's recording is made: every landing that changes the game rules needs a 42-minute recording on your PC in four browser engines, one after another. Run the engines side by side (the recording checks results, not speed) and it should take about a quarter of that.",
-      "why": "It is the longest single step of every rules landing: batch 6 needed it twice, batch 7 needs it once.",
-      "detail": ""
-    },
-    {
-      "id": "sound-ledger-soundcraft-only",
-      "lane": "built",
-      "area": "sound",
-      "size": "medium",
-      "title": "The Sound Ledger: studio-built sounds only, about ten choices each",
-      "state": "Done and published (7 December, 14:42 UTC): the Sound Ledger now holds only studio-built sounds. Its front page shows one set, the Warden (13 sounds built entirely in the studio: checked from its build record, 207 studio steps and no other generator), and counts 13 sounds waiting for your pick and 422 with no studio-built take yet. Everything else moved to an archive folder on your Desktop (Dead Star Sound Archive (not SoundCraft)); nothing was deleted. The three lock-on takes on the old trial page turned out to be made by a script outside the studio and only shaped in it, so they left too. The old trial page itself is not deleted: it is unlinked, renamed Archived and says so at the top, because you made a pick on it at 14:08 UTC; that pick is saved. The page can now show the original plus ten or more choices per sound, in shuffled order with no ranking; the tools refuse any take that is not proven studio-built. Still to come: the ten choices themselves, from the generator.",
-      "why": "You pick from this ledger; it should hold only what the studio built, with enough real choices per sound.",
       "detail": ""
     },
     {
@@ -2571,16 +2042,6 @@
       "detail": ""
     },
     {
-      "id": "tools-landing-proof-30-min",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "size": "large",
-      "title": "A landing's test run in about 30 minutes, not 3 hours",
-      "state": "Installed on both test servers and your PC (21:16 UTC, 7 December); nothing had to be rolled back. The second server's trial runs behaved as written. Still to do before the first landing that uses them: the main server's two trial runs, which waited for the loading comparison to finish, and reading the eight proof runs now going on the second server (the first passed). Then the second server may take a share of a landing's slow tests. Computed, not yet measured: a landing that moves fights takes about 100 minutes with the live game up and about 65 paused, against about 175 the old way.",
-      "why": "It is the longest step between a finished piece and main: two landings took most of today.",
-      "detail": ""
-    },
-    {
       "id": "hosting-real-internet-line-tests",
       "lane": "to-do",
       "area": "netcode",
@@ -2588,26 +2049,6 @@
       "title": "Test the network code on bad real-world lines",
       "state": "To do (from Gemini's opinion, 7 December): every network test so far uses evenly spread loss over a local link. Real lines lose packets in bursts, reorder them, and have slow uplinks. Add those cases on the test server, check the known gap where an old input that arrives late can overwrite a newer one, and try Safari once. Starts after the gateway's first tuning round.",
       "why": "Players on Wi-Fi and mobile lines will hit what local tests cannot show.",
-      "detail": ""
-    },
-    {
-      "id": "ledger-prediction-rebuild",
-      "lane": "built",
-      "area": "netcode",
-      "size": "small",
-      "title": "The Prediction Ledger, rebuilt so it cannot be lost again",
-      "state": "Updated and republished (19:10 UTC, 7 December) with today's measurement: the page now opens with your question (is predicting other ships worth it?) and its measured answer for every ping and line, then the hit rates with their ranges, the visible corrections per minute, all 36 cells, before and after, the three things to fix, and the limits of the comparison. Every figure has a hover note saying what it is and which way is better. The ledger lives in a folder on your Desktop (Dead Star Prediction Ledger) that is the source of truth; the page is private on your account (I give you the link in chat).",
-      "why": "You asked for this ledger and it was forgotten; the prediction question you raised today needs it.",
-      "detail": ""
-    },
-    {
-      "id": "net-shrink-update-physics-columns",
-      "lane": "built",
-      "area": "netcode",
-      "size": "medium",
-      "title": "Shrink the network update: stop sending physics bookkeeping the page does not need",
-      "state": "Step two PASSED ITS REVIEW (15:30 UTC, 8 December): fourteen countdown timers are left out of a network update while they count down, and every update still decodes exactly, bit for bit. It lands in the small batch right after fight batch 9.",
-      "why": "An update split over four packets is lost if any one of them is lost; fewer packets means fewer lost updates on bad lines.",
       "detail": ""
     },
     {
@@ -2631,16 +2072,6 @@
       "detail": ""
     },
     {
-      "id": "ledger-renderer-rebuild",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "size": "small",
-      "title": "The Renderer Ledger, rebuilt so it cannot be lost again",
-      "state": "Rebuilt and published (19:15 UTC, 7 December). Like the Prediction Ledger, it now lives in a folder on your Desktop (Dead Star Renderer Ledger) that is the source of truth, with one page built from it, private on the account in use (I give you the link in chat). Saved from the old page: 84 of its 94 entries (measurements, commands sent to the card, where the time goes, before and after, open items, your decisions with your exact words). 10 entries could not be recovered: they sat in lists nobody could name, and the page says so instead of inventing them. The rows are as of 2 December; bringing them up to date is the next step.",
-      "why": "The first version was published from another account and could no longer be opened.",
-      "detail": ""
-    },
-    {
       "id": "hosting-gateway-smoke-match-row-repair",
       "lane": "to-do",
       "area": "hosting",
@@ -2648,16 +2079,6 @@
       "title": "Repair the optional test that plays a match through the gateway",
       "state": "To do (found 7 December by the gateway review): the optional smoke-match test cannot run today and has never passed on record. Its Rust arm asks for a pairing the match server refuses since Rust became the default, the tool asks for a browser the test server does not have, and its Go arm's page never got ready. The fix is written down: three changes in the tool, one in the test, then one passing run on the server and one on your PC. Until then the deploy's own live match check covers the same ground.",
       "why": "A test that cannot run protects nothing; the live match check covers it for now.",
-      "detail": ""
-    },
-    {
-      "id": "sound-first-respawn-menu-chime",
-      "lane": "to-do",
-      "area": "sound",
-      "size": "small",
-      "title": "The chime when a match's first respawn menu opens",
-      "state": "To do (found 7 December while writing tests): the original plays the launch-points chime once when a match's first respawn menu opens, and once for a fresh page after a reconnect. Ours never plays it at a match's first menu. The list had this described the wrong way round (as a false chime on reconnect), so it was taken out of the page batch; it needs its own small test and fix in the next page batch.",
-      "why": "Heard at the start of every match in the original.",
       "detail": ""
     },
     {
@@ -2671,76 +2092,6 @@
       "detail": ""
     },
     {
-      "id": "rules-open-differences-review-page",
-      "lane": "built",
-      "area": "decisions",
-      "size": "small",
-      "title": "A page where you review every open rule difference",
-      "state": "Published (03:52 UTC, 8 December): the page now shows my plan for all 145 open rows, each traced by two readers where it says verified (129 of them). 95 will be fixed, 43 are left as ours because nobody can meet or see them or you decided them, 7 are still being read. None needs your call; tap a row only if you disagree.",
-      "why": "You decide which differences matter; the page saves your answers so nothing needs typing.",
-      "detail": ""
-    },
-    {
-      "id": "net27-units-wait-for-server",
-      "lane": "on-its-way",
-      "area": "netcode",
-      "size": "medium",
-      "title": "Mines, probes and drones wait for the server before they die",
-      "state": "Approved (20:30 UTC, 8 December): both test runs and the measurement are in. The last check (a played test match on the test server) is running; then it is in main and goes live.",
-      "why": "Today a mine your screen removed can pop back and still one-shot you.",
-      "detail": ""
-    },
-    {
-      "id": "rules-batch-10-and-page-rows",
-      "lane": "building",
-      "area": "rules",
-      "size": "large",
-      "title": "Bigger rules batches: about 20 fight rules next, and the small HUD and sound rows as quick landings",
-      "state": "Its final test run is starting (03:56 UTC, 9 December): the last test updates are filed, and the landing now merges them, re-records its reference matches and runs the whole test suite once, with the input-delay setting riding along. One test (a Marksman touching a turret) is back with the reviewer for a ruling. Then my file check and into main.",
-      "why": "A fight batch needs a whole test run of several hours whatever its size, so small batches waste the day. About 80 rows are still marked to fix.",
-      "detail": ""
-    },
-    {
-      "id": "net-escort-blow-outside-hidden-commander",
-      "lane": "built",
-      "area": "netcode",
-      "size": "small",
-      "title": "One test has been red in main since 5 December: escorts of a commander you cannot see",
-      "state": "PASSED ITS REVIEW (16:19 UTC, 8 December) with nothing to fix: escorts of a teammate's commander who is just off your screen now drop a hit when the real game does, and the server, offline play and replays are untouched. It lands in the small batch right after fight batch 9.",
-      "why": "A test that is allowed to stay red hides the next real failure, and the case is a real prediction difference a player can meet.",
-      "detail": ""
-    },
-    {
-      "id": "net-pad-profile-late-on-join",
-      "lane": "building",
-      "area": "netcode",
-      "size": "small",
-      "title": "A gamepad player who joins on a jittery connection is turned wrong for a moment",
-      "state": "Its review found one real gap (15:50 UTC, 8 December): the fix worked in the test but not in the order a real page joins, so a gamepad player would still be turned the wrong way for a moment on a jittery link. A second round is being built with a test that follows the real page's order.",
-      "why": "Gamepad players are a real part of the audience, and split-screen's second player is always on one.",
-      "detail": ""
-    },
-    {
-      "id": "sound-pages-republish-after-account-change",
-      "lane": "built",
-      "area": "sound",
-      "size": "small",
-      "title": "Your five sound pages, republished on the account now in use",
-      "state": "Done (17:20 UTC, 8 December): every page of yours opens again on the account now in use: the sound ledger's front page and all its sound pages, the effects ledger, the decisions and rule-differences pages, the prediction and renderer ledgers. No dead links. The links are in the chat.",
-      "why": "A page and its picks belong to the account that published it; the folder on disk is the truth.",
-      "detail": ""
-    },
-    {
-      "id": "release-28-refused-files-and-reload",
-      "lane": "building",
-      "area": "hosting",
-      "size": "small",
-      "title": "Live game after release 28: some files refused, and a reload of a match page hangs",
-      "state": "Update (15:40 UTC, 8 December): the builder read the update's code and found no defect; every new wait in it is capped at two seconds. The slow checks fit a busy checking PC plus the lobby countdown before a match. Joins and reloads work. One clean check after 17:00 UTC closes this.",
-      "why": "A fault on the live game goes first; no rollback, fix forward.",
-      "detail": ""
-    },
-    {
       "id": "sound-page-trader",
       "lane": "waiting-on-owner",
       "area": "sound",
@@ -2748,56 +2099,6 @@
       "title": "Trader sound page (20 sounds, ten takes each)",
       "state": "Online and waiting for your picks (16:15 UTC, 8 December): 20 Trader sounds, ten takes each. The link is in the chat.",
       "why": "Your pick decides which take goes into the game.",
-      "detail": ""
-    },
-    {
-      "id": "rules-batch-11-design",
-      "lane": "on-its-way",
-      "area": "rules",
-      "size": "large",
-      "title": "Rules batch 11: design of the next about 20 rule fixes",
-      "state": "The design for the next rules batch (batch 12) is written (02:13 UTC, 9 December): every remaining rule difference is traced, each with what a player would notice, what matching it costs in our system, and a recommendation. Its conclusion: after batches 11 and 12 plus two small netcode and page pieces, no player-visible rule difference remains open. It still needs my reading and ruling; at most one or two questions will come to you. Rules batch 11 itself is built and waits behind batch 10.",
-      "why": "Keeps the rule fixes coming while batch 9 lands and batch 10 is reviewed.",
-      "detail": ""
-    },
-    {
-      "id": "fx-ledger-engine-trails-pages",
-      "lane": "waiting-on-owner",
-      "area": "effects",
-      "size": "medium",
-      "title": "Effects ledger: the engine trails pages",
-      "state": "Online and now sorted newest first (19:45 UTC, 8 December): three pages with all 349 engine and trail takes, each showing the date it was made and who made it. Your six engine picks are marked. The Marksman page opens with its five options for your choice.",
-      "why": "You can only pick what you can see; every take we made must be on a page.",
-      "detail": ""
-    },
-    {
-      "id": "fx-engine-picks-into-game",
-      "lane": "built",
-      "area": "effects",
-      "size": "medium",
-      "title": "Your picked engine looks, into the game",
-      "state": "Built (18:50 UTC, 8 December): your Leviathan, Engineer and Juggernaut engine picks are wired into the game exactly as picked, on by default, and filmed at 60 and 144 pictures a second beside the takes you picked. Their tests are being written, then one review, then they go in with a small batch. Next in line, being built: four more of your picks that were never put in (Stinger graviton charge, Leviathan swarm launcher, Marksman missiles, the turret wall), and three brighter, punchier versions of the Juggernaut cannon for your choice.",
-      "why": "Nothing you picked may be left behind.",
-      "detail": ""
-    },
-    {
-      "id": "net-input-delay-above-ping",
-      "lane": "building",
-      "area": "netcode",
-      "size": "medium",
-      "title": "Input delay at high ping: does it remove the distracting corrections?",
-      "state": "Measured with the hit-mark fix (03:36 UTC, 9 December): your own shown hits taken back drop to 1.5 % at 100 ms, 2.3 % at 150 and 3.3 % at 200 with no input delay at all; at 250 and 300 ms, 8 frames of delay give 1.8 % and 2.9 %. Only a wobbly 200 ms line sits just over your 5 % bar (5 to 6 %). The fix adds no lag: a hit mark on a ship that has just died waits for the server's word. Its tests are being written; then Auto becomes no delay up to 200 ms and 8 frames above.",
-      "why": "Decide the rule and its cap from numbers, then you try how it feels.",
-      "detail": ""
-    },
-    {
-      "id": "fx-owner-picks-one-ledger",
-      "lane": "waiting-on-owner",
-      "area": "effects",
-      "size": "medium",
-      "title": "Every effect pick you ever made, on the one Effects Ledger",
-      "state": "Done (22:23 UTC, 8 December): all 75 of your picks are on the one ledger and shown on its pages. A new page, Weapon shots, lists 22 weapons with 252 takes, newest first. Three things wait for your choice there: the Juggernaut cannon (three new brighter takes), the Stinger charge, and the saw's inner blade. For the 10 things where you picked two takes, the later one is the plan unless you choose the other.",
-      "why": "You said weapon effects would become a mess if ledgers keep getting lost. No pick depends on an old page any more.",
       "detail": ""
     },
     {
@@ -2821,26 +2122,6 @@
       "detail": ""
     },
     {
-      "id": "pad-join-fix",
-      "lane": "built",
-      "area": "netcode",
-      "size": "small",
-      "title": "Gamepad players' first moves were dropped right after joining",
-      "state": "Fixed and reviewed (20:37 UTC, 8 December): the server now keeps a gamepad's first packets until it knows which gamepad it is, instead of dropping them. It goes into main with the next big batch (rules batch 10), which runs the whole test suite once.",
-      "why": "Found on the live game: a gamepad player's first seconds after Join could be ignored.",
-      "detail": ""
-    },
-    {
-      "id": "net-hits-taken-back-high-ping",
-      "lane": "building",
-      "area": "netcode",
-      "size": "medium",
-      "title": "Your own hits taken back at high ping: get it to 0 to 4 %",
-      "state": "Corrected (21:53 UTC, 8 December): most of the 15 % and 29 % was the measuring tool starting before the page had caught up. Measured properly so far: about 4 % at 250 ms with input delay, about 12 % at 300 ms without delay and 8 % with 4 frames. The main cause that remains is known: shots that land on a ship the server has already destroyed but your screen still shows for one round trip are marked as hits. The fix being tried: show a hit mark at once only when it is certain, otherwise when the server confirms it. Full figures follow.",
-      "why": "You said a hit that is shown and then lost matters more than smoothness; your bar is 0 to 4 %.",
-      "detail": ""
-    },
-    {
       "id": "sound-page-juggernaut",
       "lane": "waiting-on-owner",
       "area": "sound",
@@ -2848,46 +2129,6 @@
       "title": "Juggernaut sound page (22 sounds, ten takes each)",
       "state": "Online and waiting for your picks (23:11 UTC, 8 December): 22 Juggernaut sounds, ten takes each, each beside its original. The sound builder has moved on to the Stalker.",
       "why": "Remastered sounds from the originals, ship by ship; your ear picks.",
-      "detail": ""
-    },
-    {
-      "id": "net-input-delay-setting",
-      "lane": "built",
-      "area": "netcode",
-      "size": "medium",
-      "title": "Input delay setting (per player, Auto by ping)",
-      "state": "Passed review (02:07 UTC, 9 December): the one fault found (a change in Settings taking effect mid-life) is fixed; a change now waits for your next launch. It changes nothing for other players. It goes into main together with rules batch 10, switched off until your play test. Auto picks 1 frame at 100 ms, 2 at 150, 6 at 200, 8 at 250 and 300 (first table; one more measurement may change it).",
-      "why": "Your order: more than 6 frames at high ping; calibrate for under 5 % and done.",
-      "detail": ""
-    },
-    {
-      "id": "live-launch-check",
-      "lane": "built",
-      "area": "netcode",
-      "size": "small",
-      "title": "Does a ship launch on the live game?",
-      "state": "Settled (01:23 UTC, 9 December): the live game launches fine. In a running match one tap of F launched the ship in about a quarter of a second. The earlier checks had pressed Enter, which online is the chat's key. From the next release on, the after-release check launches a ship every time.",
-      "why": "Our after-release check never launched a ship, so nothing proved it works. Found while preparing the quiet live re-test.",
-      "detail": ""
-    },
-    {
-      "id": "net-live-other-ship-jumps",
-      "lane": "building",
-      "area": "netcode",
-      "size": "medium",
-      "title": "Other ships jumping on the live game",
-      "state": "Sent back for one more round (04:15 UTC, 9 December). The fix met every bar, but the next set of tests caught that on a half-speed PC it did so partly by skipping the work that makes other ships' shot sounds and hit effects. That is not acceptable: shots must always be heard and seen. The builder is correcting it so both hold; then it goes to the Mythos 5.2 max reviewer.",
-      "why": "You asked why prediction on the live game is not as good as in the controlled tests.",
-      "detail": ""
-    },
-    {
-      "id": "rules-batch-11-review",
-      "lane": "built",
-      "area": "rules",
-      "size": "large",
-      "title": "Rules batch 11: first whole-batch review",
-      "state": "Reviewed (04:48 UTC, 9 December) by one Mythos 5.2 reviewer at maximum effort, both halves together: safe to land, nothing to fix first. You will notice: a Mining Colony keeps its three shield walls through its drill cycle; a Justicar's walls tilt and lift with the ship; grenades and EMP crates go off at their real height; the Marksman's upgraded scatter missile splits wider; a Research Station knocked down twice in two seconds fires both EMPs. It lands after rules batch 10; the combined branch is being prepared.",
-      "why": "Your decision of 9 December: one Mythos 5.2 max reviewer for bigger batches instead of an Opus 5.5 max review per piece.",
       "detail": ""
     },
     {
@@ -2901,36 +2142,6 @@
       "detail": ""
     },
     {
-      "id": "sound-one-pick-same-recording",
-      "lane": "building",
-      "area": "sound",
-      "size": "small",
-      "title": "One pick for every ship that shares a recording",
-      "state": "Design started (05:19 UTC, 9 December): your pick for a sound will also play for every other ship or thing that uses the identical recording under another file name.",
-      "why": "You said: just go with my original picks. Today the game swaps by file name, so a shared recording gets your pick only under one name.",
-      "detail": ""
-    },
-    {
-      "id": "release-check-launches-a-ship",
-      "lane": "building",
-      "area": "interface",
-      "size": "small",
-      "title": "The after-release check launches a ship",
-      "state": "Design started (05:19 UTC, 9 December): after every release the automatic check will join a match and launch a ship with F, so a broken launch can never go live unnoticed.",
-      "why": "Tonight nothing proved that a ship launches on the live game after a release; it had to be checked by hand.",
-      "detail": ""
-    },
-    {
-      "id": "rules-physics-finish-line",
-      "lane": "building",
-      "area": "rules",
-      "size": "large",
-      "title": "FINISH LINE: rules and physics",
-      "state": "As of 05:24 UTC, 9 December. Rules and physics are ONE list: 184 differences found between our game and the original. What is left, in order: (1) rules batch 10, about 20 differences, testing now, main about 09:00 UTC; (2) rules batch 11, 17 differences (9 rules, 8 physics), built and reviewed, lands next; (3) rules batch 12, 8 differences (5 rules, 3 physics), designed, the LAST batch that changes fights; (4) 15 online differences that change no fight, in two landings; (5) 6 page-only differences, in one landing. After those, no difference a player can notice is open. The physics engine itself is already in main.",
-      "why": "You asked for a finish line per category. Physics and rules that change a fight must land together, because every such change moves all the recorded fights the tests compare against; so they are batched and the recordings are redone once per batch.",
-      "detail": ""
-    },
-    {
       "id": "rules-batch-12",
       "lane": "building",
       "area": "rules",
@@ -2938,36 +2149,6 @@
       "title": "Rules batch 12 (the last fight batch)",
       "state": "Designed (05:24 UTC, 9 December): 8 differences that change fights (5 rules, 3 physics), plus the plan for the online and page-only ones. Next: my ruling on the design, then tests and build. It lands after batch 11.",
       "why": "The last batch that changes how fights play out; after it, rules and physics changes are online and page details only.",
-      "detail": ""
-    },
-    {
-      "id": "fx-finish-line",
-      "lane": "building",
-      "area": "effects",
-      "size": "large",
-      "title": "FINISH LINE: effects (your picked looks)",
-      "state": "As of 12:09 UTC, 9 December. You have made 75 picks. In the game and live: 52. In the next landing, already reviewed: 11 (looks batch 2). Started just now: the last 5 that were stuck (looks batch 3: Stalker seed pod, Vindicator death explosion, and the Herald's, Stinger's and Warden's engines); their lost working pictures were rebuilt exactly, the Warden's by a search of every possible value. After that, 68 of 75 are in. The other 7: 2 wait for the change you asked for (Consul bolt smaller and skinnier, Vindicator missile explosion more polish), 1 you stopped, 3 you rejected, 1 has no free ship. Separately, 10 choices between two looks you picked wait for you on the effects hub.",
-      "why": "You asked for a finish line per category. Every look you picked goes into the game; this counts what is still outside it and why.",
-      "detail": ""
-    },
-    {
-      "id": "fx-picks-never-lost",
-      "lane": "built",
-      "area": "effects",
-      "size": "medium",
-      "title": "Your picked looks can never go missing again",
-      "state": "Done to 93 of 95 (09:08 UTC, 9 December). A check now follows every one of your 95 picked looks (75 picks and both sides of your 10 double picks) down to every working file it needs, and fails loudly at the start of every session if anything is missing. Second copies of everything were made. 15 looks that had lost files were rebuilt exactly and matched frame by frame against the films you picked. Two could not be rebuilt exactly, the Warden's engines and the Justicar's engines: their pictures depended on a random value that was never recorded. One more recovery method is being tried; if it fails, the Warden's look comes to you side by side for a decision.",
-      "why": "Looks were generated, lost track of and offered to you twice, and a cleanup deleted working files behind your picks while the old check said OK.",
-      "detail": ""
-    },
-    {
-      "id": "fx-where-everything-is",
-      "lane": "building",
-      "area": "effects",
-      "size": "medium",
-      "title": "Effects: one view of where everything is, by ship",
-      "state": "Started (05:46 UTC, 9 December). The top of the effects hub is getting a new first section: for each of the 15 ships, one line per effect saying what plays in the game now (your pick or the original) and what is pending and on whom, with one button for anything that waits on you. Nothing on the hub or its pages is removed or moved. I read it as you would before it reaches you.",
-      "why": "You said you do not know where anything is. The effects were organized for the AI sessions, by production batch, not for you.",
       "detail": ""
     },
     {
@@ -7187,6 +6368,10 @@
     {
       "at": "2026-12-10T22:36:44Z",
       "what": "Now: The engine pull-back fix is now in main (316214b7e). Rules batch 12 is getting its round-2 review on Fable 5.2 max (covering all 8 server runs and the netcode merge); once its fixes land, we will deploy live (fixing Release 37's six late turret sounds) and kick off the streamlined finish plan."
+    },
+    {
+      "at": "2026-12-10T23:36:02Z",
+      "what": "Timeline triage against main 316214b7e (Landing 37): removed 80 already-landed, completed, or superseded items across all 6 lanes (259 -> 179)."
     }
   ]
 }
