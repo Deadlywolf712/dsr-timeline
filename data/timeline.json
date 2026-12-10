@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-10T04:08:26Z",
+  "updated": "2026-12-10T05:14:22Z",
   "now": {
     "at": "2026-12-10T04:08:26Z",
     "text": "Netcode batch: its full test run is finished; two old tests that watched a moved seam were restated and are being re-run before it lands in main. Engine pull-back fix: built (no pull-back left on the eight picked engines), now in its full test run. Rules batch 12: building. An audit of every visual for pull-back is running. New guardrails for the build process were checked and installed."
@@ -321,6 +321,15 @@
       "title": "Rules batch 11 is in main: 20 more rules match the original",
       "detail": "20 differences from the original are fixed. Most are physics details of how bodies touch and settle; some are ship details, such as the Marksman's splitting missiles, whose ring is now 1.75 times wider, as in the original. One rule had been built the wrong way round; a second read of the original caught it and it was corrected inside this landing, before it reached main. The fights change, so the reference fights were recorded again. Not on the live game yet: the release follows, and because the network version changes, page and server go out together.",
       "proof": "The whole test suite on both test servers (2,246 quick and 304 slow test files, every one with a result). The fight fingerprint measured three times, identical. The reference fights recorded twice, identical. Four browser engines agree on every recorded fight. Reviewed as one batch. Last step: a played match on the new build, five windows of 60 seconds, no errors."
+    },
+    {
+      "at": "2026-12-10T05:12:08Z",
+      "from": "b941495e4",
+      "to": "f3f2e782e",
+      "commits": 81,
+      "title": "The netcode batch is in main",
+      "detail": "Held targets and hit marks for online play, the rewind and the frame step without garbage, an alternating quota for replayed events, and the renames drain. The fights themselves are unchanged (the same fight fingerprint as before); no protocol change.",
+      "proof": "The whole test suite on both test servers (2,567 test files, every one with a row), both typechecks, the fight fingerprint identical to the live game, the four-browser recording agreeing, one Mythos check of the whole batch, and five one-minute test matches with no errors before main moved. Two old tests that watched a moved seam were restated with every assertion unchanged."
     }
   ],
   "items": [
@@ -7133,6 +7142,10 @@
     {
       "at": "2026-12-10T04:08:26Z",
       "what": "Now: Netcode batch: its full test run is finished; two old tests that watched a moved seam were restated and are being re-run before it lands in main. Engine pull-back fix: built (no pull-back left on the eight picked engines), now in its full test run. Rules batch 12: building. An audit of every visual for pull-back is running. New guardrails for the build process were checked and installed."
+    },
+    {
+      "at": "2026-12-10T05:14:22Z",
+      "what": "Landed b941495e4..f3f2e782e (81 commits): The netcode batch is in main"
     }
   ]
 }
