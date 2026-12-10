@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-10T21:28:33Z",
+  "updated": "2026-12-10T22:36:40Z",
   "now": {
     "at": "2026-12-10T21:28:33Z",
     "text": "The netcode batch is in main and live (release 37). Its live check found six turret sounds that download late; the fix is part of rules batch 12. Rules batch 12: built, checked, and merged onto the netcode batch with its fixes; that merged version is getting its final check before the full test run. Engine pull-back fix: built and checked; one graphics-card test still fails and is being looked at before it lands. The audit of every visual for pull-back is finished: more than the engines are affected, and its fixes become the next effects batch."
@@ -330,6 +330,15 @@
       "title": "The netcode batch is in main",
       "detail": "Held targets and hit marks for online play, the rewind and the frame step without garbage, an alternating quota for replayed events, and the renames drain. The fights themselves are unchanged (the same fight fingerprint as before); no protocol change.",
       "proof": "The whole test suite on both test servers (2,567 test files, every one with a row), both typechecks, the fight fingerprint identical to the live game, the four-browser recording agreeing, one Mythos check of the whole batch, and five one-minute test matches with no errors before main moved. Two old tests that watched a moved seam were restated with every assertion unchanged."
+    },
+    {
+      "at": "2026-12-10T22:36:39Z",
+      "from": "f3f2e782ee5beb0ba66d1f3581de8c81ad68431a",
+      "to": "316214b7e98d1a0b844f437af4f60fc9f5a57f0f",
+      "commits": 13,
+      "title": "The engine pull-back fix is in main (Landing 37)",
+      "detail": "Boost release, hard turns, and network corrections no longer snap picked engine flames back into the nozzle; all 18 picked-engine layers run on WebGPU; trails hold a steady 60/s cadence at high refresh rates.",
+      "proof": "Whole suite green (2,556 files + 4 GPU scenes + 3/3 real WebGPU card parity + 6/6 cross-engine); reviewed by Mythos 5.2 max and Codex gpt-6.2-astra max."
     }
   ],
   "items": [
@@ -7170,6 +7179,10 @@
     {
       "at": "2026-12-10T21:28:33Z",
       "what": "Now: The netcode batch is in main and live (release 37). Its live check found six turret sounds that download late; the fix is part of rules batch 12. Rules batch 12: built, checked, and merged onto the netcode batch with its fixes; that merged version is getting its final check before the full test run. Engine pull-back fix: built and checked; one graphics-card test still fails and is being looked at before it lands. The audit of every visual for pull-back is finished: more than the engines are affected, and its fixes become the next effects batch."
+    },
+    {
+      "at": "2026-12-10T22:36:40Z",
+      "what": "Landed f3f2e782ee5beb0ba66d1f3581de8c81ad68431a..316214b7e98d1a0b844f437af4f60fc9f5a57f0f (13 commits): The engine pull-back fix is in main (Landing 37)"
     }
   ]
 }
