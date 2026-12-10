@@ -86,7 +86,9 @@ const plan = readJson(path.join(LEDGER, "data", "page-plan.json")).pages || [];
 const registry = readJson(path.join(LEDGER, "data", "pages.json")).pages || [];
 const standing = readJson(path.join(LEDGER, "data", "standing-candidates.json"));
 const picksBook = readJson(path.join(LEDGER, "data", "picks.json"), { sounds: {} }).sounds || {};
-const audioKeys = readJson(path.join(LEDGER, "data", "original-audio-keys.json")).files || {};
+const audioKeysDoc = readJson(path.join(LEDGER, "data", "original-audio-keys.json"), {});
+const audioKeys = audioKeysDoc.files || {};
+const audioKeysByRef = audioKeysDoc.byRef || {};
 
 const published = new Set(registry.filter((e) => e.link && e.folder).map((e) => e.folder.replace(/^site\/page-/, "")));
 const planBySlug = new Map(plan.map((p) => [p.slug, p]));
@@ -211,7 +213,19 @@ function cleanTitle(title, group) {
   return { title: t.trim(), also };
 }
 
-const recOf = (ref) => (audioKeys[`${ref}.ogg`] ? `pcm:${audioKeys[`${ref}.ogg`].pcm}` : `ref:${ref}`);
+const fileByRef = new Map(); // ref -> basename(a.file).toLowerCase() when catalogue file is not <ref>.ogg (e.g. music-*.ogg)
+const audioKeyOf = (ref) => {
+  if (audioKeys[`${ref}.ogg`]) return audioKeys[`${ref}.ogg`];
+  const f = fileByRef.get(ref);
+  if (f && audioKeys[f]) return audioKeys[f];
+  const mapped = audioKeysByRef[ref];
+  if (Array.isArray(mapped) && mapped.length && audioKeys[mapped[0]]) return audioKeys[mapped[0]];
+  return null;
+};
+const recOf = (ref) => {
+  const k = audioKeyOf(ref);
+  return k ? `pcm:${k.pcm}` : `ref:${ref}`;
+};
 const fileInfo = new Map(); // ref -> { group (first), name for "same recording as" }
 const groups = groupOrder.map((name) => ({ name, lines: [] }));
 const byName = new Map(groups.map((g) => [g.name, g]));
@@ -221,6 +235,8 @@ for (const r of catalog.rows) {
   for (const a of r.audio || []) {
     const ref = String(a.ref || "").toLowerCase();
     if (!ref) continue;
+    const clipBase = path.basename(String(a.file || "")).toLowerCase();
+    if (clipBase && !fileByRef.has(ref)) fileByRef.set(ref, clipBase);
     const label = a.label ? ` (${a.label})` : "";
     if (!fileInfo.has(ref)) {
       // How another line names this sound: "the Vindicator's heavy machine gun firing (part 1)".
@@ -231,7 +247,7 @@ for (const r of catalog.rows) {
           ? `${own} (every ship)`
           : `${own.replace(/^([^:]{1,90}):\s+/, "$1 ")}, in ${r.group}`;
       fileInfo.set(ref, { name });
-      if (!audioKeys[`${ref}.ogg`]) noKey += 1;
+      if (!audioKeyOf(ref)) noKey += 1;
     }
     for (const g of owners) {
       const grp = byName.get(g);
