@@ -1,9 +1,9 @@
 {
   "schema": "dsr-models-ledger-v1",
   "auditedDate": "2026-12-11",
-  "computedAt": "2026-12-11T16:27:19.613Z",
-  "computedDisplay": "11 Dec 2026, 11:27 AM (11 Dec 2026 16:27 UTC)",
-  "gameCommit": "316214b7e",
+  "computedAt": "2026-12-11T17:17:17.045Z",
+  "computedDisplay": "11 Dec 2026, 12:17 PM (11 Dec 2026 17:17 UTC)",
+  "gameCommit": "c288a361a",
   "counts": {
     "total": 204,
     "customIp": 101,
@@ -55,7 +55,8 @@
     },
     "wave1aCount": 5,
     "wave1bCount": 13,
-    "totalStagedCount": 18
+    "wave1cCount": 15,
+    "totalStagedCount": 33
   },
   "wave1a": [
     {
@@ -943,6 +944,938 @@
         "maxBboxDiffPct": 0.42
       },
       "stagedGlbKb": 1369
+    }
+  ],
+  "wave1c": [
+    {
+      "id": "t9-medium-isbm",
+      "catalogId": "turret-t9-medium-isbm",
+      "wave": "wave1c",
+      "name": "Medium ISBM / Scatter Missile Turret (T9-whole)",
+      "summary": "Aligned off-center barrel (+1.23 X) & skewed tripod struts onto exact yaw pivot (Xc95 4.46% -> 0.00%, X0 4.66% -> 0.00%, NM=9/B=6 -> 0/0 WT); 512px -> 1024px TC/MC PBR + teammask",
+      "defect": "WORST TURRET ASYMMETRY: visibly skewed/tilted tripod struts, mismatched left/right feet, and crooked missile launcher top slot (Xc95=4.46%, X0=4.66%, Max=5.10%; visibly warped in capital-sheet.jpg).",
+      "symAxis": "X",
+      "before": {
+        "tris": 5492,
+        "xc95": 4.456,
+        "x095": 4.662,
+        "zc95": 12.086,
+        "maxExact": 5.097,
+        "nm": 9,
+        "boundary": 6,
+        "components": 1,
+        "watertight": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          46.0275,
+          29.5548,
+          37.1981
+        ]
+      },
+      "after": {
+        "tris": 5714,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 11.7004,
+        "z095": 7.1555,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          45.8763,
+          29.4579,
+          37.1499
+        ],
+        "bboxMin": [
+          -22.9381,
+          -9.2229,
+          -16.7687
+        ],
+        "bboxMax": [
+          22.9381,
+          20.235,
+          20.3813
+        ],
+        "bboxDiffPct": [
+          -0.33,
+          -0.33,
+          -0.13
+        ],
+        "maxBboxDiffPct": 0.33
+      },
+      "stagedGlbKb": 5619.4
+    },
+    {
+      "id": "t8-medium-energypellet",
+      "catalogId": "turret-t8-medium-energypellet",
+      "wave": "wave1c",
+      "name": "Medium Energy Pellet / Gravitron Turret (T8-whole)",
+      "summary": "Eliminated stray left-trough rectangular box & crooked twin barrels via clean-half symmetrization (Max 11.78% -> 0.00%, Xc95 1.44% -> 0.00%, WT=true); 512px -> 1024px TC/MC PBR + teammask",
+      "defect": "Severe localized asymmetry (Max=11.78%, Xc95=1.44%): random rectangular box stuck ONLY on left side of center trough, messy melted cables on right, and crooked twin barrel tips.",
+      "symAxis": "X",
+      "before": {
+        "tris": 4210,
+        "xc95": 1.44,
+        "x095": 1.581,
+        "zc95": 16.942,
+        "maxExact": 11.778,
+        "nm": 2,
+        "boundary": 4,
+        "components": 1,
+        "watertight": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          33.2109,
+          20.1238,
+          40.0429
+        ]
+      },
+      "after": {
+        "tris": 4542,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 15.9966,
+        "z095": 15.9523,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          33.4094,
+          20.0528,
+          40.0404
+        ],
+        "bboxMin": [
+          -16.7047,
+          -4.2829,
+          -14.3967
+        ],
+        "bboxMax": [
+          16.7047,
+          15.7699,
+          25.6437
+        ],
+        "bboxDiffPct": [
+          0.6,
+          -0.35,
+          -0.01
+        ],
+        "maxBboxDiffPct": 0.6
+      },
+      "stagedGlbKb": 5571.9
+    },
+    {
+      "id": "t2-small-beam",
+      "catalogId": "turret-t2-small-beam",
+      "wave": "wave1c",
+      "name": "Small Beam Turret (T2-whole)",
+      "summary": "Stripped protruding dorsal hexagonal wart/knob & centered yaw pivot (Max 6.08% -> 0.00%, X0 1.11% -> 0.00%, NM=5 -> 0 WT); upgraded 256px -> 512px TC/MC PBR + teammask",
+      "defect": "Melted off-center protruding hexagonal wart/knob on dorsal spine ridge (Max=6.08%), crooked side panel bevels, and blurry 256px textures.",
+      "symAxis": "X",
+      "before": {
+        "tris": 2806,
+        "xc95": 0.535,
+        "x095": 1.108,
+        "zc95": 18.192,
+        "maxExact": 6.079,
+        "nm": 5,
+        "boundary": 2,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          23.1703,
+          13.8012,
+          24.101
+        ]
+      },
+      "after": {
+        "tris": 3014,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 18.1725,
+        "z095": 8.7864,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "512x512",
+        "bboxSize": [
+          23.1703,
+          13.7424,
+          24.0849
+        ],
+        "bboxMin": [
+          -11.5852,
+          -9.1055,
+          -9.1105
+        ],
+        "bboxMax": [
+          11.5852,
+          4.637,
+          14.9744
+        ],
+        "bboxDiffPct": [
+          0,
+          -0.43,
+          -0.07
+        ],
+        "maxBboxDiffPct": 0.43
+      },
+      "stagedGlbKb": 1695.2
+    },
+    {
+      "id": "t3-small-bullet",
+      "catalogId": "turret-t3-small-bullet",
+      "wave": "wave1c",
+      "name": "Small Bullet / Energy Shot Turret (T3-whole)",
+      "summary": "Stripped stray left-top barrel scrap fin, aligned triangular shields & welded NM=21/B=6 -> 0/0 WT (Max 5.14% -> 0.00%, Xc95 0.57% -> 0.00%); upgraded 256px -> 512px TC/MC PBR + teammask",
+      "defect": "Stray asymmetric scrap fin protruding up on left top of barrel (Max=5.14%, NM=21), lopsided triangular side shields, and blurry 256px textures.",
+      "symAxis": "X",
+      "before": {
+        "tris": 2798,
+        "xc95": 0.575,
+        "x095": 0.58,
+        "zc95": 18.541,
+        "maxExact": 5.139,
+        "nm": 21,
+        "boundary": 6,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          25.3297,
+          15.3262,
+          21.3113
+        ]
+      },
+      "after": {
+        "tris": 3066,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 18.239,
+        "z095": 10.9962,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "512x512",
+        "bboxSize": [
+          25.3093,
+          14.4325,
+          21.1654
+        ],
+        "bboxMin": [
+          -12.6547,
+          -10.1973,
+          -7.6967
+        ],
+        "bboxMax": [
+          12.6547,
+          4.2352,
+          13.4687
+        ],
+        "bboxDiffPct": [
+          -0.08,
+          -5.83,
+          -0.68
+        ],
+        "maxBboxDiffPct": 5.83
+      },
+      "stagedGlbKb": 1676.5
+    },
+    {
+      "id": "t1-small-missile",
+      "catalogId": "turret-t1-small-missile",
+      "wave": "wave1c",
+      "name": "Small Missile Turret (T1-whole)",
+      "summary": "Symmetrized wing guards & central pod seam, centered yaw pivot & welded NM=16/B=11 -> 0/0 WT (Max 4.24% -> 0.00%, X0 0.75% -> 0.00%); upgraded 256px -> 512px TC/MC PBR",
+      "defect": "Asymmetric side wing guards & central pod seam (Max=4.24%, NM=16, B=11) + blurry 256px textures.",
+      "symAxis": "X",
+      "before": {
+        "tris": 3797,
+        "xc95": 0.389,
+        "x095": 0.747,
+        "zc95": 19.127,
+        "maxExact": 4.236,
+        "nm": 16,
+        "boundary": 11,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          27.0986,
+          18.7579,
+          23.5345
+        ]
+      },
+      "after": {
+        "tris": 4292,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 19.5066,
+        "z095": 9.0568,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "512x512",
+        "bboxSize": [
+          27.0987,
+          18.7072,
+          23.526
+        ],
+        "bboxMin": [
+          -13.5493,
+          -12.1584,
+          -8.8188
+        ],
+        "bboxMax": [
+          13.5493,
+          6.5489,
+          14.7072
+        ],
+        "bboxDiffPct": [
+          0,
+          -0.27,
+          -0.04
+        ],
+        "maxBboxDiffPct": 0.27
+      },
+      "stagedGlbKb": 1828.6
+    },
+    {
+      "id": "t10-platform",
+      "catalogId": "turret-t10-platform",
+      "wave": "wave1c",
+      "name": "Sector Mini-Turret Platform (T10-whole)",
+      "summary": "Centered lateral pivot drift (X0 2.15% -> 0.00%) & enforced true 6-fold hexagonal radial symmetry fixing warped spoke (Max 6.23% -> 0.00%, NM=16 -> 0 WT) preserving seat Y; 256px -> 512px PBR",
+      "defect": "Hexagonal mini-turret platform has lateral X-centering drift (X0=2.15% vs Xc=0.50%), one warped triangular spoke (Max=6.23%, NM=16), and blurry 256px textures.",
+      "symAxis": "X",
+      "before": {
+        "tris": 4113,
+        "xc95": 0.499,
+        "x095": 2.146,
+        "zc95": 0.471,
+        "maxExact": 6.229,
+        "nm": 16,
+        "boundary": 6,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          24.7848,
+          12.945,
+          24.7848
+        ]
+      },
+      "after": {
+        "tris": 6144,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 0,
+        "z095": 0,
+        "maxExact": 0.0204,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "512x512",
+        "bboxSize": [
+          24.7848,
+          12.7922,
+          25.7108
+        ],
+        "bboxMin": [
+          -12.3924,
+          -22.0522,
+          -12.8554
+        ],
+        "bboxMax": [
+          12.3924,
+          -9.2601,
+          12.8554
+        ],
+        "bboxDiffPct": [
+          0,
+          -1.18,
+          3.74
+        ],
+        "maxBboxDiffPct": 3.74
+      },
+      "stagedGlbKb": 1990.7
+    },
+    {
+      "id": "c3-bay",
+      "catalogId": "cap-c3-bay",
+      "wave": "wave1c",
+      "name": "Capital Warp Core Bay (C3-bay)",
+      "summary": "Replaced 8,746-tri jagged Tripo spaghetti cavity with clean 5,200-tri WT Sculta recessed armored reactor bay (Xc95 2.35% -> 0.00%, Max 8.86% -> 0.00%) preserving exact C3-door-frame lip & pulsecolumn pedestal",
+      "defect": "WORST CAPITAL SHIP PART: warp-core bay interior cavity is filled with chaotic jagged Tripo spaghetti/crystal soup (Xc95=2.35%, Max=8.86%, NM=14) + broken uneven outer brackets.",
+      "symAxis": "X",
+      "before": {
+        "tris": 8746,
+        "xc95": 2.351,
+        "x095": 2.485,
+        "zc95": 3.231,
+        "maxExact": 8.859,
+        "nm": 14,
+        "boundary": 8,
+        "components": 1,
+        "watertight": false,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          199.0441,
+          170.283,
+          237.5857
+        ]
+      },
+      "after": {
+        "tris": 5200,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 0,
+        "z095": 424.4353,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          199,
+          170.29,
+          237.58
+        ],
+        "bboxMin": [
+          -99.5,
+          -192.06,
+          397
+        ],
+        "bboxMax": [
+          99.5,
+          -21.77,
+          634.58
+        ],
+        "bboxDiffPct": [
+          -0.02,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0.02
+      },
+      "stagedGlbKb": 2397.4
+    },
+    {
+      "id": "c1-bow",
+      "catalogId": "cap-c1-bow",
+      "wave": "wave1c",
+      "name": "Capital Hull — Bow (C1-bow)",
+      "summary": "Straightened bent prow tip, cleaned jagged aft seam spikes & welded NM=54/B=38 -> 0/0 WT (Max 14.30% -> 0.00%, Xc95 0.64% -> 0.00%) preserving exact C1-middle mating plane; 1024px TC/MC PBR",
+      "defect": "Jagged asymmetric protruding aft seam spikes (Max=14.30%), slightly bent nose tip, and highest non-manifold count on the Capital Ship (NM=54, B=38).",
+      "symAxis": "X",
+      "before": {
+        "tris": 7778,
+        "xc95": 0.636,
+        "x095": 0.636,
+        "zc95": 10.591,
+        "maxExact": 14.305,
+        "nm": 54,
+        "boundary": 38,
+        "components": 1,
+        "watertight": false,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          317.7958,
+          246.0418,
+          900.747
+        ]
+      },
+      "after": {
+        "tris": 7950,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 10.9137,
+        "z095": 139.1576,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          316.7063,
+          244.5829,
+          901.9426
+        ],
+        "bboxMin": [
+          -158.3531,
+          -245.4426,
+          -1179.9514
+        ],
+        "bboxMax": [
+          158.3531,
+          -0.8598,
+          -278.0088
+        ],
+        "bboxDiffPct": [
+          -0.34,
+          -0.59,
+          0.13
+        ],
+        "maxBboxDiffPct": 0.59
+      },
+      "stagedGlbKb": 5961.2
+    },
+    {
+      "id": "c1-middle",
+      "catalogId": "cap-c1-middle",
+      "wave": "wave1c",
+      "name": "Capital Hull — Midsection (C1-middle)",
+      "summary": "Symmetrized skewed dorsal spine vents & hatches along hull centerline (Xc95 2.27% -> 0.00%, Max 6.59% -> 0.00%, WT=true) preserving exact C1-bow/C1-stern/C3-bay mating planes; 1024px TC/MC PBR",
+      "defect": "Visibly skewed/asymmetric dorsal spine vents & hatches along hull centerline (Xc95=2.27%, Max=6.59%).",
+      "symAxis": "X",
+      "before": {
+        "tris": 7961,
+        "xc95": 2.275,
+        "x095": 2.275,
+        "zc95": 0.912,
+        "maxExact": 6.593,
+        "nm": 1,
+        "boundary": 2,
+        "components": 1,
+        "watertight": false,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          218.7171,
+          82.161,
+          800.5818
+        ]
+      },
+      "after": {
+        "tris": 9486,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 0.843,
+        "z095": 3.6835,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          218.7171,
+          81.0721,
+          800.4318
+        ],
+        "bboxMin": [
+          -109.3585,
+          -81.0721,
+          -372.2641
+        ],
+        "bboxMax": [
+          109.3585,
+          0,
+          428.1677
+        ],
+        "bboxDiffPct": [
+          0,
+          -1.33,
+          -0.02
+        ],
+        "maxBboxDiffPct": 1.33
+      },
+      "stagedGlbKb": 6281.7
+    },
+    {
+      "id": "c6-base-eng2b",
+      "catalogId": "cap-c6-base-eng2b",
+      "wave": "wave1c",
+      "name": "Capital Turret Base Eng2b Intact (C6-base-eng2b)",
+      "summary": "Symmetrized along local Z=0 plane removing stray side pipe & bent underside loop (Zc95 5.77% -> 0.00%, NM=13 -> 0 WT) preserving exact flank X offset & turret seat Y=-2.68; 1024px TC/MC PBR",
+      "defect": "Asymmetric side pipe & bent bracket along only one side of turret boom + crooked hexagonal turret seat (Zc95=5.77%, Xc95=10.66%, NM=13).",
+      "symAxis": "Z",
+      "before": {
+        "tris": 4129,
+        "xc95": 10.659,
+        "x095": 56.868,
+        "zc95": 5.768,
+        "maxExact": 10.504,
+        "nm": 13,
+        "boundary": 6,
+        "components": 1,
+        "watertight": false,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          149.3,
+          23.0188,
+          56.7676
+        ]
+      },
+      "after": {
+        "tris": 4182,
+        "xc95": 10.2352,
+        "x095": 56.6109,
+        "zc95": 0,
+        "z095": 0,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          148.9588,
+          20.5774,
+          56.7576
+        ],
+        "bboxMin": [
+          -27.091,
+          -23.3005,
+          -28.3788
+        ],
+        "bboxMax": [
+          121.8678,
+          -2.723,
+          28.3788
+        ],
+        "bboxDiffPct": [
+          -0.23,
+          -10.61,
+          -0.02
+        ],
+        "maxBboxDiffPct": 10.61
+      },
+      "stagedGlbKb": 5345.7
+    },
+    {
+      "id": "ai-swarmer-miningcolony",
+      "catalogId": "ai-swarmer-miningcolony",
+      "wave": "wave1c",
+      "name": "Mining Colony Swarmer (U8 Service Drone)",
+      "summary": "Erased giant diagonal melted dorsal carapace scar & symmetrized pincers, welded NM=40/B=12 -> 0/0 WT (Max 6.99% -> 0.00%, Xc95 0.81% -> 0.00%); upgraded 256px -> 512px TC/MC PBR + teammask",
+      "defect": "Severe Tripo geometry defect (U8-whole): giant diagonal melted scar/lump across left dorsal carapace (Max=6.99%), lopsided front pincers, NM=40, B=12; blurry 256px textures.",
+      "symAxis": "X",
+      "before": {
+        "tris": 2660,
+        "xc95": 0.813,
+        "x095": 0.813,
+        "zc95": 15.151,
+        "maxExact": 6.993,
+        "nm": 40,
+        "boundary": 12,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          6.2162,
+          3.621,
+          6.633
+        ]
+      },
+      "after": {
+        "tris": 3454,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 15.6353,
+        "z095": 11.1504,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "512x512",
+        "bboxSize": [
+          6.2143,
+          3.6179,
+          6.5869
+        ],
+        "bboxMin": [
+          -3.1072,
+          -0.8031,
+          -2.7328
+        ],
+        "bboxMax": [
+          3.1072,
+          2.8147,
+          3.8541
+        ],
+        "bboxDiffPct": [
+          -0.03,
+          -0.09,
+          -0.69
+        ],
+        "maxBboxDiffPct": 0.69
+      },
+      "stagedGlbKb": 1631.2
+    },
+    {
+      "id": "ai-scout",
+      "catalogId": "ai-scout",
+      "wave": "wave1c",
+      "name": "Old Empire AI Scout Hull (3 kinds)",
+      "summary": "Centered off-pivot X drift (X0 2.20% -> 0.00%), symmetrized hull & welded NM=26/B=14 -> 0/0 WT preserving Old Empire scale & lights.ktx2; upgraded 512px -> 1024px native-1K TC/MC PBR",
+      "defect": "Off-center X pivot drift: symX0_p95=2.20% vs intrinsic symXc_p95=0.24% (~1.1% lateral shift off x=0 centerline), plus NM=26, B=14; 512px PBR + retail cubemap.",
+      "symAxis": "X",
+      "before": {
+        "tris": 5476,
+        "xc95": 0.242,
+        "x095": 2.196,
+        "zc95": 23.915,
+        "maxExact": 1.308,
+        "nm": 26,
+        "boundary": 14,
+        "components": 1,
+        "watertight": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          6.4282,
+          2.8261,
+          9.655
+        ]
+      },
+      "after": {
+        "tris": 5746,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 24.3557,
+        "z095": 20.9042,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          6.4166,
+          2.7996,
+          9.5681
+        ],
+        "bboxMin": [
+          -3.2083,
+          -0.8152,
+          -4.2169
+        ],
+        "bboxMax": [
+          3.2083,
+          1.9844,
+          5.3512
+        ],
+        "bboxDiffPct": [
+          -0.18,
+          -0.94,
+          -0.9
+        ],
+        "maxBboxDiffPct": 0.94
+      },
+      "stagedGlbKb": 5528.6
+    },
+    {
+      "id": "ai-raider",
+      "catalogId": "ai-raider",
+      "wave": "wave1c",
+      "name": "Old Empire AI Raider Hull (7 kinds)",
+      "summary": "Centered off-pivot X drift (X0 1.78% -> 0.00%) & bilaterally symmetrized watertight hull (Xc95 0.20% -> 0.00%, WT=true) preserving Old Empire scale & lights.ktx2; upgraded 512px -> 1024px native-1K TC/MC PBR",
+      "defect": "Off-center X pivot drift: symX0_p95=1.78% vs intrinsic symXc_p95=0.20% (~0.9% lateral shift off x=0 centerline; mesh itself is clean NM=0, B=0!); 512px PBR + retail cubemap.",
+      "symAxis": "X",
+      "before": {
+        "tris": 5378,
+        "xc95": 0.2,
+        "x095": 1.779,
+        "zc95": 12.934,
+        "maxExact": 1.153,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          14.1175,
+          5.1585,
+          23.7334
+        ]
+      },
+      "after": {
+        "tris": 5896,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 13.0765,
+        "z095": 14.5343,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          14.1175,
+          5.1534,
+          23.7261
+        ],
+        "bboxMin": [
+          -7.0588,
+          -3.2705,
+          -12.222
+        ],
+        "bboxMax": [
+          7.0588,
+          1.8829,
+          11.5041
+        ],
+        "bboxDiffPct": [
+          0,
+          -0.1,
+          -0.03
+        ],
+        "maxBboxDiffPct": 0.1
+      },
+      "stagedGlbKb": 5712.1
+    },
+    {
+      "id": "u7-eng-turret-head",
+      "catalogId": "unit-u7-eng-turret-head",
+      "wave": "wave1c",
+      "name": "Engineer Turret Probe Head (U7-head)",
+      "summary": "Eliminated 3.45% off-pivot X drift shifting twin barrels onto exact yaw axis (X0 3.45% -> 0.00%, Max 3.82% -> 0.00%, NM=20 -> 0 WT); upgraded 256px -> 512px Faction D TC/MC PBR + teammask",
+      "defect": "Lateral off-pivot X drift (X0=3.45% vs Xc=0.65%) shifts twin barrels off turret rotation axis + Max=3.82% barrel variance + NM=20 + blurry 256px map (visibly off-center in probes-sheet.jpg).",
+      "symAxis": "X",
+      "before": {
+        "tris": 2749,
+        "xc95": 0.653,
+        "x095": 3.45,
+        "zc95": 11.493,
+        "maxExact": 3.824,
+        "nm": 20,
+        "boundary": 7,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          9.4766,
+          4.8239,
+          12.5011
+        ]
+      },
+      "after": {
+        "tris": 2914,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 11.3906,
+        "z095": 9.4126,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "512x512",
+        "bboxSize": [
+          9.4711,
+          4.8053,
+          12.4878
+        ],
+        "bboxMin": [
+          -4.7356,
+          -1.0887,
+          -5.6966
+        ],
+        "bboxMax": [
+          4.7356,
+          3.7165,
+          6.7913
+        ],
+        "bboxDiffPct": [
+          -0.06,
+          -0.39,
+          -0.11
+        ],
+        "maxBboxDiffPct": 0.39
+      },
+      "stagedGlbKb": 1670.5
+    },
+    {
+      "id": "u7-eng-probe-body",
+      "catalogId": "unit-u7-eng-probe-body",
+      "wave": "wave1c",
+      "name": "Engineer Fabrication & Turret Probe Body (U7-body)",
+      "summary": "Rebuilt melted glossy wax dome (NM=17, Zc95 3.64% -> 0.00%) as crisp 6-fold faceted hard-surface Faction D chassis (3,600 WT tris) preserving exact U7-head socket & glowing amber core ring; 512px matte-anodized PBR",
+      "defect": "Lumpy/puffy melted dome silhouette (Zc=3.64%, Max=3.66%, NM=17) reads like glossy purple melted plastic in probes-sheet.jpg + blurry 256px textures.",
+      "symAxis": "X",
+      "before": {
+        "tris": 4155,
+        "xc95": 0.537,
+        "x095": 0.55,
+        "zc95": 3.644,
+        "maxExact": 3.662,
+        "nm": 17,
+        "boundary": 4,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          18.1102,
+          12.826,
+          18.7001
+        ]
+      },
+      "after": {
+        "tris": 3600,
+        "xc95": 0,
+        "x095": 0,
+        "zc95": 0,
+        "z095": 0,
+        "maxExact": 0,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": true,
+        "consistentWinding": true,
+        "texRes": "512x512",
+        "bboxSize": [
+          18.27,
+          12.875,
+          18.4737
+        ],
+        "bboxMin": [
+          -9.135,
+          -12.405,
+          -9.2368
+        ],
+        "bboxMax": [
+          9.135,
+          0.47,
+          9.2368
+        ],
+        "bboxDiffPct": [
+          0.88,
+          0.38,
+          -1.21
+        ],
+        "maxBboxDiffPct": 1.21
+      },
+      "stagedGlbKb": 1163.5
     }
   ],
   "ownerRulings": [
@@ -1881,7 +2814,7 @@
         "maxTexPx": 512,
         "finding": "Off-center X pivot drift: symX0_p95=2.20% vs intrinsic symXc_p95=0.24% (~1.1% lateral shift off x=0 centerline), plus NM=26, B=14; 512px PBR + retail cubemap.",
         "toolchain": "Blender re-center X to x=0 + NM weld -> TextureCraft 2K bake -> MaterialCraft 1024px KTX2 PBR + studio cubemap",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -1921,7 +2854,7 @@
         "maxTexPx": 512,
         "finding": "Off-center X pivot drift: symX0_p95=1.78% vs intrinsic symXc_p95=0.20% (~0.9% lateral shift off x=0 centerline; mesh itself is clean NM=0, B=0!); 512px PBR + retail cubemap.",
         "toolchain": "Blender re-center X to x=0 -> TextureCraft 2K bake -> MaterialCraft 1024px KTX2 PBR + studio cubemap",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -2041,7 +2974,7 @@
         "maxTexPx": 256,
         "finding": "Severe Tripo geometry defect (U8-whole): giant diagonal melted scar/lump across left dorsal carapace (Max=6.99%), lopsided front pincers, NM=40, B=12; blurry 256px textures.",
         "toolchain": "Blender UV-preserving Symmetrize & sculpt-clean dorsal scar + NM weld (or Sculta rebuild) -> TextureCraft 2K bake -> MaterialCraft 512px KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -3637,7 +4570,7 @@
         "maxTexPx": 1024,
         "finding": "Jagged asymmetric protruding aft seam spikes (Max=14.30%), slightly bent nose tip, and highest non-manifold count on the Capital Ship (NM=54, B=38).",
         "toolchain": "Blender UV-preserving Symmetrize + straighten nose tip & clean aft edge + NM weld -> TextureCraft 2K bake -> MaterialCraft 1024px KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -3677,7 +4610,7 @@
         "maxTexPx": 1024,
         "finding": "Visibly skewed/asymmetric dorsal spine vents & hatches along hull centerline (Xc95=2.27%, Max=6.59%).",
         "toolchain": "Blender UV-preserving Symmetrize -> TextureCraft 2K bake -> MaterialCraft 1024px KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -3957,7 +4890,7 @@
         "maxTexPx": 1024,
         "finding": "WORST CAPITAL SHIP PART: warp-core bay interior cavity is filled with chaotic jagged Tripo spaghetti/crystal soup (Xc95=2.35%, Max=8.86%, NM=14) + broken uneven outer brackets.",
         "toolchain": "Blender clean interior cavity + UV-preserving Symmetrize (or Sculta clean recessed reactor bay) -> TextureCraft 2K bake -> MaterialCraft 1024px KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -4317,7 +5250,7 @@
         "maxTexPx": 1024,
         "finding": "Asymmetric side pipe & bent bracket along only one side of turret boom + crooked hexagonal turret seat (Zc95=5.77%, Xc95=10.66%, NM=13).",
         "toolchain": "Blender UV-preserving Symmetrize along Z + NM weld -> TextureCraft 2K bake -> MaterialCraft 1024px KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -5410,7 +6343,7 @@
         "maxTexPx": 256,
         "finding": "Lumpy/puffy melted dome silhouette (Zc=3.64%, Max=3.66%, NM=17) reads like glossy purple melted plastic in probes-sheet.jpg + blurry 256px textures.",
         "toolchain": "Blender UV-preserving Symmetrize + sharpen panel seams (or Sculta clean faceted probe chassis) -> TextureCraft 2K bake -> MaterialCraft 512px matte-anodized PBR",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -5450,7 +6383,7 @@
         "maxTexPx": 256,
         "finding": "Lateral off-pivot X drift (X0=3.45% vs Xc=0.65%) shifts twin barrels off turret rotation axis + Max=3.82% barrel variance + NM=20 + blurry 256px map (visibly off-center in probes-sheet.jpg).",
         "toolchain": "Blender UV-preserving Symmetrize + re-center X pivot + NM weld -> TextureCraft 2K bake -> MaterialCraft 512px KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -7762,7 +8695,7 @@
         "maxTexPx": 256,
         "finding": "Asymmetric side wing guards & central pod seam (Max=4.24%, NM=16, B=11) + blurry 256px textures.",
         "toolchain": "Blender UV-preserving Symmetrize + NM weld -> TextureCraft 2K bake -> MaterialCraft 512px PBR -> team-bake.py",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -7801,7 +8734,7 @@
         "maxTexPx": 256,
         "finding": "Melted off-center protruding hexagonal wart/knob on dorsal spine ridge (Max=6.08%), crooked side panel bevels, and blurry 256px textures.",
         "toolchain": "Blender UV-preserving Symmetrize + remove dorsal lump -> TextureCraft 2K bake -> MaterialCraft 512px PBR -> team-bake.py",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -7840,7 +8773,7 @@
         "maxTexPx": 256,
         "finding": "Stray asymmetric scrap fin protruding up on left top of barrel (Max=5.14%, NM=21), lopsided triangular side shields, and blurry 256px textures.",
         "toolchain": "Blender UV-preserving Symmetrize + remove stray fin + NM weld -> TextureCraft 2K bake -> MaterialCraft 512px PBR -> team-bake.py",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -8037,7 +8970,7 @@
         "maxTexPx": 512,
         "finding": "Severe localized asymmetry (Max=11.78%, Xc95=1.44%): random rectangular box stuck ONLY on left side of center trough, messy melted cables on right, and crooked twin barrel tips.",
         "toolchain": "Blender UV-preserving Symmetrize (mirror cleaner barrel/cheek half) & clean center trough -> TextureCraft 2K bake -> MaterialCraft 512/1024px PBR -> team-bake.py",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -8076,7 +9009,7 @@
         "maxTexPx": 512,
         "finding": "WORST TURRET ASYMMETRY: visibly skewed/tilted tripod struts, mismatched left/right feet, and crooked missile launcher top slot (Xc95=4.46%, X0=4.66%, Max=5.10%; visibly warped in capital-sheet.jpg).",
         "toolchain": "Blender UV-preserving Symmetrize & align legs to exact turret pivot -> TextureCraft 2K bake -> MaterialCraft 512/1024px PBR -> team-bake.py",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
@@ -8115,7 +9048,7 @@
         "maxTexPx": 256,
         "finding": "Hexagonal mini-turret platform has lateral X-centering drift (X0=2.15% vs Xc=0.50%), one warped triangular spoke (Max=6.23%, NM=16), and blurry 256px textures.",
         "toolchain": "Blender radial/bilateral symmetrize + center to pivot -> TextureCraft 2K bake -> MaterialCraft 512px PBR -> team-bake.py",
-        "stagedWave": null
+        "stagedWave": "wave1c"
       },
       "ownerDecision": null
     },
