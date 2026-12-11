@@ -1,0 +1,2690 @@
+{
+  "schema": "dsr-portraits-ledger-public-v1",
+  "mode": "public-readonly-text-only",
+  "auditedDate": "2026-12-11",
+  "status": "Inventory & Visual Reference Only — No New Portrait Art Generated Yet",
+  "computedAt": "2026-12-11T05:00:33.650Z",
+  "computedDisplay": "11 Dec 2026, 12:00 AM (11 Dec 2026 05:00 UTC)",
+  "gameCommit": "316214b7e",
+  "counts": {
+    "inGameSlots": 14,
+    "slotByStatus": {
+      "placeholder": 6,
+      "devRetailFallback": 3,
+      "missing": 3,
+      "textOnly": 2,
+      "custom": 0
+    },
+    "originalRosterEntries": 38,
+    "playablePilots": 28,
+    "corePlayablePilots": 20,
+    "bonusRacePilots": 4,
+    "thirdPartyCutPilots": 4,
+    "escapeCaptains": 4,
+    "npcHelperEntries": 3,
+    "frameHoloPacks": 7,
+    "totalOriginalPngs": 135,
+    "portraitsDirPngs": 99,
+    "frameUiPngs": 36,
+    "holoLinesCount": 13,
+    "maskFilesCount": 38,
+    "headshotsCount": 5,
+    "totalCards": 52,
+    "decisions": {
+      "keep": 0,
+      "redesign": 0,
+      "cut": 0,
+      "noted": 0,
+      "totalDecided": 0
+    }
+  },
+  "artDirection": {
+    "styleTag": "Undecided",
+    "notes": "",
+    "at": ""
+  },
+  "artDirectionRulings": [
+    {
+      "id": "ad-no-art-yet",
+      "date": "2026-12-11",
+      "title": "Reference Inventory First — No AI Portrait Art Generated Yet",
+      "summary": "Owner is reviewing all original Dead Star pilot portraits, Escape Run captains, Mags NPC assets, and frame/holo treatments side-by-side before choosing art direction (comic-ink homage vs painterly sci-fi vs 3D busts vs minimalist visors)."
+    },
+    {
+      "id": "ad-no-race-names",
+      "date": "2026-10-27",
+      "title": "No Species / Race Labels On Screen (Use Family Colours)",
+      "summary": "Owner ruling (family-colours.ts, main-menu-model.ts CR-CL-10): never print Valant / Ithid / Estari / Kurg / Quaz'l race labels in UI. Identify ship/captain families by colour strip or portrait silhouette only."
+    },
+    {
+      "id": "ad-cut-third-party",
+      "date": "2026-12-11",
+      "title": "Strictly Cut All 3rd-Party & Studio Crossover Portraits (4 Characters)",
+      "summary": "Ratchet & Clank (Sony/Insomniac PS4 promo), Rachel S'jet (Homeworld: Deserts of Kharak Steam promo), and the Armature Studio \"a\" bug logo are third-party trademarks/IP and must never ship."
+    },
+    {
+      "id": "ad-zero-retail-ship",
+      "date": "2026-12-11",
+      "title": "Zero Retail Portrait PNGs Shipped or Published Publicly",
+      "summary": "Escape Run currently loads 4 retail captain busts + 4 headshots only on local dev (/ref-ui/) and falls back to silhouettes in production. All 135 reference PNGs live exclusively in private Desktop Pick Studio — public dsr-timeline/portraits/ is strictly text & JSON only."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot-pilot-select",
+      "name": "Playable Pilot Select (PROFILE → Pilot)",
+      "screen": "Main Menu — PROFILE → Pilot",
+      "tabGroups": [
+        "In-Game Slots",
+        "Playable Pilots"
+      ],
+      "remakeStatus": "missing",
+      "remakeStatusLabel": "Stub / Not Built (ready: false)",
+      "remakeDimensions": "Not rendered yet",
+      "originalDimensions": "1024×768 bust in 700×860 panel + 280×140 frames",
+      "aspectRatio": "4:3 (bust)",
+      "priority": "high",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/main-menu-model.ts:148",
+        "src/client/menu.ts:18,974"
+      ],
+      "originalRefCount": 4,
+      "notes": "PROFILE → Pilot is currently stubbed with ready: false (\"Your pilot's portrait.\"). Owner ruling 2026-10-27: no \"species\" or \"race\" labels on screen (CR-CL-10). Original showed a portrait selector grid with basic & elite/holo unlocks inside tribe/pilot panel.",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-lobby-preview",
+      "name": "Match Lobby Local Pilot Card",
+      "screen": "Pre-Match Lobby (Right-Side Local Pilot Panel)",
+      "tabGroups": [
+        "In-Game Slots",
+        "Playable Pilots"
+      ],
+      "remakeStatus": "missing",
+      "remakeStatusLabel": "Not Rendered Yet",
+      "remakeDimensions": "Not rendered yet",
+      "originalDimensions": "640×480 on-screen (1024×768 source) in 648×716 team frame",
+      "aspectRatio": "4:3 (bust)",
+      "priority": "medium",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/menu.ts:1366",
+        "docs/research/UI-REFERENCE.md:61"
+      ],
+      "originalRefCount": 3,
+      "notes": "Original lobby displayed Player_Basic_Portrait (x 1192–1832, y 351–831 at 1080p) plus Elite Portrait holo cards over portrait_fill_teams_{blue,red,yellow}, portrait_solid_edge (648×716), and portrait_base (648×144). Remake lobby currently displays pilot name & loadout without a portrait frame.",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-killer-banner",
+      "name": "Killer Banner (\"DESTROYED BY\")",
+      "screen": "In-Match Death Overlay (5.0s timeline)",
+      "tabGroups": [
+        "In-Game Slots",
+        "Playable Pilots"
+      ],
+      "remakeStatus": "placeholder",
+      "remakeStatusLabel": "Placeholder SVG Silhouette",
+      "remakeDimensions": "403×298 px (.kb .portrait)",
+      "originalDimensions": "512×384 px on-screen (x 1–513, y 304–688; 1024×768 source)",
+      "aspectRatio": "4:3 (bust)",
+      "priority": "high",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/killer-banner.ts:17,22,29,149-151,179,196",
+        "src/client/hud-view.ts:35,403-404,465",
+        "src/client/hud-model.ts:19,518",
+        "src/client/piece-warm.ts:32,541-553",
+        "docs/research/UI-REFERENCE.md:129"
+      ],
+      "originalRefCount": 3,
+      "notes": "Highest-visibility combat portrait slot in multiplayer! Currently draws a team-tinted SVG head-and-shoulders PERSON glyph (220×260 inside 403×298 bordered box at left: 60px, top: 12px). Original overlaid the killer's 1024×768 portrait (or elite holo cards) on team-coloured killbanner_*_left[_glow] backings.",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-ace-pilots",
+      "name": "Post-Match 4 Ace Pilot Medals (Top Captures / Attacker / Defender / Upgrader)",
+      "screen": "After-Action Results (Look A Debrief / Look B Pages / Look C Ribbon)",
+      "tabGroups": [
+        "In-Game Slots",
+        "Playable Pilots"
+      ],
+      "remakeStatus": "placeholder",
+      "remakeStatusLabel": "Custom Vector Medal Icons (No Portraits)",
+      "remakeDimensions": "44×44 (Look A) · 100×100 (Look B) · 38×38 (Look C)",
+      "originalDimensions": "4 columns × 564×422 px portrait (1024×768 source) in 400×816 ace columns",
+      "aspectRatio": "1:1 (current medal) / 4:3 (original bust)",
+      "priority": "medium",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/results.ts:20,435,585,623",
+        "src/client/results-looks.ts:17-18,63,102-105,120,137,157-159,203-212,257-261,285-290",
+        "src/client/score-icons.ts:10,23,61-66,101"
+      ],
+      "originalRefCount": 4,
+      "notes": "Owner picked Look A · Debrief (2026-10-24) which displays 4 compact vector medal badges (Top Captures, Top Attacker, Top Defender, Top Upgrader) instead of the original 4 full-height Ace Pilot portrait columns. Decide whether to keep compact medals, add mini winner headshots, or show busts on Look B Pages.",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-scoreboard-sidebar",
+      "name": "Scoreboard Selected-Pilot Sidebar",
+      "screen": "Pause Menu → SCORE Tab / Full Scoreboard Sidebar",
+      "tabGroups": [
+        "In-Game Slots",
+        "Playable Pilots"
+      ],
+      "remakeStatus": "missing",
+      "remakeStatusLabel": "Omitted / Not Drawn",
+      "remakeDimensions": "Not drawn yet",
+      "originalDimensions": "512×384 px on-screen (x 1404–1916, y 216–600; 1024×768 source)",
+      "aspectRatio": "4:3 (bust)",
+      "priority": "low",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/score-ui-og.ts:22"
+      ],
+      "originalRefCount": 2,
+      "notes": "score-ui-og.ts:22 explicitly notes: \"Not drawn: its pilot sidebar (portrait, INSPECT).\" Original pause SCORE tab showed the highlighted pilot's Basic_Player_Portrait + Elite Portrait Models in a right-hand sidebar.",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-escape-captain-bust",
+      "name": "Escape Run — 4 Captains Full Bust (Run Results & Contracts)",
+      "screen": "Escape Run Results Page + Contracts List Cards + Crew Assignment",
+      "tabGroups": [
+        "In-Game Slots",
+        "Escape Captains"
+      ],
+      "remakeStatus": "dev-retail-fallback",
+      "remakeStatusLabel": "Dev-Only Retail PNG → Procedural Silhouette in Prod",
+      "remakeDimensions": "717×538 px (1024×768 @ scale 0.7 in Run Results)",
+      "originalDimensions": "1024×768 source (4 fixed captains: Combat/Research/Production/Mining)",
+      "aspectRatio": "4:3 (bust)",
+      "priority": "high",
+      "ipRisk": "high",
+      "codeRefs": [
+        "src/client/escape-results.ts:20,82-99,213-216,479-484,696-703",
+        "src/client/escape-contracts-original.ts:10,51,73,216-218,258",
+        "src/client/escape-contracts.ts:10-11,73",
+        "src/client/escape-contracts-view.ts:108-115",
+        "src/client/family-colours.ts:27-30,36-41"
+      ],
+      "originalRefCount": 4,
+      "notes": "Maps CapitalClass [Combat, Research, Production, Mining] → [racea_m_01, raceb_f_00, racec_m_01, raced_f_00]. Local dev loads retail textures from /ref-ui/; production builds never ship retail textures and fall back to phPortrait() silhouette. Also needs IP-clean captain dialogue in CAPTAIN_LINES (tracked in Name Ledger).",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-escape-captain-headshot",
+      "name": "Escape Run — 4 Captains Lobby Headshot & Quartersize",
+      "screen": "Escape Run Lobby (Capital Ship Status Display Between Jumps)",
+      "tabGroups": [
+        "In-Game Slots",
+        "Escape Captains"
+      ],
+      "remakeStatus": "dev-retail-fallback",
+      "remakeStatusLabel": "Dev-Only Retail PNG → Procedural Silhouette in Prod",
+      "remakeDimensions": "77×77 px (256×256 @ scale 0.3 in Lobby)",
+      "originalDimensions": "256×256 headshot (+ 256×192 quartersize crop on disk)",
+      "aspectRatio": "1:1 (headshot) / 4:3 (quartersize)",
+      "priority": "high",
+      "ipRisk": "high",
+      "codeRefs": [
+        "src/client/escape-results.ts:33,217-220,526-528,696-703",
+        "src/client/family-colours.ts:27-30"
+      ],
+      "originalRefCount": 4,
+      "notes": "Drawn inside the between-jumps Escape Run lobby capital-ship widget alongside \"CAPITAL SHIP\" and \"JUMP: n/6\". Derived directly as square head crops of the 4 Escape Captain busts.",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-escape-story-comms",
+      "name": "Escape Run — In-Match Flight Leader / Captain Story Box",
+      "screen": "In-Match Escape Run HUD (Top-Center Story Layer)",
+      "tabGroups": [
+        "In-Game Slots",
+        "Escape Captains"
+      ],
+      "remakeStatus": "text-only",
+      "remakeStatusLabel": "Text-Only Box (Family-Colour Edge, No Portrait)",
+      "remakeDimensions": "Text box only (3px family-colour left border)",
+      "originalDimensions": "800×72 storytext_box (no portrait in OG Escape HUD)",
+      "aspectRatio": "Optional square/hex headshot if added",
+      "priority": "low",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/hud-capital-panel.ts:33-43",
+        "src/client/hud-model.ts:49,1545",
+        "src/client/hud-gpu/panel-story.ts:6-9,41-42",
+        "src/client/family-colours.ts:30"
+      ],
+      "originalRefCount": 1,
+      "notes": "Displays \"FLIGHT LEADER\" comms lines with a 3px border tinted to CAPTAIN_FAMILIES[cls]. Currently text-only (faithful to original Escape HUD), but could optionally reuse the 4 Escape Captain headshots in a hex frame matching the Tutorial Helper band.",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-tutorial-helper-hud",
+      "name": "Tutorial Helper — In-Match Story Band (78×86 Hex)",
+      "screen": "Tutorial Piloting & Conquest Lessons (HUD Story Layer + WebGPU Stage)",
+      "tabGroups": [
+        "In-Game Slots",
+        "NPC / Helpers"
+      ],
+      "remakeStatus": "placeholder",
+      "remakeStatusLabel": "Custom Placeholder Visor SVG + WebGPU Canvas Mirror",
+      "remakeDimensions": "78×86 px hex (+ 3px #ffc845 amber ring = 84×92 banked box)",
+      "originalDimensions": "1024×768 bust / 256×256 head / 1024×768 pip (portrait_tutorial_*)",
+      "aspectRatio": "1:1.1 vertical hex",
+      "priority": "high",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/hud-tutorial.ts:11,34-54,67-71,153-168",
+        "src/client/hud-gpu/panel-story.ts:12,33,59-62,124-170,211,374-375,530-536",
+        "src/client/hud-view-deadstar.ts:54,2369"
+      ],
+      "originalRefCount": 3,
+      "notes": "Look A Comms Strip (owner picked 2026-11-23). Draws a placeholder 64×64 SVG visor-helmet figure clipped to a 78×86 hexagon — AND note that hud-gpu/panel-story.ts:paintPortrait() duplicates this drawing into the WebGPU HUD atlas (checked by tests/panel-story.test.ts), so replacing this portrait updates both DOM and WebGPU stage!",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-tutorial-lobby-helper",
+      "name": "Tutorial Lobby Guide Card",
+      "screen": "Main Menu — TRAINING → Tutorial Briefing Panel",
+      "tabGroups": [
+        "In-Game Slots",
+        "NPC / Helpers"
+      ],
+      "remakeStatus": "text-only",
+      "remakeStatusLabel": "Text Card Only (Portrait Slot Not Mounted)",
+      "remakeDimensions": "Text card only (#m-tut-helper)",
+      "originalDimensions": "1024×768 bust (portrait_tutorial) in 648×716 tutorial team fill",
+      "aspectRatio": "4:3 (bust) or hex headshot",
+      "priority": "medium",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/tutorial-lobby.ts:73-74",
+        "src/client/menu.ts:825-831,887-888"
+      ],
+      "originalRefCount": 2,
+      "notes": "Displays LOBBY_HELPER_NAME and LOBBY_HELPER_TITLE during Loadout/Piloting/Conquest briefing pages. Shares the exact same NPC character (\"Mags\" / Guide — rename tracked in Name Ledger) as the in-match Tutorial Helper and Upgrade Screen Quartermaster.",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-upgrade-mags-diamond",
+      "name": "Upgrade Screen Quartermaster — System Diamond Selector Tile",
+      "screen": "Pause Menu → UPGRADE Tab (Leftmost Auto-Upgrade Diamond)",
+      "tabGroups": [
+        "In-Game Slots",
+        "NPC / Helpers"
+      ],
+      "remakeStatus": "placeholder",
+      "remakeStatusLabel": "Placeholder SVG Silhouette (MAGS_GLYPH)",
+      "remakeDimensions": "60×60 px icon inside 150×148 px diamond (x 525, y 156)",
+      "originalDimensions": "108×107 px on-screen (392×392 source portrait_tutorial_button)",
+      "aspectRatio": "1:1 (diamond-masked icon)",
+      "priority": "high",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/upgrade-menu.ts:12,98-99,159-164,557-560",
+        "src/client/upgrade-screen.ts:397-399,832-833"
+      ],
+      "originalRefCount": 1,
+      "notes": "First tile in the 6-tile Upgrade System row (index -1, default focus when opening UPGRADE). Currently renders a minimal 32×32 stroked head-and-shoulders SVG (MAGS_GLYPH). Original used portrait_tutorial_button (392×392 soft-vignette headshot).",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-upgrade-mags-panel",
+      "name": "Upgrade Screen Quartermaster — Automated Builder Portrait Panel",
+      "screen": "Pause Menu → UPGRADE Tab (Mags Panel + ?upgradepanel=new Hex Variants)",
+      "tabGroups": [
+        "In-Game Slots",
+        "NPC / Helpers"
+      ],
+      "remakeStatus": "placeholder",
+      "remakeStatusLabel": "Placeholder SVG Silhouette (Hidden When Auto-Level UI Active)",
+      "remakeDimensions": "220×260 px (default upgrade-menu.ts) · 230–300px wide 74:66 hex (upgrade-screen.ts / upgrade-variants.ts)",
+      "originalDimensions": "512×384 px on-screen (x 704–1216, y 468–852; 1024×768 portrait_tutorial)",
+      "aspectRatio": "74:66 hex (new) / 4:3 bust (original)",
+      "priority": "medium",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/upgrade-menu.ts:23-24,98-99,188-192,590-592",
+        "src/client/upgrade-screen.ts:397-399,832-833",
+        "src/client/upgrade-variants.ts:34,80,107,127,151,171,197,224,247,267,297,320,343,366,458",
+        "src/client/auto-level-view.ts:32-34"
+      ],
+      "originalRefCount": 1,
+      "notes": "Full Quartermaster bust shown when Mags is selected in Upgrade Menu (hidden when Auto-Level preset editor .al is toggled on, per auto-level-view.ts:33). Across the 12 Round-2 & Round-3 variants in upgrade-variants.ts, .u2-portrait scales from 230px to 300px wide in a 74:66 hexagon.",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-escape-specialists",
+      "name": "Escape Run — Crew Specialist Badges (3 Specialists + Empty)",
+      "screen": "Escape Run Crew Assignment Picker + Ship Status Nodes",
+      "tabGroups": [
+        "In-Game Slots",
+        "NPC / Helpers"
+      ],
+      "remakeStatus": "dev-retail-fallback",
+      "remakeStatusLabel": "2 Dev-Only Retail Icons + 2 Stand-Ins",
+      "remakeDimensions": "56×56 px (140×140 @ scale 0.4 on ship nodes)",
+      "originalDimensions": "140×140 icons (specialist_atomgrinder, specialist_none; Data Junkie & Gear Head missing from retail dump)",
+      "aspectRatio": "1:1 (circular badge)",
+      "priority": "medium",
+      "ipRisk": "high",
+      "codeRefs": [
+        "src/client/escape-results.ts:26-27,206-207,540,545",
+        "src/client/escape-contracts-original.ts:17,265",
+        "src/client/escape-contracts.ts:62-63"
+      ],
+      "originalRefCount": 3,
+      "notes": "Three Escape Run crew specialists exist in gameplay (Data Junkie, Gear Head, Atom Grinder) plus NO SPECIALIST. Only Atom Grinder and None were present in the extracted retail textures; Data Junkie and Gear Head use stand-ins.",
+      "ownerDecision": null
+    },
+    {
+      "id": "slot-frames-and-holo",
+      "name": "Portrait Frames, Team Backings & Holo / Elite Overlays",
+      "screen": "Shared Across Lobby, Killer Banner, Ace Pilots, Scoreboard & Profile",
+      "tabGroups": [
+        "In-Game Slots",
+        "Frames & Holo Overlays"
+      ],
+      "remakeStatus": "placeholder",
+      "remakeStatusLabel": "Flat CSS Borders / Gradients (No Holo Card Shaders)",
+      "remakeDimensions": "Responsive CSS frames (team RGB borders & hex clips)",
+      "originalDimensions": "648×716 team fills/edges · 648×144 base · 1024×768 holo_lines + masks + scanlines + particles",
+      "aspectRatio": "Multiple (card / banner / hex)",
+      "priority": "medium",
+      "ipRisk": "none",
+      "codeRefs": [
+        "src/client/killer-banner.ts:149-151",
+        "src/client/hud-tutorial.ts:70-71",
+        "src/client/upgrade-screen.ts:397-399",
+        "src/client/results-looks.ts:204-212",
+        "docs/research/UI-REFERENCE.md:44,61"
+      ],
+      "originalRefCount": 6,
+      "notes": "Original \"Elite\" / \"Holo\" unlockable portraits stacked multiple flat quads (NeedleEffect materials) combining base portrait + glowing *_holo_lines + scrolling scanlines + *_mask / *_mask_scan + particles. Decide if remake portraits stay crisp 2D frames or add CSS/WebGL holo-scanline tiers.",
+      "ownerDecision": null
+    }
+  ],
+  "originalRoster": [
+    {
+      "id": "orig-racea-f-00",
+      "name": "Family A (Valant) — Female 00",
+      "raceKey": "racea",
+      "raceLabel": "Family A (Valant — Scrapper Humanoids)",
+      "familyColour": "#45C6CE",
+      "genderVariant": "Female 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 167800
+      },
+      "companionSpecs": [
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 515658
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 33780
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 00",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 21630
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask 02",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 34424
+        }
+      ],
+      "totalFiles": 5,
+      "notes": "Bold comic-ink human scrapper pilot with asymmetric visor helmet and flight jacket. Includes complete Elite/Holo overlay stack (holo_lines + 3 masks).",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racea-f-01",
+      "name": "Family A (Valant) — Female 01",
+      "raceKey": "racea",
+      "raceLabel": "Family A (Valant — Scrapper Humanoids)",
+      "familyColour": "#45C6CE",
+      "genderVariant": "Female 01",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 343824
+      },
+      "companionSpecs": [
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 550554
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 30045
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 34959
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Alternate Female Family A pilot variant with full holo-lines and scan masks.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racea-m-00",
+      "name": "Family A (Valant) — Male 00",
+      "raceKey": "racea",
+      "raceLabel": "Family A (Valant — Scrapper Humanoids)",
+      "familyColour": "#45C6CE",
+      "genderVariant": "Male 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 177234
+      },
+      "companionSpecs": [
+        {
+          "role": "icon",
+          "label": "Square Icon (140×140)",
+          "width": 140,
+          "height": 140,
+          "dimensions": "140×140",
+          "bytes": 18846
+        },
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 591003
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 36626
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 00 (OG typo: maks)",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 23094
+        }
+      ],
+      "totalFiles": 5,
+      "notes": "Cover/default Family A pilot (also pictured inside helpmenu_reward_portrait). Only playable character with a standalone 140×140 icon_racea_m_00 texture in the retail dump.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racea-m-01",
+      "name": "Family A (Valant) — Male 01 ★ Combat Capital Captain",
+      "raceKey": "racea",
+      "raceLabel": "Family A (Valant — Scrapper Humanoids)",
+      "familyColour": "#45C6CE",
+      "genderVariant": "Male 01 · Escape Captain 0 (Combat)",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots",
+        "Escape Captains"
+      ],
+      "isEscapeCaptain": true,
+      "escapeCaptainClass": "Combat (Class 0)",
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-escape-captain-bust",
+        "slot-escape-captain-headshot",
+        "slot-pilot-select",
+        "slot-killer-banner",
+        "slot-ace-pilots"
+      ],
+      "slotUsageLabels": [
+        "Escape Captain Bust",
+        "Escape Headshot",
+        "Pilot Select",
+        "Killer Banner",
+        "Ace Pilots (4)"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust (Captain0)",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 397680
+      },
+      "companionSpecs": [
+        {
+          "role": "headshot",
+          "label": "Lobby Headshot (Head0)",
+          "width": 256,
+          "height": 256,
+          "dimensions": "256×256",
+          "bytes": 95141
+        },
+        {
+          "role": "quartersize",
+          "label": "Quartersize Crop",
+          "width": 256,
+          "height": 192,
+          "dimensions": "256×192",
+          "bytes": 40343
+        },
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 609994
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 27844
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 41887
+        }
+      ],
+      "totalFiles": 6,
+      "notes": "Dual-role portrait: playable Family A Male 01 AND Escape Run Combat Capital Ship Captain (captain0 / head0 in escape-results.ts:213,217). Yellow/red painted visor helmet, bandolier knife, weathered armor.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raceb-f-00",
+      "name": "Family B (Ithid) — Female 00 ★ Research Capital Captain",
+      "raceKey": "raceb",
+      "raceLabel": "Family B (Ithid — Bio-Tech Cephalopods)",
+      "familyColour": "#E3A645",
+      "genderVariant": "Female 00 · Escape Captain 1 (Research)",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots",
+        "Escape Captains"
+      ],
+      "isEscapeCaptain": true,
+      "escapeCaptainClass": "Research (Class 1)",
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-escape-captain-bust",
+        "slot-escape-captain-headshot",
+        "slot-pilot-select",
+        "slot-killer-banner",
+        "slot-ace-pilots"
+      ],
+      "slotUsageLabels": [
+        "Escape Captain Bust",
+        "Escape Headshot",
+        "Pilot Select",
+        "Killer Banner",
+        "Ace Pilots (4)"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust (Captain1)",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 168166
+      },
+      "companionSpecs": [
+        {
+          "role": "headshot",
+          "label": "Lobby Headshot (Head1)",
+          "width": 256,
+          "height": 256,
+          "dimensions": "256×256",
+          "bytes": 66256
+        },
+        {
+          "role": "quartersize",
+          "label": "Quartersize Crop",
+          "width": 256,
+          "height": 192,
+          "dimensions": "256×192",
+          "bytes": 35439
+        },
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 568731
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 46227
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 00",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 68054
+        }
+      ],
+      "totalFiles": 6,
+      "notes": "Dual-role portrait: playable Family B Female 00 AND Escape Run Research Capital Ship Captain (captain1 / head1 in escape-results.ts:214,218). Elongated crest-headed alien with glowing crimson optic, tendrils, and floating spore-like orbs.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raceb-f-01",
+      "name": "Family B (Ithid) — Female 01",
+      "raceKey": "raceb",
+      "raceLabel": "Family B (Ithid — Bio-Tech Cephalopods)",
+      "familyColour": "#E3A645",
+      "genderVariant": "Female 01",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 371835
+      },
+      "companionSpecs": [
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 679378
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 38029
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 79569
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Alternate Female Family B pilot variant with complete holo-lines and scan masks.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raceb-m-00",
+      "name": "Family B (Ithid) — Male 00",
+      "raceKey": "raceb",
+      "raceLabel": "Family B (Ithid — Bio-Tech Cephalopods)",
+      "familyColour": "#E3A645",
+      "genderVariant": "Male 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 241375
+      },
+      "companionSpecs": [
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 756812
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 43435
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 00",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 67759
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Male Family B pilot variant 00 with complete holo-lines and scan masks.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raceb-m-01",
+      "name": "Family B (Ithid) — Male 01",
+      "raceKey": "raceb",
+      "raceLabel": "Family B (Ithid — Bio-Tech Cephalopods)",
+      "familyColour": "#E3A645",
+      "genderVariant": "Male 01",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 331473
+      },
+      "companionSpecs": [
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 630460
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 36448
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 65305
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Male Family B pilot variant 01 with complete holo-lines and scan masks.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racec-f-00",
+      "name": "Family C (Estari) — Female 00",
+      "raceKey": "racec",
+      "raceLabel": "Family C (Estari — Starfield Cosmic Beings)",
+      "familyColour": "#A889E8",
+      "genderVariant": "Female 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 161208
+      },
+      "companionSpecs": [
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 539893
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 183933
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 00",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 54323
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Female Family C cosmic-void silhouette wrapped in teal-blue energy robes with floating rings and holo stack.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racec-f-01",
+      "name": "Family C (Estari) — Female 01",
+      "raceKey": "racec",
+      "raceLabel": "Family C (Estari — Starfield Cosmic Beings)",
+      "familyColour": "#A889E8",
+      "genderVariant": "Female 01",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 406730
+      },
+      "companionSpecs": [
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 633710
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 48740
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 69288
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Alternate Female Family C cosmic pilot variant with holo-lines and scan masks.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racec-m-00",
+      "name": "Family C (Estari) — Male 00",
+      "raceKey": "racec",
+      "raceLabel": "Family C (Estari — Starfield Cosmic Beings)",
+      "familyColour": "#A889E8",
+      "genderVariant": "Male 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 192579
+      },
+      "companionSpecs": [
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 569264
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 101651
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 00",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 42118
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Male Family C pilot variant 00 (default preview portrait in OG killbanner.items.json and afteraction-ace.items.json).",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racec-m-01",
+      "name": "Family C (Estari) — Male 01 ★ Production Capital Captain",
+      "raceKey": "racec",
+      "raceLabel": "Family C (Estari — Starfield Cosmic Beings)",
+      "familyColour": "#A889E8",
+      "genderVariant": "Male 01 · Escape Captain 2 (Production)",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots",
+        "Escape Captains"
+      ],
+      "isEscapeCaptain": true,
+      "escapeCaptainClass": "Production (Class 2)",
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-escape-captain-bust",
+        "slot-escape-captain-headshot",
+        "slot-pilot-select",
+        "slot-killer-banner",
+        "slot-ace-pilots"
+      ],
+      "slotUsageLabels": [
+        "Escape Captain Bust",
+        "Escape Headshot",
+        "Pilot Select",
+        "Killer Banner",
+        "Ace Pilots (4)"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust (Captain2)",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 418424
+      },
+      "companionSpecs": [
+        {
+          "role": "headshot",
+          "label": "Lobby Headshot (Head2)",
+          "width": 256,
+          "height": 256,
+          "dimensions": "256×256",
+          "bytes": 75146
+        },
+        {
+          "role": "quartersize",
+          "label": "Quartersize Crop",
+          "width": 256,
+          "height": 192,
+          "dimensions": "256×192",
+          "bytes": 50007
+        },
+        {
+          "role": "holo-lines",
+          "label": "Holo Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 615058
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 32901
+        },
+        {
+          "role": "mask-scan",
+          "label": "Scan Mask 01",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 40191
+        }
+      ],
+      "totalFiles": 6,
+      "notes": "Dual-role portrait: playable Family C Male 01 AND Escape Run Production Capital Ship Captain (captain2 / head2 in escape-results.ts:215,219). Starfield void figure with bright star-flare eye and cyan mantle.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raced-f-00",
+      "name": "Family D (Kurg) — Female 00 ★ Mining Capital Captain",
+      "raceKey": "raced",
+      "raceLabel": "Family D (Kurg — Hulking Armored Juggernauts)",
+      "familyColour": "#74CC74",
+      "genderVariant": "Female 00 · Escape Captain 3 (Mining)",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots",
+        "Escape Captains"
+      ],
+      "isEscapeCaptain": true,
+      "escapeCaptainClass": "Mining (Class 3)",
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-escape-captain-bust",
+        "slot-escape-captain-headshot",
+        "slot-pilot-select",
+        "slot-killer-banner",
+        "slot-ace-pilots"
+      ],
+      "slotUsageLabels": [
+        "Escape Captain Bust",
+        "Escape Headshot",
+        "Pilot Select",
+        "Killer Banner",
+        "Ace Pilots (4)"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust (Captain3)",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 323013
+      },
+      "companionSpecs": [
+        {
+          "role": "headshot",
+          "label": "Lobby Headshot (Head3)",
+          "width": 256,
+          "height": 256,
+          "dimensions": "256×256",
+          "bytes": 117098
+        },
+        {
+          "role": "quartersize",
+          "label": "Quartersize Crop",
+          "width": 256,
+          "height": 192,
+          "dimensions": "256×192",
+          "bytes": 78715
+        },
+        {
+          "role": "mask",
+          "label": "Holo Mask (OG typo: portraid)",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 62487
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Dual-role portrait: playable Family D Female 00 AND Escape Run Mining Capital Ship Captain (captain3 / head3 in escape-results.ts:216,220). Massive spiked purple-steel armored mech-suit frame with articulated secondary claws. Note: Race D had no separate *_holo_lines textures in retail dump.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raced-f-01",
+      "name": "Family D (Kurg) — Female 01",
+      "raceKey": "raced",
+      "raceLabel": "Family D (Kurg — Hulking Armored Juggernauts)",
+      "familyColour": "#74CC74",
+      "genderVariant": "Female 01",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 664334
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask 01 (OG typo: portraid)",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 46022
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Alternate Female Family D armored juggernaut pilot variant.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raced-m-00",
+      "name": "Family D (Kurg) — Male 00",
+      "raceKey": "raced",
+      "raceLabel": "Family D (Kurg — Hulking Armored Juggernauts)",
+      "familyColour": "#74CC74",
+      "genderVariant": "Male 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 740027
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask (OG typo: portraid)",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 110218
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Male Family D armored juggernaut pilot variant 00.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raced-m-01",
+      "name": "Family D (Kurg) — Male 01",
+      "raceKey": "raced",
+      "raceLabel": "Family D (Kurg — Hulking Armored Juggernauts)",
+      "familyColour": "#74CC74",
+      "genderVariant": "Male 01",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 517922
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask 01 (OG typo: portraid)",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 53672
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Male Family D armored juggernaut pilot variant 01.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racee-f-00",
+      "name": "Family E (Quaz'l) — Female 00",
+      "raceKey": "racee",
+      "raceLabel": "Family E (Quaz'l — Beaked Cyber-Mystics)",
+      "familyColour": "#E27598",
+      "genderVariant": "Female 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 206771
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask 00",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 134118
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Post-launch 5th ship family pilot: beaked cybernetic bird-like alien with glowing optics, floating collar torus, and cloak.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racee-f-01",
+      "name": "Family E (Quaz'l) — Female 01",
+      "raceKey": "racee",
+      "raceLabel": "Family E (Quaz'l — Beaked Cyber-Mystics)",
+      "familyColour": "#E27598",
+      "genderVariant": "Female 01",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust (1024×1024)",
+        "width": 1024,
+        "height": 1024,
+        "dimensions": "1024×1024",
+        "bytes": 274278
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask 01",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 172911
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Alternate Female Family E variant (note: 1024×1024 square canvas instead of 1024×768!).",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racee-m-00",
+      "name": "Family E (Quaz'l) — Male 00",
+      "raceKey": "racee",
+      "raceLabel": "Family E (Quaz'l — Beaked Cyber-Mystics)",
+      "familyColour": "#E27598",
+      "genderVariant": "Male 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 188138
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask 00",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 225577
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Male Family E beaked cyber-mystic with amber torus collar and mechanical exo-frame.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-racee-m-01",
+      "name": "Family E (Quaz'l) — Male 01",
+      "raceKey": "racee",
+      "raceLabel": "Family E (Quaz'l — Beaked Cyber-Mystics)",
+      "familyColour": "#E27598",
+      "genderVariant": "Male 01",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-lobby-preview",
+        "slot-killer-banner",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Lobby Card",
+        "Killer Banner",
+        "Ace Pilots (4)",
+        "Scoreboard"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust (1024×1024)",
+        "width": 1024,
+        "height": 1024,
+        "dimensions": "1024×1024",
+        "bytes": 271529
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask 01",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 251119
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Alternate Male Family E variant (1024×1024 square canvas).",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raceaa-f-00",
+      "name": "Bonus Race AA (Salvage Droid) — Variant F 00",
+      "raceKey": "raceaa",
+      "raceLabel": "Bonus Race AA (Mechanical Salvage Droids)",
+      "familyColour": "#F59E0B",
+      "genderVariant": "Variant F 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-killer-banner",
+        "slot-ace-pilots"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Killer Banner",
+        "Ace Pilots (4)"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 456832
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 66092
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Extra/event unlockable portrait archetype (no matching ship family): yellow-and-navy salvage automaton with optic pods and bandolier.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raceaa-m-00",
+      "name": "Bonus Race AA (Salvage Droid) — Variant M 00",
+      "raceKey": "raceaa",
+      "raceLabel": "Bonus Race AA (Mechanical Salvage Droids)",
+      "familyColour": "#F59E0B",
+      "genderVariant": "Variant M 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-killer-banner",
+        "slot-ace-pilots"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Killer Banner",
+        "Ace Pilots (4)"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 496091
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 55622
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Second salvage droid archetype variant with holo mask.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raceab-f-00",
+      "name": "Bonus Race AB (Bio-Gel Alien) — Variant F 00",
+      "raceKey": "raceab",
+      "raceLabel": "Bonus Race AB (Translucent Bio-Gel Aliens)",
+      "familyColour": "#84CC16",
+      "genderVariant": "Variant F 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-killer-banner",
+        "slot-ace-pilots"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Killer Banner",
+        "Ace Pilots (4)"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 315288
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 104855
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Extra/event unlockable portrait archetype (no matching ship family): translucent green gelatinous organism with internal skeleton and floating satellite pods.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-raceab-m-00",
+      "name": "Bonus Race AB (Bio-Gel Alien) — Variant M 00",
+      "raceKey": "raceab",
+      "raceLabel": "Bonus Race AB (Translucent Bio-Gel Aliens)",
+      "familyColour": "#84CC16",
+      "genderVariant": "Variant M 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-killer-banner",
+        "slot-ace-pilots"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Killer Banner",
+        "Ace Pilots (4)"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 333060
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Holo Mask",
+          "width": 1024,
+          "height": 1024,
+          "dimensions": "1024×1024",
+          "bytes": 152233
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Second bio-gel alien archetype variant with holo mask.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-armaturebug",
+      "name": "Armature Studio Dev Logo (\"a\" Bug) — MUST CUT",
+      "raceKey": "racearmaturebug",
+      "raceLabel": "3rd-Party Promo / Dev Crossovers (MUST CUT)",
+      "familyColour": "#EF4444",
+      "genderVariant": "Developer Trademark",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "third-party-cut",
+      "slotUsage": [
+        "slot-pilot-select"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Main Logo",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 260360
+      },
+      "companionSpecs": [
+        {
+          "role": "mask",
+          "label": "Mask",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 15779
+        },
+        {
+          "role": "holo-lines",
+          "label": "Scrolling Lines",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 4981
+        }
+      ],
+      "totalFiles": 3,
+      "notes": "MUST CUT — Armature Studio official \"a\" trademarked logo used as a developer-only pilot portrait. Strictly exclude from remake.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-ratchet-00",
+      "name": "Ratchet (Ratchet & Clank PS4 Crossover) — MUST CUT",
+      "raceKey": "raceratchet",
+      "raceLabel": "3rd-Party Promo / Dev Crossovers (MUST CUT)",
+      "familyColour": "#EF4444",
+      "genderVariant": "Sony / Insomniac Crossover 00",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "third-party-cut",
+      "slotUsage": [
+        "slot-pilot-select"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 394093
+      },
+      "companionSpecs": [],
+      "totalFiles": 1,
+      "notes": "MUST CUT — Licensed Sony / Insomniac Ratchet crossover portrait (PS4 exclusive tie-in). Third-party IP; strictly exclude.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-ratchet-01",
+      "name": "Clank (Ratchet & Clank PS4 Crossover) — MUST CUT",
+      "raceKey": "raceratchet",
+      "raceLabel": "3rd-Party Promo / Dev Crossovers (MUST CUT)",
+      "familyColour": "#EF4444",
+      "genderVariant": "Sony / Insomniac Crossover 01",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "third-party-cut",
+      "slotUsage": [
+        "slot-pilot-select"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 284816
+      },
+      "companionSpecs": [],
+      "totalFiles": 1,
+      "notes": "MUST CUT — Licensed Sony / Insomniac Clank crossover portrait (PS4 exclusive tie-in). Third-party IP; strictly exclude.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-sjet-f-00",
+      "name": "Rachel S'jet (Homeworld: Deserts of Kharak Crossover) — MUST CUT",
+      "raceKey": "racesjet",
+      "raceLabel": "3rd-Party Promo / Dev Crossovers (MUST CUT)",
+      "familyColour": "#EF4444",
+      "genderVariant": "Homeworld Steam Crossover",
+      "kind": "character",
+      "tabGroups": [
+        "Playable Pilots"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "third-party-cut",
+      "slotUsage": [
+        "slot-pilot-select"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 366839
+      },
+      "companionSpecs": [],
+      "totalFiles": 1,
+      "notes": "MUST CUT — Licensed Homeworld: Deserts of Kharak crossover portrait (Rachel S'jet with \"SJET\" jacket patch, Steam promo). Third-party Gearbox/BBI IP; strictly exclude.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-tutorial-mags",
+      "name": "Mags (Tutorial Guide & Upgrade Quartermaster NPC)",
+      "raceKey": "tutorial",
+      "raceLabel": "NPC / Helpers & Escape Specialists",
+      "familyColour": "#FFC845",
+      "genderVariant": "NPC — 4 Variants (Bust / Button / Head / PiP)",
+      "kind": "npc",
+      "tabGroups": [
+        "NPC / Helpers"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-tutorial-helper-hud",
+        "slot-tutorial-lobby-helper",
+        "slot-upgrade-mags-diamond",
+        "slot-upgrade-mags-panel"
+      ],
+      "slotUsageLabels": [
+        "Tutorial HUD Hex",
+        "Tutorial Lobby",
+        "Upgrade Diamond",
+        "Upgrade Mags Panel"
+      ],
+      "primarySpec": {
+        "role": "bust",
+        "label": "Full Bust (1024×768)",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 432337
+      },
+      "companionSpecs": [
+        {
+          "role": "button",
+          "label": "Upgrade Diamond Button (392×392)",
+          "width": 392,
+          "height": 392,
+          "dimensions": "392×392",
+          "bytes": 206328
+        },
+        {
+          "role": "headshot",
+          "label": "HUD Headshot (256×256)",
+          "width": 256,
+          "height": 256,
+          "dimensions": "256×256",
+          "bytes": 85009
+        },
+        {
+          "role": "pip",
+          "label": "Framed PiP Card (1024×768)",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 422100
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Single most-reused NPC across 4 in-game slots: Tutorial HUD Story Band (78×86 hex), Tutorial Lobby Guide Card, Upgrade Menu System Diamond (-1), and Upgrade Menu Automated Builder panel! Note: Name \"Mags Mu'zeta\" is flagged for IP-safe rename in Name Ledger (core-mags).",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-specialist-atomgrinder",
+      "name": "Escape Run Specialist — Atom Grinder (+ Reward Icon)",
+      "raceKey": "specialists",
+      "raceLabel": "NPC / Helpers & Escape Specialists",
+      "familyColour": "#F97316",
+      "genderVariant": "Specialist Badge",
+      "kind": "npc",
+      "tabGroups": [
+        "NPC / Helpers"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "original-ip-redesign",
+      "slotUsage": [
+        "slot-escape-specialists"
+      ],
+      "slotUsageLabels": [
+        "Escape Specialists"
+      ],
+      "primarySpec": {
+        "role": "specialist",
+        "label": "Specialist Badge (140×140)",
+        "width": 140,
+        "height": 140,
+        "dimensions": "140×140",
+        "bytes": 14184
+      },
+      "companionSpecs": [
+        {
+          "role": "icon",
+          "label": "Help Reward Icon (102×102)",
+          "width": 102,
+          "height": 102,
+          "dimensions": "102×102",
+          "bytes": 13141
+        }
+      ],
+      "totalFiles": 2,
+      "notes": "Circular silhouette emblem with orbital rings for the Atom Grinder crew specialist (referenced in escape-results.ts:207). Data Junkie and Gear Head specialist icons were absent from the extracted files and will need custom icons if kept.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-specialist-none",
+      "name": "Escape Run Specialist — Empty / None Slot",
+      "raceKey": "specialists",
+      "raceLabel": "NPC / Helpers & Escape Specialists",
+      "familyColour": "#94A3B8",
+      "genderVariant": "Empty Specialist Slot",
+      "kind": "npc",
+      "tabGroups": [
+        "NPC / Helpers"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "utility-frame",
+      "slotUsage": [
+        "slot-escape-specialists"
+      ],
+      "slotUsageLabels": [
+        "Escape Specialists"
+      ],
+      "primarySpec": {
+        "role": "specialist",
+        "label": "Empty Badge (140×140)",
+        "width": 140,
+        "height": 140,
+        "dimensions": "140×140",
+        "bytes": 13778
+      },
+      "companionSpecs": [],
+      "totalFiles": 1,
+      "notes": "Unassigned capital-ship specialist slot indicator (escape-results.ts:206).",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-frame-lobby-team-fills",
+      "name": "Lobby Portrait Team Backings (Blue / Red / Yellow / Tutorial)",
+      "raceKey": "frames",
+      "raceLabel": "Lobby & Profile Portrait Frames",
+      "familyColour": "#3B82F6",
+      "genderVariant": "4 Team Fill Plates (648×716)",
+      "kind": "frame",
+      "tabGroups": [
+        "Frames & Holo Overlays"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "utility-frame",
+      "slotUsage": [
+        "slot-lobby-preview",
+        "slot-tutorial-lobby-helper",
+        "slot-frames-and-holo"
+      ],
+      "slotUsageLabels": [
+        "Lobby Card",
+        "Tutorial Lobby",
+        "Frames & Holo"
+      ],
+      "primarySpec": {
+        "role": "backing",
+        "label": "Team Blue Fill",
+        "width": 648,
+        "height": 716,
+        "dimensions": "648×716",
+        "bytes": 129320
+      },
+      "companionSpecs": [
+        {
+          "role": "backing",
+          "label": "Team Red Fill",
+          "width": 648,
+          "height": 716,
+          "dimensions": "648×716",
+          "bytes": 117796
+        },
+        {
+          "role": "backing",
+          "label": "Team Yellow (Crew) Fill",
+          "width": 648,
+          "height": 716,
+          "dimensions": "648×716",
+          "bytes": 129876
+        },
+        {
+          "role": "backing",
+          "label": "Tutorial Fill",
+          "width": 648,
+          "height": 716,
+          "dimensions": "648×716",
+          "bytes": 264355
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Full-height 648×716 team-tinted backdrop plates behind pilot & helper portraits in Match Lobby and Tutorial Lobby.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-frame-lobby-edges-bases",
+      "name": "Lobby Portrait Edges & Nameplate Bases",
+      "raceKey": "frames",
+      "raceLabel": "Lobby & Profile Portrait Frames",
+      "familyColour": "#60A5FA",
+      "genderVariant": "2 Frame Edges + 2 Base Plates",
+      "kind": "frame",
+      "tabGroups": [
+        "Frames & Holo Overlays"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "utility-frame",
+      "slotUsage": [
+        "slot-lobby-preview",
+        "slot-frames-and-holo"
+      ],
+      "slotUsageLabels": [
+        "Lobby Card",
+        "Frames & Holo"
+      ],
+      "primarySpec": {
+        "role": "frame",
+        "label": "Solid Edge (648×716)",
+        "width": 648,
+        "height": 716,
+        "dimensions": "648×716",
+        "bytes": 3235
+      },
+      "companionSpecs": [
+        {
+          "role": "frame",
+          "label": "Gradient Edge (648×716)",
+          "width": 648,
+          "height": 716,
+          "dimensions": "648×716",
+          "bytes": 8017
+        },
+        {
+          "role": "backing",
+          "label": "Base Plate (648×144)",
+          "width": 648,
+          "height": 144,
+          "dimensions": "648×144",
+          "bytes": 11790
+        },
+        {
+          "role": "backing",
+          "label": "Base Plate Large (648×200)",
+          "width": 648,
+          "height": 200,
+          "dimensions": "648×200",
+          "bytes": 16377
+        }
+      ],
+      "totalFiles": 4,
+      "notes": "Additive border frames and bottom info nameplates anchoring the lobby pilot portrait.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-frame-pilot-select-ui",
+      "name": "Profile / Pilot Select Frames, Race Hex Strip & Reward Icon",
+      "raceKey": "frames",
+      "raceLabel": "Lobby & Profile Portrait Frames",
+      "familyColour": "#F59E0B",
+      "genderVariant": "6 Pilot-Select UI Textures",
+      "kind": "frame",
+      "tabGroups": [
+        "Frames & Holo Overlays"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "utility-frame",
+      "slotUsage": [
+        "slot-pilot-select",
+        "slot-frames-and-holo"
+      ],
+      "slotUsageLabels": [
+        "Pilot Select",
+        "Frames & Holo"
+      ],
+      "primarySpec": {
+        "role": "frame",
+        "label": "Standard / Elite Gold Frames (280×140)",
+        "width": 280,
+        "height": 140,
+        "dimensions": "280×140",
+        "bytes": 11695
+      },
+      "companionSpecs": [
+        {
+          "role": "frame",
+          "label": "6-Hex Family Badge Strip (844×140)",
+          "width": 844,
+          "height": 140,
+          "dimensions": "844×140",
+          "bytes": 68131
+        },
+        {
+          "role": "icon",
+          "label": "New Portrait Breadcrumb (48×48)",
+          "width": 48,
+          "height": 48,
+          "dimensions": "48×48",
+          "bytes": 565
+        },
+        {
+          "role": "icon",
+          "label": "Portrait Reward Icon (102×102)",
+          "width": 102,
+          "height": 102,
+          "dimensions": "102×102",
+          "bytes": 17729
+        },
+        {
+          "role": "backing",
+          "label": "Pilot Tab Panel (700×860)",
+          "width": 700,
+          "height": 860,
+          "dimensions": "700×860",
+          "bytes": 352768
+        },
+        {
+          "role": "backing",
+          "label": "Pilot No-Tab Panel (700×860)",
+          "width": 700,
+          "height": 860,
+          "dimensions": "700×860",
+          "bytes": 373529
+        }
+      ],
+      "totalFiles": 6,
+      "notes": "Profile/Pilot-select grid chrome: standard vs elite gold double-border frames, family hex swatches, unread breadcrumb pip, reward icon, and panel backings.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-frame-ace-columns",
+      "name": "After-Action Ace Pilot Columns, Name Bars & Backdrop",
+      "raceKey": "frames",
+      "raceLabel": "After-Action & Killer Banner Portrait Backings",
+      "familyColour": "#A78BFA",
+      "genderVariant": "8 Ace-Pilot Frame Textures",
+      "kind": "frame",
+      "tabGroups": [
+        "Frames & Holo Overlays"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "utility-frame",
+      "slotUsage": [
+        "slot-ace-pilots",
+        "slot-frames-and-holo"
+      ],
+      "slotUsageLabels": [
+        "Ace Pilots (4)",
+        "Frames & Holo"
+      ],
+      "primarySpec": {
+        "role": "backing",
+        "label": "Ace Column Blue (400×816)",
+        "width": 400,
+        "height": 816,
+        "dimensions": "400×816",
+        "bytes": 18190
+      },
+      "companionSpecs": [
+        {
+          "role": "backing",
+          "label": "Ace Column Red (400×816)",
+          "width": 400,
+          "height": 816,
+          "dimensions": "400×816",
+          "bytes": 11752
+        },
+        {
+          "role": "backing",
+          "label": "Ace Column Yellow (400×816)",
+          "width": 400,
+          "height": 816,
+          "dimensions": "400×816",
+          "bytes": 20433
+        },
+        {
+          "role": "backing",
+          "label": "Ace Bar BG (400×100)",
+          "width": 400,
+          "height": 100,
+          "dimensions": "400×100",
+          "bytes": 989
+        },
+        {
+          "role": "backing",
+          "label": "Ace Bar Blue (400×100)",
+          "width": 400,
+          "height": 100,
+          "dimensions": "400×100",
+          "bytes": 4692
+        },
+        {
+          "role": "backing",
+          "label": "Ace Bar Red (400×100)",
+          "width": 400,
+          "height": 100,
+          "dimensions": "400×100",
+          "bytes": 4119
+        },
+        {
+          "role": "backing",
+          "label": "Ace Bar Yellow (400×100)",
+          "width": 400,
+          "height": 100,
+          "dimensions": "400×100",
+          "bytes": 4147
+        },
+        {
+          "role": "backing",
+          "label": "Full Portrait AA Backdrop (600×772)",
+          "width": 600,
+          "height": 772,
+          "dimensions": "600×772",
+          "bytes": 113016
+        }
+      ],
+      "totalFiles": 8,
+      "notes": "Team-coloured portrait columns, title bars, and full-portrait backing plate from the original 4-column Ace Pilots debrief screen.",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-frame-killbanner-left",
+      "name": "Killer Banner Portrait-Side Team Backings & Glows",
+      "raceKey": "frames",
+      "raceLabel": "After-Action & Killer Banner Portrait Backings",
+      "familyColour": "#EF4444",
+      "genderVariant": "8 Kill-Banner Portrait Backings",
+      "kind": "frame",
+      "tabGroups": [
+        "Frames & Holo Overlays"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "utility-frame",
+      "slotUsage": [
+        "slot-killer-banner",
+        "slot-frames-and-holo"
+      ],
+      "slotUsageLabels": [
+        "Killer Banner",
+        "Frames & Holo"
+      ],
+      "primarySpec": {
+        "role": "backing",
+        "label": "Red Left Backing (1340×324)",
+        "width": 1340,
+        "height": 324,
+        "dimensions": "1340×324",
+        "bytes": 83245
+      },
+      "companionSpecs": [
+        {
+          "role": "backing",
+          "label": "Red Left Glow (1340×324)",
+          "width": 1340,
+          "height": 324,
+          "dimensions": "1340×324",
+          "bytes": 134436
+        },
+        {
+          "role": "backing",
+          "label": "Blue Left Backing (1340×324)",
+          "width": 1340,
+          "height": 324,
+          "dimensions": "1340×324",
+          "bytes": 83245
+        },
+        {
+          "role": "backing",
+          "label": "Blue Left Glow (1340×324)",
+          "width": 1340,
+          "height": 324,
+          "dimensions": "1340×324",
+          "bytes": 115287
+        },
+        {
+          "role": "backing",
+          "label": "Yellow Left Backing (1340×324)",
+          "width": 1340,
+          "height": 324,
+          "dimensions": "1340×324",
+          "bytes": 83245
+        },
+        {
+          "role": "backing",
+          "label": "Yellow Left Glow (1340×324)",
+          "width": 1340,
+          "height": 324,
+          "dimensions": "1340×324",
+          "bytes": 141976
+        },
+        {
+          "role": "backing",
+          "label": "Full Banner BG (2040×360)",
+          "width": 2040,
+          "height": 360,
+          "dimensions": "2040×360",
+          "bytes": 66705
+        },
+        {
+          "role": "backing",
+          "label": "Full Banner Glow (2040×360)",
+          "width": 2040,
+          "height": 360,
+          "dimensions": "2040×360",
+          "bytes": 70248
+        }
+      ],
+      "totalFiles": 8,
+      "notes": "Left-side portrait ribbon backings and additive glows behind the killer's portrait in Blue (Team 0), Red (Team 1), and Yellow (Crew / Team 2).",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-frame-holo-vfx",
+      "name": "Shared Holo / Elite Portrait VFX Textures (Scanlines, Particles & Smoke)",
+      "raceKey": "holo-fx",
+      "raceLabel": "Shared Holo / Elite FX & Placeholder Utility",
+      "familyColour": "#2DD4BF",
+      "genderVariant": "5 Shared Shader FX Textures",
+      "kind": "frame",
+      "tabGroups": [
+        "Frames & Holo Overlays"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "utility-frame",
+      "slotUsage": [
+        "slot-frames-and-holo",
+        "slot-pilot-select",
+        "slot-killer-banner",
+        "slot-ace-pilots"
+      ],
+      "slotUsageLabels": [
+        "Frames & Holo",
+        "Pilot Select",
+        "Killer Banner",
+        "Ace Pilots (4)"
+      ],
+      "primarySpec": {
+        "role": "vfx",
+        "label": "Holo Scanlines (1024×768)",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 100544
+      },
+      "companionSpecs": [
+        {
+          "role": "vfx",
+          "label": "Holo Smoke Backing (256×256)",
+          "width": 256,
+          "height": 256,
+          "dimensions": "256×256",
+          "bytes": 34933
+        },
+        {
+          "role": "vfx",
+          "label": "Holo Particle 1D (2048×2048)",
+          "width": 2048,
+          "height": 2048,
+          "dimensions": "2048×2048",
+          "bytes": 61889
+        },
+        {
+          "role": "vfx",
+          "label": "Holo Particle 2D (1024×512)",
+          "width": 1024,
+          "height": 512,
+          "dimensions": "1024×512",
+          "bytes": 46771
+        },
+        {
+          "role": "vfx",
+          "label": "Holo Particle 3D (1024×512)",
+          "width": 1024,
+          "height": 512,
+          "dimensions": "1024×512",
+          "bytes": 50920
+        }
+      ],
+      "totalFiles": 5,
+      "notes": "Shared animated NeedleEffect textures used across all Elite/Holo pilot portrait cards (docs/research/UI-REFERENCE.md:61).",
+      "ownerDecision": null
+    },
+    {
+      "id": "orig-frame-tutorial-and-placeholders",
+      "name": "Story Box, Tutorial Image Frames & Empty Portrait Placeholders",
+      "raceKey": "holo-fx",
+      "raceLabel": "Shared Holo / Elite FX & Placeholder Utility",
+      "familyColour": "#94A3B8",
+      "genderVariant": "5 Utility & Story-Box Textures",
+      "kind": "frame",
+      "tabGroups": [
+        "Frames & Holo Overlays",
+        "NPC / Helpers"
+      ],
+      "isEscapeCaptain": false,
+      "escapeCaptainClass": null,
+      "ipDisposition": "utility-frame",
+      "slotUsage": [
+        "slot-escape-story-comms",
+        "slot-tutorial-helper-hud",
+        "slot-ace-pilots",
+        "slot-scoreboard-sidebar",
+        "slot-frames-and-holo"
+      ],
+      "slotUsageLabels": [
+        "Escape Story Box",
+        "Tutorial HUD Hex",
+        "Ace Pilots (4)",
+        "Scoreboard",
+        "Frames & Holo"
+      ],
+      "primarySpec": {
+        "role": "placeholder",
+        "label": "Portrait BG Placeholder (1024×768)",
+        "width": 1024,
+        "height": 768,
+        "dimensions": "1024×768",
+        "bytes": 799666
+      },
+      "companionSpecs": [
+        {
+          "role": "placeholder",
+          "label": "Empty Transparent Slot (1024×768)",
+          "width": 1024,
+          "height": 768,
+          "dimensions": "1024×768",
+          "bytes": 4981
+        },
+        {
+          "role": "frame",
+          "label": "Story Text Box (800×72)",
+          "width": 800,
+          "height": 72,
+          "dimensions": "800×72",
+          "bytes": 9904
+        },
+        {
+          "role": "frame",
+          "label": "Tutorial Frame (296×208)",
+          "width": 296,
+          "height": 208,
+          "dimensions": "296×208",
+          "bytes": 777
+        },
+        {
+          "role": "frame",
+          "label": "Tutorial Frame Small (102×102)",
+          "width": 102,
+          "height": 102,
+          "dimensions": "102×102",
+          "bytes": 326
+        }
+      ],
+      "totalFiles": 5,
+      "notes": "Baseline placeholder backing (used behind Ace Pilot portraits), blank 1024×768 empty portrait slot (used in Lobby & Scoreboard before pilot binds), and tutorial story/image frames.",
+      "ownerDecision": null
+    }
+  ]
+}

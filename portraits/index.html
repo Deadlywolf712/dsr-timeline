@@ -1,0 +1,1667 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Dead Star Remake — Portraits &amp; Character Art Ledger</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .pl-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 0.55rem; margin: 0.75rem 0 0.9rem; }
+    .pl-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.65rem 0.8rem; }
+    .pl-kpi-num { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 700; line-height: 1.15; color: var(--text); }
+    .pl-kpi-lbl { font-size: 0.82rem; font-weight: 700; color: var(--text); margin-top: 0.15rem; }
+    .pl-kpi-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.1rem; }
+    .pl-kpi.is-blue { border-color: rgba(96, 165, 250, 0.45); }
+    .pl-kpi.is-blue .pl-kpi-num { color: var(--accent-way); }
+    .pl-kpi.is-purple { border-color: rgba(167, 139, 250, 0.45); }
+    .pl-kpi.is-purple .pl-kpi-num { color: var(--accent-building); }
+    .pl-kpi.is-amber { border-color: rgba(251, 191, 36, 0.45); }
+    .pl-kpi.is-amber .pl-kpi-num { color: var(--owner-accent); }
+    .pl-kpi.is-teal { border-color: rgba(45, 212, 191, 0.45); }
+    .pl-kpi.is-teal .pl-kpi-num { color: var(--accent-built); }
+    .pl-kpi.is-ok { border-color: rgba(74, 222, 128, 0.42); }
+    .pl-kpi.is-ok .pl-kpi-num { color: var(--accent-main); }
+    .pl-kpi.is-red { border-color: rgba(248, 113, 113, 0.45); }
+    .pl-kpi.is-red .pl-kpi-num { color: #fca5a5; }
+
+    .pl-banner { margin: 0.75rem 0 0.95rem; padding: 0.85rem 1rem; border: 1px solid var(--owner-border); border-left: 5px solid var(--owner-accent); border-radius: 0.55rem; background: var(--owner-bg); }
+    .pl-banner > summary { cursor: pointer; font-weight: 700; font-size: 0.96rem; color: var(--owner-accent); }
+    .pl-banner-body { margin-top: 0.7rem; display: grid; gap: 0.55rem; font-size: 0.88rem; color: var(--owner-text); }
+    .pl-ruling-list { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.35rem; }
+
+    .pl-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--surface); overflow: hidden; }
+    .pl-row { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.65rem 0.8rem; border-top: 1px solid var(--border); min-width: 0; }
+    .pl-row:first-child { border-top: 0; }
+    .pl-row[hidden] { display: none; }
+    .pl-dot { display: inline-block; width: 0.62rem; height: 0.62rem; border-radius: 50%; flex-shrink: 0; margin-top: 0.44rem; }
+    .pl-dot-blue { background: var(--accent-way); }
+    .pl-dot-purple { background: var(--accent-building); }
+    .pl-dot-red { background: #f87171; }
+    .pl-dot-amber { background: var(--owner-accent); }
+
+    .pl-row-body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+    .pl-row-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; font-size: 0.95rem; line-height: 1.38; }
+    .pl-name { font-weight: 700; color: var(--text); }
+
+    .pl-chip { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.08rem 0.42rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text-secondary); white-space: nowrap; }
+    .pl-chip-ok { color: var(--accent-main); border-color: rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.08); }
+    .pl-chip-purple { color: var(--accent-building); border-color: rgba(167, 139, 250, 0.45); background: rgba(167, 139, 250, 0.09); }
+    .pl-chip-red { color: #fca5a5; border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.09); }
+    .pl-chip-blue { color: var(--accent-way); border-color: rgba(96, 165, 250, 0.45); background: rgba(96, 165, 250, 0.09); }
+    .pl-chip-amber { color: var(--owner-accent); border-color: rgba(251, 191, 36, 0.44); background: rgba(251, 191, 36, 0.09); }
+    .pl-chip-teal { color: var(--accent-built); border-color: rgba(45, 212, 191, 0.45); background: rgba(45, 212, 191, 0.09); }
+
+    .pl-meta { margin-top: 0.24rem; display: flex; flex-wrap: wrap; gap: 0.18rem 0.85rem; font-size: 0.81rem; color: var(--text-muted); }
+    .pl-owner-note { margin-top: 0.26rem; font-size: 0.84rem; color: var(--owner-accent); }
+    .pl-details { margin-top: 0.35rem; }
+    .pl-details > summary { cursor: pointer; font-size: 0.79rem; font-weight: 700; color: var(--accent-way); }
+    .pl-detail-box { margin-top: 0.4rem; padding: 0.55rem 0.7rem; border-radius: 0.4rem; background: var(--bg); border: 1px solid var(--border); display: grid; gap: 0.35rem; font-size: 0.82rem; }
+    .pl-notes { margin: 0; color: var(--text-secondary); line-height: 1.45; }
+    .pl-pills { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: baseline; color: var(--text-muted); }
+    .pl-code { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-way); background: rgba(96, 165, 250, 0.09); padding: 0.05rem 0.35rem; border-radius: 0.28rem; }
+    .pl-foot { margin-top: 1.8rem; font-size: 0.84rem; color: var(--text-muted); line-height: 1.48; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="tracker-links" aria-label="Where everything is">
+      <a class="tracker-link" href="../">&larr; Timeline</a>
+      <a class="tracker-link" href="../sound/">Sound</a>
+      <a class="tracker-link" href="../effects/">Effects</a>
+      <a class="tracker-link" href="../ui/">UI &amp; HUD</a>
+      <a class="tracker-link" href="../names/">Names</a>
+      <a class="tracker-link" href="../models/">3D Models</a>
+      <a class="tracker-link is-current" href="./" aria-current="page">Portraits</a>
+    </nav>
+
+    <header class="site-header">
+      <h1>Portraits: pilot, captain &amp; NPC art ledger</h1>
+      <p class="updated-line">Audited <strong>2026-12-11</strong> · Computed <strong>11 Dec 2026, 12:00 AM (11 Dec 2026 05:00 UTC)</strong> from game commit <code>316214b7e</code>.</p>
+
+      <div class="pl-kpis" aria-label="Portraits Ledger Totals">
+        <div class="pl-kpi is-blue"><div class="pl-kpi-num">14</div><div class="pl-kpi-lbl">In-Game Portrait Slots</div><div class="pl-kpi-sub">6 placeholder · 3 dev-retail · 3 stub · 2 text</div></div>
+        <div class="pl-kpi is-purple"><div class="pl-kpi-num">28</div><div class="pl-kpi-lbl">Original Playable Pilots</div><div class="pl-kpi-sub">20 core · 4 bonus · 4 3rd-party cut</div></div>
+        <div class="pl-kpi is-amber"><div class="pl-kpi-num">4</div><div class="pl-kpi-lbl">Escape Run Captains</div><div class="pl-kpi-sub">4 busts (1024×768) + 4 headshots (256×256)</div></div>
+        <div class="pl-kpi is-teal"><div class="pl-kpi-num">3</div><div class="pl-kpi-lbl">NPC / Helper Sets</div><div class="pl-kpi-sub">Mags (4 variants) + 2 specialist badges</div></div>
+        <div class="pl-kpi is-ok"><div class="pl-kpi-num">135</div><div class="pl-kpi-lbl">Cataloged Ref Textures</div><div class="pl-kpi-sub">99 portraits + 36 frames/backings (text-only here)</div></div>
+        <div class="pl-kpi is-red"><div class="pl-kpi-num">0</div><div class="pl-kpi-lbl">Owner Decisions</div><div class="pl-kpi-sub">0 keep · 0 redesign · 0 cut</div></div>
+      </div>
+
+      <details class="pl-banner" open>
+        <summary>Art-Direction Status: Undecided — Inventory Only (No New Art Generated Yet)</summary>
+        <div class="pl-banner-body">
+          
+          <ul class="pl-ruling-list">
+            <li><strong>Reference Inventory First — No AI Portrait Art Generated Yet:</strong> Owner is reviewing all original Dead Star pilot portraits, Escape Run captains, Mags NPC assets, and frame/holo treatments side-by-side before choosing art direction (comic-ink homage vs painterly sci-fi vs 3D busts vs minimalist visors).</li>
+            <li><strong>No Species / Race Labels On Screen (Use Family Colours):</strong> Owner ruling (family-colours.ts, main-menu-model.ts CR-CL-10): never print Valant / Ithid / Estari / Kurg / Quaz&#39;l race labels in UI. Identify ship/captain families by colour strip or portrait silhouette only.</li>
+            <li><strong>Strictly Cut All 3rd-Party &amp; Studio Crossover Portraits (4 Characters):</strong> Ratchet &amp; Clank (Sony/Insomniac PS4 promo), Rachel S&#39;jet (Homeworld: Deserts of Kharak Steam promo), and the Armature Studio &quot;a&quot; bug logo are third-party trademarks/IP and must never ship.</li>
+            <li><strong>Zero Retail Portrait PNGs Shipped or Published Publicly:</strong> Escape Run currently loads 4 retail captain busts + 4 headshots only on local dev (/ref-ui/) and falls back to silhouettes in production. All 135 reference PNGs live exclusively in private Desktop Pick Studio — public dsr-timeline/portraits/ is strictly text &amp; JSON only.</li>
+          </ul>
+        </div>
+      </details>
+
+      <section class="filter-bar" aria-label="Filter portraits ledger">
+        <div class="area-filters" role="group" aria-label="Filter by portrait section">
+          <button type="button" class="area-btn is-active" data-tab="All">All (52)</button>
+          <button type="button" class="area-btn" data-tab="In-Game Slots">In-Game Slots (14)</button>
+          <button type="button" class="area-btn" data-tab="Playable Pilots">Playable Pilots (28)</button>
+          <button type="button" class="area-btn" data-tab="Escape Captains">Escape Captains (7)</button>
+          <button type="button" class="area-btn" data-tab="NPC / Helpers">NPC / Helpers (8)</button>
+          <button type="button" class="area-btn" data-tab="Frames & Holo Overlays">Frames &amp; Holo Overlays (8)</button>
+        </div>
+        <div class="search-row">
+          <label class="search-label" for="pl-search">Find</label>
+          <input type="search" id="pl-search" class="search-input" placeholder="Slot name, Mags, captain, holo, src/client/..., racea..e…" autocomplete="off" spellcheck="false">
+          <button type="button" id="pl-clear" class="clear-filters" hidden>Clear</button>
+        </div>
+        <p class="filter-status" id="pl-filter-status" hidden></p>
+      </section>
+    </header>
+
+    <main>
+      <section class="timeline-section pl-sec" id="in-game-slots">
+        <h2 class="section-heading">
+          <span class="section-heading-title">In-Game Portrait Slots</span>
+          <span class="section-count">14 slots</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="In-Game Slots|Playable Pilots"
+              data-kind="slot"
+              data-search="slot-pilot-select playable pilot select (profile → pilot) main menu — profile → pilot missing stub / not built (ready: false) not rendered yet 1024×768 bust in 700×860 panel + 280×140 frames profile → pilot is currently stubbed with ready: false (&quot;your pilot&#39;s portrait.&quot;). owner ruling 2026-10-27: no &quot;species&quot; or &quot;race&quot; labels on screen (cr-cl-10). original showed a portrait selector grid with basic &amp; elite/holo unlocks inside tribe/pilot panel. src/client/main-menu-model.ts:148 src/client/menu.ts:18,974  ">
+            <span class="pl-dot pl-dot-purple" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Playable Pilot Select (PROFILE → Pilot)</span>
+                <span class="pl-chip pl-chip-purple">Stub / Not Built (ready: false)</span>
+                <span class="pl-chip pl-chip-amber">Priority: high</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Main Menu — PROFILE → Pilot</span>
+                <span><strong>Remake:</strong> Not rendered yet</span>
+                <span><strong>Original 1080p:</strong> 1024×768 bust in 700×860 panel + 280×140 frames</span>
+                <span><strong>Aspect:</strong> 4:3 (bust)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">PROFILE → Pilot is currently stubbed with ready: false (&quot;Your pilot&#39;s portrait.&quot;). Owner ruling 2026-10-27: no &quot;species&quot; or &quot;race&quot; labels on screen (CR-CL-10). Original showed a portrait selector grid with basic &amp; elite/holo unlocks inside tribe/pilot panel.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/main-menu-model.ts:148</code> <code class="pl-code">src/client/menu.ts:18,974</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|Playable Pilots"
+              data-kind="slot"
+              data-search="slot-lobby-preview match lobby local pilot card pre-match lobby (right-side local pilot panel) missing not rendered yet not rendered yet 640×480 on-screen (1024×768 source) in 648×716 team frame original lobby displayed player_basic_portrait (x 1192–1832, y 351–831 at 1080p) plus elite portrait holo cards over portrait_fill_teams_{blue,red,yellow}, portrait_solid_edge (648×716), and portrait_base (648×144). remake lobby currently displays pilot name &amp; loadout without a portrait frame. src/client/menu.ts:1366 docs/research/ui-reference.md:61  ">
+            <span class="pl-dot pl-dot-purple" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Match Lobby Local Pilot Card</span>
+                <span class="pl-chip pl-chip-purple">Not Rendered Yet</span>
+                <span class="pl-chip pl-chip-blue">Priority: medium</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Pre-Match Lobby (Right-Side Local Pilot Panel)</span>
+                <span><strong>Remake:</strong> Not rendered yet</span>
+                <span><strong>Original 1080p:</strong> 640×480 on-screen (1024×768 source) in 648×716 team frame</span>
+                <span><strong>Aspect:</strong> 4:3 (bust)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Original lobby displayed Player_Basic_Portrait (x 1192–1832, y 351–831 at 1080p) plus Elite Portrait holo cards over portrait_fill_teams_{blue,red,yellow}, portrait_solid_edge (648×716), and portrait_base (648×144). Remake lobby currently displays pilot name &amp; loadout without a portrait frame.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/menu.ts:1366</code> <code class="pl-code">docs/research/UI-REFERENCE.md:61</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|Playable Pilots"
+              data-kind="slot"
+              data-search="slot-killer-banner killer banner (&quot;destroyed by&quot;) in-match death overlay (5.0s timeline) placeholder placeholder svg silhouette 403×298 px (.kb .portrait) 512×384 px on-screen (x 1–513, y 304–688; 1024×768 source) highest-visibility combat portrait slot in multiplayer! currently draws a team-tinted svg head-and-shoulders person glyph (220×260 inside 403×298 bordered box at left: 60px, top: 12px). original overlaid the killer&#39;s 1024×768 portrait (or elite holo cards) on team-coloured killbanner_*_left[_glow] backings. src/client/killer-banner.ts:17,22,29,149-151,179,196 src/client/hud-view.ts:35,403-404,465 src/client/hud-model.ts:19,518 src/client/piece-warm.ts:32,541-553 docs/research/ui-reference.md:129  ">
+            <span class="pl-dot pl-dot-blue" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Killer Banner (&quot;DESTROYED BY&quot;)</span>
+                <span class="pl-chip pl-chip-blue">Placeholder SVG Silhouette</span>
+                <span class="pl-chip pl-chip-amber">Priority: high</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> In-Match Death Overlay (5.0s timeline)</span>
+                <span><strong>Remake:</strong> 403×298 px (.kb .portrait)</span>
+                <span><strong>Original 1080p:</strong> 512×384 px on-screen (x 1–513, y 304–688; 1024×768 source)</span>
+                <span><strong>Aspect:</strong> 4:3 (bust)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Highest-visibility combat portrait slot in multiplayer! Currently draws a team-tinted SVG head-and-shoulders PERSON glyph (220×260 inside 403×298 bordered box at left: 60px, top: 12px). Original overlaid the killer&#39;s 1024×768 portrait (or elite holo cards) on team-coloured killbanner_*_left[_glow] backings.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/killer-banner.ts:17,22,29,149-151,179,196</code> <code class="pl-code">src/client/hud-view.ts:35,403-404,465</code> <code class="pl-code">src/client/hud-model.ts:19,518</code> <code class="pl-code">src/client/piece-warm.ts:32,541-553</code> <code class="pl-code">docs/research/UI-REFERENCE.md:129</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|Playable Pilots"
+              data-kind="slot"
+              data-search="slot-ace-pilots post-match 4 ace pilot medals (top captures / attacker / defender / upgrader) after-action results (look a debrief / look b pages / look c ribbon) placeholder custom vector medal icons (no portraits) 44×44 (look a) · 100×100 (look b) · 38×38 (look c) 4 columns × 564×422 px portrait (1024×768 source) in 400×816 ace columns owner picked look a · debrief (2026-10-24) which displays 4 compact vector medal badges (top captures, top attacker, top defender, top upgrader) instead of the original 4 full-height ace pilot portrait columns. decide whether to keep compact medals, add mini winner headshots, or show busts on look b pages. src/client/results.ts:20,435,585,623 src/client/results-looks.ts:17-18,63,102-105,120,137,157-159,203-212,257-261,285-290 src/client/score-icons.ts:10,23,61-66,101  ">
+            <span class="pl-dot pl-dot-blue" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Post-Match 4 Ace Pilot Medals (Top Captures / Attacker / Defender / Upgrader)</span>
+                <span class="pl-chip pl-chip-blue">Custom Vector Medal Icons (No Portraits)</span>
+                <span class="pl-chip pl-chip-blue">Priority: medium</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> After-Action Results (Look A Debrief / Look B Pages / Look C Ribbon)</span>
+                <span><strong>Remake:</strong> 44×44 (Look A) · 100×100 (Look B) · 38×38 (Look C)</span>
+                <span><strong>Original 1080p:</strong> 4 columns × 564×422 px portrait (1024×768 source) in 400×816 ace columns</span>
+                <span><strong>Aspect:</strong> 1:1 (current medal) / 4:3 (original bust)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Owner picked Look A · Debrief (2026-10-24) which displays 4 compact vector medal badges (Top Captures, Top Attacker, Top Defender, Top Upgrader) instead of the original 4 full-height Ace Pilot portrait columns. Decide whether to keep compact medals, add mini winner headshots, or show busts on Look B Pages.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/results.ts:20,435,585,623</code> <code class="pl-code">src/client/results-looks.ts:17-18,63,102-105,120,137,157-159,203-212,257-261,285-290</code> <code class="pl-code">src/client/score-icons.ts:10,23,61-66,101</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|Playable Pilots"
+              data-kind="slot"
+              data-search="slot-scoreboard-sidebar scoreboard selected-pilot sidebar pause menu → score tab / full scoreboard sidebar missing omitted / not drawn not drawn yet 512×384 px on-screen (x 1404–1916, y 216–600; 1024×768 source) score-ui-og.ts:22 explicitly notes: &quot;not drawn: its pilot sidebar (portrait, inspect).&quot; original pause score tab showed the highlighted pilot&#39;s basic_player_portrait + elite portrait models in a right-hand sidebar. src/client/score-ui-og.ts:22  ">
+            <span class="pl-dot pl-dot-purple" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Scoreboard Selected-Pilot Sidebar</span>
+                <span class="pl-chip pl-chip-purple">Omitted / Not Drawn</span>
+                <span class="pl-chip pl-chip-blue">Priority: low</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Pause Menu → SCORE Tab / Full Scoreboard Sidebar</span>
+                <span><strong>Remake:</strong> Not drawn yet</span>
+                <span><strong>Original 1080p:</strong> 512×384 px on-screen (x 1404–1916, y 216–600; 1024×768 source)</span>
+                <span><strong>Aspect:</strong> 4:3 (bust)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">score-ui-og.ts:22 explicitly notes: &quot;Not drawn: its pilot sidebar (portrait, INSPECT).&quot; Original pause SCORE tab showed the highlighted pilot&#39;s Basic_Player_Portrait + Elite Portrait Models in a right-hand sidebar.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/score-ui-og.ts:22</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|Escape Captains"
+              data-kind="slot"
+              data-search="slot-escape-captain-bust escape run — 4 captains full bust (run results &amp; contracts) escape run results page + contracts list cards + crew assignment dev-retail-fallback dev-only retail png → procedural silhouette in prod 717×538 px (1024×768 @ scale 0.7 in run results) 1024×768 source (4 fixed captains: combat/research/production/mining) maps capitalclass [combat, research, production, mining] → [racea_m_01, raceb_f_00, racec_m_01, raced_f_00]. local dev loads retail textures from /ref-ui/; production builds never ship retail textures and fall back to phportrait() silhouette. also needs ip-clean captain dialogue in captain_lines (tracked in name ledger). src/client/escape-results.ts:20,82-99,213-216,479-484,696-703 src/client/escape-contracts-original.ts:10,51,73,216-218,258 src/client/escape-contracts.ts:10-11,73 src/client/escape-contracts-view.ts:108-115 src/client/family-colours.ts:27-30,36-41  ">
+            <span class="pl-dot pl-dot-red" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Escape Run — 4 Captains Full Bust (Run Results &amp; Contracts)</span>
+                <span class="pl-chip pl-chip-red">Dev-Only Retail PNG → Procedural Silhouette in Prod</span>
+                <span class="pl-chip pl-chip-amber">Priority: high</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Escape Run Results Page + Contracts List Cards + Crew Assignment</span>
+                <span><strong>Remake:</strong> 717×538 px (1024×768 @ scale 0.7 in Run Results)</span>
+                <span><strong>Original 1080p:</strong> 1024×768 source (4 fixed captains: Combat/Research/Production/Mining)</span>
+                <span><strong>Aspect:</strong> 4:3 (bust)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Maps CapitalClass [Combat, Research, Production, Mining] → [racea_m_01, raceb_f_00, racec_m_01, raced_f_00]. Local dev loads retail textures from /ref-ui/; production builds never ship retail textures and fall back to phPortrait() silhouette. Also needs IP-clean captain dialogue in CAPTAIN_LINES (tracked in Name Ledger).</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/escape-results.ts:20,82-99,213-216,479-484,696-703</code> <code class="pl-code">src/client/escape-contracts-original.ts:10,51,73,216-218,258</code> <code class="pl-code">src/client/escape-contracts.ts:10-11,73</code> <code class="pl-code">src/client/escape-contracts-view.ts:108-115</code> <code class="pl-code">src/client/family-colours.ts:27-30,36-41</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|Escape Captains"
+              data-kind="slot"
+              data-search="slot-escape-captain-headshot escape run — 4 captains lobby headshot &amp; quartersize escape run lobby (capital ship status display between jumps) dev-retail-fallback dev-only retail png → procedural silhouette in prod 77×77 px (256×256 @ scale 0.3 in lobby) 256×256 headshot (+ 256×192 quartersize crop on disk) drawn inside the between-jumps escape run lobby capital-ship widget alongside &quot;capital ship&quot; and &quot;jump: n/6&quot;. derived directly as square head crops of the 4 escape captain busts. src/client/escape-results.ts:33,217-220,526-528,696-703 src/client/family-colours.ts:27-30  ">
+            <span class="pl-dot pl-dot-red" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Escape Run — 4 Captains Lobby Headshot &amp; Quartersize</span>
+                <span class="pl-chip pl-chip-red">Dev-Only Retail PNG → Procedural Silhouette in Prod</span>
+                <span class="pl-chip pl-chip-amber">Priority: high</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Escape Run Lobby (Capital Ship Status Display Between Jumps)</span>
+                <span><strong>Remake:</strong> 77×77 px (256×256 @ scale 0.3 in Lobby)</span>
+                <span><strong>Original 1080p:</strong> 256×256 headshot (+ 256×192 quartersize crop on disk)</span>
+                <span><strong>Aspect:</strong> 1:1 (headshot) / 4:3 (quartersize)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Drawn inside the between-jumps Escape Run lobby capital-ship widget alongside &quot;CAPITAL SHIP&quot; and &quot;JUMP: n/6&quot;. Derived directly as square head crops of the 4 Escape Captain busts.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/escape-results.ts:33,217-220,526-528,696-703</code> <code class="pl-code">src/client/family-colours.ts:27-30</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|Escape Captains"
+              data-kind="slot"
+              data-search="slot-escape-story-comms escape run — in-match flight leader / captain story box in-match escape run hud (top-center story layer) text-only text-only box (family-colour edge, no portrait) text box only (3px family-colour left border) 800×72 storytext_box (no portrait in og escape hud) displays &quot;flight leader&quot; comms lines with a 3px border tinted to captain_families[cls]. currently text-only (faithful to original escape hud), but could optionally reuse the 4 escape captain headshots in a hex frame matching the tutorial helper band. src/client/hud-capital-panel.ts:33-43 src/client/hud-model.ts:49,1545 src/client/hud-gpu/panel-story.ts:6-9,41-42 src/client/family-colours.ts:30  ">
+            <span class="pl-dot pl-dot-amber" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Escape Run — In-Match Flight Leader / Captain Story Box</span>
+                <span class="pl-chip pl-chip-amber">Text-Only Box (Family-Colour Edge, No Portrait)</span>
+                <span class="pl-chip pl-chip-blue">Priority: low</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> In-Match Escape Run HUD (Top-Center Story Layer)</span>
+                <span><strong>Remake:</strong> Text box only (3px family-colour left border)</span>
+                <span><strong>Original 1080p:</strong> 800×72 storytext_box (no portrait in OG Escape HUD)</span>
+                <span><strong>Aspect:</strong> Optional square/hex headshot if added</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Displays &quot;FLIGHT LEADER&quot; comms lines with a 3px border tinted to CAPTAIN_FAMILIES[cls]. Currently text-only (faithful to original Escape HUD), but could optionally reuse the 4 Escape Captain headshots in a hex frame matching the Tutorial Helper band.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/hud-capital-panel.ts:33-43</code> <code class="pl-code">src/client/hud-model.ts:49,1545</code> <code class="pl-code">src/client/hud-gpu/panel-story.ts:6-9,41-42</code> <code class="pl-code">src/client/family-colours.ts:30</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|NPC / Helpers"
+              data-kind="slot"
+              data-search="slot-tutorial-helper-hud tutorial helper — in-match story band (78×86 hex) tutorial piloting &amp; conquest lessons (hud story layer + webgpu stage) placeholder custom placeholder visor svg + webgpu canvas mirror 78×86 px hex (+ 3px #ffc845 amber ring = 84×92 banked box) 1024×768 bust / 256×256 head / 1024×768 pip (portrait_tutorial_*) look a comms strip (owner picked 2026-11-23). draws a placeholder 64×64 svg visor-helmet figure clipped to a 78×86 hexagon — and note that hud-gpu/panel-story.ts:paintportrait() duplicates this drawing into the webgpu hud atlas (checked by tests/panel-story.test.ts), so replacing this portrait updates both dom and webgpu stage! src/client/hud-tutorial.ts:11,34-54,67-71,153-168 src/client/hud-gpu/panel-story.ts:12,33,59-62,124-170,211,374-375,530-536 src/client/hud-view-deadstar.ts:54,2369  ">
+            <span class="pl-dot pl-dot-blue" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Tutorial Helper — In-Match Story Band (78×86 Hex)</span>
+                <span class="pl-chip pl-chip-blue">Custom Placeholder Visor SVG + WebGPU Canvas Mirror</span>
+                <span class="pl-chip pl-chip-amber">Priority: high</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Tutorial Piloting &amp; Conquest Lessons (HUD Story Layer + WebGPU Stage)</span>
+                <span><strong>Remake:</strong> 78×86 px hex (+ 3px #ffc845 amber ring = 84×92 banked box)</span>
+                <span><strong>Original 1080p:</strong> 1024×768 bust / 256×256 head / 1024×768 pip (portrait_tutorial_*)</span>
+                <span><strong>Aspect:</strong> 1:1.1 vertical hex</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Look A Comms Strip (owner picked 2026-11-23). Draws a placeholder 64×64 SVG visor-helmet figure clipped to a 78×86 hexagon — AND note that hud-gpu/panel-story.ts:paintPortrait() duplicates this drawing into the WebGPU HUD atlas (checked by tests/panel-story.test.ts), so replacing this portrait updates both DOM and WebGPU stage!</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/hud-tutorial.ts:11,34-54,67-71,153-168</code> <code class="pl-code">src/client/hud-gpu/panel-story.ts:12,33,59-62,124-170,211,374-375,530-536</code> <code class="pl-code">src/client/hud-view-deadstar.ts:54,2369</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|NPC / Helpers"
+              data-kind="slot"
+              data-search="slot-tutorial-lobby-helper tutorial lobby guide card main menu — training → tutorial briefing panel text-only text card only (portrait slot not mounted) text card only (#m-tut-helper) 1024×768 bust (portrait_tutorial) in 648×716 tutorial team fill displays lobby_helper_name and lobby_helper_title during loadout/piloting/conquest briefing pages. shares the exact same npc character (&quot;mags&quot; / guide — rename tracked in name ledger) as the in-match tutorial helper and upgrade screen quartermaster. src/client/tutorial-lobby.ts:73-74 src/client/menu.ts:825-831,887-888  ">
+            <span class="pl-dot pl-dot-amber" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Tutorial Lobby Guide Card</span>
+                <span class="pl-chip pl-chip-amber">Text Card Only (Portrait Slot Not Mounted)</span>
+                <span class="pl-chip pl-chip-blue">Priority: medium</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Main Menu — TRAINING → Tutorial Briefing Panel</span>
+                <span><strong>Remake:</strong> Text card only (#m-tut-helper)</span>
+                <span><strong>Original 1080p:</strong> 1024×768 bust (portrait_tutorial) in 648×716 tutorial team fill</span>
+                <span><strong>Aspect:</strong> 4:3 (bust) or hex headshot</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Displays LOBBY_HELPER_NAME and LOBBY_HELPER_TITLE during Loadout/Piloting/Conquest briefing pages. Shares the exact same NPC character (&quot;Mags&quot; / Guide — rename tracked in Name Ledger) as the in-match Tutorial Helper and Upgrade Screen Quartermaster.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/tutorial-lobby.ts:73-74</code> <code class="pl-code">src/client/menu.ts:825-831,887-888</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|NPC / Helpers"
+              data-kind="slot"
+              data-search="slot-upgrade-mags-diamond upgrade screen quartermaster — system diamond selector tile pause menu → upgrade tab (leftmost auto-upgrade diamond) placeholder placeholder svg silhouette (mags_glyph) 60×60 px icon inside 150×148 px diamond (x 525, y 156) 108×107 px on-screen (392×392 source portrait_tutorial_button) first tile in the 6-tile upgrade system row (index -1, default focus when opening upgrade). currently renders a minimal 32×32 stroked head-and-shoulders svg (mags_glyph). original used portrait_tutorial_button (392×392 soft-vignette headshot). src/client/upgrade-menu.ts:12,98-99,159-164,557-560 src/client/upgrade-screen.ts:397-399,832-833  ">
+            <span class="pl-dot pl-dot-blue" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Upgrade Screen Quartermaster — System Diamond Selector Tile</span>
+                <span class="pl-chip pl-chip-blue">Placeholder SVG Silhouette (MAGS_GLYPH)</span>
+                <span class="pl-chip pl-chip-amber">Priority: high</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Pause Menu → UPGRADE Tab (Leftmost Auto-Upgrade Diamond)</span>
+                <span><strong>Remake:</strong> 60×60 px icon inside 150×148 px diamond (x 525, y 156)</span>
+                <span><strong>Original 1080p:</strong> 108×107 px on-screen (392×392 source portrait_tutorial_button)</span>
+                <span><strong>Aspect:</strong> 1:1 (diamond-masked icon)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">First tile in the 6-tile Upgrade System row (index -1, default focus when opening UPGRADE). Currently renders a minimal 32×32 stroked head-and-shoulders SVG (MAGS_GLYPH). Original used portrait_tutorial_button (392×392 soft-vignette headshot).</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/upgrade-menu.ts:12,98-99,159-164,557-560</code> <code class="pl-code">src/client/upgrade-screen.ts:397-399,832-833</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|NPC / Helpers"
+              data-kind="slot"
+              data-search="slot-upgrade-mags-panel upgrade screen quartermaster — automated builder portrait panel pause menu → upgrade tab (mags panel + ?upgradepanel=new hex variants) placeholder placeholder svg silhouette (hidden when auto-level ui active) 220×260 px (default upgrade-menu.ts) · 230–300px wide 74:66 hex (upgrade-screen.ts / upgrade-variants.ts) 512×384 px on-screen (x 704–1216, y 468–852; 1024×768 portrait_tutorial) full quartermaster bust shown when mags is selected in upgrade menu (hidden when auto-level preset editor .al is toggled on, per auto-level-view.ts:33). across the 12 round-2 &amp; round-3 variants in upgrade-variants.ts, .u2-portrait scales from 230px to 300px wide in a 74:66 hexagon. src/client/upgrade-menu.ts:23-24,98-99,188-192,590-592 src/client/upgrade-screen.ts:397-399,832-833 src/client/upgrade-variants.ts:34,80,107,127,151,171,197,224,247,267,297,320,343,366,458 src/client/auto-level-view.ts:32-34  ">
+            <span class="pl-dot pl-dot-blue" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Upgrade Screen Quartermaster — Automated Builder Portrait Panel</span>
+                <span class="pl-chip pl-chip-blue">Placeholder SVG Silhouette (Hidden When Auto-Level UI Active)</span>
+                <span class="pl-chip pl-chip-blue">Priority: medium</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Pause Menu → UPGRADE Tab (Mags Panel + ?upgradepanel=new Hex Variants)</span>
+                <span><strong>Remake:</strong> 220×260 px (default upgrade-menu.ts) · 230–300px wide 74:66 hex (upgrade-screen.ts / upgrade-variants.ts)</span>
+                <span><strong>Original 1080p:</strong> 512×384 px on-screen (x 704–1216, y 468–852; 1024×768 portrait_tutorial)</span>
+                <span><strong>Aspect:</strong> 74:66 hex (new) / 4:3 bust (original)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Full Quartermaster bust shown when Mags is selected in Upgrade Menu (hidden when Auto-Level preset editor .al is toggled on, per auto-level-view.ts:33). Across the 12 Round-2 &amp; Round-3 variants in upgrade-variants.ts, .u2-portrait scales from 230px to 300px wide in a 74:66 hexagon.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/upgrade-menu.ts:23-24,98-99,188-192,590-592</code> <code class="pl-code">src/client/upgrade-screen.ts:397-399,832-833</code> <code class="pl-code">src/client/upgrade-variants.ts:34,80,107,127,151,171,197,224,247,267,297,320,343,366,458</code> <code class="pl-code">src/client/auto-level-view.ts:32-34</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|NPC / Helpers"
+              data-kind="slot"
+              data-search="slot-escape-specialists escape run — crew specialist badges (3 specialists + empty) escape run crew assignment picker + ship status nodes dev-retail-fallback 2 dev-only retail icons + 2 stand-ins 56×56 px (140×140 @ scale 0.4 on ship nodes) 140×140 icons (specialist_atomgrinder, specialist_none; data junkie &amp; gear head missing from retail dump) three escape run crew specialists exist in gameplay (data junkie, gear head, atom grinder) plus no specialist. only atom grinder and none were present in the extracted retail textures; data junkie and gear head use stand-ins. src/client/escape-results.ts:26-27,206-207,540,545 src/client/escape-contracts-original.ts:17,265 src/client/escape-contracts.ts:62-63  ">
+            <span class="pl-dot pl-dot-red" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Escape Run — Crew Specialist Badges (3 Specialists + Empty)</span>
+                <span class="pl-chip pl-chip-red">2 Dev-Only Retail Icons + 2 Stand-Ins</span>
+                <span class="pl-chip pl-chip-blue">Priority: medium</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Escape Run Crew Assignment Picker + Ship Status Nodes</span>
+                <span><strong>Remake:</strong> 56×56 px (140×140 @ scale 0.4 on ship nodes)</span>
+                <span><strong>Original 1080p:</strong> 140×140 icons (specialist_atomgrinder, specialist_none; Data Junkie &amp; Gear Head missing from retail dump)</span>
+                <span><strong>Aspect:</strong> 1:1 (circular badge)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Three Escape Run crew specialists exist in gameplay (Data Junkie, Gear Head, Atom Grinder) plus NO SPECIALIST. Only Atom Grinder and None were present in the extracted retail textures; Data Junkie and Gear Head use stand-ins.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/escape-results.ts:26-27,206-207,540,545</code> <code class="pl-code">src/client/escape-contracts-original.ts:17,265</code> <code class="pl-code">src/client/escape-contracts.ts:62-63</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="In-Game Slots|Frames &amp; Holo Overlays"
+              data-kind="slot"
+              data-search="slot-frames-and-holo portrait frames, team backings &amp; holo / elite overlays shared across lobby, killer banner, ace pilots, scoreboard &amp; profile placeholder flat css borders / gradients (no holo card shaders) responsive css frames (team rgb borders &amp; hex clips) 648×716 team fills/edges · 648×144 base · 1024×768 holo_lines + masks + scanlines + particles original &quot;elite&quot; / &quot;holo&quot; unlockable portraits stacked multiple flat quads (needleeffect materials) combining base portrait + glowing *_holo_lines + scrolling scanlines + *_mask / *_mask_scan + particles. decide if remake portraits stay crisp 2d frames or add css/webgl holo-scanline tiers. src/client/killer-banner.ts:149-151 src/client/hud-tutorial.ts:70-71 src/client/upgrade-screen.ts:397-399 src/client/results-looks.ts:204-212 docs/research/ui-reference.md:44,61  ">
+            <span class="pl-dot pl-dot-blue" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Portrait Frames, Team Backings &amp; Holo / Elite Overlays</span>
+                <span class="pl-chip pl-chip-blue">Flat CSS Borders / Gradients (No Holo Card Shaders)</span>
+                <span class="pl-chip pl-chip-blue">Priority: medium</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Screen:</strong> Shared Across Lobby, Killer Banner, Ace Pilots, Scoreboard &amp; Profile</span>
+                <span><strong>Remake:</strong> Responsive CSS frames (team RGB borders &amp; hex clips)</span>
+                <span><strong>Original 1080p:</strong> 648×716 team fills/edges · 648×144 base · 1024×768 holo_lines + masks + scanlines + particles</span>
+                <span><strong>Aspect:</strong> Multiple (card / banner / hex)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Code refs &amp; slot notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Original &quot;Elite&quot; / &quot;Holo&quot; unlockable portraits stacked multiple flat quads (NeedleEffect materials) combining base portrait + glowing *_holo_lines + scrolling scanlines + *_mask / *_mask_scan + particles. Decide if remake portraits stay crisp 2D frames or add CSS/WebGL holo-scanline tiers.</p>
+                  <div class="pl-pills"><strong>Code refs:</strong> <code class="pl-code">src/client/killer-banner.ts:149-151</code> <code class="pl-code">src/client/hud-tutorial.ts:70-71</code> <code class="pl-code">src/client/upgrade-screen.ts:397-399</code> <code class="pl-code">src/client/results-looks.ts:204-212</code> <code class="pl-code">docs/research/UI-REFERENCE.md:44,61</code></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-0">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Family A (Valant — Scrapper Humanoids)</span>
+          <span class="section-count">4 entries · 20 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-racea-f-00 family a (valant) — female 00 racea family a (valant — scrapper humanoids) female 00  original-ip-redesign 1024×768 holo lines (1024×768) · holo mask (1024×1024) · scan mask 00 (1024×768) · holo mask 02 (1024×768) bold comic-ink human scrapper pilot with asymmetric visor helmet and flight jacket. includes complete elite/holo overlay stack (holo_lines + 3 masks). pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#45C6CE;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family A (Valant) — Female 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">5 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family A (Valant — Scrapper Humanoids)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 164 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Bold comic-ink human scrapper pilot with asymmetric visor helmet and flight jacket. Includes complete Elite/Holo overlay stack (holo_lines + 3 masks).</p>
+                  <div class="pl-pills"><strong>Companion assets (4):</strong> <span>Holo Lines (1024×768) · Holo Mask (1024×1024) · Scan Mask 00 (1024×768) · Holo Mask 02 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-racea-f-01 family a (valant) — female 01 racea family a (valant — scrapper humanoids) female 01  original-ip-redesign 1024×768 holo lines (1024×768) · holo mask 01 (1024×768) · scan mask 01 (1024×768) alternate female family a pilot variant with full holo-lines and scan masks. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#45C6CE;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family A (Valant) — Female 01</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family A (Valant — Scrapper Humanoids)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 336 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Alternate Female Family A pilot variant with full holo-lines and scan masks.</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Holo Lines (1024×768) · Holo Mask 01 (1024×768) · Scan Mask 01 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-racea-m-00 family a (valant) — male 00 racea family a (valant — scrapper humanoids) male 00  original-ip-redesign 1024×768 square icon (140×140) (140×140) · holo lines (1024×768) · holo mask (1024×1024) · scan mask 00 (og typo: maks) (1024×768) cover/default family a pilot (also pictured inside helpmenu_reward_portrait). only playable character with a standalone 140×140 icon_racea_m_00 texture in the retail dump. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#45C6CE;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family A (Valant) — Male 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">5 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family A (Valant — Scrapper Humanoids)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 173 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Cover/default Family A pilot (also pictured inside helpmenu_reward_portrait). Only playable character with a standalone 140×140 icon_racea_m_00 texture in the retail dump.</p>
+                  <div class="pl-pills"><strong>Companion assets (4):</strong> <span>Square Icon (140×140) (140×140) · Holo Lines (1024×768) · Holo Mask (1024×1024) · Scan Mask 00 (OG typo: maks) (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots|Escape Captains"
+              data-kind="character"
+              data-search="orig-racea-m-01 family a (valant) — male 01 ★ combat capital captain racea family a (valant — scrapper humanoids) male 01 · escape captain 0 (combat) combat (class 0) original-ip-redesign 1024×768 lobby headshot (head0) (256×256) · quartersize crop (256×192) · holo lines (1024×768) · holo mask 01 (1024×768) · scan mask 01 (1024×768) dual-role portrait: playable family a male 01 and escape run combat capital ship captain (captain0 / head0 in escape-results.ts:213,217). yellow/red painted visor helmet, bandolier knife, weathered armor. escape captain bust escape headshot pilot select killer banner ace pilots (4)  ">
+            <span class="pl-dot" style="background:#45C6CE;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family A (Valant) — Male 01 ★ Combat Capital Captain</span>
+                <span class="pl-chip pl-chip-amber">Escape Captain · Combat (Class 0)</span>
+                <span class="pl-chip">6 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family A (Valant — Scrapper Humanoids)</span>
+                <span><strong>Primary:</strong> Full Bust (Captain0) (1024×768, 388 KB)</span>
+                <span><strong>Slots:</strong> Escape Captain Bust, Escape Headshot, Pilot Select, Killer Banner, Ace Pilots (4)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Dual-role portrait: playable Family A Male 01 AND Escape Run Combat Capital Ship Captain (captain0 / head0 in escape-results.ts:213,217). Yellow/red painted visor helmet, bandolier knife, weathered armor.</p>
+                  <div class="pl-pills"><strong>Companion assets (5):</strong> <span>Lobby Headshot (Head0) (256×256) · Quartersize Crop (256×192) · Holo Lines (1024×768) · Holo Mask 01 (1024×768) · Scan Mask 01 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-1">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Family B (Ithid — Bio-Tech Cephalopods)</span>
+          <span class="section-count">4 entries · 18 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Playable Pilots|Escape Captains"
+              data-kind="character"
+              data-search="orig-raceb-f-00 family b (ithid) — female 00 ★ research capital captain raceb family b (ithid — bio-tech cephalopods) female 00 · escape captain 1 (research) research (class 1) original-ip-redesign 1024×768 lobby headshot (head1) (256×256) · quartersize crop (256×192) · holo lines (1024×768) · holo mask (1024×1024) · scan mask 00 (1024×768) dual-role portrait: playable family b female 00 and escape run research capital ship captain (captain1 / head1 in escape-results.ts:214,218). elongated crest-headed alien with glowing crimson optic, tendrils, and floating spore-like orbs. escape captain bust escape headshot pilot select killer banner ace pilots (4)  ">
+            <span class="pl-dot" style="background:#E3A645;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family B (Ithid) — Female 00 ★ Research Capital Captain</span>
+                <span class="pl-chip pl-chip-amber">Escape Captain · Research (Class 1)</span>
+                <span class="pl-chip">6 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family B (Ithid — Bio-Tech Cephalopods)</span>
+                <span><strong>Primary:</strong> Full Bust (Captain1) (1024×768, 164 KB)</span>
+                <span><strong>Slots:</strong> Escape Captain Bust, Escape Headshot, Pilot Select, Killer Banner, Ace Pilots (4)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Dual-role portrait: playable Family B Female 00 AND Escape Run Research Capital Ship Captain (captain1 / head1 in escape-results.ts:214,218). Elongated crest-headed alien with glowing crimson optic, tendrils, and floating spore-like orbs.</p>
+                  <div class="pl-pills"><strong>Companion assets (5):</strong> <span>Lobby Headshot (Head1) (256×256) · Quartersize Crop (256×192) · Holo Lines (1024×768) · Holo Mask (1024×1024) · Scan Mask 00 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-raceb-f-01 family b (ithid) — female 01 raceb family b (ithid — bio-tech cephalopods) female 01  original-ip-redesign 1024×768 holo lines (1024×768) · holo mask 01 (1024×768) · scan mask 01 (1024×768) alternate female family b pilot variant with complete holo-lines and scan masks. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#E3A645;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family B (Ithid) — Female 01</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family B (Ithid — Bio-Tech Cephalopods)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 363 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Alternate Female Family B pilot variant with complete holo-lines and scan masks.</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Holo Lines (1024×768) · Holo Mask 01 (1024×768) · Scan Mask 01 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-raceb-m-00 family b (ithid) — male 00 raceb family b (ithid — bio-tech cephalopods) male 00  original-ip-redesign 1024×768 holo lines (1024×768) · holo mask (1024×1024) · scan mask 00 (1024×768) male family b pilot variant 00 with complete holo-lines and scan masks. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#E3A645;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family B (Ithid) — Male 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family B (Ithid — Bio-Tech Cephalopods)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 236 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Male Family B pilot variant 00 with complete holo-lines and scan masks.</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Holo Lines (1024×768) · Holo Mask (1024×1024) · Scan Mask 00 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-raceb-m-01 family b (ithid) — male 01 raceb family b (ithid — bio-tech cephalopods) male 01  original-ip-redesign 1024×768 holo lines (1024×768) · holo mask 01 (1024×768) · scan mask 01 (1024×768) male family b pilot variant 01 with complete holo-lines and scan masks. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#E3A645;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family B (Ithid) — Male 01</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family B (Ithid — Bio-Tech Cephalopods)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 324 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Male Family B pilot variant 01 with complete holo-lines and scan masks.</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Holo Lines (1024×768) · Holo Mask 01 (1024×768) · Scan Mask 01 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-2">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Family C (Estari — Starfield Cosmic Beings)</span>
+          <span class="section-count">4 entries · 18 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-racec-f-00 family c (estari) — female 00 racec family c (estari — starfield cosmic beings) female 00  original-ip-redesign 1024×768 holo lines (1024×768) · holo mask (1024×1024) · scan mask 00 (1024×768) female family c cosmic-void silhouette wrapped in teal-blue energy robes with floating rings and holo stack. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#A889E8;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family C (Estari) — Female 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family C (Estari — Starfield Cosmic Beings)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 157 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Female Family C cosmic-void silhouette wrapped in teal-blue energy robes with floating rings and holo stack.</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Holo Lines (1024×768) · Holo Mask (1024×1024) · Scan Mask 00 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-racec-f-01 family c (estari) — female 01 racec family c (estari — starfield cosmic beings) female 01  original-ip-redesign 1024×768 holo lines (1024×768) · holo mask 01 (1024×768) · scan mask 01 (1024×768) alternate female family c cosmic pilot variant with holo-lines and scan masks. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#A889E8;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family C (Estari) — Female 01</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family C (Estari — Starfield Cosmic Beings)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 397 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Alternate Female Family C cosmic pilot variant with holo-lines and scan masks.</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Holo Lines (1024×768) · Holo Mask 01 (1024×768) · Scan Mask 01 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-racec-m-00 family c (estari) — male 00 racec family c (estari — starfield cosmic beings) male 00  original-ip-redesign 1024×768 holo lines (1024×768) · holo mask (1024×1024) · scan mask 00 (1024×768) male family c pilot variant 00 (default preview portrait in og killbanner.items.json and afteraction-ace.items.json). pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#A889E8;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family C (Estari) — Male 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family C (Estari — Starfield Cosmic Beings)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 188 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Male Family C pilot variant 00 (default preview portrait in OG killbanner.items.json and afteraction-ace.items.json).</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Holo Lines (1024×768) · Holo Mask (1024×1024) · Scan Mask 00 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots|Escape Captains"
+              data-kind="character"
+              data-search="orig-racec-m-01 family c (estari) — male 01 ★ production capital captain racec family c (estari — starfield cosmic beings) male 01 · escape captain 2 (production) production (class 2) original-ip-redesign 1024×768 lobby headshot (head2) (256×256) · quartersize crop (256×192) · holo lines (1024×768) · holo mask 01 (1024×768) · scan mask 01 (1024×768) dual-role portrait: playable family c male 01 and escape run production capital ship captain (captain2 / head2 in escape-results.ts:215,219). starfield void figure with bright star-flare eye and cyan mantle. escape captain bust escape headshot pilot select killer banner ace pilots (4)  ">
+            <span class="pl-dot" style="background:#A889E8;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family C (Estari) — Male 01 ★ Production Capital Captain</span>
+                <span class="pl-chip pl-chip-amber">Escape Captain · Production (Class 2)</span>
+                <span class="pl-chip">6 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family C (Estari — Starfield Cosmic Beings)</span>
+                <span><strong>Primary:</strong> Full Bust (Captain2) (1024×768, 409 KB)</span>
+                <span><strong>Slots:</strong> Escape Captain Bust, Escape Headshot, Pilot Select, Killer Banner, Ace Pilots (4)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Dual-role portrait: playable Family C Male 01 AND Escape Run Production Capital Ship Captain (captain2 / head2 in escape-results.ts:215,219). Starfield void figure with bright star-flare eye and cyan mantle.</p>
+                  <div class="pl-pills"><strong>Companion assets (5):</strong> <span>Lobby Headshot (Head2) (256×256) · Quartersize Crop (256×192) · Holo Lines (1024×768) · Holo Mask 01 (1024×768) · Scan Mask 01 (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-3">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Family D (Kurg — Hulking Armored Juggernauts)</span>
+          <span class="section-count">4 entries · 10 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Playable Pilots|Escape Captains"
+              data-kind="character"
+              data-search="orig-raced-f-00 family d (kurg) — female 00 ★ mining capital captain raced family d (kurg — hulking armored juggernauts) female 00 · escape captain 3 (mining) mining (class 3) original-ip-redesign 1024×768 lobby headshot (head3) (256×256) · quartersize crop (256×192) · holo mask (og typo: portraid) (1024×1024) dual-role portrait: playable family d female 00 and escape run mining capital ship captain (captain3 / head3 in escape-results.ts:216,220). massive spiked purple-steel armored mech-suit frame with articulated secondary claws. note: race d had no separate *_holo_lines textures in retail dump. escape captain bust escape headshot pilot select killer banner ace pilots (4)  ">
+            <span class="pl-dot" style="background:#74CC74;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family D (Kurg) — Female 00 ★ Mining Capital Captain</span>
+                <span class="pl-chip pl-chip-amber">Escape Captain · Mining (Class 3)</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family D (Kurg — Hulking Armored Juggernauts)</span>
+                <span><strong>Primary:</strong> Full Bust (Captain3) (1024×768, 315 KB)</span>
+                <span><strong>Slots:</strong> Escape Captain Bust, Escape Headshot, Pilot Select, Killer Banner, Ace Pilots (4)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Dual-role portrait: playable Family D Female 00 AND Escape Run Mining Capital Ship Captain (captain3 / head3 in escape-results.ts:216,220). Massive spiked purple-steel armored mech-suit frame with articulated secondary claws. Note: Race D had no separate *_holo_lines textures in retail dump.</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Lobby Headshot (Head3) (256×256) · Quartersize Crop (256×192) · Holo Mask (OG typo: portraid) (1024×1024)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-raced-f-01 family d (kurg) — female 01 raced family d (kurg — hulking armored juggernauts) female 01  original-ip-redesign 1024×768 holo mask 01 (og typo: portraid) (1024×768) alternate female family d armored juggernaut pilot variant. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#74CC74;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family D (Kurg) — Female 01</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family D (Kurg — Hulking Armored Juggernauts)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 649 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Alternate Female Family D armored juggernaut pilot variant.</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask 01 (OG typo: portraid) (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-raced-m-00 family d (kurg) — male 00 raced family d (kurg — hulking armored juggernauts) male 00  original-ip-redesign 1024×768 holo mask (og typo: portraid) (1024×1024) male family d armored juggernaut pilot variant 00. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#74CC74;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family D (Kurg) — Male 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family D (Kurg — Hulking Armored Juggernauts)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 723 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Male Family D armored juggernaut pilot variant 00.</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask (OG typo: portraid) (1024×1024)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-raced-m-01 family d (kurg) — male 01 raced family d (kurg — hulking armored juggernauts) male 01  original-ip-redesign 1024×768 holo mask 01 (og typo: portraid) (1024×768) male family d armored juggernaut pilot variant 01. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#74CC74;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family D (Kurg) — Male 01</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family D (Kurg — Hulking Armored Juggernauts)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 506 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Male Family D armored juggernaut pilot variant 01.</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask 01 (OG typo: portraid) (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-4">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Family E (Quaz&#39;l — Beaked Cyber-Mystics)</span>
+          <span class="section-count">4 entries · 8 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-racee-f-00 family e (quaz&#39;l) — female 00 racee family e (quaz&#39;l — beaked cyber-mystics) female 00  original-ip-redesign 1024×768 holo mask 00 (1024×1024) post-launch 5th ship family pilot: beaked cybernetic bird-like alien with glowing optics, floating collar torus, and cloak. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#E27598;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family E (Quaz&#39;l) — Female 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family E (Quaz&#39;l — Beaked Cyber-Mystics)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 202 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Post-launch 5th ship family pilot: beaked cybernetic bird-like alien with glowing optics, floating collar torus, and cloak.</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask 00 (1024×1024)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-racee-f-01 family e (quaz&#39;l) — female 01 racee family e (quaz&#39;l — beaked cyber-mystics) female 01  original-ip-redesign 1024×1024 holo mask 01 (1024×1024) alternate female family e variant (note: 1024×1024 square canvas instead of 1024×768!). pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#E27598;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family E (Quaz&#39;l) — Female 01</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family E (Quaz&#39;l — Beaked Cyber-Mystics)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×1024) (1024×1024, 268 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Alternate Female Family E variant (note: 1024×1024 square canvas instead of 1024×768!).</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask 01 (1024×1024)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-racee-m-00 family e (quaz&#39;l) — male 00 racee family e (quaz&#39;l — beaked cyber-mystics) male 00  original-ip-redesign 1024×768 holo mask 00 (1024×1024) male family e beaked cyber-mystic with amber torus collar and mechanical exo-frame. pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#E27598;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family E (Quaz&#39;l) — Male 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family E (Quaz&#39;l — Beaked Cyber-Mystics)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 184 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Male Family E beaked cyber-mystic with amber torus collar and mechanical exo-frame.</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask 00 (1024×1024)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-racee-m-01 family e (quaz&#39;l) — male 01 racee family e (quaz&#39;l — beaked cyber-mystics) male 01  original-ip-redesign 1024×1024 holo mask 01 (1024×1024) alternate male family e variant (1024×1024 square canvas). pilot select lobby card killer banner ace pilots (4) scoreboard  ">
+            <span class="pl-dot" style="background:#E27598;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Family E (Quaz&#39;l) — Male 01</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Family E (Quaz&#39;l — Beaked Cyber-Mystics)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×1024) (1024×1024, 265 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Lobby Card, Killer Banner, Ace Pilots (4), Scoreboard</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Alternate Male Family E variant (1024×1024 square canvas).</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask 01 (1024×1024)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-5">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Bonus Race AA (Mechanical Salvage Droids)</span>
+          <span class="section-count">2 entries · 4 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-raceaa-f-00 bonus race aa (salvage droid) — variant f 00 raceaa bonus race aa (mechanical salvage droids) variant f 00  original-ip-redesign 1024×768 holo mask (1024×1024) extra/event unlockable portrait archetype (no matching ship family): yellow-and-navy salvage automaton with optic pods and bandolier. pilot select killer banner ace pilots (4)  ">
+            <span class="pl-dot" style="background:#F59E0B;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Bonus Race AA (Salvage Droid) — Variant F 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Bonus Race AA (Mechanical Salvage Droids)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 446 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Killer Banner, Ace Pilots (4)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Extra/event unlockable portrait archetype (no matching ship family): yellow-and-navy salvage automaton with optic pods and bandolier.</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask (1024×1024)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-raceaa-m-00 bonus race aa (salvage droid) — variant m 00 raceaa bonus race aa (mechanical salvage droids) variant m 00  original-ip-redesign 1024×768 holo mask (1024×1024) second salvage droid archetype variant with holo mask. pilot select killer banner ace pilots (4)  ">
+            <span class="pl-dot" style="background:#F59E0B;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Bonus Race AA (Salvage Droid) — Variant M 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Bonus Race AA (Mechanical Salvage Droids)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 484 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Killer Banner, Ace Pilots (4)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Second salvage droid archetype variant with holo mask.</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask (1024×1024)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-6">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Bonus Race AB (Translucent Bio-Gel Aliens)</span>
+          <span class="section-count">2 entries · 4 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-raceab-f-00 bonus race ab (bio-gel alien) — variant f 00 raceab bonus race ab (translucent bio-gel aliens) variant f 00  original-ip-redesign 1024×768 holo mask (1024×1024) extra/event unlockable portrait archetype (no matching ship family): translucent green gelatinous organism with internal skeleton and floating satellite pods. pilot select killer banner ace pilots (4)  ">
+            <span class="pl-dot" style="background:#84CC16;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Bonus Race AB (Bio-Gel Alien) — Variant F 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Bonus Race AB (Translucent Bio-Gel Aliens)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 308 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Killer Banner, Ace Pilots (4)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Extra/event unlockable portrait archetype (no matching ship family): translucent green gelatinous organism with internal skeleton and floating satellite pods.</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask (1024×1024)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-raceab-m-00 bonus race ab (bio-gel alien) — variant m 00 raceab bonus race ab (translucent bio-gel aliens) variant m 00  original-ip-redesign 1024×768 holo mask (1024×1024) second bio-gel alien archetype variant with holo mask. pilot select killer banner ace pilots (4)  ">
+            <span class="pl-dot" style="background:#84CC16;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Bonus Race AB (Bio-Gel Alien) — Variant M 00</span>
+                <span class="pl-chip pl-chip-purple">OG Reference Only</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Bonus Race AB (Translucent Bio-Gel Aliens)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 325 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Killer Banner, Ace Pilots (4)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Second bio-gel alien archetype variant with holo mask.</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Holo Mask (1024×1024)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-7">
+        <h2 class="section-heading">
+          <span class="section-heading-title">3rd-Party Promo / Dev Crossovers (MUST CUT)</span>
+          <span class="section-count">4 entries · 6 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-armaturebug armature studio dev logo (&quot;a&quot; bug) — must cut racearmaturebug 3rd-party promo / dev crossovers (must cut) developer trademark  third-party-cut 1024×768 mask (1024×768) · scrolling lines (1024×768) must cut — armature studio official &quot;a&quot; trademarked logo used as a developer-only pilot portrait. strictly exclude from remake. pilot select  ">
+            <span class="pl-dot" style="background:#EF4444;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Armature Studio Dev Logo (&quot;a&quot; Bug) — MUST CUT</span>
+                <span class="pl-chip pl-chip-red">3rd-Party IP · MUST CUT</span>
+                <span class="pl-chip">3 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> 3rd-Party Promo / Dev Crossovers (MUST CUT)</span>
+                <span><strong>Primary:</strong> Main Logo (1024×768, 254 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">MUST CUT — Armature Studio official &quot;a&quot; trademarked logo used as a developer-only pilot portrait. Strictly exclude from remake.</p>
+                  <div class="pl-pills"><strong>Companion assets (2):</strong> <span>Mask (1024×768) · Scrolling Lines (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-ratchet-00 ratchet (ratchet &amp; clank ps4 crossover) — must cut raceratchet 3rd-party promo / dev crossovers (must cut) sony / insomniac crossover 00  third-party-cut 1024×768 none (standalone bust) must cut — licensed sony / insomniac ratchet crossover portrait (ps4 exclusive tie-in). third-party ip; strictly exclude. pilot select  ">
+            <span class="pl-dot" style="background:#EF4444;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Ratchet (Ratchet &amp; Clank PS4 Crossover) — MUST CUT</span>
+                <span class="pl-chip pl-chip-red">3rd-Party IP · MUST CUT</span>
+                <span class="pl-chip">1 ref file</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> 3rd-Party Promo / Dev Crossovers (MUST CUT)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 385 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">MUST CUT — Licensed Sony / Insomniac Ratchet crossover portrait (PS4 exclusive tie-in). Third-party IP; strictly exclude.</p>
+                  <div class="pl-pills"><strong>Companion assets (0):</strong> <span>None (standalone bust)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-ratchet-01 clank (ratchet &amp; clank ps4 crossover) — must cut raceratchet 3rd-party promo / dev crossovers (must cut) sony / insomniac crossover 01  third-party-cut 1024×768 none (standalone bust) must cut — licensed sony / insomniac clank crossover portrait (ps4 exclusive tie-in). third-party ip; strictly exclude. pilot select  ">
+            <span class="pl-dot" style="background:#EF4444;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Clank (Ratchet &amp; Clank PS4 Crossover) — MUST CUT</span>
+                <span class="pl-chip pl-chip-red">3rd-Party IP · MUST CUT</span>
+                <span class="pl-chip">1 ref file</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> 3rd-Party Promo / Dev Crossovers (MUST CUT)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 278 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">MUST CUT — Licensed Sony / Insomniac Clank crossover portrait (PS4 exclusive tie-in). Third-party IP; strictly exclude.</p>
+                  <div class="pl-pills"><strong>Companion assets (0):</strong> <span>None (standalone bust)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Playable Pilots"
+              data-kind="character"
+              data-search="orig-sjet-f-00 rachel s&#39;jet (homeworld: deserts of kharak crossover) — must cut racesjet 3rd-party promo / dev crossovers (must cut) homeworld steam crossover  third-party-cut 1024×768 none (standalone bust) must cut — licensed homeworld: deserts of kharak crossover portrait (rachel s&#39;jet with &quot;sjet&quot; jacket patch, steam promo). third-party gearbox/bbi ip; strictly exclude. pilot select  ">
+            <span class="pl-dot" style="background:#EF4444;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Rachel S&#39;jet (Homeworld: Deserts of Kharak Crossover) — MUST CUT</span>
+                <span class="pl-chip pl-chip-red">3rd-Party IP · MUST CUT</span>
+                <span class="pl-chip">1 ref file</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> 3rd-Party Promo / Dev Crossovers (MUST CUT)</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768, 358 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">MUST CUT — Licensed Homeworld: Deserts of Kharak crossover portrait (Rachel S&#39;jet with &quot;SJET&quot; jacket patch, Steam promo). Third-party Gearbox/BBI IP; strictly exclude.</p>
+                  <div class="pl-pills"><strong>Companion assets (0):</strong> <span>None (standalone bust)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-8">
+        <h2 class="section-heading">
+          <span class="section-heading-title">NPC / Helpers &amp; Escape Specialists</span>
+          <span class="section-count">3 entries · 7 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="NPC / Helpers"
+              data-kind="npc"
+              data-search="orig-tutorial-mags mags (tutorial guide &amp; upgrade quartermaster npc) tutorial npc / helpers &amp; escape specialists npc — 4 variants (bust / button / head / pip)  original-ip-redesign 1024×768 upgrade diamond button (392×392) (392×392) · hud headshot (256×256) (256×256) · framed pip card (1024×768) (1024×768) single most-reused npc across 4 in-game slots: tutorial hud story band (78×86 hex), tutorial lobby guide card, upgrade menu system diamond (-1), and upgrade menu automated builder panel! note: name &quot;mags mu&#39;zeta&quot; is flagged for ip-safe rename in name ledger (core-mags). tutorial hud hex tutorial lobby upgrade diamond upgrade mags panel  ">
+            <span class="pl-dot" style="background:#FFC845;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Mags (Tutorial Guide &amp; Upgrade Quartermaster NPC)</span>
+                <span class="pl-chip pl-chip-teal">NPC / Helper</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> NPC / Helpers &amp; Escape Specialists</span>
+                <span><strong>Primary:</strong> Full Bust (1024×768) (1024×768, 422 KB)</span>
+                <span><strong>Slots:</strong> Tutorial HUD Hex, Tutorial Lobby, Upgrade Diamond, Upgrade Mags Panel</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Single most-reused NPC across 4 in-game slots: Tutorial HUD Story Band (78×86 hex), Tutorial Lobby Guide Card, Upgrade Menu System Diamond (-1), and Upgrade Menu Automated Builder panel! Note: Name &quot;Mags Mu&#39;zeta&quot; is flagged for IP-safe rename in Name Ledger (core-mags).</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Upgrade Diamond Button (392×392) (392×392) · HUD Headshot (256×256) (256×256) · Framed PiP Card (1024×768) (1024×768)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="NPC / Helpers"
+              data-kind="npc"
+              data-search="orig-specialist-atomgrinder escape run specialist — atom grinder (+ reward icon) specialists npc / helpers &amp; escape specialists specialist badge  original-ip-redesign 140×140 help reward icon (102×102) (102×102) circular silhouette emblem with orbital rings for the atom grinder crew specialist (referenced in escape-results.ts:207). data junkie and gear head specialist icons were absent from the extracted files and will need custom icons if kept. escape specialists  ">
+            <span class="pl-dot" style="background:#F97316;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Escape Run Specialist — Atom Grinder (+ Reward Icon)</span>
+                <span class="pl-chip pl-chip-teal">NPC / Helper</span>
+                <span class="pl-chip">2 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> NPC / Helpers &amp; Escape Specialists</span>
+                <span><strong>Primary:</strong> Specialist Badge (140×140) (140×140, 13.9 KB)</span>
+                <span><strong>Slots:</strong> Escape Specialists</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Circular silhouette emblem with orbital rings for the Atom Grinder crew specialist (referenced in escape-results.ts:207). Data Junkie and Gear Head specialist icons were absent from the extracted files and will need custom icons if kept.</p>
+                  <div class="pl-pills"><strong>Companion assets (1):</strong> <span>Help Reward Icon (102×102) (102×102)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="NPC / Helpers"
+              data-kind="npc"
+              data-search="orig-specialist-none escape run specialist — empty / none slot specialists npc / helpers &amp; escape specialists empty specialist slot  utility-frame 140×140 none (standalone bust) unassigned capital-ship specialist slot indicator (escape-results.ts:206). escape specialists  ">
+            <span class="pl-dot" style="background:#94A3B8;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Escape Run Specialist — Empty / None Slot</span>
+                <span class="pl-chip pl-chip-teal">NPC / Helper</span>
+                <span class="pl-chip">1 ref file</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> NPC / Helpers &amp; Escape Specialists</span>
+                <span><strong>Primary:</strong> Empty Badge (140×140) (140×140, 13.5 KB)</span>
+                <span><strong>Slots:</strong> Escape Specialists</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Unassigned capital-ship specialist slot indicator (escape-results.ts:206).</p>
+                  <div class="pl-pills"><strong>Companion assets (0):</strong> <span>None (standalone bust)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-9">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Lobby &amp; Profile Portrait Frames</span>
+          <span class="section-count">3 entries · 14 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Frames &amp; Holo Overlays"
+              data-kind="frame"
+              data-search="orig-frame-lobby-team-fills lobby portrait team backings (blue / red / yellow / tutorial) frames lobby &amp; profile portrait frames 4 team fill plates (648×716)  utility-frame 648×716 team red fill (648×716) · team yellow (crew) fill (648×716) · tutorial fill (648×716) full-height 648×716 team-tinted backdrop plates behind pilot &amp; helper portraits in match lobby and tutorial lobby. lobby card tutorial lobby frames &amp; holo  ">
+            <span class="pl-dot" style="background:#3B82F6;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Lobby Portrait Team Backings (Blue / Red / Yellow / Tutorial)</span>
+                <span class="pl-chip pl-chip-ok">Frames / Holo Pack</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Lobby &amp; Profile Portrait Frames</span>
+                <span><strong>Primary:</strong> Team Blue Fill (648×716, 126 KB)</span>
+                <span><strong>Slots:</strong> Lobby Card, Tutorial Lobby, Frames &amp; Holo</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Full-height 648×716 team-tinted backdrop plates behind pilot &amp; helper portraits in Match Lobby and Tutorial Lobby.</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Team Red Fill (648×716) · Team Yellow (Crew) Fill (648×716) · Tutorial Fill (648×716)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Frames &amp; Holo Overlays"
+              data-kind="frame"
+              data-search="orig-frame-lobby-edges-bases lobby portrait edges &amp; nameplate bases frames lobby &amp; profile portrait frames 2 frame edges + 2 base plates  utility-frame 648×716 gradient edge (648×716) (648×716) · base plate (648×144) (648×144) · base plate large (648×200) (648×200) additive border frames and bottom info nameplates anchoring the lobby pilot portrait. lobby card frames &amp; holo  ">
+            <span class="pl-dot" style="background:#60A5FA;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Lobby Portrait Edges &amp; Nameplate Bases</span>
+                <span class="pl-chip pl-chip-ok">Frames / Holo Pack</span>
+                <span class="pl-chip">4 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Lobby &amp; Profile Portrait Frames</span>
+                <span><strong>Primary:</strong> Solid Edge (648×716) (648×716, 3.2 KB)</span>
+                <span><strong>Slots:</strong> Lobby Card, Frames &amp; Holo</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Additive border frames and bottom info nameplates anchoring the lobby pilot portrait.</p>
+                  <div class="pl-pills"><strong>Companion assets (3):</strong> <span>Gradient Edge (648×716) (648×716) · Base Plate (648×144) (648×144) · Base Plate Large (648×200) (648×200)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Frames &amp; Holo Overlays"
+              data-kind="frame"
+              data-search="orig-frame-pilot-select-ui profile / pilot select frames, race hex strip &amp; reward icon frames lobby &amp; profile portrait frames 6 pilot-select ui textures  utility-frame 280×140 6-hex family badge strip (844×140) (844×140) · new portrait breadcrumb (48×48) (48×48) · portrait reward icon (102×102) (102×102) · pilot tab panel (700×860) (700×860) · pilot no-tab panel (700×860) (700×860) profile/pilot-select grid chrome: standard vs elite gold double-border frames, family hex swatches, unread breadcrumb pip, reward icon, and panel backings. pilot select frames &amp; holo  ">
+            <span class="pl-dot" style="background:#F59E0B;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Profile / Pilot Select Frames, Race Hex Strip &amp; Reward Icon</span>
+                <span class="pl-chip pl-chip-ok">Frames / Holo Pack</span>
+                <span class="pl-chip">6 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Lobby &amp; Profile Portrait Frames</span>
+                <span><strong>Primary:</strong> Standard / Elite Gold Frames (280×140) (280×140, 11.4 KB)</span>
+                <span><strong>Slots:</strong> Pilot Select, Frames &amp; Holo</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Profile/Pilot-select grid chrome: standard vs elite gold double-border frames, family hex swatches, unread breadcrumb pip, reward icon, and panel backings.</p>
+                  <div class="pl-pills"><strong>Companion assets (5):</strong> <span>6-Hex Family Badge Strip (844×140) (844×140) · New Portrait Breadcrumb (48×48) (48×48) · Portrait Reward Icon (102×102) (102×102) · Pilot Tab Panel (700×860) (700×860) · Pilot No-Tab Panel (700×860) (700×860)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-10">
+        <h2 class="section-heading">
+          <span class="section-heading-title">After-Action &amp; Killer Banner Portrait Backings</span>
+          <span class="section-count">2 entries · 16 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Frames &amp; Holo Overlays"
+              data-kind="frame"
+              data-search="orig-frame-ace-columns after-action ace pilot columns, name bars &amp; backdrop frames after-action &amp; killer banner portrait backings 8 ace-pilot frame textures  utility-frame 400×816 ace column red (400×816) (400×816) · ace column yellow (400×816) (400×816) · ace bar bg (400×100) (400×100) · ace bar blue (400×100) (400×100) · ace bar red (400×100) (400×100) · ace bar yellow (400×100) (400×100) · full portrait aa backdrop (600×772) (600×772) team-coloured portrait columns, title bars, and full-portrait backing plate from the original 4-column ace pilots debrief screen. ace pilots (4) frames &amp; holo  ">
+            <span class="pl-dot" style="background:#A78BFA;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">After-Action Ace Pilot Columns, Name Bars &amp; Backdrop</span>
+                <span class="pl-chip pl-chip-ok">Frames / Holo Pack</span>
+                <span class="pl-chip">8 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> After-Action &amp; Killer Banner Portrait Backings</span>
+                <span><strong>Primary:</strong> Ace Column Blue (400×816) (400×816, 17.8 KB)</span>
+                <span><strong>Slots:</strong> Ace Pilots (4), Frames &amp; Holo</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Team-coloured portrait columns, title bars, and full-portrait backing plate from the original 4-column Ace Pilots debrief screen.</p>
+                  <div class="pl-pills"><strong>Companion assets (7):</strong> <span>Ace Column Red (400×816) (400×816) · Ace Column Yellow (400×816) (400×816) · Ace Bar BG (400×100) (400×100) · Ace Bar Blue (400×100) (400×100) · Ace Bar Red (400×100) (400×100) · Ace Bar Yellow (400×100) (400×100) · Full Portrait AA Backdrop (600×772) (600×772)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Frames &amp; Holo Overlays"
+              data-kind="frame"
+              data-search="orig-frame-killbanner-left killer banner portrait-side team backings &amp; glows frames after-action &amp; killer banner portrait backings 8 kill-banner portrait backings  utility-frame 1340×324 red left glow (1340×324) (1340×324) · blue left backing (1340×324) (1340×324) · blue left glow (1340×324) (1340×324) · yellow left backing (1340×324) (1340×324) · yellow left glow (1340×324) (1340×324) · full banner bg (2040×360) (2040×360) · full banner glow (2040×360) (2040×360) left-side portrait ribbon backings and additive glows behind the killer&#39;s portrait in blue (team 0), red (team 1), and yellow (crew / team 2). killer banner frames &amp; holo  ">
+            <span class="pl-dot" style="background:#EF4444;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Killer Banner Portrait-Side Team Backings &amp; Glows</span>
+                <span class="pl-chip pl-chip-ok">Frames / Holo Pack</span>
+                <span class="pl-chip">8 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> After-Action &amp; Killer Banner Portrait Backings</span>
+                <span><strong>Primary:</strong> Red Left Backing (1340×324) (1340×324, 81.3 KB)</span>
+                <span><strong>Slots:</strong> Killer Banner, Frames &amp; Holo</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Left-side portrait ribbon backings and additive glows behind the killer&#39;s portrait in Blue (Team 0), Red (Team 1), and Yellow (Crew / Team 2).</p>
+                  <div class="pl-pills"><strong>Companion assets (7):</strong> <span>Red Left Glow (1340×324) (1340×324) · Blue Left Backing (1340×324) (1340×324) · Blue Left Glow (1340×324) (1340×324) · Yellow Left Backing (1340×324) (1340×324) · Yellow Left Glow (1340×324) (1340×324) · Full Banner BG (2040×360) (2040×360) · Full Banner Glow (2040×360) (2040×360)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section pl-sec" id="group-11">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Shared Holo / Elite FX &amp; Placeholder Utility</span>
+          <span class="section-count">2 entries · 10 ref files</span>
+        </h2>
+        <ul class="pl-list">
+          <li class="pl-row"
+              data-tabs="Frames &amp; Holo Overlays"
+              data-kind="frame"
+              data-search="orig-frame-holo-vfx shared holo / elite portrait vfx textures (scanlines, particles &amp; smoke) holo-fx shared holo / elite fx &amp; placeholder utility 5 shared shader fx textures  utility-frame 1024×768 holo smoke backing (256×256) (256×256) · holo particle 1d (2048×2048) (2048×2048) · holo particle 2d (1024×512) (1024×512) · holo particle 3d (1024×512) (1024×512) shared animated needleeffect textures used across all elite/holo pilot portrait cards (docs/research/ui-reference.md:61). frames &amp; holo pilot select killer banner ace pilots (4)  ">
+            <span class="pl-dot" style="background:#2DD4BF;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Shared Holo / Elite Portrait VFX Textures (Scanlines, Particles &amp; Smoke)</span>
+                <span class="pl-chip pl-chip-ok">Frames / Holo Pack</span>
+                <span class="pl-chip">5 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Shared Holo / Elite FX &amp; Placeholder Utility</span>
+                <span><strong>Primary:</strong> Holo Scanlines (1024×768) (1024×768, 98.2 KB)</span>
+                <span><strong>Slots:</strong> Frames &amp; Holo, Pilot Select, Killer Banner, Ace Pilots (4)</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Shared animated NeedleEffect textures used across all Elite/Holo pilot portrait cards (docs/research/UI-REFERENCE.md:61).</p>
+                  <div class="pl-pills"><strong>Companion assets (4):</strong> <span>Holo Smoke Backing (256×256) (256×256) · Holo Particle 1D (2048×2048) (2048×2048) · Holo Particle 2D (1024×512) (1024×512) · Holo Particle 3D (1024×512) (1024×512)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+          <li class="pl-row"
+              data-tabs="Frames &amp; Holo Overlays|NPC / Helpers"
+              data-kind="frame"
+              data-search="orig-frame-tutorial-and-placeholders story box, tutorial image frames &amp; empty portrait placeholders holo-fx shared holo / elite fx &amp; placeholder utility 5 utility &amp; story-box textures  utility-frame 1024×768 empty transparent slot (1024×768) (1024×768) · story text box (800×72) (800×72) · tutorial frame (296×208) (296×208) · tutorial frame small (102×102) (102×102) baseline placeholder backing (used behind ace pilot portraits), blank 1024×768 empty portrait slot (used in lobby &amp; scoreboard before pilot binds), and tutorial story/image frames. escape story box tutorial hud hex ace pilots (4) scoreboard frames &amp; holo  ">
+            <span class="pl-dot" style="background:#94A3B8;" aria-hidden="true"></span>
+            <div class="pl-row-body">
+              <div class="pl-row-top">
+                <span class="pl-name">Story Box, Tutorial Image Frames &amp; Empty Portrait Placeholders</span>
+                <span class="pl-chip pl-chip-ok">Frames / Holo Pack</span>
+                <span class="pl-chip">5 ref files</span>
+              </div>
+              <div class="pl-meta">
+                <span><strong>Group:</strong> Shared Holo / Elite FX &amp; Placeholder Utility</span>
+                <span><strong>Primary:</strong> Portrait BG Placeholder (1024×768) (1024×768, 781 KB)</span>
+                <span><strong>Slots:</strong> Escape Story Box, Tutorial HUD Hex, Ace Pilots (4), Scoreboard, Frames &amp; Holo</span>
+              </div>
+              
+              <details class="pl-details">
+                <summary>Companion variants &amp; art-direction notes</summary>
+                <div class="pl-detail-box">
+                  <p class="pl-notes">Baseline placeholder backing (used behind Ace Pilot portraits), blank 1024×768 empty portrait slot (used in Lobby &amp; Scoreboard before pilot binds), and tutorial story/image frames.</p>
+                  <div class="pl-pills"><strong>Companion assets (4):</strong> <span>Empty Transparent Slot (1024×768) (1024×768) · Story Text Box (800×72) (800×72) · Tutorial Frame (296×208) (296×208) · Tutorial Frame Small (102×102) (102×102)</span></div>
+                </div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <p class="pl-foot">This public read-only book is strictly text and JSON metadata only — zero original reference images and zero local disk paths. Full inline visual reference previews, lightbox zoom, and live Keep / Redesign / Cut art-direction controls live exclusively in private Local Pick Studio.</p>
+  </div>
+
+  <script>
+  (() => {
+    const rows = [...document.querySelectorAll('.pl-row')];
+    const secs = [...document.querySelectorAll('.pl-sec')];
+    const btns = [...document.querySelectorAll('.area-btn[data-tab]')];
+    const input = document.getElementById('pl-search');
+    const clear = document.getElementById('pl-clear');
+    const status = document.getElementById('pl-filter-status');
+    let tab = 'All';
+
+    function apply() {
+      const q = input.value.trim().toLowerCase();
+      const words = q ? q.split(/\s+/) : [];
+      clear.hidden = !q && tab === 'All';
+      let shown = 0;
+      for (const r of rows) {
+        const tabs = (r.dataset.tabs || '').split('|');
+        const okT = tab === 'All'
+          || (tab === 'Playable Pilots' ? r.dataset.kind === 'character' : tabs.includes(tab));
+        const hay = r.dataset.search || '';
+        const okQ = words.every((w) => hay.includes(w));
+        const show = okT && okQ;
+        r.hidden = !show;
+        if (show) shown++;
+      }
+      for (const s of secs) {
+        const anyVis = [...s.querySelectorAll('.pl-row')].some((r) => !r.hidden);
+        s.hidden = !anyVis;
+      }
+      if (tab === 'All' && !q) {
+        status.hidden = true;
+      } else {
+        status.hidden = false;
+        status.textContent = 'Showing ' + shown + ' of ' + rows.length + ' portrait slots & reference entries.';
+      }
+    }
+
+    for (const b of btns) {
+      b.addEventListener('click', () => {
+        tab = b.dataset.tab;
+        for (const x of btns) x.classList.toggle('is-active', x === b);
+        apply();
+      });
+    }
+    input.addEventListener('input', apply);
+    clear.addEventListener('click', () => {
+      tab = 'All';
+      input.value = '';
+      for (const x of btns) x.classList.toggle('is-active', x.dataset.tab === 'All');
+      apply();
+    });
+  })();
+  </script>
+</body>
+</html>
