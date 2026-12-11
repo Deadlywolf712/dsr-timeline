@@ -381,6 +381,7 @@ function main() {
       <a class="tracker-link" href="../effects/">Effects</a>
       <a class="tracker-link" href="../ui/">UI &amp; HUD</a>
       <a class="tracker-link is-current" href="./" aria-current="page">Names</a>
+      <a class="tracker-link" href="../models/">3D Models</a>
     </nav>
 
     <header class="site-header">

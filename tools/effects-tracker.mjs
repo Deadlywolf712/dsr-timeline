@@ -3432,6 +3432,7 @@ ${rowsHtml}
       <a class="tracker-link is-current" href="./" aria-current="page">Effects</a>
       <a class="tracker-link" href="../ui/">UI &amp; HUD</a>
       <a class="tracker-link" href="../names/">Names</a>
+      <a class="tracker-link" href="../models/">3D Models</a>
     </nav>
     <header class="site-header">
       <h1>Dead Star Remake &mdash; Visual Effects</h1>

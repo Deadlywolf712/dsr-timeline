@@ -474,6 +474,7 @@ const html = `<!doctype html>
       <a class="tracker-link" href="../effects/">Effects</a>
       <a class="tracker-link" href="../ui/">UI &amp; HUD</a>
       <a class="tracker-link" href="../names/">Names</a>
+      <a class="tracker-link" href="../models/">3D Models</a>
     </nav>
     <header class="site-header">
       <h1>Sound: where every sound is</h1>
