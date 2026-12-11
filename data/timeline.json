@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-11T11:57:27Z",
+  "updated": "2026-12-11T17:18:35Z",
   "now": {
     "at": "2026-12-11T11:57:27Z",
     "text": "All 6 asset ledgers 100% done & live (Sound 218/218, Unified Effects 9/9 untouched filmed, UI, Names, 3D Models, Portraits). Batch 12 exact-HEAD verifying on 9900X -> Codex R8 -> live deploy; 6 Xeon-green batches (13-18A) stacked behind."
@@ -339,6 +339,15 @@
       "title": "The engine pull-back fix is in main (Landing 37)",
       "detail": "Boost release, hard turns, and network corrections no longer snap picked engine flames back into the nozzle; all 18 picked-engine layers run on WebGPU; trails hold a steady 60/s cadence at high refresh rates.",
       "proof": "Whole suite green (2,556 files + 4 GPU scenes + 3/3 real WebGPU card parity + 6/6 cross-engine); reviewed by Mythos 5.2 max and Codex gpt-6.2-astra max."
+    },
+    {
+      "at": "2026-12-11T17:18:00Z",
+      "from": "316214b7e",
+      "to": "c288a361a",
+      "commits": 112,
+      "title": "Rules batch 12 is in main and live (Landing 38)",
+      "detail": "Final fight-rules batch landed and deployed live (release 20261211-170206-c288a361): research-station double-fall EMP, far launch-list probe labels, LEVELED UP focus and tip triggers, respawn timer and scoreboard level display, one-lost-packet recovery, verified ACK/unacked RTT enforcement, deterministic NetworkCore handover, and zero-alloc hot paths.",
+      "proof": "9900X exact-HEAD d2eb PASS (324/324, simhash 613112691C5DE8C4, stepJob 0 B, ChaCha20 0.0 B/call), Xeon 77ce PASS (16/16), Codex gpt-6.2-astra max R15 PASS, live deploy smoke.mjs 82/82 PASS."
     }
   ],
   "items": [
@@ -880,17 +889,6 @@
       "detail": ""
     },
     {
-      "id": "rules-barrier-double-fall-emp",
-      "lane": "on-its-way",
-      "area": "rules",
-      "since": "2026-12-04",
-      "size": "small",
-      "title": "Research Station knocked down twice within 2 seconds fires both blasts",
-      "state": "In rules batch 11, landing tonight: a Research Station whose barrier falls twice within 2 seconds fires both EMP blasts, as in the original. The warning ring for the second fall follows in rules batch 12.",
-      "why": "A player near a station can be hit by the second blast, and it should come with its warning.",
-      "detail": ""
-    },
-    {
       "id": "rules-career-credit-and-order",
       "lane": "to-do",
       "area": "rules",
@@ -932,17 +930,6 @@
       "state": "Traced (helper AI file unread); needs a trace and tests.",
       "why": "Checks whether the helper raider should follow and heal the nearest player instead of idling, adopt the nearest player as leader every 0.5 s, and stop logging 3-damage hits from heal beams.",
       "detail": "",
-      "size": "medium"
-    },
-    {
-      "id": "ui-leveled-up-focus-and-tips",
-      "lane": "to-do",
-      "area": "interface",
-      "since": "2026-12-05",
-      "title": "Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]",
-      "state": "Traced, not started.",
-      "why": "Currently leaves the LEVELED UP bar visible while its ping is paused under the comm wheel, idle warning, pop-up, structure menu, options, or end banner.",
-      "detail": "Also checks the capital-ship destroyed-within-5-s tip [HUD-23] and late-joiner/start Upgrade Outposts tip rules [HUD-05, HUD-06].",
       "size": "medium"
     },
     {
@@ -1466,26 +1453,6 @@
       "title": "Long player names truncate the clan tag first",
       "state": "Noted page-side follow-up, not started.",
       "why": "Should preserve the player's tag when shortening a long display name.",
-      "detail": ""
-    },
-    {
-      "id": "ui-respawn-timer-and-scoreboard-level",
-      "lane": "follow-up",
-      "area": "interface",
-      "since": "2026-12-04",
-      "title": "Check respawn-menu timer format and scoreboard level display [HUD-02, HUD-03]",
-      "state": "Traced open reads from the HUD audit.",
-      "why": "Checks whether the respawn menu shows elapsed time or countdown and whether the scoreboard level can diverge from pilot level after catch-up or caps.",
-      "detail": ""
-    },
-    {
-      "id": "ui-far-probe-labels",
-      "lane": "follow-up",
-      "area": "interface",
-      "since": "2026-12-05",
-      "title": "Far launch-list probe naming and departed-owner label [HUD-04, HUD-21]",
-      "state": "Traced follow-ups from the far-launch reviews.",
-      "why": "Checks how unchosen far probes display owner names and UNDER ATTACK, and keeps a departed owner's pilot number on surviving probes.",
       "detail": ""
     },
     {
@@ -2082,16 +2049,6 @@
       "detail": ""
     },
     {
-      "id": "net-recovery-after-one-lost-packet",
-      "lane": "to-do",
-      "area": "netcode",
-      "size": "medium",
-      "title": "After one lost packet the page waits about a round trip for a usable update",
-      "state": "Found by the prediction follow-up measurement (7 December), not started: after a single lost packet the following updates all arrive, yet the page cannot build a complete state from them for about one round trip, because they are coded against an update the page never got; the server only learns of the loss later. These are the longest gaps in the measurements (16 to 25 updates), longer than a real burst of loss. The fix is on the sending side: what the server codes the next updates against after a loss. Also measured: an update that fits one packet would save 28 to 58 % of the updates lost in bursts and 59 to 97 % of those lost to single drops, which is what the network packing design is for.",
-      "why": "It is the largest source of long guessing on a lossy line, and it is a fixable behaviour, not bad luck.",
-      "detail": ""
-    },
-    {
       "id": "sound-page-trader",
       "lane": "waiting-on-owner",
       "area": "sound",
@@ -2139,16 +2096,6 @@
       "title": "Make landings' tests faster",
       "state": "Started (05:15 UTC, 9 December). Test-server time is what limits how fast work reaches main: three kinds of test must run alone, one at a time, and one of those stages has grown to about 290 files and three hours per landing. An audit from past runs is sorting which of them truly need to run alone; the rest move to the parallel stage. Also being set up: browser checks with software graphics on the second server, and landings now split their tests across both servers.",
       "why": "You asked whether the test servers are really the bottleneck. They are, and the cause is how the tests are cut, not the hardware.",
-      "detail": ""
-    },
-    {
-      "id": "rules-batch-12",
-      "lane": "building",
-      "area": "rules",
-      "size": "medium",
-      "title": "Rules batch 12 (the last fight batch)",
-      "state": "Designed (05:24 UTC, 9 December): 8 differences that change fights (5 rules, 3 physics), plus the plan for the online and page-only ones. Next: my ruling on the design, then tests and build. It lands after batch 11.",
-      "why": "The last batch that changes how fights play out; after it, rules and physics changes are online and page details only.",
       "detail": ""
     },
     {
@@ -6388,6 +6335,10 @@
     {
       "at": "2026-12-11T11:57:27Z",
       "what": "Now: All 6 asset ledgers 100% done & live (Sound 218/218, Unified Effects 9/9 untouched filmed, UI, Names, 3D Models, Portraits). Batch 12 exact-HEAD verifying on 9900X -> Codex R8 -> live deploy; 6 Xeon-green batches (13-18A) stacked behind."
+    },
+    {
+      "at": "2026-12-11T17:18:35Z",
+      "what": "Landed 316214b7e..c288a361a (112 commits): Rules batch 12 is in main and live (Landing 38) [removed rules-batch-12, rules-barrier-double-fall-emp, ui-far-probe-labels, ui-leveled-up-focus-and-tips, ui-respawn-timer-and-scoreboard-level, net-recovery-after-one-lost-packet]"
     }
   ]
 }
