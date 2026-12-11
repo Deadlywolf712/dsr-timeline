@@ -3426,8 +3426,13 @@ ${rowsHtml}
 </head>
 <body>
   <div class="page">
+    <nav class="tracker-links" aria-label="Where everything is">
+      <a class="tracker-link" href="../">&larr; Timeline</a>
+      <a class="tracker-link" href="../sound/">Sound</a>
+      <a class="tracker-link is-current" href="./" aria-current="page">Effects</a>
+      <a class="tracker-link" href="../ui/">UI &amp; HUD</a>
+    </nav>
     <header class="site-header">
-      <a class="fx-back" href="../">&larr; Back to progress timeline</a>
       <h1>Dead Star Remake &mdash; Visual Effects</h1>
       <p class="updated-line">Computed <strong>${esc(computed.display)}</strong></p>
       <p class="fx-clock-note">All look dates and times on these pages are in UTC (from each take's recorded file timestamp in the catalogue). Tap any ship or effect to see every look ever made for it.</p>

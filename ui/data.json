@@ -1,0 +1,1576 @@
+{
+  "schema": "dsr-ui-public-v1",
+  "computedAt": "2026-12-11T00:08:38.958Z",
+  "computedDisplay": "10 Dec 2026, 7:08 PM (11 Dec 2026 00:08 UTC)",
+  "gameCommit": "316214b7e",
+  "counts": {
+    "screensAndMenus": 24,
+    "hudPieces": 17,
+    "totalItems": 41,
+    "screenshotsTracked": 114,
+    "hardcodedAssets": 200,
+    "hardcodedAssetGroups": 11,
+    "fonts": 9,
+    "designTokens": 32,
+    "originalRefScreens": 22,
+    "originalRefTextures": 887,
+    "approved": 0,
+    "needsPolish": 0,
+    "redesign": 0,
+    "unreviewed": 41,
+    "openTimelineItems": 24
+  },
+  "items": [
+    {
+      "id": "screen-download-prompt",
+      "section": "screens",
+      "category": "Front-End & Pre-Match",
+      "title": "First-Visit Download Prompt",
+      "buildStatus": "Built (Custom Look)",
+      "description": "Asks first-time visitors whether to cache all game files locally in Cache Storage or play without downloading.",
+      "sourceFiles": [
+        "src/client/preload/download-prompt.ts",
+        "src/client/preload/download-choice.ts",
+        "src/client/panel-style.ts"
+      ],
+      "shotCount": 3,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "screen-preload-download",
+      "section": "screens",
+      "category": "Front-End & Pre-Match",
+      "title": "Preload / Downloading Game Files Screen",
+      "buildStatus": "Built (Custom Look)",
+      "description": "Displays cached bytes, file count, transfer speed, ETA, and \"Continue to the menu\" (background download bar).",
+      "sourceFiles": [
+        "src/client/preload/preload-screen.ts",
+        "src/client/preload/preload-worker.ts",
+        "src/client/preload/preload-list.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "screen-title",
+      "section": "screens",
+      "category": "Front-End & Pre-Match",
+      "title": "Title Screen (\"Press [Enter / A] to Play\")",
+      "buildStatus": "Built (Placeholder Look)",
+      "description": "Our Atkinson wordmark over the 3D black-hole menu background with the original 1.0s logo / 2.0s prompt timing.",
+      "sourceFiles": [
+        "src/client/title-screen.ts",
+        "src/client/menu-background.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "screen-main-menu",
+      "section": "screens",
+      "category": "Front-End & Pre-Match",
+      "title": "Main Menu (Play / Training / Hangar / Profile / Quit)",
+      "buildStatus": "Built (Preliminary)",
+      "description": "Original column order minus Credits & Store, paired with the Start menu top-right bar (Social / Chat / Settings / Leaderboards) over the 3D menu background.",
+      "sourceFiles": [
+        "src/client/menu.ts",
+        "src/client/main-menu-model.ts",
+        "src/client/menu-maps.ts",
+        "src/client/menu-background-view.ts"
+      ],
+      "shotCount": 5,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "screen-hangar-paint",
+      "section": "screens",
+      "category": "Front-End & Pre-Match",
+      "title": "Hangar — Ship Select & Paint System",
+      "buildStatus": "Built (Custom Look)",
+      "description": "15-ship grid, 3-slot loadout picker, INSPECT class/abilities view, Auto-Level per-ship selector, and Hangar Paint skin selector.",
+      "sourceFiles": [
+        "src/client/ship-select.ts",
+        "src/client/menu.ts"
+      ],
+      "shotCount": 4,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "screen-escape-contracts",
+      "section": "screens",
+      "category": "Front-End & Pre-Match",
+      "title": "Escape Run — Contracts & Crew Assignment",
+      "buildStatus": "Built (Dev / Test Mode)",
+      "description": "Contract selection screen, contract detail popup, crew role assignment, and specialist picker (?dev=1).",
+      "sourceFiles": [
+        "src/client/escape-lobby-online.ts",
+        "src/client/menu.ts"
+      ],
+      "shotCount": 4,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "screen-lobby",
+      "section": "screens",
+      "category": "Front-End & Pre-Match",
+      "title": "Online Pre-Match Lobby",
+      "buildStatus": "Built (Approved Oct 29 Mock)",
+      "description": "Conquest Fleet lobby with 3-slot loadout, 15-ship grid, Red/Blue team rosters with emblems, Ready button, Switch Team, and live Lobby Chat.",
+      "sourceFiles": [
+        "src/client/lobby-screen.ts",
+        "src/client/lobby-panel.ts",
+        "src/client/ship-select.ts"
+      ],
+      "shotCount": 3,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "net-lobby-ping-and-hitledger",
+          "lane": "follow-up",
+          "title": "Match original ping sampling, draw scoreboard ping column, and remove HitLedger allocation [NET-11, NET-12, HUD-20]"
+        }
+      ]
+    },
+    {
+      "id": "screen-start-menu-social-chat",
+      "section": "screens",
+      "category": "Start Menu (Rounded Tiles)",
+      "title": "Start Menu — Social, Chat & Leaderboards",
+      "buildStatus": "Locked (Rounded Tiles Theme)",
+      "description": "Owner-picked Rounded Tiles theme (?menulook=11, 6/4/3 px corners, white focus ring) across Social (party/friends/requests/muted), Chat channels, and Leaderboards.",
+      "sourceFiles": [
+        "src/client/start-menu.ts",
+        "src/client/start-menu-social.ts",
+        "src/client/start-menu-tabs.ts",
+        "src/client/menu-themes.ts"
+      ],
+      "shotCount": 6,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-name-tag-truncation",
+          "lane": "follow-up",
+          "title": "Long player names truncate the clan tag first"
+        }
+      ]
+    },
+    {
+      "id": "screen-start-menu-settings",
+      "section": "screens",
+      "category": "Start Menu (Rounded Tiles)",
+      "title": "Start Menu — Settings (Controls / Graphics / Audio / HUD / Privacy / Account)",
+      "buildStatus": "Locked (Rounded Tiles Theme)",
+      "description": "Category tile grid and subpages for Controls (key bindings + Structure shortcuts), Graphics, Audio, HUD toggles, Privacy, and Account rename.",
+      "sourceFiles": [
+        "src/client/start-menu-tabs.ts",
+        "src/client/menu-themes.ts",
+        "src/client/ui-tokens.json"
+      ],
+      "shotCount": 5,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "decide-structure-shortcuts-online",
+          "lane": "waiting-on-owner",
+          "title": "Structure shortcuts online: keep free or add menu-like drawback? [OC-20]"
+        }
+      ]
+    },
+    {
+      "id": "screen-start-menu-match",
+      "section": "screens",
+      "category": "Start Menu (Rounded Tiles)",
+      "title": "In-Match Start Menu (Match Tab, Scoreboard, Player Card & Leave Confirm)",
+      "buildStatus": "Locked (Rounded Tiles Theme)",
+      "description": "Esc / Options slide-over during play: NEXT SHIP switcher with per-ship Auto-Level dropdown, integrated Scoreboard & Player Card, Settings, and Leave Match confirmation.",
+      "sourceFiles": [
+        "src/client/start-menu.ts",
+        "src/client/start-menu-game.ts",
+        "src/client/start-menu-score.ts",
+        "src/client/start-menu-player.ts"
+      ],
+      "shotCount": 5,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-leveled-up-focus-and-tips",
+          "lane": "to-do",
+          "title": "Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]"
+        }
+      ]
+    },
+    {
+      "id": "screen-loading",
+      "section": "screens",
+      "category": "Front-End & Pre-Match",
+      "title": "Match Loading Screen",
+      "buildStatus": "Built (Placeholder Look)",
+      "description": "Team banner, Strategic & Decisive Victory Goals, rotating region events/tips, and asset/pipeline loading progress.",
+      "sourceFiles": [
+        "src/client/loading-screen.ts",
+        "src/client/loading-model.ts",
+        "src/client/loading-setup.ts"
+      ],
+      "shotCount": 1,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "load-rehearse-early",
+          "lane": "to-do",
+          "title": "Rehearse HUD during the loading wait"
+        }
+      ]
+    },
+    {
+      "id": "screen-start-launch-banners",
+      "section": "screens",
+      "category": "In-Match Overlays",
+      "title": "Match Start (\"Remain Calm\") & Launch Countdown Banner",
+      "buildStatus": "Built (Original Art Live via /ref-ui/)",
+      "description": "Pre-match \"Remain Calm\" countdown banner and per-player Launch countdown banner with team frame, colour cycle, and bound Confirm key/pad glyph.",
+      "sourceFiles": [
+        "src/client/start-banner.ts",
+        "src/client/launch-banner.ts"
+      ],
+      "shotCount": 4,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "lessons-minor-flow-and-banner-details",
+          "lane": "follow-up",
+          "title": "Minor lesson banner, countdown-line, barrier timing, and recapture lock details [LS-10, LS-11, LS-24, LS-27]"
+        }
+      ]
+    },
+    {
+      "id": "screen-pause-map",
+      "section": "screens",
+      "category": "In-Match Menus",
+      "title": "Pause Menu — MAP Tab",
+      "buildStatus": "Built (Placeholder Look)",
+      "description": "Full-region interactive tactical map, legend toggle (Z / R3), nebula & region event info, and cursor waypoint comms menu.",
+      "sourceFiles": [
+        "src/client/pause-menu.ts",
+        "src/client/map-tab.ts",
+        "src/client/seat-menus.ts"
+      ],
+      "shotCount": 1,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-leveled-up-focus-and-tips",
+          "lane": "to-do",
+          "title": "Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]"
+        }
+      ]
+    },
+    {
+      "id": "screen-upgrade-current",
+      "section": "screens",
+      "category": "In-Match Menus",
+      "title": "Pause Menu — UPGRADE Tab (Current Default OG Placeholder)",
+      "buildStatus": "Built (Placeholder — Pending Switch to #2 Revised)",
+      "description": "Faithful cheap OG upgrade layout currently live by default (Mags + 5 systems, rank rows, stats sidebar, Auto-Level preset editor).",
+      "sourceFiles": [
+        "src/client/upgrade-menu.ts",
+        "src/client/auto-level-view.ts",
+        "src/client/upgrade-sheet.ts",
+        "src/client/upgrade-text.ts"
+      ],
+      "shotCount": 3,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-upgrade-screen-your-pick",
+          "lane": "to-do",
+          "title": "The upgrade screen you picked on 4 November (#2 revised) as the default"
+        },
+        {
+          "id": "decide-ui-rounds-november",
+          "lane": "waiting-on-owner",
+          "title": "Three interface rounds from 4 November: still wanted?"
+        }
+      ]
+    },
+    {
+      "id": "screen-upgrade-nov4-pick",
+      "section": "screens",
+      "category": "In-Match Menus",
+      "title": "Upgrade Screen — Nov 4 Pick (#2 Revised)",
+      "buildStatus": "Picked (Not Yet Default)",
+      "description": "Owner's Nov 4 picked redesign (#2 revised): dark glass framed window, 6 system hex tiles, At-Unlock + In-Match rank cards with green/red stat diffs, ship emblem + stat bars + Mags next-pick rail.",
+      "sourceFiles": [
+        "src/client/upgrade-screen.ts",
+        "src/client/upgrade-variants.ts",
+        "src/client/score-ui.ts"
+      ],
+      "shotCount": 4,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-upgrade-screen-your-pick",
+          "lane": "to-do",
+          "title": "The upgrade screen you picked on 4 November (#2 revised) as the default"
+        },
+        {
+          "id": "decide-ui-rounds-november",
+          "lane": "waiting-on-owner",
+          "title": "Three interface rounds from 4 November: still wanted?"
+        }
+      ]
+    },
+    {
+      "id": "screen-pause-score",
+      "section": "screens",
+      "category": "In-Match Menus",
+      "title": "Pause Menu — SCORE Tab",
+      "buildStatus": "Built (Stacked Plate Look)",
+      "description": "Stacked Red/Blue team scoreboard inside the Pause menu with ship emblems, live original stat head icons, and TEAM TOTAL rows.",
+      "sourceFiles": [
+        "src/client/pause-menu.ts",
+        "src/client/scoreboard.ts",
+        "src/client/stat-heads.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-respawn-timer-and-scoreboard-level",
+          "lane": "follow-up",
+          "title": "Check respawn-menu timer format and scoreboard level display [HUD-02, HUD-03]"
+        },
+        {
+          "id": "net-lobby-ping-and-hitledger",
+          "lane": "follow-up",
+          "title": "Match original ping sampling, draw scoreboard ping column, and remove HitLedger allocation [NET-11, NET-12, HUD-20]"
+        }
+      ]
+    },
+    {
+      "id": "screen-scoreboard",
+      "section": "screens",
+      "category": "In-Match Overlays",
+      "title": "Quick Scoreboard (Hold Z — Face-Off, Versus & Nov 4 OG/Candidates)",
+      "buildStatus": "Built (Face-Off Live + OG/Candidates in Review)",
+      "description": "Held quick scoreboard with V-key SCOREBOARD / VERSUS toggle, live original stat column heads (stat-heads.ts), ship emblems, Nemesis/Dominator marks, plus Nov 4 OG footprint & side-by-side candidates.",
+      "sourceFiles": [
+        "src/client/scoreboard.ts",
+        "src/client/scoreboard-looks.ts",
+        "src/client/score-ui.ts",
+        "src/client/score-ui-og.ts",
+        "src/client/score-ui-cands.ts",
+        "src/client/stat-heads.ts"
+      ],
+      "shotCount": 5,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "decide-ui-rounds-november",
+          "lane": "waiting-on-owner",
+          "title": "Three interface rounds from 4 November: still wanted?"
+        },
+        {
+          "id": "ui-splitscreen-scoreboard-view",
+          "lane": "follow-up",
+          "title": "Split-screen held and results scoreboard shows player 1's view"
+        },
+        {
+          "id": "ui-respawn-timer-and-scoreboard-level",
+          "lane": "follow-up",
+          "title": "Check respawn-menu timer format and scoreboard level display [HUD-02, HUD-03]"
+        },
+        {
+          "id": "net-lobby-ping-and-hitledger",
+          "lane": "follow-up",
+          "title": "Match original ping sampling, draw scoreboard ping column, and remove HitLedger allocation [NET-11, NET-12, HUD-20]"
+        },
+        {
+          "id": "triage-f10",
+          "lane": "to-do",
+          "title": "Kill and assist credit details, scoreboard ties, Escape Run newcomers"
+        }
+      ]
+    },
+    {
+      "id": "screen-structure-menu",
+      "section": "screens",
+      "category": "In-Match Menus",
+      "title": "Structure Menu (Transfer Ore / Upgrade / Change Ship)",
+      "buildStatus": "Built (Placeholder Look)",
+      "description": "Opens at owned structures on Interact (F / A): shows ore hold, structure level & upgrade progress bar, Transfer Ore hold, and 2s Change Ship deconstruct.",
+      "sourceFiles": [
+        "src/client/structure-menu.ts"
+      ],
+      "shotCount": 1,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "decide-structure-shortcuts-online",
+          "lane": "waiting-on-owner",
+          "title": "Structure shortcuts online: keep free or add menu-like drawback? [OC-20]"
+        }
+      ]
+    },
+    {
+      "id": "screen-comms-wheel",
+      "section": "screens",
+      "category": "In-Match Overlays",
+      "title": "Tactical Comms Radial Wheel",
+      "buildStatus": "Built (Placeholder Look, GPU Stage)",
+      "description": "8-way radial comms wheel (hold C / D-pad Up) with custom icons from comm-icons.ts; places 15s team waypoints on scanner & world.",
+      "sourceFiles": [
+        "src/client/comm-view.ts",
+        "src/client/comm-icons.ts",
+        "src/client/hud-gpu/panel-wheel.ts"
+      ],
+      "shotCount": 1,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "screen-respawn",
+      "section": "screens",
+      "category": "In-Match Menus",
+      "title": "Respawn & Launch Point Screen",
+      "buildStatus": "Built (Faithful Placeholder)",
+      "description": "Region map with launch point ring & UNDER ATTACK blink, Previous/Next launch point selector, 3 loadout cards with Auto-Level dropdown, and wave countdown banner.",
+      "sourceFiles": [
+        "src/client/respawn-screen.ts",
+        "src/client/respawn-controls.ts"
+      ],
+      "shotCount": 3,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-respawn-timer-and-scoreboard-level",
+          "lane": "follow-up",
+          "title": "Check respawn-menu timer format and scoreboard level display [HUD-02, HUD-03]"
+        },
+        {
+          "id": "ui-far-probe-labels",
+          "lane": "follow-up",
+          "title": "Far launch-list probe naming and departed-owner label [HUD-04, HUD-21]"
+        },
+        {
+          "id": "net-launch-list-packet-loss",
+          "lane": "follow-up",
+          "title": "Respawn list can stay up to 1 s stale if a launch-list message drops [NET-06]"
+        }
+      ]
+    },
+    {
+      "id": "screen-match-end-banner",
+      "section": "screens",
+      "category": "Post-Match",
+      "title": "Match End Banner (Decisive / Strategic Victory & Defeat)",
+      "buildStatus": "Built (Original Art Live via /ref-ui/)",
+      "description": "Full-width animated end-of-match band with Victory/Defeat, Decisive/Strategic reason, team scores, and match clock before transitioning to After-Action Results.",
+      "sourceFiles": [
+        "src/client/match-end-banner.ts"
+      ],
+      "shotCount": 3,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "sound-hud-chime-timing-edges",
+          "lane": "follow-up",
+          "title": "Minor HUD chime timing edges: death update, post-launch 0.1 s, end banner [SND-09 to SND-12]"
+        }
+      ]
+    },
+    {
+      "id": "screen-results-after-action",
+      "section": "screens",
+      "category": "Post-Match",
+      "title": "After-Action Results (Debrief Look A + Escape Run Results)",
+      "buildStatus": "Locked (Look A · Debrief)",
+      "description": "Single-screen debrief combining Fame category bars (with counting audio), Tactical Action hex tiles, Ace Pilot medals, and full 24-pilot scoreboard.",
+      "sourceFiles": [
+        "src/client/results.ts",
+        "src/client/conquest-hud.ts",
+        "src/client/escape-hud.ts",
+        "src/client/score-icons.ts"
+      ],
+      "shotCount": 4,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-splitscreen-scoreboard-view",
+          "lane": "follow-up",
+          "title": "Split-screen held and results scoreboard shows player 1's view"
+        },
+        {
+          "id": "sound-results-menu-other",
+          "lane": "follow-up",
+          "title": "Results screens: the other menu sounds"
+        }
+      ]
+    },
+    {
+      "id": "screen-drop-panel",
+      "section": "screens",
+      "category": "System Overlays",
+      "title": "Disconnect / Drop & Auto-Rejoin Panel",
+      "buildStatus": "Built (Custom Look)",
+      "description": "Controller- and keyboard-navigable modal shown on disconnect or match failure with automatic 3s rejoin countdown and \"Back to menu\" escape hatch.",
+      "sourceFiles": [
+        "src/client/drop-panel.ts",
+        "src/client/plain-panel.ts",
+        "src/client/panel-style.ts"
+      ],
+      "shotCount": 1,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "screen-idle-warning",
+      "section": "screens",
+      "category": "System Overlays",
+      "title": "Idle Warning & Disconnect Pop-Up",
+      "buildStatus": "Built (Original Plate via /ref-ui/)",
+      "description": "Displays countdown before idle kick (opt-in server flag) using generic_pop_up.png backing when /ref-ui/ is served.",
+      "sourceFiles": [
+        "src/client/idle-warning.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "hud-conquest-overview",
+      "section": "hud",
+      "category": "HUD Modes & Composite",
+      "title": "Full Conquest In-Game HUD Composite",
+      "buildStatus": "Built (Dead Star View Default)",
+      "description": "Complete in-match Conquest HUD: top-center Score Header, bottom-center System Tray, bottom-left Vector Radar + Structure/Commandeer boxes, bottom-right Kill Feed, world Ship Tags.",
+      "sourceFiles": [
+        "src/client/hud-view-deadstar.ts",
+        "src/client/hud-view.ts",
+        "src/client/hud-views.ts",
+        "src/client/hud-model.ts",
+        "src/client/hud-frame.ts"
+      ],
+      "shotCount": 4,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-leveled-up-focus-and-tips",
+          "lane": "to-do",
+          "title": "Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]"
+        },
+        {
+          "id": "perf-hud-text-tables-unbounded",
+          "lane": "follow-up",
+          "title": "A few HUD text tables grow without limit over a long session"
+        }
+      ]
+    },
+    {
+      "id": "hud-system-tray",
+      "section": "hud",
+      "category": "Core Cockpit Pieces",
+      "title": "System Tray (Hexagons 15.1 + Bars 20.3 / Capsule r1 + Active Glow + Key Hint Symbols)",
+      "buildStatus": "Locked (15.1 + 20.3 + r1 Capsule)",
+      "description": "5 regular 62px hexagons with corner-wrapping rank ticks, plain black locked slots, medium active skill glow, Capsule r1 Shield/Armor/XP/Ore bars with steel-to-white overshield, and crisp vector mouse/key/pad hint symbols.",
+      "sourceFiles": [
+        "src/client/hud-view-deadstar.ts",
+        "src/client/hud-icons.ts",
+        "src/client/tray-hints.ts",
+        "src/client/bar-looks.ts"
+      ],
+      "shotCount": 4,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-leveled-up-focus-and-tips",
+          "lane": "to-do",
+          "title": "Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]"
+        }
+      ]
+    },
+    {
+      "id": "hud-score-header",
+      "section": "hud",
+      "category": "Core Cockpit Pieces",
+      "title": "Conquest Score Header (Tickets, Rates & 0.05/s Gold Drain Ticks)",
+      "buildStatus": "Locked (8.17 on 8.1 Length, GPU Stage)",
+      "description": "Owner-designed score header: team scores counting up at outer ends, glass bars growing from outer ends toward center diamond, +x.xx/s drain rates, full-width gold drain ticks (1 tick = 0.05/s), and outpost capture/loss/upgrade alerts.",
+      "sourceFiles": [
+        "src/client/hud-view.ts",
+        "src/client/hud-gpu/score-header-gpu.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "hud-outpost-alert-read",
+          "lane": "to-do",
+          "title": "Verify LOST OUTPOST and UPGRADED HUD banner triggers [HUD-01]"
+        }
+      ]
+    },
+    {
+      "id": "hud-radar-scanner",
+      "section": "hud",
+      "category": "Core Cockpit Pieces",
+      "title": "Remastered Vector Radar / Scanner (Small & Large)",
+      "buildStatus": "Locked (Vector Remaster Default)",
+      "description": "Exact original 0.25s scanner pulse & linger parity drawn with our crisp vector radar view; supports small/large size, Ship/Sector/Region zoom range, damage flashes, and launch points.",
+      "sourceFiles": [
+        "src/client/minimap.ts",
+        "src/client/scanner-model.ts",
+        "src/client/radar-vector.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "triage-f16",
+          "lane": "to-do",
+          "title": "Authoritative radar contact caps (32 cargo, 64 damage marks) without merging rebuilt lives [F16, HUD-32]"
+        },
+        {
+          "id": "net-splitscreen-radar-second-list",
+          "lane": "follow-up",
+          "title": "Split-screen on opposite teams: the second player sees his own team far radar contacts"
+        },
+        {
+          "id": "net-entry-chase-target-radar",
+          "lane": "follow-up",
+          "title": "Pre-public security: a bot's chase target can be sent to a team that has not detected it"
+        }
+      ]
+    },
+    {
+      "id": "hud-corner-banners",
+      "section": "hud",
+      "category": "Alerts & Banners",
+      "title": "Conquest Corner Warning Banners (Home Base Exposed / Cannon Control Imminent)",
+      "buildStatus": "Built (Placeholder Look, GPU Stage)",
+      "description": "Drifters blue (top-left) and Scavengers red (top-right) sliding corner banners with home-base / exclamation diamond glyphs.",
+      "sourceFiles": [
+        "src/client/hud-banners.ts",
+        "src/client/hud-gpu/panel-banners.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "hud-outpost-alert-read",
+          "lane": "to-do",
+          "title": "Verify LOST OUTPOST and UPGRADED HUD banner triggers [HUD-01]"
+        }
+      ]
+    },
+    {
+      "id": "hud-killer-banner",
+      "section": "hud",
+      "category": "Alerts & Banners",
+      "title": "Killer Banner (\"Destroyed By\")",
+      "buildStatus": "Built (Placeholder Look)",
+      "description": "Full-width death band showing killer name, ship, level, family color strip, KILLED YOU / YOU KILLED totals, and NEMESIS / DOMINATOR tag (in at 1s, out by 5s).",
+      "sourceFiles": [
+        "src/client/killer-banner.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "hud-out-of-region",
+      "section": "hud",
+      "category": "Alerts & Banners",
+      "title": "Out-of-Region Warning Banner",
+      "buildStatus": "Built (Placeholder Look, GPU Stage)",
+      "description": "World-space red warning plate with dual skulls and stepping chevrons projected 18 units above your ship when flying outside sector borders.",
+      "sourceFiles": [
+        "src/client/region-warning.ts"
+      ],
+      "shotCount": 1,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "hud-objective-arrows",
+      "section": "hud",
+      "category": "World & Edge Indicators",
+      "title": "Objective Edge Arrows (Exposed Home Base & Capital Ship)",
+      "buildStatus": "Built (Placeholder Look, GPU Stage)",
+      "description": "Double-chevron pointers pinned to the screen edge pointing toward an off-screen exposed home base (cog + level digit) or visiting capital ship.",
+      "sourceFiles": [
+        "src/client/objective-view.ts",
+        "src/client/objective-markers.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "hud-ship-tags",
+      "section": "hud",
+      "category": "World & Edge Indicators",
+      "title": "Ship Tags & Structure Health Bars (GPU-Baked Atlas)",
+      "buildStatus": "Built (Placeholder Look, GPU Stage)",
+      "description": "Under-ship shield/armor/overshield bars, status diamond (Default / Commandeerable / Nemesis / Dominator), level, and pilot name#tag baked into WebGPU atlas across 4 locked palettes.",
+      "sourceFiles": [
+        "src/client/ship-tags.ts",
+        "src/client/ship-tag-model.ts",
+        "src/client/hud-gpu/templates/ship-tag.ts",
+        "src/client/hud-gpu/hud-bake.ts"
+      ],
+      "shotCount": 1,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-name-tag-truncation",
+          "lane": "follow-up",
+          "title": "Long player names truncate the clan tag first"
+        }
+      ]
+    },
+    {
+      "id": "hud-damage-numbers",
+      "section": "hud",
+      "category": "World & Edge Indicators",
+      "title": "Floating Damage & Repair Numbers (GPU-Baked)",
+      "buildStatus": "Built (Style 1.1 Live, GPU Stage)",
+      "description": "Original 0.1s batched floating damage numbers in attacker team color ramps (dark ≤10 to bright ≥50) + green repair numbers, drifting within ±30° of up.",
+      "sourceFiles": [
+        "src/client/damage-numbers.ts",
+        "src/client/hud-gpu/templates/damage-number.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "hud-xp-popups",
+      "section": "hud",
+      "category": "World & Edge Indicators",
+      "title": "XP & Tactical Action Popups (GPU Stage)",
+      "buildStatus": "Built (GPU Stage)",
+      "description": "World-anchored \"+N XP\" and tactical action lines (DOMINATION, KILL, ASSIST, ORE) rendered on the GPU HUD stage at the award location.",
+      "sourceFiles": [
+        "src/client/xp-popups.ts",
+        "src/client/hud-gpu/xp-popups-gpu.ts"
+      ],
+      "shotCount": 3,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "rules-assist-award-edges",
+          "lane": "to-do",
+          "title": "Assist XP pop-up for a kill off your screen: match the original"
+        }
+      ]
+    },
+    {
+      "id": "hud-killfeed-chat",
+      "section": "hud",
+      "category": "Core Cockpit Pieces",
+      "title": "Kill Feed Console & In-Match Chat Overlay",
+      "buildStatus": "Built (Faithful Layout, GPU Stage)",
+      "description": "Bottom-right 13-line × 30s console (killed, died, joined, left) in team colors + GPU-staged in-match chat lines.",
+      "sourceFiles": [
+        "src/client/hud-view-deadstar.ts",
+        "src/client/hud-gpu/panel-chat.ts",
+        "src/client/hud-gpu/panel-chips.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "perf-hud-text-tables-unbounded",
+          "lane": "follow-up",
+          "title": "A few HUD text tables grow without limit over a long session"
+        }
+      ]
+    },
+    {
+      "id": "hud-capital-escape",
+      "section": "hud",
+      "category": "HUD Modes & Composite",
+      "title": "Capital Ship Visit & Escape Run HUD Panel + Story Box",
+      "buildStatus": "Built (Placeholder Look, GPU Stage)",
+      "description": "Top-center warp countdown banner, capital ship silhouette with 5 live battery/warp-core status nodes, jump/specialist info lines, and Discovery story transmission box.",
+      "sourceFiles": [
+        "src/client/hud-capital-panel.ts",
+        "src/client/hud-gpu/capital-ship-gpu.ts",
+        "src/client/hud-gpu/capital-bar-gpu.ts",
+        "src/client/hud-gpu/panel-story.ts"
+      ],
+      "shotCount": 3,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "hud-tutorial",
+      "section": "hud",
+      "category": "HUD Modes & Composite",
+      "title": "Tutorial HUD (Look A · Comms Strip)",
+      "buildStatus": "Picked (Look A, GPU Stage)",
+      "description": "Amber-accented objective pill, helper story band with hex pilot portrait, 4-anchor tips, and center exit prompt driven by the original tutorial HUD graph. (Preview rendered directly from hud-tutorial.ts CSS & portraitSvg over live Conquest HUD still.)",
+      "sourceFiles": [
+        "src/client/hud-tutorial.ts",
+        "src/client/tutorial-hud.ts",
+        "src/client/tutorial-hud-graph.ts",
+        "src/client/hud-gpu/panel-story.ts"
+      ],
+      "shotCount": 1,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "triage-h02",
+          "lane": "to-do",
+          "title": "Complete authored content for all three tutorial lessons [H02]"
+        },
+        {
+          "id": "triage-i11",
+          "lane": "to-do",
+          "title": "Investigate the original Loadout lesson's offered ships and selection flow [I11]"
+        },
+        {
+          "id": "lessons-minor-flow-and-banner-details",
+          "lane": "follow-up",
+          "title": "Minor lesson banner, countdown-line, barrier timing, and recapture lock details [LS-10, LS-11, LS-24, LS-27]"
+        }
+      ]
+    },
+    {
+      "id": "hud-splitscreen",
+      "section": "hud",
+      "category": "HUD Modes & Composite",
+      "title": "Split-Screen HUD (2P Side-by-Side, Stacked & Per-Seat Menus)",
+      "buildStatus": "Built (Compact Views + Per-Seat Menus)",
+      "description": "Independent HUD viewport, scanner, tray, kill feed, respawn screen, upgrade menu, and Start menu per local player (2P/4P side-by-side & stacked layouts).",
+      "sourceFiles": [
+        "src/client/seat-menus.ts",
+        "src/client/hud-view-deadstar.ts",
+        "src/client/hud-frame.ts"
+      ],
+      "shotCount": 4,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "ui-splitscreen-scoreboard-view",
+          "lane": "follow-up",
+          "title": "Split-screen held and results scoreboard shows player 1's view"
+        },
+        {
+          "id": "net-splitscreen-radar-second-list",
+          "lane": "follow-up",
+          "title": "Split-screen on opposite teams: the second player sees his own team far radar contacts"
+        }
+      ]
+    },
+    {
+      "id": "hud-inworld-indicators",
+      "section": "hud",
+      "category": "World & Edge Indicators",
+      "title": "In-World HUD Indicators (Launch Ring/Chevrons, Lock Cones, Reticles & Aim Cursors)",
+      "buildStatus": "Built (Mix of Original /ref-ui/ & Owned Textures)",
+      "description": "World-space tactical indicators: aim/targeting cursors, lock-on cones (weapon & squad), 3-layer lock-on reticles, launch ring & home-base launch chevrons, capture & tactical area rings.",
+      "sourceFiles": [
+        "src/client/ui-maps.json",
+        "src/client/original-overlays.ts"
+      ],
+      "shotCount": 3,
+      "hasOriginalRef": true,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": []
+    },
+    {
+      "id": "hud-gpu-stage",
+      "section": "hud",
+      "category": "Architecture / GPU Stage",
+      "title": "GPU HUD Cockpit Stage & Atlas Baker (hud-gpu/*)",
+      "buildStatus": "Built (Live WebGPU Overlay)",
+      "description": "Moves per-frame HUD elements off DOM into two 4096×4096 WebGPU RGBA8 atlases: tags/damage-numbers atlas (hud-bake.ts) + cockpit atlas (cockpit.ts: score header, capital ship & bar, corner banners, status chips, chat lines, comms wheel, story/tutorial layer, XP popups).",
+      "sourceFiles": [
+        "src/client/hud-gpu/hud-bake.ts",
+        "src/client/hud-gpu/cockpit.ts",
+        "src/client/hud-gpu/hud-registry.ts",
+        "src/client/hud-gpu/hud-pieces.ts",
+        "src/client/hud-gpu/score-header-gpu.ts",
+        "src/client/hud-gpu/capital-ship-gpu.ts",
+        "src/client/hud-gpu/capital-bar-gpu.ts",
+        "src/client/hud-gpu/panel-banners.ts",
+        "src/client/hud-gpu/panel-chat.ts",
+        "src/client/hud-gpu/panel-chips.ts",
+        "src/client/hud-gpu/panel-story.ts",
+        "src/client/hud-gpu/panel-wheel.ts",
+        "src/client/hud-gpu/xp-popups-gpu.ts"
+      ],
+      "shotCount": 2,
+      "hasOriginalRef": false,
+      "reviewStatus": "unreviewed",
+      "reviewLabel": "Unreviewed",
+      "note": "",
+      "timelineItems": [
+        {
+          "id": "perf-hud-text-tables-unbounded",
+          "lane": "follow-up",
+          "title": "A few HUD text tables grow without limit over a long session"
+        },
+        {
+          "id": "load-rehearse-early",
+          "lane": "to-do",
+          "title": "Rehearse HUD during the loading wait"
+        }
+      ]
+    }
+  ],
+  "assetGroups": [
+    {
+      "id": "ship-emblems",
+      "label": "Ship Emblems",
+      "kind": "SVG Vector",
+      "count": 15,
+      "sources": [
+        "public/ship-emblems/marksman.svg",
+        "public/ship-emblems/bulldog.svg",
+        "public/ship-emblems/vindicator.svg",
+        "public/ship-emblems/razor.svg",
+        "public/ship-emblems/stalker.svg",
+        "public/ship-emblems/leviathan.svg"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    },
+    {
+      "id": "hud-icons-systems",
+      "label": "HUD System Glyphs",
+      "kind": "Procedural SVG",
+      "count": 24,
+      "sources": [
+        "src/client/hud-icons.ts (SYSTEM_GLYPHS)"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    },
+    {
+      "id": "hud-icons-ships",
+      "label": "Core Ship Silhouettes",
+      "kind": "Procedural SVG",
+      "count": 15,
+      "sources": [
+        "src/client/hud-icons.ts (RACE_SHAPES / shipGlyphMarkup)"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    },
+    {
+      "id": "hud-icons-tray",
+      "label": "HUD Tray Vital Marks",
+      "kind": "Procedural SVG",
+      "count": 3,
+      "sources": [
+        "src/client/hud-icons.ts (TRAY_MARKS)"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    },
+    {
+      "id": "comm-icons",
+      "label": "Comms Wheel Icons",
+      "kind": "Procedural SVG",
+      "count": 10,
+      "sources": [
+        "src/client/comm-icons.ts (COMM_ICONS)"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    },
+    {
+      "id": "score-icons",
+      "label": "Scoreboard & Results Icons",
+      "kind": "Procedural SVG",
+      "count": 47,
+      "sources": [
+        "src/client/score-icons.ts (SHAPES)",
+        "src/client/score-icons.ts (ACTION_GLYPHS)"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    },
+    {
+      "id": "stat-heads",
+      "label": "Scoreboard Stat Heads (7 Live Original)",
+      "kind": "Original PNG (Live via /ref-ui/)",
+      "count": 7,
+      "sources": [
+        "src/client/stat-heads.ts"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    },
+    {
+      "id": "tray-hints",
+      "label": "Tray Key Hint Symbols",
+      "kind": "Procedural SVG",
+      "count": 33,
+      "sources": [
+        "src/client/tray-hints.ts (hintArt)"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    },
+    {
+      "id": "hud-svg",
+      "label": "Procedural HUD SVGs & Specimens",
+      "kind": "GPU HUD Template SVG",
+      "count": 15,
+      "sources": [
+        "src/client/hud-gpu/templates/ship-tag.ts",
+        "src/client/hud-gpu/templates/ship-tag.ts + src/client/ui-tokens.generated.ts",
+        "src/client/hud-gpu/templates/damage-number.ts + src/client/damage-numbers.ts",
+        "src/client/hud-capital-panel.ts + src/client/hud-gpu/capital-ship-gpu.ts",
+        "src/client/hud-banners.ts + src/client/hud-gpu/panel-banners.ts",
+        "src/client/region-warning.ts"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    },
+    {
+      "id": "fx-ui",
+      "label": "In-World HUD & Ring Textures",
+      "kind": "PNG + KTX2 Texture",
+      "count": 14,
+      "sources": [
+        "public/fx-art/ours/lock_center.png",
+        "public/fx-art/ours/lock_middle.png",
+        "public/fx-art/ours/lock_outer.png",
+        "public/fx-art/ours/progress_gauge.png",
+        "public/fx-art/ours/bomb_countdown.png",
+        "public/fx-art/ours/tag_wave.png"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    },
+    {
+      "id": "ref-live",
+      "label": "Original UI Textures Active via /ref-ui/",
+      "kind": "Original PNG (Live /ref-ui/)",
+      "count": 17,
+      "sources": [
+        "src/client/ui-maps.json + lock-cones.ts",
+        "src/client/aim-cursors.ts (reference)",
+        "src/client/launch-indicators.ts",
+        "src/client/start-banner.ts + launch-banner.ts",
+        "src/client/launch-banner.ts",
+        "src/client/start-banner.ts"
+      ],
+      "approved": 0,
+      "needsPolish": 0,
+      "redesign": 0
+    }
+  ],
+  "fonts": [
+    {
+      "family": "DS Aldrich",
+      "filename": "aldrich-hud.woff2",
+      "role": "Legacy stand-in HUD subset (?fonts=standin)",
+      "active": false,
+      "sourcePath": "src/client/fonts/aldrich-hud.woff2"
+    },
+    {
+      "family": "Atkinson Hyperlegible Mono",
+      "filename": "atkinson-hyperlegible-mono-latin-400-600.woff2",
+      "role": "ACTIVE THEME — Numbers & Timers (weight 600, 0.632em)",
+      "active": true,
+      "sourcePath": "src/client/fonts/atkinson-hyperlegible-mono-latin-400-600.woff2"
+    },
+    {
+      "family": "Atkinson Hyperlegible Next",
+      "filename": "atkinson-hyperlegible-next-latin-400-700.woff2",
+      "role": "ACTIVE THEME — Display & Label (weights 200–800)",
+      "active": true,
+      "sourcePath": "src/client/fonts/atkinson-hyperlegible-next-latin-400-700.woff2"
+    },
+    {
+      "family": "DS Marks",
+      "filename": "ds-marks.woff2",
+      "role": "ACTIVE THEME — Geometric UI Marks & Arrows",
+      "active": true,
+      "sourcePath": "src/client/fonts/ds-marks.woff2"
+    },
+    {
+      "family": "DS Oxanium 600",
+      "filename": "oxanium-600-hud.woff2",
+      "role": "Legacy stand-in HUD subset (?fonts=standin)",
+      "active": false,
+      "sourcePath": "src/client/fonts/oxanium-600-hud.woff2"
+    },
+    {
+      "family": "DS Quantico 700",
+      "filename": "quantico-700-hud.woff2",
+      "role": "Legacy stand-in HUD subset (?fonts=standin)",
+      "active": false,
+      "sourcePath": "src/client/fonts/quantico-700-hud.woff2"
+    },
+    {
+      "family": "DS Saira Expanded 600",
+      "filename": "saira-expanded-600-hud.woff2",
+      "role": "Legacy stand-in Display (?fonts=standin)",
+      "active": false,
+      "sourcePath": "src/client/fonts/saira-expanded-600-hud.woff2"
+    },
+    {
+      "family": "DS Saira SemiExpanded 500",
+      "filename": "saira-semiexpanded-500-hud.woff2",
+      "role": "Legacy stand-in Label (?fonts=standin)",
+      "active": false,
+      "sourcePath": "src/client/fonts/saira-semiexpanded-500-hud.woff2"
+    },
+    {
+      "family": "DS Saira SemiExpanded 600",
+      "filename": "saira-semiexpanded-600-hud.woff2",
+      "role": "Legacy stand-in Number (?fonts=standin)",
+      "active": false,
+      "sourcePath": "src/client/fonts/saira-semiexpanded-600-hud.woff2"
+    }
+  ],
+  "openTimeline": [
+    {
+      "id": "decide-structure-shortcuts-online",
+      "lane": "waiting-on-owner",
+      "area": "decisions",
+      "size": "",
+      "since": "2026-12-05",
+      "title": "Structure shortcuts online: keep free or add menu-like drawback? [OC-20]",
+      "state": "Optional open question: the off-by-default Structure shortcuts setting lets a pilot hand over ore while flying and shooting, including online.",
+      "linkedScreens": [
+        "Start Menu — Settings (Controls / Graphics / Audio / HUD / Privacy / Account)",
+        "Structure Menu (Transfer Ore / Upgrade / Change Ship)"
+      ]
+    },
+    {
+      "id": "load-rehearse-early",
+      "lane": "to-do",
+      "area": "graphics-and-speed",
+      "size": "large",
+      "since": "2026-12-03",
+      "title": "Rehearse HUD during the loading wait",
+      "state": "Tests written (20 red, 14 green), no builder yet; waits for Next map without a rebuild [B1].",
+      "linkedScreens": [
+        "Match Loading Screen",
+        "GPU HUD Cockpit Stage & Atlas Baker (hud-gpu/*)"
+      ]
+    },
+    {
+      "id": "hud-outpost-alert-read",
+      "lane": "to-do",
+      "area": "interface",
+      "size": "small",
+      "since": "2026-12-04",
+      "title": "Verify LOST OUTPOST and UPGRADED HUD banner triggers [HUD-01]",
+      "state": "Planned read, not started; neutral-outpost trace suggests LOST OUTPOST may already match.",
+      "linkedScreens": [
+        "Conquest Score Header (Tickets, Rates & 0.05/s Gold Drain Ticks)",
+        "Conquest Corner Warning Banners (Home Base Exposed / Cannon Control Imminent)"
+      ]
+    },
+    {
+      "id": "rules-assist-award-edges",
+      "lane": "to-do",
+      "area": "rules",
+      "size": "medium",
+      "since": "2026-12-04",
+      "title": "Assist XP pop-up for a kill off your screen: match the original",
+      "state": "Your decision of 8 December: match the original, where the assist XP pop-up appears where the enemy died, even off your screen. Not in any batch yet: it needs the next online change (the server must tell the page where the enemy died). The Engineer turret's first-hit assist rule is fixed and in the game.",
+      "linkedScreens": [
+        "XP & Tactical Action Popups (GPU Stage)"
+      ]
+    },
+    {
+      "id": "ui-leveled-up-focus-and-tips",
+      "lane": "to-do",
+      "area": "interface",
+      "size": "medium",
+      "since": "2026-12-05",
+      "title": "Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]",
+      "state": "Traced, not started.",
+      "linkedScreens": [
+        "In-Match Start Menu (Match Tab, Scoreboard, Player Card & Leave Confirm)",
+        "Pause Menu — MAP Tab",
+        "Full Conquest In-Game HUD Composite",
+        "System Tray (Hexagons 15.1 + Bars 20.3 / Capsule r1 + Active Glow + Key Hint Symbols)"
+      ]
+    },
+    {
+      "id": "triage-f10",
+      "lane": "to-do",
+      "area": "rules",
+      "size": "medium",
+      "since": "2026-11-28",
+      "title": "Kill and assist credit details, scoreboard ties, Escape Run newcomers",
+      "state": "Most of it is in the game. In rules batch 12, designed: two players with identical scores sort as in the original, and a newcomer to a standalone Escape Run starts with fresh ranks instead of the seat's spent ones.",
+      "linkedScreens": [
+        "Quick Scoreboard (Hold Z — Face-Off, Versus & Nov 4 OG/Candidates)"
+      ]
+    },
+    {
+      "id": "triage-f16",
+      "lane": "to-do",
+      "area": "netcode",
+      "size": "medium",
+      "since": "2026-11-28",
+      "title": "Authoritative radar contact caps (32 cargo, 64 damage marks) without merging rebuilt lives [F16, HUD-32]",
+      "state": "Not started (radar wire bytes approved 2026-12-04).",
+      "linkedScreens": [
+        "Remastered Vector Radar / Scanner (Small & Large)"
+      ]
+    },
+    {
+      "id": "triage-h02",
+      "lane": "to-do",
+      "area": "lessons",
+      "size": "large",
+      "since": "2026-11-28",
+      "title": "Complete authored content for all three tutorial lessons [H02]",
+      "state": "Partly done: launch, upgrade step/highlight, helper spawn, Piloting escorts, artifacts, and radar are in main, cut story lines are on their way, and lesson sounds are built; phantom turrets [LS-08], enemy-home escorts [LS-26], helper auto-lead [LS-29], Loadout offer [I11], and remaining stand-ins are not started.",
+      "linkedScreens": [
+        "Tutorial HUD (Look A · Comms Strip)"
+      ]
+    },
+    {
+      "id": "triage-i01",
+      "lane": "to-do",
+      "area": "interface",
+      "size": "medium",
+      "since": "2026-11-28",
+      "title": "Investigate gamepad polling when two sim updates run in one frame [I01]",
+      "state": "Not started (no 30/60/120 Hz browser gamepad poll capture yet).",
+      "linkedScreens": []
+    },
+    {
+      "id": "triage-i11",
+      "lane": "to-do",
+      "area": "lessons",
+      "size": "small",
+      "since": "2026-11-28",
+      "title": "Investigate the original Loadout lesson's offered ships and selection flow [I11]",
+      "state": "Not started (original Loadout lobby widget and dispatch still unread).",
+      "linkedScreens": [
+        "Tutorial HUD (Look A · Comms Strip)"
+      ]
+    },
+    {
+      "id": "net-lobby-ping-and-hitledger",
+      "lane": "follow-up",
+      "area": "netcode",
+      "size": "",
+      "since": "2026-12-05",
+      "title": "Match original ping sampling, draw scoreboard ping column, and remove HitLedger allocation [NET-11, NET-12, HUD-20]",
+      "state": "Traced in the network and ping-kick reviews, not started.",
+      "linkedScreens": [
+        "Online Pre-Match Lobby",
+        "Pause Menu — SCORE Tab",
+        "Quick Scoreboard (Hold Z — Face-Off, Versus & Nov 4 OG/Candidates)"
+      ]
+    },
+    {
+      "id": "net-launch-list-packet-loss",
+      "lane": "follow-up",
+      "area": "netcode",
+      "size": "",
+      "since": "2026-12-05",
+      "title": "Respawn list can stay up to 1 s stale if a launch-list message drops [NET-06]",
+      "state": "Accepted by the far-launch ruling; original per-packet resend unread.",
+      "linkedScreens": [
+        "Respawn & Launch Point Screen"
+      ]
+    },
+    {
+      "id": "lessons-minor-flow-and-banner-details",
+      "lane": "follow-up",
+      "area": "lessons",
+      "size": "",
+      "since": "2026-12-05",
+      "title": "Minor lesson banner, countdown-line, barrier timing, and recapture lock details [LS-10, LS-11, LS-24, LS-27]",
+      "state": "Traced minor lesson details, not started.",
+      "linkedScreens": [
+        "Match Start (\"Remain Calm\") & Launch Countdown Banner",
+        "Tutorial HUD (Look A · Comms Strip)"
+      ]
+    },
+    {
+      "id": "ui-splitscreen-scoreboard-view",
+      "lane": "follow-up",
+      "area": "interface",
+      "size": "",
+      "since": "2026-12-05",
+      "title": "Split-screen held and results scoreboard shows player 1's view",
+      "state": "Noted page-side follow-up, not started.",
+      "linkedScreens": [
+        "Quick Scoreboard (Hold Z — Face-Off, Versus & Nov 4 OG/Candidates)",
+        "After-Action Results (Debrief Look A + Escape Run Results)",
+        "Split-Screen HUD (2P Side-by-Side, Stacked & Per-Seat Menus)"
+      ]
+    },
+    {
+      "id": "ui-name-tag-truncation",
+      "lane": "follow-up",
+      "area": "interface",
+      "size": "",
+      "since": "2026-12-05",
+      "title": "Long player names truncate the clan tag first",
+      "state": "Noted page-side follow-up, not started.",
+      "linkedScreens": [
+        "Start Menu — Social, Chat & Leaderboards",
+        "Ship Tags & Structure Health Bars (GPU-Baked Atlas)"
+      ]
+    },
+    {
+      "id": "ui-respawn-timer-and-scoreboard-level",
+      "lane": "follow-up",
+      "area": "interface",
+      "size": "",
+      "since": "2026-12-04",
+      "title": "Check respawn-menu timer format and scoreboard level display [HUD-02, HUD-03]",
+      "state": "Traced open reads from the HUD audit.",
+      "linkedScreens": [
+        "Pause Menu — SCORE Tab",
+        "Quick Scoreboard (Hold Z — Face-Off, Versus & Nov 4 OG/Candidates)",
+        "Respawn & Launch Point Screen"
+      ]
+    },
+    {
+      "id": "ui-far-probe-labels",
+      "lane": "follow-up",
+      "area": "interface",
+      "size": "",
+      "since": "2026-12-05",
+      "title": "Far launch-list probe naming and departed-owner label [HUD-04, HUD-21]",
+      "state": "Traced follow-ups from the far-launch reviews.",
+      "linkedScreens": [
+        "Respawn & Launch Point Screen"
+      ]
+    },
+    {
+      "id": "sound-hud-chime-timing-edges",
+      "lane": "follow-up",
+      "area": "sound",
+      "size": "",
+      "since": "2026-12-04",
+      "title": "Minor HUD chime timing edges: death update, post-launch 0.1 s, end banner [SND-09 to SND-12]",
+      "state": "Traced tiny audio timing edges (barely noticeable).",
+      "linkedScreens": [
+        "Match End Banner (Decisive / Strategic Victory & Defeat)"
+      ]
+    },
+    {
+      "id": "sound-results-menu-other",
+      "lane": "follow-up",
+      "area": "sound",
+      "size": "large",
+      "since": "",
+      "title": "Results screens: the other menu sounds",
+      "state": "Found 2026-12-06 while testing the Fame sounds: the original has about 180 sound links on the results screens (page turns, hovers, award cards, battery explosions on the ship status page) that ours draws in silence. Their exact moments still have to be read from the original, then tests and a build.",
+      "linkedScreens": [
+        "After-Action Results (Debrief Look A + Escape Run Results)"
+      ]
+    },
+    {
+      "id": "net-splitscreen-radar-second-list",
+      "lane": "follow-up",
+      "area": "netcode",
+      "size": "medium",
+      "since": "",
+      "title": "Split-screen on opposite teams: the second player sees his own team far radar contacts",
+      "state": "Found 2026-12-06: the server sends one far-contact list per connection, for the first player team. After the privacy fix the second player on the other team sees no far contacts. Sending him his own team list costs an estimated 4 to 11 kB a second, only for couch players on opposite teams; it comes with the next network release, measured first.",
+      "linkedScreens": [
+        "Remastered Vector Radar / Scanner (Small & Large)",
+        "Split-Screen HUD (2P Side-by-Side, Stacked & Per-Seat Menus)"
+      ]
+    },
+    {
+      "id": "net-entry-chase-target-radar",
+      "lane": "follow-up",
+      "area": "netcode",
+      "size": "",
+      "since": "",
+      "title": "Pre-public security: a bot's chase target can be sent to a team that has not detected it",
+      "state": "Found 2026-12-06 by the review of the ship-entry fix: for one snapshot the server can send a far, uncloaked enemy that the viewer's team has not detected on radar. A player sees nothing; a modified page could read the position. Cloaked ships are never sent.",
+      "linkedScreens": [
+        "Remastered Vector Radar / Scanner (Small & Large)"
+      ]
+    },
+    {
+      "id": "ui-upgrade-screen-your-pick",
+      "lane": "to-do",
+      "area": "interface",
+      "size": "medium",
+      "since": "",
+      "title": "The upgrade screen you picked on 4 November (#2 revised) as the default",
+      "state": "Found in the branch sweep of 7 December: built as the default on 4 November, never merged; the game still shows the October screen. Next: re-base onto today's menus, typecheck and the interface tests, show it to you once, land.",
+      "linkedScreens": [
+        "Pause Menu — UPGRADE Tab (Current Default OG Placeholder)",
+        "Upgrade Screen — Nov 4 Pick (#2 Revised)"
+      ]
+    },
+    {
+      "id": "decide-ui-rounds-november",
+      "lane": "waiting-on-owner",
+      "area": "interface",
+      "size": "small",
+      "since": "",
+      "title": "Three interface rounds from 4 November: still wanted?",
+      "state": "Found in the branch sweep of 7 December: a results screen (ten looks), score header round 9 (six tickets-left looks) and the sector map (ten looks) were built behind switches and never picked; their review pages were on the old account. One answer from you: put them up again for a pick, or archive them.",
+      "linkedScreens": [
+        "Pause Menu — UPGRADE Tab (Current Default OG Placeholder)",
+        "Upgrade Screen — Nov 4 Pick (#2 Revised)",
+        "Quick Scoreboard (Hold Z — Face-Off, Versus & Nov 4 OG/Candidates)"
+      ]
+    },
+    {
+      "id": "perf-hud-text-tables-unbounded",
+      "lane": "follow-up",
+      "area": "graphics-and-speed",
+      "size": "small",
+      "since": "",
+      "title": "A few HUD text tables grow without limit over a long session",
+      "state": "Noticed 7 December while locking the cockpit text fix: the kill feed's name lists, the text tables kept per screen size across resizes, and the words each message table has banked are never pruned on main. Harmless in one match; over many matches and resizes they only grow. Not started; own small piece after the word-width fix lands.",
+      "linkedScreens": [
+        "Full Conquest In-Game HUD Composite",
+        "Kill Feed Console & In-Match Chat Overlay",
+        "GPU HUD Cockpit Stage & Atlas Baker (hud-gpu/*)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Dead Star Remake — UI &amp; HUD</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .ui-summary {
+      margin: 0.65rem 0 0.85rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent-way);
+      border-radius: 0.55rem;
+      background: var(--surface);
+    }
+    .ui-summary-label {
+      margin: 0 0 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .ui-summary p { margin: 0 0 0.36rem; font-size: 0.96rem; line-height: 1.46; color: var(--text); }
+    .ui-summary p:last-child { margin-bottom: 0; }
+
+    .ui-legend {
+      margin: 0.75rem 0 0;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.1rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+    .ui-legend li { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .ui-dot {
+      display: inline-block;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .ui-dot-approved { background: var(--accent-main); }
+    .ui-dot-needs_polish { background: var(--owner-accent); }
+    .ui-dot-redesign { background: var(--error-border); }
+    .ui-dot-unreviewed { border: 2px solid var(--text-muted); }
+
+    .ui-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .ui-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.65rem 0.8rem;
+      border-top: 1px solid var(--border);
+      min-width: 0;
+    }
+    .ui-row:first-child { border-top: 0; }
+    .ui-row .ui-dot { margin-top: 0.42rem; }
+    .ui-row-body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+    .ui-row-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; font-size: 0.96rem; line-height: 1.35; }
+    .ui-name { font-weight: 700; color: var(--text); }
+    .ui-chip {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.04rem 0.44rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-raised);
+      color: var(--text-secondary);
+    }
+    .ui-chip-build { color: var(--accent-way); }
+    .ui-chip-rv-approved { border-color: var(--accent-main-border); background: var(--accent-main-bg); color: var(--accent-main); }
+    .ui-chip-rv-needs_polish { border-color: var(--owner-border); background: var(--owner-bg); color: var(--owner-accent); }
+    .ui-chip-rv-redesign { border-color: var(--error-border); background: var(--error-bg); color: var(--error-text); }
+    .ui-desc { margin: 0.22rem 0 0.28rem; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.42; }
+    .ui-meta { display: flex; flex-direction: column; gap: 0.14rem; font-size: 0.82rem; color: var(--text-muted); }
+    .ui-meta strong { color: var(--text-secondary); }
+    .ui-code { font-family: var(--font-mono); font-size: 0.77rem; color: var(--text-secondary); }
+    .ui-note { margin-top: 0.26rem; font-size: 0.86rem; color: var(--owner-text); }
+    .ui-tl-row { margin-top: 0.32rem; font-size: 0.82rem; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
+    .ui-tl-pill {
+      display: inline-block;
+      padding: 0.08rem 0.45rem;
+      border-radius: 0.35rem;
+      border: 1px solid var(--border);
+      background: var(--surface-raised);
+      color: var(--accent-way);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .ui-tl-pill:hover, .ui-tl-pill:focus-visible { border-color: var(--accent-way); text-decoration: underline; }
+    .ui-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--surface); }
+    .ui-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+    .ui-table th, .ui-table td { padding: 0.52rem 0.7rem; border-top: 1px solid var(--border); vertical-align: top; }
+    .ui-table thead th { border-top: 0; background: var(--surface-raised); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .ui-num { font-family: var(--font-mono); font-weight: 700; text-align: right; white-space: nowrap; }
+    .ui-row[hidden] { display: none; }
+    .ui-foot { margin-top: 1.8rem; font-size: 0.84rem; color: var(--text-muted); line-height: 1.48; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="tracker-links" aria-label="Where everything is">
+      <a class="tracker-link" href="../">&larr; Timeline</a>
+      <a class="tracker-link" href="../sound/">Sound</a>
+      <a class="tracker-link" href="../effects/">Effects</a>
+      <a class="tracker-link is-current" href="./" aria-current="page">UI &amp; HUD</a>
+    </nav>
+
+    <header class="site-header">
+      <h1>UI &amp; HUD: where every screen and piece stands</h1>
+      <p class="updated-line">Computed <strong>10 Dec 2026, 7:08 PM (11 Dec 2026 00:08 UTC)</strong> from the local UI ledger and game commit <code>316214b7e</code>.</p>
+
+      <section class="ui-summary" aria-label="UI counts summary">
+        <p class="ui-summary-label">Complete UI &amp; HUD inventory (text-only public book)</p>
+        <p><strong>24</strong> screens &amp; menus and <strong>17</strong> in-game HUD pieces tracked (114 captured screenshots paired with 22 original screen references in the private Local Pick Studio).</p>
+        <p><strong>200</strong> hardcoded UI assets extracted across 11 families (ship emblems, procedural HUD glyphs, scoreboard/medal icons, vector key hints, GPU HUD templates, in-world rings), plus <strong>9</strong> bundled web fonts and <strong>32</strong> UI design tokens.</p>
+        <p>Your visual review status: <strong>0</strong> approved · <strong>0</strong> needs polish · <strong>0</strong> redesign · <strong>41</strong> unreviewed. Open UI timeline items: <strong>24</strong>.</p>
+      </section>
+
+      <ul class="ui-legend" aria-label="Review status legend">
+        <li><span class="ui-dot ui-dot-approved" aria-hidden="true"></span><strong>Approved</strong></li>
+        <li><span class="ui-dot ui-dot-needs_polish" aria-hidden="true"></span><strong>Needs Polish</strong></li>
+        <li><span class="ui-dot ui-dot-redesign" aria-hidden="true"></span><strong>Redesign</strong></li>
+        <li><span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span><strong>Unreviewed</strong></li>
+      </ul>
+
+      <nav class="jump-nav" aria-label="Sections">
+        <a class="jump-link is-owner" href="#open-timeline">Open UI Timeline <span class="jump-count">24</span></a>
+        <a class="jump-link" href="#screens-menus">Screens &amp; Menus <span class="jump-count">24</span></a>
+        <a class="jump-link" href="#hud-pieces">In-Game HUD Pieces <span class="jump-count">17</span></a>
+        <a class="jump-link" href="#hardcoded-assets">Hardcoded Assets <span class="jump-count">200</span></a>
+        <a class="jump-link" href="#fonts-tokens">Fonts &amp; Tokens <span class="jump-count">9</span></a>
+      </nav>
+
+      <section class="filter-bar" aria-label="Filter UI items">
+        <div class="area-filters" role="group" aria-label="Filter by status">
+          <button type="button" class="area-btn is-active" data-filter="all">All (41)</button>
+          <button type="button" class="area-btn" data-filter="timeline">Open Timeline</button>
+          <button type="button" class="area-btn" data-filter="unreviewed">Unreviewed (41)</button>
+          <button type="button" class="area-btn" data-filter="approved">Approved (0)</button>
+          <button type="button" class="area-btn" data-filter="needs_polish">Needs Polish (0)</button>
+          <button type="button" class="area-btn" data-filter="redesign">Redesign (0)</button>
+        </div>
+        <div class="search-row">
+          <label class="search-label" for="ui-search">Find</label>
+          <input type="search" id="ui-search" class="search-input" placeholder="Screen, HUD piece, file name, timeline ID…" autocomplete="off" spellcheck="false">
+          <button type="button" id="ui-clear" class="clear-filters" hidden>Clear</button>
+        </div>
+        <p class="filter-status" id="ui-filter-status" hidden></p>
+      </section>
+    </header>
+
+    <main>
+      <section class="timeline-section section-owner" id="open-timeline">
+        <h2 class="section-heading">
+          <span class="section-heading-title"><span class="section-dot" aria-hidden="true"></span>Open UI &amp; HUD Timeline Items</span>
+          <span class="section-count">24</span>
+        </h2>
+        <ul class="ui-list">
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Structure shortcuts online: keep free or add menu-like drawback? [OC-20]</span>
+                <span class="ui-chip">waiting-on-owner</span>
+                <span class="ui-chip">decisions</span>
+                
+                <span class="ui-code">decide-structure-shortcuts-online</span>
+              </div>
+              <p class="ui-desc">Optional open question: the off-by-default Structure shortcuts setting lets a pilot hand over ore while flying and shooting, including online.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Start Menu — Settings (Controls / Graphics / Audio / HUD / Privacy / Account), Structure Menu (Transfer Ore / Upgrade / Change Ship)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Rehearse HUD during the loading wait</span>
+                <span class="ui-chip">to-do</span>
+                <span class="ui-chip">graphics-and-speed</span>
+                <span class="ui-chip">large</span>
+                <span class="ui-code">load-rehearse-early</span>
+              </div>
+              <p class="ui-desc">Tests written (20 red, 14 green), no builder yet; waits for Next map without a rebuild [B1].</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Match Loading Screen, GPU HUD Cockpit Stage &amp; Atlas Baker (hud-gpu/*)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Verify LOST OUTPOST and UPGRADED HUD banner triggers [HUD-01]</span>
+                <span class="ui-chip">to-do</span>
+                <span class="ui-chip">interface</span>
+                <span class="ui-chip">small</span>
+                <span class="ui-code">hud-outpost-alert-read</span>
+              </div>
+              <p class="ui-desc">Planned read, not started; neutral-outpost trace suggests LOST OUTPOST may already match.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Conquest Score Header (Tickets, Rates &amp; 0.05/s Gold Drain Ticks), Conquest Corner Warning Banners (Home Base Exposed / Cannon Control Imminent)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Assist XP pop-up for a kill off your screen: match the original</span>
+                <span class="ui-chip">to-do</span>
+                <span class="ui-chip">rules</span>
+                <span class="ui-chip">medium</span>
+                <span class="ui-code">rules-assist-award-edges</span>
+              </div>
+              <p class="ui-desc">Your decision of 8 December: match the original, where the assist XP pop-up appears where the enemy died, even off your screen. Not in any batch yet: it needs the next online change (the server must tell the page where the enemy died). The Engineer turret&#39;s first-hit assist rule is fixed and in the game.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> XP &amp; Tactical Action Popups (GPU Stage)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]</span>
+                <span class="ui-chip">to-do</span>
+                <span class="ui-chip">interface</span>
+                <span class="ui-chip">medium</span>
+                <span class="ui-code">ui-leveled-up-focus-and-tips</span>
+              </div>
+              <p class="ui-desc">Traced, not started.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> In-Match Start Menu (Match Tab, Scoreboard, Player Card &amp; Leave Confirm), Pause Menu — MAP Tab, Full Conquest In-Game HUD Composite, System Tray (Hexagons 15.1 + Bars 20.3 / Capsule r1 + Active Glow + Key Hint Symbols)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Kill and assist credit details, scoreboard ties, Escape Run newcomers</span>
+                <span class="ui-chip">to-do</span>
+                <span class="ui-chip">rules</span>
+                <span class="ui-chip">medium</span>
+                <span class="ui-code">triage-f10</span>
+              </div>
+              <p class="ui-desc">Most of it is in the game. In rules batch 12, designed: two players with identical scores sort as in the original, and a newcomer to a standalone Escape Run starts with fresh ranks instead of the seat&#39;s spent ones.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Quick Scoreboard (Hold Z — Face-Off, Versus &amp; Nov 4 OG/Candidates)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Authoritative radar contact caps (32 cargo, 64 damage marks) without merging rebuilt lives [F16, HUD-32]</span>
+                <span class="ui-chip">to-do</span>
+                <span class="ui-chip">netcode</span>
+                <span class="ui-chip">medium</span>
+                <span class="ui-code">triage-f16</span>
+              </div>
+              <p class="ui-desc">Not started (radar wire bytes approved 2026-12-04).</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Remastered Vector Radar / Scanner (Small &amp; Large)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Complete authored content for all three tutorial lessons [H02]</span>
+                <span class="ui-chip">to-do</span>
+                <span class="ui-chip">lessons</span>
+                <span class="ui-chip">large</span>
+                <span class="ui-code">triage-h02</span>
+              </div>
+              <p class="ui-desc">Partly done: launch, upgrade step/highlight, helper spawn, Piloting escorts, artifacts, and radar are in main, cut story lines are on their way, and lesson sounds are built; phantom turrets [LS-08], enemy-home escorts [LS-26], helper auto-lead [LS-29], Loadout offer [I11], and remaining stand-ins are not started.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Tutorial HUD (Look A · Comms Strip)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Investigate gamepad polling when two sim updates run in one frame [I01]</span>
+                <span class="ui-chip">to-do</span>
+                <span class="ui-chip">interface</span>
+                <span class="ui-chip">medium</span>
+                <span class="ui-code">triage-i01</span>
+              </div>
+              <p class="ui-desc">Not started (no 30/60/120 Hz browser gamepad poll capture yet).</p>
+              
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Investigate the original Loadout lesson&#39;s offered ships and selection flow [I11]</span>
+                <span class="ui-chip">to-do</span>
+                <span class="ui-chip">lessons</span>
+                <span class="ui-chip">small</span>
+                <span class="ui-code">triage-i11</span>
+              </div>
+              <p class="ui-desc">Not started (original Loadout lobby widget and dispatch still unread).</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Tutorial HUD (Look A · Comms Strip)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Match original ping sampling, draw scoreboard ping column, and remove HitLedger allocation [NET-11, NET-12, HUD-20]</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">netcode</span>
+                
+                <span class="ui-code">net-lobby-ping-and-hitledger</span>
+              </div>
+              <p class="ui-desc">Traced in the network and ping-kick reviews, not started.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Online Pre-Match Lobby, Pause Menu — SCORE Tab, Quick Scoreboard (Hold Z — Face-Off, Versus &amp; Nov 4 OG/Candidates)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Respawn list can stay up to 1 s stale if a launch-list message drops [NET-06]</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">netcode</span>
+                
+                <span class="ui-code">net-launch-list-packet-loss</span>
+              </div>
+              <p class="ui-desc">Accepted by the far-launch ruling; original per-packet resend unread.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Respawn &amp; Launch Point Screen</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Minor lesson banner, countdown-line, barrier timing, and recapture lock details [LS-10, LS-11, LS-24, LS-27]</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">lessons</span>
+                
+                <span class="ui-code">lessons-minor-flow-and-banner-details</span>
+              </div>
+              <p class="ui-desc">Traced minor lesson details, not started.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Match Start (&quot;Remain Calm&quot;) &amp; Launch Countdown Banner, Tutorial HUD (Look A · Comms Strip)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Split-screen held and results scoreboard shows player 1&#39;s view</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">interface</span>
+                
+                <span class="ui-code">ui-splitscreen-scoreboard-view</span>
+              </div>
+              <p class="ui-desc">Noted page-side follow-up, not started.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Quick Scoreboard (Hold Z — Face-Off, Versus &amp; Nov 4 OG/Candidates), After-Action Results (Debrief Look A + Escape Run Results), Split-Screen HUD (2P Side-by-Side, Stacked &amp; Per-Seat Menus)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Long player names truncate the clan tag first</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">interface</span>
+                
+                <span class="ui-code">ui-name-tag-truncation</span>
+              </div>
+              <p class="ui-desc">Noted page-side follow-up, not started.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Start Menu — Social, Chat &amp; Leaderboards, Ship Tags &amp; Structure Health Bars (GPU-Baked Atlas)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Check respawn-menu timer format and scoreboard level display [HUD-02, HUD-03]</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">interface</span>
+                
+                <span class="ui-code">ui-respawn-timer-and-scoreboard-level</span>
+              </div>
+              <p class="ui-desc">Traced open reads from the HUD audit.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Pause Menu — SCORE Tab, Quick Scoreboard (Hold Z — Face-Off, Versus &amp; Nov 4 OG/Candidates), Respawn &amp; Launch Point Screen</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Far launch-list probe naming and departed-owner label [HUD-04, HUD-21]</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">interface</span>
+                
+                <span class="ui-code">ui-far-probe-labels</span>
+              </div>
+              <p class="ui-desc">Traced follow-ups from the far-launch reviews.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Respawn &amp; Launch Point Screen</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Minor HUD chime timing edges: death update, post-launch 0.1 s, end banner [SND-09 to SND-12]</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">sound</span>
+                
+                <span class="ui-code">sound-hud-chime-timing-edges</span>
+              </div>
+              <p class="ui-desc">Traced tiny audio timing edges (barely noticeable).</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Match End Banner (Decisive / Strategic Victory &amp; Defeat)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Results screens: the other menu sounds</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">sound</span>
+                <span class="ui-chip">large</span>
+                <span class="ui-code">sound-results-menu-other</span>
+              </div>
+              <p class="ui-desc">Found 2026-12-06 while testing the Fame sounds: the original has about 180 sound links on the results screens (page turns, hovers, award cards, battery explosions on the ship status page) that ours draws in silence. Their exact moments still have to be read from the original, then tests and a build.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> After-Action Results (Debrief Look A + Escape Run Results)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Split-screen on opposite teams: the second player sees his own team far radar contacts</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">netcode</span>
+                <span class="ui-chip">medium</span>
+                <span class="ui-code">net-splitscreen-radar-second-list</span>
+              </div>
+              <p class="ui-desc">Found 2026-12-06: the server sends one far-contact list per connection, for the first player team. After the privacy fix the second player on the other team sees no far contacts. Sending him his own team list costs an estimated 4 to 11 kB a second, only for couch players on opposite teams; it comes with the next network release, measured first.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Remastered Vector Radar / Scanner (Small &amp; Large), Split-Screen HUD (2P Side-by-Side, Stacked &amp; Per-Seat Menus)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Pre-public security: a bot&#39;s chase target can be sent to a team that has not detected it</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">netcode</span>
+                
+                <span class="ui-code">net-entry-chase-target-radar</span>
+              </div>
+              <p class="ui-desc">Found 2026-12-06 by the review of the ship-entry fix: for one snapshot the server can send a far, uncloaked enemy that the viewer&#39;s team has not detected on radar. A player sees nothing; a modified page could read the position. Cloaked ships are never sent.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Remastered Vector Radar / Scanner (Small &amp; Large)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">The upgrade screen you picked on 4 November (#2 revised) as the default</span>
+                <span class="ui-chip">to-do</span>
+                <span class="ui-chip">interface</span>
+                <span class="ui-chip">medium</span>
+                <span class="ui-code">ui-upgrade-screen-your-pick</span>
+              </div>
+              <p class="ui-desc">Found in the branch sweep of 7 December: built as the default on 4 November, never merged; the game still shows the October screen. Next: re-base onto today&#39;s menus, typecheck and the interface tests, show it to you once, land.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Pause Menu — UPGRADE Tab (Current Default OG Placeholder), Upgrade Screen — Nov 4 Pick (#2 Revised)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Three interface rounds from 4 November: still wanted?</span>
+                <span class="ui-chip">waiting-on-owner</span>
+                <span class="ui-chip">interface</span>
+                <span class="ui-chip">small</span>
+                <span class="ui-code">decide-ui-rounds-november</span>
+              </div>
+              <p class="ui-desc">Found in the branch sweep of 7 December: a results screen (ten looks), score header round 9 (six tickets-left looks) and the sector map (ten looks) were built behind switches and never picked; their review pages were on the old account. One answer from you: put them up again for a pick, or archive them.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Pause Menu — UPGRADE Tab (Current Default OG Placeholder), Upgrade Screen — Nov 4 Pick (#2 Revised), Quick Scoreboard (Hold Z — Face-Off, Versus &amp; Nov 4 OG/Candidates)</span></div>
+            </div>
+          </li>
+          <li class="ui-row">
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">A few HUD text tables grow without limit over a long session</span>
+                <span class="ui-chip">follow-up</span>
+                <span class="ui-chip">graphics-and-speed</span>
+                <span class="ui-chip">small</span>
+                <span class="ui-code">perf-hud-text-tables-unbounded</span>
+              </div>
+              <p class="ui-desc">Noticed 7 December while locking the cockpit text fix: the kill feed&#39;s name lists, the text tables kept per screen size across resizes, and the words each message table has banked are never pruned on main. Harmless in one match; over many matches and resizes they only grow. Not started; own small piece after the word-width fix lands.</p>
+              <div class="ui-meta"><span><strong>Affects:</strong> Full Conquest In-Game HUD Composite, Kill Feed Console &amp; In-Match Chat Overlay, GPU HUD Cockpit Stage &amp; Atlas Baker (hud-gpu/*)</span></div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section" id="screens-menus">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Screens &amp; Menus</span>
+          <span class="section-count">24</span>
+        </h2>
+        <ul class="ui-list">
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="first-visit download prompt front-end &amp; pre-match built (custom look) unreviewed asks first-time visitors whether to cache all game files locally in cache storage or play without downloading. src/client/preload/download-prompt.ts src/client/preload/download-choice.ts src/client/panel-style.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">First-Visit Download Prompt</span>
+                <span class="ui-chip">Front-End &amp; Pre-Match</span>
+                <span class="ui-chip ui-chip-build">Built (Custom Look)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Asks first-time visitors whether to cache all game files locally in Cache Storage or play without downloading.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 3 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/preload/download-prompt.ts, src/client/preload/download-choice.ts, src/client/panel-style.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="preload / downloading game files screen front-end &amp; pre-match built (custom look) unreviewed displays cached bytes, file count, transfer speed, eta, and &quot;continue to the menu&quot; (background download bar). src/client/preload/preload-screen.ts src/client/preload/preload-worker.ts src/client/preload/preload-list.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Preload / Downloading Game Files Screen</span>
+                <span class="ui-chip">Front-End &amp; Pre-Match</span>
+                <span class="ui-chip ui-chip-build">Built (Custom Look)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Displays cached bytes, file count, transfer speed, ETA, and &quot;Continue to the menu&quot; (background download bar).</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/preload/preload-screen.ts, src/client/preload/preload-worker.ts, src/client/preload/preload-list.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="title screen (&quot;press [enter / a] to play&quot;) front-end &amp; pre-match built (placeholder look) unreviewed our atkinson wordmark over the 3d black-hole menu background with the original 1.0s logo / 2.0s prompt timing. src/client/title-screen.ts src/client/menu-background.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Title Screen (&quot;Press [Enter / A] to Play&quot;)</span>
+                <span class="ui-chip">Front-End &amp; Pre-Match</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Our Atkinson wordmark over the 3D black-hole menu background with the original 1.0s logo / 2.0s prompt timing.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/title-screen.ts, src/client/menu-background.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="main menu (play / training / hangar / profile / quit) front-end &amp; pre-match built (preliminary) unreviewed original column order minus credits &amp; store, paired with the start menu top-right bar (social / chat / settings / leaderboards) over the 3d menu background. src/client/menu.ts src/client/main-menu-model.ts src/client/menu-maps.ts src/client/menu-background-view.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Main Menu (Play / Training / Hangar / Profile / Quit)</span>
+                <span class="ui-chip">Front-End &amp; Pre-Match</span>
+                <span class="ui-chip ui-chip-build">Built (Preliminary)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Original column order minus Credits &amp; Store, paired with the Start menu top-right bar (Social / Chat / Settings / Leaderboards) over the 3D menu background.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 5 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/menu.ts, src/client/main-menu-model.ts, src/client/menu-maps.ts, src/client/menu-background-view.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="hangar — ship select &amp; paint system front-end &amp; pre-match built (custom look) unreviewed 15-ship grid, 3-slot loadout picker, inspect class/abilities view, auto-level per-ship selector, and hangar paint skin selector. src/client/ship-select.ts src/client/menu.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Hangar — Ship Select &amp; Paint System</span>
+                <span class="ui-chip">Front-End &amp; Pre-Match</span>
+                <span class="ui-chip ui-chip-build">Built (Custom Look)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">15-ship grid, 3-slot loadout picker, INSPECT class/abilities view, Auto-Level per-ship selector, and Hangar Paint skin selector.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 4 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/ship-select.ts, src/client/menu.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="escape run — contracts &amp; crew assignment front-end &amp; pre-match built (dev / test mode) unreviewed contract selection screen, contract detail popup, crew role assignment, and specialist picker (?dev=1). src/client/escape-lobby-online.ts src/client/menu.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Escape Run — Contracts &amp; Crew Assignment</span>
+                <span class="ui-chip">Front-End &amp; Pre-Match</span>
+                <span class="ui-chip ui-chip-build">Built (Dev / Test Mode)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Contract selection screen, contract detail popup, crew role assignment, and specialist picker (?dev=1).</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 4 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/escape-lobby-online.ts, src/client/menu.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="online pre-match lobby front-end &amp; pre-match built (approved oct 29 mock) unreviewed conquest fleet lobby with 3-slot loadout, 15-ship grid, red/blue team rosters with emblems, ready button, switch team, and live lobby chat. src/client/lobby-screen.ts src/client/lobby-panel.ts src/client/ship-select.ts  net-lobby-ping-and-hitledger match original ping sampling, draw scoreboard ping column, and remove hitledger allocation [net-11, net-12, hud-20]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Online Pre-Match Lobby</span>
+                <span class="ui-chip">Front-End &amp; Pre-Match</span>
+                <span class="ui-chip ui-chip-build">Built (Approved Oct 29 Mock)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Conquest Fleet lobby with 3-slot loadout, 15-ship grid, Red/Blue team rosters with emblems, Ready button, Switch Team, and live Lobby Chat.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 3 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/lobby-screen.ts, src/client/lobby-panel.ts, src/client/ship-select.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Match original ping sampling, draw scoreboard ping column, and remove HitLedger allocation [NET-11, NET-12, HUD-20]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="start menu — social, chat &amp; leaderboards start menu (rounded tiles) locked (rounded tiles theme) unreviewed owner-picked rounded tiles theme (?menulook=11, 6/4/3 px corners, white focus ring) across social (party/friends/requests/muted), chat channels, and leaderboards. src/client/start-menu.ts src/client/start-menu-social.ts src/client/start-menu-tabs.ts src/client/menu-themes.ts  ui-name-tag-truncation long player names truncate the clan tag first">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Start Menu — Social, Chat &amp; Leaderboards</span>
+                <span class="ui-chip">Start Menu (Rounded Tiles)</span>
+                <span class="ui-chip ui-chip-build">Locked (Rounded Tiles Theme)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Owner-picked Rounded Tiles theme (?menulook=11, 6/4/3 px corners, white focus ring) across Social (party/friends/requests/muted), Chat channels, and Leaderboards.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 6 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/start-menu.ts, src/client/start-menu-social.ts, src/client/start-menu-tabs.ts, src/client/menu-themes.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Long player names truncate the clan tag first</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="start menu — settings (controls / graphics / audio / hud / privacy / account) start menu (rounded tiles) locked (rounded tiles theme) unreviewed category tile grid and subpages for controls (key bindings + structure shortcuts), graphics, audio, hud toggles, privacy, and account rename. src/client/start-menu-tabs.ts src/client/menu-themes.ts src/client/ui-tokens.json  decide-structure-shortcuts-online structure shortcuts online: keep free or add menu-like drawback? [oc-20]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Start Menu — Settings (Controls / Graphics / Audio / HUD / Privacy / Account)</span>
+                <span class="ui-chip">Start Menu (Rounded Tiles)</span>
+                <span class="ui-chip ui-chip-build">Locked (Rounded Tiles Theme)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Category tile grid and subpages for Controls (key bindings + Structure shortcuts), Graphics, Audio, HUD toggles, Privacy, and Account rename.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 5 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/start-menu-tabs.ts, src/client/menu-themes.ts, src/client/ui-tokens.json</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="waiting-on-owner">[waiting-on-owner] Structure shortcuts online: keep free or add menu-like drawback? [OC-20]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="in-match start menu (match tab, scoreboard, player card &amp; leave confirm) start menu (rounded tiles) locked (rounded tiles theme) unreviewed esc / options slide-over during play: next ship switcher with per-ship auto-level dropdown, integrated scoreboard &amp; player card, settings, and leave match confirmation. src/client/start-menu.ts src/client/start-menu-game.ts src/client/start-menu-score.ts src/client/start-menu-player.ts  ui-leveled-up-focus-and-tips hide leveled up bar under hud overlays and align tip triggers [hud-22, hud-23, hud-05, hud-06]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">In-Match Start Menu (Match Tab, Scoreboard, Player Card &amp; Leave Confirm)</span>
+                <span class="ui-chip">Start Menu (Rounded Tiles)</span>
+                <span class="ui-chip ui-chip-build">Locked (Rounded Tiles Theme)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Esc / Options slide-over during play: NEXT SHIP switcher with per-ship Auto-Level dropdown, integrated Scoreboard &amp; Player Card, Settings, and Leave Match confirmation.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 5 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/start-menu.ts, src/client/start-menu-game.ts, src/client/start-menu-score.ts, src/client/start-menu-player.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="match loading screen front-end &amp; pre-match built (placeholder look) unreviewed team banner, strategic &amp; decisive victory goals, rotating region events/tips, and asset/pipeline loading progress. src/client/loading-screen.ts src/client/loading-model.ts src/client/loading-setup.ts  load-rehearse-early rehearse hud during the loading wait">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Match Loading Screen</span>
+                <span class="ui-chip">Front-End &amp; Pre-Match</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Team banner, Strategic &amp; Decisive Victory Goals, rotating region events/tips, and asset/pipeline loading progress.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 1 shot · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/loading-screen.ts, src/client/loading-model.ts, src/client/loading-setup.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] Rehearse HUD during the loading wait</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="match start (&quot;remain calm&quot;) &amp; launch countdown banner in-match overlays built (original art live via /ref-ui/) unreviewed pre-match &quot;remain calm&quot; countdown banner and per-player launch countdown banner with team frame, colour cycle, and bound confirm key/pad glyph. src/client/start-banner.ts src/client/launch-banner.ts  lessons-minor-flow-and-banner-details minor lesson banner, countdown-line, barrier timing, and recapture lock details [ls-10, ls-11, ls-24, ls-27]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Match Start (&quot;Remain Calm&quot;) &amp; Launch Countdown Banner</span>
+                <span class="ui-chip">In-Match Overlays</span>
+                <span class="ui-chip ui-chip-build">Built (Original Art Live via /ref-ui/)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Pre-match &quot;Remain Calm&quot; countdown banner and per-player Launch countdown banner with team frame, colour cycle, and bound Confirm key/pad glyph.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 4 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/start-banner.ts, src/client/launch-banner.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Minor lesson banner, countdown-line, barrier timing, and recapture lock details [LS-10, LS-11, LS-24, LS-27]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="pause menu — map tab in-match menus built (placeholder look) unreviewed full-region interactive tactical map, legend toggle (z / r3), nebula &amp; region event info, and cursor waypoint comms menu. src/client/pause-menu.ts src/client/map-tab.ts src/client/seat-menus.ts  ui-leveled-up-focus-and-tips hide leveled up bar under hud overlays and align tip triggers [hud-22, hud-23, hud-05, hud-06]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Pause Menu — MAP Tab</span>
+                <span class="ui-chip">In-Match Menus</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Full-region interactive tactical map, legend toggle (Z / R3), nebula &amp; region event info, and cursor waypoint comms menu.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 1 shot · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/pause-menu.ts, src/client/map-tab.ts, src/client/seat-menus.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="pause menu — upgrade tab (current default og placeholder) in-match menus built (placeholder — pending switch to #2 revised) unreviewed faithful cheap og upgrade layout currently live by default (mags + 5 systems, rank rows, stats sidebar, auto-level preset editor). src/client/upgrade-menu.ts src/client/auto-level-view.ts src/client/upgrade-sheet.ts src/client/upgrade-text.ts  ui-upgrade-screen-your-pick the upgrade screen you picked on 4 november (#2 revised) as the default decide-ui-rounds-november three interface rounds from 4 november: still wanted?">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Pause Menu — UPGRADE Tab (Current Default OG Placeholder)</span>
+                <span class="ui-chip">In-Match Menus</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder — Pending Switch to #2 Revised)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Faithful cheap OG upgrade layout currently live by default (Mags + 5 systems, rank rows, stats sidebar, Auto-Level preset editor).</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 3 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/upgrade-menu.ts, src/client/auto-level-view.ts, src/client/upgrade-sheet.ts, src/client/upgrade-text.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] The upgrade screen you picked on 4 November (#2 revised) as the default</a> <a class="ui-tl-pill" href="../" title="waiting-on-owner">[waiting-on-owner] Three interface rounds from 4 November: still wanted?</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="upgrade screen — nov 4 pick (#2 revised) in-match menus picked (not yet default) unreviewed owner&#39;s nov 4 picked redesign (#2 revised): dark glass framed window, 6 system hex tiles, at-unlock + in-match rank cards with green/red stat diffs, ship emblem + stat bars + mags next-pick rail. src/client/upgrade-screen.ts src/client/upgrade-variants.ts src/client/score-ui.ts  ui-upgrade-screen-your-pick the upgrade screen you picked on 4 november (#2 revised) as the default decide-ui-rounds-november three interface rounds from 4 november: still wanted?">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Upgrade Screen — Nov 4 Pick (#2 Revised)</span>
+                <span class="ui-chip">In-Match Menus</span>
+                <span class="ui-chip ui-chip-build">Picked (Not Yet Default)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Owner&#39;s Nov 4 picked redesign (#2 revised): dark glass framed window, 6 system hex tiles, At-Unlock + In-Match rank cards with green/red stat diffs, ship emblem + stat bars + Mags next-pick rail.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 4 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/upgrade-screen.ts, src/client/upgrade-variants.ts, src/client/score-ui.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] The upgrade screen you picked on 4 November (#2 revised) as the default</a> <a class="ui-tl-pill" href="../" title="waiting-on-owner">[waiting-on-owner] Three interface rounds from 4 November: still wanted?</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="pause menu — score tab in-match menus built (stacked plate look) unreviewed stacked red/blue team scoreboard inside the pause menu with ship emblems, live original stat head icons, and team total rows. src/client/pause-menu.ts src/client/scoreboard.ts src/client/stat-heads.ts  ui-respawn-timer-and-scoreboard-level check respawn-menu timer format and scoreboard level display [hud-02, hud-03] net-lobby-ping-and-hitledger match original ping sampling, draw scoreboard ping column, and remove hitledger allocation [net-11, net-12, hud-20]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Pause Menu — SCORE Tab</span>
+                <span class="ui-chip">In-Match Menus</span>
+                <span class="ui-chip ui-chip-build">Built (Stacked Plate Look)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Stacked Red/Blue team scoreboard inside the Pause menu with ship emblems, live original stat head icons, and TEAM TOTAL rows.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/pause-menu.ts, src/client/scoreboard.ts, src/client/stat-heads.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Check respawn-menu timer format and scoreboard level display [HUD-02, HUD-03]</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Match original ping sampling, draw scoreboard ping column, and remove HitLedger allocation [NET-11, NET-12, HUD-20]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="quick scoreboard (hold z — face-off, versus &amp; nov 4 og/candidates) in-match overlays built (face-off live + og/candidates in review) unreviewed held quick scoreboard with v-key scoreboard / versus toggle, live original stat column heads (stat-heads.ts), ship emblems, nemesis/dominator marks, plus nov 4 og footprint &amp; side-by-side candidates. src/client/scoreboard.ts src/client/scoreboard-looks.ts src/client/score-ui.ts src/client/score-ui-og.ts src/client/score-ui-cands.ts src/client/stat-heads.ts  decide-ui-rounds-november three interface rounds from 4 november: still wanted? ui-splitscreen-scoreboard-view split-screen held and results scoreboard shows player 1&#39;s view ui-respawn-timer-and-scoreboard-level check respawn-menu timer format and scoreboard level display [hud-02, hud-03] net-lobby-ping-and-hitledger match original ping sampling, draw scoreboard ping column, and remove hitledger allocation [net-11, net-12, hud-20] triage-f10 kill and assist credit details, scoreboard ties, escape run newcomers">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Quick Scoreboard (Hold Z — Face-Off, Versus &amp; Nov 4 OG/Candidates)</span>
+                <span class="ui-chip">In-Match Overlays</span>
+                <span class="ui-chip ui-chip-build">Built (Face-Off Live + OG/Candidates in Review)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Held quick scoreboard with V-key SCOREBOARD / VERSUS toggle, live original stat column heads (stat-heads.ts), ship emblems, Nemesis/Dominator marks, plus Nov 4 OG footprint &amp; side-by-side candidates.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 5 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/scoreboard.ts, src/client/scoreboard-looks.ts, src/client/score-ui.ts, src/client/score-ui-og.ts, src/client/score-ui-cands.ts, src/client/stat-heads.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="waiting-on-owner">[waiting-on-owner] Three interface rounds from 4 November: still wanted?</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Split-screen held and results scoreboard shows player 1&#39;s view</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Check respawn-menu timer format and scoreboard level display [HUD-02, HUD-03]</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Match original ping sampling, draw scoreboard ping column, and remove HitLedger allocation [NET-11, NET-12, HUD-20]</a> <a class="ui-tl-pill" href="../" title="to-do">[to-do] Kill and assist credit details, scoreboard ties, Escape Run newcomers</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="structure menu (transfer ore / upgrade / change ship) in-match menus built (placeholder look) unreviewed opens at owned structures on interact (f / a): shows ore hold, structure level &amp; upgrade progress bar, transfer ore hold, and 2s change ship deconstruct. src/client/structure-menu.ts  decide-structure-shortcuts-online structure shortcuts online: keep free or add menu-like drawback? [oc-20]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Structure Menu (Transfer Ore / Upgrade / Change Ship)</span>
+                <span class="ui-chip">In-Match Menus</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Opens at owned structures on Interact (F / A): shows ore hold, structure level &amp; upgrade progress bar, Transfer Ore hold, and 2s Change Ship deconstruct.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 1 shot · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/structure-menu.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="waiting-on-owner">[waiting-on-owner] Structure shortcuts online: keep free or add menu-like drawback? [OC-20]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="tactical comms radial wheel in-match overlays built (placeholder look, gpu stage) unreviewed 8-way radial comms wheel (hold c / d-pad up) with custom icons from comm-icons.ts; places 15s team waypoints on scanner &amp; world. src/client/comm-view.ts src/client/comm-icons.ts src/client/hud-gpu/panel-wheel.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Tactical Comms Radial Wheel</span>
+                <span class="ui-chip">In-Match Overlays</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look, GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">8-way radial comms wheel (hold C / D-pad Up) with custom icons from comm-icons.ts; places 15s team waypoints on scanner &amp; world.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 1 shot · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/comm-view.ts, src/client/comm-icons.ts, src/client/hud-gpu/panel-wheel.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="respawn &amp; launch point screen in-match menus built (faithful placeholder) unreviewed region map with launch point ring &amp; under attack blink, previous/next launch point selector, 3 loadout cards with auto-level dropdown, and wave countdown banner. src/client/respawn-screen.ts src/client/respawn-controls.ts  ui-respawn-timer-and-scoreboard-level check respawn-menu timer format and scoreboard level display [hud-02, hud-03] ui-far-probe-labels far launch-list probe naming and departed-owner label [hud-04, hud-21] net-launch-list-packet-loss respawn list can stay up to 1 s stale if a launch-list message drops [net-06]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Respawn &amp; Launch Point Screen</span>
+                <span class="ui-chip">In-Match Menus</span>
+                <span class="ui-chip ui-chip-build">Built (Faithful Placeholder)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Region map with launch point ring &amp; UNDER ATTACK blink, Previous/Next launch point selector, 3 loadout cards with Auto-Level dropdown, and wave countdown banner.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 3 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/respawn-screen.ts, src/client/respawn-controls.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Check respawn-menu timer format and scoreboard level display [HUD-02, HUD-03]</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Far launch-list probe naming and departed-owner label [HUD-04, HUD-21]</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Respawn list can stay up to 1 s stale if a launch-list message drops [NET-06]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="match end banner (decisive / strategic victory &amp; defeat) post-match built (original art live via /ref-ui/) unreviewed full-width animated end-of-match band with victory/defeat, decisive/strategic reason, team scores, and match clock before transitioning to after-action results. src/client/match-end-banner.ts  sound-hud-chime-timing-edges minor hud chime timing edges: death update, post-launch 0.1 s, end banner [snd-09 to snd-12]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Match End Banner (Decisive / Strategic Victory &amp; Defeat)</span>
+                <span class="ui-chip">Post-Match</span>
+                <span class="ui-chip ui-chip-build">Built (Original Art Live via /ref-ui/)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Full-width animated end-of-match band with Victory/Defeat, Decisive/Strategic reason, team scores, and match clock before transitioning to After-Action Results.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 3 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/match-end-banner.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Minor HUD chime timing edges: death update, post-launch 0.1 s, end banner [SND-09 to SND-12]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="after-action results (debrief look a + escape run results) post-match locked (look a · debrief) unreviewed single-screen debrief combining fame category bars (with counting audio), tactical action hex tiles, ace pilot medals, and full 24-pilot scoreboard. src/client/results.ts src/client/conquest-hud.ts src/client/escape-hud.ts src/client/score-icons.ts  ui-splitscreen-scoreboard-view split-screen held and results scoreboard shows player 1&#39;s view sound-results-menu-other results screens: the other menu sounds">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">After-Action Results (Debrief Look A + Escape Run Results)</span>
+                <span class="ui-chip">Post-Match</span>
+                <span class="ui-chip ui-chip-build">Locked (Look A · Debrief)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Single-screen debrief combining Fame category bars (with counting audio), Tactical Action hex tiles, Ace Pilot medals, and full 24-pilot scoreboard.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 4 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/results.ts, src/client/conquest-hud.ts, src/client/escape-hud.ts, src/client/score-icons.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Split-screen held and results scoreboard shows player 1&#39;s view</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Results screens: the other menu sounds</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="disconnect / drop &amp; auto-rejoin panel system overlays built (custom look) unreviewed controller- and keyboard-navigable modal shown on disconnect or match failure with automatic 3s rejoin countdown and &quot;back to menu&quot; escape hatch. src/client/drop-panel.ts src/client/plain-panel.ts src/client/panel-style.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Disconnect / Drop &amp; Auto-Rejoin Panel</span>
+                <span class="ui-chip">System Overlays</span>
+                <span class="ui-chip ui-chip-build">Built (Custom Look)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Controller- and keyboard-navigable modal shown on disconnect or match failure with automatic 3s rejoin countdown and &quot;Back to menu&quot; escape hatch.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 1 shot</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/drop-panel.ts, src/client/plain-panel.ts, src/client/panel-style.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="idle warning &amp; disconnect pop-up system overlays built (original plate via /ref-ui/) unreviewed displays countdown before idle kick (opt-in server flag) using generic_pop_up.png backing when /ref-ui/ is served. src/client/idle-warning.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Idle Warning &amp; Disconnect Pop-Up</span>
+                <span class="ui-chip">System Overlays</span>
+                <span class="ui-chip ui-chip-build">Built (Original Plate via /ref-ui/)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Displays countdown before idle kick (opt-in server flag) using generic_pop_up.png backing when /ref-ui/ is served.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/idle-warning.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section" id="hud-pieces">
+        <h2 class="section-heading">
+          <span class="section-heading-title">In-Game HUD Pieces</span>
+          <span class="section-count">17</span>
+        </h2>
+        <ul class="ui-list">
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="full conquest in-game hud composite hud modes &amp; composite built (dead star view default) unreviewed complete in-match conquest hud: top-center score header, bottom-center system tray, bottom-left vector radar + structure/commandeer boxes, bottom-right kill feed, world ship tags. src/client/hud-view-deadstar.ts src/client/hud-view.ts src/client/hud-views.ts src/client/hud-model.ts src/client/hud-frame.ts  ui-leveled-up-focus-and-tips hide leveled up bar under hud overlays and align tip triggers [hud-22, hud-23, hud-05, hud-06] perf-hud-text-tables-unbounded a few hud text tables grow without limit over a long session">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Full Conquest In-Game HUD Composite</span>
+                <span class="ui-chip">HUD Modes &amp; Composite</span>
+                <span class="ui-chip ui-chip-build">Built (Dead Star View Default)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Complete in-match Conquest HUD: top-center Score Header, bottom-center System Tray, bottom-left Vector Radar + Structure/Commandeer boxes, bottom-right Kill Feed, world Ship Tags.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 4 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/hud-view-deadstar.ts, src/client/hud-view.ts, src/client/hud-views.ts, src/client/hud-model.ts, src/client/hud-frame.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] A few HUD text tables grow without limit over a long session</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="system tray (hexagons 15.1 + bars 20.3 / capsule r1 + active glow + key hint symbols) core cockpit pieces locked (15.1 + 20.3 + r1 capsule) unreviewed 5 regular 62px hexagons with corner-wrapping rank ticks, plain black locked slots, medium active skill glow, capsule r1 shield/armor/xp/ore bars with steel-to-white overshield, and crisp vector mouse/key/pad hint symbols. src/client/hud-view-deadstar.ts src/client/hud-icons.ts src/client/tray-hints.ts src/client/bar-looks.ts  ui-leveled-up-focus-and-tips hide leveled up bar under hud overlays and align tip triggers [hud-22, hud-23, hud-05, hud-06]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">System Tray (Hexagons 15.1 + Bars 20.3 / Capsule r1 + Active Glow + Key Hint Symbols)</span>
+                <span class="ui-chip">Core Cockpit Pieces</span>
+                <span class="ui-chip ui-chip-build">Locked (15.1 + 20.3 + r1 Capsule)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">5 regular 62px hexagons with corner-wrapping rank ticks, plain black locked slots, medium active skill glow, Capsule r1 Shield/Armor/XP/Ore bars with steel-to-white overshield, and crisp vector mouse/key/pad hint symbols.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 4 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/hud-view-deadstar.ts, src/client/hud-icons.ts, src/client/tray-hints.ts, src/client/bar-looks.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] Hide LEVELED UP bar under HUD overlays and align tip triggers [HUD-22, HUD-23, HUD-05, HUD-06]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="conquest score header (tickets, rates &amp; 0.05/s gold drain ticks) core cockpit pieces locked (8.17 on 8.1 length, gpu stage) unreviewed owner-designed score header: team scores counting up at outer ends, glass bars growing from outer ends toward center diamond, +x.xx/s drain rates, full-width gold drain ticks (1 tick = 0.05/s), and outpost capture/loss/upgrade alerts. src/client/hud-view.ts src/client/hud-gpu/score-header-gpu.ts  hud-outpost-alert-read verify lost outpost and upgraded hud banner triggers [hud-01]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Conquest Score Header (Tickets, Rates &amp; 0.05/s Gold Drain Ticks)</span>
+                <span class="ui-chip">Core Cockpit Pieces</span>
+                <span class="ui-chip ui-chip-build">Locked (8.17 on 8.1 Length, GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Owner-designed score header: team scores counting up at outer ends, glass bars growing from outer ends toward center diamond, +x.xx/s drain rates, full-width gold drain ticks (1 tick = 0.05/s), and outpost capture/loss/upgrade alerts.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/hud-view.ts, src/client/hud-gpu/score-header-gpu.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] Verify LOST OUTPOST and UPGRADED HUD banner triggers [HUD-01]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="remastered vector radar / scanner (small &amp; large) core cockpit pieces locked (vector remaster default) unreviewed exact original 0.25s scanner pulse &amp; linger parity drawn with our crisp vector radar view; supports small/large size, ship/sector/region zoom range, damage flashes, and launch points. src/client/minimap.ts src/client/scanner-model.ts src/client/radar-vector.ts  triage-f16 authoritative radar contact caps (32 cargo, 64 damage marks) without merging rebuilt lives [f16, hud-32] net-splitscreen-radar-second-list split-screen on opposite teams: the second player sees his own team far radar contacts net-entry-chase-target-radar pre-public security: a bot&#39;s chase target can be sent to a team that has not detected it">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Remastered Vector Radar / Scanner (Small &amp; Large)</span>
+                <span class="ui-chip">Core Cockpit Pieces</span>
+                <span class="ui-chip ui-chip-build">Locked (Vector Remaster Default)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Exact original 0.25s scanner pulse &amp; linger parity drawn with our crisp vector radar view; supports small/large size, Ship/Sector/Region zoom range, damage flashes, and launch points.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/minimap.ts, src/client/scanner-model.ts, src/client/radar-vector.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] Authoritative radar contact caps (32 cargo, 64 damage marks) without merging rebuilt lives [F16, HUD-32]</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Split-screen on opposite teams: the second player sees his own team far radar contacts</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Pre-public security: a bot&#39;s chase target can be sent to a team that has not detected it</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="conquest corner warning banners (home base exposed / cannon control imminent) alerts &amp; banners built (placeholder look, gpu stage) unreviewed drifters blue (top-left) and scavengers red (top-right) sliding corner banners with home-base / exclamation diamond glyphs. src/client/hud-banners.ts src/client/hud-gpu/panel-banners.ts  hud-outpost-alert-read verify lost outpost and upgraded hud banner triggers [hud-01]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Conquest Corner Warning Banners (Home Base Exposed / Cannon Control Imminent)</span>
+                <span class="ui-chip">Alerts &amp; Banners</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look, GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Drifters blue (top-left) and Scavengers red (top-right) sliding corner banners with home-base / exclamation diamond glyphs.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/hud-banners.ts, src/client/hud-gpu/panel-banners.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] Verify LOST OUTPOST and UPGRADED HUD banner triggers [HUD-01]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="killer banner (&quot;destroyed by&quot;) alerts &amp; banners built (placeholder look) unreviewed full-width death band showing killer name, ship, level, family color strip, killed you / you killed totals, and nemesis / dominator tag (in at 1s, out by 5s). src/client/killer-banner.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Killer Banner (&quot;Destroyed By&quot;)</span>
+                <span class="ui-chip">Alerts &amp; Banners</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Full-width death band showing killer name, ship, level, family color strip, KILLED YOU / YOU KILLED totals, and NEMESIS / DOMINATOR tag (in at 1s, out by 5s).</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/killer-banner.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="out-of-region warning banner alerts &amp; banners built (placeholder look, gpu stage) unreviewed world-space red warning plate with dual skulls and stepping chevrons projected 18 units above your ship when flying outside sector borders. src/client/region-warning.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Out-of-Region Warning Banner</span>
+                <span class="ui-chip">Alerts &amp; Banners</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look, GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">World-space red warning plate with dual skulls and stepping chevrons projected 18 units above your ship when flying outside sector borders.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 1 shot</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/region-warning.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="objective edge arrows (exposed home base &amp; capital ship) world &amp; edge indicators built (placeholder look, gpu stage) unreviewed double-chevron pointers pinned to the screen edge pointing toward an off-screen exposed home base (cog + level digit) or visiting capital ship. src/client/objective-view.ts src/client/objective-markers.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Objective Edge Arrows (Exposed Home Base &amp; Capital Ship)</span>
+                <span class="ui-chip">World &amp; Edge Indicators</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look, GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Double-chevron pointers pinned to the screen edge pointing toward an off-screen exposed home base (cog + level digit) or visiting capital ship.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/objective-view.ts, src/client/objective-markers.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="ship tags &amp; structure health bars (gpu-baked atlas) world &amp; edge indicators built (placeholder look, gpu stage) unreviewed under-ship shield/armor/overshield bars, status diamond (default / commandeerable / nemesis / dominator), level, and pilot name#tag baked into webgpu atlas across 4 locked palettes. src/client/ship-tags.ts src/client/ship-tag-model.ts src/client/hud-gpu/templates/ship-tag.ts src/client/hud-gpu/hud-bake.ts  ui-name-tag-truncation long player names truncate the clan tag first">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Ship Tags &amp; Structure Health Bars (GPU-Baked Atlas)</span>
+                <span class="ui-chip">World &amp; Edge Indicators</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look, GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Under-ship shield/armor/overshield bars, status diamond (Default / Commandeerable / Nemesis / Dominator), level, and pilot name#tag baked into WebGPU atlas across 4 locked palettes.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 1 shot · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/ship-tags.ts, src/client/ship-tag-model.ts, src/client/hud-gpu/templates/ship-tag.ts, src/client/hud-gpu/hud-bake.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Long player names truncate the clan tag first</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="floating damage &amp; repair numbers (gpu-baked) world &amp; edge indicators built (style 1.1 live, gpu stage) unreviewed original 0.1s batched floating damage numbers in attacker team color ramps (dark ≤10 to bright ≥50) + green repair numbers, drifting within ±30° of up. src/client/damage-numbers.ts src/client/hud-gpu/templates/damage-number.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Floating Damage &amp; Repair Numbers (GPU-Baked)</span>
+                <span class="ui-chip">World &amp; Edge Indicators</span>
+                <span class="ui-chip ui-chip-build">Built (Style 1.1 Live, GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Original 0.1s batched floating damage numbers in attacker team color ramps (dark ≤10 to bright ≥50) + green repair numbers, drifting within ±30° of up.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/damage-numbers.ts, src/client/hud-gpu/templates/damage-number.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="xp &amp; tactical action popups (gpu stage) world &amp; edge indicators built (gpu stage) unreviewed world-anchored &quot;+n xp&quot; and tactical action lines (domination, kill, assist, ore) rendered on the gpu hud stage at the award location. src/client/xp-popups.ts src/client/hud-gpu/xp-popups-gpu.ts  rules-assist-award-edges assist xp pop-up for a kill off your screen: match the original">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">XP &amp; Tactical Action Popups (GPU Stage)</span>
+                <span class="ui-chip">World &amp; Edge Indicators</span>
+                <span class="ui-chip ui-chip-build">Built (GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">World-anchored &quot;+N XP&quot; and tactical action lines (DOMINATION, KILL, ASSIST, ORE) rendered on the GPU HUD stage at the award location.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 3 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/xp-popups.ts, src/client/hud-gpu/xp-popups-gpu.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] Assist XP pop-up for a kill off your screen: match the original</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="kill feed console &amp; in-match chat overlay core cockpit pieces built (faithful layout, gpu stage) unreviewed bottom-right 13-line × 30s console (killed, died, joined, left) in team colors + gpu-staged in-match chat lines. src/client/hud-view-deadstar.ts src/client/hud-gpu/panel-chat.ts src/client/hud-gpu/panel-chips.ts  perf-hud-text-tables-unbounded a few hud text tables grow without limit over a long session">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Kill Feed Console &amp; In-Match Chat Overlay</span>
+                <span class="ui-chip">Core Cockpit Pieces</span>
+                <span class="ui-chip ui-chip-build">Built (Faithful Layout, GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Bottom-right 13-line × 30s console (killed, died, joined, left) in team colors + GPU-staged in-match chat lines.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/hud-view-deadstar.ts, src/client/hud-gpu/panel-chat.ts, src/client/hud-gpu/panel-chips.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] A few HUD text tables grow without limit over a long session</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="capital ship visit &amp; escape run hud panel + story box hud modes &amp; composite built (placeholder look, gpu stage) unreviewed top-center warp countdown banner, capital ship silhouette with 5 live battery/warp-core status nodes, jump/specialist info lines, and discovery story transmission box. src/client/hud-capital-panel.ts src/client/hud-gpu/capital-ship-gpu.ts src/client/hud-gpu/capital-bar-gpu.ts src/client/hud-gpu/panel-story.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Capital Ship Visit &amp; Escape Run HUD Panel + Story Box</span>
+                <span class="ui-chip">HUD Modes &amp; Composite</span>
+                <span class="ui-chip ui-chip-build">Built (Placeholder Look, GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Top-center warp countdown banner, capital ship silhouette with 5 live battery/warp-core status nodes, jump/specialist info lines, and Discovery story transmission box.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 3 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/hud-capital-panel.ts, src/client/hud-gpu/capital-ship-gpu.ts, src/client/hud-gpu/capital-bar-gpu.ts, src/client/hud-gpu/panel-story.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="tutorial hud (look a · comms strip) hud modes &amp; composite picked (look a, gpu stage) unreviewed amber-accented objective pill, helper story band with hex pilot portrait, 4-anchor tips, and center exit prompt driven by the original tutorial hud graph. (preview rendered directly from hud-tutorial.ts css &amp; portraitsvg over live conquest hud still.) src/client/hud-tutorial.ts src/client/tutorial-hud.ts src/client/tutorial-hud-graph.ts src/client/hud-gpu/panel-story.ts  triage-h02 complete authored content for all three tutorial lessons [h02] triage-i11 investigate the original loadout lesson&#39;s offered ships and selection flow [i11] lessons-minor-flow-and-banner-details minor lesson banner, countdown-line, barrier timing, and recapture lock details [ls-10, ls-11, ls-24, ls-27]">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Tutorial HUD (Look A · Comms Strip)</span>
+                <span class="ui-chip">HUD Modes &amp; Composite</span>
+                <span class="ui-chip ui-chip-build">Picked (Look A, GPU Stage)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Amber-accented objective pill, helper story band with hex pilot portrait, 4-anchor tips, and center exit prompt driven by the original tutorial HUD graph. (Preview rendered directly from hud-tutorial.ts CSS &amp; portraitSvg over live Conquest HUD still.)</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 1 shot</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/hud-tutorial.ts, src/client/tutorial-hud.ts, src/client/tutorial-hud-graph.ts, src/client/hud-gpu/panel-story.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="to-do">[to-do] Complete authored content for all three tutorial lessons [H02]</a> <a class="ui-tl-pill" href="../" title="to-do">[to-do] Investigate the original Loadout lesson&#39;s offered ships and selection flow [I11]</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Minor lesson banner, countdown-line, barrier timing, and recapture lock details [LS-10, LS-11, LS-24, LS-27]</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="split-screen hud (2p side-by-side, stacked &amp; per-seat menus) hud modes &amp; composite built (compact views + per-seat menus) unreviewed independent hud viewport, scanner, tray, kill feed, respawn screen, upgrade menu, and start menu per local player (2p/4p side-by-side &amp; stacked layouts). src/client/seat-menus.ts src/client/hud-view-deadstar.ts src/client/hud-frame.ts  ui-splitscreen-scoreboard-view split-screen held and results scoreboard shows player 1&#39;s view net-splitscreen-radar-second-list split-screen on opposite teams: the second player sees his own team far radar contacts">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">Split-Screen HUD (2P Side-by-Side, Stacked &amp; Per-Seat Menus)</span>
+                <span class="ui-chip">HUD Modes &amp; Composite</span>
+                <span class="ui-chip ui-chip-build">Built (Compact Views + Per-Seat Menus)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Independent HUD viewport, scanner, tray, kill feed, respawn screen, upgrade menu, and Start menu per local player (2P/4P side-by-side &amp; stacked layouts).</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 4 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/seat-menus.ts, src/client/hud-view-deadstar.ts, src/client/hud-frame.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Split-screen held and results scoreboard shows player 1&#39;s view</a> <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] Split-screen on opposite teams: the second player sees his own team far radar contacts</a></div>
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="0" data-search="in-world hud indicators (launch ring/chevrons, lock cones, reticles &amp; aim cursors) world &amp; edge indicators built (mix of original /ref-ui/ &amp; owned textures) unreviewed world-space tactical indicators: aim/targeting cursors, lock-on cones (weapon &amp; squad), 3-layer lock-on reticles, launch ring &amp; home-base launch chevrons, capture &amp; tactical area rings. src/client/ui-maps.json src/client/original-overlays.ts ">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">In-World HUD Indicators (Launch Ring/Chevrons, Lock Cones, Reticles &amp; Aim Cursors)</span>
+                <span class="ui-chip">World &amp; Edge Indicators</span>
+                <span class="ui-chip ui-chip-build">Built (Mix of Original /ref-ui/ &amp; Owned Textures)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">World-space tactical indicators: aim/targeting cursors, lock-on cones (weapon &amp; squad), 3-layer lock-on reticles, launch ring &amp; home-base launch chevrons, capture &amp; tactical area rings.</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 3 shots · Original reference paired</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/ui-maps.json, src/client/original-overlays.ts</span></span>
+              </div>
+              
+              
+            </div>
+          </li>
+          <li class="ui-row ui-st-unreviewed" data-status="unreviewed" data-tl="1" data-search="gpu hud cockpit stage &amp; atlas baker (hud-gpu/*) architecture / gpu stage built (live webgpu overlay) unreviewed moves per-frame hud elements off dom into two 4096×4096 webgpu rgba8 atlases: tags/damage-numbers atlas (hud-bake.ts) + cockpit atlas (cockpit.ts: score header, capital ship &amp; bar, corner banners, status chips, chat lines, comms wheel, story/tutorial layer, xp popups). src/client/hud-gpu/hud-bake.ts src/client/hud-gpu/cockpit.ts src/client/hud-gpu/hud-registry.ts src/client/hud-gpu/hud-pieces.ts src/client/hud-gpu/score-header-gpu.ts src/client/hud-gpu/capital-ship-gpu.ts src/client/hud-gpu/capital-bar-gpu.ts src/client/hud-gpu/panel-banners.ts src/client/hud-gpu/panel-chat.ts src/client/hud-gpu/panel-chips.ts src/client/hud-gpu/panel-story.ts src/client/hud-gpu/panel-wheel.ts src/client/hud-gpu/xp-popups-gpu.ts  perf-hud-text-tables-unbounded a few hud text tables grow without limit over a long session load-rehearse-early rehearse hud during the loading wait">
+            <span class="ui-dot ui-dot-unreviewed" aria-hidden="true"></span>
+            <div class="ui-row-body">
+              <div class="ui-row-top">
+                <span class="ui-name">GPU HUD Cockpit Stage &amp; Atlas Baker (hud-gpu/*)</span>
+                <span class="ui-chip">Architecture / GPU Stage</span>
+                <span class="ui-chip ui-chip-build">Built (Live WebGPU Overlay)</span>
+                <span class="ui-chip ui-chip-rv-unreviewed">Unreviewed</span>
+              </div>
+              <p class="ui-desc">Moves per-frame HUD elements off DOM into two 4096×4096 WebGPU RGBA8 atlases: tags/damage-numbers atlas (hud-bake.ts) + cockpit atlas (cockpit.ts: score header, capital ship &amp; bar, corner banners, status chips, chat lines, comms wheel, story/tutorial layer, XP popups).</p>
+              <div class="ui-meta">
+                <span><strong>Captures:</strong> 2 shots</span>
+                <span><strong>Source:</strong> <span class="ui-code">src/client/hud-gpu/hud-bake.ts, src/client/hud-gpu/cockpit.ts, src/client/hud-gpu/hud-registry.ts, src/client/hud-gpu/hud-pieces.ts, src/client/hud-gpu/score-header-gpu.ts, src/client/hud-gpu/capital-ship-gpu.ts, src/client/hud-gpu/capital-bar-gpu.ts, src/client/hud-gpu/panel-banners.ts, src/client/hud-gpu/panel-chat.ts, src/client/hud-gpu/panel-chips.ts, src/client/hud-gpu/panel-story.ts, src/client/hud-gpu/panel-wheel.ts, src/client/hud-gpu/xp-popups-gpu.ts</span></span>
+              </div>
+              
+              <div class="ui-tl-row">Open timeline: <a class="ui-tl-pill" href="../" title="follow-up">[follow-up] A few HUD text tables grow without limit over a long session</a> <a class="ui-tl-pill" href="../" title="to-do">[to-do] Rehearse HUD during the loading wait</a></div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="timeline-section" id="hardcoded-assets">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Hardcoded UI Assets Inventory (Text Summary)</span>
+          <span class="section-count">200</span>
+        </h2>
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr>
+                <th>Asset Family</th>
+                <th>Format</th>
+                <th class="ui-num">Count</th>
+                <th>Source Files</th>
+                <th>Reviewed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ship Emblems</strong></td>
+                <td>SVG Vector</td>
+                <td class="ui-num">15</td>
+                <td><span class="ui-code">public/ship-emblems/marksman.svg, public/ship-emblems/bulldog.svg, public/ship-emblems/vindicator.svg, public/ship-emblems/razor.svg, public/ship-emblems/stalker.svg, public/ship-emblems/leviathan.svg</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>HUD System Glyphs</strong></td>
+                <td>Procedural SVG</td>
+                <td class="ui-num">24</td>
+                <td><span class="ui-code">src/client/hud-icons.ts (SYSTEM_GLYPHS)</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Core Ship Silhouettes</strong></td>
+                <td>Procedural SVG</td>
+                <td class="ui-num">15</td>
+                <td><span class="ui-code">src/client/hud-icons.ts (RACE_SHAPES / shipGlyphMarkup)</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>HUD Tray Vital Marks</strong></td>
+                <td>Procedural SVG</td>
+                <td class="ui-num">3</td>
+                <td><span class="ui-code">src/client/hud-icons.ts (TRAY_MARKS)</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Comms Wheel Icons</strong></td>
+                <td>Procedural SVG</td>
+                <td class="ui-num">10</td>
+                <td><span class="ui-code">src/client/comm-icons.ts (COMM_ICONS)</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Scoreboard &amp; Results Icons</strong></td>
+                <td>Procedural SVG</td>
+                <td class="ui-num">47</td>
+                <td><span class="ui-code">src/client/score-icons.ts (SHAPES), src/client/score-icons.ts (ACTION_GLYPHS)</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Scoreboard Stat Heads (7 Live Original)</strong></td>
+                <td>Original PNG (Live via /ref-ui/)</td>
+                <td class="ui-num">7</td>
+                <td><span class="ui-code">src/client/stat-heads.ts</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Tray Key Hint Symbols</strong></td>
+                <td>Procedural SVG</td>
+                <td class="ui-num">33</td>
+                <td><span class="ui-code">src/client/tray-hints.ts (hintArt)</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Procedural HUD SVGs &amp; Specimens</strong></td>
+                <td>GPU HUD Template SVG</td>
+                <td class="ui-num">15</td>
+                <td><span class="ui-code">src/client/hud-gpu/templates/ship-tag.ts, src/client/hud-gpu/templates/ship-tag.ts + src/client/ui-tokens.generated.ts, src/client/hud-gpu/templates/damage-number.ts + src/client/damage-numbers.ts, src/client/hud-capital-panel.ts + src/client/hud-gpu/capital-ship-gpu.ts, src/client/hud-banners.ts + src/client/hud-gpu/panel-banners.ts, src/client/region-warning.ts</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>In-World HUD &amp; Ring Textures</strong></td>
+                <td>PNG + KTX2 Texture</td>
+                <td class="ui-num">14</td>
+                <td><span class="ui-code">public/fx-art/ours/lock_center.png, public/fx-art/ours/lock_middle.png, public/fx-art/ours/lock_outer.png, public/fx-art/ours/progress_gauge.png, public/fx-art/ours/bomb_countdown.png, public/fx-art/ours/tag_wave.png</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td><strong>Original UI Textures Active via /ref-ui/</strong></td>
+                <td>Original PNG (Live /ref-ui/)</td>
+                <td class="ui-num">17</td>
+                <td><span class="ui-code">src/client/ui-maps.json + lock-cones.ts, src/client/aim-cursors.ts (reference), src/client/launch-indicators.ts, src/client/start-banner.ts + launch-banner.ts, src/client/launch-banner.ts, src/client/start-banner.ts</span></td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="timeline-section" id="fonts-tokens">
+        <h2 class="section-heading">
+          <span class="section-heading-title">Bundled Web Fonts &amp; Design Tokens</span>
+          <span class="section-count">9 fonts · 32 tokens</span>
+        </h2>
+        <div class="ui-table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr>
+                <th>Font Family</th>
+                <th>Status</th>
+                <th>Role</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DS Aldrich</strong></td>
+                <td><span class="ui-chip">Legacy Stand-In</span></td>
+                <td>Legacy stand-in HUD subset (?fonts=standin)</td>
+                <td><span class="ui-code">src/client/fonts/aldrich-hud.woff2</span></td>
+              </tr>
+              <tr>
+                <td><strong>Atkinson Hyperlegible Mono</strong></td>
+                <td><span class="ui-chip ui-chip-rv-approved">Active Theme</span></td>
+                <td>ACTIVE THEME — Numbers &amp; Timers (weight 600, 0.632em)</td>
+                <td><span class="ui-code">src/client/fonts/atkinson-hyperlegible-mono-latin-400-600.woff2</span></td>
+              </tr>
+              <tr>
+                <td><strong>Atkinson Hyperlegible Next</strong></td>
+                <td><span class="ui-chip ui-chip-rv-approved">Active Theme</span></td>
+                <td>ACTIVE THEME — Display &amp; Label (weights 200–800)</td>
+                <td><span class="ui-code">src/client/fonts/atkinson-hyperlegible-next-latin-400-700.woff2</span></td>
+              </tr>
+              <tr>
+                <td><strong>DS Marks</strong></td>
+                <td><span class="ui-chip ui-chip-rv-approved">Active Theme</span></td>
+                <td>ACTIVE THEME — Geometric UI Marks &amp; Arrows</td>
+                <td><span class="ui-code">src/client/fonts/ds-marks.woff2</span></td>
+              </tr>
+              <tr>
+                <td><strong>DS Oxanium 600</strong></td>
+                <td><span class="ui-chip">Legacy Stand-In</span></td>
+                <td>Legacy stand-in HUD subset (?fonts=standin)</td>
+                <td><span class="ui-code">src/client/fonts/oxanium-600-hud.woff2</span></td>
+              </tr>
+              <tr>
+                <td><strong>DS Quantico 700</strong></td>
+                <td><span class="ui-chip">Legacy Stand-In</span></td>
+                <td>Legacy stand-in HUD subset (?fonts=standin)</td>
+                <td><span class="ui-code">src/client/fonts/quantico-700-hud.woff2</span></td>
+              </tr>
+              <tr>
+                <td><strong>DS Saira Expanded 600</strong></td>
+                <td><span class="ui-chip">Legacy Stand-In</span></td>
+                <td>Legacy stand-in Display (?fonts=standin)</td>
+                <td><span class="ui-code">src/client/fonts/saira-expanded-600-hud.woff2</span></td>
+              </tr>
+              <tr>
+                <td><strong>DS Saira SemiExpanded 500</strong></td>
+                <td><span class="ui-chip">Legacy Stand-In</span></td>
+                <td>Legacy stand-in Label (?fonts=standin)</td>
+                <td><span class="ui-code">src/client/fonts/saira-semiexpanded-500-hud.woff2</span></td>
+              </tr>
+              <tr>
+                <td><strong>DS Saira SemiExpanded 600</strong></td>
+                <td><span class="ui-chip">Legacy Stand-In</span></td>
+                <td>Legacy stand-in Number (?fonts=standin)</td>
+                <td><span class="ui-code">src/client/fonts/saira-semiexpanded-600-hud.woff2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <p class="ui-foot">This public page is strictly text-only (no raw game screenshots or proprietary textures are published). Visual review of all 114 screenshots, 200 hardcoded assets, and 887 original reference textures lives in the private Local Pick Studio UI Ledger.</p>
+  </div>
+
+  <script>
+  (() => {
+    const rows = [...document.querySelectorAll('.ui-row[data-status]')];
+    const btns = [...document.querySelectorAll('.area-btn[data-filter]')];
+    const input = document.getElementById('ui-search');
+    const clear = document.getElementById('ui-clear');
+    const status = document.getElementById('ui-filter-status');
+    let filter = 'all';
+
+    function apply() {
+      const q = input.value.trim().toLowerCase();
+      const words = q ? q.split(/\s+/) : [];
+      clear.hidden = !q && filter === 'all';
+      let shown = 0;
+      for (const r of rows) {
+        const st = r.dataset.status;
+        const tl = r.dataset.tl === '1';
+        const okSt = filter === 'all' || (filter === 'timeline' ? tl : st === filter);
+        const hay = r.dataset.search || '';
+        const okQ = words.every((w) => hay.includes(w));
+        const show = okSt && okQ;
+        r.hidden = !show;
+        if (show) shown++;
+      }
+      if (filter === 'all' && !q) {
+        status.hidden = true;
+      } else {
+        status.hidden = false;
+        status.textContent = 'Showing ' + shown + ' of ' + rows.length + ' UI screens and HUD pieces.';
+      }
+    }
+
+    for (const b of btns) {
+      b.addEventListener('click', () => {
+        filter = b.dataset.filter;
+        for (const x of btns) x.classList.toggle('is-active', x === b);
+        apply();
+      });
+    }
+    input.addEventListener('input', apply);
+    clear.addEventListener('click', () => {
+      filter = 'all';
+      input.value = '';
+      for (const x of btns) x.classList.toggle('is-active', x.dataset.filter === 'all');
+      apply();
+    });
+  })();
+  </script>
+</body>
+</html>

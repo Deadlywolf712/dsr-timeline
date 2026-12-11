@@ -468,7 +468,12 @@ const html = `<!doctype html>
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../">&larr; Timeline</a>
+    <nav class="tracker-links" aria-label="Where everything is">
+      <a class="tracker-link" href="../">&larr; Timeline</a>
+      <a class="tracker-link is-current" href="./" aria-current="page">Sound</a>
+      <a class="tracker-link" href="../effects/">Effects</a>
+      <a class="tracker-link" href="../ui/">UI &amp; HUD</a>
+    </nav>
     <header class="site-header">
       <h1>Sound: where every sound is</h1>
       <p class="updated-line">Computed <strong>${esc(when)}</strong> from the sound ledger and the game's main line.</p>

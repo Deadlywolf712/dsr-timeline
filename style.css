@@ -1095,10 +1095,10 @@ a.progress-key:focus-visible {
   margin: 0.3rem 0 0;
 }
 
-/* The two buttons at the top: where every sound is, where every effect is. */
+/* The tracker buttons at the top: Timeline, Sound, Effects, UI. */
 .tracker-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
   gap: 0.6rem;
   margin: 0 0 1.1rem;
 }
@@ -1117,6 +1117,12 @@ a.progress-key:focus-visible {
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
+}
+
+.tracker-link.is-current {
+  border-color: var(--accent-way);
+  background: #17283f;
+  color: #ffffff;
 }
 
 .tracker-link:hover,
