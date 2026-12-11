@@ -1,8 +1,8 @@
 {
   "schema": "dsr-models-ledger-v1",
   "auditedDate": "2026-12-11",
-  "computedAt": "2026-12-11T17:48:28.611Z",
-  "computedDisplay": "11 Dec 2026, 12:48 PM (11 Dec 2026 17:48 UTC)",
+  "computedAt": "2026-12-11T18:19:42.908Z",
+  "computedDisplay": "11 Dec 2026, 1:19 PM (11 Dec 2026 18:19 UTC)",
   "gameCommit": "c288a361a",
   "counts": {
     "total": 204,
@@ -57,7 +57,8 @@
     "wave1bCount": 13,
     "wave1cCount": 15,
     "wave2aCount": 12,
-    "totalStagedCount": 45
+    "wave2bCount": 14,
+    "totalStagedCount": 59
   },
   "wave1a": [
     {
@@ -2779,6 +2780,1100 @@
         }
       },
       "stagedGlbKb": 4504.6
+    }
+  ],
+  "wave2b": [
+    {
+      "id": "t4-small-blastcannon",
+      "catalogId": "turret-t4-small-blastcannon",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Small Blast Cannon Turret (T4-whole)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): native 1K Tripo + TC 2K AO/Curv + MC machined gunmetal steel contrast (NM=61 verified zero AO bleed)",
+      "defect": "Clean symmetrical silhouette (Xc95=0.59%, Max=2.15%), but blurry 256px textures + high non-manifold count (NM=61, B=22) requiring light pre-bake weld.",
+      "symAxis": "X",
+      "before": {
+        "tris": 3542,
+        "xc95": 0.59,
+        "x095": 0.948,
+        "maxExact": 2.152,
+        "nm": 61,
+        "boundary": 22,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          28.3475,
+          18.4559,
+          24.6797
+        ]
+      },
+      "after": {
+        "tris": 3542,
+        "xc95": 0.59,
+        "x095": 0.948,
+        "maxExact": 2.152,
+        "nm": 61,
+        "boundary": 22,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          28.3475,
+          18.4559,
+          24.6797
+        ],
+        "bboxMin": [
+          -14.0343,
+          -12.7939,
+          -9.3999
+        ],
+        "bboxMax": [
+          14.3132,
+          5.6621,
+          15.2798
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.335,
+            0.399,
+            0.488
+          ],
+          "metal_p10_50_90": [
+            0.744,
+            0.804,
+            0.873
+          ],
+          "ao_p50": 0.791,
+          "has_emissive": false,
+          "has_teammask": false,
+          "glow_px": 0
+        }
+      },
+      "stagedGlbKb": 1426.4
+    },
+    {
+      "id": "t5-medium-beam",
+      "catalogId": "turret-t5-medium-beam",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Medium Beam / Arc / Leech Turret (T5-whole)",
+      "summary": "Pure PBR upgrade (512 -> 1024 UASTC KTX2, 0.00% BBox delta): native 1K + TC 2K AO/Curv + MC brushed industrial steel (rough 0.58 -> 0.39) preserving team-bake lights",
+      "defect": "Crisp dark industrial turret silhouette (Xc95=0.62%, Max=3.27%, NM=7), looks solid in turrets-sheet.jpg; MaterialCraft metallic/roughness contrast polish (512px -> 512/1024px) will elevate it.",
+      "symAxis": "X",
+      "before": {
+        "tris": 4234,
+        "xc95": 0.625,
+        "x095": 0.782,
+        "maxExact": 3.275,
+        "nm": 7,
+        "boundary": 3,
+        "components": 1,
+        "watertight": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          28.1827,
+          27.6327,
+          41.099
+        ]
+      },
+      "after": {
+        "tris": 4234,
+        "xc95": 0.625,
+        "x095": 0.782,
+        "maxExact": 3.275,
+        "nm": 7,
+        "boundary": 3,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          28.1827,
+          27.6327,
+          41.099
+        ],
+        "bboxMin": [
+          -14.0136,
+          -6.9479,
+          -18.7709
+        ],
+        "bboxMax": [
+          14.1691,
+          20.6848,
+          22.3281
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 1024,
+          "rough_p10_50_90": [
+            0.28,
+            0.391,
+            0.56
+          ],
+          "metal_p10_50_90": [
+            0.77,
+            0.821,
+            0.878
+          ],
+          "ao_p50": 0.83,
+          "has_emissive": true,
+          "has_teammask": true,
+          "glow_px": 9580
+        }
+      },
+      "stagedGlbKb": 3985.6
+    },
+    {
+      "id": "t6-medium-gatling",
+      "catalogId": "turret-t6-medium-gatling",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Medium Double-Gatling Turret (T6-whole)",
+      "summary": "Pure PBR upgrade (512 -> 1024 UASTC KTX2, 0.00% BBox delta): satin gunmetal housing + heat-blued twin rotary barrel sheen preserving exact team-bake lights",
+      "defect": "Badass twin rotary gatling silhouette (Xc95=0.57%, Max=3.41%, looks sharp in capital-sheet.jpg); housing reads slightly flat dark matte + NM=33 pre-bake weld.",
+      "symAxis": "X",
+      "before": {
+        "tris": 5608,
+        "xc95": 0.574,
+        "x095": 0.574,
+        "maxExact": 3.411,
+        "nm": 33,
+        "boundary": 19,
+        "components": 1,
+        "watertight": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          41.8885,
+          20.0804,
+          46.8973
+        ]
+      },
+      "after": {
+        "tris": 5608,
+        "xc95": 0.574,
+        "x095": 0.574,
+        "maxExact": 3.411,
+        "nm": 33,
+        "boundary": 19,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "1024x1024",
+        "bboxSize": [
+          41.8885,
+          20.0804,
+          46.8973
+        ],
+        "bboxMin": [
+          -20.9443,
+          1.5088,
+          -21.6832
+        ],
+        "bboxMax": [
+          20.9443,
+          21.5893,
+          25.2141
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 1024,
+          "rough_p10_50_90": [
+            0.32,
+            0.388,
+            0.488
+          ],
+          "metal_p10_50_90": [
+            0.707,
+            0.817,
+            0.92
+          ],
+          "ao_p50": 0.843,
+          "has_emissive": true,
+          "has_teammask": true,
+          "glow_px": 14750
+        }
+      },
+      "stagedGlbKb": 4731.4
+    },
+    {
+      "id": "n1-power-core",
+      "catalogId": "node-n1-power-core",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Construction Yard Power Core (N1-power-core)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): native 1K + TC 2K AO/Curv + MC satin steel/bronze ribs & crisp team-glow meridian strip",
+      "defect": "Clean ribbed tech sphere (Xc95=0.38%, Zc95=0.44%, 4,289 tris), but ships at blurry 256px (soft speculars in turrets-sheet.jpg top row).",
+      "symAxis": "X",
+      "before": {
+        "tris": 4289,
+        "xc95": 0.375,
+        "x095": 2.177,
+        "maxExact": 1.567,
+        "nm": 15,
+        "boundary": 12,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          30.234,
+          30.2848,
+          30.2745
+        ]
+      },
+      "after": {
+        "tris": 4289,
+        "xc95": 0.375,
+        "x095": 2.177,
+        "maxExact": 1.567,
+        "nm": 15,
+        "boundary": 12,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          30.234,
+          30.2848,
+          30.2745
+        ],
+        "bboxMin": [
+          -15.4736,
+          -14.534,
+          -14.9702
+        ],
+        "bboxMax": [
+          14.7604,
+          15.7508,
+          15.3043
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.248,
+            0.355,
+            0.493
+          ],
+          "metal_p10_50_90": [
+            0.512,
+            0.86,
+            0.86
+          ],
+          "ao_p50": 0.948,
+          "has_emissive": true,
+          "has_teammask": true,
+          "glow_px": 6716
+        }
+      },
+      "stagedGlbKb": 1338.3
+    },
+    {
+      "id": "n1-repair-node",
+      "catalogId": "node-n1-repair-node",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Construction Yard Repair Node (N1-repair-node)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): shared N1 satin steel/bronze + crisp team-glow PBR on exact 0.53x repair-node DSAM geometry",
+      "defect": "Clean ribbed tech sphere (Xc95=0.38%, Zc95=0.44%, 4,289 tris), ships at blurry 256px.",
+      "symAxis": "X",
+      "before": {
+        "tris": 4289,
+        "xc95": 0.375,
+        "x095": 0.375,
+        "maxExact": 1.567,
+        "nm": 15,
+        "boundary": 12,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          15.9459,
+          15.9727,
+          15.9672
+        ]
+      },
+      "after": {
+        "tris": 4289,
+        "xc95": 0.375,
+        "x095": 0.375,
+        "maxExact": 1.567,
+        "nm": 15,
+        "boundary": 12,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          15.9459,
+          15.9727,
+          15.9672
+        ],
+        "bboxMin": [
+          -7.9729,
+          -7.9864,
+          -7.9836
+        ],
+        "bboxMax": [
+          7.9729,
+          7.9864,
+          7.9836
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.248,
+            0.355,
+            0.493
+          ],
+          "metal_p10_50_90": [
+            0.512,
+            0.86,
+            0.86
+          ],
+          "ao_p50": 0.948,
+          "has_emissive": true,
+          "has_teammask": true,
+          "glow_px": 6716
+        }
+      },
+      "stagedGlbKb": 1338.3
+    },
+    {
+      "id": "n2-research-node",
+      "catalogId": "node-n2-research-node",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Research Station Barrier Node (N2-whole)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): lifted non-metallic 0.15 plating to crisp brushed titanium/bronze alloy (metal 0.73) with deep rivet AO",
+      "defect": "Clean spherical node (Xc95=0.48%, 2,743 tris; minor shallow Tripo seam creases), ships at blurry 256px.",
+      "symAxis": "X",
+      "before": {
+        "tris": 2743,
+        "xc95": 0.476,
+        "x095": 0.476,
+        "maxExact": 1.695,
+        "nm": 11,
+        "boundary": 7,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          14.031,
+          13.9486,
+          13.9351
+        ]
+      },
+      "after": {
+        "tris": 2743,
+        "xc95": 0.476,
+        "x095": 0.476,
+        "maxExact": 1.695,
+        "nm": 11,
+        "boundary": 7,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          14.031,
+          13.9486,
+          13.9351
+        ],
+        "bboxMin": [
+          -7.0155,
+          -6.9743,
+          -6.9675
+        ],
+        "bboxMax": [
+          7.0155,
+          6.9743,
+          6.9675
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.239,
+            0.293,
+            0.453
+          ],
+          "metal_p10_50_90": [
+            0.598,
+            0.733,
+            0.841
+          ],
+          "ao_p50": 0.996,
+          "has_emissive": false,
+          "has_teammask": false,
+          "glow_px": 0
+        }
+      },
+      "stagedGlbKb": 1271.4
+    },
+    {
+      "id": "n3-sensor-antenna",
+      "catalogId": "node-n3-sensor-antenna",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Sensor Relay Defender Antenna (N3-whole)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): lifted patchy dielectric dish (metal 0.24) to brushed aerospace aluminum alloy on watertight NM=0 mesh",
+      "defect": "Pristine watertight parabolic dish (Xc95=0.15%, WT=true, NM=0, B=0, 3,644 tris), bottlenecked by blurry 256px texture.",
+      "symAxis": "X",
+      "before": {
+        "tris": 3644,
+        "xc95": 0.155,
+        "x095": 0.155,
+        "maxExact": 3.774,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          21.4371,
+          21.4571,
+          9.3926
+        ]
+      },
+      "after": {
+        "tris": 3644,
+        "xc95": 0.155,
+        "x095": 0.155,
+        "maxExact": 3.774,
+        "nm": 0,
+        "boundary": 0,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": true,
+        "texRes": "512x512",
+        "bboxSize": [
+          21.4371,
+          21.4571,
+          9.3926
+        ],
+        "bboxMin": [
+          -10.7185,
+          -10.7286,
+          -0.6845
+        ],
+        "bboxMax": [
+          10.7185,
+          10.7286,
+          8.7082
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.239,
+            0.321,
+            0.42
+          ],
+          "metal_p10_50_90": [
+            0.623,
+            0.682,
+            0.804
+          ],
+          "ao_p50": 0.949,
+          "has_emissive": false,
+          "has_teammask": false,
+          "glow_px": 0
+        }
+      },
+      "stagedGlbKb": 1110.4
+    },
+    {
+      "id": "u1-time-bomb",
+      "catalogId": "unit-u1-time-bomb",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Bulldog Time Bomb (U1-whole)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): lifted chalky 0.66 roughness into machined ordnance gunmetal (0.38) with crisp team-glow core accents",
+      "defect": "Clean banded metallic sphere (Xc95=0.54%, 2,796 tris, looks tidy in mines-sheet.jpg), limited by blurry 256px texture.",
+      "symAxis": "X",
+      "before": {
+        "tris": 2796,
+        "xc95": 0.537,
+        "x095": 2.389,
+        "maxExact": 2.374,
+        "nm": 18,
+        "boundary": 8,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          19.9475,
+          19.8071,
+          19.5567
+        ]
+      },
+      "after": {
+        "tris": 2796,
+        "xc95": 0.537,
+        "x095": 2.389,
+        "maxExact": 2.374,
+        "nm": 18,
+        "boundary": 8,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          19.9475,
+          19.8071,
+          19.5567
+        ],
+        "bboxMin": [
+          -10.2517,
+          -9.7272,
+          -9.8036
+        ],
+        "bboxMax": [
+          9.6958,
+          10.08,
+          9.7531
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.272,
+            0.375,
+            0.46
+          ],
+          "metal_p10_50_90": [
+            0.737,
+            0.752,
+            0.782
+          ],
+          "ao_p50": 0.958,
+          "has_emissive": true,
+          "has_teammask": true,
+          "glow_px": 860
+        }
+      },
+      "stagedGlbKb": 1189
+    },
+    {
+      "id": "u3-hunter-mine",
+      "catalogId": "unit-u3-hunter-mine",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Seeker Hunter Mine (U3-whole)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): lifted crushed chalky 0.85 dome into sleek satin dark stealth-alloy spiral shutter turbine with crisp bevel catchlights",
+      "defect": "Cool 3-fold spiral shutter turbine dome (rot3=1.55%, 2,889 tris, NM=6; minor single-blade warp Max=7.33%), limited by blurry 256px textures.",
+      "symAxis": "X",
+      "before": {
+        "tris": 2889,
+        "xc95": 2.25,
+        "x095": 2.25,
+        "maxExact": 7.327,
+        "nm": 6,
+        "boundary": 5,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          8.9023,
+          5.5429,
+          8.8898
+        ]
+      },
+      "after": {
+        "tris": 2889,
+        "xc95": 2.25,
+        "x095": 2.25,
+        "maxExact": 7.327,
+        "nm": 6,
+        "boundary": 5,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          8.9023,
+          5.5429,
+          8.8898
+        ],
+        "bboxMin": [
+          -4.4512,
+          -3.013,
+          -4.4449
+        ],
+        "bboxMax": [
+          4.4512,
+          2.5299,
+          4.4449
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.262,
+            0.344,
+            0.456
+          ],
+          "metal_p10_50_90": [
+            0.832,
+            0.849,
+            0.896
+          ],
+          "ao_p50": 0.92,
+          "has_emissive": false,
+          "has_teammask": false,
+          "glow_px": 0
+        }
+      },
+      "stagedGlbKb": 1181.4
+    },
+    {
+      "id": "u4-suppression-probe",
+      "catalogId": "unit-u4-suppression-probe",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Bulldog Suppression Probe (U4-whole)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): native 1K + TC 2K AO/Curv + MC machined gunmetal H-frame & crisp team/core glow strips",
+      "defect": "Crisp flat H-frame silhouette (Xc95=0.36%, Max=1.67%, NM=6, 2,523 tris), limited by blurry 256px textures.",
+      "symAxis": "X",
+      "before": {
+        "tris": 2523,
+        "xc95": 0.363,
+        "x095": 1.644,
+        "maxExact": 1.67,
+        "nm": 6,
+        "boundary": 7,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          9.7267,
+          1.4316,
+          10.8285
+        ]
+      },
+      "after": {
+        "tris": 2523,
+        "xc95": 0.363,
+        "x095": 1.644,
+        "maxExact": 1.67,
+        "nm": 6,
+        "boundary": 7,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          9.7267,
+          1.4316,
+          10.8285
+        ],
+        "bboxMin": [
+          -4.779,
+          -1.2327,
+          -5.789
+        ],
+        "bboxMax": [
+          4.9477,
+          0.1989,
+          5.0394
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.243,
+            0.354,
+            0.43
+          ],
+          "metal_p10_50_90": [
+            0.786,
+            0.818,
+            0.863
+          ],
+          "ao_p50": 0.949,
+          "has_emissive": true,
+          "has_teammask": true,
+          "glow_px": 12245
+        }
+      },
+      "stagedGlbKb": 1261.3
+    },
+    {
+      "id": "u5-spy-drone",
+      "catalogId": "unit-u5-spy-drone",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Razor Spy Drone (U5-whole)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): sleek satin stealth-alloy boomerang finish with crisp edge catchlights & vivid magenta/team sensor glow",
+      "defect": "Razor-clean crescent boomerang drone (Xc95=0.26%, Max=0.57%, 2,705 tris), limited by blurry 256px textures.",
+      "symAxis": "X",
+      "before": {
+        "tris": 2705,
+        "xc95": 0.258,
+        "x095": 2.213,
+        "maxExact": 0.569,
+        "nm": 16,
+        "boundary": 5,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          7.1393,
+          2.5293,
+          6.7074
+        ]
+      },
+      "after": {
+        "tris": 2705,
+        "xc95": 0.258,
+        "x095": 2.213,
+        "maxExact": 0.569,
+        "nm": 16,
+        "boundary": 5,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          7.1393,
+          2.5293,
+          6.7074
+        ],
+        "bboxMin": [
+          -3.6469,
+          -0.8965,
+          -3.5259
+        ],
+        "bboxMax": [
+          3.4924,
+          1.6328,
+          3.1816
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.22,
+            0.35,
+            0.443
+          ],
+          "metal_p10_50_90": [
+            0.828,
+            0.905,
+            0.937
+          ],
+          "ao_p50": 0.928,
+          "has_emissive": true,
+          "has_teammask": true,
+          "glow_px": 5455
+        }
+      },
+      "stagedGlbKb": 1282.6
+    },
+    {
+      "id": "s1-barrier-pylon",
+      "catalogId": "sector-s1-barrier-pylon",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Barrier Generator Pylon (S1-pylon)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): replaced blinding wet-chrome (rough 0.02, metal 0.97) with satin dark industrial steel matching Wave 1B S1-barrier-pad",
+      "defect": "Clean slender symmetric pylon column (Xc95=0.55%, Zc95=1.04%, NM=7, 5,653 tris), ships at 256px & inherits overly glossy chrome look.",
+      "symAxis": "X",
+      "before": {
+        "tris": 5653,
+        "xc95": 0.553,
+        "x095": 0.553,
+        "maxExact": 3.258,
+        "nm": 7,
+        "boundary": 3,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          10.5412,
+          69.9375,
+          10.5985
+        ]
+      },
+      "after": {
+        "tris": 5653,
+        "xc95": 0.553,
+        "x095": 0.553,
+        "maxExact": 3.258,
+        "nm": 7,
+        "boundary": 3,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          10.5412,
+          69.9375,
+          10.5985
+        ],
+        "bboxMin": [
+          -5.2706,
+          -10.498,
+          -5.2993
+        ],
+        "bboxMax": [
+          5.2706,
+          59.4395,
+          5.2993
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.368,
+            0.539,
+            0.628
+          ],
+          "metal_p10_50_90": [
+            0.485,
+            0.538,
+            0.714
+          ],
+          "ao_p50": 0.907,
+          "has_emissive": true,
+          "has_teammask": true,
+          "glow_px": 24015
+        }
+      },
+      "stagedGlbKb": 1521.9
+    },
+    {
+      "id": "s5-shock-gate-post",
+      "catalogId": "sector-s5-shock-gate-post",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Shock Gate Post (S5-whole)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): replaced glossy plastic (rough 0.13, metal 0.23) with weathered dark iron/gunmetal preserving exact 90-deg gatepost frame",
+      "defect": "Clean circular ring emitter + pylon shaft (symmetric across Z: Zc95=0.74% due to intentional 90-deg gatepost axis rotation, 4,277 tris), bottlenecked by 256px texture.",
+      "symAxis": "Z",
+      "before": {
+        "tris": 4277,
+        "xc95": 0.744,
+        "x095": 0.744,
+        "maxExact": 7.597,
+        "nm": 19,
+        "boundary": 5,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          24.5197,
+          26.8209,
+          9.1465
+        ]
+      },
+      "after": {
+        "tris": 4277,
+        "xc95": 0.744,
+        "x095": 0.744,
+        "maxExact": 7.597,
+        "nm": 19,
+        "boundary": 5,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          24.5197,
+          26.8209,
+          9.1465
+        ],
+        "bboxMin": [
+          -12.3456,
+          -52.4436,
+          -4.5051
+        ],
+        "bboxMax": [
+          12.1741,
+          -25.6227,
+          4.6414
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.293,
+            0.395,
+            0.497
+          ],
+          "metal_p10_50_90": [
+            0.606,
+            0.629,
+            0.673
+          ],
+          "ao_p50": 0.823,
+          "has_emissive": true,
+          "has_teammask": true,
+          "glow_px": 9418
+        }
+      },
+      "stagedGlbKb": 1351
+    },
+    {
+      "id": "s2-explosive-medium",
+      "catalogId": "cargo-s2-explosive-medium",
+      "wave": "wave2b",
+      "bucket": "B",
+      "geomPreserved": true,
+      "name": "Explosive Cargo Container · Medium (S2)",
+      "summary": "Pure PBR upgrade (256 -> 512 UASTC KTX2, 0.00% BBox delta): brushed steel cage + deep fiery crimson hazard drum & red warning glow coordinated with Wave 1B S2-explosive-small",
+      "defect": "Cleanest silhouette of all 8 S2 crates (Xc95=0.79%, Zc95=0.94%, NM=6, 3,647 tris); mainly needs 256px -> 512px MaterialCraft brushed cage + crisp hazard decal PBR polish.",
+      "symAxis": "X",
+      "before": {
+        "tris": 3647,
+        "xc95": 0.788,
+        "x095": 0.788,
+        "maxExact": 3.408,
+        "nm": 6,
+        "boundary": 15,
+        "components": 1,
+        "watertight": false,
+        "texRes": "256x256",
+        "bboxSize": [
+          19.4068,
+          16.6329,
+          15.8705
+        ]
+      },
+      "after": {
+        "tris": 3647,
+        "xc95": 0.788,
+        "x095": 0.788,
+        "maxExact": 3.408,
+        "nm": 6,
+        "boundary": 15,
+        "components": 1,
+        "watertight": false,
+        "consistentWinding": false,
+        "texRes": "512x512",
+        "bboxSize": [
+          19.4068,
+          16.6329,
+          15.8705
+        ],
+        "bboxMin": [
+          -9.7034,
+          -8.3165,
+          -7.9353
+        ],
+        "bboxMax": [
+          9.7034,
+          8.3165,
+          7.9353
+        ],
+        "bboxDiffPct": [
+          0,
+          0,
+          0
+        ],
+        "maxBboxDiffPct": 0,
+        "pbrMetrics": {
+          "sz": 512,
+          "rough_p10_50_90": [
+            0.344,
+            0.431,
+            0.495
+          ],
+          "metal_p10_50_90": [
+            0.701,
+            0.777,
+            0.847
+          ],
+          "ao_p50": 0.877,
+          "has_emissive": true,
+          "has_teammask": false,
+          "glow_px": 11864
+        }
+      },
+      "stagedGlbKb": 1346.5
     }
   ],
   "ownerRulings": [
@@ -6726,7 +7821,7 @@
         "maxTexPx": 256,
         "finding": "Clean ribbed tech sphere (Xc95=0.38%, Zc95=0.44%, 4,289 tris), but ships at blurry 256px (soft speculars in turrets-sheet.jpg top row).",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px satin steel + crisp team-glow KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -6766,7 +7861,7 @@
         "maxTexPx": 256,
         "finding": "Clean ribbed tech sphere (Xc95=0.38%, Zc95=0.44%, 4,289 tris), ships at blurry 256px.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px satin steel + crisp team-glow KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -6806,7 +7901,7 @@
         "maxTexPx": 256,
         "finding": "Clean spherical node (Xc95=0.48%, 2,743 tris; minor shallow Tripo seam creases), ships at blurry 256px.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px metallic/emissive KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -6846,7 +7941,7 @@
         "maxTexPx": 256,
         "finding": "Pristine watertight parabolic dish (Xc95=0.15%, WT=true, NM=0, B=0, 3,644 tris), bottlenecked by blurry 256px texture.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px brushed alloy dish + team-glow KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -6966,7 +8061,7 @@
         "maxTexPx": 256,
         "finding": "Clean banded metallic sphere (Xc95=0.54%, 2,796 tris, looks tidy in mines-sheet.jpg), limited by blurry 256px texture.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px crisp metallic/glow KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -7086,7 +8181,7 @@
         "maxTexPx": 256,
         "finding": "Cool 3-fold spiral shutter turbine dome (rot3=1.55%, 2,889 tris, NM=6; minor single-blade warp Max=7.33%), limited by blurry 256px textures.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px dark alloy/emissive KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -7126,7 +8221,7 @@
         "maxTexPx": 256,
         "finding": "Crisp flat H-frame silhouette (Xc95=0.36%, Max=1.67%, NM=6, 2,523 tris), limited by blurry 256px textures.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px gunmetal + cyan emissive KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -7166,7 +8261,7 @@
         "maxTexPx": 256,
         "finding": "Razor-clean crescent boomerang drone (Xc95=0.26%, Max=0.57%, 2,705 tris), limited by blurry 256px textures.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px sleek stealth-alloy KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -7366,7 +8461,7 @@
         "maxTexPx": 256,
         "finding": "Clean slender symmetric pylon column (Xc95=0.55%, Zc95=1.04%, NM=7, 5,653 tris), ships at 256px & inherits overly glossy chrome look.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px satin industrial steel/hazard KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -7446,7 +8541,7 @@
         "maxTexPx": 256,
         "finding": "Clean circular ring emitter + pylon shaft (symmetric across Z: Zc95=0.74% due to intentional 90-deg gatepost axis rotation, 4,277 tris), bottlenecked by 256px texture.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px weathered dark metal KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -7686,7 +8781,7 @@
         "maxTexPx": 256,
         "finding": "Cleanest silhouette of all 8 S2 crates (Xc95=0.79%, Zc95=0.94%, NM=6, 3,647 tris); mainly needs 256px -> 512px MaterialCraft brushed cage + crisp hazard decal PBR polish.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512px steel cage + crisp red-hazard drum KTX2 PBR",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -9715,7 +10810,7 @@
         "maxTexPx": 256,
         "finding": "Clean symmetrical silhouette (Xc95=0.59%, Max=2.15%), but blurry 256px textures + high non-manifold count (NM=61, B=22) requiring light pre-bake weld.",
         "toolchain": "Light Blender NM weld (preserve UVs) -> TextureCraft 2K bake -> MaterialCraft 512px gunmetal PBR -> team-bake.py",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -9754,7 +10849,7 @@
         "maxTexPx": 512,
         "finding": "Crisp dark industrial turret silhouette (Xc95=0.62%, Max=3.27%, NM=7), looks solid in turrets-sheet.jpg; MaterialCraft metallic/roughness contrast polish (512px -> 512/1024px) will elevate it.",
         "toolchain": "TextureCraft 2K bake -> MaterialCraft 512/1024px brushed industrial metal PBR -> team-bake.py",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
@@ -9793,7 +10888,7 @@
         "maxTexPx": 512,
         "finding": "Badass twin rotary gatling silhouette (Xc95=0.57%, Max=3.41%, looks sharp in capital-sheet.jpg); housing reads slightly flat dark matte + NM=33 pre-bake weld.",
         "toolchain": "Light NM weld -> TextureCraft 2K bake -> MaterialCraft 512/1024px gunmetal/heat-blued barrel PBR -> team-bake.py",
-        "stagedWave": null
+        "stagedWave": "wave2b"
       },
       "ownerDecision": null
     },
