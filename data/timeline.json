@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T22:51:43Z",
+  "updated": "2026-12-12T22:51:44Z",
   "now": {
     "at": "2026-12-12T22:43:06Z",
     "text": "Astra is checking open rules and physics against the original evidence, testing multiplayer under load, and tracking GPU stalls. The private build fixes a late-join HUD pause and bot-assisted medal credit. Six predicting pilots exposed a timing limit. Full 12v12 remains open."
@@ -366,6 +366,15 @@
       "title": "Landing 40 · Results audio, defender checks and test scheduling",
       "detail": "Batch 18A fixed overlapping reward sounds after hitches, handled late accounts and added close-fight sound coverage. Tests now check more lesson defender settings. The queue accepts the Rust stage in split test runs and chooses a processor available to the test.",
       "proof": "913790d04 passed 141 selected checks, with three skipped. The close-fight, results sound, lesson defender, queue splitting and measurement tests passed."
+    },
+    {
+      "at": "2026-12-12T05:44:07Z",
+      "from": "913790d04",
+      "to": "b81a6e01e",
+      "commits": 20,
+      "title": "Landing 41 · Split-screen scoreboards, pilot tags and rendering",
+      "detail": "Each pilot gets their own held and results scoreboard. Narrow names keep their tags. Graphics binding reuse is enabled by default. The between-match check reached main and the old full-snapshot codec was removed.",
+      "proof": "626 selected tests passed, 28 skipped, and both GPU groups passed. Server history confirms this revision went live on December 12 and was restored at 13:15 UTC after Landing 45 failed its browser check."
     }
   ],
   "items": [
@@ -553,17 +562,6 @@
       "why": "Decide whether to land the harness with tests or archive it, and rerun the R4a/R4b upload censuses to rank remaining GPU work.",
       "detail": "",
       "size": "medium"
-    },
-    {
-      "id": "gpu-switch-dirtybinds",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-11-24",
-      "title": "Prove and turn on the dirty-binds graphics switch",
-      "state": "Built in main behind an off-by-default switch.",
-      "why": "Owner rule says turn built graphics optimizations ON once proof runs show no downside.",
-      "detail": "",
-      "size": "small"
     },
     {
       "id": "gpu-switch-warmbudget",
@@ -1454,26 +1452,6 @@
       "detail": ""
     },
     {
-      "id": "ui-splitscreen-scoreboard-view",
-      "lane": "follow-up",
-      "area": "interface",
-      "since": "2026-12-05",
-      "title": "Split-screen held and results scoreboard shows player 1's view",
-      "state": "Noted page-side follow-up, not started.",
-      "why": "Gives the second split-screen player their own perspective on the held and post-match scoreboards.",
-      "detail": ""
-    },
-    {
-      "id": "ui-name-tag-truncation",
-      "lane": "follow-up",
-      "area": "interface",
-      "since": "2026-12-05",
-      "title": "Long player names truncate the clan tag first",
-      "state": "Noted page-side follow-up, not started.",
-      "why": "Should preserve the player's tag when shortening a long display name.",
-      "detail": ""
-    },
-    {
       "id": "sound-late-join-music-and-probe-tail",
       "lane": "follow-up",
       "area": "sound",
@@ -1643,16 +1621,6 @@
       "why": "Every rules batch that moves a fight costs hours of sorting test failures that are not faults.",
       "detail": "",
       "size": "medium"
-    },
-    {
-      "id": "tools-between-matches-check",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "title": "An automatic check of what happens between matches",
-      "state": "Built 2026-12-06 and it works: on the 'next map without a rebuild' build, five hosted matches each went results, lobby with a vote cast, loading, next match, on one page with no errors; the next match ran at 60 pictures a second and the wait before its launch was 0.17 s. It is used for that landing now. Still to do: move it into the game's own tools so every landing runs it.",
-      "why": "Going back to the lobby after a match is a core part of the game and nothing checked it automatically until now.",
-      "detail": "",
-      "size": "small"
     },
     {
       "id": "net-glide-first-picture",
@@ -1855,16 +1823,6 @@
       "title": "Cloak anti-cheat: stop sending cloaked enemies to players who cannot see them",
       "state": "Parked by your word of 28 October; a first version exists on the branch cloak-filter as the starting point (found again in the branch sweep of 7 December). Reopened by your word, before public launch.",
       "why": "A modified page could reveal cloaked ships.",
-      "detail": ""
-    },
-    {
-      "id": "tools-remove-old-codec",
-      "lane": "to-do",
-      "area": "tools-and-tests",
-      "size": "small",
-      "title": "Delete the unused old snapshot codec file",
-      "state": "Found in the branch sweep of 7 December: a 23-line clean-up from 19 October, never landed. It rides with the next netcode batch after a check that nothing else uses the file.",
-      "why": "313 unused lines in the network code.",
       "detail": ""
     },
     {
@@ -6324,6 +6282,10 @@
     {
       "at": "2026-12-12T22:51:43Z",
       "what": "Landed 438bd5d65..913790d04 (8 commits): Landing 40 · Results audio, defender checks and test scheduling [removed sound-netplay-close-fight-test, sound-results-review-followups, lessons-defenders-lock-gaps, tools-shard-suite-with-rust-stage, tools-xeon-measure-core-pin]"
+    },
+    {
+      "at": "2026-12-12T22:51:44Z",
+      "what": "Landed 913790d04..b81a6e01e (20 commits): Landing 41 · Split-screen scoreboards, pilot tags and rendering [removed gpu-switch-dirtybinds, ui-splitscreen-scoreboard-view, ui-name-tag-truncation, tools-between-matches-check, tools-remove-old-codec]"
     }
   ]
 }
