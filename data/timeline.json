@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T22:51:50Z",
+  "updated": "2026-12-12T22:55:42Z",
   "now": {
     "at": "2026-12-12T22:43:06Z",
     "text": "Astra is checking open rules and physics against the original evidence, testing multiplayer under load, and tracking GPU stalls. The private build fixes a late-join HUD pause and bot-assisted medal credit. Six predicting pilots exposed a timing limit. Full 12v12 remains open."
@@ -427,13 +427,13 @@
     },
     {
       "id": "trace-36-scenes",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-06",
-      "title": "Wreck collisions: one internal bookkeeping flag",
-      "state": "Still open, not in any batch: every position, speed and bounce of the 36 wreck recordings matches the original, and only one internal flag differs on one or two updates. Nobody can see it: we either copy the original's quirk or record it as ours.",
-      "why": "Keeps the physics comparison complete.",
-      "detail": ""
+      "title": "Check whether stale wreck collision entries affect later impacts",
+      "state": "A new test of the 36 recorded trajectories found 38 differences in whether an unused list was still stored. Overwriting only those inactive entries left all measured outcomes unchanged, including later impacts.",
+      "why": "A leftover entry is harmless only if later contact processing ignores it.",
+      "detail": "The test keeps the original comparisons intact. It checks 135,850 recorded words, 25,392 cache words and 11 control cases. The new regression passed on the laptop. No solver change was needed for these recordings."
     },
     {
       "id": "solver-cost-follow-up",
@@ -538,13 +538,13 @@
     },
     {
       "id": "decide-structure-shortcuts-online",
-      "lane": "waiting-on-owner",
+      "lane": "built",
       "area": "decisions",
       "since": "2026-12-05",
-      "title": "Structure shortcuts online: keep free or add menu-like drawback? [OC-20]",
-      "state": "Optional open question: the off-by-default Structure shortcuts setting lets a pilot hand over ore while flying and shooting, including online.",
-      "why": "In the original, opening the structure menu stops firing and leaves the ship drifting; decide if online shortcuts should carry a cost.",
-      "detail": ""
+      "title": "Remove the optional structure shortcuts",
+      "state": "Decided December 12. The private build uses the structure menu for everyone and ignores older saved shortcut settings.",
+      "why": "Players should follow the same transfer and ship-change rules regardless of an old preference.",
+      "detail": "Packaged keyboard and simulated gamepad checks passed. Verify the shipped controls on the new release."
     },
     {
       "id": "decide-packing-alternatives",
@@ -1389,22 +1389,22 @@
     },
     {
       "id": "net-launch-list-packet-loss",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-05",
-      "title": "Respawn list can stay up to 1 s stale if a launch-list message drops [NET-06]",
-      "state": "Accepted by the far-launch ruling; original per-packet resend unread.",
-      "why": "A dropped launch-list update can briefly leave a gone probe listed or delay showing a newly placed one.",
-      "detail": ""
+      "title": "Prevent a stale launch choice from sending the pilot home",
+      "state": "The private build sends the identity of the chosen spawn point for validation. The host rejects a withdrawn selection and refreshes the list. A two-message loss case passed.",
+      "why": "A lost list update must not spend a launch on a different destination.",
+      "detail": "Retain the normal refresh and validate both local seats with the other pending network changes."
     },
     {
       "id": "net-final-blow-keyframe-gaps",
       "lane": "follow-up",
       "area": "netcode",
       "since": "2026-12-05",
-      "title": "Final-blow catch-up limits over 1 s gaps and unsolicited keyframes [NET-16, NET-17]",
-      "state": "Noted in final-blow review; register line requested for the 1 s cap.",
-      "why": "Catch-up currently skips displaying killing blows across breaks longer than ~1 s or on unsolicited keyframes.",
+      "title": "Keep final-hit feedback correct after missing updates",
+      "state": "The private build limits delayed remote effects to 64 ticks and retains the outcome and local feedback. Tests at 63, 64 and 65 ticks passed. Keyframe behavior still needs a combined check.",
+      "why": "After an interruption, the correct result should be clear without replaying obsolete effects in a burst.",
       "detail": ""
     },
     {
@@ -1913,12 +1913,12 @@
     },
     {
       "id": "perf-hud-text-tables-unbounded",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "graphics-and-speed",
       "size": "small",
-      "title": "A few HUD text tables grow without limit over a long session",
-      "state": "Noticed 7 December while locking the cockpit text fix: the kill feed's name lists, the text tables kept per screen size across resizes, and the words each message table has banked are never pruned on main. Harmless in one match; over many matches and resizes they only grow. Not started; own small piece after the word-width fix lands.",
-      "why": "Memory that only grows is the kind of thing that ends in a browser tidy-up pause.",
+      "title": "Bound HUD text memory across matches and control changes",
+      "state": "Batch 15 bounded inactive font tables and recycled roster entries. A narrower case still retains obsolete key names. A separate test is checking whether a changed player order causes unnecessary uploads.",
+      "why": "A long session or a control change should not keep growing memory or repeatedly rebuild the same HUD.",
       "detail": ""
     },
     {
@@ -1933,13 +1933,13 @@
     },
     {
       "id": "perf-join-running-match-load",
-      "lane": "to-do",
+      "lane": "building",
       "area": "graphics-and-speed",
       "size": "medium",
-      "title": "Joining a match that is already running takes about twice as long",
-      "state": "Measured on the live game on 7 December: joining at the lobby takes 12 to 14 seconds; joining a match that is already running took 25 to 28 seconds (morning and afternoon deploys alike; the afternoon figure is one sample on a busy PC). Not started: first find where the extra 12 seconds go (the join copy, the catch-up, or the loading steps), then fix the largest part. Starts after the first-match late picture piece.",
-      "why": "A friend who joins your match in the middle should not wait half a minute.",
-      "detail": ""
+      "title": "Shorten loading and smooth the first seconds of a running match",
+      "state": "Late joins now prepare the score header and both local cameras during loading. On the same host the checkpoint paused 333 ms. The two candidate runs peaked at 83 and 146 ms. Neither rebuilt the cockpit atlas after seating.",
+      "why": "The first steering input should work promptly in solo and split-screen play.",
+      "detail": "The package can now stay connected during slow loading. Cold worker responses and the total loading time still need work. The startup pause and steady frame times are separate measurements."
     },
     {
       "id": "advice-gemini-top-level-opinion",
@@ -2063,13 +2063,13 @@
     },
     {
       "id": "rules-finish-line",
-      "lane": "on-its-way",
+      "lane": "building",
       "area": "rules",
       "size": "large",
-      "title": "FINISH LINE: rules and physics",
-      "state": "As of 21:12 UTC, 9 December. Differences from the original found so far: 489 (81 of them physics; the list also holds HUD, sound and online rules). Left to do: 29. Of those, 25 are in rules batch 12, which is being built as one batch now (a few of its parts could not be traced in the original's code to the last step and will wait for a recording of the original), and at least 4 remain after that: two need a recording of the original first, two are career totals waiting for account screens. Closed: 460 (301 fixed and in the game, 20 of them since tonight with rules batch 11; 80 kept as ours on purpose, including the object-numbering order you waived on 9 December; 79 dropped because a second check showed they were not real). Not yet listed: up to 11 more that reviews noticed; they are being given rows.",
-      "why": "You asked for a finish line per category. Every found difference gets fixed, within reason; this line shows how many are left.",
-      "detail": ""
+      "title": "Rules and physics completion",
+      "state": "Rules Batch 12 reached main in Landing 38. The old count of 29 open differences predates that release. Astra is checking the remaining entries individually against decisions, original recordings and the combined code.",
+      "why": "Every confirmed gameplay difference needs a verified fix or a recorded decision, even when the timing differs by only one simulation tick.",
+      "detail": "The Batch 12 run passed 324 selected checks. The collision work still has specific open cases. Count a case as resolved only with evidence for its actual behavior."
     },
     {
       "id": "effects-finish-line",
@@ -2080,6 +2080,50 @@
       "state": "As of 17:48 UTC, 9 December. 68 of your 75 picks are in the live game, each your exact pictures. A second opinion on HOW they were put in found: shots fine; bursts fine but some heavy (the Engineer's mine blast uses 11 pictures in 9 layers); engine trails wrong in two ways (their particles fall back from the graphics card to the processor because of one missing operation; and three of them lay more trail pieces the faster the monitor is). Also 281 separate pictures take about 212 MB on the graphics card; 14 are exact duplicates. THE PLAN, in order: (1) building now: the two engine fixes; (2) running now: every pick filmed in the real game next to the film you picked from and the original, with its measured cost; (3) next: small pictures onto shared sheets, duplicates loaded once, a size limit per effect; (4) then your part: you flag 'needs polish' on the ledger pages and only those are polished; the two changes you asked for (the Consul bolt smaller and skinnier; the Vindicator missile explosion polished) and more Stalker quill options start tonight; (5) every step is reviewed and measured before and after.",
       "why": "You asked whether your picks were put into the game the efficient, proper way and whether they had their final polish. Honest answer: put in carefully, never measured for cost, never reviewed for polish. This item is the plan to finish both.",
       "detail": ""
+    },
+    {
+      "id": "sim-rust-port",
+      "lane": "to-do",
+      "area": "physics",
+      "since": "2026-12-12",
+      "size": "large",
+      "title": "Move the simulation to Rust after behavioral verification",
+      "state": "Major project goal. First settle rules, collision behavior, deterministic replay and network prediction. Keep the TypeScript simulation as an independent comparison during the port.",
+      "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
+      "detail": "Use identical maps, seeds and inputs in both implementations. Compare state, outcomes and rewind behavior across representative matches and edge cases. Measure time per tick, worst stalls and memory under the same workload."
+    },
+    {
+      "id": "private-playtest-release",
+      "lane": "building",
+      "area": "hosting",
+      "since": "2026-12-12",
+      "size": "large",
+      "title": "Restore a verified live build after the Landing 45 rollback",
+      "state": "The live game is back on Landing 41. A private package now loads and plays after fixing the effects startup cycle. The next release needs an independent packaged startup check and a successful live join.",
+      "why": "A working development page and a green test suite did not catch the last production loading hang.",
+      "detail": "Check the full asset set, game and worker versions, lobby and running-match joins, the next match, and recovery on the exact release. Keep the working version available for rollback."
+    },
+    {
+      "id": "net-playtest-24",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-12",
+      "size": "large",
+      "title": "Sustain responsive 12v12 play with predicting clients",
+      "state": "A 24-seat simulation with five predicting clients and 19 bots sustained 60 ticks and 59.93 updates per second for two minutes. At six clients the slowest 1% of ticks began above the 16.67 ms budget. All processes shared a limited test lane.",
+      "why": "Pilot counts, update delivery, visual smoothness and correct inputs all matter. The target is 24 networked pilots.",
+      "detail": "Separate host work from client load. Check delay, packet loss, jitter, reconnects and repeat matches. Increase the number of predicting clients only when the generators and host have spare capacity."
+    },
+    {
+      "id": "net-tab-cover-credit",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-12",
+      "size": "medium",
+      "title": "Keep the pilot’s seat during a long tab switch",
+      "state": "The owner chose 30 seconds. After that grace period a bot may cover a connected, loaded player in bot-filled Conquest. The player retakes control on return. The private build passed real tab switches and a second match.",
+      "why": "Ordinary tab switches should preserve control. A long absence should not cost the team a ship or earn the pilot automatic personal rewards.",
+      "detail": "The host waited 1,800 simulation ticks before cover. A separate signed account test excluded bot time. The account ledger also checks personal medal contributions and time rounding."
     }
   ],
   "log": [
@@ -6318,6 +6362,10 @@
     {
       "at": "2026-12-12T22:51:50Z",
       "what": "Landed 9269815d5..6e43fd63b (1 commit): Landing 45 · Prediction guard in main, live release rolled back"
+    },
+    {
+      "at": "2026-12-12T22:55:42Z",
+      "what": "Imported 11 items from status-1212.json (4 added, 1 updated, 6 moved): Reconciled the missing landings, recorded the 30-second decision and added the simulation port goal."
     }
   ]
 }
