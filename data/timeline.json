@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T22:51:48Z",
+  "updated": "2026-12-12T22:51:49Z",
   "now": {
     "at": "2026-12-12T22:43:06Z",
     "text": "Astra is checking open rules and physics against the original evidence, testing multiplayer under load, and tracking GPU stalls. The private build fixes a late-join HUD pause and bot-assisted medal credit. Six predicting pilots exposed a timing limit. Full 12v12 remains open."
@@ -393,6 +393,15 @@
       "title": "Landing 43 · Stronger simulation state and rewind checks",
       "detail": "The simulation now checks more of the state it restores, including squad history, checkpoints and static collision data. This is in main, ahead of the restored live revision.",
       "proof": "172e03ecc passed 105 selected checks, with three skipped. Independent collision comparisons remain a separate physics task."
+    },
+    {
+      "at": "2026-12-12T11:24:39Z",
+      "from": "172e03ecc",
+      "to": "9269815d5",
+      "commits": 1,
+      "title": "Landing 44 · Loading and HUD work reached main",
+      "detail": "Batch 15 added timing for joining a running match and improved HUD memory use, loading and effects. The later packaged browser check exposed an effects import cycle. The repair is tracked separately.",
+      "proof": "466 selected checks and both GPU groups passed on 9269815d5. That coverage did not catch the production startup hang."
     }
   ],
   "items": [
@@ -6292,6 +6301,10 @@
     {
       "at": "2026-12-12T22:51:48Z",
       "what": "Landed 1dc526149..172e03ecc (4 commits): Landing 43 · Stronger simulation state and rewind checks"
+    },
+    {
+      "at": "2026-12-12T22:51:49Z",
+      "what": "Landed 172e03ecc..9269815d5 (1 commit): Landing 44 · Loading and HUD work reached main"
     }
   ]
 }
