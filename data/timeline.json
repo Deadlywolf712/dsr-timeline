@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T23:15:00Z",
+  "updated": "2026-12-12T23:15:03Z",
   "now": {
     "at": "2026-12-12T22:55:43Z",
     "text": "Landing 41 is live. Landing 45 was rolled back after a startup hang. Astra is checking the repaired candidate, collision evidence, network timing and GPU memory before the next release. The simulation will move to Rust once its behavior is verified."
@@ -440,9 +440,9 @@
       "area": "physics",
       "since": "2026-12-06",
       "title": "Check whether stale wreck collision entries affect later impacts",
-      "state": "A new test of the 36 recorded trajectories found 38 differences in whether an unused list was still stored. Overwriting only those inactive entries left all measured outcomes unchanged, including later impacts.",
-      "why": "A leftover entry is harmless only if later contact processing ignores it.",
-      "detail": "The test keeps the original comparisons intact. It checks 135,850 recorded words, 25,392 cache words and 11 control cases. The new regression passed on the laptop. No solver change was needed for these recordings."
+      "state": "The original 36 cases and 44 additional AI cases retained unused triangle data. Invalidating that data changed no later contact or motion in the recorded trajectories. The test also distinguishes a separate AI frigate history value.",
+      "why": "An unused buffer is harmless only if later contacts ignore its contents. Keep the original comparison intact.",
+      "detail": "The 36 player-ship cases include 38 stale updates. The 44 AI cases include 47. Both sets include changes before actual contacts. No physical behavior was changed to match unused storage."
     },
     {
       "id": "solver-cost-follow-up",
@@ -1922,13 +1922,13 @@
     },
     {
       "id": "perf-hud-text-tables-unbounded",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "size": "small",
-      "title": "Bound HUD text memory across matches and control changes",
-      "state": "Batch 15 bounded inactive font tables and recycled roster entries. A narrower case still retains obsolete key names. A separate test is checking whether a changed player order causes unnecessary uploads.",
-      "why": "A long session or a control change should not keep growing memory or repeatedly rebuild the same HUD.",
-      "detail": ""
+      "title": "Bound HUD text memory after controls change",
+      "state": "The candidate drops obsolete key labels when the vocabulary changes. It also keeps the same list of pilot names in a consistent order as ships enter and leave the camera view.",
+      "why": "Reordering an unchanged set could rebuild the kill feed and notices during loading. Old key bindings accumulated even after the font table count was bounded.",
+      "detail": "Nine checks reproduced the original issues. The correction passed all 68 focused checks and both type checks. A real rename still triggers a refresh."
     },
     {
       "id": "tools-queue-freeze-no-verdict",
@@ -1982,12 +1982,12 @@
     },
     {
       "id": "physics-asteroid-lever-and-vindicator-lanes",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "physics",
       "size": "small",
-      "title": "Two tiny push differences: rocks, and a Vindicator rounding",
-      "state": "Still open, not in any batch: a rock pushed at its rim turns 1 to 4 % differently, and the Vindicator's push rounds differently in the last digit on about 3 % of pushes. Invisible; each needs a recording from the original first.",
-      "why": "Kept on the list so they are not lost.",
+      "title": "Check asteroid rim pushes and Vindicator rotation",
+      "state": "Nine recorded inputs reproduced a one-unit difference in the last place of the Vindicator’s spin. Matching the original rounding fixed all nine. The trial passed 105 focused physics checks. The asteroid case remains separate.",
+      "why": "A small rotation difference can accumulate or alter later contacts. Check deterministic playback before adopting the change.",
       "detail": ""
     },
     {
@@ -2103,14 +2103,14 @@
     },
     {
       "id": "private-playtest-release",
-      "lane": "building",
+      "lane": "on-its-way",
       "area": "hosting",
       "since": "2026-12-12",
       "size": "large",
       "title": "Restore a verified live build after the Landing 45 rollback",
-      "state": "The live game is back on Landing 41. A private package now loads and plays after fixing the effects startup cycle. The next release needs an independent packaged startup check and a successful live join.",
-      "why": "A working development page and a green test suite did not catch the last production loading hang.",
-      "detail": "Check the full asset set, game and worker versions, lobby and running-match joins, the next match, and recovery on the exact release. Keep the working version available for rollback."
+      "state": "The startup repair reached main as Landing 46. The exact revision passed the simulation and client type checks, 172 selected tests and eight GPU scenes. Full release packaging and browser verification are underway.",
+      "why": "The earlier live release froze during startup although its other checks had passed.",
+      "detail": "Keep the current release available until a real game join succeeds with the new packaged page and workers."
     },
     {
       "id": "net-playtest-24",
@@ -2119,9 +2119,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "A 24-seat simulation with five predicting clients and 19 bots sustained 60 ticks and 59.93 updates per second for two minutes. At six clients the slowest 1% of ticks began above the 16.67 ms budget. All processes shared a limited test lane.",
-      "why": "Pilot counts, update delivery, visual smoothness and correct inputs all matter. The target is 24 networked pilots.",
-      "detail": "Separate host work from client load. Check delay, packet loss, jitter, reconnects and repeat matches. Increase the number of predicting clients only when the generators and host have spare capacity."
+      "state": "Five predicting pilots and 19 bots ran for two minutes at 60 ticks per second. The six-predictor trials shared three physical cores with the host. On 55 slow ticks the host thread used 9.54 ms of CPU during 20.11 ms of elapsed time.",
+      "why": "A busy load generator can distort an estimate of host capacity. Separate that cost from simulation, snapshot delivery and input delay.",
+      "detail": "The same lane ran six connections with one predictor and five observers at 10.50 ms per tick at the 99th percentile. Six predictors reached 17.65 ms. Neither count represents 24 networked players."
     },
     {
       "id": "net-tab-cover-credit",
@@ -6383,6 +6383,10 @@
     {
       "at": "2026-12-12T23:15:00Z",
       "what": "Landed 6e43fd63b..579e7a5fb (4 commits): Landing 46 · Fixed the effects startup deadlock in main"
+    },
+    {
+      "at": "2026-12-12T23:15:03Z",
+      "what": "Imported 5 items from status-l46.json (2 updated, 3 moved): Wreck comparisons, key-label memory, multiplayer timing and release progress."
     }
   ]
 }
