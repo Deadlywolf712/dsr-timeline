@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T23:15:05Z",
+  "updated": "2026-12-12T23:39:42Z",
   "now": {
     "at": "2026-12-12T23:15:05Z",
     "text": "Landing 46 fixed the startup hang in main. The live game remains on Landing 41 during release verification. Astra is checking the remaining collision and launch rules, and testing how the multiplayer load affects timing."
@@ -613,11 +613,11 @@
       "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-11-24",
-      "title": "Prove and turn on the warm-budget graphics switch",
-      "state": "Built in main behind an off-by-default switch.",
-      "why": "Owner rule says turn built graphics optimizations ON once proof runs show no downside.",
-      "detail": "",
-      "size": "small"
+      "size": "small",
+      "title": "Measure early Play clicks while the menu prepares the GPU",
+      "state": "A slow menu could request a second GPU device after the game had already stopped waiting. The candidate prevents that request and still releases any device that was already on its way.",
+      "why": "The owner wants proven optimizations enabled once the gameplay and image checks show no downside.",
+      "detail": "Two failures reproduced with controlled delays. The corrected candidate passed 36 menu checks. The scheduling switch stays off until the actual Play interaction and final image are compared."
     },
     {
       "id": "gpu-switch-arenakeys",
@@ -995,14 +995,14 @@
     },
     {
       "id": "physics-tilted-hull-and-3d-mounts",
-      "lane": "to-do",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-04",
       "size": "large",
-      "title": "Guns, beams, shields and walls on a tilted ship",
-      "state": "Guns, beams and sensing follow a tilted hull in the game since rules batch 10, and a Justicar's walls tilt and lift with the ship in rules batch 11 tonight. The other ships' shields and the drawing of tilted walls are in rules batch 12, designed.",
-      "why": "When a ship is bumped off level, its weapons and shields should sit where the original puts them.",
-      "detail": "Hulls tilt 1 degree or more in 67 of 414,461 measured ship-updates."
+      "title": "Keep shield effects aligned with tilted ships",
+      "state": "Six drawing checks showed effects at the wrong height or angle. The candidate follows the physical wall position on banked ships, keeps an upright shield upright, and preserves the existing level flight path.",
+      "why": "Players should see the shield where the game places it.",
+      "detail": "All 79 drawing and effects checks in the corrected run passed. A second check preserved a signed zero on a level wall. The combined game still needs a visual check."
     },
     {
       "id": "physics-3d-sensing-blasts-debris",
@@ -1707,12 +1707,12 @@
     },
     {
       "id": "rules-health-f04-followups",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "rules",
-      "title": "Shields and leech: small follow-ups",
-      "state": "Still open, not in any batch: the Consul's field can skip one target for one update in one rare contact order (a 1/60 s difference). The rest are missing tests and comments of our own, plus an online shield guess the server corrects at once.",
-      "why": "Rare cases; the fix itself is right in normal play.",
-      "detail": ""
+      "title": "Keep all valid contacts in the Consul’s healing pulse",
+      "state": "Reproduced a missed target when eliminating a pilot removed an earlier field in the same update. A candidate follows each remaining contact by identity and preserves the order of the pulse.",
+      "why": "Removing a field moves later rows. Following the old row number could skip the next ship for one update.",
+      "detail": "A comparison with equal starting health now checks both targets and the exact amount healed. Other shield prediction and coverage questions are tracked separately."
     },
     {
       "id": "net-homing-target-cloak",
@@ -1872,13 +1872,13 @@
     },
     {
       "id": "rules-ore-requests-followups",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "rules",
       "size": "small",
-      "title": "Ore transfer: small follow-ups",
-      "state": "Still open, not in any batch: holding TRANSFER ORE should count as activity for the idle kick, as in the original; the kick is off by default, so nobody notices today. The rest is naming and wording in our own code.",
-      "why": "Keeps the idle rule like the original's.",
-      "detail": ""
+      "title": "Count fresh ore transfers as activity",
+      "state": "Holding Transfer Ore now counts as activity each time the host receives a fresh request. If packets stop, the last held sample cannot keep the pilot active.",
+      "why": "With the optional idle timer enabled, the host could treat a pilot who was actively transferring ore as idle.",
+      "detail": "The repeated request case failed before the change and passed after it. The default idle timer stays off."
     },
     {
       "id": "perf-steady-per-picture-garbage",
@@ -2075,10 +2075,10 @@
       "lane": "building",
       "area": "rules",
       "size": "large",
-      "title": "Rules and physics completion",
-      "state": "Rules Batch 12 reached main in Landing 38. The old count of 29 open differences predates that release. Astra is checking the remaining entries individually against decisions, original recordings and the combined code.",
-      "why": "Every confirmed gameplay difference needs a verified fix or a recorded decision, even when the timing differs by only one simulation tick.",
-      "detail": "The Batch 12 run passed 324 selected checks. The collision work still has specific open cases. Count a case as resolved only with evidence for its actual behavior."
+      "title": "Verify the remaining rules and physics differences",
+      "state": "The Batch 12 review left more work than its early estimate suggested. The current checks cover opening launch timing, reconnects, the Consul, Fabrication Probe, tilted shields and the first contact of a newly created hull.",
+      "why": "Each real discrepancy needs a verified fix or a documented decision, even when it lasts a single simulation tick.",
+      "detail": "The opening roster and replay fix passed 58 checks. A separate network correction for late loading messages passed 105 checks including reconnect and worker paths. Both await combined verification."
     },
     {
       "id": "effects-finish-line",
@@ -2108,9 +2108,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Restore a verified live build after the Landing 45 rollback",
-      "state": "The startup repair reached main as Landing 46. The exact revision passed the simulation and client type checks, 172 selected tests and eight GPU scenes. Full release packaging and browser verification are underway.",
-      "why": "The earlier live release froze during startup although its other checks had passed.",
-      "detail": "Keep the current release available until a real game join succeeds with the new packaged page and workers."
+      "state": "Landing 46 is packaged from a clean main with 16,240 files. All expected asset folders were present. A local browser check of the exact package and its gateway is underway.",
+      "why": "The previous release froze during startup. Verify a real browser can join and play before replacing the working release.",
+      "detail": "The startup correction passed 172 focused checks, both type checks and eight GPU scenes. Landing 41 remains live."
     },
     {
       "id": "net-playtest-24",
@@ -2119,9 +2119,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Five predicting pilots and 19 bots ran for two minutes at 60 ticks per second. The six-predictor trials shared three physical cores with the host. On 55 slow ticks the host thread used 9.54 ms of CPU during 20.11 ms of elapsed time.",
-      "why": "A busy load generator can distort an estimate of host capacity. Separate that cost from simulation, snapshot delivery and input delay.",
-      "detail": "The same lane ran six connections with one predictor and five observers at 10.50 ms per tick at the 99th percentile. Six predictors reached 17.65 ms. Neither count represents 24 networked players."
+      "state": "The same six predicting clients and 18 bots ran on six physical cores for a minute. The host held 60 ticks and 60 updates per second. The 99th-percentile tick fell from 17.65 to 10.15 ms, with zero ticks over budget.",
+      "why": "The earlier trial shared three physical cores across the host and all simulated players. Measure how far the added headroom goes before changing game quality or simulation rules.",
+      "detail": "The host, gateway and client binaries matched. The slowest client reached 11.46 ms at the 99th percentile. No view mismatches or coalesced updates. Eight, ten and twelve predictors are next, with the option to stop as soon as a peer falls behind. This test uses local networking."
     },
     {
       "id": "net-tab-cover-credit",
@@ -2130,9 +2130,18 @@
       "since": "2026-12-12",
       "size": "medium",
       "title": "Keep the pilot’s seat during a long tab switch",
-      "state": "The owner chose 30 seconds. After that grace period a bot may cover a connected, loaded player in bot-filled Conquest. The player retakes control on return. The private build passed real tab switches and a second match.",
-      "why": "Ordinary tab switches should preserve control. A long absence should not cost the team a ship or earn the pilot automatic personal rewards.",
-      "detail": "The host waited 1,800 simulation ticks before cover. A separate signed account test excluded bot time. The account ledger also checks personal medal contributions and time rounding."
+      "state": "A connected, loaded Conquest player has 30 seconds before a bot can take over. Visibility restores control. The host now uses the same flight clock as the game to assign personal bonuses after a death near the handoff.",
+      "why": "A death during physics could cost the pilot a tick of flight time, enough to lose earned medals in a tie. Flying time and actions under bot control must stay out of personal credit.",
+      "detail": "A real tab change confirmed the 1,800-tick grace and return. Two tests reproduced the death-tick error. Both type checks and 138 host and replay checks passed with the correction. A separate reservation test now checks both cumulative counters and the active connection."
+    },
+    {
+      "id": "gpu-recovery-obsolete-work",
+      "lane": "built",
+      "area": "graphics-and-speed",
+      "title": "Keep old GPU failures from stopping a recovered game",
+      "state": "A delayed error from a replaced display pipeline could stop a working HUD or disable a feature on the replacement device. Only the current device and registered component can now report the failure.",
+      "why": "Recovery has to stay usable after older asynchronous work finishes. Active errors still need to stop or report as designed.",
+      "detail": "The candidate with all eight HUD, join and device changes passed both type checks and 248 focused checks. These tests establish behavior. Frame-time measurements are separate."
     }
   ],
   "log": [
@@ -6391,6 +6400,10 @@
     {
       "at": "2026-12-12T23:15:05Z",
       "what": "Now: Landing 46 fixed the startup hang in main. The live game remains on Landing 41 during release verification. Astra is checking the remaining collision and launch rules, and testing how the multiplayer load affects timing."
+    },
+    {
+      "at": "2026-12-12T23:39:42Z",
+      "what": "Imported 9 items from tl-headroom.json (1 added, 5 updated, 3 moved): A wider six-player test restored the 60 Hz budget. Updated the coverage, flight-time, launch and graphics checks."
     }
   ]
 }
