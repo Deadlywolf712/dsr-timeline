@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T22:51:49Z",
+  "updated": "2026-12-12T22:51:50Z",
   "now": {
     "at": "2026-12-12T22:43:06Z",
     "text": "Astra is checking open rules and physics against the original evidence, testing multiplayer under load, and tracking GPU stalls. The private build fixes a late-join HUD pause and bot-assisted medal credit. Six predicting pilots exposed a timing limit. Full 12v12 remains open."
@@ -402,6 +402,15 @@
       "title": "Landing 44 · Loading and HUD work reached main",
       "detail": "Batch 15 added timing for joining a running match and improved HUD memory use, loading and effects. The later packaged browser check exposed an effects import cycle. The repair is tracked separately.",
       "proof": "466 selected checks and both GPU groups passed on 9269815d5. That coverage did not catch the production startup hang."
+    },
+    {
+      "at": "2026-12-12T12:40:45Z",
+      "from": "9269815d5",
+      "to": "6e43fd63b",
+      "commits": 1,
+      "title": "Landing 45 · Prediction guard in main, live release rolled back",
+      "detail": "The client checks that its prediction queue has work before reading the next entry. The combined release went live at 12:56 UTC. The browser stalled while loading effects, so the server returned to Landing 41 at 13:15 UTC.",
+      "proof": "25 selected checks passed at 6e43fd63b. Release history confirms the activation and rollback. A working private build still needs to clear the release checks."
     }
   ],
   "items": [
@@ -6305,6 +6314,10 @@
     {
       "at": "2026-12-12T22:51:49Z",
       "what": "Landed 172e03ecc..9269815d5 (1 commit): Landing 44 · Loading and HUD work reached main"
+    },
+    {
+      "at": "2026-12-12T22:51:50Z",
+      "what": "Landed 9269815d5..6e43fd63b (1 commit): Landing 45 · Prediction guard in main, live release rolled back"
     }
   ]
 }
