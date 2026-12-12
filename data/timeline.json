@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T22:51:44Z",
+  "updated": "2026-12-12T22:51:46Z",
   "now": {
     "at": "2026-12-12T22:43:06Z",
     "text": "Astra is checking open rules and physics against the original evidence, testing multiplayer under load, and tracking GPU stalls. The private build fixes a late-join HUD pause and bot-assisted medal credit. Six predicting pilots exposed a timing limit. Full 12v12 remains open."
@@ -375,6 +375,15 @@
       "title": "Landing 41 · Split-screen scoreboards, pilot tags and rendering",
       "detail": "Each pilot gets their own held and results scoreboard. Narrow names keep their tags. Graphics binding reuse is enabled by default. The between-match check reached main and the old full-snapshot codec was removed.",
       "proof": "626 selected tests passed, 28 skipped, and both GPU groups passed. Server history confirms this revision went live on December 12 and was restored at 13:15 UTC after Landing 45 failed its browser check."
+    },
+    {
+      "at": "2026-12-12T08:27:24Z",
+      "from": "b81a6e01e",
+      "to": "1dc526149",
+      "commits": 10,
+      "title": "Landing 42 · Gateway release checks reached main",
+      "detail": "Batch 17A improved gateway status, deployment checks, certificate handling and measurement tooling. This code is ahead of the restored live revision.",
+      "proof": "400 selected checks passed on 1dc526149. This records the tooling changes. It does not claim a production certificate change."
     }
   ],
   "items": [
@@ -1726,16 +1735,6 @@
       "detail": ""
     },
     {
-      "id": "hosting-rust-gateway-release-polish",
-      "lane": "follow-up",
-      "area": "hosting",
-      "size": "small",
-      "title": "Rust gateway: small release-tool fixes from its last review",
-      "state": "From the review of 7 December, none blocking: the live check's hint should name the restart and the safe order of the switch; the server script should read a hand-edited gateway setting the way the system does (quotes, spaces); the film tool has the old gateway name fixed in; the status tool should say which gateway runs; the memory test should count only the program's own memory. One small batch, tests first, after the Rust gateway lands.",
-      "why": "So the next person doing a release cannot switch gateways in the wrong order or be stopped by a harmless hand edit.",
-      "detail": ""
-    },
-    {
       "id": "sound-recipes-and-generator",
       "lane": "building",
       "area": "sound",
@@ -1903,16 +1902,6 @@
       "title": "Test queue: a freeze for live players must never end a test piece without a verdict",
       "state": "Found 7 December: our own live-match check put one player on the live game while rules batch 6's test run was on the same server; the watchdog froze the tests (as designed) and one piece ended as 'out of time' instead of being run again. Next, right after batch 6's test run ends: the queue script re-queues such a piece instead; and no live-game check runs while a landing's test run is on that server (my rule now).",
       "why": "It cost batch 6 a re-run and about 20 minutes.",
-      "detail": ""
-    },
-    {
-      "id": "hosting-wt-cert-hardening",
-      "lane": "to-do",
-      "area": "hosting",
-      "size": "small",
-      "title": "Harden the certificate copy before the first real switch",
-      "state": "To do before a site is first switched to its real certificate: tighter limits on the small copy service, check every certificate in the chain, a lock against two copies at once, a steadier expiry warning, and two small tool fixes. From the gate review of 7 December.",
-      "why": "The copy runs as root on the server every 15 minutes; it should have the smallest possible reach before it is first used for real.",
       "detail": ""
     },
     {
@@ -6286,6 +6275,10 @@
     {
       "at": "2026-12-12T22:51:44Z",
       "what": "Landed 913790d04..b81a6e01e (20 commits): Landing 41 · Split-screen scoreboards, pilot tags and rendering [removed gpu-switch-dirtybinds, ui-splitscreen-scoreboard-view, ui-name-tag-truncation, tools-between-matches-check, tools-remove-old-codec]"
+    },
+    {
+      "at": "2026-12-12T22:51:46Z",
+      "what": "Landed b81a6e01e..1dc526149 (10 commits): Landing 42 · Gateway release checks reached main [removed hosting-rust-gateway-release-polish, hosting-wt-cert-hardening]"
     }
   ]
 }
