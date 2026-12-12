@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T22:51:46Z",
+  "updated": "2026-12-12T22:51:48Z",
   "now": {
     "at": "2026-12-12T22:43:06Z",
     "text": "Astra is checking open rules and physics against the original evidence, testing multiplayer under load, and tracking GPU stalls. The private build fixes a late-join HUD pause and bot-assisted medal credit. Six predicting pilots exposed a timing limit. Full 12v12 remains open."
@@ -384,6 +384,15 @@
       "title": "Landing 42 · Gateway release checks reached main",
       "detail": "Batch 17A improved gateway status, deployment checks, certificate handling and measurement tooling. This code is ahead of the restored live revision.",
       "proof": "400 selected checks passed on 1dc526149. This records the tooling changes. It does not claim a production certificate change."
+    },
+    {
+      "at": "2026-12-12T09:29:11Z",
+      "from": "1dc526149",
+      "to": "172e03ecc",
+      "commits": 4,
+      "title": "Landing 43 · Stronger simulation state and rewind checks",
+      "detail": "The simulation now checks more of the state it restores, including squad history, checkpoints and static collision data. This is in main, ahead of the restored live revision.",
+      "proof": "172e03ecc passed 105 selected checks, with three skipped. Independent collision comparisons remain a separate physics task."
     }
   ],
   "items": [
@@ -6279,6 +6288,10 @@
     {
       "at": "2026-12-12T22:51:46Z",
       "what": "Landed b81a6e01e..1dc526149 (10 commits): Landing 42 · Gateway release checks reached main [removed hosting-rust-gateway-release-polish, hosting-wt-cert-hardening]"
+    },
+    {
+      "at": "2026-12-12T22:51:48Z",
+      "what": "Landed 1dc526149..172e03ecc (4 commits): Landing 43 · Stronger simulation state and rewind checks"
     }
   ]
 }
