@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T22:55:43Z",
+  "updated": "2026-12-12T23:15:00Z",
   "now": {
     "at": "2026-12-12T22:55:43Z",
     "text": "Landing 41 is live. Landing 45 was rolled back after a startup hang. Astra is checking the repaired candidate, collision evidence, network timing and GPU memory before the next release. The simulation will move to Rust once its behavior is verified."
@@ -411,6 +411,15 @@
       "title": "Landing 45 · Prediction guard in main, live release rolled back",
       "detail": "The client checks that its prediction queue has work before reading the next entry. The combined release went live at 12:56 UTC. The browser stalled while loading effects, so the server returned to Landing 41 at 13:15 UTC.",
       "proof": "25 selected checks passed at 6e43fd63b. Release history confirms the activation and rollback. A working private build still needs to clear the release checks."
+    },
+    {
+      "at": "2026-12-12T23:12:56Z",
+      "from": "6e43fd63b",
+      "to": "579e7a5fb",
+      "commits": 4,
+      "title": "Landing 46 · Fixed the effects startup deadlock in main",
+      "detail": "The debris player no longer loads the effects engine while that engine is still initializing. The repair includes Node table loading and a regression check on the JavaScript the browser receives.",
+      "proof": "Both type checks, all 172 selected tests and eight GPU scenes passed at 579e7a5fb. Production release verification is separate."
     }
   ],
   "items": [
@@ -6370,6 +6379,10 @@
     {
       "at": "2026-12-12T22:55:43Z",
       "what": "Now: Landing 41 is live. Landing 45 was rolled back after a startup hang. Astra is checking the repaired candidate, collision evidence, network timing and GPU memory before the next release. The simulation will move to Rust once its behavior is verified."
+    },
+    {
+      "at": "2026-12-12T23:15:00Z",
+      "what": "Landed 6e43fd63b..579e7a5fb (4 commits): Landing 46 · Fixed the effects startup deadlock in main"
     }
   ]
 }
