@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T22:43:06Z",
+  "updated": "2026-12-12T22:51:42Z",
   "now": {
     "at": "2026-12-12T22:43:06Z",
     "text": "Astra is checking open rules and physics against the original evidence, testing multiplayer under load, and tracking GPU stalls. The private build fixes a late-join HUD pause and bot-assisted medal credit. Six predicting pilots exposed a timing limit. Full 12v12 remains open."
@@ -348,6 +348,15 @@
       "title": "Rules batch 12 is in main and live (Landing 38)",
       "detail": "Final fight-rules batch landed and deployed live (release 20261211-170206-c288a361): research-station double-fall EMP, far launch-list probe labels, LEVELED UP focus and tip triggers, respawn timer and scoreboard level display, one-lost-packet recovery, verified ACK/unacked RTT enforcement, deterministic NetworkCore handover, and zero-alloc hot paths.",
       "proof": "9900X exact-HEAD d2eb PASS (324/324, simhash 613112691C5DE8C4, stepJob 0 B, ChaCha20 0.0 B/call), Xeon 77ce PASS (16/16), Codex gpt-6.2-astra max R15 PASS, live deploy smoke.mjs 82/82 PASS."
+    },
+    {
+      "at": "2026-12-11T21:43:45Z",
+      "from": "c288a361a",
+      "to": "438bd5d65",
+      "commits": 5,
+      "title": "Landing 39 · Faster audio mixing reached main",
+      "detail": "Batch 18B enabled the SIMD mixer, retained its scalar fallback, and fixed teardown of the worklet and its audio memory.",
+      "proof": "Confirmed in main at 438bd5d65. Included in the live build at b81a6e01e. No new sounds were added."
     }
   ],
   "items": [
@@ -6347,6 +6356,10 @@
     {
       "at": "2026-12-12T22:43:06Z",
       "what": "Now: Astra is checking open rules and physics against the original evidence, testing multiplayer under load, and tracking GPU stalls. The private build fixes a late-join HUD pause and bot-assisted medal credit. Six predicting pilots exposed a timing limit. Full 12v12 remains open."
+    },
+    {
+      "at": "2026-12-12T22:51:42Z",
+      "what": "Landed c288a361a..438bd5d65 (5 commits): Landing 39 · Faster audio mixing reached main"
     }
   ]
 }
