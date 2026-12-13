@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T06:30:48Z",
+  "updated": "2026-12-13T07:14:05Z",
   "now": {
     "at": "2026-12-13T06:30:48Z",
     "text": "Landing 47 remains live. Astra is checking graphics memory, split screen and network corrections before shipping the updated Landing 48 candidate."
@@ -627,7 +627,7 @@
       "title": "Reduce private GPU buffers for repeated draws",
       "state": "A full-quality browser match requested 2,830 individual draw buffers on the current path and zero with the shared-buffer option. Both used 6,075 shared slots and recorded no GPU errors.",
       "why": "Needs proof runs to verify correctness and speed before enabling by default.",
-      "detail": "These are actual allocation requests. Driver memory use and frame time need separate measurements. The two matches reached different ticks, so identical frozen frames in solo and split screen are being checked separately."
+      "detail": "At identical simulation ticks the pictures differed even between two runs with this option off. A separate test showed texture decoding depends on earlier work in the same worker. Keep the shared-buffer option off until exact image comparisons and performance checks pass."
     },
     {
       "id": "tools-rules-replay",
@@ -880,7 +880,7 @@
       "title": "Expire old effects after a connection stall and confirm unit deaths [NET-26, NET-27]",
       "state": "All 76 existing tests passed. A new outage test exposed expired asteroid breakups playing on both connection types because their true destruction time was lost.",
       "why": "In the original, structures, probes, and asteroids have relay-age limits and mines, probes, or drones do not vanish on prediction before the server confirms their death.",
-      "detail": "A candidate sends the original update for each visible breakup. It suppressed both measured stale effects, kept the recent effect and excluded unseen rocks. The 13 focused tests also cover split screen and reconnect. Expiry uses the newest server state the client has received."
+      "detail": "Sending the destruction tick through the existing event path fixed both measured failures. Tests rejected older events on join and return. In one 12-second, 24-seat simulated match the change added 992 bytes across all seats. Expiry uses the latest state the client has received."
     },
     {
       "id": "code-split-main-renderer",
@@ -1109,9 +1109,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Investigate gamepad polling when two sim updates run in one frame [I01]",
-      "state": "The input tests reproduced how two local pilots share a gamepad reading when one frame runs multiple updates. The respawn menu still reads a press on a frame without an update.",
+      "state": "In the packaged game, simulated pads for two seats matched all 669 worker requests across three runs. The browser delivered 30.08 and 60.05 frames a second at the first two settings.",
       "why": "Checks whether browser gamepad APIs expose distinct hardware transitions inside one rendered frame at 30, 60, and 120 Hz.",
-      "detail": "All 47 controller and network checks passed. Synthetic inputs distinguish one-use commands from held buttons and changing stick positions. Browser cadence and real controller timing remain separate questions."
+      "detail": "The 120 setting reached only 66.08 frames a second on this machine. An additional warm test also ran below target. These checks cover button sampling and seat order. Physical controller timing and a true 120 Hz run remain open."
     },
     {
       "id": "triage-i02",
@@ -2067,7 +2067,7 @@
       "title": "Move the simulation to Rust after behavioral verification",
       "state": "Major project goal. First settle rules, collision behavior, deterministic replay and network prediction. Keep the TypeScript simulation as an independent comparison during the port.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
-      "detail": "Use identical maps, seeds and inputs in both implementations. Compare state, outcomes and rewind behavior across representative matches and edge cases. Measure time per tick, worst stalls and memory under the same workload."
+      "detail": "Different algorithms, data structures and support for rollback are acceptable when they preserve the original sequence of contacts, motion, timing and outcomes. Compare equal inputs on the same maps and seeds at every tick. Keep original recordings, reconstructed values and internal replay checks distinct. Measure CPU, stalls and memory before and after."
     },
     {
       "id": "net-playtest-24",
@@ -2145,12 +2145,12 @@
     },
     {
       "id": "test-worker-errors",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "title": "Keep test reports readable when a measurement fails",
       "state": "A failed bandwidth test repeated the entire bundled program in each stack frame. The error log grew to 138 MB and the test runner could not write its final report.",
       "why": "A broken measuring tool should identify the failure and preserve results from other tests.",
-      "detail": "Named worker scripts kept the original error and source line. A second check compared 6,240 packet groups, followed by a controlled exercise of repairs, retries and larger messages. All 52 affected test files are being rerun together."
+      "detail": "The revised check compared 6,240 groups with the production sender and exercised repairs, larger messages and retries. The original 52 files passed all 452 tests. The wider 65-file run passed all 564 tests, with a complete report and zero skips."
     },
     {
       "id": "net-rewind-shot-pose",
@@ -2160,6 +2160,15 @@
       "state": "A catch-up test found unnecessary work while saving the previous picture. The client now collects extra projectile details only when a new reader needs them.",
       "why": "Corrections should preserve projectile trails and positions without extra per-frame memory pressure.",
       "detail": "The first cleanup passed 88 tests, including 20 checks of carryover motion and 24 checks of missing updates. A fourfold increase in sampling density reproduced the old allocation and measured zero in the revised catch-up step."
+    },
+    {
+      "id": "gpu-ktx-decoder-isolation",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "title": "Decode every texture consistently across load orders",
+      "state": "The same moon texture produced different pixels in five mip levels. Switching between two formats in one worker overwrote part of the first decoder’s lookup table.",
+      "why": "The order textures finish loading should never change the picture.",
+      "detail": "Separate WebAssembly memory for each decoder restored the expected output in both orders on the small test. Packaged solo and split-screen comparisons are next."
     }
   ],
   "log": [
@@ -6546,6 +6555,10 @@
     {
       "at": "2026-12-13T06:30:48Z",
       "what": "Now: Landing 47 remains live. Astra is checking graphics memory, split screen and network corrections before shipping the updated Landing 48 candidate."
+    },
+    {
+      "at": "2026-12-13T07:14:05Z",
+      "what": "Imported 6 items from tl-48-fidelity.json (1 added, 4 updated, 1 moved): Recovered the full test report. A repeat graphics comparison exposed a load-order bug in texture decoding."
     }
   ],
   "playtest": {
