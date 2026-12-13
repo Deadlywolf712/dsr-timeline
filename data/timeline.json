@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T15:00:50Z",
+  "updated": "2026-12-13T15:38:01Z",
   "now": {
     "at": "2026-12-13T15:00:50Z",
     "text": "All nine failures from the first Landing 49 suite now pass in focused tests. A new four-engine comparison is running. Landing 48 remains live while the revised build is checked."
@@ -997,9 +997,9 @@
       "since": "2026-12-04",
       "size": "large",
       "title": "Compare more original collision histories and check authored heights",
-      "state": "The original solver reproduced an archived Juggernaut collision through all 37 updates. Moving the home ring’s height from its shape to its body matched the original game’s construction. Contact still started on update 27 but the ship moved differently afterward.",
+      "state": "New captures covered 72 home-ring collisions with all eight hull shapes. The previous calculation differed on 12,728 of 88,875 motion values. The corrected calculation matched all of them, including the cases with reversed creation order.",
       "why": "A comparison can look clean when part of the recording never reaches the test.",
-      "detail": "The isolated comparison checked both sets of original shape data. Next, check the gameplay path and the recorded collision in the remake, then measure more approach angles. Sector walls and a moving tilted rock still need independent evidence."
+      "detail": "The original solver also reproduced the older standalone boxes exactly. This difference matters in play. In the 12v12 replay a medium asteroid touched the Crippler home ring at update 5,204. The two contact histories diverged there. Reverting the height calculation restored every earlier result. A direct comparison of that asteroid is underway."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1891,7 +1891,7 @@
       "title": "Reduce the longest pauses as a match appears and during play",
       "state": "The packaged candidate repeated the hidden roster improvement at 105 ms, down from 418 ms. The visible transition took about 59 ms. A separate frame 12.7 seconds later took 116 ms, including 113 ms of browser garbage collection.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "Every first update outgrew its buffer by 56 bytes because three empty lists still have headers. An online join allocated a replacement of about 33.5 MB. The new sizing prevented all five replacements in the first 83 publications, including a full 12v12 match and split-screen. The 116 ms hitch still needs a new browser trace."
+      "detail": "A missing 56 bytes forced an extra 33.5 MB allocation on the first shared update. The revised sizing survived 1,800 publications in a 12v12 match without replacing the buffer. The later 116 ms pause still needs a new browser trace."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2036,7 +2036,7 @@
       "title": "Let pilots launch again after two network stalls",
       "state": "A local launch timed out while the input clock ran ahead of the game. A controlled test reproduced a stuck countdown after a second stall. The server now keeps reporting timing while it waits for valid controls.",
       "why": "Holding launch should work as soon as delayed inputs catch up. Commands outside the accepted window must stay out of the game.",
-      "detail": "All 12 pilots launched and steered in 16 to 33 updates on eight simulated connections. A second set introduced burst losses, duplicates and rate limits. All 12 pilots in those runs launched and steered in 15 to 36 updates. A real browser test on this revision is still due."
+      "detail": "All 12 pilots launched and steered within 33 updates in simulated two-stall tests and within 36 in a separate burst-loss test. The packaged browser passed the 86 local launch checks, including a launch after 276 ms holding F. The local host dropped time under load, so throughput is measured separately."
     },
     {
       "id": "rules-chain-reverse-relay",
@@ -2046,6 +2046,15 @@
       "state": "Two exact alignments produced an extra Justicar hit. The original still checks the direction on a full-circle relay, and rounding can put that direction just outside its limit.",
       "why": "An extra relay can change both damage and the arc a pilot sees.",
       "detail": "The correction passed 114 tests. Both adjacent positions still hit and an intervening hull still blocks them. The usual 46,410 simulation checks were unchanged. This result concerns the second jump."
+    },
+    {
+      "id": "net-post-cover-controls",
+      "lane": "building",
+      "area": "netcode",
+      "title": "Check the first steering input after bot cover",
+      "state": "A brief tab switch worked. After a long absence, the server returned the same seat and stopped the bot. The browser test timed out waiting to see the first steering input on the server’s copy.",
+      "why": "The returning player should have immediate control of the ship.",
+      "detail": "The test now records when the arrow key reaches the game page, which direction the local prediction shows and which direction the server reports. The cover delay remains 30 seconds."
     }
   ],
   "log": [
@@ -6592,6 +6601,10 @@
     {
       "at": "2026-12-13T15:00:50Z",
       "what": "Now: All nine failures from the first Landing 49 suite now pass in focused tests. A new four-engine comparison is running. Landing 48 remains live while the revised build is checked."
+    },
+    {
+      "at": "2026-12-13T15:38:01Z",
+      "what": "Imported 4 items from tl1538.json (1 added, 3 updated): Verified 72 original home-ring collisions and recorded the first steering check after bot cover."
     }
   ],
   "playtest": {
