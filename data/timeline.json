@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T22:29:12Z",
+  "updated": "2026-12-13T23:15:22Z",
   "now": {
     "at": "2026-12-13T22:29:12Z",
     "text": "Build 49 is live. The combined package passed 86 launch checks, 24 scenes, all 4,296 requested files and 32 effects checks. The full suite is running. A separate HUD trial is testing faster loading."
@@ -852,9 +852,9 @@
       "since": "2026-12-03",
       "size": "large",
       "title": "Rehearse HUD during the loading wait",
-      "state": "The prototype prepares HUD elements while other tasks load. The loading screen stays until required work and the final scene draws finish. The shader progress bar can advance during compilation.",
+      "state": "All 27 HUD preparation steps now fit inside the loading wait in this candidate. The loading screen still waits for full graphics quality, the final scene draws and a confirmed seat.",
       "why": "Part of the Firefox/Chrome loading-time plan to overlap HUD setup with waiting and avoid first-frame hitches.",
-      "detail": "The prototype passed 335 checks. In a first Chrome pair, moving all 27 HUD steps into the waiting time changed loading from 43.2 to 36.2 seconds. The longest game frame increased from 76 to 103 ms. Both flights reported zero new graphics pipelines. One system load record was incomplete. Additional comparisons are running before a decision."
+      "detail": "Two Chrome pairs with the game server on separate CPU threads loaded in 32.3 and 32.4 seconds, down from 36.8 and 36.0. Their longest game frames were 59 and 57 ms, down from 62 and 65. Results varied under heavier contention. Three extra scene draws did not consistently help. Keeping two. These timings apply to this Chrome setup only."
     },
     {
       "id": "load-firefox-2x-chrome",
@@ -2007,9 +2007,31 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Check who sent a scripted event and whether that object still exists",
-      "state": "Two property IDs in the compiler differed from the original reader. The listener also lost the event originator by default. New tests exposed five failures involving forwarding, same-object filtering and delayed messages.",
+      "state": "Corrected the two property IDs, the default sender settings and the check that a sender is still present. The five new failures now pass.",
       "why": "A message can arrive after the object that sent it is gone. The listener settings decide whether to accept it.",
-      "detail": "Checking the corrected behavior against the compiled lesson graphs, saves and restores. A separate Conquest recording changed because seven crates started with corrected motion. Returning only the cargo code to its earlier version reproduced every state through update 1,200."
+      "detail": "The laptop passed 103 checks. The Xeon passed 123 and skipped five, with more coverage of restored messages and senders. Checked 65 listeners and 188 broadcasts, including seven delayed ones. Message ordering during dynamic registration and multiple generations in one slot remain open."
+    },
+    {
+      "id": "physics-mass-push",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-13",
+      "size": "medium",
+      "title": "Match the change in velocity from a mass-scaled push",
+      "state": "The original produced a slightly different mass readout at three of the 13 masses in use. The difference was still measurable one update after a centered push.",
+      "why": "A rounded inverse mass is also read back when the game calculates a push. A one-step rounding difference can carry into the next physics update.",
+      "detail": "The test now checks all 82 dynamic body definitions. The first correction matched the original on all 13 mass values and four additional rounding cases. A separate check of how a tumbling crate spins after an off-center hit failed and is under investigation."
+    },
+    {
+      "id": "net-rewind-memory-repeat",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-13",
+      "size": "small",
+      "title": "Check a memory sample during network correction",
+      "state": "A full run reported an 8,224-byte sample. An isolated Xeon run and a more sensitive laptop check each found zero across 807 corrections.",
+      "why": "Repeated allocations during prediction and rewind can cause stutter while playing online.",
+      "detail": "The same test is queued alone on the original test host. The limit remains unchanged. The laptop also checked that the reusable buffer had room left throughout the run."
     }
   ],
   "log": [
@@ -6672,6 +6694,10 @@
     {
       "at": "2026-12-13T22:29:12Z",
       "what": "Now: Build 49 is live. The combined package passed 86 launch checks, 24 scenes, all 4,296 requested files and 32 effects checks. The full suite is running. A separate HUD trial is testing faster loading."
+    },
+    {
+      "at": "2026-12-13T23:15:22Z",
+      "what": "Imported 4 items from tl2315.json (2 added, 2 updated): Measured loading overlap, corrected scripted senders and checked the effect of mass rounding"
     }
   ],
   "playtest": {
