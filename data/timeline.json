@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-12T23:39:45Z",
+  "updated": "2026-12-13T00:14:14Z",
   "now": {
     "at": "2026-12-12T23:39:45Z",
     "text": "The same six predicting players ran at 60 updates per second with more CPU headroom. Astra is increasing the load in stages and checking the packaged startup fix. Landing 41 remains live."
@@ -1538,13 +1538,13 @@
     },
     {
       "id": "physics-solver-minor-last-digit-edges",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "physics",
       "since": "2026-12-05",
-      "title": "Invisible physics last digits: keep as ours or match",
-      "state": "Eight physics details differ only in a last decimal place, a minus sign on an unused number, an internal counter or an internal order; no player can see them, and none is in a batch. The plan is to record them as ours; matching them would need new recordings from the original and a change to how we number objects.",
-      "why": "You asked for physics close to 1:1; these are the last invisible ones.",
-      "detail": ""
+      "title": "Verify small collision differences against recorded movement",
+      "state": "The scale and barrier corrections matched all 2,229,228 comparable collision values in 6,820 recorded scenes. The eleven previously accepted differences are gone.",
+      "why": "A small difference should only become permanent when we know what it changes.",
+      "detail": "There are 33,476 entries present only in the original recording. Those remain distinct from the matched comparison. Older rulings and separate first-contact cases are being checked individually."
     },
     {
       "id": "tools-test-machinery-fixes",
@@ -1902,13 +1902,13 @@
     },
     {
       "id": "physics-solver-two-budget-counters",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "physics",
       "size": "small",
-      "title": "Two internal collision counters in 2 of 2,310 recordings",
-      "state": "Still open, not in any batch, and not re-checked since the physics changes of batches 9 to 11: two internal counters differ from the original, while every position, speed and spin is exact, so nothing on screen changes.",
-      "why": "Keeps the physics comparison complete.",
-      "detail": ""
+      "title": "Match the remaining collision timers in the AI recordings",
+      "state": "The last two cases diverged for different reasons. Correcting the way distances are converted matched four wreck updates. Using the inset box before adding its outer radius matched the other 17 barrier updates.",
+      "why": "A different contact timer can delay when a collision is checked, even if the recorded movement is identical.",
+      "detail": "The original solver data confirmed the conversion in 85 frames. The wall test now matches all 110 recorded frigate and wall encounters. The combined tests must reject any future changes to those 21 values."
     },
     {
       "id": "decide-proof-speed-live-half",
@@ -2076,9 +2076,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The Batch 12 review left more work than its early estimate suggested. The current checks cover opening launch timing, reconnects, the Consul, Fabrication Probe, tilted shields and the first contact of a newly created hull.",
-      "why": "Each real discrepancy needs a verified fix or a documented decision, even when it lasts a single simulation tick.",
-      "detail": "The opening roster and replay fix passed 58 checks. A separate network correction for late loading messages passed 105 checks including reconnect and worker paths. Both await combined verification."
+      "state": "Of the original 489 items, 319 had their planned work delivered by Landing 38, 80 were deliberate, 79 were disproved and 11 needed more work. New discoveries and narrower follow-ups are tracked separately.",
+      "why": "The earlier estimate treated every planned item as finished, including work explicitly deferred during review.",
+      "detail": "The 11 included nine engineering or measurement items and two deferred career counters. This is a reconstruction of the old list at Landing 38. It does not count new work or promise that eleven changes finish the game."
     },
     {
       "id": "effects-finish-line",
@@ -2107,10 +2107,10 @@
       "area": "hosting",
       "since": "2026-12-12",
       "size": "large",
-      "title": "Restore a verified live build after the Landing 45 rollback",
-      "state": "Landing 46 is packaged from a clean main with 16,240 files. All expected asset folders were present. A local browser check of the exact package and its gateway is underway.",
-      "why": "The previous release froze during startup. Verify a real browser can join and play before replacing the working release.",
-      "detail": "The startup correction passed 172 focused checks, both type checks and eight GPU scenes. Landing 41 remains live."
+      "title": "Landing 46 is live on the private server",
+      "state": "The startup repair replaced Landing 41. The live game and gateway are answering. A fresh browser is going through the hosted download, join and launch.",
+      "why": "The previous release froze during startup. Confirm a working match through the full player path on each release.",
+      "detail": "The exact package passed 86 checks with the local gateway, hardware graphics and actual input. It served all 4,295 paths across 24 scenarios. No scenes were skipped."
     },
     {
       "id": "net-playtest-24",
@@ -2119,9 +2119,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The same six predicting clients and 18 bots ran on six physical cores for a minute. The host held 60 ticks and 60 updates per second. The 99th-percentile tick fell from 17.65 to 10.15 ms, with zero ticks over budget.",
-      "why": "The earlier trial shared three physical cores across the host and all simulated players. Measure how far the added headroom goes before changing game quality or simulation rules.",
-      "detail": "The host, gateway and client binaries matched. The slowest client reached 11.46 ms at the 99th percentile. No view mismatches or coalesced updates. Eight, ten and twelve predictors are next, with the option to stop as soon as a peer falls behind. This test uses local networking."
+      "state": "Eight predicting clients and 16 bots held 60.01 ticks and 59.87 updates per second for a minute. The host reached 13.44 ms at the 99th percentile. No client saw a game-state mismatch.",
+      "why": "A host can keep stepping while individual players fall behind. Check both sides and only increase the player count with measured headroom.",
+      "detail": "The host combined eight updates and spent more than one tick on 16 of 3,601. The first attempt at ten admitted eight clients from the same network. The next isolated test allows all twelve from one machine. Live settings are unchanged."
     },
     {
       "id": "net-tab-cover-credit",
@@ -2142,6 +2142,33 @@
       "state": "A delayed error from a replaced display pipeline could stop a working HUD or disable a feature on the replacement device. Only the current device and registered component can now report the failure.",
       "why": "Recovery has to stay usable after older asynchronous work finishes. Active errors still need to stop or report as designed.",
       "detail": "The candidate with all eight HUD, join and device changes passed both type checks and 248 focused checks. These tests establish behavior. Frame-time measurements are separate."
+    },
+    {
+      "id": "physics-compound-start",
+      "lane": "building",
+      "area": "physics",
+      "title": "Process compound hulls on their first eligible update",
+      "state": "Six checks exposed an extra delay for newly created compound shapes. In the recorded 12v12 test the correction brings a Vindicator and a Bulldog into contact on tick 262.",
+      "why": "Missing an early contact can change the whole match. Trace the first changed step before accepting the new reference.",
+      "detail": "Reinstating just that one previous delay reproduced all 136 fields that had changed on the first differing update. The other four scenarios matched the saved recordings on this candidate."
+    },
+    {
+      "id": "rules-escape-crew-wait",
+      "lane": "building",
+      "area": "rules",
+      "title": "Wait for the actual crew before starting an Escape Run jump",
+      "state": "Four cases reproduced a jump leaving while a reserved pilot was missing or still loading. The corrected host waits for a real loaded crew member before starting the allowance. The replay carries the same readiness state.",
+      "why": "A filled seat alone cannot tell the game whether the player is ready.",
+      "detail": "The linked tests cover bot fill on and off, late crew members and the normal 20-second limit. Standalone crews and Conquest visits keep their existing rules."
+    },
+    {
+      "id": "hosting-release-coverage",
+      "lane": "built",
+      "area": "hosting",
+      "title": "Make an interrupted release check report the scenes still missing",
+      "state": "The old tool marked scenes complete after two failed browser attempts. The candidate records partial work, checks actual readiness and retries only from verified progress.",
+      "why": "A release with a missing menu or a stuck game could appear to have passed.",
+      "detail": "Four tool suites passed 151 checks. The Landing 46 run was also checked directly. All 23 game scenes reached the loaded state, the menu opened and all 12 expected screenshots were written."
     }
   ],
   "log": [
@@ -6408,6 +6435,10 @@
     {
       "at": "2026-12-12T23:39:45Z",
       "what": "Now: The same six predicting players ran at 60 updates per second with more CPU headroom. Astra is increasing the load in stages and checking the packaged startup fix. Landing 41 remains live."
+    },
+    {
+      "at": "2026-12-13T00:14:14Z",
+      "what": "Imported 8 items from tl-46-active.json (3 added, 3 updated, 2 moved): Landing 46 is running on the private server. Updated the collision evidence, crew launch checks and network load results."
     }
   ]
 }
