@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T15:38:02Z",
+  "updated": "2026-12-13T16:04:24Z",
   "now": {
     "at": "2026-12-13T15:38:02Z",
     "text": "Landing 48 is live. The revised Landing 49 build passed the four-engine comparison and all 86 local launch checks. A long tab return missed its steering deadline and is under investigation."
@@ -999,7 +999,7 @@
       "title": "Compare more original collision histories and check authored heights",
       "state": "New captures covered 72 home-ring collisions with all eight hull shapes. The previous calculation differed on 12,728 of 88,875 motion values. The corrected calculation matched all of them, including the cases with reversed creation order.",
       "why": "A comparison can look clean when part of the recording never reaches the test.",
-      "detail": "The original solver also reproduced the older standalone boxes exactly. This difference matters in play. In the 12v12 replay a medium asteroid touched the Crippler home ring at update 5,204. The two contact histories diverged there. Reverting the height calculation restored every earlier result. A direct comparison of that asteroid is underway."
+      "detail": "The old code first diverged at update 5,204 when a rotating asteroid touched the Crippler home ring in a 12v12 replay. Starting 60 updates earlier, the new calculation matched all 1,875 motion values and 64 point and normal values through the contact. The standalone shapes still match. Sector walls need their own comparison."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -2052,9 +2052,9 @@
       "lane": "building",
       "area": "netcode",
       "title": "Check the first steering input after bot cover",
-      "state": "A brief tab switch worked. After a long absence, the server returned the same seat and stopped the bot. The browser test timed out waiting to see the first steering input on the server’s copy.",
+      "state": "A returning pilot’s key reached the server in 183 ms in the run that appeared to fail. The ship had died during the absence. A repeat with live ships reached the server in 204 ms after a brief switch and 197 ms after bot cover.",
       "why": "The returning player should have immediate control of the ship.",
-      "detail": "The test now records when the arrow key reaches the game page, which direction the local prediction shows and which direction the server reports. The cover delay remains 30 seconds."
+      "detail": "The bot covered 130 updates and gave back the same seat. The test now checks the server’s input immediately even if a ship is dead. In that case it also requires a relaunch and a second steering check in flight. The run with live ships passed both directions and a reload."
     }
   ],
   "log": [
@@ -6609,6 +6609,10 @@
     {
       "at": "2026-12-13T15:38:02Z",
       "what": "Now: Landing 48 is live. The revised Landing 49 build passed the four-engine comparison and all 86 local launch checks. A long tab return missed its steering deadline and is under investigation."
+    },
+    {
+      "at": "2026-12-13T16:04:24Z",
+      "what": "Imported 2 items from timeline1604.json (2 updated): Traced a misleading tab-return timeout to a ship death and matched the original solver through a real 12v12 collision."
     }
   ],
   "playtest": {
