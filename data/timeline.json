@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T14:26:02Z",
+  "updated": "2026-12-13T15:00:49Z",
   "now": {
     "at": "2026-12-13T14:26:02Z",
     "text": "Landing 48 remains live. After two simulated stalls, all 12 pilots across eight test connections launched and steered again. Astra is checking this fix together with the startup memory changes."
@@ -997,9 +997,9 @@
       "since": "2026-12-04",
       "size": "large",
       "title": "Compare more original collision histories and check authored heights",
-      "state": "The five additional Juggernaut collisions matched 4,450 recorded motion values and 29 contacts when the ship was created first. Both creation orders now run through the normal game physics.",
+      "state": "The original solver reproduced an archived Juggernaut collision through all 37 updates. Moving the home ring’s height from its shape to its body matched the original game’s construction. Contact still started on update 27 but the ship moved differently afterward.",
       "why": "A comparison can look clean when part of the recording never reaches the test.",
-      "detail": "The earlier solver check matched 102,204 recorded values. The independent height check covers 24 combinations of shape, height and order. The new recovery check covers sustained contact, separation and reentry. More evidence is needed for moving rocks and the handling of heavy hulls."
+      "detail": "The isolated comparison checked both sets of original shape data. Next, check the gameplay path and the recorded collision in the remake, then measure more approach angles. Sector walls and a moving tilted rock still need independent evidence."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1346,7 +1346,7 @@
       "title": "Keep capital defenses inactive until the ship arrives",
       "state": "All eight original map packages place the guards, scanners, ore transfer zones and blockers under the capital ship’s inactive parent. The candidate now waits for the ship to arrive.",
       "why": "A ship that has not arrived or has already left should not affect nearby pilots.",
-      "detail": "In a 4,800-update replay, the first change outside the battery itself was enemy detection on update 1,702. A bot changed course one update later. Switching the parent check off restored the old result on every update. This correction is being tested for a later build."
+      "detail": "The original package check and 25 other tests passed. In 4,800 replay updates, the first different detection appeared at update 1,702. Bot movement changed one update later. Removing only the parent check reproduced every earlier result."
     },
     {
       "id": "bots-squad-alone-hidden-target",
@@ -1835,13 +1835,13 @@
     },
     {
       "id": "hosting-real-internet-line-tests",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "size": "medium",
       "title": "Test the network code on bad real-world lines",
-      "state": "A simulated two-stall test now checks input recovery for one or two pilots at 20 and 60 updates per second, with up to 130 ms delay each way, jitter, lost packets and duplicates.",
+      "state": "Four predicting clients completed tests through the Rust gateway with burst loss and with packet reordering. The burst test lost 1,723 datagrams. The server ran at 60 updates per second and the checks reported no disagreements.",
       "why": "Players on Wi-Fi and mobile lines will hit what local tests cannot show.",
-      "detail": "The test starts every pilot in the launch countdown. All eight cases recovered. Burst losses, rate limits and actual remote play still need separate results. A WebKit replay alone cannot confirm Safari’s live network behavior."
+      "detail": "With 200 ms round trip, 50 ms jitter and 3% loss, the four clients received 9.66 to 12.39 state updates per second. The longest gap was 435 ms. One client behind a 60 KB/s limit received 31.02 updates per second. These tests use a local relay. Remote lines and Safari still need separate checks."
     },
     {
       "id": "net-interest-entry-follower-leader",
@@ -1971,9 +1971,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The server sustained 60 updates per second for 24 connections with one predictor and 23 observers. In a separate 44-second test with eight predicting pilots and 16 bots, it sent 59.88 updates per second. The slowest client’s 99th-percentile frame took 14.66 ms.",
+      "state": "The revised 12v12 candidate sent 59.88 updates per second with eight predicting clients and 16 bots over 44 seconds. No client reported a state disagreement or an abrupt position reset.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The 24-connection host spent 6.10 ms preparing network updates and 3.65 ms on gameplay on average. With four predictors, the test with 1,926 lost datagrams saw no state mismatches or abrupt position resets. Real-time validation of 24 predicting pilots remains open."
+      "detail": "The host’s 99th-percentile update took 15.86 ms. The slowest client’s took 14.70 ms. The combined workload used about 5.66 of six logical processors. The earlier one-minute run with 24 connections used one predictor and 23 observers. A real-time run with 24 predictors remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2036,7 +2036,16 @@
       "title": "Let pilots launch again after two network stalls",
       "state": "A local launch timed out while the input clock ran ahead of the game. A controlled test reproduced a stuck countdown after a second stall. The server now keeps reporting timing while it waits for valid controls.",
       "why": "Holding launch should work as soon as delayed inputs catch up. Commands outside the accepted window must stay out of the game.",
-      "detail": "Before the change the input clock was still 254 updates ahead after 280 updates. With the fix all 12 pilots in eight simulated connections launched and steered in 16 to 33 updates after play resumed. The released build still needs the same checks."
+      "detail": "All 12 pilots launched and steered in 16 to 33 updates on eight simulated connections. A second set introduced burst losses, duplicates and rate limits. All 12 pilots in those runs launched and steered in 15 to 36 updates. A real browser test on this revision is still due."
+    },
+    {
+      "id": "rules-chain-reverse-relay",
+      "lane": "building",
+      "area": "rules",
+      "title": "Check a chain returning through a vanished target",
+      "state": "Two exact alignments produced an extra Justicar hit. The original still checks the direction on a full-circle relay, and rounding can put that direction just outside its limit.",
+      "why": "An extra relay can change both damage and the arc a pilot sees.",
+      "detail": "The correction passed 114 tests. Both adjacent positions still hit and an intervening hull still blocks them. The usual 46,410 simulation checks were unchanged. This result concerns the second jump."
     }
   ],
   "log": [
@@ -6575,6 +6584,10 @@
     {
       "at": "2026-12-13T14:26:02Z",
       "what": "Now: Landing 48 remains live. After two simulated stalls, all 12 pilots across eight test connections launched and steered again. Astra is checking this fix together with the startup memory changes."
+    },
+    {
+      "at": "2026-12-13T15:00:49Z",
+      "what": "Imported 6 items from tl1501.json (1 added, 4 updated, 1 moved): Measured a collision in the original solver and tested 12v12 under packet loss."
     }
   ],
   "playtest": {
