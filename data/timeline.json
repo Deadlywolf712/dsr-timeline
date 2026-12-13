@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T21:01:58Z",
+  "updated": "2026-12-13T21:22:26Z",
   "now": {
     "at": "2026-12-13T21:01:58Z",
     "text": "Build 49 is live. Build 50 passed its package and launch checks. Nine of 13 full test groups have passed so far. The next build is replaying 14,660 updates across four engines."
@@ -1363,7 +1363,7 @@
       "title": "Escape Run: capital battery level timing and crew launch points",
       "state": "Tests at 200, 400, 800 and 1,400 ore show the level and event changing on payment. The defenders use the new tier on the following update, including after a network restore.",
       "why": "A guess should be confirmed by a reading of the original.",
-      "detail": "The battery order is based on the documented call sequence. The remote probe fix passed tests including a dropped removal message. A later test showed a visiting crew could select an invalid probe or a lost outpost. The candidate now checks that location when the request arrives. All 51 checks in the visiting crew run passed."
+      "detail": "The visiting crew tests passed 51 checks including invalid probes and lost outposts. A broader archive test reset the capital ship to its pre-arrival state, then expected a live ore transfer. The revised test exercises all 360 cases before and after arrival, through both the pilot and the battery. All 4,804 graded outputs retain their previous values. The twelve account inputs and three withheld destinations remain separate."
     },
     {
       "id": "rules-gate-followups-cleanup",
@@ -1899,7 +1899,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "Of the original 489 items, 319 had their planned work delivered by Landing 38, 80 were deliberate, 79 were disproved and 11 needed more work. New discoveries and narrower follow-ups are tracked separately.",
       "why": "The earlier estimate treated every planned item as finished, including work explicitly deferred during review.",
-      "detail": "A fresh scan of 3,331 files found zero inventory changes or classification errors. A new regression test exposed a reporting error. The generator counted 846 functions using group defaults even though every one had an individual verdict. There are 163 individual flags to assess, including several reports on the same behavior. Checking later fixes against those reports is underway."
+      "detail": "The revised report counts 55,016 functions once each. The former generator double-counted 846 functions. Linking existing behavior tests for shot velocity, hazard regrowth, zero-damage hits and defense credit cleared 17 stale markers. Of the 146 remaining function markers, all five medium-impact entries concern contact memory. Several functions can represent one rule. The contact comparisons are under review."
     },
     {
       "id": "effects-finish-line",
@@ -1967,7 +1967,7 @@
       "title": "Keep sector wall shapes at their authored offsets",
       "state": "The corrected walls matched all 1,058,225 motion values and 25,552 ordered contact points in 808 original solver trials. One corner hit used to send a Justicar 21.63 units off course by update 34. It now follows the original path.",
       "why": "A ship can hit the wall on the correct update and leave on a different path.",
-      "detail": "All 89 placements passed, including a lesson, copy and network restore. A 12v12 comet encounter matched the original solver for 105 updates. In two other recorded games the first changed states were at Crown update 1,531 and fight update 62. Reverting only the sector wall change restored every former state and placement in both. Player inputs stayed identical across all four games."
+      "detail": "All 89 placements passed, including a lesson, copy and network restore. Reverting the geometry restored the earlier recordings. Two older tests still looked for the collision frame at the box center. Their replacements require the exact three model coordinates and retain both exact rotation checks. They failed on the old geometry and passed on both candidates."
     },
     {
       "id": "tests-pace-and-gate-allocations",
@@ -1980,14 +1980,25 @@
     },
     {
       "id": "physics-cargo-birth",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-13",
       "size": "medium",
       "title": "Apply cargo spin at creation in the original coordinate frame",
       "state": "Checked all eight packages and 32 starting angles. The revised cargo motion matched all 320 initial values and 9,600 later values. Only 21 cases changed beyond a rotation sign. The largest angle difference was below 0.0000002 radians over twelve updates.",
       "why": "The first orientation and angular velocity should survive a network restore. The placement tests should continue to catch a change in which crate appears and where.",
-      "detail": "The revised tests check the random draws, placement order, converted pose and initial impulse. All five replay checks passed twice. In four browser recordings, the first changes involve 19 crates across the four matches. The original commands and starting positions are intact. An independent replay matched all 14,660 recorded states. Browser comparison is running."
+      "detail": "The random draws, placement order, converted pose and initial impulse are covered. All five match recordings passed twice. Independent replay of prior inputs reproduced every new state. On the four browser recordings, all 49 tables agreed at initialization and every one of 14,660 updates across Node, Chromium, Firefox and WebKit. No raw values differed."
+    },
+    {
+      "id": "physics-mesh-key-memory",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-13",
+      "size": "small",
+      "title": "Avoid temporary memory when sorting collision triangles",
+      "state": "A test missed an array view that allocated about 104 bytes per multi-triangle query. Reusing the traversal buffer reduced the amount sampled on four meshes to zero.",
+      "why": "Busy fights repeat the same collision work on the host and predicting clients.",
+      "detail": "The new check failed before the change. All 206,808 keys and their cached bounds matched across 5,331 queries against 14 meshes. The Xeon passed 47 checks, including 880 recorded wreck scenes. This measures a specific cost. Overall frame times still need separate testing."
     }
   ],
   "log": [
@@ -6626,6 +6637,10 @@
     {
       "at": "2026-12-13T21:01:58Z",
       "what": "Now: Build 49 is live. Build 50 passed its package and launch checks. Nine of 13 full test groups have passed so far. The next build is replaying 14,660 updates across four engines."
+    },
+    {
+      "at": "2026-12-13T21:22:26Z",
+      "what": "Imported 5 items from tl2122.json (1 added, 3 updated, 1 moved): Confirm four-engine agreement and strengthen the battery and wall checks"
     }
   ],
   "playtest": {
