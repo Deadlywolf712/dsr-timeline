@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T03:21:03Z",
+  "updated": "2026-12-13T04:02:38Z",
   "now": {
     "at": "2026-12-13T03:21:03Z",
     "text": "Astra is checking the release with the corrected input clock, measuring the 24-seat host and isolating the remaining collision and replay differences."
@@ -420,6 +420,15 @@
       "title": "Landing 46 · Fixed the effects startup deadlock in main",
       "detail": "The debris player no longer loads the effects engine while that engine is still initializing. The repair includes Node table loading and a regression check on the JavaScript the browser receives.",
       "proof": "Both type checks, all 172 selected tests and eight GPU scenes passed at 579e7a5fb. Production release verification is separate."
+    },
+    {
+      "at": "2026-12-13T04:01:25Z",
+      "from": "579e7a5fb",
+      "to": "4e068adf6",
+      "commits": 10,
+      "title": "Landing 47 · Keep the pilot’s seat and recover cleanly after switching tabs",
+      "detail": "A bot covers a hidden pilot after 30 seconds. Returning restores control, and the bot’s time and earnings stay out of personal credit. The host checks the selected launch point. The structure menu is consistent for everyone. This build also fixes clock jumps after stalls, prepares both score headers and retries interrupted texture decoding.",
+      "proof": "Live browser controls in a private local match measured exactly 1,800 ticks before cover. All 86 isolated launch checks, 24 scenes, 4,296 requested paths and 32 effects-pack checks passed. The two split-screen header images matched. A forced graphics restart restored the header and the pilot launched again."
     }
   ],
   "items": [
@@ -544,16 +553,6 @@
       "state": "Open question: the film tool was built before stage 6 landed, failed to capture 0 of 10 runs, and stage 6 has since landed.",
       "why": "If you still want the four structure ramming films plus Bulldog pair, the tool's two bugs must be fixed and filmed on an idle PC.",
       "detail": ""
-    },
-    {
-      "id": "decide-structure-shortcuts-online",
-      "lane": "built",
-      "area": "decisions",
-      "since": "2026-12-05",
-      "title": "Remove the optional structure shortcuts",
-      "state": "Decided December 12. The private build uses the structure menu for everyone and ignores older saved shortcut settings.",
-      "why": "Players should follow the same transfer and ship-change rules regardless of an old preference.",
-      "detail": "Packaged keyboard and simulated gamepad checks passed. Verify the shipped controls on the new release."
     },
     {
       "id": "decide-packing-alternatives",
@@ -1386,16 +1385,6 @@
       "detail": ""
     },
     {
-      "id": "net-launch-list-packet-loss",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-05",
-      "title": "Prevent a stale launch choice from sending the pilot home",
-      "state": "The private build sends the identity of the chosen spawn point for validation. The host rejects a withdrawn selection and refreshes the list. A two-message loss case passed.",
-      "why": "A lost list update must not spend a launch on a different destination.",
-      "detail": "Retain the normal refresh and validate both local seats with the other pending network changes."
-    },
-    {
       "id": "net-final-blow-keyframe-gaps",
       "lane": "follow-up",
       "area": "netcode",
@@ -1910,16 +1899,6 @@
       "detail": ""
     },
     {
-      "id": "perf-hud-text-tables-unbounded",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "size": "small",
-      "title": "Bound HUD text memory after controls change",
-      "state": "The candidate drops obsolete key labels when the vocabulary changes. It also keeps the same list of pilot names in a consistent order as ships enter and leave the camera view.",
-      "why": "Reordering an unchanged set could rebuild the kill feed and notices during loading. Old key bindings accumulated even after the font table count was bounded.",
-      "detail": "Nine checks reproduced the original issues. The correction passed all 68 focused checks and both type checks. A real rename still triggers a refresh."
-    },
-    {
       "id": "tools-queue-freeze-no-verdict",
       "lane": "to-do",
       "area": "tools-and-tests",
@@ -2102,26 +2081,6 @@
       "detail": "At 12, 16, 20 and 24 network seats, the 99th-percentile tick took 11.37, 11.84, 12.93 and 15.14 ms. Fourteen of 3,600 ticks at 24 seats ran over budget. Preparing updates averaged 6.00 ms and took 13.80 ms on those slow ticks. Ten fully predicting clients sharing the test machine previously reached 21.52 ms. A full 12v12 test remains open."
     },
     {
-      "id": "net-tab-cover-credit",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-12",
-      "size": "medium",
-      "title": "Keep the pilot’s seat during a long tab switch",
-      "state": "A connected, loaded Conquest player has 30 seconds before a bot can take over. Visibility restores control. The host now uses the same flight clock as the game to assign personal bonuses after a death near the handoff.",
-      "why": "A death during physics could cost the pilot a tick of flight time, enough to lose earned medals in a tie. Flying time and actions under bot control must stay out of personal credit.",
-      "detail": "A real tab change confirmed the 1,800-tick grace and return. Two tests reproduced the death-tick error. Both type checks and 138 host and replay checks passed with the correction. A separate reservation test now checks both cumulative counters and the active connection."
-    },
-    {
-      "id": "gpu-recovery-obsolete-work",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "title": "Keep old GPU failures from stopping a recovered game",
-      "state": "A delayed error from a replaced display pipeline could stop a working HUD or disable a feature on the replacement device. Only the current device and registered component can now report the failure.",
-      "why": "Recovery has to stay usable after older asynchronous work finishes. Active errors still need to stop or report as designed.",
-      "detail": "The candidate with all eight HUD, join and device changes passed both type checks and 248 focused checks. These tests establish behavior. Frame-time measurements are separate."
-    },
-    {
       "id": "physics-compound-start",
       "lane": "built",
       "area": "physics",
@@ -2140,15 +2099,6 @@
       "detail": "The linked tests cover bot fill on and off, late crew members and the normal 20-second limit. Standalone crews and Conquest visits keep their existing rules."
     },
     {
-      "id": "hosting-release-coverage",
-      "lane": "built",
-      "area": "hosting",
-      "title": "Require a complete scene and a clean loading report before release",
-      "state": "All 24 browser scenes passed on the revised loader, with 4,296 of 4,296 paths served and zero fallback reports. All 32 effects-pack checks passed without skips.",
-      "why": "A page can reach the game while a picture or effect is missing.",
-      "detail": "Seven scoreboard images previously timed out. Those pictures now load earlier. Using two isolated Windows workers also kept the installation checks inside their two-minute deadline. The build with the clock fix is being verified separately."
-    },
-    {
       "id": "lesson-tc07-cloak",
       "lane": "built",
       "area": "lessons",
@@ -2156,24 +2106,6 @@
       "state": "The third field uses a smaller grid than the other two. The revised extractor rebuilt the missing contour while keeping every earlier shape number. All 96 targeted checks passed.",
       "why": "The lesson should have the same three gameplay areas as the original.",
       "detail": "The source comparison now matches 340 of 340 templates. The new shape has 144 cells and a 28-vertex boundary."
-    },
-    {
-      "id": "gpu-texture-fallback",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "title": "Keep texture decoding available after an interrupted download",
-      "state": "Three hardware browser checks decoded 2,002 textures without errors. We interrupted each of the two decoder downloads once. Both recovered on the first retry, including a run with all 248 graphics pipelines ready.",
-      "why": "A single interruption during loading should not leave a match with missing models or effects.",
-      "detail": "The tests used real browser workers and verified that a replacement worker could still read the binaries. All 107 decoder checks passed with the original assets. The underlying failure in the earlier browser run was never recorded."
-    },
-    {
-      "id": "net-stalled-input-clock",
-      "lane": "building",
-      "area": "netcode",
-      "title": "Prevent a stalled input stream from moving the clock too far",
-      "state": "A repeated input could let reports from opposite sides of a network stall trigger a 22-tick jump. Both test modes reproduced it. The correction requires a fresh run of reports.",
-      "why": "A sudden jump after a stall can move the pilot away from the server’s view.",
-      "detail": "The 200 ms round-trip test with 5% loss finished without a jump. On the 1.6-second connection, waiting for a seat is measured separately from clock adjustments during play. The 58 focused checks passed."
     },
     {
       "id": "physics-deposit-sensor-height",
@@ -6531,6 +6463,10 @@
     {
       "at": "2026-12-13T03:21:03Z",
       "what": "Now: Astra is checking the release with the corrected input clock, measuring the 24-seat host and isolating the remaining collision and replay differences."
+    },
+    {
+      "at": "2026-12-13T04:02:38Z",
+      "what": "Landed 579e7a5fb..4e068adf6 (10 commits): Landing 47 · Keep the pilot’s seat and recover cleanly after switching tabs [removed decide-structure-shortcuts-online, net-launch-list-packet-loss, perf-hud-text-tables-unbounded, net-tab-cover-credit, gpu-recovery-obsolete-work, hosting-release-coverage, gpu-texture-fallback, net-stalled-input-clock]"
     }
   ],
   "playtest": {
