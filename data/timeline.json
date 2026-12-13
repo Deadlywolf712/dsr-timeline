@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T09:17:48Z",
+  "updated": "2026-12-13T09:58:24Z",
   "now": {
     "at": "2026-12-13T09:17:48Z",
     "text": "Landing 47 is live. Landing 48 passed 86 local release checks and 24 browser scenes. Astra is checking image consistency, the remaining test groups and collision costs."
@@ -627,7 +627,7 @@
       "title": "Reduce private GPU buffers for repeated draws",
       "state": "A full-quality browser match requested 2,830 individual draw buffers on the current path and zero with the shared-buffer option. Both used 6,075 shared slots and recorded no GPU errors.",
       "why": "Needs proof runs to verify correctness and speed before enabling by default.",
-      "detail": "After isolating the texture decoders, the shared-buffer option matched every pixel at battle ticks 900, 2,100 and 3,600 and in split-screen. It remains off by default while packaged images, device recovery and speed are checked."
+      "detail": "Twelve packaged frames matched exactly. Fewer buffer allocations alone do not demonstrate faster frame times. This option remains off by default until timing checks justify a change."
     },
     {
       "id": "tools-rules-replay",
@@ -1452,7 +1452,7 @@
       "title": "Escape Run: capital battery level timing and crew launch points",
       "state": "Tests at 200, 400, 800 and 1,400 ore show the level and event changing on payment. The defenders use the new tier on the following update, including after a network restore.",
       "why": "A guess should be confirmed by a reading of the original.",
-      "detail": "The battery order follows the documented call sequence. A new crew test exposed stale launch choices on both transports. The fix passed both cases. The client also recovered after a dropped removal notice and launched 40 units from the restored remote probe. There is no original recording for the exact network outage."
+      "detail": "The battery order is based on the documented call sequence. The remote probe fix passed tests including a dropped removal message. A later test showed a visiting crew could select an invalid probe or a lost outpost. The candidate now checks that location when the request arrives. All 51 checks in the visiting crew run passed."
     },
     {
       "id": "rules-gate-followups-cleanup",
@@ -1916,7 +1916,7 @@
       "title": "Shorten loading and smooth the first seconds of a running match",
       "state": "Late joins now prepare the score header and both local cameras during loading. On the same host the checkpoint paused 333 ms. The two candidate runs peaked at 83 and 146 ms. Neither rebuilt the cockpit atlas after seating.",
       "why": "The first steering input should work promptly in solo and split-screen play.",
-      "detail": "The next build preloads the menu’s device check. The old sample could no longer open after the checkpoint format changed. The replacement matched all 97 checkpoints in a 24-ship fight. Cold worker response time and total loading time are still under review."
+      "detail": "The new package showed the GPU score header on entry, after a short tab switch, in the next match, after a 30-second absence and after reloading the client. All five points had zero bytes of late header atlas rebuilding. Split-screen controls and device recovery passed. Other early frame stalls remain open."
     },
     {
       "id": "advice-gemini-top-level-opinion",
@@ -1993,10 +1993,10 @@
       "lane": "building",
       "area": "graphics-and-speed",
       "size": "medium",
-      "title": "The short pause early in a match (about 55 ms): find what causes it",
-      "state": "Measured (20:37 UTC, 8 December): keeping the effects library in memory does not shorten it, so that idea is dropped. Most of what remains is the browser tidying its own memory (11 to 19 ms). Next measurement, running: which of our objects cause that, and the one change to try first.",
+      "title": "Reduce the longest pauses as a match appears and during play",
+      "state": "On a full-quality 2v2 late join, the median browser frame was 6.94 ms. Two frames exceeded 50 ms in the first 15 seconds. The biggest pause was 83.4 ms at the transition into play. Another was 62.5 ms about six seconds later.",
       "why": "One late picture early in a match on 7 of 8 pages; steady frames come first.",
-      "detail": ""
+      "detail": "A separate profile showed work calculating model bounds on the first frame and a later pause in garbage collection. Testing whether preparing more of the first view during loading removes the stall without delaying controls."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2067,7 +2067,7 @@
       "title": "Move the simulation to Rust after behavioral verification",
       "state": "Major project goal. First settle rules, collision behavior, deterministic replay and network prediction. Keep the TypeScript simulation as an independent comparison during the port.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
-      "detail": "Different algorithms, data structures and support for rollback are acceptable when they preserve the original sequence of contacts, motion, timing and outcomes. Compare equal inputs on the same maps and seeds at every tick. Keep original recordings, reconstructed values and internal replay checks distinct. Measure CPU, stalls and memory before and after."
+      "detail": "A test of 81,920 collision box calculations from two workloads reproduced all 491,520 output values in native Rust and WebAssembly. The optimized WebAssembly loop ran about 4.9 times faster than current JavaScript for this calculation in the Conquest sample. The speed of the full match remains a separate test. Keep the existing implementation as a comparison."
     },
     {
       "id": "net-playtest-24",
@@ -2078,7 +2078,7 @@
       "title": "Sustain responsive 12v12 play with predicting clients",
       "state": "With all 24 clients predicting, every checked view matched the server. The clean run matched 14,400 views. A 100 ms round trip with 3% loss matched 13,599. At 200 ms with 50 ms of jitter and 3% loss, 7,902 matched.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "These used a simulated clock for 10, 12 and 10 seconds. None recorded a clock jump or hard position reset. In two separate real-time tests, one predictor and 23 observers sustained 60 updates a second. Of 4,800 host ticks in each run, 18 and 21 took longer than 16.7 ms. Real-time headroom for 24 independent predictors is still open."
+      "detail": "On the current candidate, 24 predicting clients matched 7,902 of 7,902 checked views on a simulated clock with 200 ms round trip, 50 ms jitter and 3% packet loss. The laptop reached a CPU limit with two real-time predictors and 22 bots. A full 24-player real-time test remains open."
     },
     {
       "id": "physics-compound-start",
@@ -2163,12 +2163,12 @@
     },
     {
       "id": "gpu-ktx-decoder-isolation",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "title": "Decode every texture consistently across load orders",
       "state": "A 4 by 4 test texture exposed damage in either load order. Four of 16 compressed bytes changed in one order and all 64 color bytes changed in the other. Separate decoder memory fixed both cases.",
       "why": "The order textures finish loading should never change the picture.",
-      "detail": "The source fix passed 62 checks and both type checks. A browser trial of the fix matched every pixel in three battle views and one split-screen view. Repeat these comparisons with the packaged fix and check device recovery before release."
+      "detail": "All 62 source checks passed. Twelve frozen packaged pictures matched pixel for pixel across the two rendering options, including battle, nebula, split-screen and effects. The client also rebuilt the scene after a simulated device loss."
     },
     {
       "id": "physics-sphere-restore",
@@ -2205,6 +2205,15 @@
       "state": "The direct push calculation lost spin on two axes. The fix matched 3,926 calls recorded from the original engine and all 2,918 follow-up updates recorded with the game’s normal constraints.",
       "why": "If the engine removes rotation too early, the next collision can start from the wrong motion.",
       "detail": "All 82,022 compared values matched. The local engine backup matches the fingerprint in the recordings. All 143 push definitions found in the original content use radial effects, which already matched. This does not establish a visible error in ordinary play."
+    },
+    {
+      "id": "test-soak-physical-keys",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "title": "Check physics records correctly in full matches",
+      "state": "The long-match check incorrectly treated collision pairs and simulation grid cells as deleted objects. In one completed 12v12 match that produced over 1.4 million false reports.",
+      "why": "Real lifetime errors should be easy to find among routine physics updates.",
+      "detail": "The revised checks validate the grid and pair identifiers and verify the actual owners of each pair. All 31,102 updates of the same match passed, with the same result, 565 deaths and eight captures. Invalid identifiers and deleted objects are still caught in focused tests."
     }
   ],
   "log": [
@@ -6631,6 +6640,10 @@
     {
       "at": "2026-12-13T09:17:48Z",
       "what": "Now: Landing 47 is live. Landing 48 passed 86 local release checks and 24 browser scenes. Astra is checking image consistency, the remaining test groups and collision costs."
+    },
+    {
+      "at": "2026-12-13T09:58:24Z",
+      "what": "Imported 8 items from timeline-0958.json (1 added, 6 updated, 1 moved): Report visible pauses, original-precision collision measurements, delayed respawns and a complete match check."
     }
   ],
   "playtest": {
