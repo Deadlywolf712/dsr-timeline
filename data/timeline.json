@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T13:04:22Z",
+  "updated": "2026-12-13T13:36:06Z",
   "now": {
     "at": "2026-12-13T13:04:22Z",
     "text": "Landing 48 stays live. The first Landing 49 package passed 86 launch checks but failed three suite checks. Astra is repeating the gameplay and browser comparisons on the revised candidate."
@@ -717,14 +717,14 @@
     },
     {
       "id": "rules-november-simfix-check",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-11-26",
       "size": "medium",
       "title": "Check six November simulation fixes kept by review",
-      "state": "Not a difference from the original: checks of our own code (table growth, copied worlds, recordings) on branches kept since November. Still not done; it does not count toward the rules finish line.",
-      "why": "Makes sure nothing good from November was lost.",
-      "detail": ""
+      "state": "Checking nine older tests against the current simulation. They cover growing tables, copied worlds, saved matches and what an escort can see.",
+      "why": "A replay needs to reproduce the same match even if storage grows or a different machine loads it.",
+      "detail": "These checks audit the remake’s own consistency. Original gameplay comparisons are tracked separately."
     },
     {
       "id": "hosting-backend-deploy-harden",
@@ -761,14 +761,14 @@
     },
     {
       "id": "tools-november-speed-work",
-      "lane": "to-do",
+      "lane": "building",
       "area": "tools-and-tests",
       "since": "2026-11-23",
       "size": "small",
       "title": "Review November profiling, sim-speed, and Rust/Wasm spike branches",
-      "state": "To be confirmed: built in November and never checked against today's code. (Branches: rust-spike-codex and rust-spike-1.)",
-      "why": "Needs one read for useful profiling tools or measurements before any future Rust simulation decision.",
-      "detail": ""
+      "state": "The earlier Rust prototype covers parts of movement, collision and data transfer. It describes 35 simulation tables. Current replays use 49.",
+      "why": "A faster calculation helps players only when a whole match also runs faster.",
+      "detail": "The smaller experiment measures a collision calculation and the cost of moving data across the WebAssembly boundary. Next, check which measurements still apply and which cases the newer simulation needs."
     },
     {
       "id": "net-prediction-review-audit",
@@ -1344,9 +1344,9 @@
       "area": "bots",
       "since": "2026-12-05",
       "title": "Keep capital defenses inactive until the ship arrives",
-      "state": "In an Escape Run, the guard and scanner timers advanced for all 243 updates before warp-in. In isolated tests the absent battery also detected an enemy, blocked placement and accepted ore.",
+      "state": "All eight original map packages place the guards, scanners, ore transfer zones and blockers under the capital ship’s inactive parent. The candidate now waits for the ship to arrive.",
       "why": "A ship that has not arrived or has already left should not affect nearby pilots.",
-      "detail": "With the change, the first scan ran at the next opportunity after arrival. The active control still took five ore. The absent and departed controls accepted none and all four placement sites stayed clear. Cross-checking both departure delays and the first update after a restore."
+      "detail": "In a 4,800-update replay, the first change outside the battery itself was enemy detection on update 1,702. A bot changed course one update later. Switching the parent check off restored the old result on every update. This correction is being tested for a later build."
     },
     {
       "id": "bots-squad-alone-hidden-target",
@@ -6542,6 +6542,10 @@
     {
       "at": "2026-12-13T13:04:22Z",
       "what": "Now: Landing 48 stays live. The first Landing 49 package passed 86 launch checks but failed three suite checks. Astra is repeating the gameplay and browser comparisons on the revised candidate."
+    },
+    {
+      "at": "2026-12-13T13:36:06Z",
+      "what": "Imported 3 items from tl1336.json (1 updated, 2 moved): Traced an early detection to the capital ship and reopened the November checks."
     }
   ],
   "playtest": {
