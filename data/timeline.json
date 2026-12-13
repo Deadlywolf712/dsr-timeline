@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T13:36:07Z",
+  "updated": "2026-12-13T13:59:54Z",
   "now": {
     "at": "2026-12-13T13:36:07Z",
     "text": "Landing 48 is live. All 14,660 recorded updates matched on the revised Landing 49 candidate. Chromium passed all four fights. Firefox and WebKit checks are continuing."
@@ -721,10 +721,10 @@
       "area": "rules",
       "since": "2026-11-26",
       "size": "medium",
-      "title": "Check six November simulation fixes kept by review",
-      "state": "Checking nine older tests against the current simulation. They cover growing tables, copied worlds, saved matches and what an escort can see.",
+      "title": "Recover the November simulation and replay fixes",
+      "state": "The old checks exposed two bugs. A fresh Razor comparison world rejected its checkpoint. A replay could start with a different set of home escorts after a launcher setting changed. Both now pass their original checks.",
       "why": "A replay needs to reproduce the same match even if storage grows or a different machine loads it.",
-      "detail": "These checks audit the remake’s own consistency. Original gameplay comparisons are tracked separately."
+      "detail": "Combined testing passed 272 checks with three optional ones skipped. A test that inspected an obsolete client field now checks the commander on the network and predicted worlds. Today's broader checks already cover the growing tables, raw float copies and hidden commanders."
     },
     {
       "id": "hosting-backend-deploy-harden",
@@ -750,14 +750,14 @@
     },
     {
       "id": "rules-november-garbage-leftovers",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-11-28",
       "size": "small",
       "title": "Check the remaining November memory-saving changes",
-      "state": "Not a difference from the original: leftover memory-saving changes of our own, kept on branches since November. Still not done; it does not count toward the rules finish line.",
+      "state": "Sorting active effects created a temporary view. Passing a fractional speed modifier also allocated memory for each affected ship.",
       "why": "Fewer stutters in long fights.",
-      "detail": ""
+      "detail": "For eight ships, the warmed tracker went from about 234 temporary bytes per call to zero measured on the same machine. Tests also cover equal-strength effects, a moved row and a growing table. Whole-game frame times still need separate measurement."
     },
     {
       "id": "tools-november-speed-work",
@@ -1821,7 +1821,7 @@
       "title": "Shorten loading and smooth the first seconds of a running match",
       "state": "In two full-quality joins, the same four names arrived before control. The HUD took 418 ms in the earlier trace and 107 ms in the revised one. Both message textures and the feed kept their existing layouts in the revised trace.",
       "why": "The first steering input should work promptly in solo and split-screen play.",
-      "detail": "The feed added just 20 whole-name pictures when they fitted. New characters and a full 24-pilot roster still have a complete rebuild available. All 260 checks passed in the integrated HUD run. The timings cover a single matched pair behind loading. The first playable frame is measured separately."
+      "detail": "The packaged HUD repeated at 105 ms with the same four names. In 2,482 playable frames there were three over 50 ms. One 116 ms frame included 113 ms of browser memory cleanup. The next test measures unused startup data and whether the first network update forces another large allocation."
     },
     {
       "id": "advice-gemini-top-level-opinion",
@@ -6550,6 +6550,10 @@
     {
       "at": "2026-12-13T13:36:07Z",
       "what": "Now: Landing 48 is live. All 14,660 recorded updates matched on the revised Landing 49 candidate. Chromium passed all four fights. Firefox and WebKit checks are continuing."
+    },
+    {
+      "at": "2026-12-13T13:59:54Z",
+      "what": "Imported 3 items from tl1400.json (2 updated, 1 moved): Verified the replay and checkpoint repairs together and measured the remaining startup hitch."
     }
   ],
   "playtest": {
