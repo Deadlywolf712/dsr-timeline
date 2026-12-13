@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T00:53:22Z",
+  "updated": "2026-12-13T01:42:03Z",
   "now": {
     "at": "2026-12-13T00:53:22Z",
     "text": "Astra is checking the four-engine replay, the larger combined build and recovery under packet loss. Ten predicting clients reached the timing limit on the previous build."
@@ -786,14 +786,14 @@
     },
     {
       "id": "fx-danger-standin-markers",
-      "lane": "to-do",
+      "lane": "building",
       "area": "effects",
       "since": "2026-12-03",
-      "title": "Plain stand-in markers if a danger effect is ever missing [E1 branches 3 to 6]",
-      "state": "Approved 2026-12-03, not started (waits after danger-effect eviction).",
-      "why": "Draws unmistakable plain markers for the Maze gate band, mining saw, research blast, and gate warning line if their full effect fails to draw.",
-      "detail": "Four small tests-first branches sized from the simulation's area, showing only on proof that the main effect is missing, with zero allocation.",
-      "size": "medium"
+      "size": "medium",
+      "title": "Keep danger markers visible if an effect goes missing",
+      "state": "All 69 fallback marker tests finished together after fixing references that kept old scenes alive. The previous run stopped after 44.",
+      "why": "Gate warnings, mining saws and research blasts must remain visible even if the full effect cannot draw.",
+      "detail": "Peak memory in the test process group dropped from 5.5 GB to 2.9 GB on the same machine. This measures the repeat-render test workload. In-game memory and the final pictures still need separate checks."
     },
     {
       "id": "fx-stale-helper-markers",
@@ -995,14 +995,14 @@
     },
     {
       "id": "physics-3d-sensing-blasts-debris",
-      "lane": "to-do",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-04",
       "size": "large",
-      "title": "Real heights for radar, blasts, deploys and drops",
-      "state": "Radar, captures, blasts, deploys and drops use real heights in the game since rules batches 9 and 10, and cargo grenades and EMP crates go off at their real height in rules batch 11 tonight. One last height check (mines against drones) is in rules batch 12, designed.",
-      "why": "Height matters whenever ships, mines or rocks are off the play plane.",
-      "detail": ""
+      "title": "Keep radar, blasts, deploys and drops at their actual height",
+      "state": "All 78 checks across nine files passed on the combined build. They include structure mines against deployed units, the last case on this list.",
+      "why": "A mine or blast can miss a target above or below it even when their overhead positions match.",
+      "detail": "This verifies the listed height rules. Collision histories for other unusual situations remain tracked separately."
     },
     {
       "id": "physics-solver-captures-and-close",
@@ -1214,14 +1214,14 @@
     },
     {
       "id": "triage-i11",
-      "lane": "to-do",
+      "lane": "built",
       "area": "lessons",
       "since": "2026-11-28",
-      "title": "Investigate the original Loadout lesson's offered ships and selection flow [I11]",
-      "state": "Not started (original Loadout lobby widget and dispatch still unread).",
-      "why": "Reads the original Loadout lobby widget and dispatch so the Loadout lesson offers the real ships instead of a guess.",
-      "detail": "11-28 rules audit question #11 (covers finding 52).",
-      "size": "small"
+      "size": "small",
+      "title": "Restore the guided Loadout lesson’s ship choice [I11]",
+      "state": "The original lesson opens only the first slot and permits one choice. Four tests reproduced the mismatch. The corrected selection and scoreboard checks passed 153 cases.",
+      "why": "The lesson needs the right ship in the next exercise without changing a pilot’s saved choices.",
+      "detail": "Loadout starts with Warden, Bulldog and Vindicator. The flight exercise uses Marksman in the first slot. The regular picker still offers all fifteen ships. A full browser playthrough remains."
     },
     {
       "id": "triage-i12",
@@ -1757,7 +1757,7 @@
       "title": "Recover an update when one part goes missing",
       "state": "In a seeded test with 3% packet loss, the client received 875 of 900 complete updates with repair enabled, up from 848. It recovered 33 missing parts without a view mismatch.",
       "why": "A single lost piece can otherwise delay the next complete picture.",
-      "detail": "This was one predicting client on a simulated link. The combined network tests also cover separate input clocks, the counter wrapping around, and a late hull. Reconnecting over a real link still needs verification."
+      "detail": "A separate run passed 208 checks. With two local pilots on a resumed link, the host accepted the recovered update. A delayed timing reply correctly held the acknowledgment until the reply arrived. Both tests used simulated links."
     },
     {
       "id": "sound-recipes-and-generator",
@@ -1981,13 +1981,13 @@
     },
     {
       "id": "hosting-gateway-smoke-match-row-repair",
-      "lane": "to-do",
+      "lane": "building",
       "area": "hosting",
       "size": "small",
-      "title": "Repair the optional test that plays a match through the gateway",
-      "state": "To do (found 7 December by the gateway review): the optional smoke-match test cannot run today and has never passed on record. Its Rust arm asks for a pairing the match server refuses since Rust became the default, the tool asks for a browser the test server does not have, and its Go arm's page never got ready. The fix is written down: three changes in the tool, one in the test, then one passing run on the server and one on your PC. Until then the deploy's own live match check covers the same ground.",
-      "why": "A test that cannot run protects nothing; the live match check covers it for now.",
-      "detail": ""
+      "title": "Play a browser match through each gateway",
+      "state": "Both Linux gateway checks passed on the integrated build. Chromium joined a match with twelve automated peers using a mix of one predictor and eleven observers.",
+      "why": "The optional browser test previously failed before reaching the match.",
+      "detail": "This checks the Go and Rust paths at low graphics load. A desktop repeat and full-quality performance measurements are separate."
     },
     {
       "id": "sound-page-trader",
@@ -2097,9 +2097,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Ten predicting clients and 14 bots averaged 60.00 ticks and 59.99 updates per second. The 99th-percentile tick reached 17.03 ms, above the 16.67 ms budget. The trial stopped before twelve.",
+      "state": "The combined trial reached 10.46, 14.37 and 21.52 ms for the 99th-percentile server tick with six, eight and ten predicting players. The budget is 16.67 ms. Bots filled the remaining seats.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The ten-client loopback run had 42 over-budget ticks, one combined update and no view mismatches. The next comparison uses the integrated network and simulation code."
+      "detail": "The ten-player run averaged 33 updates a second, with 177 ticks over budget. One predictor and nine observers on the same machine reached 10.13 ms with no over-budget ticks. These runs share CPU time with the server. They leave the cost of a full 12v12 game on separate machines open."
     },
     {
       "id": "net-tab-cover-credit",
@@ -6454,6 +6454,10 @@
     {
       "at": "2026-12-13T00:53:22Z",
       "what": "Now: Astra is checking the four-engine replay, the larger combined build and recovery under packet loss. Ten predicting clients reached the timing limit on the previous build."
+    },
+    {
+      "at": "2026-12-13T01:42:03Z",
+      "what": "Imported 6 items from tl-integration2.json (2 updated, 4 moved): Checked thirteen-seat browser sessions, the 12v12 performance limit, height rules and guided ship selection."
     }
   ],
   "playtest": {
