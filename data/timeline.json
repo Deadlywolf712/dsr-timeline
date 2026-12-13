@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T09:58:25Z",
+  "updated": "2026-12-13T10:36:01Z",
   "now": {
     "at": "2026-12-13T09:58:25Z",
     "text": "Landing 47 is live. Astra is tracing the longest frames during and after loading. Landing 48 passed the packaged checks for split-screen, graphics recovery and returning to a match."
@@ -1158,14 +1158,14 @@
     },
     {
       "id": "triage-i06",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-11-28",
       "size": "large",
       "title": "Ties: equal-score locks, equal rays, repairs and patrol routes",
-      "state": "Tied Chain Lightning targets were checked: same as the original. The other ties need recordings from the original; nobody knows yet whether they differ.",
+      "state": "A scout took the wrong turn around a wreck when two visible waypoints tied at the original precision. The correction preserves the earlier entry. Tests covered that exact tie and both neighboring coordinates.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "11-28 rules audit question #6 (covers findings B25, B31, B36)."
+      "detail": "The actual steering direction and route passed on stock maze geometry. The full simulation trace stayed unchanged. Equal target locks, ray hits, repairs and other patrol ties still require independent evidence."
     },
     {
       "id": "triage-i07",
@@ -1647,12 +1647,12 @@
     },
     {
       "id": "net-glide-first-picture",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "netcode",
       "title": "A correction's glide starts one picture later than in the original",
-      "state": "Found 2026-12-06 by the glide ruling: the original already shows a sixth of a correction in its first picture and tests the 75-unit snap before that step; ours starts one update (1/60 s) later and glides a few very large stacked corrections the original snaps. Its own small test and fix come right after the tumble build.",
+      "state": "At 60 Hz the page held one extra picture before showing a correction. Two different replay schedules also gave different results when corrections canceled before the next picture.",
       "why": "A 1/60 s difference in how online corrections look; nobody is likely to see it, but it is a difference from the original.",
-      "detail": ""
+      "detail": "The candidate checks the combined displacement before blending. A controlled 12-unit correction now moves the first picture by 2 units. All 119 checks passed, covering rotation, launch positions, large corrections, repeated publications and allocation limits. Wider integration remains open."
     },
     {
       "id": "sound-results-menu-other",
@@ -1996,7 +1996,7 @@
       "title": "Reduce the longest pauses as a match appears and during play",
       "state": "On a full-quality 2v2 late join, the median browser frame was 6.94 ms. Two frames exceeded 50 ms in the first 15 seconds. The biggest pause was 83.4 ms at the transition into play. Another was 62.5 ms about six seconds later.",
       "why": "One late picture early in a match on 7 of 8 pages; steady frames come first.",
-      "detail": "A separate profile showed work calculating model bounds on the first frame and a later pause in garbage collection. Testing whether preparing more of the first view during loading removes the stall without delaying controls."
+      "detail": "We observed two separate causes. A late update from an empty roster to four pilots rebuilt three HUD sheets and held the page for 418 ms before the seat became playable. In a later frame the browser spent 86 ms in garbage collection. The new graphics test also avoided two large geometry scans on the first visible picture."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2067,7 +2067,7 @@
       "title": "Move the simulation to Rust after behavioral verification",
       "state": "Major project goal. First settle rules, collision behavior, deterministic replay and network prediction. Keep the TypeScript simulation as an independent comparison during the port.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
-      "detail": "A test of 81,920 collision box calculations from two workloads reproduced all 491,520 output values in native Rust and WebAssembly. The optimized WebAssembly loop ran about 4.9 times faster than current JavaScript for this calculation in the Conquest sample. The speed of the full match remains a separate test. Keep the existing implementation as a comparison."
+      "detail": "Native Rust and WebAssembly matched all 491,520 recorded outputs of one calculation. Its fast loop took about one fifth of the current JavaScript time in the Conquest sample. In whole-match tests that single change made updates about 2% faster on one machine and 2% slower on another. Keep it experimental and test larger pieces when the rules are stable."
     },
     {
       "id": "net-playtest-24",
@@ -2208,12 +2208,12 @@
     },
     {
       "id": "test-soak-physical-keys",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "title": "Check physics records correctly in full matches",
       "state": "The long-match check incorrectly treated collision pairs and simulation grid cells as deleted objects. In one completed 12v12 match that produced over 1.4 million false reports.",
       "why": "Real lifetime errors should be easy to find among routine physics updates.",
-      "detail": "The revised checks validate the grid and pair identifiers and verify the actual owners of each pair. All 31,102 updates of the same match passed, with the same result, 565 deaths and eight captures. Invalid identifiers and deleted objects are still caught in focused tests."
+      "detail": "The revised checker validates cell and pair identifiers and the objects behind each pair. Three full 12v12 bot matches passed, totaling 106,634 updates, 1,918 deaths and 30 captures. Returning to the first seed reproduced the original results exactly. Focused controls still catch deleted objects and invalid keys."
     }
   ],
   "log": [
@@ -6648,6 +6648,10 @@
     {
       "at": "2026-12-13T09:58:25Z",
       "what": "Now: Landing 47 is live. Astra is tracing the longest frames during and after loading. Landing 48 passed the packaged checks for split-screen, graphics recovery and returning to a match."
+    },
+    {
+      "at": "2026-12-13T10:36:01Z",
+      "what": "Imported 5 items from timeline-1036.json (2 updated, 3 moved): Separate CPU and rendering evidence, trace the roster delay, and record three completed bot matches."
     }
   ],
   "playtest": {
