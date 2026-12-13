@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T16:29:15Z",
+  "updated": "2026-12-13T17:00:12Z",
   "now": {
     "at": "2026-12-13T16:29:15Z",
     "text": "The package served all 4,296 requests across 24 scenes. Checking two memory test failures while the suite continues. The next rules and physics batch matched the predicted replays."
@@ -1889,9 +1889,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Reduce the longest pauses as a match appears and during play",
-      "state": "The packaged candidate repeated the hidden roster improvement at 105 ms, down from 418 ms. The visible transition took about 59 ms. A separate frame 12.7 seconds later took 116 ms, including 113 ms of browser garbage collection.",
+      "state": "A later pause repeated at 77 ms with 71 ms of browser garbage collection. The loading screen had copied 2,828 HUD nodes, including a closed menu, a hidden lobby and the invisible text measurement area.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "A missing 56 bytes forced an extra 33.5 MB allocation on the first shared update. The revised sizing survived 1,800 publications in a 12v12 match without replacing the buffer. The later 116 ms pause still needs a new browser trace."
+      "detail": "A trial cut the copy to 563 nodes. The same 10 visible elements remained and 145 checks passed. A 64 ms pause still occurred. More comparisons are underway. The earlier roster work cut a separate hidden step from 418 ms to 105 ms."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2058,12 +2058,12 @@
     },
     {
       "id": "physics-sector-wall-placement",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "title": "Keep sector wall shapes at their authored offsets",
-      "state": "The 89 walls in seven original templates use 12 box sizes. Moving the whole wall to its collision center can change a rebound. For one tutorial wall, even the active model and parent occupy slightly different positions.",
+      "state": "The corrected walls matched all 1,058,225 motion values and 25,552 ordered contact points in 808 original solver trials. One corner hit used to send a Justicar 21.63 units off course by update 34. It now follows the original path.",
       "why": "A ship can hit the wall on the correct update and leave on a different path.",
-      "detail": "The original solver ran 808 approaches using each placement method. Every first contact arrived on the same update. Each pair differed somewhere in the following motion, across 42,329 frames. Comparing the game against the recorded positions, spins and ordered contacts is next."
+      "detail": "All 89 placements passed in straight and rotated sectors, including a lesson load, copy and network restore. In a 12v12 comet match an asteroid touched a wall at update 795. The corrected encounter matched the original solver for 105 updates, including every contact normal. Only the comet scenario moved in the broader simulation check."
     },
     {
       "id": "tests-pace-and-gate-allocations",
@@ -2072,7 +2072,7 @@
       "title": "Check whether the frame and gate memory limits hold under load",
       "state": "Two allocation checks failed during the full suite. The frame meter measured 31.4 bytes per refresh against 24 allowed, and a gate effect measured 10.6 extra bytes per update against 8 allowed.",
       "why": "A noisy check can hide a real allocation that makes a long frame more likely.",
-      "detail": "The frame meter and the gate evaluators are unchanged from the live build. Seven isolated frame checks across the two versions stayed between 14.1 and 15.8 bytes per refresh on a second machine. Both original limits are still in force. Isolated repeats on the first machine are queued."
+      "detail": "Both isolated tests passed on a second machine. Across seven checks on the same two builds the meter used 14.1 to 15.8 bytes per refresh. Repeats on the original machine are queued. A separate physics replay test now uses 2.8 GB at peak, down from 11.2 GB, by releasing each world when it finishes."
     }
   ],
   "log": [
@@ -6643,6 +6643,10 @@
     {
       "at": "2026-12-13T16:29:15Z",
       "what": "Now: The package served all 4,296 requests across 24 scenes. Checking two memory test failures while the suite continues. The next rules and physics batch matched the predicted replays."
+    },
+    {
+      "at": "2026-12-13T17:00:12Z",
+      "what": "Imported 3 items from timeline1700.json (2 updated, 1 moved): Verified the sector wall correction against 808 approaches and a recorded match. Found a large corner rebound error and reduced temporary HUD copying."
     }
   ],
   "playtest": {
