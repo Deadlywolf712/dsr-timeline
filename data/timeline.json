@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T20:19:51Z",
+  "updated": "2026-12-13T21:01:57Z",
   "now": {
     "at": "2026-12-13T20:19:51Z",
     "text": "Build 49 is live. Build 50 passed all 24 package scenes, 4,296 file requests, 86 local launch checks, split controls and graphics recovery. The full release suite is still running."
@@ -1899,7 +1899,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "Of the original 489 items, 319 had their planned work delivered by Landing 38, 80 were deliberate, 79 were disproved and 11 needed more work. New discoveries and narrower follow-ups are tracked separately.",
       "why": "The earlier estimate treated every planned item as finished, including work explicitly deferred during review.",
-      "detail": "A fresh scan of 3,331 files found zero inventory changes or classification errors. The code inventory still flags 163 individual functions, including multiple old reports about the same behavior. Several are already covered by later code. Rechecking 12 files passed 97 cases. Track rule decisions, unmeasured behavior and missing features separately."
+      "detail": "A fresh scan of 3,331 files found zero inventory changes or classification errors. A new regression test exposed a reporting error. The generator counted 846 functions using group defaults even though every one had an individual verdict. There are 163 individual flags to assess, including several reports on the same behavior. Checking later fixes against those reports is underway."
     },
     {
       "id": "effects-finish-line",
@@ -1931,7 +1931,7 @@
       "title": "Sustain responsive 12v12 play with predicting clients",
       "state": "The next 12v12 candidate ran with eight predicting clients and 16 bots over 60 seconds. Every client received 60 updates per second. There were no mismatches or abrupt position resets.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The host’s 99th-percentile update took 13.19 ms and the slowest client’s 13.52 ms. The group used 4.79 of six logical processors. Separate 24-predictor tests in simulated time matched 53,214 of 53,214 views across clean, burst and high-jitter links. A full real-time 24-predictor game remains open."
+      "detail": "The 99th percentile was 13.19 ms for the host and 13.52 ms for the slowest client. The group used 4.79 of six logical processors. With the revised physics, all 53,202 views from 24 predictors in simulated time matched the server across clean, burst and high-jitter links. The longest gap under load reached 100 ms. A full real-time 24-predictor match remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -1958,7 +1958,7 @@
       "title": "Restore control when a pilot returns after dying under bot cover",
       "state": "The packaged test covered the difficult case. The ship died while the tab was hidden. The pilot regained the same ship, launched again and steered in two different directions. The server confirmed those inputs in 134 and 130 ms.",
       "why": "The returning player should have immediate control of the ship.",
-      "detail": "Two matches ran on the same connection. The brief return took 191 ms. In the long absence, cover started 1,800 updates after the first hidden observation and lasted 124 updates. There was no overlapping control. The first key arrived in 152 ms while dead. The test requires separate confirmation in flight. Reloading and rejoining also passed."
+      "detail": "The same connection survived two games. A short switch returned in 191 ms. After 1,800 hidden updates the bot covered 124 updates. The first key reached the dead seat in 152 ms. Reloading and rejoining passed. A further split-screen test exposed a brief window where blurring again could send the other pilot’s last held input. Both seats now stay neutral until a fresh sample. The regression tests failed on the old code and passed with the fix."
     },
     {
       "id": "physics-sector-wall-placement",
@@ -1987,7 +1987,7 @@
       "title": "Apply cargo spin at creation in the original coordinate frame",
       "state": "Checked all eight packages and 32 starting angles. The revised cargo motion matched all 320 initial values and 9,600 later values. Only 21 cases changed beyond a rotation sign. The largest angle difference was below 0.0000002 radians over twelve updates.",
       "why": "The first orientation and angular velocity should survive a network restore. The placement tests should continue to catch a change in which crate appears and where.",
-      "detail": "Two older tests watched the previous spin setter and a third expected the unconverted orientation. They now check the original random draws, placement order, converted pose and initial impulse. All 49 focused checks passed. Four match recordings change at startup. The first differences were confined to the motion of spawned crates."
+      "detail": "The revised tests check the random draws, placement order, converted pose and initial impulse. All five replay checks passed twice. In four browser recordings, the first changes involve 19 crates across the four matches. The original commands and starting positions are intact. An independent replay matched all 14,660 recorded states. Browser comparison is running."
     }
   ],
   "log": [
@@ -6618,6 +6618,10 @@
     {
       "at": "2026-12-13T20:19:51Z",
       "what": "Now: Build 49 is live. Build 50 passed all 24 package scenes, 4,296 file requests, 86 local launch checks, split controls and graphics recovery. The full release suite is still running."
+    },
+    {
+      "at": "2026-12-13T21:01:57Z",
+      "what": "Imported 4 items from tl2101.json (4 updated): Check cargo recordings, split-screen returns and the rules report"
     }
   ],
   "playtest": {
