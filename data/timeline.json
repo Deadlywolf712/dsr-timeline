@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T04:22:35Z",
+  "updated": "2026-12-13T04:48:53Z",
   "now": {
     "at": "2026-12-13T04:22:35Z",
     "text": "Landing 47 is live and verified. Astra is checking replay changes in Landing 48 and measuring corrections during network jitter and packet loss."
@@ -1916,7 +1916,7 @@
       "title": "Shorten loading and smooth the first seconds of a running match",
       "state": "Late joins now prepare the score header and both local cameras during loading. On the same host the checkpoint paused 333 ms. The two candidate runs peaked at 83 and 146 ms. Neither rebuilt the cockpit atlas after seating.",
       "why": "The first steering input should work promptly in solo and split-screen play.",
-      "detail": "The package can now stay connected during slow loading. Cold worker responses and the total loading time still need work. The startup pause and steady frame times are separate measurements."
+      "detail": "The next build preloads the menu’s device check. The old sample could no longer open after the checkpoint format changed. The replacement matched all 97 checkpoints in a 24-ship fight. Cold worker response time and total loading time are still under review."
     },
     {
       "id": "advice-gemini-top-level-opinion",
@@ -2076,9 +2076,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "With 24 predicting clients, all 14,400 checked server views matched on a clean simulated connection. With a 100 ms round trip and 3% packet loss, all 13,599 checked views matched. Neither run recorded a clock jump or a hard position reset.",
+      "state": "With all 24 clients predicting, every checked view matched the server. The clean run matched 14,400 views. A 100 ms round trip with 3% loss matched 13,599. At 200 ms with 50 ms of jitter and 3% loss, 7,902 matched.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The simulated runs lasted 10 and 12 seconds. Separately, the real-time 24-connection test ran 80 seconds with one predicting client and 23 observers. It held 60 updates a second, with 18 of 4,800 host ticks over budget. We still need a real-time trial with all 24 clients predicting on independent devices."
+      "detail": "These used a simulated clock for 10, 12 and 10 seconds. None recorded a clock jump or hard position reset. In two separate real-time tests, one predictor and 23 observers sustained 60 updates a second. Of 4,800 host ticks in each run, 18 and 21 took longer than 16.7 ms. Real-time headroom for 24 independent predictors is still open."
     },
     {
       "id": "physics-compound-start",
@@ -2105,7 +2105,7 @@
       "title": "Restore the third Cloak field in Piloting",
       "state": "The third field uses a smaller grid than the other two. The revised extractor rebuilt the missing contour while keeping every earlier shape number. All 96 targeted checks passed.",
       "why": "The lesson should have the same three gameplay areas as the original.",
-      "detail": "The source comparison now matches 340 of 340 templates. The new shape has 144 cells and a 28-vertex boundary."
+      "detail": "All 340 templates matched their source files. Fifteen use the tutorial’s taller volume. One also uses a smaller grid with 144 cells and a 28-vertex boundary. Five outdated test references were corrected. All 24 ledger and tutorial checks passed."
     },
     {
       "id": "physics-deposit-sensor-height",
@@ -6487,6 +6487,10 @@
     {
       "at": "2026-12-13T04:22:35Z",
       "what": "Now: Landing 47 is live and verified. Astra is checking replay changes in Landing 48 and measuring corrections during network jitter and packet loss."
+    },
+    {
+      "at": "2026-12-13T04:48:53Z",
+      "what": "Imported 3 items from tl-48-recordings.json (3 updated): Matched 22,140 recorded updates in five repeat runs and verified the replacement menu sample. All 24 simulated pilots stayed in sync under jitter."
     }
   ],
   "playtest": {
