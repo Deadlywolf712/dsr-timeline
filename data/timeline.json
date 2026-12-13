@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T16:04:25Z",
+  "updated": "2026-12-13T16:29:14Z",
   "now": {
     "at": "2026-12-13T16:04:25Z",
     "text": "Checking the packaged build across 24 scenes while the full suite runs. All 32 local asset checks and both tab returns passed."
@@ -999,7 +999,7 @@
       "title": "Compare more original collision histories and check authored heights",
       "state": "New captures covered 72 home-ring collisions with all eight hull shapes. The previous calculation differed on 12,728 of 88,875 motion values. The corrected calculation matched all of them, including the cases with reversed creation order.",
       "why": "A comparison can look clean when part of the recording never reaches the test.",
-      "detail": "The old code first diverged at update 5,204 when a rotating asteroid touched the Crippler home ring in a 12v12 replay. Starting 60 updates earlier, the new calculation matched all 1,875 motion values and 64 point and normal values through the contact. The standalone shapes still match. Sector walls need their own comparison."
+      "detail": "A rotating asteroid in the 12v12 replay matched all 1,875 motion values and 64 contact values as it hit the home ring. The first contact came at update 5,204. The earlier standalone boxes also still match. Sector walls use a separate placement rule."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1340,13 +1340,13 @@
     },
     {
       "id": "bots-capital-battery-guardpoint",
-      "lane": "building",
+      "lane": "built",
       "area": "bots",
       "since": "2026-12-05",
       "title": "Keep capital defenses inactive until the ship arrives",
       "state": "All eight original map packages place the guards, scanners, ore transfer zones and blockers under the capital ship’s inactive parent. The candidate now waits for the ship to arrive.",
       "why": "A ship that has not arrived or has already left should not affect nearby pilots.",
-      "detail": "The original package check and 25 other tests passed. In 4,800 replay updates, the first different detection appeared at update 1,702. Bot movement changed one update later. Removing only the parent check reproduced every earlier result."
+      "detail": "The combined candidate matched every update of the isolated Escape Run replay. Detection first differed at update 1,702, bot movement at 1,703. Removing the activation check restored all 4,800 earlier updates. Both test machines produced the predicted 46,410-line simulation result."
     },
     {
       "id": "bots-squad-alone-hidden-target",
@@ -2054,7 +2054,25 @@
       "title": "Check the first steering input after bot cover",
       "state": "A returning pilot’s key reached the server in 183 ms in the run that appeared to fail. The ship had died during the absence. A repeat with live ships reached the server in 204 ms after a brief switch and 197 ms after bot cover.",
       "why": "The returning player should have immediate control of the ship.",
-      "detail": "The bot covered 130 updates and gave back the same seat. The test now checks the server’s input immediately even if a ship is dead. In that case it also requires a relaunch and a second steering check in flight. The run with live ships passed both directions and a reload."
+      "detail": "A separate test held both local seats for all 1,800 updates and handed both back as soon as the tab became visible. The browser ran two matches, covered 130 updates and passed steering and reload on the same seat. A return with a dead ship now requires re-launch and steering in flight as well."
+    },
+    {
+      "id": "physics-sector-wall-placement",
+      "lane": "building",
+      "area": "physics",
+      "title": "Keep sector wall shapes at their authored offsets",
+      "state": "The 89 walls in seven original templates use 12 box sizes. Moving the whole wall to its collision center can change a rebound. For one tutorial wall, even the active model and parent occupy slightly different positions.",
+      "why": "A ship can hit the wall on the correct update and leave on a different path.",
+      "detail": "The original solver ran 808 approaches using each placement method. Every first contact arrived on the same update. Each pair differed somewhere in the following motion, across 42,329 frames. Comparing the game against the recorded positions, spins and ordered contacts is next."
+    },
+    {
+      "id": "tests-pace-and-gate-allocations",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "title": "Check whether the frame and gate memory limits hold under load",
+      "state": "Two allocation checks failed during the full suite. The frame meter measured 31.4 bytes per refresh against 24 allowed, and a gate effect measured 10.6 extra bytes per update against 8 allowed.",
+      "why": "A noisy check can hide a real allocation that makes a long frame more likely.",
+      "detail": "The frame meter and the gate evaluators are unchanged from the live build. Seven isolated frame checks across the two versions stayed between 14.1 and 15.8 bytes per refresh on a second machine. Both original limits are still in force. Isolated repeats on the first machine are queued."
     }
   ],
   "log": [
@@ -6617,6 +6635,10 @@
     {
       "at": "2026-12-13T16:04:25Z",
       "what": "Now: Checking the packaged build across 24 scenes while the full suite runs. All 32 local asset checks and both tab returns passed."
+    },
+    {
+      "at": "2026-12-13T16:29:14Z",
+      "what": "Imported 5 items from timeline1629.json (2 added, 2 updated, 1 moved): Matched the two changed replays to their individual fixes, verified the 30-second two-seat grace and recorded 808 sector wall approaches."
     }
   ],
   "playtest": {
