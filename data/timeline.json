@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T18:02:15Z",
+  "updated": "2026-12-13T18:27:49Z",
   "now": {
     "at": "2026-12-13T17:55:13Z",
     "text": "Landing 49 is on main. Checking the private server and the next physics and rules changes. The live version is tracked separately."
@@ -786,9 +786,9 @@
       "since": "2026-11-29",
       "size": "small",
       "title": "Verify the snapshot heading checks and remaining prediction work",
-      "state": "The old concern about skipped snapshot checks was out of date. The test does measure heading and position after rewinds, but both cases ran with zero bot lead. A new trial used the six updates configured for the live server.",
+      "state": "The existing test checked heading and position, but its bots had no control lead. All four cases passed after adding the live six-update lead. Both live cases failed when a 1.25-radian error was deliberately introduced.",
       "why": "Includes confirming whether live-spin skipping its checks in snapshot mode has been fixed.",
-      "detail": "All 5,702 compared join pictures matched in the measured window. The guard trial measured 3,094 pictures, including 346 with ship contact. Its largest heading difference was 0.039 radians. Extended coverage and a deliberate error check are running."
+      "detail": "At the live lead the join checked 5,702 pictures and the guard checked 3,094, including 346 with ship contact. Neither case missed its first control update. The new checks also require a populated ordinary window and actual guard contact. Broader November review items remain separate."
     },
     {
       "id": "fx-danger-evict-decor",
@@ -924,14 +924,14 @@
     },
     {
       "id": "gpu-hunt-b4-r4-r6",
-      "lane": "to-do",
+      "lane": "building",
       "area": "graphics-and-speed",
       "since": "2026-12-04",
+      "size": "large",
       "title": "Remaining GPU hitch and draw-cost items: B3, B4, R4a, R4b, and R6",
-      "state": "Ranked in the GPU hunt; upload census runs for R4a and R4b never ran, and builders have not started.",
+      "state": "Both upload studies ran. A typical frame sent 148 writes, 63 identical to the preceding write at that location. Doubling every write cost about 0.104 ms of GPU-process CPU time per frame, below the study’s 5% threshold.",
       "why": "Covers first-show audit of every in-match HUD piece (B3), re-recording sweep (B4), skipping unchanged uploads (R4a), uniform slab (R4b), and executed bundles (R6).",
-      "detail": "R3 was dropped after measuring 2.1 % slower. Rerun the R4a/R4b censuses first, then build one measured branch per item.",
-      "size": "large"
+      "detail": "The two instrumented windows covered 3,599 frames. All calls were attributed. The second study ran five alternating windows. The median frame time stayed 16.67 ms, and the page-thread difference was inside the control spread. Repeated uploads alone do not explain the long pauses."
     },
     {
       "id": "hud-outpost-alert-read",
@@ -995,9 +995,9 @@
       "since": "2026-12-04",
       "size": "large",
       "title": "Compare more original collision histories and check authored heights",
-      "state": "New captures covered 72 home-ring collisions with all eight hull shapes. The previous calculation differed on 12,728 of 88,875 motion values. The corrected calculation matched all of them, including the cases with reversed creation order.",
+      "state": "Fresh stock recordings now cover point impulses after a spinning asteroid has moved. All 22,050 motion values matched over 126 setups, 378 pushes and their following updates.",
       "why": "A comparison can look clean when part of the recording never reaches the test.",
-      "detail": "A rotating asteroid in the 12v12 replay matched all 1,875 motion values and 64 contact values as it hit the home ring. The first contact came at update 5,204. The earlier standalone boxes also still match. Sector walls use a separate placement rule."
+      "detail": "The test uses three sizes, seven scales, two body setups and an age of 1, 7 or 31 updates. Home rings and sector walls have their own solver checks. Direct drone flight, crate spin at creation and tilted older ship setups remain in review."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1733,13 +1733,13 @@
     },
     {
       "id": "perf-steady-per-picture-garbage",
-      "lane": "to-do",
+      "lane": "building",
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "About 20 places still create small objects every picture in play",
-      "state": "Named by the diagnostic run of 7 December: in play the page still makes 24 to 32 KB of small objects a picture (mostly boxed numbers) from about 20 functions, the biggest in the sound voices, the renderer's frame, the background, the pass cache and the interest list; plus about 50 browser objects a picture from the HUD overlay and render passes. Each breaks the zero-garbage rule. Next: after the word-width fix is measured, fix them in order of size, with a guard test for each.",
+      "state": "In four browser runs the texture ID calculation accounted for 820 to 993 sampled bytes per picture. In four comparison runs no allocation was attributed to that function after retaining only the hash bits the renderer reads.",
       "why": "Less garbage per picture means fewer and shorter browser tidy-ups, which is what holds a picture.",
-      "detail": ""
+      "detail": "The old and new code both passed a small warm allocation test. The difference was visible while playing a real match. Total allocation rates and the worst frames still overlapped, so this is a local memory saving. Further work targets the first frame and long browser collections."
     },
     {
       "id": "fx-lights-destruction-order-check",
@@ -1899,7 +1899,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "Of the original 489 items, 319 had their planned work delivered by Landing 38, 80 were deliberate, 79 were disproved and 11 needed more work. New discoveries and narrower follow-ups are tracked separately.",
       "why": "The earlier estimate treated every planned item as finished, including work explicitly deferred during review.",
-      "detail": "The original 11 included nine engineering or measurement items and two deferred career counters. Each current case needs a decision about observable behavior, a comparison against available original evidence and a regression test. Track custom behavior and missing recordings separately. Before moving the simulation to Rust, check the same inputs through replay and network recovery."
+      "detail": "A fresh scan of 3,331 files found zero inventory changes or classification errors. The code inventory still flags 163 individual functions, including multiple old reports about the same behavior. Several are already covered by later code. Rechecking 12 files passed 97 cases. Track rule decisions, unmeasured behavior and missing features separately."
     },
     {
       "id": "effects-finish-line",
@@ -1929,9 +1929,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The revised 12v12 candidate sent 59.88 updates per second with eight predicting clients and 16 bots over 44 seconds. No client reported a state disagreement or an abrupt position reset.",
+      "state": "The next 12v12 candidate ran with eight predicting clients and 16 bots over 60 seconds. Every client received 60 updates per second. There were no mismatches or abrupt position resets.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The host’s 99th-percentile update took 15.86 ms. The slowest client’s took 14.70 ms. The combined workload used about 5.66 of six logical processors. The earlier one-minute run with 24 connections used one predictor and 23 observers. A real-time run with 24 predictors remains open."
+      "detail": "The host’s 99th-percentile update took 13.19 ms and the slowest client’s 13.52 ms. The group used 4.79 of six logical processors. Separate 24-predictor tests in simulated time matched 53,214 of 53,214 views across clean, burst and high-jitter links. A full real-time 24-predictor game remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -1971,12 +1971,12 @@
     },
     {
       "id": "tests-pace-and-gate-allocations",
-      "lane": "building",
+      "lane": "follow-up",
       "area": "tools-and-tests",
       "title": "Check whether the frame and gate memory limits hold under load",
-      "state": "Two allocation checks failed during the full suite. The frame meter measured 31.4 bytes per refresh against 24 allowed, and a gate effect measured 10.6 extra bytes per update against 8 allowed.",
+      "state": "Both allocation failures passed in isolation on the original machine and the second one. The frame meter measured 16.2 bytes per refresh against its 24-byte limit on the first machine. No limit changed.",
       "why": "A noisy check can hide a real allocation that makes a long frame more likely.",
-      "detail": "Both files passed in isolation on a second machine. Seven frame checks across both builds used 14.1 to 15.8 bytes per refresh. The original machine is finishing its other tests before isolated repeats. All limits are unchanged."
+      "detail": "The initial full run and both repeats are recorded separately in Landing 49. The remaining question is how to make the allocation measurements robust to compiler startup without overlooking a genuine regression."
     }
   ],
   "log": [
@@ -6575,6 +6575,10 @@
     {
       "at": "2026-12-13T18:02:15Z",
       "what": "Verified private server 212381659 at 2026-12-13T18:01:34Z · 82 live checks passed with no browser errors. The browser verified the release, joined through the Rust WebTransport gateway, launched with F and kept publishing inputs, server state and rendered positions. No files were requested after loading. The private gate was active. The optional password-entry test was skipped."
+    },
+    {
+      "at": "2026-12-13T18:27:49Z",
+      "what": "Imported 7 items from timeline1828.json (4 updated, 3 moved): Checked a minute of live-paced multiplayer, 53,214 simulated views, the original spinning asteroid responses and two graphics upload studies."
     }
   ],
   "playtest": {
