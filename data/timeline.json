@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T12:26:15Z",
+  "updated": "2026-12-13T12:26:16Z",
   "now": {
     "at": "2026-12-13T11:53:27Z",
     "text": "Landing 48 remains live. Astra is comparing Landing 49 across four engines and checking where the server spends time preparing updates for a full match."
@@ -1290,13 +1290,13 @@
     },
     {
       "id": "net-lobby-ping-and-hitledger",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-05",
-      "title": "Check the original ping rules, scoreboard and hit reporting",
+      "title": "Avoid a small allocation when reporting the last hit",
       "state": "Both hit paths allocated about 16 bytes for a single impact. The earlier test only compared them with each other. A new absolute check failed on the old code. Keeping the event number signed until it reaches the unsigned event array removed the measured allocation.",
       "why": "A shared cost can go unnoticed if two versions do the same unnecessary work.",
-      "detail": "The new check counts the impacts and final hits and checks the stored event number. The ping sampling and scoreboard work are separate and remain open."
+      "detail": "The server already samples repeated acknowledgements and the scoreboard displays ping. The live checks include the three-second stall and the repeated-packet case. The allocation fix passed its focused checks and is queued after Landing 49."
     },
     {
       "id": "net-partial-world-zone-lag",
@@ -1350,33 +1350,33 @@
     },
     {
       "id": "bots-squad-alone-hidden-target",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "bots",
       "since": "2026-12-05",
-      "title": "Handle hidden squad target in solo-squad check",
-      "state": "Noted optional one-line follow-up from Rules Batch 1 review.",
-      "why": "Closes two rare one-update prediction differences when an escort squad's target is hidden.",
-      "detail": ""
+      "title": "Keep the first escort on the squad’s commanded target",
+      "state": "A new escort joined an empty squad during a chase. With the target outside the camera, the client chose Follow while the server chose Chase. The revised client agrees on the first update.",
+      "why": "The recruit should follow the same order in a cropped view and on the host.",
+      "detail": "All 52 checks across eight files passed. A cleared order and a ship with a replaced target identity both remained invalid. This change is queued after Landing 49."
     },
     {
       "id": "bots-escort-spawn-active-check",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "bots",
       "since": "2026-12-05",
       "title": "Check whether structure escort spawners ignore inactive spawn points [ED-08]",
-      "state": "Traced, data census owed.",
+      "state": "Checked all 23 original structure, capital ship and lesson packages. The 119 spawners with exclusive points made 372 references to 236 distinct points. No point could start inactive independently of its spawner or receive an activation message of its own.",
       "why": "Original spawn picker checks active flags; census confirms whether any shipped map is affected.",
-      "detail": ""
+      "detail": "The new file check and 35 related tests passed. Live escorts still hold their points until they leave. No change to the stock placement rule was needed."
     },
     {
       "id": "bots-ai-registration-and-rejoin",
       "lane": "follow-up",
       "area": "bots",
       "since": "2026-12-05",
-      "title": "Global AI controller registration order and empty-squad rejoin alert timing [ED-17, ED-18]",
-      "state": "Traced low-impact AI order differences.",
-      "why": "Ours runs turrets, escorts, then drones instead of one registration list, and the first escort rejoining an empty squad reads an alert 1 update early.",
-      "detail": ""
+      "title": "Check the registration order of AI controllers [ED-17]",
+      "state": "The empty-squad alert case is covered. Two passing tests check how a new escort reads the previous guard update with both possible orderings of the station and squad.",
+      "why": "Differences in controller order can change which observation reaches a pilot first.",
+      "detail": "The separate question is whether global registration order changes outcomes when turrets, escort ships and drones act together."
     },
     {
       "id": "rules-player-owned-units-turn-order",
@@ -1971,9 +1971,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "In a timed 12v12 match, the host kept 60 updates per second with 24 connections, one predicting pilot and 23 observers. In a separate run with eight predicting pilots and 16 bots, the host’s 99th-percentile update took 13.6 ms. Neither run showed a view mismatch.",
+      "state": "The server sustained 60 updates per second for 24 connections with one predictor and 23 observers. In a separate 44-second test with eight predicting pilots and 16 bots, it sent 59.88 updates per second. The slowest client’s 99th-percentile frame took 14.66 ms.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The 24-connection run had 23 late updates out of 4,800 and none combined. On average the server spent 6.1 ms preparing updates and 3.7 ms in gameplay. The eight-pilot load used the available CPU margin. All 24 predicting clients have matched on a simulated clock, including 7,902 comparisons at 200 ms with jitter and loss. Real-time validation with 24 predicting pilots remains open."
+      "detail": "The 24-connection host spent 6.10 ms preparing network updates and 3.65 ms on gameplay on average. With four predictors, the test with 1,926 lost datagrams saw no state mismatches or abrupt position resets. Real-time validation of 24 predicting pilots remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2022,12 +2022,12 @@
     },
     {
       "id": "test-snapshot-options",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "title": "Keep all server options during snapshot measurement",
       "state": "A recording and replay diverged on update 128. The recorder had dropped options used to split network updates. With the complete requests passed through, all 46,808 messages matched.",
       "why": "A measurement that changes how an update is sent cannot be used to judge its speed.",
-      "detail": "We are extending coverage to the size counters, whole updates and compressed pieces. This concerns the measurement tool. The live service uses the server methods directly."
+      "detail": "A performance counter also reported zero clients while six were active. After correcting the counter, both direct and queued compression counted six inputs per snapshot and the same rows across 120 snapshots. The complete per-player data matched."
     }
   ],
   "log": [
@@ -6526,6 +6526,10 @@
     {
       "at": "2026-12-13T12:26:15Z",
       "what": "Removed item net-final-blow-keyframe-gaps (Keep final-hit feedback correct after missing updates): The live build passed all 26 final-hit checks. The next integrated run also checked hit recovery after keyframes, delta updates and outages. The separate allocation improvement is still being verified."
+    },
+    {
+      "at": "2026-12-13T12:26:16Z",
+      "what": "Imported 6 items from timeline-1226.json (2 updated, 4 moved): Validated the four-engine reference and reconciled earlier drone, radar and hit reports against the private build. Found a new escort prediction issue and a measurement error."
     }
   ],
   "playtest": {
