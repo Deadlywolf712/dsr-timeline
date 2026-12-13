@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T02:44:26Z",
+  "updated": "2026-12-13T03:21:02Z",
   "now": {
     "at": "2026-12-13T02:44:26Z",
     "text": "Astra is checking the new build across 24 scenes and testing whether a network stall can cause a clock jump. Landing 46 is still live."
@@ -1192,14 +1192,14 @@
     },
     {
       "id": "triage-i09",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-11-28",
       "size": "medium",
       "title": "Keep a newly fired shot visible through a missing update [I09]",
-      "state": "The candidate preserved a local shot through all 12 updates when part of a 24-ship broadcast was lost. The earlier code hid it in 11 of 12 updates.",
+      "state": "The shot stayed visible through 12 updates while one real packet was missing. Four additional tests exposed a delay when a correction changed height, vertical speed, roll or the second player’s ship.",
       "why": "The fix needs to preserve the shot without delaying a correction to the pilot or a nearby ship.",
-      "detail": "All 33 checks and both type checks passed. The tests cover conflicting IDs, a nearby arrival, steering, a change to velocity or rotation, health, an aging snapshot and delivery six updates late. The same loss still needs wider match testing."
+      "detail": "The revised build passed 67 checks and both type checks. It applies those corrections after the normal two updates, including in split screen. The motion check compares the same simulation tick on both sides."
     },
     {
       "id": "triage-i10",
@@ -2144,9 +2144,9 @@
       "lane": "built",
       "area": "hosting",
       "title": "Require a complete scene and a clean loading report before release",
-      "state": "All 86 isolated launch checks passed. The full 24-scene check is running again with the revised loader, icon requests and per-scene reporting.",
+      "state": "All 24 browser scenes passed on the revised loader, with 4,296 of 4,296 paths served and zero fallback reports. All 32 effects-pack checks passed without skips.",
       "why": "A page can reach the game while a picture or effect is missing.",
-      "detail": "A previous run served all 4,295 files but timed out on seven scoreboard icons under CPU pressure. The revised build asks for them earlier and checks for completed images at the original deadline. A genuine missing image still fails the check."
+      "detail": "Seven scoreboard images previously timed out. Those pictures now load earlier. Using two isolated Windows workers also kept the installation checks inside their two-minute deadline. The build with the clock fix is being verified separately."
     },
     {
       "id": "lesson-tc07-cloak",
@@ -2171,18 +2171,36 @@
       "lane": "building",
       "area": "netcode",
       "title": "Prevent a stalled input stream from moving the clock too far",
-      "state": "A 200 ms round trip with 5% loss produced a 22-tick jump after repeated reports of the same held input. Both builds reproduced it.",
+      "state": "A repeated input could let reports from opposite sides of a network stall trigger a 22-tick jump. Both test modes reproduced it. The correction requires a fresh run of reports.",
       "why": "A sudden jump after a stall can move the pilot away from the server’s view.",
-      "detail": "A separate 1.6-second link test counted waiting for a seat as clock movement. The new test measures the period when the pilot has control. We are also checking that a sustained timing error can still trigger a real correction."
+      "detail": "The 200 ms round-trip test with 5% loss finished without a jump. On the 1.6-second connection, waiting for a seat is measured separately from clock adjustments during play. The 58 focused checks passed."
     },
     {
       "id": "physics-deposit-sensor-height",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "title": "Restore the height limits on ore transfer and ship changes",
-      "state": "All 47 recorded deposit boxes were 60 units tall. The game had allowed a ship at any height. Eight new checks reproduced the boundary and placement errors.",
+      "state": "All 47 original ore-transfer boxes were 60 units tall. The candidate now honors those limits and the recorded heights of nearby objects. All 83 checks passed with the original files available.",
       "why": "The player should only be able to use a structure while inside its interaction zone.",
-      "detail": "The candidate preserves a full 121-update hold after a normal launch and a raised approach. The contact and allocation check passed all 59 cases. The original lesson cases still need a run on a machine with the full recordings."
+      "detail": "A ship returning from a full-speed launch and a ship approaching from above both held the action for the required 121 updates. Boundary tests also check adjacent floating-point positions, and all 68 tested mine placements used their intended sizes."
+    },
+    {
+      "id": "physics-pickup-orientation",
+      "lane": "built",
+      "area": "physics",
+      "title": "Match supply drops from tilted ships and pods",
+      "state": "Three tests reproduced different launch motion. Ore, crystal and artifact drops now match all 192 checked values across four orientations.",
+      "why": "A small error as a pickup leaves a turning ship can change where it lands.",
+      "detail": "The correction passed 65 checks. The extra memory allocated by a tilted drop fell from about 291 bytes to 2.3 bytes. Each drop still uses about 420 bytes in total. These tests compare the launch with the same random draws."
+    },
+    {
+      "id": "physics-early-return-checks",
+      "lane": "building",
+      "area": "physics",
+      "title": "Verify collision shortcuts against the full calculation",
+      "state": "Across five recorded matches and 124 tight-contact scenes, all 96,636 comparisons matched on 31,564 distinct updates.",
+      "why": "Skipping work on distant or sleeping objects must preserve the outcome of the fight.",
+      "detail": "These runs exercised 14 capsule skips, 273 other box skips, and repeated sleep and movement checks. The fixed-barrier shortcut never fired. It still needs a targeted scene."
     }
   ],
   "log": [
@@ -6505,6 +6523,10 @@
     {
       "at": "2026-12-13T02:44:26Z",
       "what": "Now: Astra is checking the new build across 24 scenes and testing whether a network stall can cause a clock jump. Landing 46 is still live."
+    },
+    {
+      "at": "2026-12-13T03:21:02Z",
+      "what": "Imported 6 items from tl-combined5.json (2 added, 2 updated, 2 moved): Verified loading recovery and timing fixes, then compared collision and pickup behavior with controls."
     }
   ],
   "playtest": {
