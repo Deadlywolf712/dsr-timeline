@@ -290,6 +290,40 @@
     }
   }
 
+  function renderVersions(doc, data) {
+    var box = doc.getElementById("versions");
+    if (!box) return;
+    var check = data && data.playtest;
+    var changes = data && Array.isArray(data.landed) ? sortLandedNewestFirst(data.landed) : [];
+    var live = check && changes.find(function (e) { return e.to === check.to; });
+    if (!live || !parseDate(check.at) || !check.proof) {
+      clearNode(box);
+      box.setAttribute("hidden", "");
+      return;
+    }
+    function label(entry) {
+      var match = /^Landing\s+\d+\b/i.exec(entry.title);
+      return match ? match[0] : entry.to;
+    }
+    var main = changes[0];
+    var summary = el(doc, "summary");
+    summary.appendChild(el(doc, "span", "versions-live", "Private server"));
+    summary.appendChild(el(doc, "strong", "", label(live)));
+    summary.appendChild(el(doc, "span", "versions-main", "Main"));
+    summary.appendChild(el(doc, "strong", "", label(main)));
+    summary.appendChild(el(doc, "span", "versions-more", "Verification"));
+    var proof = el(doc, "p", "", check.proof);
+    var stamp = el(doc, "time", "", "Checked " + formatUtc(check.at));
+    stamp.setAttribute("datetime", check.at);
+    stamp.setAttribute("title", formatLocal(check.at));
+    clearNode(box);
+    box.appendChild(summary);
+    box.appendChild(proof);
+    box.appendChild(stamp);
+    box.appendChild(el(doc, "code", "", live.to));
+    box.removeAttribute("hidden");
+  }
+
   function getNowBanner(doc) {
     var banner = doc.getElementById("now-banner");
     if (banner) return banner;
@@ -957,6 +991,7 @@
       }
     }
 
+    renderVersions(doc, data);
     renderNowBanner(doc, data, Date.now());
     renderProgressStrip(doc, data, Date.now());
 
@@ -1092,6 +1127,7 @@
   }
 
   function renderError(doc, reason) {
+    renderVersions(doc, null);
     var updatedEl = doc.getElementById("updated-line");
     if (updatedEl) {
       updatedEl.textContent = "Last updated: unavailable";
@@ -1219,6 +1255,7 @@
     formatLocal: formatLocal,
     formatTotalsLine: formatTotalsLine,
     sortLandedNewestFirst: sortLandedNewestFirst,
+    renderVersions: renderVersions,
     describeNow: describeNow,
     renderNowBanner: renderNowBanner,
     computeProgress: computeProgress,

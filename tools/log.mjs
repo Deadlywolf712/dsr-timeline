@@ -175,6 +175,20 @@ function validateTimelineData(data) {
     }
   }
 
+  if (data.playtest !== undefined) {
+    const entry = data.playtest;
+    if (!isPlainObject(entry) || !isValidUtcIso(entry.at) || !isNonEmptyString(entry.proof) ||
+        !isNonEmptyString(entry.to) || !SHA_RE.test(entry.to)) {
+      errors.push("A playtest needs a verified UTC time, a landing commit and a check result.");
+    } else if (Array.isArray(data.landed)) {
+      const matches = data.landed.filter(row => row?.to === entry.to);
+      if (matches.length !== 1) errors.push("The playtest must identify exactly one recorded landing.");
+      else if (entry.at < matches[0].at || entry.at > data.updated) {
+        errors.push("The playtest check must be between the landing and the timeline update.");
+      }
+    }
+  }
+
   if (!Array.isArray(data.items)) {
     errors.push("Top-level 'items' must be an array.");
   } else {
@@ -724,6 +738,7 @@ function formatUsage() {
     "Usage: node tools/log.mjs <command> [options] [--no-push]",
     "Commands:",
     "  landed --at <UTC ISO> --from <sha> --to <sha> --commits <n> --title <text> --detail <text> --proof <text> [--remove-item <id>]",
+    "  playtest --at <UTC ISO> --to <landed sha> --proof <live check result>",
     "  set-item --id <id> --lane <on-its-way|built|building|to-do|waiting-on-owner|follow-up> --title <text> --state <text> --why <text> [--detail <text>] [--area <area>] [--since <YYYY-MM-DD>] [--size <small|medium|large>]",
     "  size-item --id <id> --size <small|medium|large> --why <one line>   (changes only the size)",
     "  size-item --file <json>   (many sizes in one commit: [{ \"id\", \"size\", \"why\" }] or { \"note\", \"items\": [...] })",
@@ -1127,20 +1142,26 @@ function handleCommand(argv) {
     return 0;
   }
 
-  if (command === "now") {
+  if (command === "now" || command === "playtest") {
+    const playtest = command === "playtest";
     const { values, noPush } = parseFlags(rest, {
-      required: ["text"]
+      required: playtest ? ["at", "to", "proof"] : ["text"]
     });
 
-    if (!isNonEmptyString(values.text)) {
-      throw new Error("Option '--text' must be non-empty.");
-    }
-
-    const text = singleLine(values.text);
+    const text = singleLine(playtest ? values.proof : values.text);
+    if (!isNonEmptyString(text)) throw new Error("Supply a non-empty update.");
     const { raw: previousRaw, data } = readTimelineFile(DATA_PATH);
     const now = nowUtcIso();
-    const nextData = withNowEntry(structuredClone(data), { at: now, text });
-    const logLine = `Now: ${text}`;
+    const nextData = playtest ? structuredClone(data) : withNowEntry(structuredClone(data), { at: now, text });
+    let logLine = `Now: ${text}`;
+    if (playtest) {
+      // A rollback can point to an earlier landing. The verification itself is still new.
+      if (data.playtest && values.at <= data.playtest.at) {
+        throw new Error("The verification time must be newer than the last live check.");
+      }
+      nextData.playtest = { at: values.at, to: values.to, proof: text };
+      logLine = `Verified private server ${values.to} at ${values.at} · ${text}`;
+    }
     nextData.updated = now;
     nextData.log.push({ at: now, what: logLine });
 

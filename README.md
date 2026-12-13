@@ -95,6 +95,16 @@ node tools/log.mjs remove-item \
 node tools/log.mjs note --text "Test server measurement finished; test lane is clear again."
 ```
 
+### Record a verified private server build (`playtest`)
+
+After the hosted browser joins, launches and confirms the build, record its exact landing ID and the UTC time the check finished.
+
+```sh
+node tools/log.mjs playtest --to 579e7a5fb --at 2026-12-13T00:15:30Z --proof "Chrome launched a ship and confirmed the expected build."
+```
+
+The server entry stays on that landing as Main moves forward. After a rollback, use the restored landing and the new verification time. Keep server addresses, local paths and private logs out of the public proof.
+
 ### Set the "Right now" line (`now`)
 
 ```bash
