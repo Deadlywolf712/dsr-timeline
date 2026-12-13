@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T17:00:13Z",
+  "updated": "2026-12-13T17:30:51Z",
   "now": {
     "at": "2026-12-13T17:00:13Z",
     "text": "Repeating the browser startup and frame checks in alternating order. The full suite continues and the two isolated allocation failures have passed on a second machine."
@@ -772,14 +772,14 @@
     },
     {
       "id": "net-prediction-review-audit",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-11-29",
-      "title": "Audit follow-through on the November 29 prediction review",
-      "state": "To be confirmed: reports are finished, but it is not yet listed which recommendations remain open beyond ease-all and the prediction-quality report.",
+      "size": "small",
+      "title": "Verify the snapshot heading checks and remaining prediction work",
+      "state": "The old concern about skipped snapshot checks was out of date. The test does measure heading and position after rewinds, but both cases ran with zero bot lead. A new trial used the six updates configured for the live server.",
       "why": "Includes confirming whether live-spin skipping its checks in snapshot mode has been fixed.",
-      "detail": "",
-      "size": "small"
+      "detail": "All 5,702 compared join pictures matched in the measured window. The guard trial measured 3,094 pictures, including 346 with ship contact. Its largest heading difference was 0.039 radians. Extended coverage and a deliberate error check are running."
     },
     {
       "id": "fx-danger-evict-decor",
@@ -1128,9 +1128,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Ties: equal-score locks, equal rays, repairs and patrol routes",
-      "state": "A scout took the wrong turn around a wreck when two visible waypoints tied at the original precision. The correction preserves the earlier entry. Tests covered that exact tie and both neighboring coordinates.",
+      "state": "Route ties preserve the earlier waypoint. A separate repair test confirmed that tied patients keep their order across a score change, removal and refill. It also caught a timer using different precision from the original.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "The scout’s steering and both neighboring positions passed. Three constructed paths then exposed separate rounding errors in the route search. All three pass with the revised arithmetic. A broader check covered 126,166 routes across 999 map builds. No first-place ties occurred in that sample. Equal target locks, ray hits and repair recipients remain under review."
+      "detail": "A hold lasting exactly one update could keep the patient for a second one. The corrected timer passed 78 checks, including adjacent durations, and preserved all 46,410 simulation lines. This establishes the order once patients enter the list. The order of tied candidates at the initial search, equal target locks and equal ray hits still need evidence."
     },
     {
       "id": "triage-i07",
@@ -1889,9 +1889,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Reduce the longest pauses as a match appears and during play",
-      "state": "A later pause repeated at 77 ms with 71 ms of browser garbage collection. The loading screen had copied 2,828 HUD nodes, including a closed menu, a hidden lobby and the invisible text measurement area.",
+      "state": "The smaller loading-screen copy used 563 nodes instead of 2,828. Frozen comparisons for one and two pilots matched pixel for pixel across the lobby, menu, header and in-game displays. Both versions passed steering and graphics recovery.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "A trial cut the copy to 563 nodes. The same 10 visible elements remained and 145 checks passed. A 64 ms pause still occurred. More comparisons are underway. The earlier roster work cut a separate hidden step from 418 ms to 105 ms."
+      "detail": "In eight 24-second startup runs neither version exceeded 100 ms. The worst frames ranged from 62 to 85 ms on the earlier version and 54 to 92 ms on the smaller copy. The ranges overlap. Load readings were incomplete on two runs. This saves temporary UI objects, with no proven frame-time gain."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2072,7 +2072,7 @@
       "title": "Check whether the frame and gate memory limits hold under load",
       "state": "Two allocation checks failed during the full suite. The frame meter measured 31.4 bytes per refresh against 24 allowed, and a gate effect measured 10.6 extra bytes per update against 8 allowed.",
       "why": "A noisy check can hide a real allocation that makes a long frame more likely.",
-      "detail": "Both isolated tests passed on a second machine. Across seven checks on the same two builds the meter used 14.1 to 15.8 bytes per refresh. Repeats on the original machine are queued. A separate physics replay test now uses 2.8 GB at peak, down from 11.2 GB, by releasing each world when it finishes."
+      "detail": "Both files passed in isolation on a second machine. Seven frame checks across both builds used 14.1 to 15.8 bytes per refresh. The original machine is finishing its other tests before isolated repeats. All limits are unchanged."
     }
   ],
   "log": [
@@ -6651,6 +6651,10 @@
     {
       "at": "2026-12-13T17:00:13Z",
       "what": "Now: Repeating the browser startup and frame checks in alternating order. The full suite continues and the two isolated allocation failures have passed on a second machine."
+    },
+    {
+      "at": "2026-12-13T17:30:51Z",
+      "what": "Imported 4 items from timeline1730.json (3 updated, 1 moved): Measured the live bot lead in snapshot prediction, checked healer timing and compared the smaller loading HUD across both layouts."
     }
   ],
   "playtest": {
