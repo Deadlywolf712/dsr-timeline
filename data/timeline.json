@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T00:14:17Z",
+  "updated": "2026-12-13T00:17:05Z",
   "now": {
     "at": "2026-12-13T00:14:17Z",
     "text": "Landing 46 is live. All 24 packaged scenes loaded. Astra is checking a fresh live join, testing higher player counts and verifying collision timing against the original recordings."
@@ -2100,17 +2100,6 @@
       "state": "Major project goal. First settle rules, collision behavior, deterministic replay and network prediction. Keep the TypeScript simulation as an independent comparison during the port.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
       "detail": "Use identical maps, seeds and inputs in both implementations. Compare state, outcomes and rewind behavior across representative matches and edge cases. Measure time per tick, worst stalls and memory under the same workload."
-    },
-    {
-      "id": "private-playtest-release",
-      "lane": "on-its-way",
-      "area": "hosting",
-      "since": "2026-12-12",
-      "size": "large",
-      "title": "Landing 46 is live on the private server",
-      "state": "The startup repair replaced Landing 41. The live game and gateway are answering. A fresh browser is going through the hosted download, join and launch.",
-      "why": "The previous release froze during startup. Confirm a working match through the full player path on each release.",
-      "detail": "The exact package passed 86 checks with the local gateway, hardware graphics and actual input. It served all 4,295 paths across 24 scenarios. No scenes were skipped."
     },
     {
       "id": "net-playtest-24",
@@ -6443,6 +6432,10 @@
     {
       "at": "2026-12-13T00:14:17Z",
       "what": "Now: Landing 46 is live. All 24 packaged scenes loaded. Astra is checking a fresh live join, testing higher player counts and verifying collision timing against the original recordings."
+    },
+    {
+      "at": "2026-12-13T00:17:05Z",
+      "what": "Removed item private-playtest-release (Landing 46 is live on the private server): Landing 46 is live and verified. The hosted Chrome check passed 82 checks, downloaded all 4,178 listed files, launched a ship and confirmed advancing input, simulation and rendering. Hardware graphics and both live workers were active. The local stack passed 86 checks including sign-in, and all 24 scenes loaded."
     }
   ]
 }
