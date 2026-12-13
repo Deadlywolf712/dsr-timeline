@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T05:51:49Z",
+  "updated": "2026-12-13T06:30:46Z",
   "now": {
     "at": "2026-12-13T05:51:49Z",
     "text": "Landing 47 is live. Astra is checking all 24 browser scenes in the Landing 48 package while the full test suite runs. Escape Run result handling and asteroid effects are being tested for the following build."
@@ -614,9 +614,9 @@
       "since": "2026-11-24",
       "size": "small",
       "title": "Measure early Play clicks while the menu prepares the GPU",
-      "state": "In four alternating fresh-browser runs, early Play clicks reached the game in 46.5 and 48.9 seconds with the new schedule, versus 50.5 and 53.0 seconds with the current one.",
+      "state": "The first four alternating tests favored the new menu schedule. In reverse order its Play clicks took 52.9 and 101.0 seconds, versus 51.9 and 63.0 with the current schedule.",
       "why": "The owner wants proven optimizations enabled once the gameplay and image checks show no downside.",
-      "detail": "All four 12v12 bot matches opened without a reported graphics error. Both reference runs had a frame longer than 100 ms during the next six seconds. Neither trial did. The machine was busy. Repeat in reverse order and compare pictures before choosing a default."
+      "detail": "All eight 12v12 bot matches opened. CPU use averaged 85–93% and reached 100% during the runs. With that much variation, the evidence does not justify changing the default."
     },
     {
       "id": "gpu-switch-arenakeys",
@@ -625,9 +625,9 @@
       "since": "2026-11-24",
       "size": "medium",
       "title": "Reduce private GPU buffers for repeated draws",
-      "state": "The optional shared-buffer path allocated a new private buffer when an instanced draw returned. The revised code kept all 32 slots in a controlled reuse test without requesting the 32 private buffers.",
+      "state": "A full-quality browser match requested 2,830 individual draw buffers on the current path and zero with the shared-buffer option. Both used 6,075 shared slots and recorded no GPU errors.",
       "why": "Needs proof runs to verify correctness and speed before enabling by default.",
-      "detail": "All 56 arena checks passed, including fallback after device loss. Actual memory use, image parity and frame times still need hardware comparisons. The option stays off by default."
+      "detail": "These are actual allocation requests. Driver memory use and frame time need separate measurements. The two matches reached different ticks, so identical frozen frames in solo and split screen are being checked separately."
     },
     {
       "id": "tools-rules-replay",
@@ -1104,14 +1104,14 @@
     },
     {
       "id": "triage-i01",
-      "lane": "to-do",
+      "lane": "building",
       "area": "interface",
       "since": "2026-11-28",
+      "size": "medium",
       "title": "Investigate gamepad polling when two sim updates run in one frame [I01]",
-      "state": "Not started (no 30/60/120 Hz browser gamepad poll capture yet).",
+      "state": "The input tests reproduced how two local pilots share a gamepad reading when one frame runs multiple updates. The respawn menu still reads a press on a frame without an update.",
       "why": "Checks whether browser gamepad APIs expose distinct hardware transitions inside one rendered frame at 30, 60, and 120 Hz.",
-      "detail": "11-28 rules audit question #1 (covers finding 03).",
-      "size": "medium"
+      "detail": "All 47 controller and network checks passed. Synthetic inputs distinguish one-use commands from held buttons and changing stick positions. Browser cadence and real controller timing remain separate questions."
     },
     {
       "id": "triage-i02",
@@ -1522,7 +1522,7 @@
       "title": "Verify small collision differences against recorded movement",
       "state": "The solver matched 2,229,228 directly comparable values. Separate checks now account for the 33,476 original cache records that have no identical storage slot in the game.",
       "why": "A small difference should only become permanent when we know what it changes.",
-      "detail": "The tests reconstructed timers for 31,205 sphere records from live geometry and movement. They matched 2,271 capsule records against 2,318 solver slots. A separate bot archive contributed 11,571 additional sphere records. The combined regression run is in progress."
+      "detail": "All 61 checks and both type checks passed together. The tests reconstructed timers for 31,205 sphere records from live geometry and movement. They matched 2,271 capsule records against 2,318 solver slots. A separate bot archive added 11,571 reconstructed sphere records."
     },
     {
       "id": "tools-test-machinery-fixes",
@@ -2142,6 +2142,24 @@
       "state": "Parallel requests from one new tab could read two different releases. Five other cases returned stale files, ranges or batches if the saved game files changed while a read was pending.",
       "why": "A stale menu recording may be incompatible with the current game. A new tab should use one release consistently.",
       "detail": "All seven failures reproduced. The revised worker shares the first version check and checks again after pending reads. All 67 loading and cache tests in the combined run passed. This is awaiting integration."
+    },
+    {
+      "id": "test-worker-errors",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "title": "Keep test reports readable when a measurement fails",
+      "state": "A failed bandwidth test repeated the entire bundled program in each stack frame. The error log grew to 138 MB and the test runner could not write its final report.",
+      "why": "A broken measuring tool should identify the failure and preserve results from other tests.",
+      "detail": "Named worker scripts kept the original error and source line. A second check compared 6,240 packet groups, followed by a controlled exercise of repairs, retries and larger messages. All 52 affected test files are being rerun together."
+    },
+    {
+      "id": "net-rewind-shot-pose",
+      "lane": "built",
+      "area": "netcode",
+      "title": "Avoid rebuilding unused projectile details during corrections",
+      "state": "A catch-up test found unnecessary work while saving the previous picture. The client now collects extra projectile details only when a new reader needs them.",
+      "why": "Corrections should preserve projectile trails and positions without extra per-frame memory pressure.",
+      "detail": "The first cleanup passed 88 tests, including 20 checks of carryover motion and 24 checks of missing updates. A fourfold increase in sampling density reproduced the old allocation and measured zero in the revised catch-up step."
     }
   ],
   "log": [
@@ -6520,6 +6538,10 @@
     {
       "at": "2026-12-13T05:51:49Z",
       "what": "Now: Landing 47 is live. Astra is checking all 24 browser scenes in the Landing 48 package while the full test suite runs. Escape Run result handling and asteroid effects are being tested for the following build."
+    },
+    {
+      "at": "2026-12-13T06:30:46Z",
+      "what": "Imported 6 items from tl-48-system.json (2 added, 3 updated, 1 moved): The full browser sweep loaded all 4,296 paths in 24 scenes. The combined physics checks passed. Restored reporting for the bandwidth test and started the full rerun of its group."
     }
   ],
   "playtest": {
