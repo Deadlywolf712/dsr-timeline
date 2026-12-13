@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T04:02:38Z",
+  "updated": "2026-12-13T04:02:39Z",
   "now": {
     "at": "2026-12-13T03:21:03Z",
     "text": "Astra is checking the release with the corrected input clock, measuring the 24-seat host and isolating the remaining collision and replay differences."
@@ -2076,9 +2076,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "A 24-seat match held 60 updates per second for a minute. The 99th-percentile tick took 15.14 ms. All client views agreed. This run used one predicting pilot and 23 observers.",
+      "state": "All 24 clients ran prediction in a simulated 12v12. Every client matched the server on 600 complete updates. No clock jumps, missing inputs or hard position resets were observed during that clean ten-second window.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "At 12, 16, 20 and 24 network seats, the 99th-percentile tick took 11.37, 11.84, 12.93 and 15.14 ms. Fourteen of 3,600 ticks at 24 seats ran over budget. Preparing updates averaged 6.00 ms and took 13.80 ms on those slow ticks. Ten fully predicting clients sharing the test machine previously reached 21.52 ms. A full 12v12 test remains open."
+      "detail": "This used a simulated clock. A separate real-time check held 60 updates per second on 24 connections with one predictor and 23 observers. At that load 18 of 4,800 server ticks exceeded the 16.67 ms budget. Real-time play with all 24 predictors on independent devices is still open."
     },
     {
       "id": "physics-compound-start",
@@ -2130,9 +2130,9 @@
       "lane": "building",
       "area": "physics",
       "title": "Verify collision shortcuts against the full calculation",
-      "state": "Across five recorded matches and 124 tight-contact scenes, all 96,636 comparisons matched on 31,564 distinct updates.",
+      "state": "All 96,636 comparisons matched across five matches and 124 tight-contact scenes. A separate test checked the older fixed-wall routine directly on both sides of a barrier.",
       "why": "Skipping work on distant or sleeping objects must preserve the outcome of the fight.",
-      "detail": "These runs exercised 14 capsule skips, 273 other box skips, and repeated sleep and movement checks. The fixed-barrier shortcut never fired. It still needs a targeted scene."
+      "detail": "When distant, the full routine records extra cache entries. Motion and contact counts match throughout. By half a unit before contact even the full hashes agree. Current comets use the main collector in ordinary play."
     }
   ],
   "log": [
@@ -6467,6 +6467,10 @@
     {
       "at": "2026-12-13T04:02:38Z",
       "what": "Landed 579e7a5fb..4e068adf6 (10 commits): Landing 47 · Keep the pilot’s seat and recover cleanly after switching tabs [removed decide-structure-shortcuts-online, net-launch-list-packet-loss, perf-hud-text-tables-unbounded, net-tab-cover-credit, gpu-recovery-obsolete-work, hosting-release-coverage, gpu-texture-fallback, net-stalled-input-clock]"
+    },
+    {
+      "at": "2026-12-13T04:02:39Z",
+      "what": "Imported 2 items from tl-fourty-seven.json (2 updated): Recorded 24 predicting clients on a simulated clock and the separate fixed-wall control."
     }
   ],
   "playtest": {
