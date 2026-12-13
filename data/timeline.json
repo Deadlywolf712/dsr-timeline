@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T12:26:10Z",
+  "updated": "2026-12-13T12:26:11Z",
   "now": {
     "at": "2026-12-13T11:53:27Z",
     "text": "Landing 48 remains live. Astra is comparing Landing 49 across four engines and checking where the server spends time preparing updates for a full match."
@@ -1033,17 +1033,6 @@
       "state": "A single assist crossing two thresholds displayed both intermediate and final level notices. The candidate now shows the final level once. Two distinct awards on the same update still produce two notices.",
       "why": "Fair credit and the original's scoreboard order.",
       "detail": "The original failure appeared locally and on the wire. All 108 focused checks passed. The combined tests also covered scoreboard ties by player number and fresh ranks for a new Escape Run pilot. Two career counters have their own entry."
-    },
-    {
-      "id": "triage-f16",
-      "lane": "to-do",
-      "area": "netcode",
-      "since": "2026-11-28",
-      "title": "Authoritative radar contact caps (32 cargo, 64 damage marks) without merging rebuilt lives [F16, HUD-32]",
-      "state": "Not started (radar wire bytes approved 2026-12-04).",
-      "why": "Keeps the original 32 cargo contacts and 64 damage marks in cluttered fights and stops a rebuilt ship's damage marks from merging with its prior life.",
-      "detail": "11-28 rules audit fix #16 (covers findings 57, B54).",
-      "size": "medium"
     },
     {
       "id": "triage-f19",
@@ -6552,6 +6541,10 @@
     {
       "at": "2026-12-13T12:26:10Z",
       "what": "Removed item triage-f12 (Service Drone guard-center update delay [F12]): Landing 48 publishes the Service Drone guard center after its squad update. Four tests cover the Stinger, Juggernaut, target transition and recovery. All 16 related guard checks also passed."
+    },
+    {
+      "at": "2026-12-13T12:26:11Z",
+      "what": "Removed item triage-f16 (Authoritative radar contact caps (32 cargo, 64 damage marks) without merging rebuilt lives [F16, HUD-32]): The live game applies the 32 cargo and 64 damage mark limits. Two hits on different lives of a rebuilt ship remain distinct. All ten related wire checks and the two-team scanner tests passed on Landing 48."
     }
   ],
   "playtest": {
