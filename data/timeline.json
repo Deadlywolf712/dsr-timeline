@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T08:13:49Z",
+  "updated": "2026-12-13T08:47:21Z",
   "now": {
     "at": "2026-12-13T08:13:49Z",
     "text": "Landing 47 is live. Astra is packaging Landing 48, checking all test groups and investigating the remaining differences in physics, rules and player controls."
@@ -950,25 +950,25 @@
     },
     {
       "id": "rules-seekers-mines-missiles",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-12-04",
       "size": "medium",
       "title": "A chasing mine's view of its target",
-      "state": "Mine chase, missile spin and Plasma Trail are fixed or land in rules batch 11 tonight. Still open, not in any batch: a chasing mine should also read its target's position from before the update, not after (found by the batch 10 review; 1/60 s, rarely visible).",
+      "state": "The existing update order covered playable ships but skipped Stinger service drones. Two crossing drones exposed a real target change. The old code chose the one that moved closer after the seeker’s turn.",
       "why": "Where a mine steers decides whether it hits.",
-      "detail": "Needs a read on the original pre-physics chase pose and two small tests-first branches."
+      "detail": "The fix uses each drone’s own position in the update order. Three earlier and two later cases, the crossing case and 187 combined rule checks passed. This encounter uses the documented order in a constructed scene. The relative order of a region mine and a region AI target is still open."
     },
     {
       "id": "rules-walls-orbit-angle",
-      "lane": "to-do",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-04",
       "size": "small",
       "title": "Mining Colony and Justicar walls keep their place and damage",
-      "state": "Mostly in rules batch 11, landing tonight: a Mining Colony keeps the same three shield walls through its drill cycle. The rest (which wall comes back where, and the walls when the core dies) is in rules batch 12, designed.",
+      "state": "Mining Colony walls retain their individual slots and damage across drill cycles. Tests cover rebuilding a wall at the correct angle even after its table row moves, and what happens when the core dies.",
       "why": "Walls that reset their damage every drill cycle make a colony easier to crack than in the original.",
-      "detail": ""
+      "detail": "The integrated run included the three separate wall slots, drill visibility, core loss and the position and tilt of mounted barriers on moving ships. All 187 checks across 18 rule files passed."
     },
     {
       "id": "lessons-conquest-helper-ai",
@@ -1038,14 +1038,14 @@
     },
     {
       "id": "triage-f10",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-11-28",
       "size": "medium",
       "title": "Kill and assist credit details, scoreboard ties, Escape Run newcomers",
-      "state": "Most of it is in the game. In rules batch 12, designed: two players with identical scores sort as in the original, and a newcomer to a standalone Escape Run starts with fresh ranks instead of the seat's spent ones.",
+      "state": "A single assist crossing two thresholds displayed both intermediate and final level notices. The candidate now shows the final level once. Two distinct awards on the same update still produce two notices.",
       "why": "Fair credit and the original's scoreboard order.",
-      "detail": "11-28 rules audit fix #10 (covers findings 35, B46, B47, B48)."
+      "detail": "The original failure appeared locally and on the wire. All 108 focused checks passed. The combined tests also covered scoreboard ties by player number and fresh ranks for a new Escape Run pilot. Two career counters have their own entry."
     },
     {
       "id": "triage-f12",
@@ -1436,23 +1436,23 @@
     },
     {
       "id": "rules-player-owned-units-turn-order",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-12-05",
       "title": "A pilot's mines, bombs and fields act in his own turn",
-      "state": "In rules batch 11, landing tonight: a pilot's mines, bombs and fields act in his own turn, as in the original (a 1/60 s difference). The rest (an Engineer mine's blast, and two pilots dying in the same instant) is in rules batch 12, designed.",
+      "state": "The combined tests cover the turn order of pilot-owned fields and probe components, including effects left by a pilot’s previous ship. The agreed behavior allowing two pilots to defeat each other in one update stays in place.",
       "why": "Decides who hits first when two pilots trade blows in the same instant.",
-      "detail": ""
+      "detail": "The drone check now distinguishes the owner’s turn from a later drone’s own turn. The remaining review covers which effects depend on the order of separate objects."
     },
     {
       "id": "rules-escape-battery-and-far-launch-check",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "rules",
       "since": "2026-12-05",
       "title": "Escape Run: capital battery level timing and crew launch points",
-      "state": "Both are in the game, but the battery's timing was built on a guess about the original's order, and the crew's far launch points have no test of their own yet. Not sure; not in any batch.",
+      "state": "Tests at 200, 400, 800 and 1,400 ore show the level and event changing on payment. The defenders use the new tier on the following update, including after a network restore.",
       "why": "A guess should be confirmed by a reading of the original.",
-      "detail": ""
+      "detail": "The order comes from the documented game logic and a test of the current simulation. A new remote launch test also found a stale selection starting a wait after a probe went offline. It failed on both tested transports. A fix is in testing."
     },
     {
       "id": "rules-gate-followups-cleanup",
@@ -2150,7 +2150,7 @@
       "title": "Keep test reports readable when a measurement fails",
       "state": "A failed bandwidth test repeated the entire bundled program in each stack frame. The error log grew to 138 MB and the test runner could not write its final report.",
       "why": "A broken measuring tool should identify the failure and preserve results from other tests.",
-      "detail": "The revised check compared 6,240 groups with the production sender and exercised repairs, larger messages and retries. The original 52 files passed all 452 tests. The wider 65-file run passed all 564 tests, with a complete report and zero skips."
+      "detail": "The 52 files in the first lost report passed all 452 checks. The second report covered 584 files and recorded 5,341 passes, 72 skips and no failures. Both groups now report their results. A new run of the full release candidate is in progress."
     },
     {
       "id": "net-rewind-shot-pose",
@@ -2195,7 +2195,16 @@
       "title": "Clear gamepad movement when the next input is neutral",
       "state": "The fallback client kept the previous gamepad values when receiving a plain idle frame. The new case saw the old movement in the outgoing packet after tab return.",
       "why": "A ship could keep moving after the player returned to a tab and released the stick.",
-      "detail": "The correction clears missing device fields while preserving both seats and reusing each input buffer. The focused run passed 45 tests and both type checks. Integration and packaged checks are pending."
+      "detail": "The two input paths passed 45 checks. The integrated version passed 81 checks, including mixed inputs, hiding and resuming, and two seats on one clock. A packaged check is pending."
+    },
+    {
+      "id": "physics-ship-point-impulses",
+      "lane": "building",
+      "area": "physics",
+      "title": "Match the original spin from off-center pushes",
+      "state": "The direct push calculation lost spin on two axes. The fix matched 3,926 calls recorded from the original engine and all 2,918 follow-up updates recorded with the game’s normal constraints.",
+      "why": "If the engine removes rotation too early, the next collision can start from the wrong motion.",
+      "detail": "All 82,022 compared values matched. The local engine backup matches the fingerprint in the recordings. All 143 push definitions found in the original content use radial effects, which already matched. This does not establish a visible error in ordinary play."
     }
   ],
   "log": [
@@ -6606,6 +6615,10 @@
     {
       "at": "2026-12-13T08:13:49Z",
       "what": "Now: Landing 47 is live. Astra is packaging Landing 48, checking all test groups and investigating the remaining differences in physics, rules and player controls."
+    },
+    {
+      "at": "2026-12-13T08:47:21Z",
+      "what": "Imported 8 items from timeline-0847.json (1 added, 2 updated, 5 moved): Distinguish recorded push measurements from gameplay effects and log the corrected drone, wall and assist cases."
     }
   ],
   "playtest": {
