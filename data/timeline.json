@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T13:59:55Z",
+  "updated": "2026-12-13T14:26:01Z",
   "now": {
     "at": "2026-12-13T13:59:55Z",
     "text": "Landing 48 is live. Node and all three browsers agreed on every table across 14,660 updates in the revised Landing 49 build. Full testing is queued. The separate replay fixes passed 272 checks."
@@ -1765,13 +1765,13 @@
     },
     {
       "id": "net-snapshot-send-speedups-1104",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "netcode",
       "size": "small",
-      "title": "Two snapshot-sending speed-ups from 5 November, never measured",
-      "state": "Found in the branch sweep of 7 December: the files they touch were rewritten since, so it needs one read to see whether the idea still applies.",
-      "why": "A possible small saving on the server.",
-      "detail": ""
+      "title": "Reuse the sizes of unchanged snapshot tables",
+      "state": "The current network reader already shares empty table changes. Reusing table sizes cut a separate client calculation for two worlds from about 55 to 0.9 microseconds on the same machine.",
+      "why": "The simulation worker calculates the required buffer size before each update to the page.",
+      "detail": "The one-world calculation went from 28 to 0.5 microseconds. Counting live rows went from 18 to 1.1. The byte counts matched in each case. These are isolated timings. The next checks cover copies shared between workers, resized tables and replays."
     },
     {
       "id": "perf-steady-per-picture-garbage",
@@ -1839,9 +1839,9 @@
       "area": "netcode",
       "size": "medium",
       "title": "Test the network code on bad real-world lines",
-      "state": "To do (from Gemini's opinion, 7 December): every network test so far uses evenly spread loss over a local link. Real lines lose packets in bursts, reorder them, and have slow uplinks. Add those cases on the test server, check the known gap where an old input that arrives late can overwrite a newer one, and try Safari once. Starts after the gateway's first tuning round.",
+      "state": "A simulated two-stall test now checks input recovery for one or two pilots at 20 and 60 updates per second, with up to 130 ms delay each way, jitter, lost packets and duplicates.",
       "why": "Players on Wi-Fi and mobile lines will hit what local tests cannot show.",
-      "detail": ""
+      "detail": "The test starts every pilot in the launch countdown. All eight cases recovered. Burst losses, rate limits and actual remote play still need separate results. A WebKit replay alone cannot confirm Safari’s live network behavior."
     },
     {
       "id": "net-interest-entry-follower-leader",
@@ -1891,7 +1891,7 @@
       "title": "Reduce the longest pauses as a match appears and during play",
       "state": "The packaged candidate repeated the hidden roster improvement at 105 ms, down from 418 ms. The visible transition took about 59 ms. A separate frame 12.7 seconds later took 116 ms, including 113 ms of browser garbage collection.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "The full-quality 2v2 test measured 2,482 frames over 20 seconds, with a median of 7.65 ms. Three exceeded 50 ms and one exceeded 100 ms. These pauses remain open. The revised candidate needs its own timing runs."
+      "detail": "Every first update outgrew its buffer by 56 bytes because three empty lists still have headers. An online join allocated a replacement of about 33.5 MB. The new sizing prevented all five replacements in the first 83 publications, including a full 12v12 match and split-screen. The 116 ms hitch still needs a new browser trace."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2028,6 +2028,15 @@
       "state": "A recording and replay diverged on update 128. The recorder had dropped options used to split network updates. With the complete requests passed through, all 46,808 messages matched.",
       "why": "A measurement that changes how an update is sent cannot be used to judge its speed.",
       "detail": "Another counter reported zero clients while six were active. Direct and queued compression now both report six, with the same data for each recipient across 120 snapshots. The new guard also checks how many updates actually requested encoding in each mode."
+    },
+    {
+      "id": "net-launch-stall-recovery",
+      "lane": "building",
+      "area": "netcode",
+      "title": "Let pilots launch again after two network stalls",
+      "state": "A local launch timed out while the input clock ran ahead of the game. A controlled test reproduced a stuck countdown after a second stall. The server now keeps reporting timing while it waits for valid controls.",
+      "why": "Holding launch should work as soon as delayed inputs catch up. Commands outside the accepted window must stay out of the game.",
+      "detail": "Before the change the input clock was still 254 updates ahead after 280 updates. With the fix all 12 pilots in eight simulated connections launched and steered in 16 to 33 updates after play resumed. The released build still needs the same checks."
     }
   ],
   "log": [
@@ -6558,6 +6567,10 @@
     {
       "at": "2026-12-13T13:59:55Z",
       "what": "Now: Landing 48 is live. Node and all three browsers agreed on every table across 14,660 updates in the revised Landing 49 build. Full testing is queued. The separate replay fixes passed 272 checks."
+    },
+    {
+      "at": "2026-12-13T14:26:01Z",
+      "what": "Imported 4 items from tl1426.json (1 added, 2 updated, 1 moved): Reproduced a stalled launch and measured a second buffer allocation on the first update."
     }
   ],
   "playtest": {
