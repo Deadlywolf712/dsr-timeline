@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T11:19:23Z",
+  "updated": "2026-12-13T11:53:25Z",
   "now": {
     "at": "2026-12-13T11:19:23Z",
     "text": "Landing 48 is live. Astra is recording four matches for browser comparisons, checking pauses during play and measuring server timing under load."
@@ -1152,7 +1152,7 @@
       "title": "Ties: equal-score locks, equal rays, repairs and patrol routes",
       "state": "A scout took the wrong turn around a wreck when two visible waypoints tied at the original precision. The correction preserves the earlier entry. Tests covered that exact tie and both neighboring coordinates.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "The actual steering direction and both neighboring positions passed. A separate check of 94,250 routes on 216 generated maps found no route divergence and no exact ties at the top of the open list. Equal target locks, ray hits and repair recipients remain under review."
+      "detail": "The scout’s steering and both neighboring positions passed. Three constructed paths then exposed separate rounding errors in the route search. All three pass with the revised arithmetic. A broader check covered 126,166 routes across 999 map builds. No first-place ties occurred in that sample. Equal target locks, ray hits and repair recipients remain under review."
     },
     {
       "id": "triage-i07",
@@ -1316,20 +1316,20 @@
       "lane": "follow-up",
       "area": "netcode",
       "since": "2026-12-05",
-      "title": "Measure bandwidth cost of unpredicted probe wave timer",
-      "state": "Noted follow-up, unmeasured.",
-      "why": "A probe in view may cost every viewer about 7.5 bytes per snapshot because its wave timer is not predicted.",
-      "detail": ""
+      "title": "Measure the visible Fabrication Probe’s wave timer",
+      "state": "In a controlled match the probe timer changed on all 610 updates. It cost 4,644 bytes across two full resets, averaging 7.61 bytes per update or about 3.65 kbit/s per viewer at 60 updates a second.",
+      "why": "Knowing the cost makes it possible to weigh a network change against the traffic it saves.",
+      "detail": "Both real and held timer values were independently encoded and decoded. This isolates the timer’s contribution to delta sizes before transport overhead. It remains explicit for now."
     },
     {
       "id": "net-lobby-ping-and-hitledger",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-12-05",
-      "title": "Match original ping sampling, draw scoreboard ping column, and remove HitLedger allocation [NET-11, NET-12, HUD-20]",
-      "state": "Traced in the network and ping-kick reviews, not started.",
-      "why": "Excludes client frame stalls from ping kicks, samples ping from every packet, adds the missing scoreboard ping column, and removes a small allocation in hit flushing.",
-      "detail": ""
+      "title": "Check the original ping rules, scoreboard and hit reporting",
+      "state": "Both hit paths allocated about 16 bytes for a single impact. The earlier test only compared them with each other. A new absolute check failed on the old code. Keeping the event number signed until it reaches the unsigned event array removed the measured allocation.",
+      "why": "A shared cost can go unnoticed if two versions do the same unnecessary work.",
+      "detail": "The new check counts the impacts and final hits and checks the stored event number. The ping sampling and scoreboard work are separate and remain open."
     },
     {
       "id": "net-partial-world-zone-lag",
@@ -1373,13 +1373,13 @@
     },
     {
       "id": "net-final-blow-keyframe-gaps",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-05",
       "title": "Keep final-hit feedback correct after missing updates",
-      "state": "The private build limits delayed remote effects to 64 ticks and retains the outcome and local feedback. Tests at 63, 64 and 65 ticks passed. Keyframe behavior still needs a combined check.",
+      "state": "The integrated test delivered the correct final hit and impact after a missing update on both recovery paths. All 98 checks passed across nine files, including 63-, 64- and 65-update boundaries, keyframes and asteroid breakups.",
       "why": "After an interruption, the correct result should be clear without replaying obsolete effects in a burst.",
-      "detail": ""
+      "detail": "An additional check now counts the hits in the measurement loop. This exposed a separate memory cost shared by both paths."
     },
     {
       "id": "bots-capital-battery-guardpoint",
@@ -1653,13 +1653,13 @@
     },
     {
       "id": "net-splitscreen-radar-second-list",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "size": "medium",
-      "title": "Split-screen on opposite teams: the second player sees his own team far radar contacts",
-      "state": "The combined build now gives the second pilot the far radar contacts and damage marks for their own team. Single pilots and partners on the same team receive no second list.",
+      "title": "Give both split-screen teams their own distant radar contacts",
+      "state": "In 4v4 and 12v12 matches only the opposite-team pair received a second list. The extra data after packing was 57.0 and 64.7 kbit/s respectively. Every team designation and the independent byte totals matched.",
       "why": "Without it the second couch player has a weaker radar than everyone else.",
-      "detail": "The integrated tests check that each team sees only its own entries, including when an update spans several packets. The 140-contact test with 64 damage marks stays within 1,100 bytes per packet. Measuring the extra traffic in a running match remains open."
+      "detail": "The 12v12 check used 24 piloted seats across 13 simulated connections. Over 720 updates, the second list added 97,093 bytes and 65 datagrams. The largest radar message was 289 bytes. All regular datagrams stayed within 1,100 bytes. The separate four-byte view check on a first snapshot part was counted only when present."
     },
     {
       "id": "net-hidden-page-last-gaps",
@@ -2024,9 +2024,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "With all 24 clients predicting, every checked view matched the server. The clean run matched 14,400 views. A 100 ms round trip with 3% loss matched 13,599. At 200 ms with 50 ms of jitter and 3% loss, 7,902 matched.",
+      "state": "In a timed 12v12 match, the host kept 60 updates per second with 24 connections, one predicting pilot and 23 observers. In a separate run with eight predicting pilots and 16 bots, the host’s 99th-percentile update took 13.6 ms. Neither run showed a view mismatch.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "In real time on a shared test machine, four predicting clients plus 20 bots kept the host’s 99th-percentile update at 15.2 ms. Five plus 19 bots took 17.7 ms. With one predictor and 15 observers the host took 22.1 ms. Neither test qualifies 24 human players."
+      "detail": "The 24-connection run had 23 late updates out of 4,800 and none combined. On average the server spent 6.1 ms preparing updates and 3.7 ms in gameplay. The eight-pilot load used the available CPU margin. All 24 predicting clients have matched on a simulated clock, including 7,902 comparisons at 200 ms with jitter and loss. Real-time validation with 24 predicting pilots remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2072,6 +2072,15 @@
       "state": "The long-match check incorrectly treated collision pairs and simulation grid cells as deleted objects. In one completed 12v12 match that produced over 1.4 million false reports.",
       "why": "Real lifetime errors should be easy to find among routine physics updates.",
       "detail": "The revised checker validates cell and pair identifiers and the objects behind each pair. Three full 12v12 bot matches passed, totaling 106,634 updates, 1,918 deaths and 30 captures. Returning to the first seed reproduced the original results exactly. Focused controls still catch deleted objects and invalid keys."
+    },
+    {
+      "id": "test-snapshot-options",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "title": "Keep all server options during snapshot measurement",
+      "state": "A recording and replay diverged on update 128. The recorder had dropped options used to split network updates. With the complete requests passed through, all 46,808 messages matched.",
+      "why": "A measurement that changes how an update is sent cannot be used to judge its speed.",
+      "detail": "We are extending coverage to the size counters, whole updates and compressed pieces. This concerns the measurement tool. The live service uses the server methods directly."
     }
   ],
   "log": [
@@ -6542,6 +6551,10 @@
     {
       "at": "2026-12-13T11:19:23Z",
       "what": "Now: Landing 48 is live. Astra is recording four matches for browser comparisons, checking pauses during play and measuring server timing under load."
+    },
+    {
+      "at": "2026-12-13T11:53:25Z",
+      "what": "Imported 7 items from timeline-1153.json (1 added, 3 updated, 3 moved): Measured the second radar list, the probe timer and 24 network connections. Corrected the recording path used by the next network speed comparisons."
     }
   ],
   "playtest": {
