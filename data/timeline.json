@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T02:09:30Z",
+  "updated": "2026-12-13T02:44:24Z",
   "now": {
     "at": "2026-12-13T02:09:30Z",
     "text": "Astra is tracing texture loading across 24 scenes, checking corrections when packets go missing and measuring how many players the host can serve."
@@ -1197,9 +1197,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Keep a newly fired shot visible through a missing update [I09]",
-      "state": "Dropping one part of an update hid a local shot in 11 of 12 frames. The candidate kept it visible in all 12 during a test with real compressed packets from a 24-ship match.",
+      "state": "The candidate preserved a local shot through all 12 updates when part of a 24-ship broadcast was lost. The earlier code hid it in 11 of 12 updates.",
       "why": "The fix needs to preserve the shot without delaying a correction to the pilot or a nearby ship.",
-      "detail": "The test omitted a 239-byte packet and repeated with it six updates late. Earlier versions waited for unrelated shots or ignored steering. Those cases now pass. Health and velocity changes are under review."
+      "detail": "All 33 checks and both type checks passed. The tests cover conflicting IDs, a nearby arrival, steering, a change to velocity or rotation, health, an aging snapshot and delivery six updates late. The same loss still needs wider match testing."
     },
     {
       "id": "triage-i10",
@@ -2097,9 +2097,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The combined trial reached 10.46, 14.37 and 21.52 ms for the 99th-percentile server tick with six, eight and ten predicting players. The budget is 16.67 ms. Bots filled the remaining seats.",
+      "state": "A 24-seat match held 60 updates per second for a minute. The 99th-percentile tick took 15.14 ms. All client views agreed. This run used one predicting pilot and 23 observers.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The ten-player run averaged 33 updates a second, with 177 ticks over budget. One predictor and nine observers on the same machine reached 10.13 ms with no over-budget ticks. These runs share CPU time with the server. They leave the cost of a full 12v12 game on separate machines open."
+      "detail": "At 12, 16, 20 and 24 network seats, the 99th-percentile tick took 11.37, 11.84, 12.93 and 15.14 ms. Fourteen of 3,600 ticks at 24 seats ran over budget. Preparing updates averaged 6.00 ms and took 13.80 ms on those slow ticks. Ten fully predicting clients sharing the test machine previously reached 21.52 ms. A full 12v12 test remains open."
     },
     {
       "id": "net-tab-cover-credit",
@@ -2144,9 +2144,9 @@
       "lane": "built",
       "area": "hosting",
       "title": "Require a complete scene and a clean loading report before release",
-      "state": "The candidate now records failed requests, fallback reports and graphics warnings for each scene. A failed or skipped scene must run again. Ten deployment test files passed 210 checks.",
+      "state": "All 86 isolated launch checks passed. The full 24-scene check is running again with the revised loader, icon requests and per-scene reporting.",
       "why": "A page can reach the game while a picture or effect is missing.",
-      "detail": "The current release check saw 17 omitted images and 121 other failed requests across 24 scenes. The next build is held for a traced browser check. The previous live build remains in place."
+      "detail": "A previous run served all 4,295 files but timed out on seven scoreboard icons under CPU pressure. The revised build asks for them earlier and checks for completed images at the original deadline. A genuine missing image still fails the check."
     },
     {
       "id": "lesson-tc07-cloak",
@@ -2159,12 +2159,30 @@
     },
     {
       "id": "gpu-texture-fallback",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "title": "Keep texture decoding available after an interrupted download",
-      "state": "The compressed files for all 138 missed fallback images match the working release byte for byte. One simulated decoder download failure could make several otherwise valid textures fail in a row.",
+      "state": "Three hardware browser checks decoded 2,002 textures without errors. We interrupted each of the two decoder downloads once. Both recovered on the first retry, including a run with all 248 graphics pipelines ready.",
       "why": "A single interruption during loading should not leave a match with missing models or effects.",
-      "detail": "The simulated failure proves one way this can happen. The original browser run did not record the cause. A fresh sweep is recording errors and fallbacks for each scene."
+      "detail": "The tests used real browser workers and verified that a replacement worker could still read the binaries. All 107 decoder checks passed with the original assets. The underlying failure in the earlier browser run was never recorded."
+    },
+    {
+      "id": "net-stalled-input-clock",
+      "lane": "building",
+      "area": "netcode",
+      "title": "Prevent a stalled input stream from moving the clock too far",
+      "state": "A 200 ms round trip with 5% loss produced a 22-tick jump after repeated reports of the same held input. Both builds reproduced it.",
+      "why": "A sudden jump after a stall can move the pilot away from the server’s view.",
+      "detail": "A separate 1.6-second link test counted waiting for a seat as clock movement. The new test measures the period when the pilot has control. We are also checking that a sustained timing error can still trigger a real correction."
+    },
+    {
+      "id": "physics-deposit-sensor-height",
+      "lane": "building",
+      "area": "physics",
+      "title": "Restore the height limits on ore transfer and ship changes",
+      "state": "All 47 recorded deposit boxes were 60 units tall. The game had allowed a ship at any height. Eight new checks reproduced the boundary and placement errors.",
+      "why": "The player should only be able to use a structure while inside its interaction zone.",
+      "detail": "The candidate preserves a full 121-update hold after a normal launch and a raised approach. The contact and allocation check passed all 59 cases. The original lesson cases still need a run on a machine with the full recordings."
     }
   ],
   "log": [
@@ -6479,6 +6497,10 @@
     {
       "at": "2026-12-13T02:09:30Z",
       "what": "Now: Astra is tracing texture loading across 24 scenes, checking corrections when packets go missing and measuring how many players the host can serve."
+    },
+    {
+      "at": "2026-12-13T02:44:24Z",
+      "what": "Imported 6 items from tl-capacity4.json (2 added, 3 updated, 1 moved): Measured 24 network seats, recovered two interrupted decoder downloads and checked structure heights."
     }
   ],
   "playtest": {
