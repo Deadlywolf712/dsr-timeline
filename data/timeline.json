@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T04:22:32Z",
+  "updated": "2026-12-13T04:22:34Z",
   "now": {
     "at": "2026-12-13T04:02:40Z",
     "text": "Landing 47 reached Main. Astra is verifying the private rollout and checking the next build’s physics against the recorded controls."
@@ -2076,9 +2076,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "All 24 clients ran prediction in a simulated 12v12. Every client matched the server on 600 complete updates. No clock jumps, missing inputs or hard position resets were observed during that clean ten-second window.",
+      "state": "With 24 predicting clients, all 14,400 checked server views matched on a clean simulated connection. With a 100 ms round trip and 3% packet loss, all 13,599 checked views matched. Neither run recorded a clock jump or a hard position reset.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "This used a simulated clock. A separate real-time check held 60 updates per second on 24 connections with one predictor and 23 observers. At that load 18 of 4,800 server ticks exceeded the 16.67 ms budget. Real-time play with all 24 predictors on independent devices is still open."
+      "detail": "The simulated runs lasted 10 and 12 seconds. Separately, the real-time 24-connection test ran 80 seconds with one predicting client and 23 observers. It held 60 updates a second, with 18 of 4,800 host ticks over budget. We still need a real-time trial with all 24 clients predicting on independent devices."
     },
     {
       "id": "physics-compound-start",
@@ -6479,6 +6479,10 @@
     {
       "at": "2026-12-13T04:22:32Z",
       "what": "Verified private server 4e068adf6 at 2026-12-13T04:21:47Z · Chrome verified this build on the private server, joined over WebTransport and launched with F. The client received 660 updates in 11.5 seconds of observation. All 82 live checks passed using the configured access cookie. Password entry was verified separately on the isolated stack. Two earlier runs timed out under CPU load."
+    },
+    {
+      "at": "2026-12-13T04:22:34Z",
+      "what": "Imported 1 items from tl-fortyseven-live.json (1 updated): Verified Landing 47 on the private server and compared predictions against dropped updates."
     }
   ],
   "playtest": {
