@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T05:17:08Z",
+  "updated": "2026-12-13T05:51:47Z",
   "now": {
     "at": "2026-12-13T05:17:08Z",
     "text": "Landing 47 is live. The Landing 48 tests are checking browser replays, simultaneous XP awards and how Escape Run releases a crew after saving its result."
@@ -614,9 +614,9 @@
       "since": "2026-11-24",
       "size": "small",
       "title": "Measure early Play clicks while the menu prepares the GPU",
-      "state": "A slow menu could request a second GPU device after the game had already stopped waiting. The candidate prevents that request and still releases any device that was already on its way.",
+      "state": "In four alternating fresh-browser runs, early Play clicks reached the game in 46.5 and 48.9 seconds with the new schedule, versus 50.5 and 53.0 seconds with the current one.",
       "why": "The owner wants proven optimizations enabled once the gameplay and image checks show no downside.",
-      "detail": "Two failures reproduced with controlled delays. The corrected candidate passed 36 menu checks. The scheduling switch stays off until the actual Play interaction and final image are compared."
+      "detail": "All four 12v12 bot matches opened without a reported graphics error. Both reference runs had a frame longer than 100 ms during the next six seconds. Neither trial did. The machine was busy. Repeat in reverse order and compare pictures before choosing a default."
     },
     {
       "id": "gpu-switch-arenakeys",
@@ -873,14 +873,14 @@
     },
     {
       "id": "net-relay-age-and-unit-deaths",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-12-04",
-      "title": "Match relay-age limits and wait for server word before removing units [NET-26, NET-27]",
-      "state": "Traced in the network audit, not started.",
+      "size": "medium",
+      "title": "Expire old effects after a connection stall and confirm unit deaths [NET-26, NET-27]",
+      "state": "All 76 existing tests passed. A new outage test exposed expired asteroid breakups playing on both connection types because their true destruction time was lost.",
       "why": "In the original, structures, probes, and asteroids have relay-age limits and mines, probes, or drones do not vanish on prediction before the server confirms their death.",
-      "detail": "",
-      "size": "medium"
+      "detail": "A candidate sends the original update for each visible breakup. It suppressed both measured stale effects, kept the recent effect and excluded unseen rocks. The 13 focused tests also cover split screen and reconnect. Expiry uses the newest server state the client has received."
     },
     {
       "id": "code-split-main-renderer",
@@ -928,14 +928,14 @@
     },
     {
       "id": "rules-assist-award-edges",
-      "lane": "to-do",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-04",
       "size": "medium",
-      "title": "Assist XP pop-up for a kill off your screen: match the original",
-      "state": "Your decision of 8 December: match the original, where the assist XP pop-up appears where the enemy died, even off your screen. Not in any batch yet: it needs the next online change (the server must tell the page where the enemy died). The Engineer turret's first-hit assist rule is fixed and in the game.",
-      "why": "Your decision.",
-      "detail": ""
+      "title": "Place XP awards at the right target, including offscreen assists",
+      "state": "Six new tests caught separate awards being combined or displayed at the wrong ship. The revised client separates victims and uses each award’s own position. The XP totals are unchanged.",
+      "why": "Two opponents can die on the same update. Each popup should show the right amount and location for that pilot.",
+      "detail": "The existing protocol already carries the assist position for the earning pilot. This fix preserves withheld positions, accounts for split-screen views and keeps multiple bonuses from the same death together. All 16 popup tests passed in the combined build."
     },
     {
       "id": "rules-career-credit-and-order",
@@ -1071,14 +1071,14 @@
     },
     {
       "id": "triage-f19",
-      "lane": "to-do",
+      "lane": "built",
       "area": "rules",
       "since": "2026-11-28",
       "size": "medium",
-      "title": "Escape Run crew kept until the result is saved",
-      "state": "The lesson voice rules are in the game. In rules batch 12, designed: after an Escape Run ends, the crew stays connected until the result is saved, as in the original.",
+      "title": "Deliver the Escape Run result before releasing the crew",
+      "state": "The host already waits up to ten seconds for a save after the banner. Three tests exposed a false reservation error or a connection left open at the end of a run.",
       "why": "A result should never be lost because players were dropped too early.",
-      "detail": "11-28 rules audit fix #19 (covers finding B49)."
+      "detail": "The proposed correction passed 45 tests and both type checks. A crew returning for jump six got one result even when the next checkpoint failed. These tests used a controlled backend. The change is queued for a later build."
     },
     {
       "id": "triage-h01",
@@ -1520,9 +1520,9 @@
       "area": "physics",
       "since": "2026-12-05",
       "title": "Verify small collision differences against recorded movement",
-      "state": "The scale and barrier corrections matched all 2,229,228 comparable collision values in 6,820 recorded scenes. The eleven previously accepted differences are gone.",
+      "state": "The solver matched 2,229,228 directly comparable values. Separate checks now account for the 33,476 original cache records that have no identical storage slot in the game.",
       "why": "A small difference should only become permanent when we know what it changes.",
-      "detail": "There are 33,476 entries present only in the original recording. Those remain distinct from the matched comparison. Older rulings and separate first-contact cases are being checked individually."
+      "detail": "The tests reconstructed timers for 31,205 sphere records from live geometry and movement. They matched 2,271 capsule records against 2,318 solver slots. A separate bot archive contributed 11,571 additional sphere records. The combined regression run is in progress."
     },
     {
       "id": "tools-test-machinery-fixes",
@@ -1576,14 +1576,14 @@
     },
     {
       "id": "rules-november-escape-timing-tbc",
-      "lane": "to-do",
+      "lane": "follow-up",
       "area": "rules",
       "since": "2026-12-05",
       "size": "small",
-      "title": "Two November Escape Run timing fixes: already covered?",
-      "state": "Not sure: nobody has checked whether the later Escape Run landings already include the 1/60 s countdown fix and the jump-record fix kept from November. Not in any batch.",
-      "why": "Makes sure nothing good from November was lost.",
-      "detail": ""
+      "title": "Confirm Escape Run countdown and saved upgrade behavior",
+      "state": "Waiting, countdown and match start occur on updates 62, 63 and 244. Returning pilots retained their purchased ranks after a jump and a reload. All 36 checks passed.",
+      "why": "Changing loadouts should not silently discard earlier purchases.",
+      "detail": "A November proposal would keep only the three selected hulls. The current game also remembers the others. That remains unchanged. A new pilot receives fresh ranks at the crew’s average level."
     },
     {
       "id": "decide-older-original-bugs-ob11-29",
@@ -1940,13 +1940,13 @@
     },
     {
       "id": "net-interest-entry-follower-leader",
-      "lane": "building",
+      "lane": "follow-up",
       "area": "netcode",
       "size": "small",
       "title": "Check escort prediction when a leader is outside the update area",
       "state": "Two followers entered without their AI leader in the 12-client flight. Their initial position differences were 0.30 and 0.48 units. Both ships were still off screen.",
       "why": "A small prediction difference matters when it changes what the pilot sees. Sending an unseen ship also costs bandwidth.",
-      "detail": "The larger error reached 1.53 units. Across 250 matched samples near entry, every nonzero error was off screen. A controlled turn at the camera edge is being checked before changing which ships are sent."
+      "detail": "The extended flight covered 1,510 samples through departure or the end of play. All nonzero position errors were off screen. A separate controlled turn inside the view differed by 0.21 pixels at the end of a 16-update lead. The network still sends the same set of ships."
     },
     {
       "id": "physics-asteroid-lever-and-vindicator-lanes",
@@ -6512,6 +6512,10 @@
     {
       "at": "2026-12-13T05:17:08Z",
       "what": "Now: Landing 47 is live. The Landing 48 tests are checking browser replays, simultaneous XP awards and how Escape Run releases a crew after saving its result."
+    },
+    {
+      "at": "2026-12-13T05:51:47Z",
+      "what": "Imported 7 items from tl-48-reference.json (2 updated, 5 moved): Four engines agreed on 14,660 updates. The Landing 48 package passed 86 local launch checks and 111 focused checks. New tests caught misplaced XP and stale effects after long connection stalls."
     }
   ],
   "playtest": {
