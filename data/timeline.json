@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T12:26:12Z",
+  "updated": "2026-12-13T12:26:13Z",
   "now": {
     "at": "2026-12-13T11:53:27Z",
     "text": "Landing 48 remains live. Astra is comparing Landing 49 across four engines and checking where the server spends time preparing updates for a full match."
@@ -1617,16 +1617,6 @@
       "why": "The results screens are seen after every match.",
       "detail": "",
       "size": "large"
-    },
-    {
-      "id": "net-splitscreen-radar-second-list",
-      "lane": "built",
-      "area": "netcode",
-      "size": "medium",
-      "title": "Give both split-screen teams their own distant radar contacts",
-      "state": "In 4v4 and 12v12 matches only the opposite-team pair received a second list. The extra data after packing was 57.0 and 64.7 kbit/s respectively. Every team designation and the independent byte totals matched.",
-      "why": "Without it the second couch player has a weaker radar than everyone else.",
-      "detail": "The 12v12 check used 24 piloted seats across 13 simulated connections. Over 720 updates, the second list added 97,093 bytes and 65 datagrams. The largest radar message was 289 bytes. All regular datagrams stayed within 1,100 bytes. The separate four-byte view check on a first snapshot part was counted only when present."
     },
     {
       "id": "net-hidden-page-last-gaps",
@@ -6538,6 +6528,10 @@
     {
       "at": "2026-12-13T12:26:12Z",
       "what": "Removed item triage-i09 (Keep a newly fired shot visible through a missing update [I09]): Landing 48 keeps a new shot visible through a missing update. All 24 contact and partial-update checks and both idle controls passed on the released commit."
+    },
+    {
+      "at": "2026-12-13T12:26:13Z",
+      "what": "Removed item net-splitscreen-radar-second-list (Give both split-screen teams their own distant radar contacts): Landing 48 sends the second list only to opposing split-screen partners. Two packed matches measured 57.0 and 64.7 kbit/s extra in 4v4 and 12v12. All ordinary packets fit within 1,100 bytes."
     }
   ],
   "playtest": {
