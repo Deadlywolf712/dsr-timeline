@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T07:14:06Z",
+  "updated": "2026-12-13T07:41:26Z",
   "now": {
     "at": "2026-12-13T07:14:06Z",
     "text": "Landing 47 is live. Astra is testing a texture decoder fix, checking the remaining Landing 48 results and replaying recorded collisions through network corrections."
@@ -627,7 +627,7 @@
       "title": "Reduce private GPU buffers for repeated draws",
       "state": "A full-quality browser match requested 2,830 individual draw buffers on the current path and zero with the shared-buffer option. Both used 6,075 shared slots and recorded no GPU errors.",
       "why": "Needs proof runs to verify correctness and speed before enabling by default.",
-      "detail": "At identical simulation ticks the pictures differed even between two runs with this option off. A separate test showed texture decoding depends on earlier work in the same worker. Keep the shared-buffer option off until exact image comparisons and performance checks pass."
+      "detail": "After isolating the texture decoders, the shared-buffer option matched every pixel at battle ticks 900, 2,100 and 3,600 and in split-screen. It remains off by default while packaged images, device recovery and speed are checked."
     },
     {
       "id": "tools-rules-replay",
@@ -1956,7 +1956,7 @@
       "title": "Correct off-center asteroid pushes and Vindicator rotation",
       "state": "Sixteen asteroid tests reproduced a spin error. The corrected motion passed all 69 targeted checks alongside the Vindicator fix. The first affected rock still in play changed at tick 1,035 in the recorded Conquest match.",
       "why": "A push through the center should not create spin. An off-center push should use the correct axes and distance.",
-      "detail": "Reinstating only the old calculation on the first affected tick restored all seven differing fields. Linear movement matched. The existing nine impulse recordings calibrated the calculation. A direct original-game recording after movement remains separate."
+      "detail": "At the first affected tick, restoring only the old calculation put all seven changed fields back. A separate test had kept the wrong rotation axes. Its replacement matched all 18 recorded spin values across three small rock impacts and checked a center hit adds no spin. All 30 related tests passed. An original game recording of the same case after movement would add evidence."
     },
     {
       "id": "hosting-gateway-smoke-match-row-repair",
@@ -2166,9 +2166,18 @@
       "lane": "building",
       "area": "graphics-and-speed",
       "title": "Decode every texture consistently across load orders",
-      "state": "The same moon texture produced different pixels in five mip levels. Switching between two formats in one worker overwrote part of the first decoder’s lookup table.",
+      "state": "A 4 by 4 test texture exposed damage in either load order. Four of 16 compressed bytes changed in one order and all 64 color bytes changed in the other. Separate decoder memory fixed both cases.",
       "why": "The order textures finish loading should never change the picture.",
-      "detail": "Separate WebAssembly memory for each decoder restored the expected output in both orders on the small test. Packaged solo and split-screen comparisons are next."
+      "detail": "The source fix passed 62 checks and both type checks. A browser trial of the fix matched every pixel in three battle views and one split-screen view. Repeat these comparisons with the packaged fix and check device recovery before release."
+    },
+    {
+      "id": "physics-sphere-restore",
+      "lane": "building",
+      "area": "physics",
+      "title": "Keep collision timing intact across a network correction",
+      "state": "Across 1,430 recorded scenes, 6,316,600 movement comparisons agreed during uninterrupted play, full snapshot recovery, delta recovery and replay after correcting a wrong prediction.",
+      "why": "A correction can restore a ship’s position yet leave it responding to the next collision one update early or late.",
+      "detail": "The 59,173 updates included 8,681 recovery points. Removing the previous position changed 3,664 timer decisions in a control. The recordings stay close to the flight plane and never reach the speed limit. Browser comparisons and additional height and speed cases are in progress."
     }
   ],
   "log": [
@@ -6563,6 +6572,10 @@
     {
       "at": "2026-12-13T07:14:06Z",
       "what": "Now: Landing 47 is live. Astra is testing a texture decoder fix, checking the remaining Landing 48 results and replaying recorded collisions through network corrections."
+    },
+    {
+      "at": "2026-12-13T07:41:26Z",
+      "what": "Imported 4 items from timeline-0741.json (1 added, 3 updated): Separate texture worker fixes from shared-buffer measurements and record the collision recovery checks."
     }
   ],
   "playtest": {
