@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T23:15:23Z",
+  "updated": "2026-12-13T23:38:56Z",
   "now": {
     "at": "2026-12-13T23:15:23Z",
     "text": "Build 49 is live. The full test run is checking the next package. A rewind memory sample and an off-center crate push are under review. The shared HUD change shortened two controlled Chrome loads by about four seconds."
@@ -1849,7 +1849,7 @@
       "title": "Reduce the longest pauses as a match appears and during play",
       "state": "The smaller loading screen copy uses 563 nodes instead of 2,828. Frozen one- and two-pilot comparisons match. Frame times still overlap. An independent follow-up checks when the game responds after the screen clears.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "A one-minute trial of the packaged candidate measured 430 ms from the first steering press to the predicted pilot update in Firefox, 184 ms in Chrome. The server’s copy appeared on the page in 620 and 249 ms. The first automation timer included tool overhead. These figures use browser key events and observations inside the page. They are not physical input-to-display latency."
+      "detail": "The original timer included automation and loading overhead. New tests use the time of the browser key event. On four controlled Chrome runs with earlier HUD preparation and two final scene draws, the first predicted movement took 25 to 78 ms. This measures a game state change. Physical display latency and longer combat stalls remain open."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2018,9 +2018,9 @@
       "since": "2026-12-13",
       "size": "medium",
       "title": "Match the change in velocity from a mass-scaled push",
-      "state": "The original produced a slightly different mass readout at three of the 13 masses in use. The difference was still measurable one update after a centered push.",
+      "state": "Verified all 13 dynamic mass values and four additional rounding cases. The original solver matched all 15 velocity components from five affected pushes replayed on isolated bodies. The former calculation differed on each push.",
       "why": "A rounded inverse mass is also read back when the game calculates a push. A one-step rounding difference can carry into the next physics update.",
-      "detail": "The test now checks all 82 dynamic body definitions. The first correction matched the original on all 13 mass values and four additional rounding cases. A separate check of how a tumbling crate spins after an off-center hit failed and is under investigation."
+      "detail": "Two test machines agreed on all five match recordings. Only 41 of 22,140 update fingerprints changed. All player input bytes were identical. Reverting just the mass readback restored every former result. Rechecking the two updated recordings and a separate four-match replay."
     },
     {
       "id": "net-rewind-memory-repeat",
@@ -2032,6 +2032,17 @@
       "state": "A full run reported an 8,224-byte sample. An isolated Xeon run and a more sensitive laptop check each found zero across 807 corrections.",
       "why": "Repeated allocations during prediction and rewind can cause stutter while playing online.",
       "detail": "The same test is queued alone on the original test host. The limit remains unchanged. The laptop also checked that the reusable buffer had room left throughout the run."
+    },
+    {
+      "id": "physics-crate-early-push",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-13",
+      "size": "small",
+      "title": "Apply a push before the first physics step in the correct rotation",
+      "state": "The crate and its physics motion start with slightly different rotations. The game and an old test both used the wrong rotation. The original solver confirmed the difference on four tilted crates.",
+      "why": "A newly spawned crate can receive several pushes before the solver publishes its first movement. Rotating the spin out and back loses precision.",
+      "detail": "All four tilted examples and all 32 rotating starts now match. Each rotating crate received two pushes before the first update and a third after it. Repeating the sequence across a network restore produced the same motion. The previous candidate stays out of the playtest."
     }
   ],
   "log": [
@@ -6702,6 +6713,10 @@
     {
       "at": "2026-12-13T23:15:23Z",
       "what": "Now: Build 49 is live. The full test run is checking the next package. A rewind memory sample and an off-center crate push are under review. The shared HUD change shortened two controlled Chrome loads by about four seconds."
+    },
+    {
+      "at": "2026-12-13T23:38:56Z",
+      "what": "Imported 3 items from tl2340.json (1 added, 2 updated): Traced both changed recordings and verified pushes across a network restore"
     }
   ],
   "playtest": {
