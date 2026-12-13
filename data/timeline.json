@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T17:30:52Z",
+  "updated": "2026-12-13T17:55:12Z",
   "now": {
     "at": "2026-12-13T17:30:52Z",
     "text": "Eleven of thirteen full-suite groups have finished. Two allocation failures passed in isolation on another machine. Checking browser memory and the next combined build."
@@ -438,6 +438,15 @@
       "title": "Landing 48 · Fix collision timing, ship effects and rewards",
       "detail": "Rocks spin from the point of impact. Blasts, sensors and pickups use their actual height. Separate assist awards appear at the correct ships. The launch camera moves immediately. Texture decoding, cached downloads and catch-up after a network correction are safer.",
       "proof": "All 13 test groups passed with 26,285 checks passed, 196 skipped and one marked TODO. All 46,410 simulation lines matched the reviewed changes. Four engines agreed on 14,660 network updates. The package passed 86 local checks and loaded all 4,296 paths across 24 scenes."
+    },
+    {
+      "at": "2026-12-13T17:54:45Z",
+      "from": "bfa52de21",
+      "to": "212381659",
+      "commits": 43,
+      "title": "Landing 49 · Restore controls after stalls and correct ship motion",
+      "detail": "Pilots can launch again after repeated stalls. Corrections show on the first picture. Stinger drones take their own turn, ships respond on all three axes to an off-center push, and escorts keep an off-screen order. The loading screen prepares the scanner and reuses space for pilot names. The next wall and capital ship changes are still in testing.",
+      "proof": "All 13 groups completed. Initially 26,371 passed, 196 skipped, one TODO and two allocation failures. Both affected files passed in isolation on the same machine with unchanged limits. All five replays matched twice. Four engines agreed on 14,660 updates. The package passed 86 checks and loaded 4,296 paths across 24 scenes."
     }
   ],
   "items": [
@@ -947,17 +956,6 @@
       "detail": "Planned to split into two small tests-first branches."
     },
     {
-      "id": "rules-seekers-mines-missiles",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-04",
-      "size": "medium",
-      "title": "Read each Stinger drone at the correct point in the update",
-      "state": "The existing update order covered playable ships but skipped Stinger service drones. Two crossing drones exposed a real target change. The old code chose the one that moved closer after the seeker’s turn.",
-      "why": "Where a mine steers decides whether it hits.",
-      "detail": "The seeker change alone accounted for all 4,190 changed lines in the 46,410-line simulation trace. The first changed reads occurred on updates 408, 432, 5,643 and 13,003. All five replay scenarios and all 97 menu checkpoints still matched. The timing of region AI is a separate question."
-    },
-    {
       "id": "rules-walls-orbit-angle",
       "lane": "built",
       "area": "rules",
@@ -1033,17 +1031,6 @@
       "state": "A single assist crossing two thresholds displayed both intermediate and final level notices. The candidate now shows the final level once. Two distinct awards on the same update still produce two notices.",
       "why": "Fair credit and the original's scoreboard order.",
       "detail": "The original failure appeared locally and on the wire. All 108 focused checks passed. The combined tests also covered scoreboard ties by player number and fresh ranks for a new Escape Run pilot. Two career counters have their own entry."
-    },
-    {
-      "id": "triage-f19",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-11-28",
-      "size": "medium",
-      "title": "Deliver the Escape Run result before releasing the crew",
-      "state": "The host already waits up to ten seconds for a save after the banner. Three tests exposed a false reservation error or a connection left open at the end of a run.",
-      "why": "A result should never be lost because players were dropped too early.",
-      "detail": "The proposed correction passed 45 tests and both type checks. A crew returning for jump six got one result even when the next checkpoint failed. These tests used a controlled backend. The change is queued for a later build."
     },
     {
       "id": "triage-h01",
@@ -1349,26 +1336,6 @@
       "detail": "The combined candidate matched every update of the isolated Escape Run replay. Detection first differed at update 1,702, bot movement at 1,703. Removing the activation check restored all 4,800 earlier updates. Both test machines produced the predicted 46,410-line simulation result."
     },
     {
-      "id": "bots-squad-alone-hidden-target",
-      "lane": "built",
-      "area": "bots",
-      "since": "2026-12-05",
-      "title": "Keep the first escort on the squad’s commanded target",
-      "state": "A new escort joined an empty squad during a chase. With the target outside the camera, the client chose Follow while the server chose Chase. The revised client agrees on the first update.",
-      "why": "The recruit should follow the same order in a cropped view and on the host.",
-      "detail": "All 52 checks across eight files passed. A cleared order and a replaced identity stayed invalid. This correction has joined the revised Landing 49 candidate."
-    },
-    {
-      "id": "bots-escort-spawn-active-check",
-      "lane": "built",
-      "area": "bots",
-      "since": "2026-12-05",
-      "title": "Check whether structure escort spawners ignore inactive spawn points [ED-08]",
-      "state": "Checked all 23 original structure, capital ship and lesson packages. The 119 spawners with exclusive points made 372 references to 236 distinct points. No point could start inactive independently of its spawner or receive an activation message of its own.",
-      "why": "Original spawn picker checks active flags; census confirms whether any shipped map is affected.",
-      "detail": "The new file check and 35 related tests passed. Live escorts still hold their points until they leave. No change to the stock placement rule was needed."
-    },
-    {
       "id": "bots-ai-registration-and-rejoin",
       "lane": "follow-up",
       "area": "bots",
@@ -1588,15 +1555,6 @@
       "why": "Every rules batch that moves a fight costs hours of sorting test failures that are not faults.",
       "detail": "",
       "size": "medium"
-    },
-    {
-      "id": "net-glide-first-picture",
-      "lane": "built",
-      "area": "netcode",
-      "title": "Show the first step of a network correction immediately",
-      "state": "At 60 Hz the page held one extra picture before showing a correction. Two different replay schedules also gave different results when corrections canceled before the next picture.",
-      "why": "When corrections cancel between pictures, the ship should stay on its course.",
-      "detail": "At 60 Hz a 12-unit correction now moves the first picture by 2 units. The integrated candidate passed 278 checks, including rotation, shots leaving a moving ship, both snap distances and replay timing. The change is being checked across browsers."
     },
     {
       "id": "sound-results-menu-other",
@@ -1983,60 +1941,6 @@
       "state": "All 96,636 comparisons matched across five matches and 124 tight-contact scenes. A separate test checked the older fixed-wall routine directly on both sides of a barrier.",
       "why": "Skipping work on distant or sleeping objects must preserve the outcome of the fight.",
       "detail": "When distant, the full routine records extra cache entries. Motion and contact counts match throughout. By half a unit before contact even the full hashes agree. Current comets use the main collector in ordinary play."
-    },
-    {
-      "id": "physics-sphere-restore",
-      "lane": "built",
-      "area": "physics",
-      "title": "Keep collision timing intact across a network correction",
-      "state": "Node, Chromium, Firefox and WebKit matched on 1,430 recorded scenes. Each run checked 6,316,600 movement values across uninterrupted play, full snapshots, delta snapshots and corrected prediction.",
-      "why": "A correction can restore a ship’s position yet leave it responding to the next collision one update early or late.",
-      "detail": "All 59,173 updates and 8,681 recovery points produced the same results. We also added 30 synthetic cases above, below and on the flight plane at ordinary and extreme speeds. They matched independent geometry checks through 3,600 updates and 780 corrections. These extra cases do not have original recordings."
-    },
-    {
-      "id": "net-fallback-control-return",
-      "lane": "building",
-      "area": "netcode",
-      "title": "Clear gamepad movement when the next input is neutral",
-      "state": "The fallback client kept the previous gamepad values when receiving a plain idle frame. The new case saw the old movement in the outgoing packet after tab return.",
-      "why": "A ship could keep moving after the player returned to a tab and released the stick.",
-      "detail": "The two input paths passed 45 checks. The integrated version passed 81 checks, including mixed inputs, hiding and resuming, and two seats on one clock. A packaged check is pending."
-    },
-    {
-      "id": "physics-ship-point-impulses",
-      "lane": "built",
-      "area": "physics",
-      "title": "Match the original spin from off-center pushes",
-      "state": "All 3,926 initial comparisons against the original and 2,918 constrained follow-up steps matched. Two older checks still assumed that a point push left the internal spin untouched or affected only yaw.",
-      "why": "If the engine removes rotation too early, the next collision can start from the wrong motion.",
-      "detail": "The revised cases check all three spin axes and separately keep the test for a world-space spin write. The earlier remake failed both new controls. All 108 targeted checks passed on the corrected build. No shipped effect was changed to act like the synthetic continuous case."
-    },
-    {
-      "id": "test-soak-physical-keys",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "title": "Check physics records correctly in full matches",
-      "state": "The long-match check incorrectly treated collision pairs and simulation grid cells as deleted objects. In one completed 12v12 match that produced over 1.4 million false reports.",
-      "why": "Real lifetime errors should be easy to find among routine physics updates.",
-      "detail": "The revised checker validates cell and pair identifiers and the objects behind each pair. Three full 12v12 bot matches passed, totaling 106,634 updates, 1,918 deaths and 30 captures. Returning to the first seed reproduced the original results exactly. Focused controls still catch deleted objects and invalid keys."
-    },
-    {
-      "id": "test-snapshot-options",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "title": "Keep all server options during snapshot measurement",
-      "state": "A recording and replay diverged on update 128. The recorder had dropped options used to split network updates. With the complete requests passed through, all 46,808 messages matched.",
-      "why": "A measurement that changes how an update is sent cannot be used to judge its speed.",
-      "detail": "Another counter reported zero clients while six were active. Direct and queued compression now both report six, with the same data for each recipient across 120 snapshots. The new guard also checks how many updates actually requested encoding in each mode."
-    },
-    {
-      "id": "net-launch-stall-recovery",
-      "lane": "building",
-      "area": "netcode",
-      "title": "Let pilots launch again after two network stalls",
-      "state": "A local launch timed out while the input clock ran ahead of the game. A controlled test reproduced a stuck countdown after a second stall. The server now keeps reporting timing while it waits for valid controls.",
-      "why": "Holding launch should work as soon as delayed inputs catch up. Commands outside the accepted window must stay out of the game.",
-      "detail": "All 12 pilots launched and steered within 33 updates in simulated two-stall tests and within 36 in a separate burst-loss test. The packaged browser passed the 86 local launch checks, including a launch after 276 ms holding F. The local host dropped time under load, so throughput is measured separately."
     },
     {
       "id": "rules-chain-reverse-relay",
@@ -6659,6 +6563,10 @@
     {
       "at": "2026-12-13T17:30:52Z",
       "what": "Now: Eleven of thirteen full-suite groups have finished. Two allocation failures passed in isolation on another machine. Checking browser memory and the next combined build."
+    },
+    {
+      "at": "2026-12-13T17:55:12Z",
+      "what": "Landed bfa52de21..212381659 (43 commits): Landing 49 · Restore controls after stalls and correct ship motion [removed rules-seekers-mines-missiles, triage-f19, bots-squad-alone-hidden-target, bots-escort-spawn-active-check, net-glide-first-picture, physics-sphere-restore, net-fallback-control-return, physics-ship-point-impulses, test-soak-physical-keys, test-snapshot-options, net-launch-stall-recovery]"
     }
   ],
   "playtest": {
