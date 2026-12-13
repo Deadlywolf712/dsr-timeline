@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T21:47:33Z",
+  "updated": "2026-12-13T22:29:11Z",
   "now": {
     "at": "2026-12-13T21:47:33Z",
     "text": "Build 49 is live. Build 50 recorded 26,403 passes and two failing files. Both corrected files passed on two machines. The combined package passed 86 launch checks. Its full suite and scene checks are running."
@@ -854,7 +854,7 @@
       "title": "Rehearse HUD during the loading wait",
       "state": "The prototype prepares HUD elements while other tasks load. The loading screen stays until required work and the final scene draws finish. The shader progress bar can advance during compilation.",
       "why": "Part of the Firefox/Chrome loading-time plan to overlap HUD setup with waiting and avoid first-frame hitches.",
-      "detail": "Older tests needed the current page elements and connection state to run. They then reproduced their original 20 failures and 14 passes. The revised version passed 335 checks, including delayed fonts, GPU recovery, a second match and a slow download. Compare total loading time and the longest visible frames before adopting it."
+      "detail": "The prototype passed 335 checks. In a first Chrome pair, moving all 27 HUD steps into the waiting time changed loading from 43.2 to 36.2 seconds. The longest game frame increased from 76 to 103 ms. Both flights reported zero new graphics pipelines. One system load record was incomplete. Additional comparisons are running before a decision."
     },
     {
       "id": "load-firefox-2x-chrome",
@@ -1899,7 +1899,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "Of the original 489 items, 319 had their planned work delivered by Landing 38, 80 were deliberate, 79 were disproved and 11 needed more work. New discoveries and narrower follow-ups are tracked separately.",
       "why": "The earlier estimate treated every planned item as finished, including work explicitly deferred during review.",
-      "detail": "The revised report counts 55,016 functions once each. The former generator double-counted 846 functions. Linking existing behavior tests for shot velocity, hazard regrowth, zero-damage hits and defense credit cleared 17 stale markers. Of the 146 remaining function markers, all five medium-impact entries concern contact memory. Several functions can represent one rule. The contact comparisons are under review."
+      "detail": "The updated report covers 55,016 functions. It removes 846 duplicate counts and resolves 23 stale flags against later fixes and named behavior tests. In the remaining 140 function entries, one is graded medium impact and 139 low. They can describe the same behavior. The latest review passed 237 checks with one original-only check pending on a machine with the game files."
     },
     {
       "id": "effects-finish-line",
@@ -1931,7 +1931,7 @@
       "title": "Sustain responsive 12v12 play with predicting clients",
       "state": "The next 12v12 candidate ran with eight predicting clients and 16 bots over 60 seconds. Every client received 60 updates per second. There were no mismatches or abrupt position resets.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The 99th percentile was 13.19 ms for the host and 13.52 ms for the slowest client. The group used 4.79 of six logical processors. Separate 24-predictor simulations matched 53,202 views on Cross. On Crown, all 7,930 views under delay and loss and 13,682 under bursts matched. Gaps reached 117 ms and 67 ms respectively. Sustained real-time testing with 24 predictors remains open."
+      "detail": "The host’s 99th percentile was 13.19 ms and the slowest client’s was 13.52 ms. The group used 4.79 of six logical processors. With 24 predictors in simulated time, all 53,202 views on Cross and 44,652 on Crown matched the server across clean, burst and high-jitter links. Crown gaps reached 117 ms under loss. Sustained real-time testing with 24 predictors remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -1958,7 +1958,7 @@
       "title": "Restore control when a pilot returns after dying under bot cover",
       "state": "The packaged test covered the difficult case. The ship died while the tab was hidden. The pilot regained the same ship, launched again and steered in two different directions. The server confirmed those inputs in 134 and 130 ms.",
       "why": "The returning player should have immediate control of the ship.",
-      "detail": "The same connection survived two games. A short switch returned in 191 ms. After 1,800 hidden updates the bot covered 124 updates. The first key reached the dead seat in 152 ms. Reloading and rejoining passed. A further split-screen test exposed a brief window where blurring again could send the other pilot’s last held input. Both seats now stay neutral until a fresh sample. The regression tests failed on the old code and passed with the fix."
+      "detail": "The combined build tested the surviving ship as well. The pilot regained control after 130 updates of bot cover. Two turns reached the server in 151 and 96 ms. In a separate split test a real tab switch followed by a simulated blur before the first poll sent no stale input. Both seats then steered independently. All nine HUD parts matched after a graphics device restart."
     },
     {
       "id": "physics-sector-wall-placement",
@@ -1998,7 +1998,18 @@
       "title": "Avoid temporary memory when sorting collision triangles",
       "state": "A test missed an array view that allocated about 104 bytes per multi-triangle query. Reusing the traversal buffer reduced the amount sampled on four meshes to zero.",
       "why": "Busy fights repeat the same collision work on the host and predicting clients.",
-      "detail": "The heap check failed on the old version. All 206,808 triangle keys and their cached bounds matched across 5,331 queries against 14 meshes. On the combined candidate with this change, 126 checks, 46,410 simulation lines and five recordings made twice passed. Whole-game frame times still need separate testing."
+      "detail": "Two machines agreed on all 28,442 keys from 2,400 placements of 15 player hulls across the largest meshes. The largest list had 158 keys. An original cache record accommodates 502. Oversized cases remain open. Across seven other scenarios only 2,857 of the 9,622 queries needed a sort in 54,600 updates. The measured benefit is local."
+    },
+    {
+      "id": "rules-broadcast-source",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-13",
+      "size": "small",
+      "title": "Check who sent a scripted event and whether that object still exists",
+      "state": "Two property IDs in the compiler differed from the original reader. The listener also lost the event originator by default. New tests exposed five failures involving forwarding, same-object filtering and delayed messages.",
+      "why": "A message can arrive after the object that sent it is gone. The listener settings decide whether to accept it.",
+      "detail": "Checking the corrected behavior against the compiled lesson graphs, saves and restores. A separate Conquest recording changed because seven crates started with corrected motion. Returning only the cargo code to its earlier version reproduced every state through update 1,200."
     }
   ],
   "log": [
@@ -6653,6 +6664,10 @@
     {
       "at": "2026-12-13T21:47:33Z",
       "what": "Now: Build 49 is live. Build 50 recorded 26,403 passes and two failing files. Both corrected files passed on two machines. The combined package passed 86 launch checks. Its full suite and scene checks are running."
+    },
+    {
+      "at": "2026-12-13T22:29:11Z",
+      "what": "Imported 6 items from tl2229.json (1 added, 5 updated): Record the full package, network comparisons and remaining physics checks"
     }
   ],
   "playtest": {
