@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T04:48:54Z",
+  "updated": "2026-12-13T05:17:07Z",
   "now": {
     "at": "2026-12-13T04:48:54Z",
     "text": "Landing 47 is live. The full test suite is running on the Landing 48 candidate. Astra is comparing replays across four engines and measuring how much time the server spends preparing updates."
@@ -623,11 +623,11 @@
       "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-11-24",
-      "title": "Prove and turn on the arena-keys graphics switch",
-      "state": "Written in main behind an off-by-default switch and never yet run.",
+      "size": "medium",
+      "title": "Reduce private GPU buffers for repeated draws",
+      "state": "The optional shared-buffer path allocated a new private buffer when an instanced draw returned. The revised code kept all 32 slots in a controlled reuse test without requesting the 32 private buffers.",
       "why": "Needs proof runs to verify correctness and speed before enabling by default.",
-      "detail": "",
-      "size": "medium"
+      "detail": "All 56 arena checks passed, including fallback after device loss. Actual memory use, image parity and frame times still need hardware comparisons. The option stays off by default."
     },
     {
       "id": "tools-rules-replay",
@@ -686,14 +686,14 @@
     },
     {
       "id": "net-join-seed7-tbc",
-      "lane": "to-do",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-03",
-      "title": "Confirm whether join seed 7 threshold (134 vs 136) is settled",
-      "state": "To be confirmed: an older ledger note said it still needed owner confirmation while a later log line locked 134.",
-      "why": "Closes out the remaining ambiguity on the join-prediction seed 7 test pin.",
-      "detail": "",
-      "size": "small"
+      "size": "small",
+      "title": "Count every scheduled picture during the first second of a join",
+      "state": "The earlier 134-picture allowance for seed 7 was superseded. The test now checks every scheduled picture before update 60 and at least 136 during the first full second with a seat.",
+      "why": "A pilot may be seated after the match clock starts. Measuring from both clocks avoids treating a late join as a lost picture.",
+      "detail": "In the earlier Landing 47 test build, seed 7 showed all 117 scheduled pictures before update 60 and 144 in its first full seated second. First response took zero extra updates on all five seeds. Landing 48 is being checked separately."
     },
     {
       "id": "net-november-keep-fixes",
@@ -1010,9 +1010,9 @@
       "since": "2026-12-04",
       "size": "large",
       "title": "Compare more original collision histories and check authored heights",
-      "state": "The 2,310 AI scenes now run alongside 6,820 ship scenes. The expanded solver checks matched 102,204 recorded values, including 30,148 from 1,616 previously skipped wall contacts.",
+      "state": "The five additional Juggernaut collisions matched 4,450 recorded motion values and 29 contacts when the ship was created first. Both creation orders now run through the normal game physics.",
       "why": "A comparison can look clean when part of the recording never reaches the test.",
-      "detail": "The solver count includes repeated encounters from different recordings. The additional checks also cover the order of both bodies. Unrecorded collision histories and exact heights for interaction boxes remain open."
+      "detail": "The earlier solver comparison matched 102,204 recorded values. Separate height tests covered 24 combinations of shape, height and order. An independent calculation matched how the Juggernaut’s off-center hull settles. Its handling stays unchanged. Sphere and capsule timers remain under review."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1174,9 +1174,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Check capture progress when a scout and two probes arrive together [I07]",
-      "state": "Two possible addition orders both captured from empty on update 896. When clearing the previous holder’s progress, rounding can change ownership by one update.",
+      "state": "Three Razors using ordinary flight and rank-I Spy Probes reached the rounding boundary in a prepared arena. The outpost changed hands on uncontested update 897.",
       "why": "A point can spend another tick under enemy control. Team tickets drain separately.",
-      "detail": "Three checks passed on two builds. The capture threshold and rate limit agree across 23 original records. We still need an observation of the order the original game used. The rule is unchanged."
+      "detail": "The test controls the starting positions and destroys the outpost core. No one sets the capture progress. Counting both probes first on the initial drain would delay capture to update 898. The original visit order remains unrecorded, so the rule stays as it is."
     },
     {
       "id": "triage-i08",
@@ -1380,9 +1380,9 @@
       "area": "netcode",
       "since": "2026-12-05",
       "title": "Minor prediction differences when an escort's leader or target is off screen [NET-05, NET-21 to NET-25]",
-      "state": "Traced and partly covered by Rules Batch 1's replicated squad state.",
+      "state": "In a fixed 720p view, an escort briefly missed its course by up to 0.61 pixels on the steady link and 2.15 pixels with jitter and a 96 ms outage. Both corrected on the first fresh state.",
       "why": "Documents and tracks small single-window course, strafing, and healer-target differences when a squad's leader or target sits just outside your view.",
-      "detail": ""
+      "detail": "A separate target change under the same outage produced a 13.17° hull turn difference and a 0.13-pixel position difference. The target caught up after 11 pictures. These are projected positions from the model, with entry into view checked separately."
     },
     {
       "id": "net-final-blow-keyframe-gaps",
@@ -1940,13 +1940,13 @@
     },
     {
       "id": "net-interest-entry-follower-leader",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "size": "small",
-      "title": "An AI escort entering your view should know the leader it follows",
-      "state": "To do (found by batch 7's whole test run, 7 December): when an AI ship that follows a squad leader enters your view, your page is sent its attack target and its squad pick but not the leader, so for a quarter of a second it flies straight on where the server's ship turns with its leader: about one unit off, at the edge of the screen, then exact. Already so before batch 7. The fix sends the leader along; it needs its own test and a measure of the few extra bytes.",
-      "why": "A small prediction error of the kind your hit-rate question is about; cheap to remove.",
-      "detail": ""
+      "title": "Check escort prediction when a leader is outside the update area",
+      "state": "Two followers entered without their AI leader in the 12-client flight. Their initial position differences were 0.30 and 0.48 units. Both ships were still off screen.",
+      "why": "A small prediction difference matters when it changes what the pilot sees. Sending an unseen ship also costs bandwidth.",
+      "detail": "The larger error reached 1.53 units. Across 250 matched samples near entry, every nonzero error was off screen. A controlled turn at the camera edge is being checked before changing which ships are sent."
     },
     {
       "id": "physics-asteroid-lever-and-vindicator-lanes",
@@ -2133,6 +2133,15 @@
       "state": "All 96,636 comparisons matched across five matches and 124 tight-contact scenes. A separate test checked the older fixed-wall routine directly on both sides of a barrier.",
       "why": "Skipping work on distant or sleeping objects must preserve the outcome of the fight.",
       "detail": "When distant, the full routine records extra cache entries. Motion and contact counts match throughout. By half a unit before contact even the full hashes agree. Current comets use the main collector in ordinary play."
+    },
+    {
+      "id": "preload-release-coherence",
+      "lane": "built",
+      "area": "hosting",
+      "title": "Keep a new build from loading old cached files",
+      "state": "Parallel requests from one new tab could read two different releases. Five other cases returned stale files, ranges or batches if the saved game files changed while a read was pending.",
+      "why": "A stale menu recording may be incompatible with the current game. A new tab should use one release consistently.",
+      "detail": "All seven failures reproduced. The revised worker shares the first version check and checks again after pending reads. All 67 loading and cache tests in the combined run passed. This is awaiting integration."
     }
   ],
   "log": [
@@ -6495,6 +6504,10 @@
     {
       "at": "2026-12-13T04:48:54Z",
       "what": "Now: Landing 47 is live. The full test suite is running on the Landing 48 candidate. Astra is comparing replays across four engines and measuring how much time the server spends preparing updates."
+    },
+    {
+      "at": "2026-12-13T05:17:07Z",
+      "what": "Imported 7 items from tl-48-edge-controls.json (1 added, 4 updated, 2 moved): Reproduced seven cache failures and checked the fixes. Compared both collision orders and measured escort motion across a missed update."
     }
   ],
   "playtest": {
