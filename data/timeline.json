@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T08:47:23Z",
+  "updated": "2026-12-13T09:17:47Z",
   "now": {
     "at": "2026-12-13T08:47:23Z",
     "text": "Landing 47 is live. Astra is checking Landing 48 across all test groups and browser scenes, and testing Escape Run launch choices after an update goes missing."
@@ -455,14 +455,14 @@
     },
     {
       "id": "solver-cost-follow-up",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "physics",
       "since": "2026-12-06",
       "size": "large",
-      "title": "Win back the exact physics' 5 to 7 % extra simulation time",
-      "state": "Not a difference from the original: a speed job (the exact physics costs 5 to 7 % more simulation time). It does not count toward the rules finish line.",
+      "title": "Reduce collision cost without changing motion",
+      "state": "In a 12v12 Conquest sample, the hull bounds calculation accounted for 7.9% of simulation samples. In a separate run, 221,931 of 255,026 asteroid queries repeated a rotation or pose.",
       "why": "Smooth play on modest computers.",
-      "detail": "Weak-CPU benchmark went from 1.455 to 1.535 ms and Conquest from 3.655 to 3.920 ms per update while holding 60 fps."
+      "detail": "An experimental cache cut median Conquest update time by about 2% on two machines but slowed one smaller fight. A new test also found stale results if vertices changed in place. Revised designs must preserve the exact box and improve performance before adoption."
     },
     {
       "id": "loading-speedup",
@@ -873,14 +873,14 @@
     },
     {
       "id": "net-relay-age-and-unit-deaths",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-04",
       "size": "medium",
       "title": "Expire old effects after a connection stall and confirm unit deaths [NET-26, NET-27]",
       "state": "All 76 existing tests passed. A new outage test exposed expired asteroid breakups playing on both connection types because their true destruction time was lost.",
       "why": "In the original, structures, probes, and asteroids have relay-age limits and mines, probes, or drones do not vanish on prediction before the server confirms their death.",
-      "detail": "Sending the destruction tick through the existing event path fixed both measured failures. Tests rejected older events on join and return. In one 12-second, 24-seat simulated match the change added 992 bytes across all seats. Expiry uses the latest state the client has received."
+      "detail": "The candidate carries the original destruction tick, omits events from before the viewer joined and expires the effect against the latest received state. The combined check passed all 187 tests across 17 files. The observed extra cost was 992 bytes across 24 simulated seats over 12 seconds."
     },
     {
       "id": "code-split-main-renderer",
@@ -957,7 +957,7 @@
       "title": "A chasing mine's view of its target",
       "state": "The existing update order covered playable ships but skipped Stinger service drones. Two crossing drones exposed a real target change. The old code chose the one that moved closer after the seeker’s turn.",
       "why": "Where a mine steers decides whether it hits.",
-      "detail": "The fix uses each drone’s own position in the update order. Three earlier and two later cases, the crossing case and 187 combined rule checks passed. This encounter uses the documented order in a constructed scene. The relative order of a region mine and a region AI target is still open."
+      "detail": "This timing change by itself explains every changed line in the simulation comparison. In two smaller matches the first differences were at updates 408 and 432. In Conquest they were at 5,643 and 13,003. The constructed crossing test uses the original actor order. A separate ordering question for region AI stays open."
     },
     {
       "id": "rules-walls-orbit-angle",
@@ -1452,7 +1452,7 @@
       "title": "Escape Run: capital battery level timing and crew launch points",
       "state": "Tests at 200, 400, 800 and 1,400 ore show the level and event changing on payment. The defenders use the new tier on the following update, including after a network restore.",
       "why": "A guess should be confirmed by a reading of the original.",
-      "detail": "The order comes from the documented game logic and a test of the current simulation. A new remote launch test also found a stale selection starting a wait after a probe went offline. It failed on both tested transports. A fix is in testing."
+      "detail": "The battery order follows the documented call sequence. A new crew test exposed stale launch choices on both transports. The fix passed both cases. The client also recovered after a dropped removal notice and launched 40 units from the restored remote probe. There is no original recording for the exact network outage."
     },
     {
       "id": "rules-gate-followups-cleanup",
@@ -6623,6 +6623,10 @@
     {
       "at": "2026-12-13T08:47:23Z",
       "what": "Now: Landing 47 is live. Astra is checking Landing 48 across all test groups and browser scenes, and testing Escape Run launch choices after an update goes missing."
+    },
+    {
+      "at": "2026-12-13T09:17:47Z",
+      "what": "Imported 4 items from timeline-0917.json (2 updated, 2 moved): Record the delayed launch repair, isolated simulation changes and the cost of repeated hull checks."
     }
   ],
   "playtest": {
