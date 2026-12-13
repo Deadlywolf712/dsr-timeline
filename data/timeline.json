@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T12:26:13Z",
+  "updated": "2026-12-13T12:26:15Z",
   "now": {
     "at": "2026-12-13T11:53:27Z",
     "text": "Landing 48 remains live. Astra is comparing Landing 49 across four engines and checking where the server spends time preparing updates for a full match."
@@ -1337,16 +1337,6 @@
       "state": "In a fixed 720p view, an escort briefly missed its course by up to 0.61 pixels on the steady link and 2.15 pixels with jitter and a 96 ms outage. Both corrected on the first fresh state.",
       "why": "Documents and tracks small single-window course, strafing, and healer-target differences when a squad's leader or target sits just outside your view.",
       "detail": "A separate target change under the same outage produced a 13.17° hull turn difference and a 0.13-pixel position difference. The target caught up after 11 pictures. These are projected positions from the model, with entry into view checked separately."
-    },
-    {
-      "id": "net-final-blow-keyframe-gaps",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-05",
-      "title": "Keep final-hit feedback correct after missing updates",
-      "state": "The integrated test delivered the correct final hit and impact after a missing update on both recovery paths. All 98 checks passed across nine files, including 63-, 64- and 65-update boundaries, keyframes and asteroid breakups.",
-      "why": "After an interruption, the correct result should be clear without replaying obsolete effects in a burst.",
-      "detail": "An additional check now counts the hits in the measurement loop. This exposed a separate memory cost shared by both paths."
     },
     {
       "id": "bots-capital-battery-guardpoint",
@@ -6532,6 +6522,10 @@
     {
       "at": "2026-12-13T12:26:13Z",
       "what": "Removed item net-splitscreen-radar-second-list (Give both split-screen teams their own distant radar contacts): Landing 48 sends the second list only to opposing split-screen partners. Two packed matches measured 57.0 and 64.7 kbit/s extra in 4v4 and 12v12. All ordinary packets fit within 1,100 bytes."
+    },
+    {
+      "at": "2026-12-13T12:26:15Z",
+      "what": "Removed item net-final-blow-keyframe-gaps (Keep final-hit feedback correct after missing updates): The live build passed all 26 final-hit checks. The next integrated run also checked hit recovery after keyframes, delta updates and outages. The separate allocation improvement is still being verified."
     }
   ],
   "playtest": {
