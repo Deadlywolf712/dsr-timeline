@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T12:26:11Z",
+  "updated": "2026-12-13T12:26:12Z",
   "now": {
     "at": "2026-12-13T11:53:27Z",
     "text": "Landing 48 remains live. Astra is comparing Landing 49 across four engines and checking where the server spends time preparing updates for a full match."
@@ -1153,17 +1153,6 @@
       "state": "The test now forces a replacement in the same update. A turret selects the fresh rival and acts on the next AI visit only after detecting it again.",
       "why": "A replacement should not inherit a target lock by taking the same slot.",
       "detail": "Both replacement cases passed. Checking the first actual shot against original timing remains separate."
-    },
-    {
-      "id": "triage-i09",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-11-28",
-      "size": "medium",
-      "title": "Keep a newly fired shot visible through a missing update [I09]",
-      "state": "The shot stayed visible through 12 updates while one real packet was missing. Four additional tests exposed a delay when a correction changed height, vertical speed, roll or the second player’s ship.",
-      "why": "The fix needs to preserve the shot without delaying a correction to the pilot or a nearby ship.",
-      "detail": "The revised build passed 67 checks and both type checks. It applies those corrections after the normal two updates, including in split screen. The motion check compares the same simulation tick on both sides."
     },
     {
       "id": "triage-i10",
@@ -6545,6 +6534,10 @@
     {
       "at": "2026-12-13T12:26:11Z",
       "what": "Removed item triage-f16 (Authoritative radar contact caps (32 cargo, 64 damage marks) without merging rebuilt lives [F16, HUD-32]): The live game applies the 32 cargo and 64 damage mark limits. Two hits on different lives of a rebuilt ship remain distinct. All ten related wire checks and the two-team scanner tests passed on Landing 48."
+    },
+    {
+      "at": "2026-12-13T12:26:12Z",
+      "what": "Removed item triage-i09 (Keep a newly fired shot visible through a missing update [I09]): Landing 48 keeps a new shot visible through a missing update. All 24 contact and partial-update checks and both idle controls passed on the released commit."
     }
   ],
   "playtest": {
