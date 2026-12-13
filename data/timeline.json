@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T07:41:27Z",
+  "updated": "2026-12-13T08:13:47Z",
   "now": {
     "at": "2026-12-13T07:41:27Z",
     "text": "Landing 47 is live. Astra is checking the packaged texture fix, replaying 1,430 collision scenes across four runtimes and working through the remaining Landing 48 network tests."
@@ -1012,7 +1012,7 @@
       "title": "Compare more original collision histories and check authored heights",
       "state": "The five additional Juggernaut collisions matched 4,450 recorded motion values and 29 contacts when the ship was created first. Both creation orders now run through the normal game physics.",
       "why": "A comparison can look clean when part of the recording never reaches the test.",
-      "detail": "The earlier solver comparison matched 102,204 recorded values. Separate height tests covered 24 combinations of shape, height and order. An independent calculation matched how the Juggernaut’s off-center hull settles. Its handling stays unchanged. Sphere and capsule timers remain under review."
+      "detail": "The earlier solver check matched 102,204 recorded values. The independent height check covers 24 combinations of shape, height and order. The new recovery check covers sustained contact, separation and reentry. More evidence is needed for moving rocks and the handling of heavy hulls."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1666,13 +1666,13 @@
     },
     {
       "id": "net-splitscreen-radar-second-list",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "netcode",
+      "size": "medium",
       "title": "Split-screen on opposite teams: the second player sees his own team far radar contacts",
-      "state": "Found 2026-12-06: the server sends one far-contact list per connection, for the first player team. After the privacy fix the second player on the other team sees no far contacts. Sending him his own team list costs an estimated 4 to 11 kB a second, only for couch players on opposite teams; it comes with the next network release, measured first.",
+      "state": "The combined build now gives the second pilot the far radar contacts and damage marks for their own team. Single pilots and partners on the same team receive no second list.",
       "why": "Without it the second couch player has a weaker radar than everyone else.",
-      "detail": "",
-      "size": "medium"
+      "detail": "The integrated tests check that each team sees only its own entries, including when an update spans several packets. The 140-contact test with 64 damage marks stays within 1,100 bytes per packet. Measuring the extra traffic in a running match remains open."
     },
     {
       "id": "net-hidden-page-last-gaps",
@@ -2046,7 +2046,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "Of the original 489 items, 319 had their planned work delivered by Landing 38, 80 were deliberate, 79 were disproved and 11 needed more work. New discoveries and narrower follow-ups are tracked separately.",
       "why": "The earlier estimate treated every planned item as finished, including work explicitly deferred during review.",
-      "detail": "The 11 included nine engineering or measurement items and two deferred career counters. This is a reconstruction of the old list at Landing 38. It does not count new work or promise that eleven changes finish the game."
+      "detail": "The original 11 included nine engineering or measurement items and two deferred career counters. Each current case needs a decision about observable behavior, a comparison against available original evidence and a regression test. Track custom behavior and missing recordings separately. Before moving the simulation to Rust, check the same inputs through replay and network recovery."
     },
     {
       "id": "effects-finish-line",
@@ -2172,12 +2172,30 @@
     },
     {
       "id": "physics-sphere-restore",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "title": "Keep collision timing intact across a network correction",
-      "state": "Across 1,430 recorded scenes, 6,316,600 movement comparisons agreed during uninterrupted play, full snapshot recovery, delta recovery and replay after correcting a wrong prediction.",
+      "state": "Node, Chromium, Firefox and WebKit matched on 1,430 recorded scenes. Each run checked 6,316,600 movement values across uninterrupted play, full snapshots, delta snapshots and corrected prediction.",
       "why": "A correction can restore a ship’s position yet leave it responding to the next collision one update early or late.",
-      "detail": "The 59,173 updates included 8,681 recovery points. Removing the previous position changed 3,664 timer decisions in a control. The recordings stay close to the flight plane and never reach the speed limit. Browser comparisons and additional height and speed cases are in progress."
+      "detail": "All 59,173 updates and 8,681 recovery points produced the same results. We also added 30 synthetic cases above, below and on the flight plane at ordinary and extreme speeds. They matched independent geometry checks through 3,600 updates and 780 corrections. These extra cases do not have original recordings."
+    },
+    {
+      "id": "fx-launch-slide",
+      "lane": "built",
+      "area": "effects",
+      "title": "Move the launch camera on the first frame",
+      "state": "The movement now starts on the launch frame. The zoom keeps its own timing. The pending build matched the archived view checks at the existing precision.",
+      "why": "Waiting an extra picture made the handoff from the launch point to the ship lag behind the original.",
+      "detail": "The focused test caught the delay halfway through the zoom. Both camera archives passed, covering 171,705 comparisons including 45,360 at 144 Hz. All 87 related checks passed."
+    },
+    {
+      "id": "net-fallback-control-return",
+      "lane": "building",
+      "area": "netcode",
+      "title": "Clear gamepad movement when the next input is neutral",
+      "state": "The fallback client kept the previous gamepad values when receiving a plain idle frame. The new case saw the old movement in the outgoing packet after tab return.",
+      "why": "A ship could keep moving after the player returned to a tab and released the stick.",
+      "detail": "The correction clears missing device fields while preserving both seats and reusing each input buffer. The focused run passed 45 tests and both type checks. Integration and packaged checks are pending."
     }
   ],
   "log": [
@@ -6580,6 +6598,10 @@
     {
       "at": "2026-12-13T07:41:27Z",
       "what": "Now: Landing 47 is live. Astra is checking the packaged texture fix, replaying 1,430 collision scenes across four runtimes and working through the remaining Landing 48 network tests."
+    },
+    {
+      "at": "2026-12-13T08:13:47Z",
+      "what": "Imported 6 items from timeline-0813.json (2 added, 2 updated, 2 moved): Record cross-runtime collision recovery and follow the remaining rules, input and camera work."
     }
   ],
   "playtest": {
