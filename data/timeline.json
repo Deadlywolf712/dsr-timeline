@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T19:02:27Z",
+  "updated": "2026-12-13T19:39:11Z",
   "now": {
     "at": "2026-12-13T19:02:27Z",
     "text": "Build 49 is live. Build 50 is replaying across four engines. The next candidate uses 39 MiB less memory in the effects test. Browser hitch measurements are still pending."
@@ -858,14 +858,14 @@
     },
     {
       "id": "load-firefox-2x-chrome",
-      "lane": "to-do",
+      "lane": "building",
       "area": "graphics-and-speed",
       "since": "2026-12-02",
-      "title": "Bring Firefox first load within 2x Chrome (45 to 60 s instead of ~140 s)",
-      "state": "To be confirmed whether the extra loading sitting ran; remaining steps (sound-pipe, music loading, fewer shader programs, shaders progress bar, pipeline manifest) are not started.",
+      "size": "large",
+      "title": "Bring Firefox load time within twice Chrome’s and reduce held frames",
+      "state": "Build 50 entered a local 2v2 in 74.0 s in Firefox 155 and 32.4 s in Chrome 158. The graphics manifest took 35.8 s in Firefox and 4.0 s in Chrome. It accounted for most of the extra wait.",
       "why": "Meets the owner's launch goal for Firefox load speed and also trims Chrome's first load.",
-      "detail": "Needs a timed comparison of both browsers on the owner's PC to establish the root cause of Firefox's slower load.",
-      "size": "large"
+      "detail": "In a one-minute flight the game held the picture for 524 frames in Firefox and 27 in Chrome. The longest game frame was 123 ms vs 78 ms. No new graphics pipelines were reported during play. These were single local WebSocket runs with a normal Firefox window and headless Chrome, with seven logical processors available. Chrome’s external load counters were incomplete."
     },
     {
       "id": "net-contact-packing-b1-b5",
@@ -994,10 +994,10 @@
       "area": "physics",
       "since": "2026-12-04",
       "size": "large",
-      "title": "Compare more original collision histories and check authored heights",
-      "state": "Eight drone flight paths now match the original solver across two sets of controller inputs, 2,432 updates in total. Both Stinger and Juggernaut tiers 1 and 4 are covered. The old code failed all eight paths.",
+      "title": "Verify the launch and turning of Service Drones against the original solver",
+      "state": "The revised simulation matched all 113,150 motion values across 4,526 updates. The starting orientation and a small height left after lateral movement both affected the turn. A wider test also caught the sign of zero at two of 32 headings.",
       "why": "A comparison can look clean when part of the recording never reaches the test.",
-      "detail": "A tiny height offset had caused a freely turning drone to lose its stored turn rate. The follow-up checks cover normal launch, contact and return to flight, plus a full network state and a later update. All 68 passed, along with both type checks. The first difference in 12v12 is being checked separately. The asteroid tests matched all 22,050 motion values after 378 pushes."
+      "detail": "The recordings include two carriers, levels 1 and 4, 32 launch angles, seven displaced heights, and the six updates before a Juggernaut drone hit something in a 12v12 match. The controller and restore checks are separate. Both type checks and 146 tests passed. The match replays are still under review."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1847,9 +1847,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Reduce the longest pauses as a match appears and during play",
-      "state": "The smaller loading-screen copy used 563 nodes instead of 2,828. Frozen comparisons for one and two pilots matched pixel for pixel across the lobby, menu, header and in-game displays. Both versions passed steering and graphics recovery.",
+      "state": "The smaller loading screen copy uses 563 nodes instead of 2,828. Frozen one- and two-pilot comparisons match. Frame times still overlap. An independent follow-up checks when the game responds after the screen clears.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "In eight 24-second startup runs neither version exceeded 100 ms. The worst frames ranged from 62 to 85 ms on the earlier version and 54 to 92 ms on the smaller copy. The ranges overlap. Load readings were incomplete on two runs. This saves temporary UI objects, with no proven frame-time gain."
+      "detail": "A one-minute trial of the packaged candidate measured 430 ms from the first steering press to the predicted pilot update in Firefox, 184 ms in Chrome. The server’s copy appeared on the page in 620 and 249 ms. The first automation timer included tool overhead. These figures use browser key events and observations inside the page. They are not physical input-to-display latency."
     },
     {
       "id": "sound-page-juggernaut",
@@ -1953,12 +1953,12 @@
     },
     {
       "id": "net-post-cover-controls",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
-      "title": "Check the first steering input after bot cover",
-      "state": "A returning pilot’s key reached the server in 183 ms in the run that appeared to fail. The ship had died during the absence. A repeat with live ships reached the server in 204 ms after a brief switch and 197 ms after bot cover.",
+      "title": "Restore control when a pilot returns after dying under bot cover",
+      "state": "The packaged test covered the difficult case. The ship died while the tab was hidden. The pilot regained the same ship, launched again and steered in two different directions. The server confirmed those inputs in 134 and 130 ms.",
       "why": "The returning player should have immediate control of the ship.",
-      "detail": "A separate test held both local seats for all 1,800 updates and handed both back as soon as the tab became visible. The browser ran two matches, covered 130 updates and passed steering and reload on the same seat. A return with a dead ship now requires re-launch and steering in flight as well."
+      "detail": "Two matches ran on the same connection. The brief return took 191 ms. In the long absence, cover started 1,800 updates after the first hidden observation and lasted 124 updates. There was no overlapping control. The first key arrived in 152 ms while dead. The test requires separate confirmation in flight. Reloading and rejoining also passed."
     },
     {
       "id": "physics-sector-wall-placement",
@@ -6591,6 +6591,10 @@
     {
       "at": "2026-12-13T19:02:27Z",
       "what": "Now: Build 49 is live. Build 50 is replaying across four engines. The next candidate uses 39 MiB less memory in the effects test. Browser hitch measurements are still pending."
+    },
+    {
+      "at": "2026-12-13T19:39:11Z",
+      "what": "Imported 4 items from tl1939.json (2 updated, 2 moved): Matched all four simulation engines. Verified return after a death and measured the Firefox load and initial control delay."
     }
   ],
   "playtest": {
