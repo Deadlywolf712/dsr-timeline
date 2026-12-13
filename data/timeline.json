@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T12:26:18Z",
+  "updated": "2026-12-13T13:04:21Z",
   "now": {
     "at": "2026-12-13T12:26:18Z",
     "text": "Landing 48 is live. The four-engine replay matched. Astra is running the full Landing 49 suite and packaging the candidate while investigating when capital defenses should activate."
@@ -1340,13 +1340,13 @@
     },
     {
       "id": "bots-capital-battery-guardpoint",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "bots",
       "since": "2026-12-05",
-      "title": "Capital battery guard timer ticks while the capital ship is not in play",
-      "state": "Logged follow-up from Rules Batch 1.",
-      "why": "Can delay a visiting capital battery's first reaction by up to 0.25 s.",
-      "detail": ""
+      "title": "Keep capital defenses inactive until the ship arrives",
+      "state": "In an Escape Run, the guard and scanner timers advanced for all 243 updates before warp-in. In isolated tests the absent battery also detected an enemy, blocked placement and accepted ore.",
+      "why": "A ship that has not arrived or has already left should not affect nearby pilots.",
+      "detail": "With the change, the first scan ran at the next opportunity after arrival. The active control still took five ore. The absent and departed controls accepted none and all four placement sites stayed clear. Cross-checking both departure delays and the first update after a restore."
     },
     {
       "id": "bots-squad-alone-hidden-target",
@@ -1356,7 +1356,7 @@
       "title": "Keep the first escort on the squad’s commanded target",
       "state": "A new escort joined an empty squad during a chase. With the target outside the camera, the client chose Follow while the server chose Chase. The revised client agrees on the first update.",
       "why": "The recruit should follow the same order in a cropped view and on the host.",
-      "detail": "All 52 checks across eight files passed. A cleared order and a ship with a replaced target identity both remained invalid. This change is queued after Landing 49."
+      "detail": "All 52 checks across eight files passed. A cleared order and a replaced identity stayed invalid. This correction has joined the revised Landing 49 candidate."
     },
     {
       "id": "bots-escort-spawn-active-check",
@@ -1889,9 +1889,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Reduce the longest pauses as a match appears and during play",
-      "state": "On a full-quality 2v2 late join, the median browser frame was 6.94 ms. Two frames exceeded 50 ms in the first 15 seconds. The biggest pause was 83.4 ms at the transition into play. Another was 62.5 ms about six seconds later.",
+      "state": "The packaged candidate repeated the hidden roster improvement at 105 ms, down from 418 ms. The visible transition took about 59 ms. A separate frame 12.7 seconds later took 116 ms, including 113 ms of browser garbage collection.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "The next candidate prepared two wreck meshes earlier, saving a first-view scan of 115,383 positions. A later 77 ms gap still included 75.5 ms of browser garbage collection. A separate profile found roughly 46 MiB allocated on the page in 18.5 seconds. We are checking which startup work survives into play."
+      "detail": "The full-quality 2v2 test measured 2,482 frames over 20 seconds, with a median of 7.65 ms. Three exceeded 50 ms and one exceeded 100 ms. These pauses remain open. The revised candidate needs its own timing runs."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2004,12 +2004,12 @@
     },
     {
       "id": "physics-ship-point-impulses",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "title": "Match the original spin from off-center pushes",
-      "state": "The direct push calculation lost spin on two axes. The fix matched 3,926 calls recorded from the original engine and all 2,918 follow-up updates recorded with the game’s normal constraints.",
+      "state": "All 3,926 initial comparisons against the original and 2,918 constrained follow-up steps matched. Two older checks still assumed that a point push left the internal spin untouched or affected only yaw.",
       "why": "If the engine removes rotation too early, the next collision can start from the wrong motion.",
-      "detail": "All 82,022 compared values matched. The local engine backup matches the fingerprint in the recordings. All 143 push definitions found in the original content use radial effects, which already matched. This does not establish a visible error in ordinary play."
+      "detail": "The revised cases check all three spin axes and separately keep the test for a world-space spin write. The earlier remake failed both new controls. All 108 targeted checks passed on the corrected build. No shipped effect was changed to act like the synthetic continuous case."
     },
     {
       "id": "test-soak-physical-keys",
@@ -2027,7 +2027,7 @@
       "title": "Keep all server options during snapshot measurement",
       "state": "A recording and replay diverged on update 128. The recorder had dropped options used to split network updates. With the complete requests passed through, all 46,808 messages matched.",
       "why": "A measurement that changes how an update is sent cannot be used to judge its speed.",
-      "detail": "A performance counter also reported zero clients while six were active. After correcting the counter, both direct and queued compression counted six inputs per snapshot and the same rows across 120 snapshots. The complete per-player data matched."
+      "detail": "Another counter reported zero clients while six were active. Direct and queued compression now both report six, with the same data for each recipient across 120 snapshots. The new guard also checks how many updates actually requested encoding in each mode."
     }
   ],
   "log": [
@@ -6534,6 +6534,10 @@
     {
       "at": "2026-12-13T12:26:18Z",
       "what": "Now: Landing 48 is live. The four-engine replay matched. Astra is running the full Landing 49 suite and packaging the candidate while investigating when capital defenses should activate."
+    },
+    {
+      "at": "2026-12-13T13:04:21Z",
+      "what": "Imported 5 items from timeline-1304.json (3 updated, 2 moved): The integrated suite caught prohibited arithmetic syntax and two old spin expectations. The correction passed 137 checks and retained the full simulation trace. A later build will address inactive capital defenses."
     }
   ],
   "playtest": {
