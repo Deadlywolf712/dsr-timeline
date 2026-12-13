@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T00:53:20Z",
+  "updated": "2026-12-13T00:53:21Z",
   "now": {
     "at": "2026-12-13T00:17:06Z",
     "text": "Landing 46 is live and verified in Chrome. Astra is integrating the next playtest build and testing tab return, collision accuracy, game effects and network recovery."
@@ -852,14 +852,14 @@
     },
     {
       "id": "net-contact-packing-b1-b5",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-11-29",
-      "title": "Shrink stage-6 contact-memory network data and send only nearby pairs [B1 to B5]",
-      "state": "Approved 2026-11-29 to start after stage 6 landed; not started.",
-      "why": "Cuts online snapshot bandwidth by packing contact memory smaller (B1 to B4) and culling pairs far off screen (B5).",
-      "detail": "Build one measured branch each for B1 to B4, then B5 after the solver batch lands.",
-      "size": "large"
+      "size": "large",
+      "title": "Reduce the cost of sending nearby collision data",
+      "state": "The combined network trial passed 184 cases. A large contact update that exceeded the repair limit was split into three smaller records. Dropping any one still restored the full contact.",
+      "why": "Nearby contacts need to stay exact, especially when the second half of a collision arrives late.",
+      "detail": "Two controlled comparisons estimated 155.52 to 153.85 KB/s during normal Conquest and 489.41 to 299.17 KB/s in a dense scene. A six-tick on-screen check found no change to position or heading. Wider game tests are underway."
     },
     {
       "id": "net-hide-enemy-commander-pos",
@@ -1017,14 +1017,14 @@
     },
     {
       "id": "rules-open-reads-q1-q13",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-12-04",
       "size": "large",
-      "title": "Reads of the original still owed for the rules plan",
-      "state": "Many of these thirteen questions were answered by later work, but nobody has checked them off one by one. Known still unread: five rule rows from the 28 November audit, and the number-by-number check of maps, events and physics data that the 4 December audit did not reach. Nobody can count what these hold yet.",
-      "why": "The part of the finish line nobody can count until it is read.",
-      "detail": ""
+      "title": "Finish the outstanding comparisons with the original rules",
+      "state": "Matching checks covered all 44 region definitions, 177 map slots, 2,043 ordered choices, 55 event offers and 49 Freeplay controls. The review found a missing Cloak field in Piloting.",
+      "why": "Verify the source and test real behavior before changing an apparent difference.",
+      "detail": "Four of the five previously omitted audit cases reproduced. The other is an optional setting whose shipped default already matches. Remaining work includes geometry and original recordings."
     },
     {
       "id": "tools-finish-data-table-audit",
@@ -1116,35 +1116,35 @@
     },
     {
       "id": "triage-i02",
-      "lane": "to-do",
+      "lane": "follow-up",
       "area": "physics",
       "since": "2026-11-28",
       "size": "medium",
-      "title": "A rare collision slot in the original's physics",
-      "state": "Not started: needs a recording from the original's physics that does not exist yet. Our safe check stays; nobody knows yet whether there is a difference.",
-      "why": "Physics close to 1:1, as far as recordings allow.",
-      "detail": "11-28 rules audit question #2 (covers findings 14, B09). Keeps the bounds check until settled."
+      "title": "Check stale contact slots after a collision ends",
+      "state": "The remake now has regression checks for inactive rows with both near and distant old contacts. Only the still-active slot transferred its contact data.",
+      "why": "Old collision data should never leak into the next encounter.",
+      "detail": "A direct recording of the original engine at this boundary is still outstanding."
     },
     {
       "id": "triage-i03",
-      "lane": "to-do",
+      "lane": "follow-up",
       "area": "physics",
       "since": "2026-11-28",
       "size": "medium",
-      "title": "Seed Pod hitting another capsule, equal-size ties",
-      "state": "Partly answered by reading the original's code; the rest needs recordings of cargo and shot capsules from the original, which do not exist yet. Not in any batch.",
-      "why": "Physics close to 1:1, as far as recordings allow.",
-      "detail": "11-28 rules audit question #3 (covers finding B04)."
+      "title": "Check which capsule collisions can occur",
+      "state": "All sixteen Seed Pod variants are spheres. Swarm Pods use capsules. The live collision rules exclude capsule projectiles hitting one another, and the remaining cargo comparison uses different radii.",
+      "why": "A recorded difference only matters to gameplay when the two shapes can meet.",
+      "detail": "The checks cover the registered projectile types and eight cargo variants. Original equal-radius geometry remains a separate comparison."
     },
     {
       "id": "triage-i04",
-      "lane": "to-do",
+      "lane": "follow-up",
       "area": "physics",
       "since": "2026-11-28",
       "size": "medium",
-      "title": "Which sleeping piles wake when something is placed or moved",
-      "state": "Not started: needs a recording from the original. Nobody knows yet whether there is a difference.",
-      "why": "Physics close to 1:1, as far as recordings allow.",
+      "title": "Check which sleeping objects wake when a barrier moves",
+      "state": "The remake passed a placement and movement test after 500 updates with two linked objects and a distant control. It checks both the immediate and following update.",
+      "why": "Unrelated objects should remain at rest. A matching original recording is still needed for full comparison.",
       "detail": "11-28 rules audit question #4 (covers finding B12)."
     },
     {
@@ -1181,14 +1181,14 @@
     },
     {
       "id": "triage-i08",
-      "lane": "to-do",
+      "lane": "follow-up",
       "area": "bots",
       "since": "2026-11-28",
-      "title": "Investigate retained turret, mine, or drone lock when a target is rebuilt in one update [I08, ED-07]",
-      "state": "Not started (unblocked now that refill timing landed in Rules Batch 1; no lock or native trace yet).",
-      "why": "Checks whether original turrets keep or drop a 2-second lock when a target hull is rebuilt on the boundary tick.",
-      "detail": "11-28 rules audit question #8 (covers finding B56).",
-      "size": "medium"
+      "size": "medium",
+      "title": "Recheck target selection when a unit is replaced in one update",
+      "state": "The test now forces a replacement in the same update. A turret selects the fresh rival and acts on the next AI visit only after detecting it again.",
+      "why": "A replacement should not inherit a target lock by taking the same slot.",
+      "detail": "Both replacement cases passed. Checking the first actual shot against original timing remains separate."
     },
     {
       "id": "triage-i09",
@@ -1696,12 +1696,12 @@
     },
     {
       "id": "rules-health-f04-followups",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
-      "title": "Keep all valid contacts in the Consul’s healing pulse",
-      "state": "Reproduced a missed target when eliminating a pilot removed an earlier field in the same update. A candidate follows each remaining contact by identity and preserves the order of the pulse.",
-      "why": "Removing a field moves later rows. Following the old row number could skip the next ship for one update.",
-      "detail": "A comparison with equal starting health now checks both targets and the exact amount healed. Other shield prediction and coverage questions are tracked separately."
+      "title": "Keep every valid contact in the Consul’s healing pulse",
+      "state": "Removing another field during a pulse no longer skips the next target in the candidate. All 201 checks passed across contact order, shield timing, nested deaths and replay.",
+      "why": "Tracking a row by position alone could skip a target for one update when the previous row disappeared.",
+      "detail": "The comparison holds both starting health pools equal and verifies the exact amount restored."
     },
     {
       "id": "net-homing-target-cloak",
@@ -1751,13 +1751,13 @@
     },
     {
       "id": "net-repair-piece-per-snapshot",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "netcode",
       "size": "large",
-      "title": "One repair piece per game update, so lossy lines still get whole updates",
-      "state": "From the Rust gateway's top review, 7 December: the biggest gain on lines that lose packets is not in the gateway but in the game's own data. Adding one repair piece to each update would lift whole updates at 3 % loss from about 81 % to about 98 % (the review's arithmetic, not measured). It changes the game's network format, so it is its own project.",
-      "why": "Your question of 7 December about tuning WebTransport for connection stability.",
-      "detail": ""
+      "title": "Recover an update when one part goes missing",
+      "state": "In a seeded test with 3% packet loss, the client received 875 of 900 complete updates with repair enabled, up from 848. It recovered 33 missing parts without a view mismatch.",
+      "why": "A single lost piece can otherwise delay the next complete picture.",
+      "detail": "This was one predicting client on a simulated link. The combined network tests also cover separate input clocks, the counter wrapping around, and a late hull. Reconnecting over a real link still needs verification."
     },
     {
       "id": "sound-recipes-and-generator",
@@ -1894,10 +1894,10 @@
       "lane": "built",
       "area": "physics",
       "size": "small",
-      "title": "Match the remaining collision timers in the AI recordings",
-      "state": "The last two cases diverged for different reasons. Correcting the way distances are converted matched four wreck updates. Using the inset box before adding its outer radius matched the other 17 barrier updates.",
-      "why": "A different contact timer can delay when a collision is checked, even if the recorded movement is identical.",
-      "detail": "The original solver data confirmed the conversion in 85 frames. The wall test now matches all 110 recorded frigate and wall encounters. The combined tests must reject any future changes to those 21 values."
+      "title": "Match all paired collision timers in the recorded encounters",
+      "state": "The stricter archive checks passed. All 2,229,228 comparable ship values and 523,134 AI values matched. The new tests retain the exact contacts for the former exceptions.",
+      "why": "A different contact timer can change when the next collision is checked.",
+      "detail": "Across 6,820 ship scenes and 2,310 AI scenes there were no extra remake records in this comparison. The other 45,047 original records are from specialized sphere or capsule routines which use a different format. They are excluded from the paired total."
     },
     {
       "id": "decide-proof-speed-live-half",
@@ -1971,13 +1971,13 @@
     },
     {
       "id": "physics-asteroid-lever-and-vindicator-lanes",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "size": "small",
-      "title": "Check asteroid rim pushes and Vindicator rotation",
-      "state": "Nine recorded inputs reproduced a one-unit difference in the last place of the Vindicator’s spin. Matching the original rounding fixed all nine. The trial passed 105 focused physics checks. The asteroid case remains separate.",
-      "why": "A small rotation difference can accumulate or alter later contacts. Check deterministic playback before adopting the change.",
-      "detail": ""
+      "title": "Correct off-center asteroid pushes and Vindicator rotation",
+      "state": "Sixteen asteroid tests reproduced a spin error. The corrected motion passed all 69 targeted checks alongside the Vindicator fix. The first affected rock still in play changed at tick 1,035 in the recorded Conquest match.",
+      "why": "A push through the center should not create spin. An off-center push should use the correct axes and distance.",
+      "detail": "Reinstating only the old calculation on the first affected tick restored all seven differing fields. Linear movement matched. The existing nine impulse recordings calibrated the calculation. A direct original-game recording after movement remains separate."
     },
     {
       "id": "hosting-gateway-smoke-match-row-repair",
@@ -2097,9 +2097,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Eight predicting clients and 16 bots held 60.01 ticks and 59.87 updates per second for a minute. The host reached 13.44 ms at the 99th percentile. No client saw a game-state mismatch.",
-      "why": "A host can keep stepping while individual players fall behind. Check both sides and only increase the player count with measured headroom.",
-      "detail": "The host combined eight updates and spent more than one tick on 16 of 3,601. The first attempt at ten admitted eight clients from the same network. The next isolated test allows all twelve from one machine. Live settings are unchanged."
+      "state": "Ten predicting clients and 14 bots averaged 60.00 ticks and 59.99 updates per second. The 99th-percentile tick reached 17.03 ms, above the 16.67 ms budget. The trial stopped before twelve.",
+      "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
+      "detail": "The ten-client loopback run had 42 over-budget ticks, one combined update and no view mismatches. The next comparison uses the integrated network and simulation code."
     },
     {
       "id": "net-tab-cover-credit",
@@ -2147,6 +2147,15 @@
       "state": "The old tool marked scenes complete after two failed browser attempts. The candidate records partial work, checks actual readiness and retries only from verified progress.",
       "why": "A release with a missing menu or a stuck game could appear to have passed.",
       "detail": "Four tool suites passed 151 checks. The Landing 46 run was also checked directly. All 23 game scenes reached the loaded state, the menu opened and all 12 expected screenshots were written."
+    },
+    {
+      "id": "lesson-tc07-cloak",
+      "lane": "built",
+      "area": "lessons",
+      "title": "Restore the third Cloak field in Piloting",
+      "state": "The third field uses a smaller grid than the other two. The revised extractor rebuilt the missing contour while keeping every earlier shape number. All 96 targeted checks passed.",
+      "why": "The lesson should have the same three gameplay areas as the original.",
+      "detail": "The source comparison now matches 340 of 340 templates. The new shape has 144 cells and a 28-vertex boundary."
     }
   ],
   "log": [
@@ -6437,6 +6446,10 @@
     {
       "at": "2026-12-13T00:53:20Z",
       "what": "Removed item rules-register-catchup (Bring the record of deliberate differences up to date): Confirmed all eleven December 8 decisions in the project register, along with the decision to unlock every ship from the start."
+    },
+    {
+      "at": "2026-12-13T00:53:21Z",
+      "what": "Imported 12 items from tl-evidence-48.json (1 added, 2 updated, 9 moved): Updated the network load and recovery trials, stricter collision tests, rules and Piloting. The public build summary now tracks the verified private server separately."
     }
   ],
   "playtest": {
