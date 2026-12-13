@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T19:39:12Z",
+  "updated": "2026-12-13T20:19:50Z",
   "now": {
     "at": "2026-12-13T19:39:12Z",
     "text": "Build 50 passed all four engines and the local WebTransport launch. Full tests are running. Firefox takes longer to prepare graphics and its simulation worker misses more frames. Build 49 remains live."
@@ -990,14 +990,14 @@
     },
     {
       "id": "physics-solver-captures-and-close",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-04",
       "size": "large",
       "title": "Verify the launch and turning of Service Drones against the original solver",
       "state": "The revised simulation matched all 113,150 motion values across 4,526 updates. The starting orientation and a small height left after lateral movement both affected the turn. A wider test also caught the sign of zero at two of 32 headings.",
       "why": "A comparison can look clean when part of the recording never reaches the test.",
-      "detail": "The recordings include two carriers, levels 1 and 4, 32 launch angles, seven displaced heights, and the six updates before a Juggernaut drone hit something in a 12v12 match. The controller and restore checks are separate. Both type checks and 146 tests passed. The match replays are still under review."
+      "detail": "The first 12v12 change is at update 2,231. The Xeon and laptop agreed on all 46,410 simulation samples and all five match recordings. Only the 12v12 reference needed a change for drone motion. After updating it, 150 checks passed and all five matches replayed exactly on two independent recordings. The drone changes are in the candidate for Build 51."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1977,6 +1977,17 @@
       "state": "Both allocation failures passed in isolation on the original machine and the second one. The frame meter measured 16.2 bytes per refresh against its 24-byte limit on the first machine. No limit changed.",
       "why": "A noisy check can hide a real allocation that makes a long frame more likely.",
       "detail": "The initial full run and both repeats are recorded separately in Landing 49. The remaining question is how to make the allocation measurements robust to compiler startup without overlooking a genuine regression."
+    },
+    {
+      "id": "physics-cargo-birth",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-13",
+      "size": "medium",
+      "title": "Apply cargo spin at creation in the original coordinate frame",
+      "state": "Checked all eight packages and 32 starting angles. The revised cargo motion matched all 320 initial values and 9,600 later values. Only 21 cases changed beyond a rotation sign. The largest angle difference was below 0.0000002 radians over twelve updates.",
+      "why": "The first orientation and angular velocity should survive a network restore. The placement tests should continue to catch a change in which crate appears and where.",
+      "detail": "Two older tests watched the previous spin setter and a third expected the unconverted orientation. They now check the original random draws, placement order, converted pose and initial impulse. All 49 focused checks passed. Four match recordings change at startup. The first differences were confined to the motion of spawned crates."
     }
   ],
   "log": [
@@ -6599,6 +6610,10 @@
     {
       "at": "2026-12-13T19:39:12Z",
       "what": "Now: Build 50 passed all four engines and the local WebTransport launch. Full tests are running. Firefox takes longer to prepare graphics and its simulation worker misses more frames. Build 49 remains live."
+    },
+    {
+      "at": "2026-12-13T20:19:50Z",
+      "what": "Imported 2 items from tl2020.json (1 added, 1 moved): Drone replays verified. Cargo and Firefox investigations continue. All 32 effects package checks passed on the repeat after a timeout."
     }
   ],
   "playtest": {
