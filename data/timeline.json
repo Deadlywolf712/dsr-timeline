@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T01:42:05Z",
+  "updated": "2026-12-13T02:09:30Z",
   "now": {
     "at": "2026-12-13T01:42:05Z",
     "text": "Astra is checking the next private build, measuring why updates slow down at ten predicting players and testing recovery after a partial update."
@@ -1010,10 +1010,10 @@
       "area": "physics",
       "since": "2026-12-04",
       "size": "large",
-      "title": "Run remaining original collision captures (D2, D3, D7, D10, E3) and proof-close checks [PHY-01, 07, 08, 09, 12, 13, 17]",
-      "state": "The first recording is done (7 December, 08:36 UTC): the original's physics for the 13 AI hulls that had never been recorded (8 raiders, 4 frigates, the Mining Colony swarmer), 2,310 scenes. The recording tool first reproduced the existing Marksman recording bit for bit, and two full runs were identical. It also settles how the original turns an AI frigate: about its centre of mass (its reported position jumps 2 units back along the hull on the first update and then stays on the centre). Tests against this recording are being written now. The other recordings on this list (D3, D7, D10, E3) are still owed, one at a time.",
-      "why": "Settles unmeasured crate/drone birth spin, capsule end-points, AI capsule hulls, Maze posts, home-ring height, and remaining single-precision boxes.",
-      "detail": ""
+      "title": "Compare more original collision histories and check authored heights",
+      "state": "The 2,310 AI scenes now run alongside 6,820 ship scenes. The expanded solver checks matched 102,204 recorded values, including 30,148 from 1,616 previously skipped wall contacts.",
+      "why": "A comparison can look clean when part of the recording never reaches the test.",
+      "detail": "The solver count includes repeated encounters from different recordings. The additional checks also cover the order of both bodies. Unrecorded collision histories and exact heights for interaction boxes remain open."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1170,14 +1170,14 @@
     },
     {
       "id": "triage-i07",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-11-28",
       "size": "medium",
-      "title": "Capture ticket rounding with scouts and probes together",
-      "state": "Not started: needs a recording from the original. Nobody knows yet whether there is a difference.",
-      "why": "Capture speed decides outposts.",
-      "detail": "11-28 rules audit question #7 (covers finding B40)."
+      "title": "Check capture progress when a scout and two probes arrive together [I07]",
+      "state": "Two possible addition orders both captured from empty on update 896. When clearing the previous holder’s progress, rounding can change ownership by one update.",
+      "why": "A point can spend another tick under enemy control. Team tickets drain separately.",
+      "detail": "Three checks passed on two builds. The capture threshold and rate limit agree across 23 original records. We still need an observation of the order the original game used. The rule is unchanged."
     },
     {
       "id": "triage-i08",
@@ -1192,14 +1192,14 @@
     },
     {
       "id": "triage-i09",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-11-28",
-      "title": "Investigate newly born nearby collider missing from an incomplete snapshot [I09]",
-      "state": "Not started (no dropped-piece refusal/stall measurement run yet).",
-      "why": "Measures prediction errors versus refusal stalls under packet loss to define a safer partial-snapshot rule.",
-      "detail": "11-28 rules audit question #9 (covers finding B50).",
-      "size": "medium"
+      "size": "medium",
+      "title": "Keep a newly fired shot visible through a missing update [I09]",
+      "state": "Dropping one part of an update hid a local shot in 11 of 12 frames. The candidate kept it visible in all 12 during a test with real compressed packets from a 24-ship match.",
+      "why": "The fix needs to preserve the shot without delaying a correction to the pilot or a nearby ship.",
+      "detail": "The test omitted a 239-byte packet and repeated with it six updates late. Earlier versions waited for unrelated shots or ignored steering. Those cases now pass. Health and velocity changes are under review."
     },
     {
       "id": "triage-i10",
@@ -2123,12 +2123,12 @@
     },
     {
       "id": "physics-compound-start",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "title": "Process compound hulls on their first eligible update",
-      "state": "Six checks exposed an extra delay for newly created compound shapes. In the recorded 12v12 test the correction brings a Vindicator and a Bulldog into contact on tick 262.",
-      "why": "Missing an early contact can change the whole match. Trace the first changed step before accepting the new reference.",
-      "detail": "Reinstating just that one previous delay reproduced all 136 fields that had changed on the first differing update. The other four scenarios matched the saved recordings on this candidate."
+      "state": "The new contact timing passed 14 focused checks. It also exposed six network cases that sampled the ships after they had already separated.",
+      "why": "Waiting two extra updates changes ship movement and which contacts a later network packet carries.",
+      "detail": "Restoring the old delay reproduced the old contacts. The revised loss tests found the same collision patterns at the corrected times. All 30 contact and decoder tests passed, including recovery after dropping each part in turn."
     },
     {
       "id": "rules-escape-crew-wait",
@@ -2143,10 +2143,10 @@
       "id": "hosting-release-coverage",
       "lane": "built",
       "area": "hosting",
-      "title": "Make an interrupted release check report the scenes still missing",
-      "state": "The old tool marked scenes complete after two failed browser attempts. The candidate records partial work, checks actual readiness and retries only from verified progress.",
-      "why": "A release with a missing menu or a stuck game could appear to have passed.",
-      "detail": "Four tool suites passed 151 checks. The Landing 46 run was also checked directly. All 23 game scenes reached the loaded state, the menu opened and all 12 expected screenshots were written."
+      "title": "Require a complete scene and a clean loading report before release",
+      "state": "The candidate now records failed requests, fallback reports and graphics warnings for each scene. A failed or skipped scene must run again. Ten deployment test files passed 210 checks.",
+      "why": "A page can reach the game while a picture or effect is missing.",
+      "detail": "The current release check saw 17 omitted images and 121 other failed requests across 24 scenes. The next build is held for a traced browser check. The previous live build remains in place."
     },
     {
       "id": "lesson-tc07-cloak",
@@ -2156,6 +2156,15 @@
       "state": "The third field uses a smaller grid than the other two. The revised extractor rebuilt the missing contour while keeping every earlier shape number. All 96 targeted checks passed.",
       "why": "The lesson should have the same three gameplay areas as the original.",
       "detail": "The source comparison now matches 340 of 340 templates. The new shape has 144 cells and a 28-vertex boundary."
+    },
+    {
+      "id": "gpu-texture-fallback",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "title": "Keep texture decoding available after an interrupted download",
+      "state": "The compressed files for all 138 missed fallback images match the working release byte for byte. One simulated decoder download failure could make several otherwise valid textures fail in a row.",
+      "why": "A single interruption during loading should not leave a match with missing models or effects.",
+      "detail": "The simulated failure proves one way this can happen. The original browser run did not record the cause. A fresh sweep is recording errors and fallbacks for each scene."
     }
   ],
   "log": [
@@ -6462,6 +6471,10 @@
     {
       "at": "2026-12-13T01:42:05Z",
       "what": "Now: Astra is checking the next private build, measuring why updates slow down at ten predicting players and testing recovery after a partial update."
+    },
+    {
+      "at": "2026-12-13T02:09:30Z",
+      "what": "Imported 6 items from tl-verification3.json (1 added, 2 updated, 3 moved): Expanded collision checks, reproduced a lost-shot case and held the release for missing textures."
     }
   ],
   "playtest": {
