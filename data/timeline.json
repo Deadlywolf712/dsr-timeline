@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T18:27:50Z",
+  "updated": "2026-12-13T19:02:26Z",
   "now": {
     "at": "2026-12-13T18:27:50Z",
     "text": "Build 49 is live. Recording build 50 across engines and comparing drone steering with the original solver. The next stability checks focus on long frames and irregular connections."
@@ -913,14 +913,14 @@
     },
     {
       "id": "gpu-live-heap-eviction",
-      "lane": "to-do",
+      "lane": "building",
       "area": "graphics-and-speed",
       "since": "2026-11-25",
-      "title": "Shrink browser live memory (~912 MB) by evicting scene copies and startup data",
-      "state": "Measured in heap snapshots (~155 MB scene CPU copies, ~100 MB effect buffers, ~56 MB module JSON); no branch started yet.",
-      "why": "Part of the zero-garbage assignment to reduce memory-cleanup hitches during long matches.",
-      "detail": "Music (~192 MB) is reused between matches by Next map without a rebuild [B1]; scene-copy and startup-data eviction still need sizing and building.",
-      "size": "large"
+      "size": "large",
+      "title": "Release startup data that the effects worker no longer uses",
+      "state": "In a test with both effects engines, the revised worker used about 39 MiB less retained memory. Two comparisons in opposite order measured 377.1 MiB on the old code and 338.3 MiB on the new code. The worker’s draw records matched the page for 600 frames.",
+      "why": "The worker kept its compiler data and the full structure definitions after it had built the effects.",
+      "detail": "All 47,272 functions remain available. The test found zero retained descriptions on the revised path, and the old path failed that check. All 27 checks in nine related files passed with the change. This measures the Node test process after collection. Browser timing and the memory used by scene copies still need separate checks."
     },
     {
       "id": "gpu-hunt-b4-r4-r6",
@@ -995,9 +995,9 @@
       "since": "2026-12-04",
       "size": "large",
       "title": "Compare more original collision histories and check authored heights",
-      "state": "Fresh stock recordings now cover point impulses after a spinning asteroid has moved. All 22,050 motion values matched over 126 setups, 378 pushes and their following updates.",
+      "state": "Eight drone flight paths now match the original solver across two sets of controller inputs, 2,432 updates in total. Both Stinger and Juggernaut tiers 1 and 4 are covered. The old code failed all eight paths.",
       "why": "A comparison can look clean when part of the recording never reaches the test.",
-      "detail": "The test uses three sizes, seven scales, two body setups and an age of 1, 7 or 31 updates. Home rings and sector walls have their own solver checks. Direct drone flight, crate spin at creation and tilted older ship setups remain in review."
+      "detail": "A tiny height offset had caused a freely turning drone to lose its stored turn rate. The follow-up checks cover normal launch, contact and return to flight, plus a full network state and a later update. All 68 passed, along with both type checks. The first difference in 12v12 is being checked separately. The asteroid tests matched all 22,050 motion values after 378 pushes."
     },
     {
       "id": "rules-open-reads-q1-q13",
@@ -1967,7 +1967,7 @@
       "title": "Keep sector wall shapes at their authored offsets",
       "state": "The corrected walls matched all 1,058,225 motion values and 25,552 ordered contact points in 808 original solver trials. One corner hit used to send a Justicar 21.63 units off course by update 34. It now follows the original path.",
       "why": "A ship can hit the wall on the correct update and leave on a different path.",
-      "detail": "All 89 placements passed in straight and rotated sectors, including a lesson load, copy and network restore. In a 12v12 comet match an asteroid touched a wall at update 795. The corrected encounter matched the original solver for 105 updates, including every contact normal. Only the comet scenario moved in the broader simulation check."
+      "detail": "All 89 placements passed, including a lesson, copy and network restore. A 12v12 comet encounter matched the original solver for 105 updates. In two other recorded games the first changed states were at Crown update 1,531 and fight update 62. Reverting only the sector wall change restored every former state and placement in both. Player inputs stayed identical across all four games."
     },
     {
       "id": "tests-pace-and-gate-allocations",
@@ -6583,6 +6583,10 @@
     {
       "at": "2026-12-13T18:27:50Z",
       "what": "Now: Build 49 is live. Recording build 50 across engines and comparing drone steering with the original solver. The next stability checks focus on long frames and irregular connections."
+    },
+    {
+      "at": "2026-12-13T19:02:26Z",
+      "what": "Imported 3 items from tl1902.json (2 updated, 1 moved): Isolated the sector wall replay changes and measured retained effects memory and drone turning."
     }
   ],
   "playtest": {
