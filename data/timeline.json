@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T01:59:53Z",
+  "updated": "2026-12-14T02:39:05Z",
   "now": {
     "at": "2026-12-14T01:59:53Z",
     "text": "Build 49 stays live. Candidate 52 passed all 24 package scenes and served all 4,300 requested files. Two real gateway trials reproduced disconnections under combined jitter and loss. Working on delivery and checking the latest assist corrections."
@@ -2062,9 +2062,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "Both one-minute stress tests lost two of four clients at 200 ms round trip, ±50 ms jitter and 3% loss through the real Rust gateway. The server held 60 Hz. The worst gap was 1.49 seconds.",
+      "state": "The connection problem also occurs in Build 49. Two one-minute trials on a private test copy lost one pilot, then three. Candidate 52 lost two in each trial. Each started with four pilots on the same real gateway setup.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "All four stayed through 200 ms delay alone, delay with 3% loss, and separate burst loss. A private check originally expected loss on the delay-only run. Corrected and repeated it. The combined condition still fails when delay stays above the agreed limit. Comparing the candidate with the live version under the same conditions in isolation."
+      "detail": "The failures combined 200 ms round trip, ±50 ms jitter and 3% loss. All four stayed connected in the clean, delay-only, delay with 3% loss and burst-loss controls on both builds. The host held 60 Hz. The longest individual gap was 651 ms on Build 49 and 1,493 ms on the candidate. Measuring the delivery change next."
     },
     {
       "id": "release-check-speed",
@@ -2106,9 +2106,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep fresh updates flowing on a slow connection",
-      "state": "With a 60 KB/s simulated limit on Cross, a recovery experiment cut the longest gap at 60 Hz from 683 to 417 ms with a short queue and 650 to 283 ms with a deep queue.",
+      "state": "On Crown, the recovery experiment brought the worst gap down from 2.07 seconds to 0.53 on a 60 KB/s simulated path with a short queue. The same five controls kept the same update counts.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "Some alternatives made delays worse. Testing other maps and conditions. The simulated queue limits datagrams. The real gateway shares capacity with guaranteed delivery and needs its own evidence."
+      "detail": "A stalled client gets a bounded chance to receive a complete update. If delivery slows down again after a rate increase, the client waits longer before another increase. All three new tests failed on the old server and passed with the change. They check that an unaffected player keeps a full rate and that each received update matches the host. Real gateway checks remain open."
     },
     {
       "id": "assist-origin-settlement",
@@ -2117,9 +2117,20 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Credit each ship with the Fame it earned",
-      "state": "Reproduced three cases in which the match report assigned an assist or a later action to the wrong ship. The correction uses the ship selected by the simulation for each award.",
+      "state": "A support effect left by the previous ship could put Fame and the assist streak on the new one. A capture on the same update as a kill could also go to the wrong ship. The match report now reads the actual award.",
       "why": "An older scout can still earn Fame for helping a teammate after the pilot has switched to a raider. The pilot’s assist count belongs to the ship being flown.",
-      "detail": "All 178 focused checks passed, including tied direct and indirect contributions, a follow-up kill and capture in one update, a checkpoint and temporary bot cover. The comparisons include 25 support Fame on top of the basic 50. The overall payout remains unchanged."
+      "detail": "The latest 194 checks passed on the test branch. Temporary bot cover remained excluded from the human’s totals and a checkpoint preserved each award. Both type checks passed. All 46,410 simulation lines matched and five match recordings replayed identically twice."
+    },
+    {
+      "id": "physics-large-mesh-window",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Find when a scenery collision can reach the old storage limit",
+      "state": "Eleven of 14 collision meshes have fewer than 502 triangles in total. Across the remaining three, every query spanning up to 264 units along both horizontal axes in the mesh frame meets at most 501 triangles.",
+      "why": "A large enough query might retain a different set of nearby triangles, which could change a later collision.",
+      "detail": "A deliberately oversized 265-unit query spanning the full height reached 504 triangles. In 9,200 simulated updates, the largest of 1,427 queries against these large meshes spanned 122.73 units. The most triangles returned at once was 17. What the original would do with an oversized list is still unknown. The solver keeps the full list."
     }
   ],
   "log": [
@@ -6846,6 +6857,10 @@
     {
       "at": "2026-12-14T01:59:53Z",
       "what": "Now: Build 49 stays live. Candidate 52 passed all 24 package scenes and served all 4,300 requested files. Two real gateway trials reproduced disconnections under combined jitter and loss. Working on delivery and checking the latest assist corrections."
+    },
+    {
+      "at": "2026-12-14T02:39:05Z",
+      "what": "Imported 4 items from tl-check0239.json (1 added, 3 updated): Confirmed a pre-existing network failure, verified per-ship credit and measured the scenery collision limit."
     }
   ],
   "playtest": {
