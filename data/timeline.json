@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T06:52:25Z",
+  "updated": "2026-12-14T07:24:58Z",
   "now": {
     "at": "2026-12-14T06:52:25Z",
     "text": "Build 49 remains live. Broad testing found a helper that was still public after assist credit moved into the simulation. Verifying that fix alongside the shorter opening ticks and new contact replays."
@@ -1847,9 +1847,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Reduce the longest pauses as a match appears and during play",
-      "state": "The first 12v12 Crown tick took 554 ms before and 211 ms after reusing each new collider’s bounds within one pass. On Cross the same test fell from 229 ms to 162 ms. The four comparisons sent identical data and agreed on every sampled state.",
+      "state": "The newest candidate skips disjoint groups of collision boxes in the original object order. In a 12v12 Crown test the first tick fell from 446 ms to 140 ms. Across 27 maps, repeated scenery now uses 1.23 MB of local collision trees instead of 6.83 MB in total.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "The busiest Crown pass computed 955 boxes instead of 180,611. In a separate 2v2 session the longest gap during the match change fell from 369 to 264 ms. With an isolated host, a steering change reached the authoritative view in 65 ms. A busy shared desktop previously took 1.78 seconds. Still measuring map setup, later fights and changes of seat."
+      "detail": "On the same laptop four paired scenarios produced identical network streams and sampled states. With a single predicting pilot and 23 bots the longest gap at a match change fell from 407 ms to 351 ms compared with the intermediate optimization. The 72-second sample ran at 60 Hz with no lost time. The transition is still noticeable. Real play with 24 predicting clients remains unverified."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2062,9 +2062,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "Waiting for progress on two outstanding updates kept all eight pilots connected across two difficult two-minute tests, four on Cross and four on Crown. Each run still counted two sudden position changes.",
+      "state": "The earlier retry rule overreacted to two brief stalls. The revised rule restored all 1,633 accepted updates and matched every one of the 164 sampled pictures from the live build. Longer interruptions still triggered slower retries.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "The first scheduling fix could leave a recovered high-latency link slow. A further change restored one send every tick across all six clean recovery cases. Its longer combined network run exceeded the test time limit, so validation continues in smaller groups. No change to the high-ping rule."
+      "detail": "The earlier candidate accepted 48 fewer updates and changed eight sampled pictures. Its weakest worker also fell 11 frames behind against a limit of 10. The original limits are intact. Retesting that worker and the separate 200 ms link with jitter and 3% loss. A prior two-update limit kept all eight pilots connected across two long runs but still showed sudden corrections."
     },
     {
       "id": "release-check-speed",
@@ -2073,9 +2073,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "The packaged build passed 86 checks on the first local run. Two further measurements found an interrupted menu background request at Join and a slowdown that the new check rejected during profiling.",
+      "state": "A controlled menu exit showed four exact requests cancelled by the background renderer when Join closed it. The new check requires a witnessed cancellation. In an independent browser test all three at shutdown were recognized and both outside it remained failures.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "The slow trial averaged 49.6 client ticks and 18.7 snapshots per second while the renderer still published about 60 times a second. The test remains strict. Checking which cancellations the menu explicitly requests when it closes and whether the timings repeat with more processor time."
+      "detail": "The packaged build passed 24 scenes and 32 effects checks, serving all 4,299 requested files. The timing experiment also caused extra network reads, which the storage test rejected. A separate overloaded local session reached only 36 client ticks and eight snapshots per second. Those failures still count. Live deployment remains on Build 49."
     },
     {
       "id": "capture-probe-rim",
@@ -6959,6 +6959,10 @@
     {
       "at": "2026-12-14T06:52:25Z",
       "what": "Now: Build 49 remains live. Broad testing found a helper that was still public after assist credit moved into the simulation. Verifying that fix alongside the shorter opening ticks and new contact replays."
+    },
+    {
+      "at": "2026-12-14T07:24:58Z",
+      "what": "Imported 3 items from tl-0725.json (3 updated): Recovered the original client pictures after brief stalls and cut opening work in four more paired tests."
     }
   ],
   "playtest": {
