@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T09:20:39Z",
+  "updated": "2026-12-14T09:59:50Z",
   "now": {
     "at": "2026-12-14T09:20:39Z",
     "text": "Build 49 stays live. The full Build 54 test continues. The isolated memory check passed on the Ryzen. The latest physics comparison covered 578 scenes and the script corrections passed a network restore. Severe network jitter is still open."
@@ -1071,10 +1071,10 @@
       "area": "physics",
       "since": "2026-11-28",
       "size": "medium",
-      "title": "Verify old contact points after the surface changes",
-      "state": "Checked every recorded slide where the same faces were touching. Of 1,756 old points, 640 moved to a neighbor, 405 matched a nearby point and 711 dropped out. The 15 old numbers outside the list all followed a face change.",
+      "title": "Track collision history when contact points move",
+      "state": "Replayed all 578 affected recordings. The 1,756 points that slipped off involved 1,292 contact calculations on 1,066 updates. The same 28 candidate groups disappeared before the solve in both versions.",
       "why": "Old collision data should never leak into the next encounter.",
-      "detail": "Replayed the 578 affected scenes in the original solver, covering 41,440 updates. All 12,336 active points agreed on point number, slot and stored push and separation values. Ten updates had no active points in either version. This expands the earlier 32-transition check. The separate correction test covers eight slides and eight face changes through 417 more updates."
+      "detail": "After checking each child shape and the order of the two bodies, all 12,336 active points agreed. The affected groups that reached the solver had 3,921 points that inherited earlier values and 495 that started empty. A further eight regression cases include one triangle dropping out while another remains. The correction tests now cover 24 scenarios and 609 more updates."
     },
     {
       "id": "triage-i03",
@@ -1115,9 +1115,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Ties: equal-score locks, equal rays, repairs and patrol routes",
-      "state": "A new test covers 24 ties in target locks, equal ray hits and Defense Transfer. Each choice agreed on the host, a local rewind, a corrected client and a fresh client. The transfer test checks which ship actually receives the bonus.",
+      "state": "A five-way repair tie filled four places. A fifth equal score stayed out. When that ship needed more help, it took first place but the healer kept its current patient until the hold expired. All eight arrangements agreed on the host, a local copy, a corrected client and a fresh client.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "Removing an unrelated probe moved the last target into its place. That can change the winner inside one grid cell. Across the tested cell edge, the earlier cell won even when spawn order reversed. These are current game results. The original order in those setups and the four-of-five repair cutoff still need a direct comparison. Prior route and repair timer checks remain in place."
+      "detail": "The same 57-check run also exercised target locks, equal ray hits and Defense Transfer. Changing insertion order, crossing a cell boundary and moving the last row into a freed slot can change the winner. The original first visitor in an exact tie still needs direct evidence."
     },
     {
       "id": "triage-i07",
@@ -1431,9 +1431,9 @@
       "area": "physics",
       "since": "2026-12-05",
       "title": "Verify small collision differences against recorded movement",
-      "state": "The solver matched 2,229,228 directly comparable values. Separate checks now account for the 33,476 original cache records that have no identical storage slot in the game.",
+      "state": "The original three-ship test now matches all 1,350 motion values through normal simulation once the starting flags agree. A broader comparison checks every moving body in 124 simultaneous collisions.",
       "why": "A small difference should only become permanent when we know what it changes.",
-      "detail": "All 61 checks and both type checks passed together. The tests reconstructed timers for 31,205 sphere records from live geometry and movement. They matched 2,271 capsule records against 2,318 solver slots. A separate bot archive added 11,571 reconstructed sphere records."
+      "detail": "The old check measured the selected ship one second after impact. The broader check found deviations in 17 scenes. Aligning the original wall rotations and starting spin explains seven. Four of the remaining cases involve a large asteroid near two walls. Six involve tiny velocity differences around a stop. These are being traced further."
     },
     {
       "id": "tools-test-machinery-fixes",
@@ -1847,9 +1847,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Reduce the longest pauses as a match appears and during play",
-      "state": "The newest candidate skips disjoint groups of collision boxes in the original object order. In a 12v12 Crown test the first tick fell from 446 ms to 140 ms. Across 27 maps, repeated scenery now uses 1.23 MB of local collision trees instead of 6.83 MB in total.",
+      "state": "Build 54 is on hold. The full run caught a 560-byte array created on the first physics update. A fix is reusing storage already set aside for newly created objects.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "On the same laptop four paired scenarios produced identical network streams and sampled states. With a single predicting pilot and 23 bots the longest gap at a match change fell from 407 ms to 351 ms compared with the intermediate optimization. The 72-second sample ran at 60 Hz with no lost time. The transition is still noticeable. Real play with 24 predicting clients remains unverified."
+      "detail": "The faster first collision pass had reduced the first 12v12 Crown tick from 446 to 140 ms on the laptop. The cold-start check still requires zero new arrays. A separate bot navigation change reduced median preparation from 12.4 to 7.5 ms on the Xeon. All 3,883,980 route distances matched across 27 map and seed combinations."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2106,9 +2106,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep fresh updates flowing on a slow connection",
-      "state": "On the same simulated 24-pilot burst-loss scenario, the worst wait for an update fell from 333 to 183 ms, and late inputs fell from 119 to 112 of 17,280. The busiest pilot missed 11 inputs in both runs.",
+      "state": "Four one-pilot stress runs kept the pilot connected through 105 or 120 seconds at 200 ms round trip, 50 ms jitter and 3% packet loss. The experimental rate change is still under test. The two checks that flagged a position jump both included a dead pilot.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "Every accepted state matched the server. The test used separate random sequences for each connection, direction and type of delivery. A separate five-scenario test caught a premature switch to reliable delivery. All five passed after the change required two rate reductions first. Longer real-gateway trials remain open."
+      "detail": "The two 120-second runs delivered 10.2 and 12.0 client updates per second while the server ran at 60. All checked states agreed. The largest wait between updates was 644 ms. The gateway report now preserves final latency, session count, congestion window and the longest wait. Two other recovery strategies still lost connections. The five-second 500 ms limit is unchanged."
     },
     {
       "id": "assist-origin-settlement",
@@ -2153,6 +2153,17 @@
       "state": "The match report now passes a direct comparison of world state and every event column for a kill and a support award. The shared listener flags are immutable. The storage checker distinguishes a local loop variable from a shared function and still catches indirect writes.",
       "why": "Two matches with the same inputs need the same events and world state whether or not the server is recording pilot statistics.",
       "detail": "The combined run flagged an edit to a protected reference test. Its original bytes and checksum are intact again, and nine new contact checks run in a separate file. All 95 focused checks passed together. Node, Chromium, Firefox and WebKit agreed on all 49 tables at startup and all 14,660 updates. The wider suite is continuing."
+    },
+    {
+      "id": "net-partial-copy-runs",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Reduce the cost of rebuilding an incomplete update",
+      "state": "On a recorded 12v12 match the median cost of rebuilding a partial snapshot fell from 11.0 to 4.5 ms on the laptop. Estimated JavaScript allocations fell from 17.0 to 1.26 MB per call.",
+      "why": "When a packet is lost the client has to combine current and older data before it can show the next picture.",
+      "detail": "The test varied which pieces arrived after seven simulation ticks on four different match updates using two encodings. All 90 patterns matched across 4,410 tables and 314,384 rows. The first optimization used less memory but ran slower. Copying consecutive rows together improved both measures. These figures measure the reconstruction step, and exclude the rest of the frame."
     }
   ],
   "log": [
@@ -6991,6 +7002,10 @@
     {
       "at": "2026-12-14T09:20:39Z",
       "what": "Now: Build 49 stays live. The full Build 54 test continues. The isolated memory check passed on the Ryzen. The latest physics comparison covered 578 scenes and the script corrections passed a network restore. Severe network jitter is still open."
+    },
+    {
+      "at": "2026-12-14T09:59:50Z",
+      "what": "Imported 6 items from tl-restore-1000.json (1 added, 5 updated): Trace simultaneous contacts and reduce incomplete update costs"
     }
   ],
   "playtest": {
