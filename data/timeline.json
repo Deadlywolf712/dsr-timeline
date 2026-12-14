@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T01:34:30Z",
+  "updated": "2026-12-14T01:59:52Z",
   "now": {
     "at": "2026-12-14T01:34:30Z",
     "text": "Build 49 remains live. Candidate 52 is in full testing. All 107,522 updates matched in the 24-client simulator. Testing a real gateway disconnect and long waits on constrained links."
@@ -1929,9 +1929,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "All 107,522 accepted updates matched the server in six 24-client simulations using the dedicated server’s snapshot settings. The slowest pilot missed 1.81% of input deadlines.",
+      "state": "The candidate sustained 60 Hz with four, six and eight predicting clients in separate one-minute clean matches through the real gateway. Eight clients used about five of the six available CPU cores together with the host.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "Two maps, three link conditions each and 82 seconds of simulated match time in total. The comparison now checks every accepted update, including several that arrive in one frame. The earlier 99,075 comparisons used different settings and sampled only the latest view in a frame. No abrupt position resets, clock jumps or ghosts lasting a second in this set. Sustaining 24 predicting clients in real time remains open."
+      "detail": "At eight clients the slowest client’s 99th percentile frame took 14.02 ms. The server’s was 13.65 ms. Its longest single tick took 28.47 ms. No missing pieces, clock jumps or sudden position resets in the clean runs. All 107,522 accepted updates matched across six 24-client simulations. A real-time trial with 24 predicting clients still needs more capacity."
     },
     {
       "id": "physics-early-return-checks",
@@ -2062,9 +2062,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "One of four players disconnected for sustained delay during a one-minute trial at 200 ms nominal round trip, 50 ms jitter and 3% loss. The host kept 60 Hz. The longest gap without a fresh update was 526 ms.",
+      "state": "Both one-minute stress tests lost two of four clients at 200 ms round trip, ±50 ms jitter and 3% loss through the real Rust gateway. The server held 60 Hz. The worst gap was 1.49 seconds.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "In a smaller controlled comparison, the extra recovery packets restored 125 pieces across the two high-delay runs. The wait for fresh state still rose above 300 ms. Disabling recovery increased missing pieces and did not consistently prevent long waits. Investigating the rate of delivery. No live settings changed."
+      "detail": "All four stayed through 200 ms delay alone, delay with 3% loss, and separate burst loss. A private check originally expected loss on the delay-only run. Corrected and repeated it. The combined condition still fails when delay stays above the agreed limit. Comparing the candidate with the live version under the same conditions in isolation."
     },
     {
       "id": "release-check-speed",
@@ -2086,7 +2086,7 @@
       "title": "Use the same boundary for ships, drones and probes at an outpost",
       "state": "Found examples in both directions. The game could include a probe that should be outside, or ignore a drone that should block the point. The correction passed 162 focused checks, keeping the chosen capture strengths.",
       "why": "When an object sits right on the edge, a rounding difference can decide whether the other team is allowed to keep capturing.",
-      "detail": "The test uses the rounded separation from the ship query on equal shapes and includes all 12 package probes. Combined checks kept all 46,410 simulation lines and five match recordings. The order of simultaneous visits remains a separate question."
+      "detail": "All 12 package probes are covered. The combined changes passed 225 checks with one check requiring the original files skipped. Both type checks, all 46,410 simulation lines and five recordings matched. The order of simultaneous visits remains a separate question."
     },
     {
       "id": "test-net-burst",
@@ -2106,9 +2106,20 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep fresh updates flowing on a slow connection",
-      "state": "Two test presets ignored their buffer sizes. With that fixed, both players repeatedly slowed down and sped up on a simulated 60 KB/s connection. A deeper buffer made the wait for input confirmation worse.",
+      "state": "With a 60 KB/s simulated limit on Cross, a recovery experiment cut the longest gap at 60 Hz from 683 to 417 ms with a short queue and 650 to 283 ms with a deep queue.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "In a 15-second test with two predicting clients, a 100 ms buffer delivered an average of 18.7 updates per second per client. A 500 ms buffer delivered 11.4. The worst gap was 683 ms at a target of 60 updates per second. Testing how quickly each connection should return to full rate."
+      "detail": "Some alternatives made delays worse. Testing other maps and conditions. The simulated queue limits datagrams. The real gateway shares capacity with guaranteed delivery and needs its own evidence."
+    },
+    {
+      "id": "assist-origin-settlement",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Credit each ship with the Fame it earned",
+      "state": "Reproduced three cases in which the match report assigned an assist or a later action to the wrong ship. The correction uses the ship selected by the simulation for each award.",
+      "why": "An older scout can still earn Fame for helping a teammate after the pilot has switched to a raider. The pilot’s assist count belongs to the ship being flown.",
+      "detail": "All 178 focused checks passed, including tied direct and indirect contributions, a follow-up kill and capture in one update, a checkpoint and temporary bot cover. The comparisons include 25 support Fame on top of the basic 50. The overall payout remains unchanged."
     }
   ],
   "log": [
@@ -6827,6 +6838,10 @@
     {
       "at": "2026-12-14T01:34:30Z",
       "what": "Now: Build 49 remains live. Candidate 52 is in full testing. All 107,522 updates matched in the 24-client simulator. Testing a real gateway disconnect and long waits on constrained links."
+    },
+    {
+      "at": "2026-12-14T01:59:52Z",
+      "what": "Imported 5 items from tl-rate0200.json (1 added, 4 updated): Isolated a rough-link disconnect and corrected ship credit after an assist."
     }
   ],
   "playtest": {
