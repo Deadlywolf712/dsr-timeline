@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T12:36:46Z",
+  "updated": "2026-12-14T13:12:24Z",
   "now": {
     "at": "2026-12-14T12:36:46Z",
     "text": "Build 49 stays live. Build 55 passed the four-engine replay comparison but two local launches ran slowly. Investigating those and a memory sample. The separate camera, visitor and lesson fixes passed 203 checks together."
@@ -2029,9 +2029,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Check a memory sample during network correction",
-      "state": "The latest full run recorded a memory sample in each of two network correction paths. The test is running again on two machines. The zero-allocation requirement is unchanged.",
+      "state": "Isolated the allocation to two lookups after garbage collection. With both fixes, the measured paths stayed at zero across 20 forced collections. Snapshot row validation on a 12v12 sample fell from 47.4 to 36.0 microseconds on the Xeon.",
       "why": "Repeated allocations during prediction and rewind can cause stutter while playing online.",
-      "detail": "The previous build passed the isolated checks. Each new sample carries an estimated weight of 8,224 bytes in the sampling profiler. A separate check will test whether garbage collection triggers allocations even when the world and storage capacity stay fixed."
+      "detail": "The two changes were tested separately. The entity row lookup removed the pose and correction costs. Reading lengths through a shared typed array getter removed the snapshot validation cost. Validation ran faster in all 16 paired measurements. The laptop passed 42 cases including the old memory checks and a new regression that failed on the previous code. These times cover validation only."
     },
     {
       "id": "physics-crate-early-push",
@@ -2073,9 +2073,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 55 matched Node, Chromium, Firefox and WebKit across all 14,660 updates. Two local launches reached gameplay but fell below the speed limit, at 53.8 and 54.5 client updates per second. Build 49 remains live.",
+      "state": "Build 55 is being held. Three local launches averaged 53.4 to 54.5 updates per second. A profiled run passed all 86 checks but the host still lost about half a second of game time near launch.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "Both launches ran the host and the browser together on a busy machine. In both, the host slowed around launch and the client kept publishing pictures even as its simulation fell behind. The host recovered later. Both failures are recorded. Checking CPU contention and the launch workload separately, with the original speed requirement."
+      "detail": "A 600-tick warm-up also passed the launch checks, with about 0.72 s lost in the same window. Testing how much of this pause comes from starting the simulation and waiting for compressed updates. The next candidate includes the rewind allocation fix. Build 49 remains live."
     },
     {
       "id": "capture-probe-rim",
@@ -2106,9 +2106,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep fresh updates flowing on a slow connection",
-      "state": "An experiment that adjusts the send rate to the size of each update kept 14 of 16 pilots connected across four difficult two-minute runs. The longest gap still exceeded a second.",
+      "state": "The experimental host used compression dictionaries 13,195 times on difficult links and zero times in the clean control. All four difficult connections in the two-pilot runs stayed connected. The longest update gap was still 829 ms.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "Each run used four predicting clients, 20 bots, a 200 ms round trip, 50 ms jitter and 3% packet loss. Both disconnects occurred on the same Cross layout. The next check uses recent packet loss reported by the gateway to decide when to speed up. The 500 ms limit for five continuous seconds stays in place. This experiment is separate from the release candidate."
+      "detail": "Every dictionary was available when requested. All 309 sampled views agreed. One raw correction and two clock jumps remained. The host held close to 60 updates a second on average but some updates ran late. Keep testing before enabling this policy."
     },
     {
       "id": "assist-origin-settlement",
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "All eight full-armor deaths in three simulations were due to staying outside the map for five seconds. The client predicted the exact update for each, 10 to 19 updates before confirmation. Combat deaths need a separate score.",
+      "state": "On five fresh maps with pilots returning toward the fight, the test signaled 11 local deaths correctly and missed one. Median warning time was 217 ms. The same rule gave 111 correct warnings out of 113 for other ships.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "A simpler approach looking only for one armor missed all eight. The old test pilots were all circling the same way. Comparing them with pilots who turn both directions and return to play near the boundary. Measuring false alarms and missed deaths on separate matches. No early death effects are enabled."
+      "detail": "These results use five successive readings with the ship on its final armor point. A warning must match the same life within 30 ticks and arrive before confirmation. A separate earlier scene still produced a false warning. Keeping early effects off until more local cases establish reliability."
     },
     {
       "id": "rules-spawn-nested",
@@ -2208,6 +2208,17 @@
       "state": "The death notice arrived before a delayed update that introduced a visitor. The client forgot the notice because the visitor was absent. The fix eliminated three updates showing the ship as alive.",
       "why": "An old update should never make a confirmed dead ship appear able to fly or fire again.",
       "detail": "Replayed 9,000 updates of the same match. All 151 server deaths, all delivered death notices and 17,560 checked views agreed. The tests cover a correction still in progress and a later launch of the same ship."
+    },
+    {
+      "id": "perf-rematch-nav",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Spread route setup across the rematch countdown",
+      "state": "In eight paired runs after warm-up, median setup time fell from 42.1 to 31.2 ms. Three runs still had a later slow tick when they built the navigation grid.",
+      "why": "Moving the work to a different frame can leave a visible hitch even when the original transition is faster.",
+      "detail": "The route check and recorder tests passed. A complete match comparison on a busy laptop still had a longer wait between rounds. Testing smaller sections of the grid and checking the path chosen by each bot."
     }
   ],
   "log": [
@@ -7086,6 +7097,10 @@
     {
       "at": "2026-12-14T12:36:46Z",
       "what": "Now: Build 49 stays live. Build 55 passed the four-engine replay comparison but two local launches ran slowly. Investigating those and a memory sample. The separate camera, visitor and lesson fixes passed 203 checks together."
+    },
+    {
+      "at": "2026-12-14T13:12:24Z",
+      "what": "Imported 5 items from tl-caches1312.json (1 added, 4 updated): Isolate a rewind allocation and separate combat prediction from boundary timers"
     }
   ],
   "playtest": {
