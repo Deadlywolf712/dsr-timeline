@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T03:50:22Z",
+  "updated": "2026-12-14T04:26:30Z",
   "now": {
     "at": "2026-12-14T03:50:22Z",
     "text": "Build 49 remains live. The longer Cross stress test lost all four pilots after a minute. Crown kept all four. Testing delivery limits on slow connections. The latest 275 focused gameplay and network checks passed."
@@ -1067,14 +1067,14 @@
     },
     {
       "id": "triage-i02",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "physics",
       "since": "2026-11-28",
       "size": "medium",
-      "title": "Check stale contact slots after a collision ends",
-      "state": "The remake now has regression checks for inactive rows with both near and distant old contacts. Only the still-active slot transferred its contact data.",
+      "title": "Trace which contact forces survive a change of surface",
+      "state": "Replayed 6,820 recorded collisions. When the same faces stayed in contact, all 115,951 active point IDs fit the available range. Fifteen old IDs fell outside it when surfaces changed.",
       "why": "Old collision data should never leak into the next encounter.",
-      "detail": "A direct recording of the original engine at this boundary is still outstanding."
+      "detail": "In the first direct comparison, the original replaced the old points and divided the previous total impulse among four new ones. All 70 updates matched the earlier recording. Checking the remaining transitions against the original values before the solver runs."
     },
     {
       "id": "triage-i03",
@@ -2020,7 +2020,7 @@
       "title": "Match the change in velocity from a mass-scaled push",
       "state": "Verified all 13 dynamic mass values and four additional rounding cases. The original solver matched all 15 velocity components from five affected pushes replayed on isolated bodies. The former calculation differed on each push.",
       "why": "A rounded inverse mass is also read back when the game calculates a push. A one-step rounding difference can carry into the next physics update.",
-      "detail": "All five match recordings passed twice after checking the two changes. The previous control streams were byte-identical in a separate four-match set. Only 22 updates on Crown changed. Reverting mass readback alone restored them. Node, Chromium, Firefox and WebKit then agreed on all 49 tables at initialization and all 14,660 updates."
+      "detail": "The full suite found one test expecting exactly −10 on a tilted capsule. The original’s recorded unit mass predicts −9.999999046325684. The revised test checks that exact stored value and fails against the former calculation. The focused run passed 133 tests with one environment-specific skip. The earlier four-engine comparison matched over 14,660 updates."
     },
     {
       "id": "net-rewind-memory-repeat",
@@ -2062,9 +2062,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "The two-minute test exposed a late failure. On Cross all four pilots stayed for the first minute, then disconnected between about 67 and 103 seconds. All four completed the same two-minute test on Crown.",
+      "state": "In a two-minute stress comparison on Cross, two of four pilots finished with the existing delivery schedule. All four finished when the sender waited for earlier updates to be acknowledged. Three finished the equivalent Crown run.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "The host maintained 60 Hz. Five control windows also passed. The stress link combines 200 ms round trip, ±50 ms jitter and 3% loss. As the fight grew busier, sending an update consumed more of the available bandwidth. Testing how many unconfirmed updates to allow before pausing new sends. The existing delay rule is unchanged."
+      "detail": "That experiment also produced three abrupt corrections on Cross and one on Crown. It could leave an otherwise healthy long-distance connection at five updates a second after two brief stalls. Clean and burst controls stayed connected. Testing a change to distinguish intentional pauses in sending from actual delays. The live build and five-second rule are unchanged."
     },
     {
       "id": "release-check-speed",
@@ -2152,7 +2152,7 @@
       "title": "Check that recording match results cannot change play",
       "state": "The match report now passes a direct comparison of world state and every event column for a kill and a support award. The shared listener flags are immutable. The storage checker distinguishes a local loop variable from a shared function and still catches indirect writes.",
       "why": "Two matches with the same inputs need the same events and world state whether or not the server is recording pilot statistics.",
-      "detail": "The wider suite caught an ambiguous loop variable, a mutable set of flags and two powers of two in the mass calculation. The candidate uses exact limits. All 275 focused tests passed. The 46,410 simulation lines matched, as did two fresh runs of all five recordings. The full combined suite still needs to pass."
+      "detail": "The full Build 52 candidate suite finished with 26,541 passes and four failures across three files. The new candidate corrects the loop variable, listener flags, exact mass limits and the expected result of a unit-mass push. All four failures now pass in focused tests. The next combined run is still required."
     }
   ],
   "log": [
@@ -6903,6 +6903,10 @@
     {
       "at": "2026-12-14T03:50:22Z",
       "what": "Now: Build 49 remains live. The longer Cross stress test lost all four pilots after a minute. Crown kept all four. Testing delivery limits on slow connections. The latest 275 focused gameplay and network checks passed."
+    },
+    {
+      "at": "2026-12-14T04:26:30Z",
+      "what": "Imported 4 items from tl-0426.json (3 updated, 1 moved): Traced contact changes against the original and tested the limits of slower updates on uneven connections."
     }
   ],
   "playtest": {
