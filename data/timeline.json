@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T21:55:10Z",
+  "updated": "2026-12-14T22:30:38Z",
   "now": {
     "at": "2026-12-14T21:55:10Z",
     "text": "Build 49 remains live. One of ten gateway joins still lost early controls. The test now checks each pilot. A separate camera trial has 53 correct warnings and 48 missed deaths in 37 games. The ship-entry cost check is under review."
@@ -1553,9 +1553,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Make tests stop depending on where escorts happen to stand",
-      "state": "A cost test expected more than ten updates with ships entering view and got eight. All 360 updates rebuilt exactly. An earlier run had 14 such updates but added no neighbors, so it could pass without exercising the added traffic.",
+      "state": "Moving the first command from tick 35 to 36 changed how often ships entered view. Switching it back reproduced all 102 startup samples, every entry time and all bandwidth figures.",
       "why": "Every rules batch that moves a fight costs hours of sorting test failures that are not faults.",
-      "detail": "Keeping the original 12-player bandwidth check. A separate scene schedules twelve crossings with one neighboring ship just outside the view. Checking its arrival and removal and applying the same bandwidth limits to each flight."
+      "detail": "The original 360-update flight still measures traffic. A second flight must send one extra neighbor on exactly 12 scheduled crossings. Both flights passed the same separate cost limits in two builds. The existing expected failure for an offscreen ship after entry remains open."
     },
     {
       "id": "sound-results-menu-other",
@@ -2074,9 +2074,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 59 is packaged. The four engines agreed through all 14,660 simulation updates. The full suite is still running and flagged a ship-entry test. The browser speed check is waiting for a quiet computer.",
+      "state": "Build 59 stays off live. Its page drew 60 frames per second, while the game advanced 54.2 times per second against a minimum of 55. The local host lost about a second around launch.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "An earlier run drew 59.8 frames per second but advanced only 50.6 game updates per second. The test still requires at least 55. Build 49 remains live."
+      "detail": "The host fell to 38.4 updates per second. At the same time the processors outside the host group reached 95% utilization. Check launch and steady play separately. The full suite also flagged a replay discrepancy, a cost test and a background allocation."
     },
     {
       "id": "capture-probe-rim",
@@ -2184,9 +2184,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "In 37 of 108 planned simulated matches, the camera gave 53 correct warnings, zero false warnings and missed 48 local deaths. Of the 53 warnings, 51 came before the server event. Median lead was 33 ms over the server and 117 ms over local confirmation.",
+      "state": "In 45 of 108 planned simulated matches, 57 warnings matched local deaths, 56 deaths had no warning and there were no false warnings. Of the 57, 55 came before the server tick. The median lead over local confirmation was 117 ms.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "Peak movement improved on 47 warned lives and increased on one. Three large position corrections happened at the move from the respawn menu to launch countdown. The camera stayed still on each. The signal is still experimental. The server alone decides deaths, scores and respawn."
+      "detail": "A separate low-armor signal for other ships matched 1,263 of 1,279 observations before local confirmation. It gave 16 false warnings. Several observers can see the same death. The server continues to decide every death, reward and respawn."
     },
     {
       "id": "rules-spawn-nested",
@@ -2283,9 +2283,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Trace jumps while taking over a moving ship",
-      "state": "A delay after assigning the seat lost 134 controls across the two longest waits. Adjusting for the wait put all 1,732 checked controls on their assigned ticks in the new run. Across ten real gateway joins, nine first commands landed on time.",
+      "state": "All 12 first controls landed on time in one gateway trial. With added delays of 200 to 375 ms before the seat was processed, two of the next 12 pilots missed the first tick by one and two updates.",
       "why": "Players see the opening seconds too. A clean result later in the match can hide a jump during a join.",
-      "detail": "One pilot still waited 95 ticks for the server to use a command with 200 ms of round trip delay, jitter and 3% loss. The combined input agreement was 97.1%, which hides that bad start. Checking each pilot separately. A separate replay change prevented two 88-unit jumps in the reproduction. Six comparisons had higher underlying position error."
+      "detail": "The second trial matched 4,280 of 4,287 control samples. Averages hide the delayed first commands. Now testing the elapsed time from seat assignment to send, accounting for newer states already received."
     },
     {
       "id": "net-timer-packing-cost",
@@ -2305,9 +2305,20 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep bot-only support out of a returning pilot’s personal totals",
-      "state": "The bot-only example now credits the returning player with zero assists and zero Fame. A valid human contribution still earned one assist and 75 Fame. The Xeon passed 103 checks including handback, rating, recording and account credit.",
+      "state": "A pilot gets no personal credit for an assist earned solely by temporary cover, even when payment arrives after the pilot returns. A qualifying human contribution keeps its credit. The private branch has the fix.",
       "why": "If the player also helped, the contribution should stay eligible until its original deadline. Bot cover should never extend it for the player.",
-      "detail": "The separate reference run passed 164 checks with zero skips and flagged an undocumented connection between the server and simulation. A new comparison checks every event column and the full state with and without the observer."
+      "detail": "The state and every event column matched with and without the observer. The two type checks and 268 distinct checks across 19 files passed across the original and follow-up runs. This includes account totals, rating, streaks, repeated handovers and two awards in one update."
+    },
+    {
+      "id": "net-partial-contact-order",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Check collision order when only nearby objects are sent",
+      "state": "Three of 30 replays in one 12-player flight ended more than 0.01 units from the full-world replay. The largest difference was 0.169 units. The first movement difference appeared two updates after each starting point.",
+      "why": "Simulating only the part of the map sent to the player should preserve the motion of their own ship.",
+      "detail": "Both replays have the nearby ships and agree on the first step. Checking the test against the live client’s way of keeping collision groups. The original failure stays recorded."
     }
   ],
   "log": [
@@ -7314,6 +7325,10 @@
     {
       "at": "2026-12-14T21:55:10Z",
       "what": "Now: Build 49 remains live. One of ten gateway joins still lost early controls. The test now checks each pilot. A separate camera trial has 53 correct warnings and 48 missed deaths in 37 games. The ship-entry cost check is under review."
+    },
+    {
+      "at": "2026-12-14T22:30:38Z",
+      "what": "Imported 6 items from tl-1214-playback.json (1 added, 5 updated): Separate launch timing, ship-entry traffic and collision order in the client replay"
     }
   ],
   "playtest": {
