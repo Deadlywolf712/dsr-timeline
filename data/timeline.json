@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T05:03:37Z",
+  "updated": "2026-12-14T05:09:46Z",
   "now": {
     "at": "2026-12-14T05:03:37Z",
     "text": "Build 49 is live. Build 53 is in combined testing. The contact transfer and prediction checks passed. A moved barrier woke a sleeping pair in the original solver while the current game expects it to stay asleep. Checking the original movement call."
@@ -1089,14 +1089,14 @@
     },
     {
       "id": "triage-i04",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-11-28",
       "size": "medium",
-      "title": "Check which sleeping objects wake when a barrier moves",
-      "state": "A new barrier woke the overlapping sleeping pair in both implementations. Moving an existing barrier woke the pair in a direct test of the original solver. The current game test expects them to stay asleep.",
-      "why": "Unrelated objects should remain at rest. A matching original recording is still needed for full comparison.",
-      "detail": "The earlier summary read the game test’s asleep flags backwards. The far control stayed asleep. Checking the original movement call, its flags and different positions before deciding whether the game should change."
+      "title": "Check barrier placement and movement against the original",
+      "state": "The original and the game agree. A newly placed barrier woke both members of a sleeping pair. Moving an existing barrier with its normal following behavior left both asleep. The distant object slept throughout.",
+      "why": "Unrelated objects should remain at rest. Newly placed walls and moving walls use different rules in the original game.",
+      "detail": "The original has two ways to move a fixed object. The first experiment used the general movement call, which wakes the pair. The original barrier uses a different setting, documented in the earlier physics review. Replaying both settings at the same location after 500 quiet updates resolved the difference. The gameplay code stays as it is."
     },
     {
       "id": "triage-i05",
@@ -6927,6 +6927,10 @@
     {
       "at": "2026-12-14T05:03:37Z",
       "what": "Now: Build 49 is live. Build 53 is in combined testing. The contact transfer and prediction checks passed. A moved barrier woke a sleeping pair in the original solver while the current game expects it to stay asleep. Checking the original movement call."
+    },
+    {
+      "at": "2026-12-14T05:09:46Z",
+      "what": "Imported 1 items from tl-0507.json (1 moved): Confirmed why placement wakes sleeping bodies and following a moving shield does not."
     }
   ],
   "playtest": {
