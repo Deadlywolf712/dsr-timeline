@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T11:27:02Z",
+  "updated": "2026-12-14T11:59:35Z",
   "now": {
     "at": "2026-12-14T11:27:02Z",
     "text": "Build 49 stays live. All 107,241 checked updates matched the host with 24 pilots predicting in simulated time. Real-time tests reproduced a camera jump at death and long gaps on difficult connections. Testing those separately."
@@ -1251,9 +1251,9 @@
       "area": "graphics-and-speed",
       "since": "2026-12-04",
       "title": "Smooth the 33 to 50 ms frame burst right after loading finishes on weak CPUs",
-      "state": "Measured and named in the GPU hunt; no owner assigned yet.",
+      "state": "On the integrated AMD GPU, all 19 graphics scenes passed. All 3,398 requests used pipelines from the manifest and none had to be built after the loading screen cleared. The cause of the short frame burst on slower CPUs remains open.",
       "why": "Prevents a brief stutter right as the match opens on weaker processors.",
-      "detail": ""
+      "detail": "The complete set exceeded the ten-minute limit when submitted as one group. The same scenes passed as two named batches, with no validation, console or page errors. This checks pipeline availability. Frame times need separate measurements."
     },
     {
       "id": "net-parked-snd1-int1",
@@ -2062,9 +2062,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "A test with a real network gateway reproduced a 79.5-unit camera jump on the update that confirmed the pilot’s death. The ship and camera both moved on that update. The later cut to the respawn menu is a separate transition.",
+      "state": "On a real gateway with simulated packet loss, the camera moved 155.5 units in one frame after a death. The experimental camera limited the biggest step to 21.5 units on the same updates. It reached the confirmed position within 180 ms.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "The test followed the pilot and camera one tick at a time under simulated delay and packet loss. It ran the game’s camera code without drawing frames. In a separate run the host disconnected one pilot after five straight seconds at or above 500 ms. Measuring the camera path and the delivery delay separately."
+      "detail": "The server had already sent the death and its location 16 updates before the final body position arrived. Testing whether the camera can use the earlier confirmation. Six new tests failed on the old camera. The revised camera passed 38 checks, including 30, 60 and 144 Hz playback. The original correction counter still recorded the snap. The transport test remains red."
     },
     {
       "id": "release-check-speed",
@@ -2175,6 +2175,28 @@
       "state": "Eleven of 24 gently spinning asteroids came to rest. All eleven kept their earlier spin internally after they stopped. The simulation and network predictor now clear that value. The new checks match 156,600 original motion values.",
       "why": "A sleeping object can be read by the collision system or receive an impulse before its next physics update.",
       "detail": "The separate multi-body test matched 989,450 motion values and all 39,578 sleep decisions when run without flight commands, as in the recording. In a running match, a pilot’s flight controller keeps the ship awake. The check also preserves that behavior in the game."
+    },
+    {
+      "id": "net-death-prediction",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Measure advance warning of a ship’s death",
+      "state": "On three matches, six local warnings were correct and six local deaths had no warning. Other ships produced 130 warnings. Two were premature and one came after confirmation. Testing on different matches before showing anything early.",
+      "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
+      "detail": "Count the first warning per observer and life. A successful warning must precede confirmation and match the same ship and life within half a second. The target is at least 95% precision with enough lead time to improve the picture. Track missed deaths separately. Deaths, rewards and respawns remain authoritative."
+    },
+    {
+      "id": "rules-spawn-nested",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Wait for each scripted object’s own trigger",
+      "state": "Starting Group 12 in the fifth lesson sector made eight effect objects live too soon. A second bug let a recreated object inherit the previous copy’s disabled state. Both fixes passed the focused checks.",
+      "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
+      "detail": "Three new tests failed on the earlier version. The revised branch passed 60 checks, including copy and network restore, listener timing and the original Sector 05 group. Simultaneous copies of the same object still need review."
     }
   ],
   "log": [
@@ -7037,6 +7059,10 @@
     {
       "at": "2026-12-14T11:27:02Z",
       "what": "Now: Build 49 stays live. All 107,241 checked updates matched the host with 24 pilots predicting in simulated time. Real-time tests reproduced a camera jump at death and long gaps on difficult connections. Testing those separately."
+    },
+    {
+      "at": "2026-12-14T11:59:35Z",
+      "what": "Imported 4 items from tl-signal1200.json (2 added, 2 updated): Trace the delayed death camera and check nested lesson triggers and graphics coverage"
     }
   ],
   "playtest": {
