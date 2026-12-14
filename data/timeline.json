@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T04:26:31Z",
+  "updated": "2026-12-14T04:56:00Z",
   "now": {
     "at": "2026-12-14T04:26:31Z",
     "text": "Build 49 remains live. All measured body, contact and impulse values matched across 6,820 recorded collision scenes. The experimental network changes still show sudden corrections on rough connections. No deployment yet."
@@ -1067,14 +1067,14 @@
     },
     {
       "id": "triage-i02",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-11-28",
       "size": "medium",
       "title": "Trace which contact forces survive a change of surface",
-      "state": "Replayed 6,820 recorded collisions. When the same faces stayed in contact, all 115,951 active point IDs fit the available range. Fifteen old IDs fell outside it when surfaces changed.",
+      "state": "Found all 15 old point IDs that fell outside the new range in 6,820 recorded collision scenes. Every one came from a change of surface. The original replaced the points and shared the old total impulse between the new ones.",
       "why": "Old collision data should never leak into the next encounter.",
-      "detail": "In the first direct comparison, the original replaced the old points and divided the previous total impulse among four new ones. All 70 updates matched the earlier recording. Checking the remaining transitions against the original values before the solver runs."
+      "detail": "Replayed all 384 updates in the eight affected scenes directly against the original. All 249 values at 83 active points matched, including the reversed creation order. Dropping the contribution of the discarded points failed the new test. After a forced prediction error, both the corrected client and a new client matched the host on all 212 following updates. In 115,951 checks with unchanged faces, no old point fell outside the active range."
     },
     {
       "id": "triage-i03",
@@ -1089,14 +1089,14 @@
     },
     {
       "id": "triage-i04",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "physics",
       "since": "2026-11-28",
       "size": "medium",
       "title": "Check which sleeping objects wake when a barrier moves",
-      "state": "The remake passed a placement and movement test after 500 updates with two linked objects and a distant control. It checks both the immediate and following update.",
+      "state": "After 500 quiet updates, moving the barrier onto the first sleeping object woke both members of its group immediately. The distant control stayed asleep. The first direct original-game test agrees with that result.",
       "why": "Unrelated objects should remain at rest. A matching original recording is still needed for full comparison.",
-      "detail": "11-28 rules audit question #4 (covers finding B12)."
+      "detail": "The original test used a rigid sphere and a larger attached sphere on each moving object. Their boxes overlapped without a contact response. Next compare a newly placed barrier and a barrier reaching multiple groups together."
     },
     {
       "id": "triage-i05",
@@ -1727,9 +1727,9 @@
       "area": "netcode",
       "size": "small",
       "title": "Reuse the sizes of unchanged snapshot tables",
-      "state": "The current network reader already shares empty table changes. Reusing table sizes cut a separate client calculation for two worlds from about 55 to 0.9 microseconds on the same machine.",
+      "state": "A diagnostic reported zero snapshot time even when the server spent much of the update sending state. The profiler missed the current server call path. Its correction passed two new tests that failed on the old tool.",
       "why": "The simulation worker calculates the required buffer size before each update to the page.",
-      "detail": "The one-world calculation went from 28 to 0.5 microseconds. Counting live rows went from 18 to 1.1. The byte counts matched in each case. These are isolated timings. The next checks cover copies shared between workers, resized tables and replays."
+      "detail": "With 24 simulated connections, publication occupied about 68% to 73% of sampled tick time across two maps. Comparing the state columns and preparing changes were major costs. This is an isolated workload. The real 24-connection run also found long ticks dominated by publication. Measuring changes against the exact bytes sent."
     },
     {
       "id": "perf-steady-per-picture-garbage",
@@ -1929,9 +1929,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The candidate sustained 60 Hz with four, six and eight predicting clients in separate one-minute clean matches through the real gateway. Eight clients used about five of the six available CPU cores together with the host.",
+      "state": "The host sustained 60 updates a second with 24 active local WebTransport connections in a 36-second window. Two clients ran full prediction and 22 generated inputs and processed updates without predicting.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "At eight clients the slowest client’s 99th percentile frame took 14.02 ms. The server’s was 13.65 ms. Its longest single tick took 28.47 ms. No missing pieces, clock jumps or sudden position resets in the clean runs. All 107,522 accepted updates matched across six 24-client simulations. A real-time trial with 24 predicting clients still needs more capacity."
+      "detail": "Nine clean runs covered 8 to 24 connections. At 24, the host’s 99th percentile tick took 15.3 ms and the longest took 23.6 ms. It lost no simulation time and no view checks disagreed. Snapshot work took 15.5 ms on the slowest tick. Earlier, eight clients with full prediction and 16 bots held 60 Hz for one minute. Sustained 24-client prediction in real time is still open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2062,9 +2062,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "In a two-minute stress comparison on Cross, two of four pilots finished with the existing delivery schedule. All four finished when the sender waited for earlier updates to be acknowledged. Three finished the equivalent Crown run.",
+      "state": "Waiting for progress on two outstanding updates kept all eight pilots connected across two difficult two-minute tests, four on Cross and four on Crown. Each run still counted two sudden position changes.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "That experiment also produced three abrupt corrections on Cross and one on Crown. It could leave an otherwise healthy long-distance connection at five updates a second after two brief stalls. Clean and burst controls stayed connected. Testing a change to distinguish intentional pauses in sending from actual delays. The live build and five-second rule are unchanged."
+      "detail": "The first scheduling fix could leave a recovered high-latency link slow. A further change restored one send every tick across all six clean recovery cases. Its longer combined network run exceeded the test time limit, so validation continues in smaller groups. No change to the high-ping rule."
     },
     {
       "id": "release-check-speed",
@@ -6911,6 +6911,10 @@
     {
       "at": "2026-12-14T04:26:31Z",
       "what": "Now: Build 49 remains live. All measured body, contact and impulse values matched across 6,820 recorded collision scenes. The experimental network changes still show sudden corrections on rough connections. No deployment yet."
+    },
+    {
+      "at": "2026-12-14T04:56:00Z",
+      "what": "Imported 5 items from tl-0455.json (3 updated, 2 moved): Verified contact transfers and correction replay, measured a full host and isolated a profiling error."
     }
   ],
   "playtest": {
