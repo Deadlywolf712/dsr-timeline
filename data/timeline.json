@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T02:39:06Z",
+  "updated": "2026-12-14T03:08:57Z",
   "now": {
     "at": "2026-12-14T02:39:06Z",
     "text": "Build 49 stays live. The same rough connection dropped pilots on both versions in isolated tests. Checking the recovery change on a real gateway. Eight of 13 release test groups have passed."
@@ -1899,7 +1899,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "Of the original 489 items, 319 had their planned work delivered by Landing 38, 80 were deliberate, 79 were disproved and 11 needed more work. New discoveries and narrower follow-ups are tracked separately.",
       "why": "The earlier estimate treated every planned item as finished, including work explicitly deferred during review.",
-      "detail": "The updated report covers 55,016 functions. It removes 846 duplicate counts and resolves 23 stale flags against later fixes and named behavior tests. In the remaining 140 function entries, one is graded medium impact and 139 low. They can describe the same behavior. The latest review passed 237 checks with one original-only check pending on a machine with the game files."
+      "detail": "The candidate report lists 136 open entries across 55,016 original functions. One has medium impact and 135 have low impact. Several entries can describe the same match behavior. The latest review closed four entries and corrected the descriptions of 20 others using later code and tests. The combined check passed 221 tests with one file-origin check awaiting the reference machine."
     },
     {
       "id": "effects-finish-line",
@@ -2053,7 +2053,7 @@
       "title": "Reduce memory used to decide which scenery is visible",
       "state": "Four browser recordings showed repeated allocations while testing scenery visibility. An isolated change stores the six camera planes in a reusable array. Across 494,640 comparisons, the same objects remained visible.",
       "why": "This runs every frame for many rock and structure placements, including while the renderer is warming up.",
-      "detail": "Over eight paired runs, the calculation took 10.4 instead of 11.6 microseconds on the laptop and 13.9 instead of 15.2 on the Xeon. This is one calculation. A full match frame includes other work. A browser check and a check with original data remain."
+      "detail": "Two processors ran the isolated calculation 8% and 11% faster. A five-run browser comparison on the 9900X showed about 60 frames per second in both versions. The differences in page and rendering time were smaller than variation between runs of the same build. These diagnostic samples lack independent picture verification. No claim of faster frames."
     },
     {
       "id": "net-rough-link-delivery",
@@ -2062,9 +2062,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "The connection problem also occurs in Build 49. Two one-minute trials on a private test copy lost one pilot, then three. Candidate 52 lost two in each trial. Each started with four pilots on the same real gateway setup.",
+      "state": "The first recovery candidate kept all four pilots through both one-minute stress runs. The two earlier versions had each lost four of eight across the same runs. Longest pause on this candidate was 543 ms.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "The failures combined 200 ms round trip, ±50 ms jitter and 3% loss. All four stayed connected in the clean, delay-only, delay with 3% loss and burst-loss controls on both builds. The host held 60 Hz. The longest individual gap was 651 ms on Build 49 and 1,493 ms on the candidate. Measuring the delivery change next."
+      "detail": "At 200 ms round trip, ±50 ms jitter and 3% loss, individual players saw 9 to 21 updates per second. All four controls passed. The host held 60 Hz. One older test caught a premature reliable update. The revision lets the normal datagram rate slow down twice before trying that recovery. Testing the revision over longer matches and a second map."
     },
     {
       "id": "release-check-speed",
@@ -2106,9 +2106,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep fresh updates flowing on a slow connection",
-      "state": "On Crown, the recovery experiment brought the worst gap down from 2.07 seconds to 0.53 on a 60 KB/s simulated path with a short queue. The same five controls kept the same update counts.",
+      "state": "A simulator comparison now keeps a consistent packet-loss pattern on the input path when snapshot traffic changes. The second recovery version cut a short-queue pause from 1,167 to 483 ms and a deep-queue pause from 550 to 267 ms.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "A stalled client gets a bounded chance to receive a complete update. If delivery slows down again after a rate increase, the client waits longer before another increase. All three new tests failed on the old server and passed with the change. They check that an unaffected player keeps a full rate and that each received update matches the host. Real gateway checks remain open."
+      "detail": "These two-player simulations ran on Crown with a 60 KB/s datagram limit. The new option gives each player independent random sequences for the two directions and two kinds of delivery. Original burst and jitter control runs delivered the same number of complete updates in both versions. The real gateway shares capacity across both kinds of delivery."
     },
     {
       "id": "assist-origin-settlement",
@@ -2131,6 +2131,17 @@
       "state": "Eleven of 14 collision meshes have fewer than 502 triangles in total. Across the remaining three, every query spanning up to 264 units along both horizontal axes in the mesh frame meets at most 501 triangles.",
       "why": "A large enough query might retain a different set of nearby triangles, which could change a later collision.",
       "detail": "A deliberately oversized 265-unit query spanning the full height reached 504 triangles. In 9,200 simulated updates, the largest of 1,427 queries against these large meshes spanned 122.73 units. The most triangles returned at once was 17. What the original would do with an oversized list is still unknown. The solver keeps the full list."
+    },
+    {
+      "id": "seat-credit-ties",
+      "lane": "built",
+      "area": "rules",
+      "since": "2026-12-14",
+      "size": "small",
+      "title": "Verify tie results and medals after a pilot leaves",
+      "state": "The game follows the chosen rule. An empty seat contributes nothing. A bot that replaces a departing pilot inherits the seat’s Fame and captures. A new human starts at zero.",
+      "why": "A seat change just before a match ends can change both the winner and the capture medal.",
+      "detail": "Tests end a real hosted match with both teams out of tickets. They check the result and capture medal with and without a replacement bot, then repeat with a new human pilot. Temporary cover after hiding a tab is a separate case and keeps bot earnings out of the pilot’s personal record."
     }
   ],
   "log": [
@@ -6865,6 +6876,10 @@
     {
       "at": "2026-12-14T02:39:06Z",
       "what": "Now: Build 49 stays live. The same rough connection dropped pilots on both versions in isolated tests. Checking the recovery change on a real gateway. Eight of 13 release test groups have passed."
+    },
+    {
+      "at": "2026-12-14T03:08:57Z",
+      "what": "Imported 5 items from tl-evidence0308.json (1 added, 4 updated): First real recovery passes and revised rule checks."
     }
   ],
   "playtest": {
