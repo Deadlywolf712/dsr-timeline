@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-13T23:38:57Z",
+  "updated": "2026-12-14T00:11:42Z",
   "now": {
     "at": "2026-12-13T23:38:57Z",
     "text": "Build 49 is live. A crate pushed before its first physics step exposed a rounding error in the next package. The corrected candidate is in replay testing. Checking the longest frames during play remains a priority."
@@ -2013,14 +2013,14 @@
     },
     {
       "id": "physics-mass-push",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-13",
       "size": "medium",
       "title": "Match the change in velocity from a mass-scaled push",
       "state": "Verified all 13 dynamic mass values and four additional rounding cases. The original solver matched all 15 velocity components from five affected pushes replayed on isolated bodies. The former calculation differed on each push.",
       "why": "A rounded inverse mass is also read back when the game calculates a push. A one-step rounding difference can carry into the next physics update.",
-      "detail": "Two test machines agreed on all five match recordings. Only 41 of 22,140 update fingerprints changed. All player input bytes were identical. Reverting just the mass readback restored every former result. Rechecking the two updated recordings and a separate four-match replay."
+      "detail": "All five match recordings passed twice after checking the two changes. The previous control streams were byte-identical in a separate four-match set. Only 22 updates on Crown changed. Reverting mass readback alone restored them. Node, Chromium, Firefox and WebKit then agreed on all 49 tables at initialization and all 14,660 updates."
     },
     {
       "id": "net-rewind-memory-repeat",
@@ -2035,14 +2035,36 @@
     },
     {
       "id": "physics-crate-early-push",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-13",
       "size": "small",
       "title": "Apply a push before the first physics step in the correct rotation",
       "state": "The crate and its physics motion start with slightly different rotations. The game and an old test both used the wrong rotation. The original solver confirmed the difference on four tilted crates.",
       "why": "A newly spawned crate can receive several pushes before the solver publishes its first movement. Rotating the spin out and back loses precision.",
-      "detail": "All four tilted examples and all 32 rotating starts now match. Each rotating crate received two pushes before the first update and a third after it. Repeating the sequence across a network restore produced the same motion. The previous candidate stays out of the playtest."
+      "detail": "Four tilted controls, 32 rotating starts, repeated pushes and network restores now match. Two Freeplay recordings also changed. In one, opening a crate at update 199 moved eight pickups. Both 1,800-update event sequences were unchanged, and restoring the older crate setup alone restored the old fingerprints. All 19 Freeplay checks passed."
+    },
+    {
+      "id": "gpu-frustum-work",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Reduce memory used to decide which scenery is visible",
+      "state": "Four browser recordings showed repeated allocations while testing scenery visibility. An isolated change stores the six camera planes in a reusable array. Across 494,640 comparisons, the same objects remained visible.",
+      "why": "This runs every frame for many rock and structure placements, including while the renderer is warming up.",
+      "detail": "Over eight paired runs, the calculation took 10.4 instead of 11.6 microseconds on the laptop and 13.9 instead of 15.2 on the Xeon. This is one calculation. A full match frame includes other work. A browser check and a check with original data remain."
+    },
+    {
+      "id": "net-rough-link-delivery",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "large",
+      "title": "Reduce long waits for server updates on uneven connections",
+      "state": "In a one-minute trial with four predicting clients, 200 ms round-trip delay, 50 ms jitter and 3% loss, the longest gap between fresh updates reached 551 ms. All four predictions kept advancing. This gap is much longer than in the simulated link test.",
+      "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
+      "detail": "Reducing the snapshot rate alone did not resolve the gaps. A controlled test will measure the cost and benefit of sending extra recovery data, including how often it restores missing updates. The live settings are unchanged."
     }
   ],
   "log": [
@@ -6721,6 +6743,10 @@
     {
       "at": "2026-12-13T23:38:57Z",
       "what": "Now: Build 49 is live. A crate pushed before its first physics step exposed a rounding error in the next package. The corrected candidate is in replay testing. Checking the longest frames during play remains a priority."
+    },
+    {
+      "at": "2026-12-14T00:11:42Z",
+      "what": "Imported 4 items from tl0012.json (2 added, 2 moved): Verified the revised motion across four engines and traced two Freeplay recordings"
     }
   ],
   "playtest": {
