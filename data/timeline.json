@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T19:12:13Z",
+  "updated": "2026-12-14T19:44:29Z",
   "now": {
     "at": "2026-12-14T19:12:13Z",
     "text": "Build 49 is live. All four engines matched 14,660 updates in the private candidate. A separate network test caught a launch seven ticks early. The fix passed the direct client checks. Browser input timing and gateway memory remain under review."
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "The low-armor experiment gave 74 correct warnings for 112 local deaths in 39 simulated matches. Of those, 68 came before the server event, one at the same update and five while confirmation was on the way. Median lead to the server was 83 ms and to client confirmation 200 ms.",
+      "state": "A stricter experiment gave 15 correct warnings across 33 local deaths in ten distinct simulated matches. No false warnings yet. It missed 18 deaths, including sudden losses from full health. This sample is too small to establish 95% precision.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "Three duplicate trials are excluded. In 52 warned cases with both views measured, 40 had a smaller peak step and none a larger one. The revised experiment also checks the incoming damage. Its 58 checks cover three refresh rates, repairs, shield recovery, a surviving ship at one armor and interrupted frames. It remains separate from the release."
+      "detail": "The earlier low-armor method gave 74 correct warnings for 112 deaths. The newer version checks damage, repairs and immunity. Three added tests caught a camera drifting after a stop or moving against the ship. All 49 camera tests passed after limiting the effect to slowing the current movement. The server still confirms every death. This experiment is outside the release."
     },
     {
       "id": "rules-spawn-nested",
@@ -2249,9 +2249,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Stop a delayed join from pulling a pilot back to countdown",
-      "state": "A second problem showed up at respawn. When eight updates arrived before the first control, one client applied a command seven ticks before the tick it had sent to the server. It then reversed the launch during replay.",
+      "state": "The direct client applied commands for ticks 78 and 92 at tick 71. The corrected client applied both on their assigned ticks. Across three two-pilot trials with the Rust gateway, all 38,455 commands matched their recorded ticks. No launch reversed.",
       "why": "Reversing a launch can suddenly move the camera back to the starting point.",
-      "detail": "The direct client now lines up its picture before applying the first control. The original showed commands for ticks 78 and 92 at tick 71. The fix showed them at 78 and 92. All 43 checks and both type checks passed on the Xeon, including the intentional two-tick delay. Checking the browser worker and another real gateway run separately."
+      "detail": "The worker test now copies the input history before the sender reuses the message. It checks a single press against the earliest accepted command. Reading the newest of eight had overstated the arrival margin by seven ticks. The three measured raw corrections after warmup occurred during death or launch selection, with no movement in the confirmed camera. Earlier jumps while flying are tracked separately."
     },
     {
       "id": "net-gateway-update-count",
@@ -2273,7 +2273,29 @@
       "title": "Check gateway memory after repeated joins and exits",
       "state": "All 12,000 sessions finished with the same ten open handles at each reading. Memory grew by 7.58 MiB over the last 4,000 sessions, above the 6 MiB limit.",
       "why": "A server should stay responsive through many matches without accumulating resources from old connections.",
-      "detail": "The Rust gateway source is unchanged since the live build. Repeating the measurement in isolation and comparing memory held by the process with allocations still in use."
+      "detail": "The Rust source matches the live build. In a separate 5,000-session test, live memory and allocation count showed no growth over the last 3,000 sessions. A longer test will compare the two measures at the same points. The 6 MiB limit stands."
+    },
+    {
+      "id": "net-startup-pilot-corrections",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Trace jumps while taking over a moving ship",
+      "state": "Before the timed window, two views of flying ships jumped about 115 and 137 units in a single update. The same symptom appeared with other pilots in earlier trials. The test now records movement before the counters reset.",
+      "why": "Players see the opening seconds too. A clean result later in the match can hide a jump during a join.",
+      "detail": "Recording the predicted position, newest server position, control history and movement through each correction. Checking a steady 200 ms link separately from a 200 ms link with jitter and loss."
+    },
+    {
+      "id": "net-timer-packing-cost",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "small",
+      "title": "Check the cost of encoding running timers",
+      "state": "In the latest full test, 64 extra rows added about 1,076 bytes per update to the encoder. The limit is 512 bytes. Earlier runs of this check stayed under the limit.",
+      "why": "Repeated allocations while preparing updates for many pilots can interrupt play.",
+      "detail": "Checking the unchanged timer encoder in isolation and measuring the cost across four row counts. The deliberate allocation in the test stays as a control."
     }
   ],
   "log": [
@@ -7240,6 +7262,10 @@
     {
       "at": "2026-12-14T19:12:13Z",
       "what": "Now: Build 49 is live. All four engines matched 14,660 updates in the private candidate. A separate network test caught a launch seven ticks early. The fix passed the direct client checks. Browser input timing and gateway memory remain under review."
+    },
+    {
+      "at": "2026-12-14T19:44:29Z",
+      "what": "Imported 5 items from tl-1214-1944.json (2 added, 3 updated): Correct the worker timing test and cover startup movement and timer memory"
     }
   ],
   "playtest": {
