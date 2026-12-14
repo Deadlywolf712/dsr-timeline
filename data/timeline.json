@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T04:56:04Z",
+  "updated": "2026-12-14T05:03:36Z",
   "now": {
     "at": "2026-12-14T04:56:04Z",
     "text": "Build 49 is live. Build 53 is in combined testing. All eight recorded changes of contact surface matched the original. A clean 24-connection run held 60 Hz with two predicting clients. Testing longer delays and the remaining slow frames."
@@ -1094,9 +1094,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Check which sleeping objects wake when a barrier moves",
-      "state": "After 500 quiet updates, moving the barrier onto the first sleeping object woke both members of its group immediately. The distant control stayed asleep. The first direct original-game test agrees with that result.",
+      "state": "A new barrier woke the overlapping sleeping pair in both implementations. Moving an existing barrier woke the pair in a direct test of the original solver. The current game test expects them to stay asleep.",
       "why": "Unrelated objects should remain at rest. A matching original recording is still needed for full comparison.",
-      "detail": "The original test used a rigid sphere and a larger attached sphere on each moving object. Their boxes overlapped without a contact response. Next compare a newly placed barrier and a barrier reaching multiple groups together."
+      "detail": "The earlier summary read the game test’s asleep flags backwards. The far control stayed asleep. Checking the original movement call, its flags and different positions before deciding whether the game should change."
     },
     {
       "id": "triage-i05",
@@ -6919,6 +6919,10 @@
     {
       "at": "2026-12-14T04:56:04Z",
       "what": "Now: Build 49 is live. Build 53 is in combined testing. All eight recorded changes of contact surface matched the original. A clean 24-connection run held 60 Hz with two predicting clients. Testing longer delays and the remaining slow frames."
+    },
+    {
+      "at": "2026-12-14T05:03:36Z",
+      "what": "Imported 1 items from tl-wake-correction.json (1 updated): Corrected the reading of the sleeping flags. Placement agrees and the difference on movement is under review."
     }
   ],
   "playtest": {
