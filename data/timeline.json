@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T00:43:44Z",
+  "updated": "2026-12-14T00:44:56Z",
   "now": {
     "at": "2026-12-14T00:43:44Z",
     "text": "Build 49 is live. Candidate 52 is in the full suite. The latest 24-client simulation matched 97,854 player views. Real connection loss and slow updates on a busy machine need more work before release."
@@ -1929,9 +1929,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The current candidate matched all 97,854 checked player views across six runs in simulated time with 24 predicting clients. No client was reset to a different position or lost its clock.",
+      "state": "Correction to the simulated 24-client results. All 97,854 checked views matched, but the two trials labeled as burst loss used independently scattered loss. Their 27,300 checks cover scattered loss. The real gateway uses a separate relay and did run bursts.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "Cross and Crown each ran on clean, burst-loss and delayed lossy links. The longest simulated gap was 117 ms. The earlier real gateway trial with eight predictors and 16 bots sustained 60 Hz for one minute on a clean link. Its slowest client spent 13.43 ms at the 99th percentile. A sustained real-time run with 24 predicting clients remains open."
+      "detail": "The remaining 70,554 comparisons covered clean and high-jitter links on Cross and Crown. The simulator needs to apply the requested burst length and prove the loss pattern before those two runs count as burst tests. Eight real predicting clients held 60 Hz with 16 bots on a clean link. A sustained real-time run with 24 predictors remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2087,6 +2087,17 @@
       "state": "Found examples in both directions. The game could include a probe that should be outside, or ignore a drone that should block the point. The correction passed 162 focused checks, keeping the chosen capture strengths.",
       "why": "When an object sits right on the edge, a rounding difference can decide whether the other team is allowed to keep capturing.",
       "detail": "The test uses the rounded separation from the ship query on equal shapes and includes all 12 package probes. Combined checks kept all 46,410 simulation lines and five match recordings. The order of simultaneous visits remains a separate question."
+    },
+    {
+      "id": "test-net-burst",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "small",
+      "title": "Verify the loss pattern in the multiplayer simulator",
+      "state": "The simulated-link runner passed the loss percentage to its network model but omitted the burst parameter. The affected runs had the wrong label.",
+      "why": "Four consecutive missing packets can cost an entire snapshot even when isolated packet losses would be repaired.",
+      "detail": "Correcting the preset, checking packet sequences and re-running both 24-client maps. Real gateway trials use their own packet relay."
     }
   ],
   "log": [
@@ -6781,6 +6792,10 @@
     {
       "at": "2026-12-14T00:43:44Z",
       "what": "Now: Build 49 is live. Candidate 52 is in the full suite. The latest 24-client simulation matched 97,854 player views. Real connection loss and slow updates on a busy machine need more work before release."
+    },
+    {
+      "at": "2026-12-14T00:44:56Z",
+      "what": "Imported 2 items from tl0045.json (1 added, 1 updated): Corrected the description of the two earlier simulated packet loss tests"
     }
   ],
   "playtest": {
