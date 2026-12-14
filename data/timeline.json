@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T17:06:08Z",
+  "updated": "2026-12-14T17:52:25Z",
   "now": {
     "at": "2026-12-14T17:06:08Z",
     "text": "Build 49 stays live. The next package agreed across four engines but slowed down in the local launch test. Investigating CPU contention, an aborted request during connection refusal and sudden camera movement. The next network changes passed 95 focused checks together."
@@ -715,14 +715,14 @@
     },
     {
       "id": "net-november-keep-fixes",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-11-26",
+      "size": "large",
       "title": "Check and re-lock November online fixes reviewed KEEP",
-      "state": "To be confirmed: built and reviewed KEEP in November, but most code is absent on main and some areas were later touched by newer fixes.",
+      "state": "Five November checks failed against the newer code. I reproduced two cases where an update missing its hit counters could replace an earlier complete update. A third failure showed an unnecessary lobby broadcast for a player who had no place on the roster yet.",
       "why": "Covers hidden-tab disconnects, an unusable snapshot replacing a usable one, late own-ship correction restart, WebSocket input framing, direct seat admission, clean pending-loadout rosters, and needless lobby broadcasts.",
-      "detail": "",
-      "size": "large"
+      "detail": "All five delivery cases now pass, along with the roster check. Two old expectations needed review. The decoder gets five seconds from its return to a visible page. Also, a returning ship update can still lack required collision history. The new check waits for that history. Repeating on more packet orders, task deadlines and pause lengths."
     },
     {
       "id": "rules-november-simfix-check",
@@ -1083,9 +1083,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Verify which capsule contacts can trigger an effect",
-      "state": "The original reported the same contact on both sides of each pair. The candidate now matches the recorded point on three capsule hulls in all 36 cases, including tilted approaches and both creation orders.",
+      "state": "The original applies the direct effect to the object that was struck. A separate field can reach a nearby ship. Twelve fresh crystal recordings cover two moving shapes, three positions and both creation orders. The existing 36 hull contacts still agree.",
       "why": "A recorded difference only matters to gameplay when the two shapes can meet.",
-      "detail": "The largest coordinate error was under 0.000005 world units. Using the original local endpoints fixed all 18 failing test cases. All 160 focused checks passed, including the 6,820-scene comparison and both type checks, and every simulation sample and match recording stayed unchanged. The existing impact surface rule stays. The original gameplay recipient is a separate check."
+      "detail": "In two prepared scenes, keeping the impact on the struck surface changes whether a nearby shield takes 7.5 damage. The contacted object is the same. All 33 focused checks passed, including a local copy and a fresh join. The original field centers are calculated from its recorded geometry and callback. The complete original encounter with that extra ship was not recorded."
     },
     {
       "id": "triage-i04",
@@ -2073,9 +2073,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 57 is on hold. Node, Chromium, Firefox and WebKit agreed on all 14,660 recorded updates. The private package lists 16,244 files with none missing. Its desktop test then lost 6.4 seconds of game time during the observation window.",
+      "state": "Build 57 is held. In a second shared-desktop test the page drew 59.8 frames per second and the client advanced 50.6 updates per second. The test lost 1.6 seconds, down from 6.4 in the first run. The same build was used both times.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "The page drew 59.5 frames per second, while the client advanced 27.8 updates per second and the server view advanced 28.5. Other cores reached 98% busy. The refused connection stayed out as intended, but one startup request aborted. Measuring how much CPU the local test uses and checking the request separately. Build 49 stays live."
+      "detail": "Four separate Xeon tests ran at about 60 updates per second once flying with no lost clock time. Starting network work earlier shortened the slowest snapshot build from 38–41 to 13–17 ms but the longest delivery gap grew. That experiment stays out. The 9900X confirmed both type checks, the simulation trace and five recordings twice. A test also found a repeated floating-point constant. Its correction is being verified."
     },
     {
       "id": "capture-probe-rim",
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "Across 30 simulated matches, all 63 warnings matched the right pilot and life. They covered 63 of 92 local deaths and arrived a median 200 ms before confirmation. Three duplicate trials were excluded.",
+      "state": "Across 36 simulated matches, all 70 warnings identified the right pilot and life. They covered 70 of 104 local deaths and arrived a median 200 ms before confirmation. Three duplicate trials were excluded.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "Eight of the earlier misses occurred with full armor and shields. In one recording the client predicted a map hazard at the exact location and update 19 frames before the death was known. Testing close escapes and repairs before any early camera movement. The current candidate waits for confirmation."
+      "detail": "In 46 warned cases with both camera paths recorded, the largest step was 34% smaller on average. In separate replays the local contact calculation also caught all eight selected full-health hazard deaths. One replay repeated the same trigger, so those eight are kept separate. The release candidate still waits for confirmation."
     },
     {
       "id": "rules-spawn-nested",
@@ -7194,6 +7194,10 @@
     {
       "at": "2026-12-14T17:06:08Z",
       "what": "Now: Build 49 stays live. The next package agreed across four engines but slowed down in the local launch test. Investigating CPU contention, an aborted request during connection refusal and sudden camera movement. The next network changes passed 95 focused checks together."
+    },
+    {
+      "at": "2026-12-14T17:52:25Z",
+      "what": "Imported 4 items from tl-1752.json (3 updated, 1 moved): Trace capsule recipients, recover usable snapshots and measure startup stalls"
     }
   ],
   "playtest": {
