@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T18:37:37Z",
+  "updated": "2026-12-14T19:12:12Z",
   "now": {
     "at": "2026-12-14T18:37:37Z",
     "text": "Build 49 is live. The private build 58 changes passed 263 focused checks, both type checks and five match recordings twice. The previous package served all 4,297 requested files in 24 scenes. Checking startup, respawn corrections and rare pauses in update delivery."
@@ -2249,9 +2249,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Stop a delayed join from pulling a pilot back to countdown",
-      "state": "The first launch command could target a tick the server had already passed. The fix uses recent server progress and keeps the measured travel time. It adds a small margin for a delayed handover before the first control.",
+      "state": "A second problem showed up at respawn. When eight updates arrived before the first control, one client applied a command seven ticks before the tick it had sent to the server. It then reversed the launch during replay.",
       "why": "Reversing a launch can suddenly move the camera back to the starting point.",
-      "detail": "Build 58 passed 263 focused checks including the opening handover. In the browser test of build 57 the bot waited exactly 1,800 updates, covered 125 updates and returned the same ship. Split controls and graphics recovery also passed. A later test on a delayed connection still showed a brief return to countdown after respawning. Tracing that sequence separately."
+      "detail": "The direct client now lines up its picture before applying the first control. The original showed commands for ticks 78 and 92 at tick 71. The fix showed them at 78 and 92. All 43 checks and both type checks passed on the Xeon, including the intentional two-tick delay. Checking the browser worker and another real gateway run separately."
     },
     {
       "id": "net-gateway-update-count",
@@ -2260,9 +2260,20 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Check why two updates were replaced during packet loss",
-      "state": "The Rust gateway replaced two of 600 updates during a 3% packet loss test. The line lost 22 more. A separate full rerun is queued on the 9900X. Testing a steady sender and a burst independently with the same loss and delivery limits.",
+      "state": "A 46 ms pause in the test sender grouped three updates into one write. The gateway kept the newest. With the same pause and one update per write, both controls delivered all 600 to the line at 59.7 Hz.",
       "why": "A real pause in delivery and a pause generating the test data need different fixes.",
-      "detail": "Eight timed Rust repeats lost no extra updates. In two additional controls we paused the test sender for 46 ms. It sent three updates together and the gateway kept the newest, accounting for two replacements in each run. The original failure did not record sender timing, so the cause there is still open."
+      "detail": "The first incident had no record of producer timing. The line lost 22 packets and the gateway replaced two updates. Eight timed Rust repeats lost no extra updates. Comparing the Go and Rust gateways separately. The original delivery limits still apply."
+    },
+    {
+      "id": "net-gateway-session-memory",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Check gateway memory after repeated joins and exits",
+      "state": "All 12,000 sessions finished with the same ten open handles at each reading. Memory grew by 7.58 MiB over the last 4,000 sessions, above the 6 MiB limit.",
+      "why": "A server should stay responsive through many matches without accumulating resources from old connections.",
+      "detail": "The Rust gateway source is unchanged since the live build. Repeating the measurement in isolation and comparing memory held by the process with allocations still in use."
     }
   ],
   "log": [
@@ -7221,6 +7232,10 @@
     {
       "at": "2026-12-14T18:37:37Z",
       "what": "Now: Build 49 is live. The private build 58 changes passed 263 focused checks, both type checks and five match recordings twice. The previous package served all 4,297 requested files in 24 scenes. Checking startup, respawn corrections and rare pauses in update delivery."
+    },
+    {
+      "at": "2026-12-14T19:12:12Z",
+      "what": "Imported 3 items from tl-1214-1912.json (1 added, 2 updated): Trace the early launch and separate sender pauses from gateway delivery"
     }
   ],
   "playtest": {
