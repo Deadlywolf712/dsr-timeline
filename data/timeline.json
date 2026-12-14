@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T15:53:42Z",
+  "updated": "2026-12-14T16:30:08Z",
   "now": {
     "at": "2026-12-14T15:53:42Z",
     "text": "Build 49 is live. Build 57 is assembled for verification. The network fix recovered firing cues without exceeding the 10-frame limit in the stall test. Checking longer runs, recordings and capture timing."
@@ -1126,9 +1126,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Check capture progress when a scout and two probes arrive together [I07]",
-      "state": "Three Razors using ordinary flight and rank-I Spy Probes reached the rounding boundary in a prepared arena. The outpost changed hands on uncontested update 897.",
+      "state": "The single-scout setup took 897 uncontested updates. A second setup with two Razors, three Bulldogs and four probes changed hands on update 327 in three placements. A copy, correction and fresh join agreed.",
       "why": "A point can spend another tick under enemy control. Team tickets drain separately.",
-      "detail": "The original accumulates each contribution as the physics query reports it. It sorts bodies within a tree leaf by the left edge of the collision box. Two leaves can be visited in a different order. Testing whether a second timing difference found in a five-pilot calculation occurs in play. The single-scout case still takes 897 updates in the prepared scene."
+      "detail": "Counting all the probes first in the second setup would delay capture by one update. The original adds the values in physics query order. Its ordering within a leaf is understood, but the order across leaves in these exact scenes is still uncertain. The current deterministic order stays in place."
     },
     {
       "id": "triage-i08",
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "Across 18 distinct test matches, 35 early warnings matched the right pilot and life. They covered 35 of 55 local deaths and arrived a median 200 ms before local confirmation. Three repeated trials were excluded.",
+      "state": "In 24 distinct test matches, all 50 advance warnings matched the pilot and life that died. They covered 50 of 75 local deaths. The median warning arrived 200 ms before confirmation. Three duplicate trials are excluded.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "A perfect run of 35 signals is still a small sample for a 95% reliability target. The confirmed camera movement is on the private branch. Unconfirmed movement remains experimental, with different delay, loss and pilot conditions being tested."
+      "detail": "These are simulated pilots. Fifty correct signals still leave too much uncertainty for the 95% target. The test also checks the camera path and missed deaths. Build 57 waits for confirmation. Early movement is confined to experiments."
     },
     {
       "id": "rules-spawn-nested",
@@ -2238,9 +2238,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Recover missing firing cues on a busy client",
-      "state": "A busy client can now use an existing replay slot for a hit the server has confirmed on either local seat. In one delayed sequence this recovered all 120 firing cues and all 120 impacts. In a second sequence it recovered all 120 cues and reconstructed 108 impacts. The usual server fallback covered the other 12.",
+      "state": "Build 57 recovered 360 of 360 firing cues and reconstructed 348 of 360 local impacts in three delayed sequences. The server covered the other 12. No double effects, no misses, and the same number of replay steps.",
       "why": "Hearing and seeing fire on time helps a pilot read a busy fight.",
-      "detail": "No hits were doubled or lost. The separate stall test stayed within 10 frames. The final branch passed 108 focused checks on the laptop and 49 additional checks on the Xeon, with some overlap. The laptop timed out on a longer event test. That file is running separately on the Xeon."
+      "detail": "All seven longer event checks passed separately on the Xeon. A follow-up experiment found that the last 12 impacts already matched in both copies of the fight. Releasing those together brought the whole group forward four to six frames in the affected sequence. This change is being tested separately from build 57."
     }
   ],
   "log": [
@@ -7167,6 +7167,10 @@
     {
       "at": "2026-12-14T15:53:42Z",
       "what": "Now: Build 49 is live. Build 57 is assembled for verification. The network fix recovered firing cues without exceeding the 10-frame limit in the stall test. Checking longer runs, recordings and capture timing."
+    },
+    {
+      "at": "2026-12-14T16:30:08Z",
+      "what": "Imported 3 items from tl-1629.json (3 updated): Measure firing cues, advance warnings and close capture timing"
     }
   ],
   "playtest": {
