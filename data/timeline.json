@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T23:09:32Z",
+  "updated": "2026-12-14T23:48:30Z",
   "now": {
     "at": "2026-12-14T23:09:32Z",
     "text": "Build 49 remains live. The new control clock delivered all 5,788 checked commands in 16 pilot starts. A physics replay used the wrong map settings. Checking the corrected test and profiling the slowest updates during launch."
@@ -2107,9 +2107,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep fresh updates flowing on a slow connection",
-      "state": "The experimental host used compression dictionaries 13,195 times on difficult links and zero times in the clean control. All four difficult connections in the two-pilot runs stayed connected. The longest update gap was still 829 ms.",
+      "state": "At 200 ms round trip all four pilots stayed connected with jitter alone and with 3% loss alone. With both together two were removed and the longest gap reached 973 ms. The host still ran at 60 updates per second.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "Every dictionary was available when requested. All 309 sampled views agreed. One raw correction and two clock jumps remained. The host held close to 60 updates a second on average but some updates ran late. Keep testing before enabling this policy."
+      "detail": "Across three runs with jitter and loss together, two, four and two pilots were removed. Comparing smaller updates on two maps. The ping limit still requires five continuous seconds above 500 ms."
     },
     {
       "id": "assist-origin-settlement",
@@ -2184,9 +2184,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "In 55 of the 108 planned simulated matches, 68 local warnings were correct and none were false. There were 69 missed deaths. Of the 68 warnings, 66 came before the server tick. Median lead over local confirmation was 117 ms.",
+      "state": "In the first 65 completed matches out of 108, 82 of 83 local camera warnings were confirmed before recording stopped. There were 169 local deaths. The original score stays at 98.8% correct warnings and 48.5% coverage.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "Peak camera movement decreased in 58 warned cases and increased in one. Five raw position corrections happened between the respawn menu and countdown, with zero camera movement. A separate signal for other ships matched 1,560 of 1,580 observations before local confirmation. It gave 20 false warnings."
+      "detail": "The last unconfirmed warning came seven frames before the recording stopped. A three-second extension reproduced the 90 earlier deaths and 260 sampled frames. The client received confirmation one frame past the cutoff. It counts as a follow-up. Deaths and awards remain server decisions."
     },
     {
       "id": "rules-spawn-nested",
@@ -2283,9 +2283,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Trace jumps while taking over a moving ship",
-      "state": "On the next private branch, all 16 pilots had the right first command displayed and applied at its assigned tick. All 5,788 compared commands matched. The server never had to reuse an earlier one.",
+      "state": "Build 60 applied all 5,788 compared controls for 16 pilots in the gateway join test. The first press matched its assigned tick. An empty update before the first target no longer causes the same world to be restored on every frame.",
       "why": "Players see the opening seconds too. A clean result later in the match can hide a jump during a join.",
-      "detail": "This Rust gateway trial included 200–375 ms pauses, jitter and 3% loss. The controller now accounts for elapsed time from the assignment, including time between worker calls. A separate test is tracking repeat work before the first input. A severely overloaded replay can still show a large movement."
+      "detail": "One reproduction rebuilt an unchanged picture twenty times. The fix passed 60 checks and both type checks. Under a separate experiment allowing only one background simulation step per frame, an 88-unit jump still occurred. That replay change remains experimental."
     },
     {
       "id": "net-timer-packing-cost",
@@ -2316,9 +2316,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Check collision order when only nearby objects are sent",
-      "state": "The replay test rebuilt collision groups from a cropped world. Four bodies moved from group 15 to group 3, changing the order of five contacts on the next update. The client keeps those groups as the server sent them.",
+      "state": "The corrected test matched all 30 full-world replays within 0.01 units. All four files passed 52 checks and both type checks. The existing client already kept the server’s collision groups.",
       "why": "Simulating only the part of the map sent to the player should preserve the motion of their own ship.",
-      "detail": "Using the client settings eliminated all eight measured differences, including the three above 0.01 units. Removing group centers from a full world made the difference return. Checking the corrected test across the full set with the same 0.01 limit."
+      "detail": "The old test moved four bodies from group 15 to group 3, which changed the order of five contacts. Keeping the server groups removed all eight measured differences. Removing group centers from a complete world brought the problem back. This fix changes the test alone."
     },
     {
       "id": "view-remap-split-sky",
@@ -2338,9 +2338,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Share the spin calculation used for collision bounds",
-      "state": "On the laptop, 38 of 360 opening simulation updates on Diamond exceeded 16.7 ms. The slowest took 74 ms. None of the 4,800 warmed updates on Diamond and Cross exceeded that time.",
+      "state": "Build 60 reuses the same spin calculation for two collision travel limits. Across two long comparisons on six map and seed combinations, 84 of 96 sections ran faster on the 9900X. They took 1.43% less time overall and 1.17% less CPU.",
       "why": "Physics accounted for more than half of the sampled simulation work. A shorter first update gives the server more time to send each player the next state.",
-      "detail": "The experiment calculates the spin length once for two values that determine how far a body can move and turn. Checking the original numeric cases and comparing identical matches before considering a change."
+      "detail": "The shorter first trial was 0.25% slower overall. The Xeon comparison was 2.5% faster. All 524,288 arithmetic cases matched. The 6,820 reference scenes, 46,410 simulation updates and five recorded matches also passed. The second machine passed all 316 focused runtime checks in 20 files."
     }
   ],
   "log": [
@@ -7363,6 +7363,10 @@
     {
       "at": "2026-12-14T23:09:32Z",
       "what": "Now: Build 49 remains live. The new control clock delivered all 5,788 checked commands in 16 pilot starts. A physics replay used the wrong map settings. Checking the corrected test and profiling the slowest updates during launch."
+    },
+    {
+      "at": "2026-12-14T23:48:30Z",
+      "what": "Imported 5 items from tl-1214-control-60.json (5 updated): Check collision order, joining pilots and delivery under packet loss"
     }
   ],
   "playtest": {
