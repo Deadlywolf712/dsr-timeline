@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T14:52:34Z",
+  "updated": "2026-12-14T15:18:12Z",
   "now": {
     "at": "2026-12-14T14:52:34Z",
     "text": "Build 49 remains live. Build 55 finished with 26,674 passes and four failures. Build 56 is held. In a separate 12v12 test, a short server warm-up removed the measured loss of game time. Checking the follow-up build and late network events."
@@ -1899,7 +1899,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "Of the original 489 items, 319 had their planned work delivered by Landing 38, 80 were deliberate, 79 were disproved and 11 needed more work. New discoveries and narrower follow-ups are tracked separately.",
       "why": "The earlier estimate treated every planned item as finished, including work explicitly deferred during review.",
-      "detail": "The register of 55,016 original functions now has 132 open entries, one of medium impact and 131 of low impact. Four more entries were verified through the script runtime and named tests. Two related entries remain open. Some entries refer to the same behavior. The latest focused review passed 64 checks, and a separate run passed all 38 lesson checks using the original data."
+      "detail": "The latest review closed the one remaining medium-impact entry about large collision queries. Among 55,016 functions the register now lists 131 low-impact questions. Fourteen focused tests passed, followed by 24 checks of the code register, parent bodies and restores. The number of open functions only measures that review. It leaves gameplay, timing and stability work separate."
     },
     {
       "id": "effects-finish-line",
@@ -2075,7 +2075,7 @@
       "title": "Detect a slow game even when pictures keep arriving",
       "state": "Build 56 is held. The busy desktop published 59.5 frames per second while the game ran at 38 updates per second. On an isolated Xeon, the first physics update spent about half its time finding contacts.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "With the timing probes removed, three cold starts lost 261–286 ms before launch. Three runs with a 12-tick warm-up lost none and had no state mismatches. The first tick fell from 164–198 to 91–112 ms. Getting the server ready took 0.6–0.8 seconds longer. Checking this as a default for 12v12 Conquest. Smaller games and Escape Run keep their existing behavior."
+      "detail": "On the follow-up branch, two monitored starts with the new 12-tick warm-up held 60 updates per second and lost no game time. First updates took 70 and 74 ms. With that setting off the two trials lost 251 and 292 ms. This adds about 0.62 seconds before the server accepts clients. Only 12v12 Conquest uses the new default and servers can opt out. A busy desktop still needs another check."
     },
     {
       "id": "capture-probe-rim",
@@ -2123,14 +2123,14 @@
     },
     {
       "id": "physics-large-mesh-window",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-14",
       "size": "medium",
-      "title": "Find when a scenery collision can reach the old storage limit",
-      "state": "The original code keeps up to 502 triangle keys for reuse. The collision routine uses the full query count and asks for individual triangles outside that list. Removing everything after key 502 would drop valid contacts.",
+      "title": "Keep collisions past the 502-triangle storage limit",
+      "state": "Traced both paths through the original collision code. The 502-key block speeds up lookup. The active count stays separate and later triangles can be fetched individually. The current simulation keeps all of them.",
       "why": "A large enough query might retain a different set of nearby triangles, which could change a later collision.",
-      "detail": "In a constructed test the only wall was triangle 505. The bounce matched the wall by itself on both updates, through a local copy and after a network restore. A separate stress test of 360 approaches to dense scenery made 3,601 queries and reached 265 keys at most. The 505 case tests the limit and does not establish that ordinary play will reach it."
+      "detail": "I put the only wall at position 502, 503 and 505. Both single and compound hulls responded exactly as they did to a wall by itself on the first and second updates, after a local copy and after a network restore. A deliberately shortened list failed all three regression checks. No native match recording has reached 505. A separate 360-case stress test reached 265."
     },
     {
       "id": "seat-credit-ties",
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "Across 12 distinct test matches, the moving pilot rule gave 22 correct warnings and missed 13 of the 35 local deaths. The median lead was 208 ms. Three repeated control matches were excluded.",
+      "state": "In 15 distinct matches the moving pilot rule signaled 32 of 48 local deaths, with a median lead of 200 ms. All 32 warnings matched a death of that ship in the same life. Three repeat controls were excluded.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "This is too small a sample to rely on 95% precision. A drop from one armor point to a fraction released the camera early in two cases. Holding through that drop reduced the abrupt change in both repeats without changing any event. Early cues remain off. The release candidate uses a confirmed death only."
+      "detail": "The observed sample still allows too much uncertainty to claim 95% reliability. After a correction for fractional armor, two cases showed smoother braking with identical event timing. Unconfirmed cues remain experimental. In the next build the camera eases to a confirmed position even when the final step is short."
     },
     {
       "id": "rules-spawn-nested",
@@ -2196,7 +2196,7 @@
       "title": "Wait for each scripted object’s own trigger",
       "state": "Starting Group 12 in the fifth lesson sector made eight effect objects live too soon. A second bug let a recreated object inherit the previous copy’s disabled state. Both fixes passed the focused checks.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
-      "detail": "Six pairs of links in the lesson files send two objects to the same destination at once. The first Piloting crate really does give two rewards, but one starts at the wrong location. A new check reproduced an error of 2.5 units on one axis and 2 on the other. Checking the correction separately."
+      "detail": "All six cases in which one trigger sends two objects to the same destination were reviewed. The first Piloting reward now uses its recorded offset and the other stays centered. The lesson turrets already used both side positions and the right values at every reachable tier. The checks passed. Overlapping copies created at different times still need review."
     },
     {
       "id": "net-late-arrival-death",
@@ -2211,7 +2211,7 @@
     },
     {
       "id": "perf-rematch-nav",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-14",
       "size": "medium",
@@ -2222,7 +2222,7 @@
     },
     {
       "id": "physics-restore-grid-limit",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-14",
       "size": "small",
@@ -2240,7 +2240,7 @@
       "title": "Recover missing firing cues on a busy client",
       "state": "In a four-tick replay budget test, all 120 impacts arrived once but only 24 firing events reached the page. The old and new versions drew different network delays after a packet count changed.",
       "why": "Hearing and seeing fire on time helps a pilot read a busy fight.",
-      "detail": "I swapped the delay sequences between versions. In both directions, replay decisions followed the timing for all 1,922 frames. The difficult sequence stays in the tests. Three experimental schedules delivered 60, 60 and 96 of the 120 firing events. Checking the cost in correction delay."
+      "detail": "The earlier build also missed the same cues on the tougher delay sequence. Letting event replay take more time recovered 120 of 120 cues, but the view fell as much as 14 frames behind the latest received state on a separate test with pauses. The limit is 10 frames. Checking whether the client can use its existing replay budget more selectively."
     }
   ],
   "log": [
@@ -7151,6 +7151,10 @@
     {
       "at": "2026-12-14T14:52:34Z",
       "what": "Now: Build 49 remains live. Build 55 finished with 26,674 passes and four failures. Build 56 is held. In a separate 12v12 test, a short server warm-up removed the measured loss of game time. Checking the follow-up build and late network events."
+    },
+    {
+      "at": "2026-12-14T15:18:12Z",
+      "what": "Imported 8 items from tl-1518.json (5 updated, 3 moved): Resolve the triangle-count question and verify both Piloting reward positions"
     }
   ],
   "playtest": {
