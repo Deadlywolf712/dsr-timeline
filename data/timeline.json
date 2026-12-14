@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T17:52:26Z",
+  "updated": "2026-12-14T18:37:36Z",
   "now": {
     "at": "2026-12-14T17:52:26Z",
     "text": "Build 49 is live. Build 57 is held after two desktop runs missed the launch speed target. A separate four-run server check held 60 updates per second in flight. The next changes cover missing hit data, lobby updates and collision boundaries."
@@ -720,9 +720,9 @@
       "since": "2026-11-26",
       "size": "large",
       "title": "Check and re-lock November online fixes reviewed KEEP",
-      "state": "Five November checks failed against the newer code. I reproduced two cases where an update missing its hit counters could replace an earlier complete update. A third failure showed an unnecessary lobby broadcast for a player who had no place on the roster yet.",
+      "state": "The client now keeps a usable update until its replacement has all the hit counters. It checks a whole packet batch before discarding a state the last packet may need. A pilot without a lobby place can set a loadout without causing a roster broadcast.",
       "why": "Covers hidden-tab disconnects, an unusable snapshot replacing a usable one, late own-ship correction restart, WebSocket input framing, direct seat admission, clean pending-loadout rosters, and needless lobby broadcasts.",
-      "detail": "All five delivery cases now pass, along with the roster check. Two old expectations needed review. The decoder gets five seconds from its return to a visible page. Also, a returning ship update can still lack required collision history. The new check waits for that history. Repeating on more packet orders, task deadlines and pause lengths."
+      "detail": "In the 96-update stress case with 95 interrupted updates, median queue processing fell from 60.8 ms to 3.1 ms. With a full set of counters it took 1.0 ms. An earlier version repeated 560 scans in a 32-update test. The guard limits that to 34. Late collision data still has to arrive before a partial update can change a ship’s motion. Reviewing the remaining November items."
     },
     {
       "id": "rules-november-simfix-check",
@@ -2075,7 +2075,7 @@
       "title": "Detect a slow game even when pictures keep arriving",
       "state": "Build 57 is held. In a second shared-desktop test the page drew 59.8 frames per second and the client advanced 50.6 updates per second. The test lost 1.6 seconds, down from 6.4 in the first run. The same build was used both times.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "Four separate Xeon tests ran at about 60 updates per second once flying with no lost clock time. Starting network work earlier shortened the slowest snapshot build from 38–41 to 13–17 ms but the longest delivery gap grew. That experiment stays out. The 9900X confirmed both type checks, the simulation trace and five recordings twice. A test also found a repeated floating-point constant. Its correction is being verified."
+      "detail": "Four Xeon headless tests kept about 60 updates per second in flight with no lost time. The packaged build passed all 32 effects checks and all 4,297 requested files were served in 24 scenes. The separate asteroid constant correction passed 74 checks and reproduced the full simulation trace. Build 58 is now being verified."
     },
     {
       "id": "capture-probe-rim",
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "Across 36 simulated matches, all 70 warnings identified the right pilot and life. They covered 70 of 104 local deaths and arrived a median 200 ms before confirmation. Three duplicate trials were excluded.",
+      "state": "The low-armor experiment gave 74 correct warnings for 112 local deaths in 39 simulated matches. Of those, 68 came before the server event, one at the same update and five while confirmation was on the way. Median lead to the server was 83 ms and to client confirmation 200 ms.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "In 46 warned cases with both camera paths recorded, the largest step was 34% smaller on average. In separate replays the local contact calculation also caught all eight selected full-health hazard deaths. One replay repeated the same trigger, so those eight are kept separate. The release candidate still waits for confirmation."
+      "detail": "Three duplicate trials are excluded. In 52 warned cases with both views measured, 40 had a smaller peak step and none a larger one. The revised experiment also checks the incoming damage. Its 58 checks cover three refresh rates, repairs, shield recovery, a surviving ship at one armor and interrupted frames. It remains separate from the release."
     },
     {
       "id": "rules-spawn-nested",
@@ -2251,7 +2251,18 @@
       "title": "Stop a delayed join from pulling a pilot back to countdown",
       "state": "The first launch command could target a tick the server had already passed. The fix uses recent server progress and keeps the measured travel time. It adds a small margin for a delayed handover before the first control.",
       "why": "Reversing a launch can suddenly move the camera back to the starting point.",
-      "detail": "Four new checks reproduced the old fault. All 64 focused checks and a separate 95-check combined run passed, with some overlap. The first two matches improved from seven visible reversals to none. One other pilot still launched a tick later on the server. Checking more starts and tab returns."
+      "detail": "Build 58 passed 263 focused checks including the opening handover. In the browser test of build 57 the bot waited exactly 1,800 updates, covered 125 updates and returned the same ship. Split controls and graphics recovery also passed. A later test on a delayed connection still showed a brief return to countdown after respawning. Tracing that sequence separately."
+    },
+    {
+      "id": "net-gateway-update-count",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Check why two updates were replaced during packet loss",
+      "state": "The Rust gateway replaced two of 600 updates during a 3% packet loss test. The line lost 22 more. A separate full rerun is queued on the 9900X. Testing a steady sender and a burst independently with the same loss and delivery limits.",
+      "why": "A real pause in delivery and a pause generating the test data need different fixes.",
+      "detail": "Eight timed Rust repeats lost no extra updates. In two additional controls we paused the test sender for 46 ms. It sent three updates together and the gateway kept the newest, accounting for two replacements in each run. The original failure did not record sender timing, so the cause there is still open."
     }
   ],
   "log": [
@@ -7202,6 +7213,10 @@
     {
       "at": "2026-12-14T17:52:26Z",
       "what": "Now: Build 49 is live. Build 57 is held after two desktop runs missed the launch speed target. A separate four-run server check held 60 updates per second in flight. The next changes cover missing hit data, lobby updates and collision boundaries."
+    },
+    {
+      "at": "2026-12-14T18:37:36Z",
+      "what": "Imported 5 items from tl-1836.json (1 added, 4 updated): Recover input batches and measure exactly when death warnings arrive"
     }
   ],
   "playtest": {
