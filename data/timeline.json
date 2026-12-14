@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T01:02:28Z",
+  "updated": "2026-12-14T01:34:29Z",
   "now": {
     "at": "2026-12-14T01:02:28Z",
     "text": "Build 49 remains live. Candidate 52 is undergoing the full release checks. Repeated burst tests with 24 simulated players matched the server but showed that some inputs still arrive late."
@@ -1929,9 +1929,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "On 24 simulated clients, all 99,075 checked views matched the server across clean, delayed lossy and burst-loss trials. The total replaces 27,300 scattered-loss checks with 28,521 true burst-loss checks.",
+      "state": "All 107,522 accepted updates matched the server in six 24-client simulations using the dedicated server’s snapshot settings. The slowest pilot missed 1.81% of input deadlines.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The corrected 12-second burst runs exposed gaps of 183 ms on Cross and 117 ms on Crown. The worst pilot missed 5.83% of input deadlines. There were no clock jumps, abrupt position resets or ghosts lasting a second. Confirming each received state in a separate test using the dedicated server’s snapshot settings. A sustained real-time 24-predictor match remains open."
+      "detail": "Two maps, three link conditions each and 82 seconds of simulated match time in total. The comparison now checks every accepted update, including several that arrive in one frame. The earlier 99,075 comparisons used different settings and sampled only the latest view in a frame. No abrupt position resets, clock jumps or ghosts lasting a second in this set. Sustaining 24 predicting clients in real time remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2098,6 +2098,17 @@
       "state": "The old simulator produced identical results for independent 3% loss and burst loss on the same seed. The corrected runner reports loss streaks separately for each direction. It keeps the additional independent loss at zero when using the burst model.",
       "why": "Four consecutive missing packets can cost an entire snapshot even when isolated packet losses would be repaired.",
       "detail": "The two 24-client repeats counted 5,954 lost datagrams in 1,478 runs. The measured average was 4.03 in a row, against a requested mean of four. One run lost 41 consecutive datagrams. The separate real gateway relay already honored the burst setting."
+    },
+    {
+      "id": "queue-size-pacing",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Keep fresh updates flowing on a slow connection",
+      "state": "Two test presets ignored their buffer sizes. With that fixed, both players repeatedly slowed down and sped up on a simulated 60 KB/s connection. A deeper buffer made the wait for input confirmation worse.",
+      "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
+      "detail": "In a 15-second test with two predicting clients, a 100 ms buffer delivered an average of 18.7 updates per second per client. A 500 ms buffer delivered 11.4. The worst gap was 683 ms at a target of 60 updates per second. Testing how quickly each connection should return to full rate."
     }
   ],
   "log": [
@@ -6808,6 +6819,10 @@
     {
       "at": "2026-12-14T01:02:28Z",
       "what": "Now: Build 49 remains live. Candidate 52 is undergoing the full release checks. Repeated burst tests with 24 simulated players matched the server but showed that some inputs still arrive late."
+    },
+    {
+      "at": "2026-12-14T01:34:29Z",
+      "what": "Imported 2 items from tl-wire0134.json (1 added, 1 updated): Checked every accepted view in six 24-client scenarios and reproduced slow-link oscillation."
     }
   ],
   "playtest": {
