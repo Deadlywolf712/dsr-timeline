@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T00:11:43Z",
+  "updated": "2026-12-14T00:43:43Z",
   "now": {
     "at": "2026-12-14T00:11:43Z",
     "text": "Build 49 remains live. Candidate 52 passed the four-engine replays and the corrected Freeplay tests. Packaging and full tests are in progress. Work continues on frame pauses, uneven connections and capture boundaries."
@@ -1929,9 +1929,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The next 12v12 candidate ran with eight predicting clients and 16 bots over 60 seconds. Every client received 60 updates per second. There were no mismatches or abrupt position resets.",
+      "state": "The current candidate matched all 97,854 checked player views across six runs in simulated time with 24 predicting clients. No client was reset to a different position or lost its clock.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The host’s 99th percentile was 13.19 ms and the slowest client’s was 13.52 ms. The group used 4.79 of six logical processors. With 24 predictors in simulated time, all 53,202 views on Cross and 44,652 on Crown matched the server across clean, burst and high-jitter links. Crown gaps reached 117 ms under loss. Sustained real-time testing with 24 predictors remains open."
+      "detail": "Cross and Crown each ran on clean, burst-loss and delayed lossy links. The longest simulated gap was 117 ms. The earlier real gateway trial with eight predictors and 16 bots sustained 60 Hz for one minute on a clean link. Its slowest client spent 13.43 ms at the 99th percentile. A sustained real-time run with 24 predicting clients remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2024,14 +2024,14 @@
     },
     {
       "id": "net-rewind-memory-repeat",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-13",
       "size": "small",
       "title": "Check a memory sample during network correction",
-      "state": "A full run reported an 8,224-byte sample. An isolated Xeon run and a more sensitive laptop check each found zero across 807 corrections.",
+      "state": "The original test passed alone on the same 9900X with no change to its limits. The Xeon and laptop also measured zero allocated bytes across 807 prediction swaps.",
       "why": "Repeated allocations during prediction and rewind can cause stutter while playing online.",
-      "detail": "The same test is queued alone on the original test host. The limit remains unchanged. The laptop also checked that the reusable buffer had room left throughout the run."
+      "detail": "The initial 8,224-byte sample occurred under concurrent load. A more sensitive check also covered the correction calculation. The revised candidate passed all 133 targeted checks from ten files, including every file with a failure in the earlier full run. The new complete run is in progress."
     },
     {
       "id": "physics-crate-early-push",
@@ -2062,9 +2062,31 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "In a one-minute trial with four predicting clients, 200 ms round-trip delay, 50 ms jitter and 3% loss, the longest gap between fresh updates reached 551 ms. All four predictions kept advancing. This gap is much longer than in the simulated link test.",
+      "state": "One of four players disconnected for sustained delay during a one-minute trial at 200 ms nominal round trip, 50 ms jitter and 3% loss. The host kept 60 Hz. The longest gap without a fresh update was 526 ms.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "Reducing the snapshot rate alone did not resolve the gaps. A controlled test will measure the cost and benefit of sending extra recovery data, including how often it restores missing updates. The live settings are unchanged."
+      "detail": "In a smaller controlled comparison, the extra recovery packets restored 125 pieces across the two high-delay runs. The wait for fresh state still rose above 300 ms. Disabling recovery increased missing pieces and did not consistently prevent long waits. Investigating the rate of delivery. No live settings changed."
+    },
+    {
+      "id": "release-check-speed",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Detect a slow game even when pictures keep arriving",
+      "state": "A local test produced 1.3 snapshots per second over 12.2 seconds. Running the same map and seed with separate CPU threads for the host produced 48.1 snapshots and 59 authoritative updates per second after launch.",
+      "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
+      "detail": "New checks use elapsed time and test each clock separately. They rejected the slow sample and passed the repeat and all three saved live checks. The previous live build measured 59.3 snapshots per second. The latest split-screen test also hit a launch timeout and is being traced."
+    },
+    {
+      "id": "capture-probe-rim",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-14",
+      "size": "small",
+      "title": "Use the same boundary for ships, drones and probes at an outpost",
+      "state": "Found examples in both directions. The game could include a probe that should be outside, or ignore a drone that should block the point. The correction passed 162 focused checks, keeping the chosen capture strengths.",
+      "why": "When an object sits right on the edge, a rounding difference can decide whether the other team is allowed to keep capturing.",
+      "detail": "The test uses the rounded separation from the ship query on equal shapes and includes all 12 package probes. Combined checks kept all 46,410 simulation lines and five match recordings. The order of simultaneous visits remains a separate question."
     }
   ],
   "log": [
@@ -6751,6 +6773,10 @@
     {
       "at": "2026-12-14T00:11:43Z",
       "what": "Now: Build 49 remains live. Candidate 52 passed the four-engine replays and the corrected Freeplay tests. Packaging and full tests are in progress. Work continues on frame pauses, uneven connections and capture boundaries."
+    },
+    {
+      "at": "2026-12-14T00:43:43Z",
+      "what": "Imported 5 items from tl0044.json (2 added, 2 updated, 1 moved): Recorded the rough-link disconnect, the corrected speed check and the outpost boundary"
     }
   ],
   "playtest": {
