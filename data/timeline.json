@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T08:45:50Z",
+  "updated": "2026-12-14T09:20:39Z",
   "now": {
     "at": "2026-12-14T08:45:50Z",
     "text": "Build 49 stays live. Build 54 passed launch, 24 scenes, 32 effects checks and returning to the same ship. The complete suite is running, including a separate check for memory use during corrections. Severe network jitter is still under investigation."
@@ -1072,9 +1072,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Verify old contact points after the surface changes",
-      "state": "All 15 old point numbers outside the new list came from a change of face. With the same faces touching, 1,756 points slid out of contact. Of those, 640 moved to a neighbor, 405 matched another nearby point and 711 dropped out.",
+      "state": "Checked every recorded slide where the same faces were touching. Of 1,756 old points, 640 moved to a neighbor, 405 matched a nearby point and 711 dropped out. The 15 old numbers outside the list all followed a face change.",
       "why": "Old collision data should never leak into the next encounter.",
-      "detail": "No index fell out of range among 115,951 points on unchanged faces. Numbering depends on the vertex counts of the two fixed faces. Direct recordings from 31 original scenes confirmed all 250 active point records across 32 transitions and their neighboring frames. Eight slides and eight face changes now pass through both delta and full corrections for 417 further updates. The range check stays in place."
+      "detail": "Replayed the 578 affected scenes in the original solver, covering 41,440 updates. All 12,336 active points agreed on point number, slot and stored push and separation values. Ten updates had no active points in either version. This expands the earlier 32-transition check. The separate correction test covers eight slides and eight face changes through 417 more updates."
     },
     {
       "id": "triage-i03",
@@ -1899,7 +1899,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "Of the original 489 items, 319 had their planned work delivered by Landing 38, 80 were deliberate, 79 were disproved and 11 needed more work. New discoveries and narrower follow-ups are tracked separately.",
       "why": "The earlier estimate treated every planned item as finished, including work explicitly deferred during review.",
-      "detail": "136 open entries across 55,016 original functions. One has medium impact and 135 have low impact. Several entries can describe the same match behavior. Four entries closed and 20 descriptions changed after checking later code and named tests. All 171 reference-machine checks passed, including validation against the seven original modules."
+      "detail": "The register of 55,016 original functions now has 132 open entries, one of medium impact and 131 of low impact. Four more entries were verified through the script runtime and named tests. Two related entries remain open. Some entries refer to the same behavior. The latest focused review passed 64 checks, and a separate run passed all 38 lesson checks using the original data."
     },
     {
       "id": "effects-finish-line",
@@ -2006,10 +2006,10 @@
       "area": "rules",
       "since": "2026-12-13",
       "size": "small",
-      "title": "Check who sent a scripted event and whether that object still exists",
-      "state": "Corrected the two property IDs, the default sender settings and the check that a sender is still present. The five new failures now pass.",
+      "title": "Deliver scripted events to the right listeners in order",
+      "state": "Fixed two ordering errors. A listener created while handling a message heard it too soon. A package loaded later could jump ahead of the earlier listeners. The correct order now survives local copying and a network restore.",
       "why": "A message can arrive after the object that sent it is gone. The listener settings decide whether to accept it.",
-      "detail": "The laptop passed 103 checks. The Xeon passed 123 and skipped five, with more coverage of restored messages and senders. Checked 65 listeners and 188 broadcasts, including seven delayed ones. Message ordering during dynamic registration and multiple generations in one slot remain open."
+      "detail": "All 65 supplied lesson listeners were checked, including eight on objects created later. Two 960-tick lesson exercises produced the same 262 events before and after the fix. One deferred load changed its registration record as expected. Overlapping copies of a single generated object and callbacks outside the script system remain open."
     },
     {
       "id": "physics-mass-push",
@@ -2029,9 +2029,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Check a memory sample during network correction",
-      "state": "The new release test reported a single 8,224-byte sample during rewind. A separate run reported the same amount during a prediction swap. Both shared the Ryzen with another test.",
+      "state": "The dedicated Ryzen run passed all 27 checks. The original allocation check counted zero bytes in 1,294 rewinds and 807 swaps, as it did on the Xeon.",
       "why": "Repeated allocations during prediction and rewind can cause stutter while playing online.",
-      "detail": "The same revision passed on the Xeon. A separate, more sensitive laptop run counted all 45 buffer growths before measurement and none within it. A dedicated Ryzen run is queued with the original test and its zero-byte requirement."
+      "detail": "The two runs sharing a CPU each reported one 8,224-byte sample in a different place. The laptop measured at twice the sampling frequency. It saw 45 buffer expansions before measurement and none within it. The cause of the two readings is still unknown. All test thresholds are unchanged."
     },
     {
       "id": "physics-crate-early-push",
@@ -6983,6 +6983,10 @@
     {
       "at": "2026-12-14T08:45:50Z",
       "what": "Now: Build 49 stays live. Build 54 passed launch, 24 scenes, 32 effects checks and returning to the same ship. The complete suite is running, including a separate check for memory use during corrections. Severe network jitter is still under investigation."
+    },
+    {
+      "at": "2026-12-14T09:20:39Z",
+      "what": "Imported 4 items from tl-slide-0920.json (4 updated): Compare every recorded slide and check scripted listener order"
     }
   ],
   "playtest": {
