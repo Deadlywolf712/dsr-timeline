@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T05:46:08Z",
+  "updated": "2026-12-14T06:31:01Z",
   "now": {
     "at": "2026-12-14T05:46:08Z",
     "text": "Build 49 remains live. Four engines agreed on all 14,660 updates. The original reference test is restored with nine new checks alongside it. Build 53 is still under combined review. The next candidate reduces one part of the work to prepare player updates."
@@ -1083,9 +1083,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Verify which capsule contacts can trigger an effect",
-      "state": "All 16 Seed Pod variants have spherical bodies. For the capsule-shaped Swarm Pod the stock collision filters excluded all three tested ship hulls and eight cargo variants. A crystal node did trigger an effect.",
+      "state": "The original reported the same contact on both sides of each pair. The candidate now matches the recorded point on three capsule hulls in all 36 cases, including tilted approaches and both creation orders.",
       "why": "A recorded difference only matters to gameplay when the two shapes can meet.",
-      "detail": "The other capsule type, an infested-cargo worm, did hit the three hulls and cargo. The original geometry tests now cover equal radii, unequal radii, both creation orders and misses. Comparing the hit position delivered to gameplay separately from the geometry. Existing placement rules remain in force."
+      "detail": "The largest coordinate error was under 0.000005 world units. Using the original local endpoints fixed all 18 failing test cases. All 160 focused checks passed, including the 6,820-scene comparison and both type checks, and every simulation sample and match recording stayed unchanged. The existing impact surface rule stays. The original gameplay recipient is a separate check."
     },
     {
       "id": "triage-i04",
@@ -1779,7 +1779,7 @@
       "title": "Shorten loading and smooth the first seconds of a running match",
       "state": "In two full-quality joins, the same four names arrived before control. The HUD took 418 ms in the earlier trace and 107 ms in the revised one. Both message textures and the feed kept their existing layouts in the revised trace.",
       "why": "The first steering input should work promptly in solo and split-screen play.",
-      "detail": "The packaged HUD repeated at 105 ms with the same four names. In 2,482 playable frames there were three over 50 ms. One 116 ms frame included 113 ms of browser memory cleanup. The next test measures unused startup data and whether the first network update forces another large allocation."
+      "detail": "A full two-match browser check verified brief tab loss, a 30-second grace period, temporary bot coverage and live controls on return. Split-screen input recovered without carrying a held stick over refocus. A separate GPU restoration check rebuilt the score display. Timing on the next launch and on rejoin remains open."
     },
     {
       "id": "advice-gemini-top-level-opinion",
@@ -1847,9 +1847,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Reduce the longest pauses as a match appears and during play",
-      "state": "The smaller loading screen copy uses 563 nodes instead of 2,828. Frozen one- and two-pilot comparisons match. Frame times still overlap. An independent follow-up checks when the game responds after the screen clears.",
+      "state": "A rematch accepted steering locally in 29 ms. The host took 1.74 seconds to send the confirming update. The page stayed responsive. Separate CPU assignments for the client and host still saw both host processors fully busy.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "The original timer included automation and loading overhead. New tests use the time of the browser key event. On four controlled Chrome runs with earlier HUD preparation and two final scene draws, the first predicted movement took 25 to 78 ms. This measures a game state change. Physical display latency and longer combat stalls remain open."
+      "detail": "This was a local 2v2 test under load. The slowest tick in that interval took 368 ms with no snapshot work or recorded garbage collection pause. Earlier, on a shared CPU assignment, local steering took 69 ms and the host sent confirmation after 827 ms. Comparing an isolated host without the renderer and checking where the delay first appears."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2073,9 +2073,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "A local test produced 1.3 snapshots per second over 12.2 seconds. Running the same map and seed with separate CPU threads for the host produced 48.1 snapshots and 59 authoritative updates per second after launch.",
+      "state": "The packaged build passed 86 checks on the first local run. Two further measurements found an interrupted menu background request at Join and a slowdown that the new check rejected during profiling.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "All 56 smoke-check tests passed, including the two new failures that exposed the old test. The revised check rejected the slow local sample, accepted the repeat and passed all three archived live checks. A split-screen repeat also passed on separate CPU threads. Longer play and repeated relaunches are still under review."
+      "detail": "The slow trial averaged 49.6 client ticks and 18.7 snapshots per second while the renderer still published about 60 times a second. The test remains strict. Checking which cancellations the menu explicitly requests when it closes and whether the timings repeat with more processor time."
     },
     {
       "id": "capture-probe-rim",
@@ -6943,6 +6943,10 @@
     {
       "at": "2026-12-14T05:46:08Z",
       "what": "Now: Build 49 remains live. Four engines agreed on all 14,660 updates. The original reference test is restored with nine new checks alongside it. Build 53 is still under combined review. The next candidate reduces one part of the work to prepare player updates."
+    },
+    {
+      "at": "2026-12-14T06:31:01Z",
+      "what": "Imported 4 items from tl-0630.json (4 updated): Matched the recorded capsule points and measured the delay between movement and host confirmation."
     }
   ],
   "playtest": {
