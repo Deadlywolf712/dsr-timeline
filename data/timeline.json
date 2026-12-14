@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T16:30:12Z",
+  "updated": "2026-12-14T17:06:06Z",
   "now": {
     "at": "2026-12-14T16:30:12Z",
     "text": "Build 49 is live. Build 57 passed 118 focused checks, both type checks and two runs of five recorded matches. Checking four more matches in several engines. Investigating why a pilot who joins during a burst of delayed packets can briefly see a launch reversed."
@@ -2073,9 +2073,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 56 is held. The busy desktop published 59.5 frames per second while the game ran at 38 updates per second. On an isolated Xeon, the first physics update spent about half its time finding contacts.",
+      "state": "Build 57 is on hold. Node, Chromium, Firefox and WebKit agreed on all 14,660 recorded updates. The private package lists 16,244 files with none missing. Its desktop test then lost 6.4 seconds of game time during the observation window.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "On the follow-up branch, two monitored starts with the new 12-tick warm-up held 60 updates per second and lost no game time. First updates took 70 and 74 ms. With that setting off the two trials lost 251 and 292 ms. This adds about 0.62 seconds before the server accepts clients. Only 12v12 Conquest uses the new default and servers can opt out. A busy desktop still needs another check."
+      "detail": "The page drew 59.5 frames per second, while the client advanced 27.8 updates per second and the server view advanced 28.5. Other cores reached 98% busy. The refused connection stayed out as intended, but one startup request aborted. Measuring how much CPU the local test uses and checking the request separately. Build 49 stays live."
     },
     {
       "id": "capture-probe-rim",
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "In 24 distinct test matches, all 50 advance warnings matched the pilot and life that died. They covered 50 of 75 local deaths. The median warning arrived 200 ms before confirmation. Three duplicate trials are excluded.",
+      "state": "Across 30 simulated matches, all 63 warnings matched the right pilot and life. They covered 63 of 92 local deaths and arrived a median 200 ms before confirmation. Three duplicate trials were excluded.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "These are simulated pilots. Fifty correct signals still leave too much uncertainty for the 95% target. The test also checks the camera path and missed deaths. Build 57 waits for confirmation. Early movement is confined to experiments."
+      "detail": "Eight of the earlier misses occurred with full armor and shields. In one recording the client predicted a map hazard at the exact location and update 19 frames before the death was known. Testing close escapes and repairs before any early camera movement. The current candidate waits for confirmation."
     },
     {
       "id": "rules-spawn-nested",
@@ -2233,14 +2233,25 @@
     },
     {
       "id": "net-busy-event-recovery",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-14",
       "size": "medium",
       "title": "Recover missing firing cues on a busy client",
-      "state": "Build 57 recovered 360 of 360 firing cues and reconstructed 348 of 360 local impacts in three delayed sequences. The server covered the other 12. No double effects, no misses, and the same number of replay steps.",
+      "state": "With the revised launch timing, the busy worker recovered all 360 firing cues and exact local impacts in three delayed sequences. The control with the same timing and the earlier impact code recovered 336 exact impacts. The server supplied the remaining 24.",
       "why": "Hearing and seeing fire on time helps a pilot read a busy fight.",
-      "detail": "All seven longer event checks passed separately on the Xeon. A follow-up experiment found that the last 12 impacts already matched in both copies of the fight. Releasing those together brought the whole group forward four to six frames in the affected sequence. This change is being tested separately from build 57."
+      "detail": "Clock histories, network delays and replay schedules agreed across the paired runs. No hit was lost or doubled. Both used 9,720 replay updates and the longest delay stayed at eight frames. The launch timing changed packet order, so the earlier 348 of 360 result is a separate comparison. This follow-up is being tested separately from build 57."
+    },
+    {
+      "id": "net-launch-handover",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Stop a delayed join from pulling a pilot back to countdown",
+      "state": "The first launch command could target a tick the server had already passed. The fix uses recent server progress and keeps the measured travel time. It adds a small margin for a delayed handover before the first control.",
+      "why": "Reversing a launch can suddenly move the camera back to the starting point.",
+      "detail": "Four new checks reproduced the old fault. All 64 focused checks and a separate 95-check combined run passed, with some overlap. The first two matches improved from seven visible reversals to none. One other pilot still launched a tick later on the server. Checking more starts and tab returns."
     }
   ],
   "log": [
@@ -7175,6 +7186,10 @@
     {
       "at": "2026-12-14T16:30:12Z",
       "what": "Now: Build 49 is live. Build 57 passed 118 focused checks, both type checks and two runs of five recorded matches. Checking four more matches in several engines. Investigating why a pilot who joins during a burst of delayed packets can briefly see a launch reversed."
+    },
+    {
+      "at": "2026-12-14T17:06:06Z",
+      "what": "Imported 4 items from tl-1705.json (1 added, 2 updated, 1 moved): Check launch timing, matched impact delivery and the busy desktop"
     }
   ],
   "playtest": {
