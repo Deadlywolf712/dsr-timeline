@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T09:59:50Z",
+  "updated": "2026-12-14T10:41:02Z",
   "now": {
     "at": "2026-12-14T09:59:50Z",
     "text": "Build 49 remains live. Build 54 is on hold for an allocation in its first physics update. The newer branch rebuilds partial network updates faster in a recorded 12v12 match. Ten multi-body scenes are still under investigation."
@@ -1431,9 +1431,9 @@
       "area": "physics",
       "since": "2026-12-05",
       "title": "Verify small collision differences against recorded movement",
-      "state": "The original three-ship test now matches all 1,350 motion values through normal simulation once the starting flags agree. A broader comparison checks every moving body in 124 simultaneous collisions.",
+      "state": "Fixed the point that makes an asteroid spin when it hits a stationary box created earlier. In the four affected scenes, a position error of up to 2.94 units fell to zero. All 15,400 motion values in those scenes matched.",
       "why": "A small difference should only become permanent when we know what it changes.",
-      "detail": "The old check measured the selected ship one second after impact. The broader check found deviations in 17 scenes. Aligning the original wall rotations and starting spin explains seven. Four of the remaining cases involve a large asteroid near two walls. Six involve tiny velocity differences around a stop. These are being traced further."
+      "detail": "The first change was in the third update of a squeeze between two walls. The same fix matched 82 ordered contact points and 3,030 motion values in three separate recorded match encounters, including split-screen. Seven earlier discrepancies came from test setup. In the other six, the standalone recording put the pilot’s ship to sleep. The full game keeps the ship awake."
     },
     {
       "id": "tools-test-machinery-fixes",
@@ -1847,9 +1847,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Reduce the longest pauses as a match appears and during play",
-      "state": "Build 54 is on hold. The full run caught a 560-byte array created on the first physics update. A fix is reusing storage already set aside for newly created objects.",
+      "state": "Reusing the first collision update’s storage fixed the cold-start check. Across 27 12v12 starts, explicit array and buffer creations fell from 41 in total to zero. All 864 saved simulation samples were identical.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "The faster first collision pass had reduced the first 12v12 Crown tick from 446 to 140 ms on the laptop. The cold-start check still requires zero new arrays. A separate bot navigation change reduced median preparation from 12.4 to 7.5 ms on the Xeon. All 3,883,980 route distances matched across 27 map and seed combinations."
+      "detail": "Preparing bot routes also took less time on the Xeon. The median fell from 12.38 to 7.50 ms. All 3,883,980 distances matched. The busiest test forces the collision storage to grow beyond its initial capacity and checks the resulting simulation through eight more updates."
     },
     {
       "id": "sound-page-juggernaut",
@@ -2073,9 +2073,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "All 86 launch checks passed. All 24 scenes opened on the first attempt, serving all 4,297 requested files without a fallback. The 32 effects checks, second match, tab return, split controls and GPU recovery passed.",
+      "state": "Build 54 was held after the full test found seven failures in four files. Three involved the initial collision storage, three involved the simulated browser and one came from allocation sampling during network correction.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "The loaded 10.5-second window measured 56.4 client ticks, 59.5 authoritative ticks and 50.4 snapshots per second. A renderer restart restored the same HUD. The bot took over after the 30-second grace period, then returned control of the same ship. The menu check still rejects any cancellation without specific evidence."
+      "detail": "In the original run 26,637 checks passed. The isolated memory repeat passed unchanged. The new build fixed the initial storage issue. The simulated browser now runs the menu observer on each navigation and all 143 launch and smoke checks passed together in a 218-check repeat. The new build still needs its combined release checks."
     },
     {
       "id": "capture-probe-rim",
@@ -2106,9 +2106,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep fresh updates flowing on a slow connection",
-      "state": "Four one-pilot stress runs kept the pilot connected through 105 or 120 seconds at 200 ms round trip, 50 ms jitter and 3% packet loss. The experimental rate change is still under test. The two checks that flagged a position jump both included a dead pilot.",
+      "state": "The rate experiment kept all four single-pilot tests connected. With four real predictors and twenty bots it lost one connection on each of two difficult links. Three abrupt position corrections occurred while a ship was dead.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "The two 120-second runs delivered 10.2 and 12.0 client updates per second while the server ran at 60. All checked states agreed. The largest wait between updates was 644 ms. The gateway report now preserves final latency, session count, congestion window and the longest wait. Two other recovery strategies still lost connections. The five-second 500 ms limit is unchanged."
+      "detail": "At 200 ms round trip with 50 ms jitter and 3% loss, the new rate kept 6 of 8 clients. All 216 sampled views agreed with the host. A separate test without the extra recovery packet kept all eight on the Ryzen but had a one-second wait and lost a client on the laptop. Neither change has shipped. The 500 ms limit for five continuous seconds is unchanged."
     },
     {
       "id": "assist-origin-settlement",
@@ -2164,6 +2164,17 @@
       "state": "On a recorded 12v12 match the median cost of rebuilding a partial snapshot fell from 11.0 to 4.5 ms on the laptop. Estimated JavaScript allocations fell from 17.0 to 1.26 MB per call.",
       "why": "When a packet is lost the client has to combine current and older data before it can show the next picture.",
       "detail": "The test varied which pieces arrived after seven simulation ticks on four different match updates using two encodings. All 90 patterns matched across 4,410 tables and 314,384 rows. The first optimization used less memory but ran slower. Copying consecutive rows together improved both measures. These figures measure the reconstruction step, and exclude the rest of the frame."
+    },
+    {
+      "id": "physics-sleep-spins",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Clear stored rotation when a body goes to sleep",
+      "state": "Eleven of 24 gently spinning asteroids came to rest. All eleven kept their earlier spin internally after they stopped. The simulation and network predictor now clear that value. The new checks match 156,600 original motion values.",
+      "why": "A sleeping object can be read by the collision system or receive an impulse before its next physics update.",
+      "detail": "The separate multi-body test matched 989,450 motion values and all 39,578 sleep decisions when run without flight commands, as in the recording. In a running match, a pilot’s flight controller keeps the ship awake. The check also preserves that behavior in the game."
     }
   ],
   "log": [
@@ -7010,6 +7021,10 @@
     {
       "at": "2026-12-14T09:59:50Z",
       "what": "Now: Build 49 remains live. Build 54 is on hold for an allocation in its first physics update. The newer branch rebuilds partial network updates faster in a recorded 12v12 match. Ten multi-body scenes are still under investigation."
+    },
+    {
+      "at": "2026-12-14T10:41:02Z",
+      "what": "Imported 5 items from tl-physics-1041.json (1 added, 4 updated): Fix contact placement on spinning asteroids and verify stopping behavior"
     }
   ],
   "playtest": {
