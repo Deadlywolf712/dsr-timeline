@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T08:03:34Z",
+  "updated": "2026-12-14T08:45:50Z",
   "now": {
     "at": "2026-12-14T08:03:34Z",
     "text": "Build 49 remains live. Build 54 passed the 86-check launch, all 14,660 updates on four engines and the weaker client test. The full suite is underway. Severe jitter and packet loss still caused three disconnects across eight players."
@@ -1727,9 +1727,9 @@
       "area": "netcode",
       "size": "small",
       "title": "Reuse the sizes of unchanged snapshot tables",
-      "state": "The candidate shares comparisons of ship systems at 12 or more connections. Comparing that table took 13% less time at 12 connections and 16% to 22% less at 24 in the paired tests.",
+      "state": "A test that alternates snapshots exposed about 39.8 KB of temporary allocation per switch. Retaining server buffers reduced it to about 2.3 KB. The prior test kept encoding one snapshot and missed the reset path.",
       "why": "The simulation worker calculates the required buffer size before each update to the page.",
-      "detail": "The two-connection test measured a 19% penalty on this table when sharing was forced on. Small matches keep the direct comparison. The final selection matched every sent byte across four workloads. Savings apply to one part of preparing updates. Overall tick time has yet to show a consistent improvement."
+      "detail": "Both four- and 24-recipient comparisons sent matching data across 24,960 updates after joining. A separate 12v12 run checked 9,600 decodes. Tests cover changing table order, growing to 24 simultaneous bases, shrinking and then reusing the buffers. Overall timing improvements were small."
     },
     {
       "id": "perf-steady-per-picture-garbage",
@@ -2024,14 +2024,14 @@
     },
     {
       "id": "net-rewind-memory-repeat",
-      "lane": "built",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-12-13",
       "size": "small",
       "title": "Check a memory sample during network correction",
-      "state": "The original test passed alone on the same 9900X with no change to its limits. The Xeon and laptop also measured zero allocated bytes across 807 prediction swaps.",
+      "state": "The new release test reported a single 8,224-byte sample during rewind. A separate run reported the same amount during a prediction swap. Both shared the Ryzen with another test.",
       "why": "Repeated allocations during prediction and rewind can cause stutter while playing online.",
-      "detail": "The initial 8,224-byte sample occurred under concurrent load. A more sensitive check also covered the correction calculation. The revised candidate passed all 133 targeted checks from ten files, including every file with a failure in the earlier full run. The new complete run is in progress."
+      "detail": "The same revision passed on the Xeon. A separate, more sensitive laptop run counted all 45 buffer growths before measurement and none within it. A dedicated Ryzen run is queued with the original test and its zero-byte requirement."
     },
     {
       "id": "physics-crate-early-push",
@@ -2073,9 +2073,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "The latest package passed all 86 launch checks. Over 10.5 seconds the client advanced at 56.4 ticks per second, authoritative state at 59.5 and received snapshots at 50.4 per second.",
+      "state": "All 86 launch checks passed. All 24 scenes opened on the first attempt, serving all 4,297 requested files without a fallback. The 32 effects checks, second match, tab return, split controls and GPU recovery passed.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "A separate browser control recognized three deliberate texture cancellations at menu shutdown and kept two outside that shutdown as failures. The branch passed 102 runtime tests and the 46,410-line simulation comparison. All four engines agreed on the initial state and each of 14,660 updates."
+      "detail": "The loaded 10.5-second window measured 56.4 client ticks, 59.5 authoritative ticks and 50.4 snapshots per second. A renderer restart restored the same HUD. The bot took over after the 30-second grace period, then returned control of the same ship. The menu check still rejects any cancellation without specific evidence."
     },
     {
       "id": "capture-probe-rim",
@@ -2128,9 +2128,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Find when a scenery collision can reach the old storage limit",
-      "state": "Eleven of 14 collision meshes have fewer than 502 triangles in total. Across the remaining three, every query spanning up to 264 units along both horizontal axes in the mesh frame meets at most 501 triangles.",
+      "state": "With a full-size asteroid near the densest tested cluster, the ordinary turning calculation found 25 nearby triangles. Forcing the two spin inputs apart produced 505. A local copy and a network restore kept every triangle in order.",
       "why": "A large enough query might retain a different set of nearby triangles, which could change a later collision.",
-      "detail": "A deliberately oversized 265-unit query spanning the full height reached 504 triangles. In 9,200 simulated updates, the largest of 1,427 queries against these large meshes spanned 122.73 units. The most triangles returned at once was 17. What the original would do with an oversized list is still unknown. The solver keeps the full list."
+      "detail": "The forced case sets the retained spin to 60 radians per second and the effective spin to zero. It tests storage. A separate 72-placement physics run sampled 983 queries and reached at most 176 keys, even with starting spin up to 100 radians per second. It remains open whether gameplay produces the forced combination and how the original handles more than 502 keys."
     },
     {
       "id": "seat-credit-ties",
@@ -6975,6 +6975,10 @@
     {
       "at": "2026-12-14T08:03:34Z",
       "what": "Now: Build 49 remains live. Build 54 passed the 86-check launch, all 14,660 updates on four engines and the weaker client test. The full suite is underway. Severe jitter and packet loss still caused three disconnects across eight players."
+    },
+    {
+      "at": "2026-12-14T08:45:50Z",
+      "what": "Imported 4 items from tl-0846.json (3 updated, 1 moved): Verified the full graphics package and a forced 505-key collision restore. Reopened the rewind memory check after two samples on the shared test machine."
     }
   ],
   "playtest": {
