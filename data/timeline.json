@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T13:49:38Z",
+  "updated": "2026-12-14T14:15:05Z",
   "now": {
     "at": "2026-12-14T13:49:38Z",
     "text": "Build 49 is live. Build 56 passed the focused simulation checks. A further 41 checkpoint tests passed, including all three previously optional cases. Measuring the wait between matches and checking camera movement under delay."
@@ -478,9 +478,9 @@
       "since": "2026-12-06",
       "size": "large",
       "title": "Reduce the cost of rotating collision bounds",
-      "state": "A cache sometimes slowed smaller fights and could miss a changed vertex. The candidate instead avoids redundant checks when the numbers stay in a proven range. It keeps the original rounding and the full calculation outside that range.",
+      "state": "A new candidate narrows the vertex search for unchanged asteroid shapes. Across 332,969 calls all 1,997,814 bounding values matched a complete scan. The calculation ran 40% faster overall. The other shapes took slightly longer in this test.",
       "why": "Smooth play on modest computers.",
-      "detail": "Two paired 12v12 runs improved median simulation time by 1.5% and 4.2%. A separate comparison measured about 2% on both machines. The 46,410-line trace still matched the one with the seeker correction alone. The gains depend on the scene."
+      "detail": "In four paired 12v12 simulations the change saved 0.55% to 2.50% of total tick time on the laptop. All 159 game state samples agreed. Tests check the rounding at cell edges, changing a vertex in place and cases where a full scan remains necessary. All 125 focused checks passed."
     },
     {
       "id": "loading-speedup",
@@ -2064,7 +2064,7 @@
       "title": "Reduce long waits for server updates on uneven connections",
       "state": "In five recorded deaths, the camera originally jumped 90 to 174 game units in one frame. Using the server’s confirmed position limited the largest step during those deaths to 15.2 units. Every view reached its final position.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "The server message often arrived before the final body position. The image can follow that message without guessing. All 63 camera and death checks passed together. A high-loss run still had a disconnect and the underlying corrections remain visible to the test. The camera change is on a separate branch."
+      "detail": "The first camera change also caused two smaller jumps when the event arrived right away. Both were reproduced in tests. A follow-up eases the move to any newly confirmed location. It passed all 40 camera and death checks. The original network corrections are still recorded. A severe loss test still had a disconnect."
     },
     {
       "id": "release-check-speed",
@@ -2073,9 +2073,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 55 is being held. Three local launches averaged 53.4 to 54.5 updates per second. A profiled run passed all 86 checks but the host still lost about half a second of game time near launch.",
+      "state": "Build 56 is on hold. In a busy desktop test the browser kept publishing 59.5 frames per second while the game advanced 38.0 updates per second. The server clock stopped for at least a second and lost 4.8 seconds near launch.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "Longer warm-up shortened the first tick by about half but added four to five seconds before play. The launch benefit varied. Leaving that change out. Build 56 passed 132 focused checks, repeated five matches exactly and matched all 46,410 reference lines. The remaining release checks are in progress. Build 49 remains live."
+      "detail": "In separate tests on a laptop, one pilot joined over the Rust gateway with the other seats empty, then with 23 bots. Both sessions averaged 60 updates per second. Neither lost game time or had a state mismatch. The first simulation tick still took 108 to 118 ms. Checking its cost separately."
     },
     {
       "id": "capture-probe-rim",
@@ -2185,7 +2185,7 @@
       "title": "Measure advance warning of a ship’s death",
       "state": "In eight new matches, all 15 local warnings were correct. They covered 15 of 16 deaths and arrived a median 200 ms ahead of confirmation. For other ships, 201 of 207 warnings were correct. They covered 201 of 399 visible deaths.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "An earlier test still had a false alarm. In the first three camera trials, five warnings were right but two led to a bigger step at confirmation. Checking that transition separately. The candidate uses confirmed deaths only. Early camera movement remains experimental."
+      "detail": "An earlier test still had a false alarm. A new camera trial handles the last part of a move when a prediction becomes certain. Across five matches including a repeated control, 10 warnings were correct and three deaths went unpredicted. One case still braked abruptly. Keeping early effects off."
     },
     {
       "id": "rules-spawn-nested",
@@ -2216,9 +2216,20 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Spread route setup across the rematch countdown",
-      "state": "Dividing the route grid into eight sections brought median setup time from 44.0 to 30.1 ms. Across eight measured pairs the median of the slowest later update fell from 12.5 to 10.4 ms. All sampled game states agreed.",
+      "state": "With 23 bots and one connected pilot, the longest waits between updates were 307 and 324 ms with all the route work at once. With eight sections they were 237 and 263 ms. The order of the four runs was reversed halfway through.",
       "why": "Moving the work to a different frame can leave a visible hitch even when the original transition is faster.",
-      "detail": "All 56 focused checks and type checks passed. A previous version moved the peak to a later update and fared worse over a complete rematch. Checking the interval a connected pilot actually waits using the new version."
+      "detail": "Both versions finished two rounds in each session, kept the pilot connected and had zero state mismatches or dropped time. Setup fell from 80–95 to 54–58 ms. The next update still took 90–98 ms. All 154 combined checks passed on the Xeon."
+    },
+    {
+      "id": "physics-restore-grid-limit",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-14",
+      "size": "small",
+      "title": "Refresh collision boxes when a counter reaches its limit",
+      "state": "A forced counter limit left a moving ship in the previous collision grid cell. The fix clears the grid version and marks for sleeping objects before the count starts again.",
+      "why": "A restored match should see the same objects near the ship as the host.",
+      "detail": "This takes a forced test to reproduce. It is far outside a normal match. The ordinary suite now runs three previously optional restore tests and two additional counter checks. All 82 focused cases passed."
     }
   ],
   "log": [
@@ -7113,6 +7124,10 @@
     {
       "at": "2026-12-14T13:49:38Z",
       "what": "Now: Build 49 is live. Build 56 passed the focused simulation checks. A further 41 checkpoint tests passed, including all three previously optional cases. Measuring the wait between matches and checking camera movement under delay."
+    },
+    {
+      "at": "2026-12-14T14:15:05Z",
+      "what": "Imported 6 items from tl-1415.json (1 added, 5 updated): Record two-machine launch results, smaller camera corrections and collision tests"
     }
   ],
   "playtest": {
