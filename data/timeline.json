@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T10:41:03Z",
+  "updated": "2026-12-14T11:27:01Z",
   "now": {
     "at": "2026-12-14T10:41:03Z",
     "text": "Build 49 stays live. The new branch fixed first-update allocations and matched 82 original asteroid contact points in three recorded matches. Comparing the changed replays and retesting recovery on difficult connections before the next release."
@@ -1929,9 +1929,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The host sustained 60 updates a second with 24 active local WebTransport connections in a 36-second window. Two clients ran full prediction and 22 generated inputs and processed updates without predicting.",
+      "state": "All 24 pilots ran prediction together in six simulations covering 82 seconds of match time. Every one of the 107,241 complete updates checked against the host agreed. No pilot jumped in time or snapped into place.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "Nine clean runs covered 8 to 24 connections. At 24, the host’s 99th percentile tick took 15.3 ms and the longest took 23.6 ms. It lost no simulation time and no view checks disagreed. Snapshot work took 15.5 ms on the slowest tick. Earlier, eight clients with full prediction and 16 bots held 60 Hz for one minute. Sustained 24-client prediction in real time is still open."
+      "detail": "Cross and Crown each ran clean, with bursts of four lost packets, and with a 200 ms round trip, 50 ms jitter and 3% loss. This checks correctness at a controlled simulation speed. The real-time tests so far held 60 Hz with eight predicting clients and 16 bots for one minute, and with two predicting clients plus 22 other connections for 36 seconds. Sustained real-time prediction for all 24 remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2062,9 +2062,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "The revised candidate met the 10-frame limit on the weakest worker and restored all 1,633 complete updates on the reference replay. All 23 focused checks passed. On two separate two-minute tests at 200 ms with 50 ms jitter and 3% loss, three of eight clients still exceeded the ping limit.",
+      "state": "A test with a real network gateway reproduced a 79.5-unit camera jump on the update that confirmed the pilot’s death. The ship and camera both moved on that update. The later cut to the respawn menu is a separate transition.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "Four predicting clients stayed connected at 60 Hz on a clean link. The difficult Cross test lost two and Crown lost one. Every checked snapshot agreed with the host. The server still enforces five seconds at or above 500 ms. Measuring traffic and recovery on the worst links."
+      "detail": "The test followed the pilot and camera one tick at a time under simulated delay and packet loss. It ran the game’s camera code without drawing frames. In a separate run the host disconnected one pilot after five straight seconds at or above 500 ms. Measuring the camera path and the delivery delay separately."
     },
     {
       "id": "release-check-speed",
@@ -2106,9 +2106,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep fresh updates flowing on a slow connection",
-      "state": "The rate experiment kept all four single-pilot tests connected. With four real predictors and twenty bots it lost one connection on each of two difficult links. Three abrupt position corrections occurred while a ship was dead.",
+      "state": "An experiment that adjusts the send rate to the size of each update kept 14 of 16 pilots connected across four difficult two-minute runs. The longest gap still exceeded a second.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "At 200 ms round trip with 50 ms jitter and 3% loss, the new rate kept 6 of 8 clients. All 216 sampled views agreed with the host. A separate test without the extra recovery packet kept all eight on the Ryzen but had a one-second wait and lost a client on the laptop. Neither change has shipped. The 500 ms limit for five continuous seconds is unchanged."
+      "detail": "Each run used four predicting clients, 20 bots, a 200 ms round trip, 50 ms jitter and 3% packet loss. Both disconnects occurred on the same Cross layout. The next check uses recent packet loss reported by the gateway to decide when to speed up. The 500 ms limit for five continuous seconds stays in place. This experiment is separate from the release candidate."
     },
     {
       "id": "assist-origin-settlement",
@@ -7029,6 +7029,10 @@
     {
       "at": "2026-12-14T10:41:03Z",
       "what": "Now: Build 49 stays live. The new branch fixed first-update allocations and matched 82 original asteroid contact points in three recorded matches. Comparing the changed replays and retesting recovery on difficult connections before the next release."
+    },
+    {
+      "at": "2026-12-14T11:27:01Z",
+      "what": "Imported 3 items from tl-net1127.json (3 updated): Check prediction for all 24 seats and trace a camera jump at death"
     }
   ],
   "playtest": {
