@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T00:44:58Z",
+  "updated": "2026-12-14T01:02:26Z",
   "now": {
     "at": "2026-12-14T00:44:58Z",
     "text": "Build 49 is live. The full suite is running on Candidate 52. A test audit found that two 24-client runs used scattered packet loss while labeled as bursts. Correcting the simulator and repeating those cases."
@@ -1929,9 +1929,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Correction to the simulated 24-client results. All 97,854 checked views matched, but the two trials labeled as burst loss used independently scattered loss. Their 27,300 checks cover scattered loss. The real gateway uses a separate relay and did run bursts.",
+      "state": "On 24 simulated clients, all 99,075 checked views matched the server across clean, delayed lossy and burst-loss trials. The total replaces 27,300 scattered-loss checks with 28,521 true burst-loss checks.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The remaining 70,554 comparisons covered clean and high-jitter links on Cross and Crown. The simulator needs to apply the requested burst length and prove the loss pattern before those two runs count as burst tests. Eight real predicting clients held 60 Hz with 16 bots on a clean link. A sustained real-time run with 24 predictors remains open."
+      "detail": "The corrected 12-second burst runs exposed gaps of 183 ms on Cross and 117 ms on Crown. The worst pilot missed 5.83% of input deadlines. There were no clock jumps, abrupt position resets or ghosts lasting a second. Confirming each received state in a separate test using the dedicated server’s snapshot settings. A sustained real-time 24-predictor match remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2075,7 +2075,7 @@
       "title": "Detect a slow game even when pictures keep arriving",
       "state": "A local test produced 1.3 snapshots per second over 12.2 seconds. Running the same map and seed with separate CPU threads for the host produced 48.1 snapshots and 59 authoritative updates per second after launch.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "New checks use elapsed time and test each clock separately. They rejected the slow sample and passed the repeat and all three saved live checks. The previous live build measured 59.3 snapshots per second. The latest split-screen test also hit a launch timeout and is being traced."
+      "detail": "All 56 smoke-check tests passed, including the two new failures that exposed the old test. The revised check rejected the slow local sample, accepted the repeat and passed all three archived live checks. A split-screen repeat also passed on separate CPU threads. Longer play and repeated relaunches are still under review."
     },
     {
       "id": "capture-probe-rim",
@@ -2090,14 +2090,14 @@
     },
     {
       "id": "test-net-burst",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-14",
       "size": "small",
       "title": "Verify the loss pattern in the multiplayer simulator",
-      "state": "The simulated-link runner passed the loss percentage to its network model but omitted the burst parameter. The affected runs had the wrong label.",
+      "state": "The old simulator produced identical results for independent 3% loss and burst loss on the same seed. The corrected runner reports loss streaks separately for each direction. It keeps the additional independent loss at zero when using the burst model.",
       "why": "Four consecutive missing packets can cost an entire snapshot even when isolated packet losses would be repaired.",
-      "detail": "Correcting the preset, checking packet sequences and re-running both 24-client maps. Real gateway trials use their own packet relay."
+      "detail": "The two 24-client repeats counted 5,954 lost datagrams in 1,478 runs. The measured average was 4.03 in a row, against a requested mean of four. One run lost 41 consecutive datagrams. The separate real gateway relay already honored the burst setting."
     }
   ],
   "log": [
@@ -6800,6 +6800,10 @@
     {
       "at": "2026-12-14T00:44:58Z",
       "what": "Now: Build 49 is live. The full suite is running on Candidate 52. A test audit found that two 24-client runs used scattered packet loss while labeled as bursts. Correcting the simulator and repeating those cases."
+    },
+    {
+      "at": "2026-12-14T01:02:26Z",
+      "what": "Imported 3 items from tl0102.json (2 updated, 1 moved): Replaced the two mislabeled runs with measured burst-loss trials"
     }
   ],
   "playtest": {
