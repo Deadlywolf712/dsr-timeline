@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T11:59:36Z",
+  "updated": "2026-12-14T12:36:45Z",
   "now": {
     "at": "2026-12-14T11:59:36Z",
     "text": "Build 49 remains live. The next build passed all 19 graphics scenes on the AMD test machine. Separate changes are under test for two lesson bugs and a camera jump after a confirmed death. Early prediction is still being measured."
@@ -2029,9 +2029,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Check a memory sample during network correction",
-      "state": "The dedicated Ryzen run passed all 27 checks. The original allocation check counted zero bytes in 1,294 rewinds and 807 swaps, as it did on the Xeon.",
+      "state": "The latest full run recorded a memory sample in each of two network correction paths. The test is running again on two machines. The zero-allocation requirement is unchanged.",
       "why": "Repeated allocations during prediction and rewind can cause stutter while playing online.",
-      "detail": "The two runs sharing a CPU each reported one 8,224-byte sample in a different place. The laptop measured at twice the sampling frequency. It saw 45 buffer expansions before measurement and none within it. The cause of the two readings is still unknown. All test thresholds are unchanged."
+      "detail": "The previous build passed the isolated checks. Each new sample carries an estimated weight of 8,224 bytes in the sampling profiler. A separate check will test whether garbage collection triggers allocations even when the world and storage capacity stay fixed."
     },
     {
       "id": "physics-crate-early-push",
@@ -2062,9 +2062,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "On a real gateway with simulated packet loss, the camera moved 155.5 units in one frame after a death. The experimental camera limited the biggest step to 21.5 units on the same updates. It reached the confirmed position within 180 ms.",
+      "state": "In five recorded deaths, the camera originally jumped 90 to 174 game units in one frame. Using the server’s confirmed position limited the largest step during those deaths to 15.2 units. Every view reached its final position.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "The server had already sent the death and its location 16 updates before the final body position arrived. Testing whether the camera can use the earlier confirmation. Six new tests failed on the old camera. The revised camera passed 38 checks, including 30, 60 and 144 Hz playback. The original correction counter still recorded the snap. The transport test remains red."
+      "detail": "The server message often arrived before the final body position. The image can follow that message without guessing. All 63 camera and death checks passed together. A high-loss run still had a disconnect and the underlying corrections remain visible to the test. The camera change is on a separate branch."
     },
     {
       "id": "release-check-speed",
@@ -2073,9 +2073,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 54 was held after the full test found seven failures in four files. Three involved the initial collision storage, three involved the simulated browser and one came from allocation sampling during network correction.",
+      "state": "Build 55 matched Node, Chromium, Firefox and WebKit across all 14,660 updates. Two local launches reached gameplay but fell below the speed limit, at 53.8 and 54.5 client updates per second. Build 49 remains live.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "In the original run 26,637 checks passed. The isolated memory repeat passed unchanged. The new build fixed the initial storage issue. The simulated browser now runs the menu observer on each navigation and all 143 launch and smoke checks passed together in a 218-check repeat. The new build still needs its combined release checks."
+      "detail": "Both launches ran the host and the browser together on a busy machine. In both, the host slowed around launch and the client kept publishing pictures even as its simulation fell behind. The host recovered later. Both failures are recorded. Checking CPU contention and the launch workload separately, with the original speed requirement."
     },
     {
       "id": "capture-probe-rim",
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "On three matches, six local warnings were correct and six local deaths had no warning. Other ships produced 130 warnings. Two were premature and one came after confirmation. Testing on different matches before showing anything early.",
+      "state": "All eight full-armor deaths in three simulations were due to staying outside the map for five seconds. The client predicted the exact update for each, 10 to 19 updates before confirmation. Combat deaths need a separate score.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "Count the first warning per observer and life. A successful warning must precede confirmation and match the same ship and life within half a second. The target is at least 95% precision with enough lead time to improve the picture. Track missed deaths separately. Deaths, rewards and respawns remain authoritative."
+      "detail": "A simpler approach looking only for one armor missed all eight. The old test pilots were all circling the same way. Comparing them with pilots who turn both directions and return to play near the boundary. Measuring false alarms and missed deaths on separate matches. No early death effects are enabled."
     },
     {
       "id": "rules-spawn-nested",
@@ -2197,6 +2197,17 @@
       "state": "Starting Group 12 in the fifth lesson sector made eight effect objects live too soon. A second bug let a recreated object inherit the previous copy’s disabled state. Both fixes passed the focused checks.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
       "detail": "Three new tests failed on the earlier version. The revised branch passed 60 checks, including copy and network restore, listener timing and the original Sector 05 group. Simultaneous copies of the same object still need review."
+    },
+    {
+      "id": "net-late-arrival-death",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "small",
+      "title": "Keep a dead ship from briefly reappearing",
+      "state": "The death notice arrived before a delayed update that introduced a visitor. The client forgot the notice because the visitor was absent. The fix eliminated three updates showing the ship as alive.",
+      "why": "An old update should never make a confirmed dead ship appear able to fly or fire again.",
+      "detail": "Replayed 9,000 updates of the same match. All 151 server deaths, all delivered death notices and 17,560 checked views agreed. The tests cover a correction still in progress and a later launch of the same ship."
     }
   ],
   "log": [
@@ -7067,6 +7078,10 @@
     {
       "at": "2026-12-14T11:59:36Z",
       "what": "Now: Build 49 remains live. The next build passed all 19 graphics scenes on the AMD test machine. Separate changes are under test for two lesson bugs and a camera jump after a confirmed death. Early prediction is still being measured."
+    },
+    {
+      "at": "2026-12-14T12:36:45Z",
+      "what": "Imported 5 items from tl-trace1237.json (1 added, 4 updated): Record the speed checks, late death confirmation and camera results"
     }
   ],
   "playtest": {
