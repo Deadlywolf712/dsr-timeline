@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T05:09:47Z",
+  "updated": "2026-12-14T05:46:08Z",
   "now": {
     "at": "2026-12-14T05:09:47Z",
     "text": "Build 49 is live. The Build 53 core passed both type checks, all 46,410 simulation samples and two runs of five match recordings. The original barrier movement setting confirmed the current behavior. The wider suite is still running."
@@ -1067,25 +1067,25 @@
     },
     {
       "id": "triage-i02",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-11-28",
-      "size": "medium",
-      "title": "Trace which contact forces survive a change of surface",
-      "state": "Found all 15 old point IDs that fell outside the new range in 6,820 recorded collision scenes. Every one came from a change of surface. The original replaced the points and shared the old total impulse between the new ones.",
-      "why": "Old collision data should never leak into the next encounter.",
-      "detail": "Replayed all 384 updates in the eight affected scenes directly against the original. All 249 values at 83 active points matched, including the reversed creation order. Dropping the contribution of the discarded points failed the new test. After a forced prediction error, both the corrected client and a new client matched the host on all 212 following updates. In 115,951 checks with unchanged faces, no old point fell outside the active range."
-    },
-    {
-      "id": "triage-i03",
       "lane": "follow-up",
       "area": "physics",
       "since": "2026-11-28",
       "size": "medium",
-      "title": "Check which capsule collisions can occur",
-      "state": "All sixteen Seed Pod variants are spheres. Swarm Pods use capsules. The live collision rules exclude capsule projectiles hitting one another, and the remaining cargo comparison uses different radii.",
+      "title": "Verify old contact points after the surface changes",
+      "state": "The eight measured surface changes are covered. All 249 values carried by 83 contact points matched the original. The corrected and fresh clients agreed with the host for the next 212 updates.",
+      "why": "Old collision data should never leak into the next encounter.",
+      "detail": "The earlier question about reusing an invalid point on the same surface remains separate. None of 115,951 old points on unchanged surfaces was out of range. All 15 out-of-range points in the 6,820-scene archive came with a change of face. Keep the bounds check while investigating whether that same-face case is reachable."
+    },
+    {
+      "id": "triage-i03",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-11-28",
+      "size": "medium",
+      "title": "Verify which capsule contacts can trigger an effect",
+      "state": "All 16 Seed Pod variants have spherical bodies. For the capsule-shaped Swarm Pod the stock collision filters excluded all three tested ship hulls and eight cargo variants. A crystal node did trigger an effect.",
       "why": "A recorded difference only matters to gameplay when the two shapes can meet.",
-      "detail": "The checks cover the registered projectile types and eight cargo variants. Original equal-radius geometry remains a separate comparison."
+      "detail": "The other capsule type, an infested-cargo worm, did hit the three hulls and cargo. The original geometry tests now cover equal radii, unequal radii, both creation orders and misses. Comparing the hit position delivered to gameplay separately from the geometry. Existing placement rules remain in force."
     },
     {
       "id": "triage-i04",
@@ -1094,9 +1094,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Check barrier placement and movement against the original",
-      "state": "The original and the game agree. A newly placed barrier woke both members of a sleeping pair. Moving an existing barrier with its normal following behavior left both asleep. The distant object slept throughout.",
+      "state": "Matched placement and movement with two independent sleeping groups and a distant control. A new barrier woke every group it overlapped. Moving the same wall left both groups asleep.",
       "why": "Unrelated objects should remain at rest. Newly placed walls and moving walls use different rules in the original game.",
-      "detail": "The original has two ways to move a fixed object. The first experiment used the general movement call, which wakes the pair. The original barrier uses a different setting, documented in the earlier physics review. Replaying both settings at the same location after 500 quiet updates resolved the difference. The gameplay code stays as it is."
+      "detail": "The first experiment used the general transform, which wakes sleepers at the old and new locations. The original following barrier uses its own setting. The test now names the active objects explicitly and checks the next three updates. Stopping after the first group failed the new check. All 76 focused checks passed. No gameplay change needed."
     },
     {
       "id": "triage-i05",
@@ -1727,9 +1727,9 @@
       "area": "netcode",
       "size": "small",
       "title": "Reuse the sizes of unchanged snapshot tables",
-      "state": "A diagnostic reported zero snapshot time even when the server spent much of the update sending state. The profiler missed the current server call path. Its correction passed two new tests that failed on the old tool.",
+      "state": "The candidate shares comparisons of ship systems at 12 or more connections. Comparing that table took 13% less time at 12 connections and 16% to 22% less at 24 in the paired tests.",
       "why": "The simulation worker calculates the required buffer size before each update to the page.",
-      "detail": "With 24 simulated connections, publication occupied about 68% to 73% of sampled tick time across two maps. Comparing the state columns and preparing changes were major costs. This is an isolated workload. The real 24-connection run also found long ticks dominated by publication. Measuring changes against the exact bytes sent."
+      "detail": "The two-connection test measured a 19% penalty on this table when sharing was forced on. Small matches keep the direct comparison. The final selection matched every sent byte across four workloads. Savings apply to one part of preparing updates. Overall tick time has yet to show a consistent improvement."
     },
     {
       "id": "perf-steady-per-picture-garbage",
@@ -2152,7 +2152,7 @@
       "title": "Check that recording match results cannot change play",
       "state": "The match report now passes a direct comparison of world state and every event column for a kill and a support award. The shared listener flags are immutable. The storage checker distinguishes a local loop variable from a shared function and still catches indirect writes.",
       "why": "Two matches with the same inputs need the same events and world state whether or not the server is recording pilot statistics.",
-      "detail": "The full Build 52 candidate suite finished with 26,541 passes and four failures across three files. The new candidate corrects the loop variable, listener flags, exact mass limits and the expected result of a unit-mass push. All four failures now pass in focused tests. The next combined run is still required."
+      "detail": "The combined run flagged an edit to a protected reference test. Its original bytes and checksum are intact again, and nine new contact checks run in a separate file. All 95 focused checks passed together. Node, Chromium, Firefox and WebKit agreed on all 49 tables at startup and all 14,660 updates. The wider suite is continuing."
     }
   ],
   "log": [
@@ -6935,6 +6935,10 @@
     {
       "at": "2026-12-14T05:09:47Z",
       "what": "Now: Build 49 is live. The Build 53 core passed both type checks, all 46,410 simulation samples and two runs of five match recordings. The original barrier movement setting confirmed the current behavior. The wider suite is still running."
+    },
+    {
+      "at": "2026-12-14T05:46:08Z",
+      "what": "Imported 5 items from tl-0546.json (3 updated, 2 moved): Confirmed the barrier cases and browser replays, separated the contact tests and verified the new state comparison path."
     }
   ],
   "playtest": {
