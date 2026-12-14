@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T06:31:02Z",
+  "updated": "2026-12-14T06:52:24Z",
   "now": {
     "at": "2026-12-14T06:31:02Z",
     "text": "Build 49 is live. The revised Build 53 passed 104 targeted checks and two sets of five match recordings. The full run and 24-scene coverage check continue. Tracing late host updates during rematches."
@@ -1072,9 +1072,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Verify old contact points after the surface changes",
-      "state": "The eight measured surface changes are covered. All 249 values carried by 83 contact points matched the original. The corrected and fresh clients agreed with the host for the next 212 updates.",
+      "state": "All 15 old point numbers outside the new list came from a change of face. With the same faces touching, 1,756 points slid out of contact. Of those, 640 moved to a neighbor, 405 matched another nearby point and 711 dropped out.",
       "why": "Old collision data should never leak into the next encounter.",
-      "detail": "The earlier question about reusing an invalid point on the same surface remains separate. None of 115,951 old points on unchanged surfaces was out of range. All 15 out-of-range points in the 6,820-scene archive came with a change of face. Keep the bounds check while investigating whether that same-face case is reachable."
+      "detail": "No index fell out of range among 115,951 points on unchanged faces. Numbering depends on the vertex counts of the two fixed faces. Direct recordings from 31 original scenes confirmed all 250 active point records across 32 transitions and their neighboring frames. Eight slides and eight face changes now pass through both delta and full corrections for 417 further updates. The range check stays in place."
     },
     {
       "id": "triage-i03",
@@ -1847,9 +1847,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Reduce the longest pauses as a match appears and during play",
-      "state": "A rematch accepted steering locally in 29 ms. The host took 1.74 seconds to send the confirming update. The page stayed responsive. Separate CPU assignments for the client and host still saw both host processors fully busy.",
+      "state": "The first 12v12 Crown tick took 554 ms before and 211 ms after reusing each new collider’s bounds within one pass. On Cross the same test fell from 229 ms to 162 ms. The four comparisons sent identical data and agreed on every sampled state.",
       "why": "A smooth average frame rate can still hide a pause during the first turn.",
-      "detail": "This was a local 2v2 test under load. The slowest tick in that interval took 368 ms with no snapshot work or recorded garbage collection pause. Earlier, on a shared CPU assignment, local steering took 69 ms and the host sent confirmation after 827 ms. Comparing an isolated host without the renderer and checking where the delay first appears."
+      "detail": "The busiest Crown pass computed 955 boxes instead of 180,611. In a separate 2v2 session the longest gap during the match change fell from 369 to 264 ms. With an isolated host, a steering change reached the authoritative view in 65 ms. A busy shared desktop previously took 1.78 seconds. Still measuring map setup, later fights and changes of seat."
     },
     {
       "id": "sound-page-juggernaut",
@@ -6951,6 +6951,10 @@
     {
       "at": "2026-12-14T06:31:02Z",
       "what": "Now: Build 49 is live. The revised Build 53 passed 104 targeted checks and two sets of five match recordings. The full run and 24-scene coverage check continue. Tracing late host updates during rematches."
+    },
+    {
+      "at": "2026-12-14T06:52:24Z",
+      "what": "Imported 2 items from tl-0652.json (2 updated): Traced sliding contacts in the original and measured the reduction in match startup work."
     }
   ],
   "playtest": {
