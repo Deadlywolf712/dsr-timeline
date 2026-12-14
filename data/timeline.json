@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T07:24:59Z",
+  "updated": "2026-12-14T08:03:32Z",
   "now": {
     "at": "2026-12-14T07:24:59Z",
     "text": "Build 49 is live and healthy. Build 54 restored the original pictures in the stall test while reducing the time spent on the first physics step. Verifying the busy worker, longer connections and complete replay set."
@@ -764,9 +764,9 @@
       "since": "2026-11-28",
       "size": "small",
       "title": "Check the remaining November memory-saving changes",
-      "state": "Sorting active effects created a temporary view. Passing a fractional speed modifier also allocated memory for each affected ship.",
+      "state": "Checking every maze gate for each AI movement created avoidable temporary numbers. A follow-up skips gates outside the query bounds. In the same 3v3 replay it reduced sampled allocation by 20% on each of two computers.",
       "why": "Fewer stutters in long fights.",
-      "detail": "For eight ships, the warmed tracker went from about 234 temporary bytes per call to zero measured on the same machine. Tests also cover equal-strength effects, a moved row and a growing table. Whole-game frame times still need separate measurement."
+      "detail": "Both runs kept the same 10,760 prediction steps and final host, mirror and predicted states. All 86 targeted checks passed. A 12v12 comparison with one predicting client also matched 50 sets of state checks. Its longest frame rose slightly from 37.6 to 38.5 ms. This is a measured memory saving. Its effect on visible hitches remains open."
     },
     {
       "id": "tools-november-speed-work",
@@ -1115,9 +1115,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Ties: equal-score locks, equal rays, repairs and patrol routes",
-      "state": "Route ties preserve the earlier waypoint. A separate repair test confirmed that tied patients keep their order across a score change, removal and refill. It also caught a timer using different precision from the original.",
+      "state": "A new test covers 24 ties in target locks, equal ray hits and Defense Transfer. Each choice agreed on the host, a local rewind, a corrected client and a fresh client. The transfer test checks which ship actually receives the bonus.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "A hold lasting exactly one update could keep the patient for a second one. The corrected timer passed 78 checks, including adjacent durations, and preserved all 46,410 simulation lines. This establishes the order once patients enter the list. The order of tied candidates at the initial search, equal target locks and equal ray hits still need evidence."
+      "detail": "Removing an unrelated probe moved the last target into its place. That can change the winner inside one grid cell. Across the tested cell edge, the earlier cell won even when spawn order reversed. These are current game results. The original order in those setups and the four-of-five repair cutoff still need a direct comparison. Prior route and repair timer checks remain in place."
     },
     {
       "id": "triage-i07",
@@ -2062,9 +2062,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "The earlier retry rule overreacted to two brief stalls. The revised rule restored all 1,633 accepted updates and matched every one of the 164 sampled pictures from the live build. Longer interruptions still triggered slower retries.",
+      "state": "The revised candidate met the 10-frame limit on the weakest worker and restored all 1,633 complete updates on the reference replay. All 23 focused checks passed. On two separate two-minute tests at 200 ms with 50 ms jitter and 3% loss, three of eight clients still exceeded the ping limit.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "The earlier candidate accepted 48 fewer updates and changed eight sampled pictures. Its weakest worker also fell 11 frames behind against a limit of 10. The original limits are intact. Retesting that worker and the separate 200 ms link with jitter and 3% loss. A prior two-update limit kept all eight pilots connected across two long runs but still showed sudden corrections."
+      "detail": "Four predicting clients stayed connected at 60 Hz on a clean link. The difficult Cross test lost two and Crown lost one. Every checked snapshot agreed with the host. The server still enforces five seconds at or above 500 ms. Measuring traffic and recovery on the worst links."
     },
     {
       "id": "release-check-speed",
@@ -2073,9 +2073,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "A controlled menu exit showed four exact requests cancelled by the background renderer when Join closed it. The new check requires a witnessed cancellation. In an independent browser test all three at shutdown were recognized and both outside it remained failures.",
+      "state": "The latest package passed all 86 launch checks. Over 10.5 seconds the client advanced at 56.4 ticks per second, authoritative state at 59.5 and received snapshots at 50.4 per second.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "The packaged build passed 24 scenes and 32 effects checks, serving all 4,299 requested files. The timing experiment also caused extra network reads, which the storage test rejected. A separate overloaded local session reached only 36 client ticks and eight snapshots per second. Those failures still count. Live deployment remains on Build 49."
+      "detail": "A separate browser control recognized three deliberate texture cancellations at menu shutdown and kept two outside that shutdown as failures. The branch passed 102 runtime tests and the 46,410-line simulation comparison. All four engines agreed on the initial state and each of 14,660 updates."
     },
     {
       "id": "capture-probe-rim",
@@ -6967,6 +6967,10 @@
     {
       "at": "2026-12-14T07:24:59Z",
       "what": "Now: Build 49 is live and healthy. Build 54 restored the original pictures in the stall test while reducing the time spent on the first physics step. Verifying the busy worker, longer connections and complete replay set."
+    },
+    {
+      "at": "2026-12-14T08:03:32Z",
+      "what": "Imported 4 items from tl-0803.json (4 updated): Verified restored target choices, replay stability and a separate AI memory improvement."
     }
   ],
   "playtest": {
