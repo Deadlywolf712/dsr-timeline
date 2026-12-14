@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T20:51:04Z",
+  "updated": "2026-12-14T21:21:22Z",
   "now": {
     "at": "2026-12-14T20:51:04Z",
     "text": "Build 49 is live. The private candidate passed all 14,660 updates in four engines. The 9900X matched the simulation record. Its full test run and local package checks are underway. A separate experiment tests whether fresher movement data can prevent a false collision in a replay."
@@ -2119,7 +2119,7 @@
       "title": "Credit each ship with the Fame it earned",
       "state": "A support effect left by the previous ship could put Fame and the assist streak on the new one. A capture on the same update as a kill could also go to the wrong ship. The match report now reads the actual award.",
       "why": "An older scout can still earn Fame for helping a teammate after the pilot has switched to a raider. The pilot’s assist count belongs to the ship being flown.",
-      "detail": "The latest 194 checks passed on the test branch. Temporary bot cover remained excluded from the human’s totals and a checkpoint preserved each award. Both type checks passed. All 46,410 simulation lines matched and five match recordings replayed identically twice."
+      "detail": "The 194 checks passed on that branch. They covered awards paid while a bot was flying and a checkpoint preserving awards. A separate case now covers an assist paid after the pilot returns. Both type checks passed, 46,410 simulation updates matched and five match recordings replayed identically twice."
     },
     {
       "id": "physics-large-mesh-window",
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "In 13 of the 108 fresh matches the camera gave 23 correct warnings for 38 local deaths. Twenty-two came before the server event. No false alarms so far. Peak camera movement improved in 22 of the 23 warned cases.",
+      "state": "In 25 of the 108 fresh simulated matches, the camera warned correctly for 38 of 76 local deaths. It gave no false warnings so far. Of those 38, 36 preceded the server event. The median lead before local confirmation was 117 ms.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "One view moved farther during shield recovery. A separate correction replayed the same match with a 100 ms release. The peak step fell from 2.12 to 1.71 units. The speed change at confirmation increased slightly. All 76 deaths and four event histories matched. The original comparison continues unchanged."
+      "detail": "Peak camera movement improved in 34 warned lives and increased in one. A separate adjustment reduced that step from 2.12 to 1.71 units, with a slight increase in the change of speed. Keep the original trial unchanged. No death, score or respawn is being decided early."
     },
     {
       "id": "rules-spawn-nested",
@@ -2282,9 +2282,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Trace jumps while taking over a moving ship",
-      "state": "A delayed first send and a slow replay reproduced the opening jump. With a 13-update delay both ships jumped over 95 units on a busy client. On the separate browser-worker simulation all 1,320 checked inputs matched through delays up to 30 updates.",
+      "state": "In 36 paired comparisons, reserving a restart for fresher information prevented the two large jumps in the reproduction. No pair had a larger visible step. Six pairs had larger underlying position errors.",
       "why": "Players see the opening seconds too. A clean result later in the match can hide a jump during a join.",
-      "detail": "The adjusted test clock kept all assigned controls on time, but one replay still placed the other ship ten units away when the server had it nearly fifty units away. Waiting for newer data prevented those two corrections in the recorded case. Testing other maps, actual transport and CPU load. The first-send experiment stays separate from candidate 59."
+      "detail": "In real gateway tests with a separate input thread, all six pilots on a steady 200 ms connection matched. One pilot on a link with jitter and loss had 91 input differences over 340 checked updates. New checks compare the first command and every subsequent control with what the server applied. Neither experimental change is live."
     },
     {
       "id": "net-timer-packing-cost",
@@ -2296,6 +2296,17 @@
       "state": "The unchanged timer test passed by itself on the 9900X. A separate experiment cut the measured allocation for encoding 65 rows on the Xeon from about 2,280 to 833 bytes per call. All 17 focused checks and both type checks passed there.",
       "why": "Repeated allocations while preparing updates for many pilots can interrupt play.",
       "detail": "The initial sample exceeded the 512-byte limit for 64 additional rows. The 9900X repeat measured 2,900 bytes for one row and 2,283 for 65. On four row counts the Xeon showed no sustained rise per row. Reusing array views made comparisons of unchanged and lightly changed lists about twice as fast. The change remains experimental."
+    },
+    {
+      "id": "support-after-tab-return",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Keep bot-only support out of a returning pilot’s personal totals",
+      "state": "When only the covering bot helped a teammate, a returning pilot could get the later assist and 75 Fame. The ship’s match score is correct. Checking the personal report, streak and rating together.",
+      "why": "If the player also helped, the contribution should stay eligible until its original deadline. Bot cover should never extend it for the player.",
+      "detail": "The original case failed only when the bot provided the entire contribution and payment came after handback. Testing a second handover, a new human contribution, a changed ship and two payouts in one update."
     }
   ],
   "log": [
@@ -7286,6 +7297,10 @@
     {
       "at": "2026-12-14T20:51:04Z",
       "what": "Now: Build 49 is live. The private candidate passed all 14,660 updates in four engines. The 9900X matched the simulation record. Its full test run and local package checks are underway. A separate experiment tests whether fresher movement data can prevent a false collision in a replay."
+    },
+    {
+      "at": "2026-12-14T21:21:22Z",
+      "what": "Imported 4 items from tl-1214-2121.json (1 added, 3 updated): Check delayed support credit and compare startup control delivery"
     }
   ],
   "playtest": {
