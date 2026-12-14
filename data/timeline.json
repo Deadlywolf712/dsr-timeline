@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T19:44:32Z",
+  "updated": "2026-12-14T20:15:58Z",
   "now": {
     "at": "2026-12-14T19:44:32Z",
     "text": "Build 49 is live. Candidate 57 finished with 26,710 passes, four failures, 193 skips and one pending test. Candidate 59 passed 182 focused tests and its recorded matches. Checking first control timing, visible jumps during joins and delivery on uneven links."
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "A stricter experiment gave 15 correct warnings across 33 local deaths in ten distinct simulated matches. No false warnings yet. It missed 18 deaths, including sudden losses from full health. This sample is too small to establish 95% precision.",
+      "state": "The stricter camera experiment gave 25 correct warnings for 47 local deaths in 15 distinct simulated matches. It missed 22. Median warning time before client confirmation was 200 ms. A separate set of 108 fresh matches is starting.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "The earlier low-armor method gave 74 correct warnings for 112 deaths. The newer version checks damage, repairs and immunity. Three added tests caught a camera drifting after a stop or moving against the ship. All 49 camera tests passed after limiting the effect to slowing the current movement. The server still confirms every death. This experiment is outside the release."
+      "detail": "Two duplicate controls are excluded. The new trial covers nine maps and six connection conditions, with two match seeds per combination. It tracks warning accuracy, coverage, timing relative to the server and client, and camera movement before and after confirmation. Contact with a map hazard is measured separately. Only the server can confirm deaths."
     },
     {
       "id": "rules-spawn-nested",
@@ -2260,9 +2260,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Check why two updates were replaced during packet loss",
-      "state": "A 46 ms pause in the test sender grouped three updates into one write. The gateway kept the newest. With the same pause and one update per write, both controls delivered all 600 to the line at 59.7 Hz.",
+      "state": "All 15 Go and Rust gateway checks passed on the 9900X with the original sender and again with the revised sender. In all four revised loss trials, it issued 600 separate updates at 60 Hz. Both Rust trials delivered every update the simulated line allowed.",
       "why": "A real pause in delivery and a pause generating the test data need different fixes.",
-      "detail": "The first incident had no record of producer timing. The line lost 22 packets and the gateway replaced two updates. Eight timed Rust repeats lost no extra updates. Comparing the Go and Rust gateways separately. The original delivery limits still apply."
+      "detail": "The original 3% loss run had 22 losses on the line and two replacements. It did not record producer timing. Pausing the sender for 46 ms twice reproduced the replacements when it wrote three updates together. Sending them individually kept all 600. The revised test also checks rate and batch size. The original incident remains recorded."
     },
     {
       "id": "net-gateway-session-memory",
@@ -2282,9 +2282,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Trace jumps while taking over a moving ship",
-      "state": "Before the timed window, two views of flying ships jumped about 115 and 137 units in a single update. The same symptom appeared with other pilots in earlier trials. The test now records movement before the counters reset.",
+      "state": "A 192-unit jump followed a 54-update stretch when the pilot was predicting turns but the server still had the outgoing bot’s controls. After that, the controls agreed while positions remained apart until the client caught up.",
       "why": "Players see the opening seconds too. A clean result later in the match can hide a jump during a join.",
-      "detail": "Recording the predicted position, newest server position, control history and movement through each correction. Checking a steady 200 ms link separately from a 200 ms link with jitter and loss."
+      "detail": "Two clients given identical packets stayed smooth with up to 103 updates of replay delay in a controlled test. Tracing the first input arrival separately from replay speed. An added startup report caught a snap on a 200 ms link that disappeared from the timed counters. It agreed with a second measurement in both the delayed and clean runs."
     },
     {
       "id": "net-timer-packing-cost",
@@ -2293,9 +2293,9 @@
       "since": "2026-12-14",
       "size": "small",
       "title": "Check the cost of encoding running timers",
-      "state": "In the latest full test, 64 extra rows added about 1,076 bytes per update to the encoder. The limit is 512 bytes. Earlier runs of this check stayed under the limit.",
+      "state": "One full-suite sample found 1,076 extra bytes when packing 64 more rows, above the 512-byte limit. With 1, 33, 65 and 129 rows on the Xeon, warmed-up encoding stayed close to 2,300 bytes per call. All 13 checks passed.",
       "why": "Repeated allocations while preparing updates for many pilots can interrupt play.",
-      "detail": "Checking the unchanged timer encoder in isolation and measuring the cost across four row counts. The deliberate allocation in the test stays as a control."
+      "detail": "The isolated rerun on the original machine is pending. Separately, a trial reused views of the entity arrays. It cut temporary allocation in that comparison from about 1,440 bytes to near zero and roughly halved comparison time for unchanged and lightly changed arrays. The timing tool needed a type correction. The trial is outside the release."
     }
   ],
   "log": [
@@ -7270,6 +7270,10 @@
     {
       "at": "2026-12-14T19:44:32Z",
       "what": "Now: Build 49 is live. Candidate 57 finished with 26,710 passes, four failures, 193 skips and one pending test. Candidate 59 passed 182 focused tests and its recorded matches. Checking first control timing, visible jumps during joins and delivery on uneven links."
+    },
+    {
+      "at": "2026-12-14T20:15:58Z",
+      "what": "Imported 4 items from tl-1214-2015.json (4 updated): Track the opening correction and check the sender against both gateways"
     }
   ],
   "playtest": {
