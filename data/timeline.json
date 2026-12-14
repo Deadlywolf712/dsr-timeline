@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T15:18:13Z",
+  "updated": "2026-12-14T15:53:41Z",
   "now": {
     "at": "2026-12-14T15:18:13Z",
     "text": "Build 49 is live. The follow-up branch passed the collision limit tests, fixed a Piloting reward and cut startup delays on the Xeon. Checking whether a busy client can recover more firing cues without showing older positions."
@@ -1128,7 +1128,7 @@
       "title": "Check capture progress when a scout and two probes arrive together [I07]",
       "state": "Three Razors using ordinary flight and rank-I Spy Probes reached the rounding boundary in a prepared arena. The outpost changed hands on uncontested update 897.",
       "why": "A point can spend another tick under enemy control. Team tickets drain separately.",
-      "detail": "The test controls the starting positions and destroys the outpost core. No one sets the capture progress. Counting both probes first on the initial drain would delay capture to update 898. The original visit order remains unrecorded, so the rule stays as it is."
+      "detail": "The original accumulates each contribution as the physics query reports it. It sorts bodies within a tree leaf by the left edge of the collision box. Two leaves can be visited in a different order. Testing whether a second timing difference found in a five-pilot calculation occurs in play. The single-scout case still takes 897 updates in the prepared scene."
     },
     {
       "id": "triage-i08",
@@ -2029,9 +2029,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Check a memory sample during network correction",
-      "state": "Isolated the allocation to two lookups after garbage collection. With both fixes, the measured paths stayed at zero across 20 forced collections. Snapshot row validation on a 12v12 sample fell from 47.4 to 36.0 microseconds on the Xeon.",
+      "state": "Rewind and snapshot checks remained clean during a fresh test of the busier client. The Xeon passed all 49 tests including the original memory limit, the new collection test, hit accounting and slow replay. The laptop also passed the menu memory check.",
       "why": "Repeated allocations during prediction and rewind can cause stutter while playing online.",
-      "detail": "A previously failing regression now passes along with the old memory checks. On the Xeon validation ran faster in 16 out of 16 paired measurements. A separate menu allocation measurement exceeded its limit during the larger suite. Both the Ryzen and Xeon passed the unmodified menu test in isolation. Keeping the original limit and checking the next full run."
+      "detail": "A previous candidate failed when the collector ran between updates. In isolation the revised row and column lookups stayed at zero across 20 forced collections. Their tests remain enabled in the full campaign."
     },
     {
       "id": "physics-crate-early-push",
@@ -2183,9 +2183,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "In 15 distinct matches the moving pilot rule signaled 32 of 48 local deaths, with a median lead of 200 ms. All 32 warnings matched a death of that ship in the same life. Three repeat controls were excluded.",
+      "state": "Across 18 distinct test matches, 35 early warnings matched the right pilot and life. They covered 35 of 55 local deaths and arrived a median 200 ms before local confirmation. Three repeated trials were excluded.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "The observed sample still allows too much uncertainty to claim 95% reliability. After a correction for fractional armor, two cases showed smoother braking with identical event timing. Unconfirmed cues remain experimental. In the next build the camera eases to a confirmed position even when the final step is short."
+      "detail": "A perfect run of 35 signals is still a small sample for a 95% reliability target. The confirmed camera movement is on the private branch. Unconfirmed movement remains experimental, with different delay, loss and pilot conditions being tested."
     },
     {
       "id": "rules-spawn-nested",
@@ -2238,9 +2238,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Recover missing firing cues on a busy client",
-      "state": "In a four-tick replay budget test, all 120 impacts arrived once but only 24 firing events reached the page. The old and new versions drew different network delays after a packet count changed.",
+      "state": "A busy client can now use an existing replay slot for a hit the server has confirmed on either local seat. In one delayed sequence this recovered all 120 firing cues and all 120 impacts. In a second sequence it recovered all 120 cues and reconstructed 108 impacts. The usual server fallback covered the other 12.",
       "why": "Hearing and seeing fire on time helps a pilot read a busy fight.",
-      "detail": "The earlier build also missed the same cues on the tougher delay sequence. Letting event replay take more time recovered 120 of 120 cues, but the view fell as much as 14 frames behind the latest received state on a separate test with pauses. The limit is 10 frames. Checking whether the client can use its existing replay budget more selectively."
+      "detail": "No hits were doubled or lost. The separate stall test stayed within 10 frames. The final branch passed 108 focused checks on the laptop and 49 additional checks on the Xeon, with some overlap. The laptop timed out on a longer event test. That file is running separately on the Xeon."
     }
   ],
   "log": [
@@ -7159,6 +7159,10 @@
     {
       "at": "2026-12-14T15:18:13Z",
       "what": "Now: Build 49 is live. The follow-up branch passed the collision limit tests, fixed a Piloting reward and cut startup delays on the Xeon. Checking whether a busy client can recover more firing cues without showing older positions."
+    },
+    {
+      "at": "2026-12-14T15:53:41Z",
+      "what": "Imported 4 items from tl-1554.json (4 updated): Recover local firing feedback within the existing delay limit and extend the forecast trials"
     }
   ],
   "playtest": {
