@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T10:01:44Z",
+  "updated": "2026-12-15T10:01:45Z",
   "now": {
     "at": "2026-12-15T09:10:43Z",
     "text": "Build 61 is live. The Build 62 package passed 86 local checks, 24 scenes and 32 effects checks. The full suite found an outdated comparison for lost network packets. Two machines passed the corrected comparison. The remaining groups are running."
@@ -465,6 +465,15 @@
       "title": "Landing 51 · Correct outpost boundaries and missing network updates",
       "detail": "An outpost now measures ships, drones and probes in its own frame, including right at the rim. A client missing a removal packet can use the server's current list to keep an object from reappearing. The server reuses a valid row order when gathering snapshots and skips distant bodies earlier when checking what wakes. The first single-command rules comparison covers 32,363 cases.",
       "proof": "The initial run passed 26,877 checks and flagged one historical comparison for incomplete updates. The test-only follow-up covers that difference. Four engines agreed on all 14,660 updates. The release passed 86 launch checks, 24 scenes with 4,289 requested paths, 32 effects checks, split flight, graphics recovery and return from bot cover."
+    },
+    {
+      "at": "2026-12-15T09:54:11Z",
+      "from": "bd5225b25",
+      "to": "42dbf7d40",
+      "commits": 1,
+      "title": "Landing 52 · Verify which objects should stay visible after packet loss",
+      "detail": "The last commit in the same merge changed two test files only. The old comparison still brought back objects that had left a player's view. The updated reference checks each component list independently. Restoring the original bug reproduced all seven mismatches. Dropping valid rows also failed.",
+      "proof": "Two machines agreed across 2,700 updates, including 11 removed rows and 571 valid rows from earlier updates. All 65 checks in nine files passed. The 9900X also ran four Caddy checks skipped on another host. The combined result is 26,882 passed and 193 skipped across 2,735 files. The live game uses exactly the code in Landing 51."
     }
   ],
   "items": [
@@ -2056,17 +2065,6 @@
       "state": "A support effect left by the previous ship could put Fame and the assist streak on the new one. A capture on the same update as a kill could also go to the wrong ship. The match report now reads the actual award.",
       "why": "An older scout can still earn Fame for helping a teammate after the pilot has switched to a raider. The pilot’s assist count belongs to the ship being flown.",
       "detail": "The 194 checks passed on that branch. They covered awards paid while a bot was flying and a checkpoint preserving awards. A separate case now covers an assist paid after the pilot returns. Both type checks passed, 46,410 simulation updates matched and five match recordings replayed identically twice."
-    },
-    {
-      "id": "net-partial-copy-runs",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-14",
-      "size": "medium",
-      "title": "Reduce the cost of rebuilding an incomplete update",
-      "state": "A lost packet could restore a body the server had removed from view. The fix passed the real compressed packet test. A full-suite comparison reported seven differences because the old reference still restored those bodies and other components.",
-      "why": "When a packet is lost the client has to combine current and older data before it can show the next picture.",
-      "detail": "The independent reference now checks every table against the server’s component list before repairing contacts. On two machines, 56 incomplete updates with that list contained 11 excluded rows and 571 valid fallback rows. The nine-file check passed all 65 tests. Reinstating the old behavior reproduced all seven differences. Discarding valid survivors also failed."
     },
     {
       "id": "physics-sleep-spins",
@@ -7456,6 +7454,10 @@
     {
       "at": "2026-12-15T10:01:44Z",
       "what": "Landed 769363020..bd5225b25 (22 commits): Landing 51 · Correct outpost boundaries and missing network updates [removed capture-probe-rim, physics-wake-scan, net-snapshot-gather-order, tools-rules-replay, rules-differential-runner, measurement-camera-inputs]"
+    },
+    {
+      "at": "2026-12-15T10:01:45Z",
+      "what": "Landed bd5225b25..42dbf7d40 (1 commit): Landing 52 · Verify which objects should stay visible after packet loss [removed net-partial-copy-runs]"
     }
   ],
   "playtest": {
