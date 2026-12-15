@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T21:28:20Z",
+  "updated": "2026-12-15T22:39:37Z",
   "now": {
     "at": "2026-12-15T21:28:20Z",
     "text": "Build 64 is live. Build 65 still needs a quiet desktop for one loading check. Build 66 passed 860 focused tests. The latest 12v12 runs kept server time close to 60 updates per second, with a peak delivery gap of 198 ms."
@@ -1322,13 +1322,13 @@
     },
     {
       "id": "net-partial-world-zone-lag",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-12-05",
-      "title": "Client collision zone lags the server by one snapshot after a zone change",
-      "state": "Logged for the next prediction gate review.",
-      "why": "Under original interest rules, partial client worlds do not re-step zones locally; decide whether to keep or update.",
-      "detail": ""
+      "title": "Use new collision zones when a client prediction continues",
+      "state": "An optional prediction mode could keep a zone even after the server supplied its replacement. During a three-ship squeeze, 16 of 32 combinations disagreed with a fresh simulation. The first correction matched all 32.",
+      "why": "The collision zone helps decide which contact gets resolved first. The client can have the right positions before a squeeze and still push the middle ship in a different direction.",
+      "detail": "A partial view intentionally holds the server zone between messages. The problem is using the previous zone after an update has arrived. The correction keeps the normal game mode and server calculation unchanged. Checking the remaining cases involving an object that disappears during prediction."
     },
     {
       "id": "net-chain-arcs-byte-note",
@@ -1604,12 +1604,12 @@
     },
     {
       "id": "net-hidden-page-last-gaps",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "netcode",
-      "title": "Hidden tab: two rare ways left to lose a match or a join",
-      "state": "Found 2026-12-06 by the second review of the alt-tab fix: (1) if a sign-in refresh is in flight when the tab freezes for longer than the sign-in lasts, its late reply is taken as a failed sign-in and the matchmade match closes; (2) a tab frozen in the few seconds while a join is still being set up fails that join. Both need a test and a small fix: time the sign-in from the reply, and tell each new connection whether the page is hidden when it is created.",
+      "title": "Keep joins and account refreshes alive in a hidden tab",
+      "state": "Both December 6 follow-ups are already in Build 64. A connection starts with the actual page visibility. The client times a refresh from receipt of the reply.",
       "why": "A hidden or alt-tabbed page must never lose its seat; these two cases are rare but real.",
-      "detail": ""
+      "detail": "Verified the earlier changes in the release history. The connection, account and hidden-page files passed 128 checks on both Builds 64 and 65. The individual long freezes use controlled clocks. The live seat and return tests cover a real browser separately."
     },
     {
       "id": "net-homing-target-cloak",
@@ -1965,9 +1965,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The Build 66 candidate ran five one-minute matches with 24 independent input streams and one to four clients also predicting play. The server ran at 59.99 to 60.02 updates per second. All 9,608 sampled views matched. No disconnects or lost simulation time.",
+      "state": "A Build 67 test with 24 inputs matched all 5,721 sampled views. One observer waited 248 ms between updates, stopping the increase at three predicting clients. Ten more one-minute runs matched 19,397 views.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "On Cross and Crown, with four predictors, delivery averaged 56.06 and 56.02 updates per second. The longest observed delivery gap across the five matches was 198 ms. These were headless tests on a shared six-core allocation. Sustained play with 24 predicting clients and real internet connections is still open."
+      "detail": "In the follow-up runs the longest wait was 221 ms on a shared observer process. The two server publications were 14 ms apart. In another case the server itself took 89 ms between publications and a predicting client waited 93 ms. Both types of delay matter. Testing all 24 clients with prediction remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2115,7 +2115,7 @@
       "title": "Wait for each scripted object’s own trigger",
       "state": "Starting Group 12 in the fifth lesson sector made eight effect objects live too soon. A second bug let a recreated object inherit the previous copy’s disabled state. Both fixes passed the focused checks.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
-      "detail": "All six cases in which one trigger sends two objects to the same destination were reviewed. The first Piloting reward now uses its recorded offset and the other stays centered. The lesson turrets already used both side positions and the right values at every reachable tier. The checks passed. Overlapping copies created at different times still need review."
+      "detail": "Reviewed all 565 spawn links in the lesson data. Three pilot runs reached the crate and the upgrade, including a 65-second wait before shooting. Only one live crate appeared in each run. Both reward links still fired. Other repeated triggers and delayed effects remain under review."
     },
     {
       "id": "net-late-arrival-death",
@@ -2531,9 +2531,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep the flash, shield and light on the same hit",
-      "state": "A delayed impact could reuse an id and borrow another shot’s heading. The shield flash could miss by 3.43 units. The revised reader keeps each ending tied to its own event, including older messages with no shot information.",
+      "state": "Recycled projectile ids could move a shield flash by 3.43 units. The corrected reader matched both arrival orders and older messages. Four beam tests also used a flat cross section to calculate the expected direction. Their reference now uses all three dimensions.",
       "why": "The hit should be in the same place whether the pilot saw the shot in flight or first saw it hit.",
-      "detail": "Tests covered both orders of arrival and both message formats on a turning shield, with separate ids as the control. Both flashes lined up within 0.0001 units. The moving barrier kept its two-unit offset. All 248 checks in seven files passed on the laptop. Packaged visual checks remain."
+      "detail": "The new expectations failed at exactly the same four positions on the old calculation and passed on the corrected geometry. A separate timing check exceeded its limit on the Xeon, then passed unchanged in the smaller group. The six-file repeat passed 161 tests using the existing limits."
     },
     {
       "id": "graphics-worker-stall",
@@ -2575,9 +2575,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Investigate a texture timeout under heavy CPU load",
-      "state": "One required glow texture exceeded 60 seconds during the Build 65 scene test. The package served the file and its contents matched Build 64. A second scene needed a fresh browser to finish.",
+      "state": "The six-region Circle map loaded five times on the 9900X integrated GPU with no browser or renderer errors. The original desktop package timeout remains open.",
       "why": "A busy machine should still load every required model and display its full details.",
-      "detail": "This happened while the desktop was busy and the test browser had low priority on two logical cores. The first seven scenes passed. Keep the failed result and repeat only incomplete scenes when there is enough CPU time. A separate full launch passed all 86 checks."
+      "detail": "The five hardware runs used Builds 65 and 67, map seed 3 and the loading bypass. Reported load times ranged from 4.32 to 4.53 seconds. These are diagnostic builds. They do not verify the complete desktop release package or picture identity."
     },
     {
       "id": "rules-clock-survey",
@@ -2622,6 +2622,28 @@
       "state": "The full run found two failed tests. The revised checks passed all 57 tests in eight files on each of two machines. The combined tally is 27,003 passed and 193 skipped.",
       "why": "A test can reject the correct result if it assumes all effects use the same timer or confuses the scanner preview with game state.",
       "detail": "The earlier full run passed 26,998 tests. One check now verifies that the preview leaves the match unchanged. Another separates effects that renew on their final visit from those that require time remaining. Deliberately restoring the old timing behavior failed five tests. The result combines the full run and focused repeats."
+    },
+    {
+      "id": "net-snapshot-owner-cost",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Reduce temporary memory while preparing player views",
+      "state": "Reusing typed copies of the private columns and keeping a countdown in single precision reduced sampled allocation per update from 379 to 293 KiB on the 9900X. The laptop went from 409 to 328 KiB in a different scenario.",
+      "why": "Each of the 24 player views can add work and garbage to the same server update.",
+      "detail": "The outgoing bytes matched the controls. A separate test moved a private slot into the public range and verified the previous value was cleared. Over repeated runs the slowest one percent of server ticks stayed close to 11 ms in the 9900X loopback test. There is no clear reduction in the worst frames yet."
+    },
+    {
+      "id": "tests-rule-effects-across-match",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-15",
+      "size": "small",
+      "title": "Isolate which contact changes a match outcome",
+      "state": "In 12v12 a pod was destroyed one update earlier. The first health change traced to two beam lengths at update 5,856. Their earlier values pointed behind the emitter during an overlap.",
+      "why": "Thousands of later differences can come from one earlier decision.",
+      "detail": "The independent surface calculation predicted both new lengths. Restoring only the earlier lengths at that update recovered the previous shield values and the extra tick of pod life. The rule run completed 51,692 primary comparisons and 531 tests across 28 files in 78.5 seconds."
     }
   ],
   "log": [
@@ -7912,6 +7934,10 @@
     {
       "at": "2026-12-15T21:28:20Z",
       "what": "Now: Build 64 is live. Build 65 still needs a quiet desktop for one loading check. Build 66 passed 860 focused tests. The latest 12v12 runs kept server time close to 60 updates per second, with a peak delivery gap of 198 ms."
+    },
+    {
+      "at": "2026-12-15T22:39:37Z",
+      "what": "Imported 8 items from tl-1215-2239.json (2 added, 4 updated, 2 moved): Trace delivery gaps, collision order, temporary memory and the first 12v12 health change"
     }
   ],
   "playtest": {
