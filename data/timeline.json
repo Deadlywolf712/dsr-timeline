@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T20:43:05Z",
+  "updated": "2026-12-15T21:28:19Z",
   "now": {
     "at": "2026-12-15T20:43:05Z",
     "text": "Build 64 is live. Build 65 passed the revised checks and needs one scene repeated on a quieter desktop. The next network fix delivered all 60 nearby shots and endings in the stress test and cut peak delay from 11 frames to 10."
@@ -1965,9 +1965,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "All 24 clients sent controls in five one-minute tests on the 9900X. The server maintained 59.99 to 60.02 simulation updates per second. All 9,541 sampled views matched. There were no disconnects or lost simulation time.",
+      "state": "The Build 66 candidate ran five one-minute matches with 24 independent input streams and one to four clients also predicting play. The server ran at 59.99 to 60.02 updates per second. All 9,608 sampled views matched. No disconnects or lost simulation time.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "On Cross, one, two, three and four clients also ran full local prediction. Delivery averaged 59.4, 58.8, 57.3 and 55.4 updates per second. Crown averaged 55.2 with four. The longest observed gap was 223 ms. The next step is to separate server, delivery and client delays. A sustained run with all 24 clients predicting remains open."
+      "detail": "On Cross and Crown, with four predictors, delivery averaged 56.06 and 56.02 updates per second. The longest observed delivery gap across the five matches was 198 ms. These were headless tests on a shared six-core allocation. Sustained play with 24 predicting clients and real internet connections is still open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2531,9 +2531,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep the flash, shield and light on the same hit",
-      "state": "On a rising barrier the attached flash stayed two units below the hit. An impact delivered two updates late put the free flash below it too. Both now stay at the same height and use the direction reported by the impact.",
+      "state": "A delayed impact could reuse an id and borrow another shot’s heading. The shield flash could miss by 3.43 units. The revised reader keeps each ending tied to its own event, including older messages with no shot information.",
       "why": "The hit should be in the same place whether the pilot saw the shot in flight or first saw it hit.",
-      "detail": "The raised shield and light checks still pass. The barrier test verifies the first picture, a late picture and an older event without height information. The candidate passed 254 tests across 11 files and both type checks. It still needs complete match and packaged checks."
+      "detail": "Tests covered both orders of arrival and both message formats on a turning shield, with separate ids as the control. Both flashes lined up within 0.0001 units. The moving barrier kept its two-unit offset. All 248 checks in seven files passed on the laptop. Packaged visual checks remain."
     },
     {
       "id": "graphics-worker-stall",
@@ -2564,9 +2564,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Check shots at the listening position",
-      "state": "The new client delivered all 30 nearby shots and all 30 endings within the test window at each replay budget. At four steps per frame the previous result was 56 of 60. The worst delay fell from 11 frames to the limit of 10.",
+      "state": "All 60 nearby shot and ending events reached the display queue at every tested budget. Peak delay fell from 11 to 10 frames at the tightest limit. In a separate check all 20 eligible damage events reached the queue once.",
       "why": "Knowing about a distant ship does not mean its gun should sound nearby. A projectile can also land nearby when its shooter is off screen.",
-      "detail": "An interrupted replay had recorded a projectile ending, then cleared it before the page received it. A separate check kept the nearby impact from a distant shooter and left the distant shot quiet. The four additional link patterns preserved the server results. Predicted damage is scored separately. The client did not predict every hit."
+      "detail": "Across five simulated links, 12 hits matched the predicted tick and attacker. Four were one tick later. Four were delivered by the server damage counter. Earlier counting only included exact local predictions. The check confirms delivery to the display queue. Audible playback and rendered frames need separate checks."
     },
     {
       "id": "load-structure-wait",
@@ -2586,9 +2586,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find timer boundaries during existing matches and tests",
-      "state": "A temporary observer checked 65 of 80 timer sites during 272 tests. Three produced a different zero crossing when replayed with a single-precision step.",
+      "state": "A temporary observer recorded 91,461,303 visits across all 80 places in this survey that add or subtract one frame step. Three needed closer inspection. All 16 sensor nodes returned with their shield. The research core had two tiny height errors. Probe activation follows the documented timing choice.",
       "why": "Seeing which clocks approach a boundary in actual game code helps choose the next original rule to inspect.",
-      "detail": "These are leads. A station can revive a whole group when the shield returns, independently of a member’s timer. The core reads another clock to set its height. Probe activation is a documented timing difference. Earlier tests cover five AI clocks separately. Fifteen sites were not exercised in this run."
+      "detail": "The core now uses the elapsed time before its extra bookkeeping step. All 124 samples in each direction matched the expected heights. The seven final cases included the first level updates, an interruption during cloak, and a mining turret destroyed during the active update. Four scaled calculations were outside this survey. Visiting each site does not cover every duration."
     },
     {
       "id": "net-pressed-in-flight",
@@ -2597,9 +2597,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep a brief input when a correction is already running",
-      "state": "The client now checks for incoming control changes while it catches up. It also remembers which effects it already showed. Six of 16 targeted cases passed on the earlier code. All 16 passed on the candidate.",
+      "state": "A complete button history now covers a missing snapshot even when another update arrives first. The earlier version passed 20 of 31 cases. The revision passed all 31, including the final eligible tick and the next tick after it.",
       "why": "A quick tap could disappear or a projectile could appear to end twice when the connection stalled.",
-      "detail": "Two more simulated links with only four replay steps per frame spent 258 and 220 frames above eight frames of delay, down from 279 and 245. Peak delay stayed at ten. The six and eight step cases held steady. One of the four flights contained only one nearby shot, so the sample remains limited."
+      "detail": "The client looks for an input change inside the affected interval. It skips stale work that never began and leaves later button changes for their own update. The same five network patterns kept the same server results. All 860 focused tests in 49 files passed on the reviewed build."
     },
     {
       "id": "tools-first-replay-change",
@@ -2608,9 +2608,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find where two saved matches first differ",
-      "state": "The new comparison command checked five matching recordings in 0.52 seconds. A second run compared two pairs in 0.67 seconds and named the first two changed launch direction fields in split screen.",
+      "state": "Saved recordings identified a split-screen launch change in 0.67 seconds. A new full replay report traced every changed field over 22,140 updates in five matches in 116 seconds. In four matches, differences stayed within timers, beam length and the placement or direction of effects.",
       "why": "A single changed launch can alter thousands of later updates. Finding its first appearance narrows the search for the responsible rule.",
-      "detail": "The timing begins with recordings already on disk. The command refuses comparisons with different inputs or incompatible layouts. It flags dense changes for a full replay. In the split-screen example the first such update was 262."
+      "detail": "The 12v12 recording first changed a timer on update 61, beam length on 509, and body and health records on 5,856. Restoring only two old beam lengths on that update reproduced the earlier pod lifetime and shield values. This lets the review separate one changed contact from its later effects."
     },
     {
       "id": "tests-status-clock-scope",
@@ -7904,6 +7904,10 @@
     {
       "at": "2026-12-15T20:43:05Z",
       "what": "Now: Build 64 is live. Build 65 passed the revised checks and needs one scene repeated on a quieter desktop. The next network fix delivered all 60 nearby shots and endings in the stress test and cut peak delay from 11 frames to 10."
+    },
+    {
+      "at": "2026-12-15T21:28:19Z",
+      "what": "Imported 6 items from tl-1215-2128.json (6 updated): Check the final timer sites, delayed inputs, impact identity and 24-client delivery"
     }
   ],
   "playtest": {
