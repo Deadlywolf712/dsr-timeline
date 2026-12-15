@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T14:35:17Z",
+  "updated": "2026-12-15T14:35:18Z",
   "now": {
     "at": "2026-12-15T13:55:01Z",
     "text": "Build 62 is live. The unchanged Go repeat passed for Build 63. The latest candidate fixes three rules around respawn order, placement and outpost awards. Next up are trail effects on their final update and overlapping messages on unstable connections."
@@ -971,12 +971,12 @@
     },
     {
       "id": "rules-career-credit-and-order",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-04",
       "size": "medium",
       "title": "Attribute repairs and turret support to the right system",
-      "state": "Eleven new checks failed on the old code. A repair now contributes the actual gain to the system that applied it. Turret support follows the firing turret, including what happens when it disappears before impact.",
+      "state": "Build 63 credits the actual repair gain to the system that supplied it. Turret support follows the firing controller, even if the turret disappears before impact. Eleven checks failed on the old code.",
       "why": "Hits and repairs contribute to existing statistics for each ship and system. A pilot’s boost can be different from the turret’s boost.",
       "detail": "Across five recorded matches covering 22,140 updates, all 1,208 fields outside progress matched. Four 12v12 recordings agreed outside these counters on 14,660 updates. The three affected references were updated and all five matches repeated exactly. No new account field or Fame reward was added."
     },
@@ -1152,9 +1152,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Settle capture timing when ships and probes share an outpost",
-      "state": "All 13 recorded empty-point updates matched, including the first decay. The occupied checks also matched 299 state transitions, 360 single-hull fleets and 83 mixed fleets calculated from the original rules.",
+      "state": "Build 63 counts moving pilots before stationary Fabrication Probes at a capture point. In a five-pilot test with four probes, three placements captured on the same visit, update 327. Reversing the classes can delay capture by one update.",
       "why": "A point can spend another tick under enemy control. Team tickets drain separately.",
-      "detail": "Reusing a complete outpost added 0.03 strength from defenders after capture. The test now supplies just the listed occupants. Build 62 fixes the one-update probe remainder and who counts at the rim. Exact visitor order during a contested arrival still needs an original recording."
+      "detail": "The original visits dynamic bodies before static ones. All 13 recorded empty-point updates matched, as did 299 transitions, 360 single-hull fleets and 83 mixed fleets calculated from the original rules. Exact ordering among bodies within one group is still being checked."
     },
     {
       "id": "triage-i08",
@@ -1989,14 +1989,14 @@
     },
     {
       "id": "physics-mesh-key-memory",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-13",
       "size": "small",
       "title": "Avoid temporary memory when sorting collision triangles",
       "state": "A test missed an array view that allocated about 104 bytes per multi-triangle query. Reusing the traversal buffer reduced the amount sampled on four meshes to zero.",
       "why": "Busy fights repeat the same collision work on the host and predicting clients.",
-      "detail": "Two machines agreed on all 28,442 keys from 2,400 placements of 15 player hulls across the largest meshes. The largest list had 158 keys. An original cache record accommodates 502. Oversized cases remain open. Across seven other scenarios only 2,857 of the 9,622 queries needed a sort in 54,600 updates. The measured benefit is local."
+      "detail": "Two machines agreed on 28,442 keys from 2,400 placements of 15 hulls. The largest observed list had 158 entries. Synthetic cases reached 505 triangles and confirmed the only wall could still be found beyond 502. Single and compound shapes passed, including after restore. Shortening the list failed three control cases."
     },
     {
       "id": "rules-broadcast-source",
@@ -2049,7 +2049,7 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 63 passed 86 local checks. The client and world ran at 59.97 updates per second during the launch sample. The client received 53.6 snapshots per second. A short hidden tab returned with no bot intervention, and a longer test gave the ship back after 124 bot-controlled updates.",
+      "state": "Build 63 passed 86 local checks and 82 live checks. Chrome launched on the first press in 134 ms. Over 10.69 seconds the client advanced 645 updates, the game world 648 and the incoming snapshot count 637. A separate hidden-tab test handed control back in 293 ms after 124 bot updates.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
       "detail": "A two-pilot control test timed out after refocus. A repeat with both pilot states recorded met the same six-second limit and confirmed all four control changes. The first timeout remains unexplained. A separate device-loss test restored the renderer and returned to flight."
     },
@@ -2269,31 +2269,31 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce delays when preparing 24 separate views",
-      "state": "The server can now take over compression jobs that a worker has yet to start. Across Cross and Crown on the 9900X, 486 of 5,401 updates took longer than one tick, down from 676. The server combined 112 updates, down from 170.",
+      "state": "Build 63 lets the server finish compression jobs a worker has yet to start. Across Cross and Crown on the 9900X, 486 of 5,401 updates took longer than one tick, down from 676. The server combined 112 updates, down from 170.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
       "detail": "A separate comparison alternated both settings in the same matches. On the 9900X, slow ticks fell from 620 to 389 out of 5,460 per setting. On the Xeon the slowest 1% improved, but more updates exceeded 25 ms and publication stayed below 30 per second. These tests used 24 clients sending controls without client prediction."
     },
     {
       "id": "rules-respawn-wall-ore",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Check protection, respawn timing and ore drops",
-      "state": "The expanded checker passed 43,110 comparisons in 51 seconds on the Xeon. It now covers 93 protection decisions, 303 respawn menu states and 4,290 structure status outcomes recorded from the original.",
+      "state": "Build 63 includes a 43,110-case comparison with checks for protection, respawn choices, structure permissions and ore drops. The recorded Xeon run took 51 seconds.",
       "why": "An error of one update can let a player choose a ship early. Extending the core’s protection to every neighboring wall changes which objectives a team can damage.",
       "detail": "The quick check covers 25,664 direct observations, 8,587 traces, 1,892 calculations, 68 regressions and 20 intended differences. The longer run adds 6,879 archive cases. Ore checks include 5,501 endpoint pairs and 408 rock counts. A separate test checks all 16 home walls as ownership changes. Deliberately wrong versions failed the relevant checks. The follow-up traced the original area query. The pilots count first and the static probes follow, giving visit 327 in the five-pilot test. Moving drones can share a pilot’s group, so their order remains open."
     },
     {
       "id": "net-compression-dictionary",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-15",
       "size": "small",
       "title": "Keep network compression consistent when reusing memory",
-      "state": "A four-byte dictionary exposed a difference between fresh and reused memory. Both versions decoded to the expected game state. The candidate also produced matching packet bytes in the controlled 24-client run.",
+      "state": "Build 63 resolves a difference between a fresh compressor and one reused with a four-byte dictionary. Both decoded to the expected game state. Compressed bytes now agree as well.",
       "why": "A test can miss a problem if it checks only the result after decompression. Different compressed lengths can affect how the server splits an update.",
-      "detail": "The controlled test compared 37,515 pieces and 7,766 received states, including retries and changes to packet size. This test used optional dictionary compression. Live settings are unchanged. A separate experiment is measuring how much time a busy server spends waiting for workers."
+      "detail": "The controlled 24-client test compared 37,515 pieces and 7,766 received states, including retries and changes to packet size. This used optional dictionary compression. Live compression settings are unchanged."
     },
     {
       "id": "frame-gc-after-join",
@@ -2341,7 +2341,7 @@
     },
     {
       "id": "net-go-churn",
-      "lane": "building",
+      "lane": "follow-up",
       "area": "netcode",
       "since": "2026-12-15",
       "size": "medium",
@@ -2382,6 +2382,61 @@
       "state": "A probe away from the play plane could move a respawning ship sideways to avoid a wall at ground level. A wall at the true launch height could go undetected. The correction passes height into the clearance check and keeps the resulting vertical displacement.",
       "why": "The check that allows a pilot to launch and the placement on the next update should agree on the height of the site.",
       "detail": "Four of six launch scenarios failed before the fix. Both signs of height and both ground controls passed afterwards. Together with the respawn list and score corrections, 154 focused tests and both type checks passed. These changes are pending the combined checks."
+    },
+    {
+      "id": "tools-rule-coverage",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Catch omitted checks when replaying the original rules",
+      "state": "The candidate runs 51,174 primary cases. It also checks 33,408 equipment histories, 4,407 world records, map layouts and combat checkpoints. The combined run of 294 tests across 17 files took 72 seconds on the Xeon.",
+      "why": "A comparison can look complete even when a test has silently been skipped.",
+      "detail": "Skipping one test for home walls made the old command report a clean result. The new command failed and named that exact file. Equipment, map and combat totals stay separate because some comparisons reuse inputs."
+    },
+    {
+      "id": "rules-expiring-trails",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Refresh an effect on the last visit of a trail",
+      "state": "The Warden’s speed change and Consul’s Burn expired one update early in three controlled tests. The candidate honors the final refresh while keeping the existing duration check for damage.",
+      "why": "The original visits a ship before retiring the last node. A missed visit changes how long the ship remains slowed or on fire.",
+      "detail": "In a 24-ship match, the first changed timer at update 7,829 belonged to a Consul trail. A separate test that changed only the last visits reproduced all 46,410 comparison rows and five repeated recordings from that group."
+    },
+    {
+      "id": "rules-avenger-identity",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Keep Avenger credit with the right pilot",
+      "state": "The original compares the player number on a kill record. Replacing the pilot in a seat or moving the same number to a different seat could award or withhold the bonus incorrectly.",
+      "why": "A ship can change hands before the three-second reward window closes. A delayed effect also needs to retain its original source.",
+      "detail": "Five early cases failed on the old version. Two more failed when a bot inherited Burn or Corrosive damage. The candidate passed 87 focused checks including 15 identity cases, full snapshots, expired timers and a fresh application after handoff."
+    },
+    {
+      "id": "physics-drones-in-flight",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Place Service Drones at the actual angle and height of the ship",
+      "state": "Stingers and Juggernauts used ground-level drone markers while the ship pitched, rolled or moved off the plane. All eight new cases failed before the correction and passed afterwards.",
+      "why": "A launch can push a drone away from a wall below it or put the drone inside a raised wall.",
+      "detail": "The candidate moves each marker with the parent ship, preserves its own heading and checks collision clearance in three dimensions. Replaying the same 24-ship bot match isolated the first changed placement at update 2,230."
+    },
+    {
+      "id": "net-received-clock",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Find freezes while the browser keeps drawing",
+      "state": "In three earlier Chrome joins, the displayed simulation stayed on one update for 192, 321 and 246 ms while callbacks kept arriving. In each case the client had reached its 60-update prediction limit.",
+      "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
+      "detail": "The diagnostic records frame callbacks, world steps, published states and received ticks separately. It excludes long gaps in the callback itself when measuring stationary game counters. The cause of the delayed snapshots is still under investigation."
     }
   ],
   "log": [
@@ -7592,6 +7647,10 @@
     {
       "at": "2026-12-15T14:35:17Z",
       "what": "Verified private server f001bda20 at 2026-12-15T14:33:47Z · Chrome passed all 82 live checks using the Rust WebTransport gateway. The ship launched in 134 ms on the first press and the client ran at 60.35 updates per second over 10.69 seconds. No browser or HTTP errors occurred. The optional password-entry check was skipped."
+    },
+    {
+      "at": "2026-12-15T14:35:18Z",
+      "what": "Imported 13 items from tl-1215-ship63.json (5 added, 3 updated, 5 moved): Verify Build 63, report the latest rule tests and keep performance experiments separate"
     }
   ],
   "playtest": {
