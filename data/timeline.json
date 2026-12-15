@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T16:12:37Z",
+  "updated": "2026-12-15T17:20:37Z",
   "now": {
     "at": "2026-12-15T16:12:37Z",
     "text": "Build 63 is live. Build 64 passed the 30-second return, two-player controls and graphics recovery. Build 65 passed 572 focused checks. A new correction keeps the right cloak active after a pilot leaves. Poor connections still need work."
@@ -2302,9 +2302,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find the pause several seconds after joining a fight",
-      "state": "Three Chrome joins each had one frame gap over 50 ms in the next 35 seconds. The gaps lasted 71, 60 and 53 ms. In all three, the browser spent more than 90% of the gap compacting JavaScript memory on the main thread.",
+      "state": "In a 39-second Chrome test on the local Rust gateway, the two longest gaps lasted 59 and 63 ms. Browser memory cleanup took 31 and 62 ms of those gaps. All 86 local release checks passed.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "Three subsequent Build 63 joins had five callback gaps over 50 ms. Memory cleanup covered most of four gaps. The longest lasted 88 ms. System load varied and the machine counters had gaps, so this cannot establish a speed change between builds. Further measurements separate waiting for server updates from delays on the page thread."
+      "detail": "There were 4,959 measured intervals. The last received world stayed unchanged for 257 ms at one point while prediction kept moving. The longest hold in the displayed world during regular callbacks was about 50 ms. This was one active pilot on a 24-seat host with bot fill off. A populated match is a separate measurement."
     },
     {
       "id": "physics-touching-hull",
@@ -2467,7 +2467,7 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Avoid repeating a prediction correction",
-      "state": "When an input changed with a newer server snapshot waiting, the client could simulate the same stretch twice. Three examples dropped from 38, 50 and 88 replay steps to 19, 25 and 44. The game states and event counts matched.",
+      "state": "The client could replay the same stretch twice when an input changed with a newer snapshot waiting. The candidate needed 19, 25 and 44 replay steps instead of 38, 50 and 88. The same game states and events arrived. In a separate 115-frame exercise, replay work fell from 1,409 steps to 808.",
       "why": "If a correction takes more than a frame, the picture can stop moving even though the browser keeps drawing it.",
       "detail": "In a test with frequent corrections, the simulation repeated 1,409 steps over 115 frames. The candidate repeated 808. The old second correction could move a visible shot onto a trajectory that was too far from its original position, then remove it. The new test follows that shot across an interrupted correction. A second check kept shield and hull contacts intact and avoided repeating sounds already heard."
     },
@@ -2478,9 +2478,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep the exact direction on an unsteered launch",
-      "state": "An exact turn toward positive X could leave a small sideways velocity. Eight checks failed on the old code. The candidate keeps the two original components through joins, waves and restored countdowns.",
+      "state": "An exact turn toward positive X left a tiny sideways velocity. Fixed in a candidate for late joins, wave launches and the first launch in Conquest, Freeplay and both lessons.",
       "why": "The direction used for clearance should match the direction that moves a ship out of its launch point.",
-      "detail": "The old test checked the angle and the number of random draws. The new tests also check the launch position and initial velocity. The laptop passed 50 tests and both type checks. Initial match placement is a separate comparison."
+      "detail": "Twelve checks cover direction, the launch point, starting speed and the number of random draws. Replaying four earlier input streams identified 96 preserved directions and 16 changes to starting coordinates. Accounting for these fields recovered the previous starting states exactly. Two machines produced identical new recordings across all 14,660 updates."
     },
     {
       "id": "rules-surviving-cloak",
@@ -2503,6 +2503,39 @@
       "state": "In a difficult two-pilot test on Cross, one pilot disconnected despite the host running at 60 updates per second. During the slow periods, most of that pilot’s control inputs were still arriving on time.",
       "why": "A pilot can be steering normally and still be looking at an old picture. Each direction needs its own timing.",
       "detail": "With 200 ms round trip, jitter and 3% loss, the affected connection received about 11.5 game updates per second. On 1,229 of 1,317 sampled slow ticks, the newest reported state was already at least half a second old. The connection limits stay the same while I test ways to deliver fresher states."
+    },
+    {
+      "id": "physics-impact-height",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Keep the contact point on the surface that was hit",
+      "state": "A raised shield or an angled hull could give the correct time of impact and the wrong place for it. The previous calculation failed all 326 tested hull contacts. The correction passed those and 192 shield checks.",
+      "why": "The contact point determines where an effect starts and which nearby pilots fall inside it.",
+      "detail": "The checker aims at the exposed faces of 13 ship meshes in two poses. It also tests the Juggernaut shield at two heights and from inside and outside. The expected points and directions come from the original geometry. These are calculated comparisons. In a separate simulated encounter the old version missed a shield 0.01 units inside the Herald’s EMP field. The candidate affected it and spared the shield just outside."
+    },
+    {
+      "id": "graphics-impact-alignment",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Keep the flash, shield and light on the same hit",
+      "state": "A shield hit could be displayed about six units sideways from its actual position. The flash also used the flying shot’s previous height if the shot was already on screen.",
+      "why": "The hit should be in the same place whether the pilot saw the shot in flight or first saw it hit.",
+      "detail": "The test follows the shot effect, the effect attached to the shield and its light. Both the tracked and newly seen cases failed before the change and passed after it. The Xeon passed 119 related checks and both type checks."
+    },
+    {
+      "id": "graphics-worker-stall",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Keep a large effects update from inflating later buffers",
+      "state": "During a stall, one large update could cause later small changes to reserve the same large buffer every time. In a test with three 30 KiB changes the extra allocation fell from 3 MiB to 192 KiB.",
+      "why": "Extra work on the browser’s main thread can interrupt the picture while the effects worker is busy.",
+      "detail": "Four small buffers add 256 KiB at load. All eight original medium buffers and the full slot remain. A full update and twelve small changes can now wait together without a new allocation. Loading and play have separate counters. The laptop passed 38 focused checks. The effect on frame timing still needs a packaged test."
     }
   ],
   "log": [
@@ -7737,6 +7770,10 @@
     {
       "at": "2026-12-15T16:12:37Z",
       "what": "Now: Build 63 is live. Build 64 passed the 30-second return, two-player controls and graphics recovery. Build 65 passed 572 focused checks. A new correction keeps the right cloak active after a pilot leaves. Poor connections still need work."
+    },
+    {
+      "at": "2026-12-15T17:20:37Z",
+      "what": "Imported 6 items from tl-1215-1720.json (3 added, 3 updated): Check hit position, initial launches and effects memory"
     }
   ],
   "playtest": {
