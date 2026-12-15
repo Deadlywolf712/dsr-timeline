@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T03:21:33Z",
+  "updated": "2026-12-15T04:17:57Z",
   "now": {
     "at": "2026-12-15T03:21:33Z",
     "text": "Private Conquest stability comes first. Build 61 passed the expanded 451 checks. Cross-engine testing continues. Follow-up trials made snapshots faster on both machines and reduced physics work in crowded scenes. Build 49 remains live."
@@ -1126,10 +1126,10 @@
       "area": "rules",
       "since": "2026-11-28",
       "size": "medium",
-      "title": "Check capture progress when a scout and two probes arrive together [I07]",
-      "state": "The single-scout setup took 897 uncontested updates. A second setup with two Razors, three Bulldogs and four probes changed hands on update 327 in three placements. A copy, correction and fresh join agreed.",
+      "title": "Settle capture timing when ships and probes share an outpost",
+      "state": "Five equal Engineer probes exposed a rule error. After the other team drained exactly the same charge in two visits, a rounding remainder left the old team in control for one extra update. The fix passed 233 checks and both type checks.",
       "why": "A point can spend another tick under enemy control. Team tickets drain separately.",
-      "detail": "Counting all the probes first in the second setup would delay capture by one update. The original adds the values in physics query order. Its ordering within a leaf is understood, but the order across leaves in these exact scenes is still uncertain. The current deterministic order stays in place."
+      "detail": "The original rounds each contribution before adding the team total. For 1,170 constant groups starting at zero, order alone never changed the capture update. When the fifth probe joined late, all orders finished on visit 327 or 328. Only the earlier charging order could change that result. The original visit order for that placement is unrecorded."
     },
     {
       "id": "triage-i08",
@@ -2075,9 +2075,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "The package passed 86 local launch checks, all 24 scenes, 4,297 file requests and 32 effects checks. The browser advanced the game at 59.7 updates per second. The host lost 933 ms earlier during loading.",
+      "state": "Build 61 matched all 14,660 updates on four engines. Its first packaged launch failed the speed check. The input clock ran at 60 samples per second while the displayed game advanced only 39 updates per second.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "Preparing a player view before the first join cut the time to process eight opening updates from 237–238 ms to 183–185 ms on the laptop. Preparation took 35–58 ms longer. Across 12 fresh runs all 12,480 received updates matched. The Xeon passed 53 additional checks and both type checks."
+      "detail": "The host cores were fully occupied through the largest delays. The result stays recorded as a failure. A quieter trial of the same package is pending. The full suite is running. Build 49 remains live."
     },
     {
       "id": "capture-probe-rim",
@@ -2396,7 +2396,7 @@
       "title": "Reuse the entity order when gathering a snapshot",
       "state": "The server checks the previous row order before sorting again. Across two 12v12 maps, gathering state took 27–29% less time on the 9900X and 16–19% less on the Xeon.",
       "why": "The server gathers current positions, health and other state before it decides what each player should receive. Sorting a table again when its order still holds costs time every update.",
-      "detail": "The change was quicker in all 112 timed blocks on Cross and Crown. Both machines agreed on the final states. The tests compare sorted IDs, simulation order and each field. Encoding, transport and drawing are separate costs."
+      "detail": "All 112 snapshot timing blocks improved. In separate two-client runs with delay or loss, ticks over 16 ms fell from 71 to 35 in total. Results vary with the actual fight. One burst-loss case still missed the delivery goal, and the simulation alone showed mixed results."
     },
     {
       "id": "physics-wake-scan",
@@ -2408,6 +2408,17 @@
       "state": "Four simulated 12v12 matches agreed on sleep state, connected groups and all 272 game-state checks. The faster wake checks reduced total simulation time by 5.2% in one Cross match and 1% in another. Crown and Diamond changed little.",
       "why": "Objects that are far enough apart cannot wake each other. Checking their distance first avoids extra work without changing the order of nearby collisions.",
       "detail": "The comparison used 120 timing blocks and checked 7.9 million body observations. All 194 focused tests passed, including original sleep recordings, rider contacts and the transitions through network restores."
+    },
+    {
+      "id": "net-recovery-contact",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Keep an old remote turn from causing an extra collision",
+      "state": "A slow prediction worker kept a remote pilot turning after newer controls arrived. In a controlled replay it predicted an extra collision and jumped 87.53 units. A trial limited the largest step to 3.44 and removed those false contacts.",
+      "why": "A correction can move a pilot across the screen if a collision happened only on the predicting client.",
+      "detail": "Another jump dropped from 103.17 to 14.22 units, but other cases gained errors. Testing whether remembering the movement selected at each tick keeps prediction repeatable. The server still decides every contact. The trial stays separate from the release."
     }
   ],
   "log": [
@@ -7494,6 +7505,10 @@
     {
       "at": "2026-12-15T03:21:33Z",
       "what": "Now: Private Conquest stability comes first. Build 61 passed the expanded 451 checks. Cross-engine testing continues. Follow-up trials made snapshots faster on both machines and reduced physics work in crowded scenes. Build 49 remains live."
+    },
+    {
+      "at": "2026-12-15T04:17:57Z",
+      "what": "Imported 4 items from tl-1215-0418.json (1 added, 3 updated): Verify capture rounding and isolate a launch slowdown"
     }
   ],
   "playtest": {
