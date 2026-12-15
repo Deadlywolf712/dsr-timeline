@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-14T23:48:31Z",
+  "updated": "2026-12-15T00:20:11Z",
   "now": {
     "at": "2026-12-14T23:48:31Z",
     "text": "Build 60 passed 316 focused checks. Comparing four game replays across engines and testing smaller updates under jitter and packet loss. The camera study has covered 65 of 108 matches. The live build is unchanged."
@@ -1100,13 +1100,14 @@
     },
     {
       "id": "triage-i05",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "rules",
-      "since": "2026-11-28",
-      "title": "Remote detonation, hit latches and stacked status doses: a low-priority check",
-      "state": "The hit latches are in the game and remote detonation matches the original by reading. A low-priority recording from the original is still owed; not in any batch.",
-      "why": "Confirms by recording what we matched by reading.",
-      "detail": "11-28 rules audit question #5 (covers findings B21, B28)."
+      "since": "2026-12-14",
+      "size": "medium",
+      "title": "Check overlapping effects, hit counts and remote detonation",
+      "state": "A cloak that was stripped before the next status check could extend an assist by 61 updates and pay 45 Fame. The new rule counts only effects still present at that check. It passed 247 tests across 12 files and both type checks.",
+      "why": "Two effects can land or end on the same update. The order matters for the damage a pilot takes and the credit another pilot earns.",
+      "detail": "Both incorrect payouts reproduced on the host, local copy, corrected client and fresh join. Valid prior support still counts until its own deadline. Other active effects, reapplications and final visits retain credit. This follow-up is separate from Build 60. Remote detonation and other simultaneous effects still need original recordings."
     },
     {
       "id": "triage-i06",
@@ -2074,9 +2075,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 59 stays off live. Its page drew 60 frames per second, while the game advanced 54.2 times per second against a minimum of 55. The local host lost about a second around launch.",
+      "state": "Build 60 matched all 14,660 updates across 49 tables in Node, Chromium, Firefox and WebKit. Two machines matched 46,410 simulation updates and five repeated games. The package contains 16,244 files with none missing.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "The host fell to 38.4 updates per second. At the same time the processors outside the host group reached 95% utilization. Check launch and steady play separately. The full suite also flagged a replay discrepancy, a cost test and a background allocation."
+      "detail": "The packaged browser passed all 86 local launch checks. During measured play the game advanced 59.7 updates per second, above the minimum of 55. The host lost 933 ms earlier while the page was still loading. The full suite is running and the live server remains on its previous version."
     },
     {
       "id": "capture-probe-rim",
@@ -2107,9 +2108,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep fresh updates flowing on a slow connection",
-      "state": "At 200 ms round trip all four pilots stayed connected with jitter alone and with 3% loss alone. With both together two were removed and the longest gap reached 973 ms. The host still ran at 60 updates per second.",
+      "state": "Under combined jitter and 3% loss, waiting to choose the next snapshot reduced the time to receive updates. The median of four pilots’ 95th-percentile delays fell from 564 to 438 ms on Cross and from 410 to 340 ms on Crown.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "Across three runs with jitter and loss together, two, four and two pilots were removed. Comparing smaller updates on two maps. The ping limit still requires five continuous seconds above 500 ms."
+      "detail": "In this trial seven of eight pilots stayed connected with the change and six of eight without it. Cross still lost one pilot. Its longest update gap rose from 526 to 632 ms. A separate compression experiment had a 1,112 ms gap. Both experiments remain separate from Build 60. The five-second ping limit stays in place."
     },
     {
       "id": "assist-origin-settlement",
@@ -2184,9 +2185,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "In the first 65 completed matches out of 108, 82 of 83 local camera warnings were confirmed before recording stopped. There were 169 local deaths. The original score stays at 98.8% correct warnings and 48.5% coverage.",
+      "state": "Across 80 completed matches in the 108-match simulation study, the camera gave 99 early warnings. The client confirmed 98 in time. That is 98.99% correct warnings, covering 47.6% of 206 local deaths.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "The last unconfirmed warning came seven frames before the recording stopped. A three-second extension reproduced the 90 earlier deaths and 260 sampled frames. The client received confirmation one frame past the cutoff. It counts as a follow-up. Deaths and awards remain server decisions."
+      "detail": "96 came before the server death tick. Median lead was 33 ms at the server and 117 ms at the client. Maximum camera motion fell in 83 cases and rose in one. The warning confirmed one frame beyond the cutoff is still scored as a miss. All deaths and awards stay with the server."
     },
     {
       "id": "rules-spawn-nested",
@@ -7371,6 +7372,10 @@
     {
       "at": "2026-12-14T23:48:31Z",
       "what": "Now: Build 60 passed 316 focused checks. Comparing four game replays across engines and testing smaller updates under jitter and packet loss. The camera study has covered 65 of 108 matches. The live build is unchanged."
+    },
+    {
+      "at": "2026-12-15T00:20:11Z",
+      "what": "Imported 4 items from tl-1215-confirm-60.json (3 updated, 1 moved): Check launch speed, stripped effects and early warnings in 80 matches"
     }
   ],
   "playtest": {
