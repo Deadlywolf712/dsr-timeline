@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T19:48:40Z",
+  "updated": "2026-12-15T20:43:03Z",
   "now": {
     "at": "2026-12-15T19:48:40Z",
     "text": "Build 64 is live. Build 65 has passed 23 of 24 scene checks. The last scene needs a quieter machine. The expanded rule check took 89 seconds. One network stress test still shows 11 frames of delay against a limit of 10."
@@ -2564,9 +2564,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Check shots at the listening position",
-      "state": "All 60 nearby events reached the display queue at eight and six replay steps per frame. At four steps, 56 arrived. The four missing events were projectile expirations in one interrupted replay. A separate test kept the nearby impact from a distant shooter and left the distant shot quiet.",
+      "state": "The new client delivered all 30 nearby shots and all 30 endings within the test window at each replay budget. At four steps per frame the previous result was 56 of 60. The worst delay fell from 11 frames to the limit of 10.",
       "why": "Knowing about a distant ship does not mean its gun should sound nearby. A projectile can also land nearby when its shooter is off screen.",
-      "detail": "A retained ship was not necessarily close enough to hear. The corrected test checks both the projectile location and the primary body against the camera. The delivery limits stayed the same. The close-range trial reproduced all 120 projectiles without a lost or duplicated hit at each budget. At the tightest budget the picture was 11 frames behind at worst. The limit is 10. That delay remains open."
+      "detail": "An interrupted replay had recorded a projectile ending, then cleared it before the page received it. A separate check kept the nearby impact from a distant shooter and left the distant shot quiet. The four additional link patterns preserved the server results. Predicted damage is scored separately. The client did not predict every hit."
     },
     {
       "id": "load-structure-wait",
@@ -2589,6 +2589,39 @@
       "state": "A temporary observer checked 65 of 80 timer sites during 272 tests. Three produced a different zero crossing when replayed with a single-precision step.",
       "why": "Seeing which clocks approach a boundary in actual game code helps choose the next original rule to inspect.",
       "detail": "These are leads. A station can revive a whole group when the shield returns, independently of a member’s timer. The core reads another clock to set its height. Probe activation is a documented timing difference. Earlier tests cover five AI clocks separately. Fifteen sites were not exercised in this run."
+    },
+    {
+      "id": "net-pressed-in-flight",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Keep a brief input when a correction is already running",
+      "state": "The client now checks for incoming control changes while it catches up. It also remembers which effects it already showed. Six of 16 targeted cases passed on the earlier code. All 16 passed on the candidate.",
+      "why": "A quick tap could disappear or a projectile could appear to end twice when the connection stalled.",
+      "detail": "Two more simulated links with only four replay steps per frame spent 258 and 220 frames above eight frames of delay, down from 279 and 245. Peak delay stayed at ten. The six and eight step cases held steady. One of the four flights contained only one nearby shot, so the sample remains limited."
+    },
+    {
+      "id": "tools-first-replay-change",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Find where two saved matches first differ",
+      "state": "The new comparison command checked five matching recordings in 0.52 seconds. A second run compared two pairs in 0.67 seconds and named the first two changed launch direction fields in split screen.",
+      "why": "A single changed launch can alter thousands of later updates. Finding its first appearance narrows the search for the responsible rule.",
+      "detail": "The timing begins with recordings already on disk. The command refuses comparisons with different inputs or incompatible layouts. It flags dense changes for a full replay. In the split-screen example the first such update was 262."
+    },
+    {
+      "id": "tests-status-clock-scope",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Correct two checks exposed by the full Build 65 run",
+      "state": "The full run found two failed tests. The revised checks passed all 57 tests in eight files on each of two machines. The combined tally is 27,003 passed and 193 skipped.",
+      "why": "A test can reject the correct result if it assumes all effects use the same timer or confuses the scanner preview with game state.",
+      "detail": "The earlier full run passed 26,998 tests. One check now verifies that the preview leaves the match unchanged. Another separates effects that renew on their final visit from those that require time remaining. Deliberately restoring the old timing behavior failed five tests. The result combines the full run and focused repeats."
     }
   ],
   "log": [
@@ -7863,6 +7896,10 @@
     {
       "at": "2026-12-15T19:48:40Z",
       "what": "Now: Build 64 is live. Build 65 has passed 23 of 24 scene checks. The last scene needs a quieter machine. The expanded rule check took 89 seconds. One network stress test still shows 11 frames of delay against a limit of 10."
+    },
+    {
+      "at": "2026-12-15T20:43:03Z",
+      "what": "Imported 4 items from tl-1215-2042.json (3 added, 1 updated): Trace missed effects, compare stored matches and check the two test corrections"
     }
   ],
   "playtest": {
