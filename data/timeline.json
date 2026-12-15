@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T15:31:51Z",
+  "updated": "2026-12-15T16:12:36Z",
   "now": {
     "at": "2026-12-15T15:31:51Z",
     "text": "Build 63 is live. Four engines agree on Build 64 and the full test run has started. Later work fixes repeat prediction and six rule issues. Smaller state updates reduced packet overflows in a trial, but severe packet loss still disconnected pilots."
@@ -2414,7 +2414,7 @@
       "title": "Keep Avenger credit with the right pilot",
       "state": "The original compares the player number on a kill record. Replacing the pilot in a seat or moving the same number to a different seat could award or withhold the bonus incorrectly.",
       "why": "A ship can change hands before the three-second reward window closes. A delayed effect also needs to retain its original source.",
-      "detail": "Five early cases failed on the old version. Two more failed when a bot inherited Burn or Corrosive damage. The candidate passed 87 focused checks including 15 identity cases, full snapshots, expired timers and a fresh application after handoff."
+      "detail": "Five cases failed with reused seats. Two more failed when a bot inherited Burn or Corrosive damage. On Build 65 the laptop passed 572 tests across 42 files. In a separate check, restoring the previous drone placement and comparing the previous source fields accounted for every changed state across four recordings."
     },
     {
       "id": "physics-drones-in-flight",
@@ -2425,7 +2425,7 @@
       "title": "Place Service Drones at the actual angle and height of the ship",
       "state": "Stingers and Juggernauts used ground-level drone markers while the ship pitched, rolled or moved off the plane. All eight new cases failed before the correction and passed afterwards.",
       "why": "A launch can push a drone away from a wall below it or put the drone inside a raised wall.",
-      "detail": "The candidate moves each marker with the parent ship, preserves its own heading and checks collision clearance in three dimensions. Replaying the same 24-ship bot match isolated the first changed placement at update 2,230."
+      "detail": "Both ship types now also pass a release while moving. The drone appears at the marker after the ship moves and begins steering on the next update. In four recorded matches, restoring just the previous placement brought back every original event sample. All 14,660 controls remained unchanged."
     },
     {
       "id": "net-received-clock",
@@ -2469,7 +2469,7 @@
       "title": "Avoid repeating a prediction correction",
       "state": "When an input changed with a newer server snapshot waiting, the client could simulate the same stretch twice. Three examples dropped from 38, 50 and 88 replay steps to 19, 25 and 44. The game states and event counts matched.",
       "why": "If a correction takes more than a frame, the picture can stop moving even though the browser keeps drawing it.",
-      "detail": "An extended comparison found a visible difference. Repeating the assignment could move a shot to an older trajectory that was outside the matching radius of the last displayed shot. A focused test reproduces that mistake with both scheduling modes. I’m testing the fix with interrupted corrections and slower clients."
+      "detail": "In a test with frequent corrections, the simulation repeated 1,409 steps over 115 frames. The candidate repeated 808. The old second correction could move a visible shot onto a trajectory that was too far from its original position, then remove it. The new test follows that shot across an interrupted correction. A second check kept shield and hull contacts intact and avoided repeating sounds already heard."
     },
     {
       "id": "rules-rolled-launch",
@@ -2481,6 +2481,28 @@
       "state": "An exact turn toward positive X could leave a small sideways velocity. Eight checks failed on the old code. The candidate keeps the two original components through joins, waves and restored countdowns.",
       "why": "The direction used for clearance should match the direction that moves a ship out of its launch point.",
       "detail": "The old test checked the angle and the number of random draws. The new tests also check the launch position and initial velocity. The laptop passed 50 tests and both type checks. Initial match placement is a separate comparison."
+    },
+    {
+      "id": "rules-surviving-cloak",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Keep a surviving Spy Probe’s cloak in the right order",
+      "state": "A pilot could leave a Spy Probe behind after relaunching. When the pilot disconnected, the field could apply a second cloak. With a Stalker using its own cloak, the ship then stopped revealing itself on collision.",
+      "why": "Two cloaks can be equally strong but respond differently to impacts. In a tie, the earlier effect decides what the other team sees.",
+      "detail": "The correction refreshes the first entry while the field keeps its own controller. The departing pilot stays ineligible for credit. A test follows both effects for 36 updates, triggers collision reveal and checks the restored match. An unrelated anonymous effect must still create a separate entry. All 85 checks passed."
+    },
+    {
+      "id": "net-ack-ages",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Separate stale game updates from delayed controls",
+      "state": "In a difficult two-pilot test on Cross, one pilot disconnected despite the host running at 60 updates per second. During the slow periods, most of that pilot’s control inputs were still arriving on time.",
+      "why": "A pilot can be steering normally and still be looking at an old picture. Each direction needs its own timing.",
+      "detail": "With 200 ms round trip, jitter and 3% loss, the affected connection received about 11.5 game updates per second. On 1,229 of 1,317 sampled slow ticks, the newest reported state was already at least half a second old. The connection limits stay the same while I test ways to deliver fresher states."
     }
   ],
   "log": [
@@ -7707,6 +7729,10 @@
     {
       "at": "2026-12-15T15:31:51Z",
       "what": "Now: Build 63 is live. Four engines agree on Build 64 and the full test run has started. Later work fixes repeat prediction and six rule issues. Smaller state updates reduced packet overflows in a trial, but severe packet loss still disconnected pilots."
+    },
+    {
+      "at": "2026-12-15T16:12:36Z",
+      "what": "Imported 5 items from tl-1215-1612.json (2 added, 3 updated): Verify recorded drone outcomes, interrupted corrections and cloak priority"
     }
   ],
   "playtest": {
