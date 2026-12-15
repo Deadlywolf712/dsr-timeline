@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T17:20:38Z",
+  "updated": "2026-12-15T18:14:46Z",
   "now": {
     "at": "2026-12-15T17:20:38Z",
     "text": "Build 63 is live. Build 64 passed the packaged launch, 24 scenes and a separate 39-second flight. Its full test run continues. New tests caught an EMP field missing a nearby shield and a flash appearing in the wrong place. Both fixes are under review."
@@ -483,6 +483,15 @@
       "title": "Landing 53 · Credit the right system and reduce snapshot delays",
       "detail": "Repairs now count the actual gain on the system that supplied it. Turret support follows the controller that fired the shot. Pilots count before stationary probes at outposts. The server can finish compression jobs that have not started yet. The client creates less temporary data while loading debris, shaders and the score header.",
       "proof": "All four replay engines agreed across 14,660 updates. The full suite finished with 26,919 passes and 193 skips after repeating a failed memory check on the unchanged Go fallback. All 86 packaged launch checks, 24 scenes and 32 effects checks passed. A second check of the two scenes that warned when bypassing loading found no missing messages during ordinary play."
+    },
+    {
+      "at": "2026-12-15T18:07:14Z",
+      "from": "f001bda20",
+      "to": "3af39f2d6",
+      "commits": 11,
+      "title": "Landing 54 · Correct hull contacts, patrols and remote triggers",
+      "detail": "Shots starting near a corner now check the individual hull surfaces. Moving and stationary targets resolve in the correct order when impact times tie. Guardians start on the route assigned to their wave. Remote shots keep their controls after leaving view.",
+      "proof": "Node, Chromium, Firefox and WebKit agreed for all 14,660 updates. The full run reached 26,959 passes and 193 skips after repeating a menu memory test that failed once. All 86 packaged launch checks, 24 scenes and 32 effects checks passed. Five matches with 24 input streams produced 9,541 matching views with no disconnects."
     }
   ],
   "items": [
@@ -7778,6 +7787,10 @@
     {
       "at": "2026-12-15T17:20:38Z",
       "what": "Now: Build 63 is live. Build 64 passed the packaged launch, 24 scenes and a separate 39-second flight. Its full test run continues. New tests caught an EMP field missing a nearby shield and a flash appearing in the wrong place. Both fixes are under review."
+    },
+    {
+      "at": "2026-12-15T18:14:46Z",
+      "what": "Landed f001bda20..3af39f2d6 (11 commits): Landing 54 · Correct hull contacts, patrols and remote triggers"
     }
   ],
   "playtest": {
