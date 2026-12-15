@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T06:37:34Z",
+  "updated": "2026-12-15T06:37:35Z",
   "now": {
     "at": "2026-12-15T05:39:15Z",
     "text": "Build 61 loaded all 24 release scenes and both split-screen pilots recovered after returning to the game. The full suite flagged one HUD memory measurement. It passed separately and is under review. Build 49 remains live. The next candidate corrects who counts at an outpost boundary."
@@ -1940,9 +1940,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "All 24 pilots ran prediction together in six simulations covering 82 seconds of match time. Every one of the 107,241 complete updates checked against the host agreed. No pilot jumped in time or snapped into place.",
+      "state": "The server kept 60 simulation updates per second for a minute with 24 independent input streams on a clean local connection. All 1,946 checked views agreed. Everyone stayed connected. No simulation time was lost.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "Eight predicting clients and 16 bots held 60 Hz for one minute on a clean connection. In ten smaller real-time trials through the Rust gateway, all 3,221 view checks agreed. Five trials met all timing targets. Under high delay, jitter and packet loss, clients received 14–20 updates per second even while the host ran at 60. Sustained real-time play with 24 predictors remains open."
+      "detail": "To measure the server alone, all 24 clients decoded and acknowledged snapshots without running prediction. They received 58.8 complete updates per second. With one client predicting, delivery averaged 58.15 on Cross and 57.69 on Crown. The server still ran at 60. All 24 predicted together in six simulated-time trials. A sustained real-time run with all 24 predicting remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2033,9 +2033,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "The release passed all 86 launch checks on a quieter host. Flight advanced 59.94 times per second with no time lost in flight. Startup still lost 1.68 seconds. Both pilots recovered after a split-screen refocus, and all 24 scenes served all 4,297 requested files.",
+      "state": "Build 61 passed all 86 release checks at 59.94 updates per second in flight. A saturated host ran the same launch at 39.2, which the corrected test rejected. Split-screen recovery and 24 scenes also passed.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "A saturated run fell to 39.2 updates per second. That failure stays recorded. Rejoining, a second match, tab recovery after bot cover and graphics recovery passed. A HUD memory check exceeded its limit during the full suite and passed separately. The remaining groups are running."
+      "detail": "One full-suite HUD measurement exceeded 2 bytes per call. The unchanged test passed separately on two machines. A follow-up checks the same 20,000 calls after compiler work settles and another 80,000 with compilation enabled. Both windows must meet the same limit."
     },
     {
       "id": "capture-probe-rim",
@@ -2077,9 +2077,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Reduce the cost of rebuilding an incomplete update",
-      "state": "On a recorded 12v12 match the median cost of rebuilding a partial snapshot fell from 11.0 to 4.5 ms on the laptop. Estimated JavaScript allocations fell from 17.0 to 1.26 MB per call.",
+      "state": "A missing removal packet could restore an object the server had explicitly left out of the current view. The follow-up respects that list. A real compressed packet failed before the change and passed afterward.",
       "why": "When a packet is lost the client has to combine current and older data before it can show the next picture.",
-      "detail": "The test varied which pieces arrived after seven simulation ticks on four different match updates using two encodings. All 90 patterns matched across 4,410 tables and 314,384 rows. The first optimization used less memory but ran slower. Copying consecutive rows together improved both measures. These figures measure the reconstruction step, and exclude the rest of the frame."
+      "detail": "All 81 focused checks passed. Two cases put the old position 40 or 475 units from the pilot. Objects still listed use the latest fallback. Losing the part with the list keeps the earlier cautious behavior. On an earlier 12v12 recording, grouping consecutive rows cut median reconstruction time from 11.0 to 4.5 ms."
     },
     {
       "id": "physics-sleep-spins",
@@ -2300,6 +2300,17 @@
       "state": "The proposed steering change is withheld. It removed both large jumps in 36 new matches and reduced combined display error by 29%, but only 83 of 96 predicted contact starts matched the server exactly.",
       "why": "A correction can move a pilot across the screen if a collision happened only on the predicting client.",
       "detail": "Repeated frames gave 99% precision, while contact starts gave 86.5%. A separate display-only experiment improved two large jumps, but closer checks found jitter between refreshes, missed updates at 30 Hz, a first-shot offset and an old shift surviving a respawn. All four reproduced in tests. The experiment is outside the release."
+    },
+    {
+      "id": "rules-differential-runner",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Check rules against recorded answers in one run",
+      "state": "A new checker matched 20,978 original measurements for sector lookup, outposts and ore. It reports the first disagreement in each group. Timer traces, calculated boundaries and intentional rules are reported separately.",
+      "why": "The game can reproduce a wrong decision consistently. Comparing against a separate answer can catch mistakes that repeat on every machine.",
+      "detail": "A control build with the old rim calculation and deliberately broken timing and upgrade boundaries produced 971 mismatches. The checker detected them. Another 742 occupied-outpost cases use calculations from the original logic. Native measurements for occupied visits and exact ties are still needed."
     }
   ],
   "log": [
@@ -7414,6 +7425,10 @@
     {
       "at": "2026-12-15T06:37:34Z",
       "what": "Landed 212381659..769363020 (150 commits): Landing 50 · Recover controls, correct collisions and protect pilot credit [removed net-post-cover-controls, physics-sector-wall-placement, physics-cargo-birth, physics-mass-push, physics-crate-early-push, test-net-burst, physics-large-mesh-window, seat-credit-ties, sim-owner-crossings, perf-rematch-nav, physics-restore-grid-limit, net-busy-event-recovery]"
+    },
+    {
+      "at": "2026-12-15T06:37:35Z",
+      "what": "Imported 4 items from tl-1215-0637.json (1 added, 3 updated): Check full-seat delivery and compare rules with original measurements"
     }
   ],
   "playtest": {
