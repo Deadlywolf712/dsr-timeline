@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T23:34:08Z",
+  "updated": "2026-12-15T23:34:10Z",
   "now": {
     "at": "2026-12-15T23:26:03Z",
     "text": "Build 65 is live. The release served every requested file across 24 scenes and passed 61 server checks. The live browser check is pending. In the next candidate the pilot finished all 17 Piloting objectives on ordinary inputs."
@@ -1179,9 +1179,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Settle capture timing when ships and probes share an outpost",
-      "state": "One or two moving Juggernaut drones blocked an active capture on the exact update they entered the ring. Holding both just outside let progress continue. Removing the holder confirmed that each arriving drone contributed the intended amount.",
+      "state": "With the same participants on every update, even changing their order each time produced the same finish tick in all 5,841 combinations tested. This covers charging from zero and draining from full with one opposing team.",
       "why": "A point can spend another tick under enemy control. Team tickets drain separately.",
-      "detail": "Build 63 counts moving pilots before stationary Fabrication Probes at a capture point. In a five-pilot test with four probes, three placements captured on the same visit, update 327. Reversing the classes can delay capture by one update. The original visits dynamic bodies before static ones. All 13 recorded empty-point updates matched, as did 299 transitions, 360 single-hull fleets and 83 mixed fleets calculated from the original rules. Exact ordering among bodies within one group is still being checked."
+      "detail": "A scout with two Juggernaut drones charged a point for one update. A matching enemy group drained it in one visit, including after a restore. Deliberately moving just the enemy drones ahead of their pilot left a tiny remainder and delayed the claim by one update. The original order within a moving group can depend on the spatial tree. The current ship order stays in place."
     },
     {
       "id": "triage-i08",
@@ -1983,9 +1983,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "A Build 67 test with 24 inputs matched all 5,721 sampled views. One observer waited 248 ms between updates, stopping the increase at three predicting clients. Ten more one-minute runs matched 19,397 views.",
+      "state": "A further five real-time matches reached four predicting clients alongside the other control streams. All 9,446 views matched without disconnection. The host ran at 60 updates per second. At four predictors Crown delivered 54.3 updates per second.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "In the follow-up runs the longest wait was 221 ms on a shared observer process. The two server publications were 14 ms apart. In another case the server itself took 89 ms between publications and a predicting client waited 93 ms. Both types of delay matter. Testing all 24 clients with prediction remains open."
+      "detail": "The longest gap in the final match was 228 ms on an observer. That exceeds the 225 ms limit for adding predictors. Earlier follow-ups found a 221 ms wait when the server sent two updates only 14 ms apart, and one 93 ms wait with 89 ms between publications. Both the simulation work and the receiving processes need further checks. A real-time run with 24 predicting clients remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2632,11 +2632,11 @@
     },
     {
       "id": "tests-status-clock-scope",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-15",
       "size": "medium",
-      "title": "Correct two checks exposed by the full Build 65 run",
+      "title": "Check the preview and last trail refresh against their actual rules",
       "state": "The full run found two failed tests. The revised checks passed all 57 tests in eight files on each of two machines. The combined tally is 27,003 passed and 193 skipped.",
       "why": "A test can reject the correct result if it assumes all effects use the same timer or confuses the scanner preview with game state.",
       "detail": "The earlier full run passed 26,998 tests. One check now verifies that the preview leaves the match unchanged. Another separates effects that renew on their final visit from those that require time remaining. Deliberately restoring the old timing behavior failed five tests. The result combines the full run and focused repeats."
@@ -2672,7 +2672,7 @@
       "title": "Verify the final Piloting capture on ordinary inputs",
       "state": "The test now follows all 17 objectives and the HUD completion flag. After dying at the turret the pilot returned, destroyed it at update 12,032 and completed capture at 12,934. The same outcome appeared on two machines.",
       "why": "The earlier test required the approach. The forced loss and recapture test could finish without proving a pilot could do it unaided.",
-      "detail": "The recording uses a fresh steering plan from one second after the turret objective. A checkpoint replay with the next 7,200 inputs reproduced every broadcast and the full state. A different steering plan stalled. The forced loss and recapture test remains separate."
+      "detail": "The pilot took over from the recorded approach at the turret. All 7,200 further inputs replayed from a checkpoint with identical broadcasts and state. The separate forced loss and retake passed. The wider lesson run passed 266 checks. The five skips also passed on a machine with the original files."
     }
   ],
   "log": [
@@ -7995,6 +7995,10 @@
     {
       "at": "2026-12-15T23:34:08Z",
       "what": "Landed b5ac85c90..8b0b0cb5c (2 commits): Landing 56 · Verify scanner previews and final effect refreshes"
+    },
+    {
+      "at": "2026-12-15T23:34:10Z",
+      "what": "Imported 4 items from tl-1215-2334.json (3 updated, 1 moved): Verify live play, capture order and loss recovery in Piloting"
     }
   ],
   "playtest": {
