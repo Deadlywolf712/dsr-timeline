@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T05:39:15Z",
+  "updated": "2026-12-15T06:37:34Z",
   "now": {
     "at": "2026-12-15T05:39:15Z",
     "text": "Build 61 loaded all 24 release scenes and both split-screen pilots recovered after returning to the game. The full suite flagged one HUD memory measurement. It passed separately and is under review. Build 49 remains live. The next candidate corrects who counts at an outpost boundary."
@@ -447,6 +447,15 @@
       "title": "Landing 49 · Restore controls after stalls and correct ship motion",
       "detail": "Pilots can launch again after repeated stalls. Corrections show on the first picture. Stinger drones take their own turn, ships respond on all three axes to an off-center push, and escorts keep an off-screen order. The loading screen prepares the scanner and reuses space for pilot names. The next wall and capital ship changes are still in testing.",
       "proof": "All 13 groups completed. Initially 26,371 passed, 196 skipped, one TODO and two allocation failures. Both affected files passed in isolation on the same machine with unchanged limits. All five replays matched twice. Four engines agreed on 14,660 updates. The package passed 86 checks and loaded 4,296 paths across 24 scenes."
+    },
+    {
+      "at": "2026-12-15T06:30:26Z",
+      "from": "212381659",
+      "to": "769363020",
+      "commits": 150,
+      "title": "Landing 50 · Recover controls, correct collisions and protect pilot credit",
+      "detail": "Returning pilots regain their ships after temporary bot cover. Bot-only credit stays out of personal totals. Split-screen controls recover together. The camera can slow before the server confirms a likely death. Cargo spin, sector walls, crate pushes and collision history follow the measured movement more closely. The game prepares routes and the first player view earlier.",
+      "proof": "The first full run passed 26,838 checks, skipped 193 and flagged one HUD allocation measurement. The unchanged file passed separately on the 9900X and Xeon. Four engines agreed on 14,660 updates. Five recordings matched twice. All 86 launch checks and 32 effects checks passed. All 4,297 requested paths were served across 24 scenes."
     }
   ],
   "items": [
@@ -1954,24 +1963,6 @@
       "detail": "The correction passed 114 tests. Both adjacent positions still hit and an intervening hull still blocks them. The usual 46,410 simulation checks were unchanged. This result concerns the second jump."
     },
     {
-      "id": "net-post-cover-controls",
-      "lane": "built",
-      "area": "netcode",
-      "title": "Restore control when a pilot returns after dying under bot cover",
-      "state": "The packaged test covered the difficult case. The ship died while the tab was hidden. The pilot regained the same ship, launched again and steered in two different directions. The server confirmed those inputs in 134 and 130 ms.",
-      "why": "The returning player should have immediate control of the ship.",
-      "detail": "The combined build tested the surviving ship as well. The pilot regained control after 130 updates of bot cover. Two turns reached the server in 151 and 96 ms. In a separate split test a real tab switch followed by a simulated blur before the first poll sent no stale input. Both seats then steered independently. All nine HUD parts matched after a graphics device restart."
-    },
-    {
-      "id": "physics-sector-wall-placement",
-      "lane": "built",
-      "area": "physics",
-      "title": "Keep sector wall shapes at their authored offsets",
-      "state": "The corrected walls matched all 1,058,225 motion values and 25,552 ordered contact points in 808 original solver trials. One corner hit used to send a Justicar 21.63 units off course by update 34. It now follows the original path.",
-      "why": "A ship can hit the wall on the correct update and leave on a different path.",
-      "detail": "All 89 placements passed, including a lesson, copy and network restore. Reverting the geometry restored the earlier recordings. Two older tests still looked for the collision frame at the box center. Their replacements require the exact three model coordinates and retain both exact rotation checks. They failed on the old geometry and passed on both candidates."
-    },
-    {
       "id": "tests-pace-and-gate-allocations",
       "lane": "follow-up",
       "area": "tools-and-tests",
@@ -1979,17 +1970,6 @@
       "state": "Both allocation failures passed in isolation on the original machine and the second one. The frame meter measured 16.2 bytes per refresh against its 24-byte limit on the first machine. No limit changed.",
       "why": "A noisy check can hide a real allocation that makes a long frame more likely.",
       "detail": "The initial full run and both repeats are recorded separately in Landing 49. The remaining question is how to make the allocation measurements robust to compiler startup without overlooking a genuine regression."
-    },
-    {
-      "id": "physics-cargo-birth",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-13",
-      "size": "medium",
-      "title": "Apply cargo spin at creation in the original coordinate frame",
-      "state": "Checked all eight packages and 32 starting angles. The revised cargo motion matched all 320 initial values and 9,600 later values. Only 21 cases changed beyond a rotation sign. The largest angle difference was below 0.0000002 radians over twelve updates.",
-      "why": "The first orientation and angular velocity should survive a network restore. The placement tests should continue to catch a change in which crate appears and where.",
-      "detail": "The random draws, placement order, converted pose and initial impulse are covered. All five match recordings passed twice. Independent replay of prior inputs reproduced every new state. On the four browser recordings, all 49 tables agreed at initialization and every one of 14,660 updates across Node, Chromium, Firefox and WebKit. No raw values differed."
     },
     {
       "id": "physics-mesh-key-memory",
@@ -2014,17 +1994,6 @@
       "detail": "All 65 supplied lesson listeners were checked, including eight on objects created later. Two 960-tick lesson exercises produced the same 262 events before and after the fix. One deferred load changed its registration record as expected. Overlapping copies of a single generated object and callbacks outside the script system remain open."
     },
     {
-      "id": "physics-mass-push",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-13",
-      "size": "medium",
-      "title": "Match the change in velocity from a mass-scaled push",
-      "state": "Verified all 13 dynamic mass values and four additional rounding cases. The original solver matched all 15 velocity components from five affected pushes replayed on isolated bodies. The former calculation differed on each push.",
-      "why": "A rounded inverse mass is also read back when the game calculates a push. A one-step rounding difference can carry into the next physics update.",
-      "detail": "The full suite found one test expecting exactly −10 on a tilted capsule. The original’s recorded unit mass predicts −9.999999046325684. The revised test checks that exact stored value and fails against the former calculation. The focused run passed 133 tests with one environment-specific skip. The earlier four-engine comparison matched over 14,660 updates."
-    },
-    {
       "id": "net-rewind-memory-repeat",
       "lane": "building",
       "area": "netcode",
@@ -2034,17 +2003,6 @@
       "state": "The first fix cut the measured allocation from 65,296 bytes to zero across 246 comparable corrections and passed both replay checks on the Xeon and the laptop. A one-ship test exposed a second case in the compiled game.",
       "why": "Creating objects at that point can add garbage collection work while a frame is waiting to be drawn.",
       "detail": "The one-ship check now switches to depth and heading corrections after diagonal motion. Each of the four compiled movement patterns recorded zero bytes over 4,000 corrections. The laptop also recorded zero extra bytes in 244 stable readings. Seven files and both type checks passed on the Xeon."
-    },
-    {
-      "id": "physics-crate-early-push",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-13",
-      "size": "small",
-      "title": "Apply a push before the first physics step in the correct rotation",
-      "state": "The crate and its physics motion start with slightly different rotations. The game and an old test both used the wrong rotation. The original solver confirmed the difference on four tilted crates.",
-      "why": "A newly spawned crate can receive several pushes before the solver publishes its first movement. Rotating the spin out and back loses precision.",
-      "detail": "Four tilted controls, 32 rotating starts, repeated pushes and network restores now match. Two Freeplay recordings also changed. In one, opening a crate at update 199 moved eight pickups. Both 1,800-update event sequences were unchanged, and restoring the older crate setup alone restored the old fingerprints. All 19 Freeplay checks passed."
     },
     {
       "id": "gpu-frustum-work",
@@ -2091,17 +2049,6 @@
       "detail": "The candidate matched a separate calculation derived from the original on 32,768 deliberately borderline positions for ships, drones and probes. Three frigate shapes also passed 3,072 transformed queries against their local shape calculations. This measures the precision of the boundary. Normal match frequency is unknown. The chosen capture strengths stay in place."
     },
     {
-      "id": "test-net-burst",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-14",
-      "size": "small",
-      "title": "Verify the loss pattern in the multiplayer simulator",
-      "state": "The old simulator produced identical results for independent 3% loss and burst loss on the same seed. The corrected runner reports loss streaks separately for each direction. It keeps the additional independent loss at zero when using the burst model.",
-      "why": "Four consecutive missing packets can cost an entire snapshot even when isolated packet losses would be repaired.",
-      "detail": "The two 24-client repeats counted 5,954 lost datagrams in 1,478 runs. The measured average was 4.03 in a row, against a requested mean of four. One run lost 41 consecutive datagrams. The separate real gateway relay already honored the burst setting."
-    },
-    {
       "id": "queue-size-pacing",
       "lane": "building",
       "area": "netcode",
@@ -2122,39 +2069,6 @@
       "state": "A support effect left by the previous ship could put Fame and the assist streak on the new one. A capture on the same update as a kill could also go to the wrong ship. The match report now reads the actual award.",
       "why": "An older scout can still earn Fame for helping a teammate after the pilot has switched to a raider. The pilot’s assist count belongs to the ship being flown.",
       "detail": "The 194 checks passed on that branch. They covered awards paid while a bot was flying and a checkpoint preserving awards. A separate case now covers an assist paid after the pilot returns. Both type checks passed, 46,410 simulation updates matched and five match recordings replayed identically twice."
-    },
-    {
-      "id": "physics-large-mesh-window",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-14",
-      "size": "medium",
-      "title": "Keep collisions past the 502-triangle storage limit",
-      "state": "Traced both paths through the original collision code. The 502-key block speeds up lookup. The active count stays separate and later triangles can be fetched individually. The current simulation keeps all of them.",
-      "why": "A large enough query might retain a different set of nearby triangles, which could change a later collision.",
-      "detail": "I put the only wall at position 502, 503 and 505. Both single and compound hulls responded exactly as they did to a wall by itself on the first and second updates, after a local copy and after a network restore. A deliberately shortened list failed all three regression checks. No native match recording has reached 505. A separate 360-case stress test reached 265."
-    },
-    {
-      "id": "seat-credit-ties",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-14",
-      "size": "small",
-      "title": "Verify tie results and medals after a pilot leaves",
-      "state": "The game follows the chosen rule. An empty seat contributes nothing. A bot that replaces a departing pilot inherits the seat’s Fame and captures. A new human starts at zero.",
-      "why": "A seat change just before a match ends can change both the winner and the capture medal.",
-      "detail": "Tests end a real hosted match with both teams out of tickets. They check the result and capture medal with and without a replacement bot, then repeat with a new human pilot. Temporary cover after hiding a tab is a separate case and keeps bot earnings out of the pilot’s personal record."
-    },
-    {
-      "id": "sim-owner-crossings",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-14",
-      "size": "small",
-      "title": "Check that recording match results cannot change play",
-      "state": "The match report now passes a direct comparison of world state and every event column for a kill and a support award. The shared listener flags are immutable. The storage checker distinguishes a local loop variable from a shared function and still catches indirect writes.",
-      "why": "Two matches with the same inputs need the same events and world state whether or not the server is recording pilot statistics.",
-      "detail": "The combined run flagged an edit to a protected reference test. Its original bytes and checksum are intact again, and nine new contact checks run in a separate file. All 95 focused checks passed together. Node, Chromium, Firefox and WebKit agreed on all 49 tables at startup and all 14,660 updates. The wider suite is continuing."
     },
     {
       "id": "net-partial-copy-runs",
@@ -2210,39 +2124,6 @@
       "state": "The death notice arrived before a delayed update that introduced a visitor. The client forgot the notice because the visitor was absent. The fix eliminated three updates showing the ship as alive.",
       "why": "An old update should never make a confirmed dead ship appear able to fly or fire again.",
       "detail": "Replayed 9,000 updates of the same match. All 151 server deaths, all delivered death notices and 17,560 checked views agreed. The tests cover a correction still in progress and a later launch of the same ship."
-    },
-    {
-      "id": "perf-rematch-nav",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-14",
-      "size": "medium",
-      "title": "Spread route setup across the rematch countdown",
-      "state": "With 23 bots and one connected pilot, the longest waits between updates were 307 and 324 ms with all the route work at once. With eight sections they were 237 and 263 ms. The order of the four runs was reversed halfway through.",
-      "why": "Moving the work to a different frame can leave a visible hitch even when the original transition is faster.",
-      "detail": "Both versions finished two rounds in each session, kept the pilot connected and had zero state mismatches or dropped time. Setup fell from 80–95 to 54–58 ms. The next update still took 90–98 ms. All 154 combined checks passed on the Xeon."
-    },
-    {
-      "id": "physics-restore-grid-limit",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-14",
-      "size": "small",
-      "title": "Refresh collision boxes when a counter reaches its limit",
-      "state": "A forced counter limit left a moving ship in the previous collision grid cell. The fix clears the grid version and marks for sleeping objects before the count starts again.",
-      "why": "A restored match should see the same objects near the ship as the host.",
-      "detail": "This takes a forced test to reproduce. It is far outside a normal match. The ordinary suite now runs three previously optional restore tests and two additional counter checks. All 82 focused cases passed."
-    },
-    {
-      "id": "net-busy-event-recovery",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-14",
-      "size": "medium",
-      "title": "Recover missing firing cues on a busy client",
-      "state": "With the revised launch timing, the busy worker recovered all 360 firing cues and exact local impacts in three delayed sequences. The control with the same timing and the earlier impact code recovered 336 exact impacts. The server supplied the remaining 24.",
-      "why": "Hearing and seeing fire on time helps a pilot read a busy fight.",
-      "detail": "Clock histories, network delays and replay schedules agreed across the paired runs. No hit was lost or doubled. Both used 9,720 replay updates and the longest delay stayed at eight frames. The launch timing changed packet order, so the earlier 348 of 360 result is a separate comparison. This follow-up is being tested separately from build 57."
     },
     {
       "id": "net-launch-handover",
@@ -7529,6 +7410,10 @@
     {
       "at": "2026-12-15T05:39:15Z",
       "what": "Now: Build 61 loaded all 24 release scenes and both split-screen pilots recovered after returning to the game. The full suite flagged one HUD memory measurement. It passed separately and is under review. Build 49 remains live. The next candidate corrects who counts at an outpost boundary."
+    },
+    {
+      "at": "2026-12-15T06:37:34Z",
+      "what": "Landed 212381659..769363020 (150 commits): Landing 50 · Recover controls, correct collisions and protect pilot credit [removed net-post-cover-controls, physics-sector-wall-placement, physics-cargo-birth, physics-mass-push, physics-crate-early-push, test-net-burst, physics-large-mesh-window, seat-credit-ties, sim-owner-crossings, perf-rematch-nav, physics-restore-grid-limit, net-busy-event-recovery]"
     }
   ],
   "playtest": {
