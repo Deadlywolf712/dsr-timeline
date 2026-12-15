@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T07:17:43Z",
+  "updated": "2026-12-15T08:22:20Z",
   "now": {
     "at": "2026-12-15T07:17:43Z",
     "text": "Build 61 remains live. Build 62 passed 395 focused tests and five recorded matches twice. Browser replay checks are running. The new rules command checked the fast and archived cases together in 19.9 seconds, counting the shared cargo inputs once."
@@ -2310,7 +2310,7 @@
       "title": "Check rules against recorded answers in one run",
       "state": "One command checked 25,484 cases and 6,879 additional archived cases in 19.9 seconds on the 9900X. The two routes share 3,045 cargo inputs. They count once.",
       "why": "The game can reproduce a wrong decision consistently. Comparing against a separate answer can catch mistakes that repeat on every machine.",
-      "detail": "The quick run separates 20,978 original component decisions, 2,678 traces, 1,769 calculated cases, 39 regression checks and 20 deliberate rule choices. A trial with known faults was rejected. It reported 971 disagreements in the quick checks and ten in the additional AI checks. Coverage of a whole match depends on its actual sequence of events."
+      "detail": "The quick run separates 20,978 original component decisions, 2,678 traces, 1,769 calculations, 39 regression checks and 20 deliberate choices. The checker rejected 971 quick mismatches and ten more AI mismatches in a deliberately faulty build. The next expansion covers protection, respawn and ore drops."
     },
     {
       "id": "net-full-seat-stalls",
@@ -2322,6 +2322,28 @@
       "state": "In a 38-second test on the 9900X, 234 server updates took over 16.67 ms. On those updates the match thread spent 4.94 ms on average waiting for compression workers.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
       "detail": "The same wait averaged only 0.27 ms on slow updates in a laptop test. Encoding the views took much longer there. Removing workers helped some runs and hurt others. No live compression setting has changed."
+    },
+    {
+      "id": "rules-respawn-wall-ore",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Check protection, respawn timing and ore drops",
+      "state": "The expanded checker passed 43,110 comparisons in 51 seconds on the Xeon. It now covers 93 protection decisions, 303 respawn menu states and 4,290 structure status outcomes recorded from the original.",
+      "why": "An error of one update can let a player choose a ship early. Extending the core’s protection to every neighboring wall changes which objectives a team can damage.",
+      "detail": "The quick check covers 25,664 direct observations, 8,587 traces, 1,892 calculations, 68 regressions and 20 intended differences. The longer run adds 6,879 archive cases. Ore checks include 5,501 endpoint pairs and 408 rock counts. A separate test checks all 16 home walls as ownership changes. Deliberately wrong versions failed the relevant checks. The order in a crowded capture area still needs proof."
+    },
+    {
+      "id": "net-compression-dictionary",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "small",
+      "title": "Keep network compression consistent when reusing memory",
+      "state": "A four-byte dictionary exposed a difference between fresh and reused memory. Both versions decoded to the expected game state. The candidate also produced matching packet bytes in the controlled 24-client run.",
+      "why": "A test can miss a problem if it checks only the result after decompression. Different compressed lengths can affect how the server splits an update.",
+      "detail": "The controlled test compared 37,515 pieces and 7,766 received states, including retries and changes to packet size. This test used optional dictionary compression. Live settings are unchanged. A separate experiment is measuring how much time a busy server spends waiting for workers."
     }
   ],
   "log": [
@@ -7460,6 +7482,10 @@
     {
       "at": "2026-12-15T07:17:43Z",
       "what": "Now: Build 61 remains live. Build 62 passed 395 focused tests and five recorded matches twice. Browser replay checks are running. The new rules command checked the fast and archived cases together in 19.9 seconds, counting the shared cargo inputs once."
+    },
+    {
+      "at": "2026-12-15T08:22:20Z",
+      "what": "Imported 3 items from tl-1215-rules79.json (2 added, 1 updated): Check the new respawn and structure comparisons and verify network compression"
     }
   ],
   "playtest": {
