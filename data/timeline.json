@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T00:20:12Z",
+  "updated": "2026-12-15T00:54:20Z",
   "now": {
     "at": "2026-12-15T00:20:12Z",
     "text": "Build 60 passed all 86 local launch checks. The game advanced 59.7 updates per second during measured play. Checking startup stalls, tab return, rejoining and the full suite. A follow-up fixes assist credit for a stripped cloak."
@@ -1105,9 +1105,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Check overlapping effects, hit counts and remote detonation",
-      "state": "A cloak that was stripped before the next status check could extend an assist by 61 updates and pay 45 Fame. The new rule counts only effects still present at that check. It passed 247 tests across 12 files and both type checks.",
+      "state": "Build 61 fixes credit after a stripped cloak and separates effects whose numeric identifiers collide. Three constructed collisions failed before the change. The correction passed 369 checks and both type checks.",
       "why": "Two effects can land or end on the same update. The order matters for the damage a pilot takes and the credit another pilot earns.",
-      "detail": "Both incorrect payouts reproduced on the host, local copy, corrected client and fresh join. Valid prior support still counts until its own deadline. Other active effects, reapplications and final visits retain credit. This follow-up is separate from Build 60. Remote detonation and other simultaneous effects still need original recordings."
+      "detail": "A removed cloak could extend an assist by 61 updates and pay 45 Fame. That fix also kept the 46,410 simulation checks and repeated matches identical. The last pending scanner test now checks ties, refreshes, expiry and the order of range bonuses. All 108 checks in that set passed. Reversing the order broke the new test alone. Remote detonation still needs direct comparison."
     },
     {
       "id": "triage-i06",
@@ -2185,9 +2185,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "Across 80 completed matches in the 108-match simulation study, the camera gave 99 early warnings. The client confirmed 98 in time. That is 98.99% correct warnings, covering 47.6% of 206 local deaths.",
+      "state": "After 92 of 108 simulated matches, 115 of 116 warnings were confirmed in time. Of those, 113 came before the server death. This covers 49.4% of the 233 local deaths.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "96 came before the server death tick. Median lead was 33 ms at the server and 117 ms at the client. Maximum camera motion fell in 83 cases and rose in one. The warning confirmed one frame beyond the cutoff is still scored as a miss. All deaths and awards stay with the server."
+      "detail": "99.14% of warnings met the cutoff. One more was confirmed just after recording stopped, still scored as a miss. Peak motion improved in 97 cases and increased in one. The first two-pilot gateway test confirmed four deaths without any advance warning. Its host reached 59.98 game updates but sent about 54 snapshots per second. The next test uses one pilot."
     },
     {
       "id": "rules-spawn-nested",
@@ -2306,9 +2306,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep bot-only support out of a returning pilot’s personal totals",
-      "state": "A pilot gets no personal credit for an assist earned solely by temporary cover, even when payment arrives after the pilot returns. A qualifying human contribution keeps its credit. The private branch has the fix.",
+      "state": "In the packaged 2v2 check, a brief tab switch gave the bot zero updates. A longer switch triggered cover after exactly 1,800 updates. The same ship accepted its pilot’s input 119 ms after return.",
       "why": "If the player also helped, the contribution should stay eligible until its original deadline. Bot cover should never extend it for the player.",
-      "detail": "The state and every event column matched with and without the observer. The two type checks and 268 distinct checks across 19 files passed across the original and follow-up runs. This includes account totals, rating, streaks, repeated handovers and two awards in one update."
+      "detail": "The test continued through two matches and a rejoin. A bot-only assist paid after handback no longer goes to the pilot. Previous human support still counts until its own deadline. The accounting checks covered 268 cases in 19 files."
     },
     {
       "id": "net-partial-contact-order",
@@ -2330,7 +2330,7 @@
       "title": "Keep the background aligned when a split view moves",
       "state": "A narrow viewport could move without changing size. The sky adjusted but the planet stayed in its old position. The private fix keeps a separate screen mapping per camera and refreshes placement when the view moves.",
       "why": "A layout change should show the same background as a fresh camera at the destination, without recreating the mapping every frame.",
-      "detail": "Both new tests failed on the earlier code. The revised version passed 48 checks and both type checks. Warm allocations on the laptop fell from 38.1 to 23.7 bytes per view. The original 48-byte limit stays in place."
+      "detail": "Both new tests failed before the fix. The revised version passed 48 checks and both type checks. Warm allocations went from 38.1 to 23.7 bytes per view on the laptop. In the packaged browser both pilots regained separate controls after refocus. The two score header images matched. A separate test restored the graphics context during flight."
     },
     {
       "id": "physics-travel-budget",
@@ -7380,6 +7380,10 @@
     {
       "at": "2026-12-15T00:20:12Z",
       "what": "Now: Build 60 passed all 86 local launch checks. The game advanced 59.7 updates per second during measured play. Checking startup stalls, tab return, rejoining and the full suite. A follow-up fixes assist credit for a stripped cloak."
+    },
+    {
+      "at": "2026-12-15T00:54:20Z",
+      "what": "Imported 4 items from tl-1215-effects-61.json (4 updated): Compare assist credit, scanner ranges and camera behavior with delivered controls"
     }
   ],
   "playtest": {
