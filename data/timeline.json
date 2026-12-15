@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T02:39:16Z",
+  "updated": "2026-12-15T03:21:32Z",
   "now": {
     "at": "2026-12-15T02:39:16Z",
     "text": "Build 60 is held after 26,776 checks passed and two memory tests failed. Build 61 addresses both. Three early camera warnings reduced motion in a real link test. A slower connection still exposed long server updates. Build 49 remains live."
@@ -1933,7 +1933,7 @@
       "title": "Sustain responsive 12v12 play with predicting clients",
       "state": "All 24 pilots ran prediction together in six simulations covering 82 seconds of match time. Every one of the 107,241 complete updates checked against the host agreed. No pilot jumped in time or snapped into place.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "Cross and Crown each ran clean, with bursts of four lost packets, and with a 200 ms round trip, 50 ms jitter and 3% loss. This checks correctness at a controlled simulation speed. The real-time tests so far held 60 Hz with eight predicting clients and 16 bots for one minute, and with two predicting clients plus 22 other connections for 36 seconds. Sustained real-time prediction for all 24 remains open."
+      "detail": "Eight predicting clients and 16 bots held 60 Hz for one minute on a clean connection. In ten smaller real-time trials through the Rust gateway, all 3,221 view checks agreed. Five trials met all timing targets. Under high delay, jitter and packet loss, clients received 14–20 updates per second even while the host ran at 60. Sustained real-time play with 24 predictors remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2363,7 +2363,7 @@
       "title": "Prevent extra memory use as ship labels move",
       "state": "The full run caught roughly 484 extra bytes per moving frame. The same 69 checks passed on the 9900X and Xeon when run alone. I reproduced the underlying cost by limiting how much code the engine combines.",
       "why": "A moving name or health bar should reuse the same picture. Creating temporary numbers for each label adds work in a crowded fight.",
-      "detail": "Passing fractional positions through existing storage kept the data for all 174 drawing entries identical. Under one tight compiler limit, the position calculation fell from 1,646 sampled bytes per frame to zero. The new test follows one split view as its position and pixel ratio change."
+      "detail": "Twenty comparisons across two sets of compiler settings produced the same data for all 174 drawing entries. The new split-view test follows a view as it moves and changes pixel ratio. A separate test of translucent shapes measured 2.04 bytes against a 2-byte limit once. All four isolated checks later measured zero. An expanded run passed 451 checks."
     },
     {
       "id": "measurement-camera-inputs",
@@ -2374,7 +2374,40 @@
       "title": "Check what the memory tests actually measure",
       "state": "A new test found that one measurement helper kept only six inputs. It silently missed the switch for the online camera. The camera test now supplies all nine inputs and verifies 100 separate responses.",
       "why": "An inactive feature can look cheap when a test never reaches the online path.",
-      "detail": "With the correct inputs, the first version used about 390 KB in 12,000 ordinary frames. Moving the offset to the final camera position removed that cost. Thirteen files using the same measurement technique are under review."
+      "detail": "Checking 13 files exposed a second missed case. Overlapping lights can share an ID. Their test missed two event inputs in all 600 measured cycles. The revised test checks three distinct events every cycle, for both one and two local players. All 67 checks across 14 files and both type checks passed."
+    },
+    {
+      "id": "playtest-completion-plan",
+      "lane": "building",
+      "area": "decisions",
+      "since": "2026-12-14",
+      "size": "large",
+      "title": "Finish the playable game within the working window",
+      "state": "The eight-week plan starts with a stable private Conquest build. Priorities are reliable launches and returns, corrections during fights, results, rules and the remaining frame stalls.",
+      "why": "Spend the available time on things players can see or feel. A player should be able to join a busy match, finish it and start another without losing control or progress.",
+      "detail": "Weeks 1–2 focus on Conquest stability. Weeks 3–4 target sustained load, complex rules and GPU behavior. Weeks 5–6 cover unfinished modes and services. Weeks 7–8 are for complete play sessions, fixes and release testing. Human Escape Run visits, sound selections and missing models remain schedule risks. A Rust rewrite can follow separately. There is no announced launch date."
+    },
+    {
+      "id": "net-snapshot-gather-order",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-14",
+      "size": "small",
+      "title": "Reuse the entity order when gathering a snapshot",
+      "state": "The server checks the previous row order before sorting again. Across two 12v12 maps, gathering state took 27–29% less time on the 9900X and 16–19% less on the Xeon.",
+      "why": "The server gathers current positions, health and other state before it decides what each player should receive. Sorting a table again when its order still holds costs time every update.",
+      "detail": "The change was quicker in all 112 timed blocks on Cross and Crown. Both machines agreed on the final states. The tests compare sorted IDs, simulation order and each field. Encoding, transport and drawing are separate costs."
+    },
+    {
+      "id": "physics-wake-scan",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-14",
+      "size": "small",
+      "title": "Skip distant bodies earlier when checking which objects wake",
+      "state": "Four simulated 12v12 matches agreed on sleep state, connected groups and all 272 game-state checks. The faster wake checks reduced total simulation time by 5.2% in one Cross match and 1% in another. Crown and Diamond changed little.",
+      "why": "Objects that are far enough apart cannot wake each other. Checking their distance first avoids extra work without changing the order of nearby collisions.",
+      "detail": "The comparison used 120 timing blocks and checked 7.9 million body observations. All 194 focused tests passed, including original sleep recordings, rider contacts and the transitions through network restores."
     }
   ],
   "log": [
@@ -7453,6 +7486,10 @@
     {
       "at": "2026-12-15T02:39:16Z",
       "what": "Now: Build 60 is held after 26,776 checks passed and two memory tests failed. Build 61 addresses both. Three early camera warnings reduced motion in a real link test. A slower connection still exposed long server updates. Build 49 remains live."
+    },
+    {
+      "at": "2026-12-15T03:21:32Z",
+      "what": "Imported 6 items from tl-1215-0321.json (3 added, 3 updated): Set the completion priorities and record match performance"
     }
   ],
   "playtest": {
