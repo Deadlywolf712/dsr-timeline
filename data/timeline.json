@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T01:29:58Z",
+  "updated": "2026-12-15T02:04:16Z",
   "now": {
     "at": "2026-12-15T01:29:58Z",
     "text": "Build 60 is on hold after the same memory test failed twice. All 24 scenes and 32 effects checks passed. Testing a correction fix, a smaller warm-up and credit for effects that outlast bot cover. The camera study has completed 102 of 108 matches."
@@ -2031,9 +2031,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Remove temporary allocations during position corrections",
-      "state": "Build 60 is withheld. On the 9900X and laptop the correction routine allocated while prediction was catching up after a stall. On all three machines it also allocated during ordinary switches to a corrected world.",
+      "state": "The first fix cut the measured allocation from 65,296 bytes to zero across 246 comparable corrections and passed both replay checks on the Xeon and the laptop. A one-ship test exposed a second case in the compiled game.",
       "why": "Creating objects at that point can add garbage collection work while a frame is waiting to be drawn.",
-      "detail": "In a direct check, 79 of 247 corrections with consistent control readings allocated extra bytes. The engine left its optimized correction loop on an axis comparison. Testing the same comparisons on every changed pose."
+      "detail": "After a series of diagonal corrections, the first straight movement took a path that the engine had skipped. Checking all the words of the position and the total size of the correction avoided this. Four motion patterns now measure zero across 4,000 corrections each in a compiled test. A laptop replay also measured zero extra bytes on all 244 stable readings. The Xeon tests are in progress."
     },
     {
       "id": "physics-crate-early-push",
@@ -2077,7 +2077,7 @@
       "title": "Detect a slow game even when pictures keep arriving",
       "state": "The package passed 86 local launch checks, all 24 scenes, 4,297 file requests and 32 effects checks. The browser advanced the game at 59.7 updates per second. The host lost 933 ms earlier during loading.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "A smaller warm-up on the laptop prepared a view before the first pilot joined. The first eight updates fell from 237–238 ms to 183–185 ms at a preparation cost of 35–58 ms. In six controlled runs the client decoded 1,040 updates each time, with no state mismatch. A separate allocation failure blocks deployment."
+      "detail": "Preparing a player view before the first join cut the time to process eight opening updates from 237–238 ms to 183–185 ms on the laptop. Preparation took 35–58 ms longer. Across 12 fresh runs all 12,480 received updates matched. The Xeon passed 53 additional checks and both type checks."
     },
     {
       "id": "capture-probe-rim",
@@ -2185,9 +2185,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Measure advance warning of a ship’s death",
-      "state": "Across 102 simulated matches the client confirmed 128 of 129 warnings before the cutoff. Of these, 126 were early at the server. Precision reached 99.22% and coverage reached 49.8% of 257 local deaths.",
+      "state": "Across the complete 108-match simulation study, 136 of 137 warnings preceded confirmation of the same pilot’s death. Of these, 134 also came before the server death tick. That is 99.27% precision and 49.82% coverage of 273 local deaths.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "Separate gateway checks saw five deaths and one warning. It preceded the server event by 23 ms and local receipt by 98 ms. The largest camera step fell from 2.42 to 1.85 units in that case. Both laptop runs reached the CPU limit, so more measurements are needed. Deaths and points remain server decisions."
+      "detail": "Median lead was 33 ms over the server event and 117 ms over local confirmation. The recording that ended a frame before confirmation remains a miss. Five repeat scenarios kept every warning and 200 recorded deaths unchanged while smoothing movement. Separate real-time trials gave one useful warning across five deaths. Both reached the laptop CPU limit."
     },
     {
       "id": "rules-spawn-nested",
@@ -2308,7 +2308,7 @@
       "title": "Keep bot-only support out of a returning pilot’s personal totals",
       "state": "In the packaged 2v2 check, a brief tab switch gave the bot zero updates. A longer switch triggered cover after exactly 1,800 updates. The same ship accepted its pilot’s input 119 ms after return.",
       "why": "If the player also helped, the contribution should stay eligible until its original deadline. Bot cover should never extend it for the player.",
-      "detail": "The temporary pilot’s lingering effects could give the returning player 75 Fame for an assist or credit for a kill. The new version passed 256 checks and both type checks. The match totals and events stayed identical. Checking the linked host as well."
+      "detail": "A timed effect created by the bot could keep renewing an assist or deal the final damage after handback. Linked-host checks confirmed that 109 and 165 Fame now stay out of personal credit. Reapplying an effect as the pilot still counts. The correction passed 258 distinct checks with matching game state and events."
     },
     {
       "id": "net-partial-contact-order",
@@ -2342,6 +2342,17 @@
       "state": "Build 60 reuses the same spin calculation for two collision travel limits. Across two long comparisons on six map and seed combinations, 84 of 96 sections ran faster on the 9900X. They took 1.43% less time overall and 1.17% less CPU.",
       "why": "Physics accounted for more than half of the sampled simulation work. A shorter first update gives the server more time to send each player the next state.",
       "detail": "The shorter first trial was 0.25% slower overall. The Xeon comparison was 2.5% faster. All 524,288 arithmetic cases matched. The 6,820 reference scenes, 46,410 simulation updates and five recorded matches also passed. The second machine passed all 316 focused runtime checks in 20 files."
+    },
+    {
+      "id": "physics-rider-bound-cost",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-14",
+      "size": "small",
+      "title": "Keep collision checks fast when the second object carries a shape",
+      "state": "In 8,000 lookups after switching sides, sampled allocation dropped from 6.1 MB to zero. In the longer replay it fell about 25% over 5,840 prediction steps. The server finished in the same state and all 58 view checks agreed.",
+      "why": "A rarely used way of reading the same bounds slowed down checks for many other moving objects. The engine should be able to reuse the work it already prepared.",
+      "detail": "The same side still takes priority if both are present. All 19 focused checks passed. The first timing comparison showed little overall speed change and no clear reduction in the slowest frames. Testing other causes separately."
     }
   ],
   "log": [
@@ -7404,6 +7415,10 @@
     {
       "at": "2026-12-15T01:29:58Z",
       "what": "Now: Build 60 is on hold after the same memory test failed twice. All 24 scenes and 32 effects checks passed. Testing a correction fix, a smaller warm-up and credit for effects that outlast bot cover. The camera study has completed 102 of 108 matches."
+    },
+    {
+      "at": "2026-12-15T02:04:16Z",
+      "what": "Imported 5 items from tl-1215-camera-61.json (1 added, 4 updated): Complete the 108-match study and check collision and correction costs"
     }
   ],
   "playtest": {
