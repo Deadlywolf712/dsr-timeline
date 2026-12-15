@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T18:59:12Z",
+  "updated": "2026-12-15T19:48:36Z",
   "now": {
     "at": "2026-12-15T18:59:12Z",
     "text": "Build 64 is live. Build 65 passed launch, tab return, split controls and graphics recovery. Its full suite is still running. One model timed out on a busy machine. New rule tests cover healer timing and moving drones entering an outpost."
@@ -2025,9 +2025,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Remove temporary allocations during position corrections",
-      "state": "A rare position snap could make the next 4,000 corrections allocate over 2 MiB. The same laptop test measured zero temporary bytes in that interval after separating the offset lookup and the final position update.",
+      "state": "The corrections now reuse their offset records. A different issue in the snapshot reader caused occasional allocations during replay. Writing complete and partial table records the same way removed two observed changes of execution path.",
       "why": "Creating objects at that point can add garbage collection work while a frame is waiting to be drawn.",
-      "detail": "The test starts with 18,000 small corrections. It then triggers a first snap at 75 units and exercises another 250 snaps during the measured interval. The original code allocated 2,190,416 sampled bytes. Initial setup and the first snap stay separate. The full replay check also needs to remain stable on both machines."
+      "detail": "After a first position snap, the original path allocated 2,190,416 sampled bytes in 4,000 corrections. The candidate measured zero over that interval. The Xeon and laptop each ran the standard and more sensitive samplers. Both observed zero bytes in the seven measured paths, including 804 swaps and 1,302 event passes. Setup, ordinary simulation and rare partial display work are separate costs."
     },
     {
       "id": "gpu-frustum-work",
@@ -2399,9 +2399,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The candidate runs 51,174 primary cases. It also checks 33,408 equipment histories, 4,407 world records, map layouts and combat checkpoints. The combined run of 294 tests across 17 files took 72 seconds on the Xeon.",
+      "state": "The next checker ran 51,692 primary comparisons in 89 seconds on the laptop. All 522 tests across 27 files passed, including both ordinary and unusual contacts.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "Skipping one test for home walls made the old command report a clean result. The new command failed and named that exact file. Equipment, map and combat totals stay separate because some comparisons reuse inputs."
+      "detail": "The 518 new cases use the original geometry to calculate where a ship or shield is struck and which way its surface points. The primary count includes 25,664 original callback answers. Separate checks cover 33,408 equipment histories and 4,407 world records. The test inventory caught a missing set of individual cases. Three new tests cover inward and outward motion beside a raised, tilted or end-on capsule."
     },
     {
       "id": "rules-expiring-trails",
@@ -2531,9 +2531,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep the flash, shield and light on the same hit",
-      "state": "A shield hit could be displayed about six units sideways from its actual position. The flash also used the flying shot’s previous height if the shot was already on screen.",
+      "state": "On a rising barrier the attached flash stayed two units below the hit. An impact delivered two updates late put the free flash below it too. Both now stay at the same height and use the direction reported by the impact.",
       "why": "The hit should be in the same place whether the pilot saw the shot in flight or first saw it hit.",
-      "detail": "The test follows the shot effect, the effect attached to the shield and its light. Both the tracked and newly seen cases failed before the change and passed after it. The Xeon passed 119 related checks and both type checks."
+      "detail": "The raised shield and light checks still pass. The barrier test verifies the first picture, a late picture and an older event without height information. The candidate passed 254 tests across 11 files and both type checks. It still needs complete match and packaged checks."
     },
     {
       "id": "graphics-worker-stall",
@@ -2564,9 +2564,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Check shots at the listening position",
-      "state": "The test counted 120 remote shots and impacts in a fight. Only 60 were inside the viewing area. All 60 reached the client display queue with unlimited replay time.",
+      "state": "All 60 nearby events reached the display queue at eight and six replay steps per frame. At four steps, 56 arrived. The four missing events were projectile expirations in one interrupted replay. A separate test kept the nearby impact from a distant shooter and left the distant shot quiet.",
       "why": "Knowing about a distant ship does not mean its gun should sound nearby. A projectile can also land nearby when its shooter is off screen.",
-      "detail": "Two versions of the client produced identical event records. The old test counted ships known to the client, including a distant turret. The new check uses the camera and event positions on the server. The closest excluded event was 27 units outside the box. The original timing limit and minimum delivery rates still apply in tests with stalls. The measurement stops at the display queue."
+      "detail": "A retained ship was not necessarily close enough to hear. The corrected test checks both the projectile location and the primary body against the camera. The delivery limits stayed the same. The close-range trial reproduced all 120 projectiles without a lost or duplicated hit at each budget. At the tightest budget the picture was 11 frames behind at worst. The limit is 10. That delay remains open."
     },
     {
       "id": "load-structure-wait",
@@ -2578,6 +2578,17 @@
       "state": "One required glow texture exceeded 60 seconds during the Build 65 scene test. The package served the file and its contents matched Build 64. A second scene needed a fresh browser to finish.",
       "why": "A busy machine should still load every required model and display its full details.",
       "detail": "This happened while the desktop was busy and the test browser had low priority on two logical cores. The first seven scenes passed. Keep the failed result and repeat only incomplete scenes when there is enough CPU time. A separate full launch passed all 86 checks."
+    },
+    {
+      "id": "rules-clock-survey",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Find timer boundaries during existing matches and tests",
+      "state": "A temporary observer checked 65 of 80 timer sites during 272 tests. Three produced a different zero crossing when replayed with a single-precision step.",
+      "why": "Seeing which clocks approach a boundary in actual game code helps choose the next original rule to inspect.",
+      "detail": "These are leads. A station can revive a whole group when the shield returns, independently of a member’s timer. The core reads another clock to set its height. Probe activation is a documented timing difference. Earlier tests cover five AI clocks separately. Fifteen sites were not exercised in this run."
     }
   ],
   "log": [
@@ -7844,6 +7855,10 @@
     {
       "at": "2026-12-15T18:59:12Z",
       "what": "Now: Build 64 is live. Build 65 passed launch, tab return, split controls and graphics recovery. Its full suite is still running. One model timed out on a busy machine. New rule tests cover healer timing and moving drones entering an outpost."
+    },
+    {
+      "at": "2026-12-15T19:48:36Z",
+      "what": "Imported 5 items from tl-1215-1948.json (1 added, 4 updated): Check contact direction, clock boundaries and replay under pressure"
     }
   ],
   "playtest": {
