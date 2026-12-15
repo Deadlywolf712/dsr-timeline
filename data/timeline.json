@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T11:47:55Z",
+  "updated": "2026-12-15T12:53:37Z",
   "now": {
     "at": "2026-12-15T11:47:55Z",
     "text": "Build 62 is live. Build 63 passed tab return and graphics recovery. A split-screen control check timed out and the full suite is still running. The next candidate matched 7,240 independent checks for shots starting near hull edges. Repeated trials still show disconnects on the toughest simulated link."
@@ -1121,9 +1121,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Check overlapping effects, hit counts and remote detonation",
-      "state": "Build 61 fixes credit after a stripped cloak and separates effects whose numeric identifiers collide. Three constructed collisions failed before the change. The correction passed 369 checks and both type checks.",
+      "state": "All 320 new checks of remote input matched the original button and timer rules across four tiers of the Marksman, Stinger and Stalker. Removing the button latch and allowing an early timer release in a test copy caused exactly 28 mismatches.",
       "why": "Two effects can land or end on the same update. The order matters for the damage a pilot takes and the credit another pilot earns.",
-      "detail": "A removed cloak could extend an assist by 61 updates and pay 45 Fame. That fix also kept the 46,410 simulation checks and repeated matches identical. The last pending scanner test now checks ties, refreshes, expiry and the order of range bonuses. All 108 checks in that set passed. Reversing the order broke the new test alone. Remote detonation still needs direct comparison."
+      "detail": "The checks score five fields for each input, including whether an already vanished shot consumes the press. They use the original control flow to calculate the answers. A separate network issue appeared when a pilot flew away from a live shot. The earlier overlapping-effect fixes in Build 61 still stand."
     },
     {
       "id": "triage-i06",
@@ -2040,9 +2040,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 61 passed all 86 release checks at 59.94 updates per second in flight. A saturated host ran the same launch at 39.2, which the corrected test rejected. Split-screen recovery and 24 scenes also passed.",
+      "state": "Build 63 passed 86 local checks. The client and world ran at 59.97 updates per second during the launch sample. The client received 53.6 snapshots per second. A short hidden tab returned with no bot intervention, and a longer test gave the ship back after 124 bot-controlled updates.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "One full-suite HUD measurement exceeded 2 bytes per call. The unchanged test passed separately on two machines. A follow-up checks the same 20,000 calls after compiler work settles and another 80,000 with compilation enabled. Both windows must meet the same limit."
+      "detail": "A two-pilot control test timed out after refocus. A repeat with both pilot states recorded met the same six-second limit and confirmed all four control changes. The first timeout remains unexplained. A separate device-loss test restored the renderer and returned to flight."
     },
     {
       "id": "queue-size-pacing",
@@ -2051,9 +2051,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep fresh updates flowing on a slow connection",
-      "state": "Under combined jitter and 3% loss, waiting to choose the next snapshot reduced the time to receive updates. The median of four pilots’ 95th-percentile delays fell from 564 to 438 ms on Cross and from 410 to 340 ms on Crown.",
+      "state": "In four matched two-pilot trials with heavy delay variation and 3% loss, a scheduling change kept eight of eight pilots connected. Five of eight stayed on the original settings. The median 99th-percentile confirmation time fell from 1,228 to 851 ms.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "Across three fixed schedules with combined jitter and 3% loss, the change reduced how long players were looking at updates more than half a second old. It increased some of the longest gaps. Skipping recovery data on smaller updates left more snapshots incomplete. Both changes are experimental."
+      "detail": "A tougher follow-up with three predicting pilots reversed that result on Cross. All three pilots disconnected with the change and two disconnected without it. On Crown the change kept all three connected and the baseline lost one. This experiment stays outside the release. I’m checking why the server sent 81 recovery copies during the worst run."
     },
     {
       "id": "assist-origin-settlement",
@@ -2318,6 +2318,28 @@
       "state": "The squad could move an unrelated waypoint before switching to the right route. It could also skip the start of a new route because its number matched the point it just left. Five tests reproduced these failures. The candidate passed 39 focused checks and both type checks.",
       "why": "A patrol can turn the wrong way for an update and disturb another squad's path.",
       "detail": "The first lookup now uses the route linked to the current wave. It compares distances in three dimensions with the original single precision and keeps the first equal point. Tests cover a close tie from Cross, active and inactive points, reused ships and restored state."
+    },
+    {
+      "id": "net-offscreen-charge",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Keep remote controls working when the shot leaves the screen",
+      "state": "Flying away from a Marksman or Stinger shot could make the client forget it on release. The next press disagreed with the server. A candidate keeps the shot’s identity, checks that it is still alive and clears it on use, expiry or a rank change.",
+      "why": "A pilot should be able to trigger an active ability at the same time as the server, even after receiving a correction.",
+      "detail": "Sending the full distant object could reveal hit history and extend a traveling sound. That approach was discarded. The identity fix passed 122 focused tests and two type checks, including corrections, fresh joins and a reused object number. In five matches, clearing only the new references in a comparison reproduced every previous fingerprint across 22,140 updates."
+    },
+    {
+      "id": "net-go-churn",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Check memory growth in the Go fallback",
+      "state": "The full Build 63 run passed 26,918 tests, skipped 193 and failed one. The fallback gateway completed 3,000 sessions with no failed sessions or handle growth. Resident memory rose from 14.7 MB after warm-up to 24.9 MB at the end, above the 25% limit.",
+      "why": "A process can hold on to memory after work stops. Repeated readings help distinguish that from continued growth.",
+      "detail": "The Go code was unchanged. The Rust gateway passed its checks in the same group. I’m repeating the unmodified test and tracking memory and completed sessions separately over 7,000 connections."
     }
   ],
   "log": [
@@ -7504,6 +7526,10 @@
     {
       "at": "2026-12-15T11:47:55Z",
       "what": "Now: Build 62 is live. Build 63 passed tab return and graphics recovery. A split-screen control check timed out and the full suite is still running. The next candidate matched 7,240 independent checks for shots starting near hull edges. Repeated trials still show disconnects on the toughest simulated link."
+    },
+    {
+      "at": "2026-12-15T12:53:37Z",
+      "what": "Imported 5 items from tl-1215-follow87.json (2 added, 3 updated): Verify remote controls, trace connection stalls and investigate one memory failure"
     }
   ],
   "playtest": {
