@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T23:26:00Z",
+  "updated": "2026-12-15T23:26:02Z",
   "now": {
     "at": "2026-12-15T22:39:38Z",
     "text": "Build 64 remains live. The next builds passed repeated playback and memory checks. A 248 ms update gap and one desktop scene timeout are still under investigation. The new collision test reproduced a prediction error in 16 of 32 cases."
@@ -1337,7 +1337,7 @@
       "title": "Use new collision zones when a client prediction continues",
       "state": "An optional prediction mode could keep a zone even after the server supplied its replacement. During a three-ship squeeze, 16 of 32 combinations disagreed with a fresh simulation. The first correction matched all 32.",
       "why": "The collision zone helps decide which contact gets resolved first. The client can have the right positions before a squeeze and still push the middle ship in a different direction.",
-      "detail": "A partial view intentionally holds the server zone between messages. The problem is using the previous zone after an update has arrived. The correction keeps the normal game mode and server calculation unchanged. Checking the remaining cases involving an object that disappears during prediction."
+      "detail": "The server can also remove a ship that the client still expects to collide with. Two more tests reproduced that problem. The correction passed all nine checks including the case where the ship disappears in the prediction first. All 22,140 saved simulation updates matched. This work covers an optional prediction path."
     },
     {
       "id": "net-chain-arcs-byte-note",
@@ -2370,18 +2370,18 @@
     },
     {
       "id": "rules-mobile-choices",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep simultaneous respawn sites in their original order",
-      "state": "When two launch probes appeared on the same update, removing an unrelated unit could reverse the respawn menu and select the wrong site in a tie. The candidate uses the order in which each probe or ship registered.",
+      "state": "Build 65 preserves registration order for simultaneous mobile launch sites. Removing a third unit could previously move the selected site to the wrong side of the map.",
       "why": "A pilot should get the same launch choice on the server and in the menu after another object disappears.",
       "detail": "Three new tests failed before the correction. All six passed on the candidate, including a restored snapshot and a list of 17 sites mixing Fabrication Probes and a Consul. The earlier test created its two probes on different updates."
     },
     {
       "id": "rules-high-objectives",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-15",
       "size": "medium",
@@ -2392,14 +2392,14 @@
     },
     {
       "id": "physics-mobile-launch-height",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Check launch clearance at the height of the probe",
       "state": "A probe away from the play plane could move a respawning ship sideways to avoid a wall at ground level. A wall at the true launch height could go undetected. The correction passes height into the clearance check and keeps the resulting vertical displacement.",
       "why": "The check that allows a pilot to launch and the placement on the next update should agree on the height of the site.",
-      "detail": "Four of six launch scenarios failed before the fix. Both signs of height and both ground controls passed afterwards. Together with the respawn list and score corrections, 154 focused tests and both type checks passed. These changes are pending the combined checks."
+      "detail": "Four of six launch scenarios failed before the fix. Both signs of height and both ground controls passed afterwards. Together with the respawn list and score corrections, 154 focused tests and both type checks passed. Build 65 passed the combined checks and shipped."
     },
     {
       "id": "tools-rule-coverage",
@@ -2408,35 +2408,35 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The next checker ran 51,692 primary comparisons in 89 seconds on the laptop. All 522 tests across 27 files passed, including both ordinary and unusual contacts.",
+      "state": "Build 65 checks that the expected tests actually ran. Its original rule comparison covered 51,174 primary cases. The next version added 518 geometry cases and completed 531 tests in 28 files in 78.5 seconds.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
       "detail": "The 518 new cases use the original geometry to calculate where a ship or shield is struck and which way its surface points. The primary count includes 25,664 original callback answers. Separate checks cover 33,408 equipment histories and 4,407 world records. The test inventory caught a missing set of individual cases. Three new tests cover inward and outward motion beside a raised, tilted or end-on capsule."
     },
     {
       "id": "rules-expiring-trails",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Refresh an effect on the last visit of a trail",
-      "state": "The Warden’s speed change and Consul’s Burn expired one update early in three controlled tests. The candidate honors the final refresh while keeping the existing duration check for damage.",
+      "state": "Build 65 refreshes the Warden speed change and Consul Burn on the last visit. Three targeted examples previously ended one update early. The separate damage duration rule stays in place.",
       "why": "The original visits a ship before retiring the last node. A missed visit changes how long the ship remains slowed or on fire.",
       "detail": "In a 24-ship match, the first changed timer at update 7,829 belonged to a Consul trail. A separate test that changed only the last visits reproduced all 46,410 comparison rows and five repeated recordings from that group."
     },
     {
       "id": "rules-avenger-identity",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep Avenger credit with the right pilot",
-      "state": "The original compares the player number on a kill record. Replacing the pilot in a seat or moving the same number to a different seat could award or withhold the bonus incorrectly.",
+      "state": "Build 65 keeps the Avenger bonus with the pilot after a seat change. A substitute taking over Burn or Corrosive damage no longer gets mistaken for the original attacker.",
       "why": "A ship can change hands before the three-second reward window closes. A delayed effect also needs to retain its original source.",
       "detail": "Five cases failed with reused seats. Two more failed when a bot inherited Burn or Corrosive damage. On Build 65 the laptop passed 572 tests across 42 files. In a separate check, restoring the previous drone placement and comparing the previous source fields accounted for every changed state across four recordings."
     },
     {
       "id": "physics-drones-in-flight",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-15",
       "size": "medium",
@@ -2498,7 +2498,7 @@
       "title": "Keep the exact direction on an unsteered launch",
       "state": "An exact turn toward positive X left a tiny sideways velocity. Fixed in a candidate for late joins, wave launches and the first launch in Conquest, Freeplay and both lessons.",
       "why": "The direction used for clearance should match the direction that moves a ship out of its launch point.",
-      "detail": "Twelve checks cover direction, the launch point, starting speed and the number of random draws. Replaying four earlier input streams identified 96 preserved directions and 16 changes to starting coordinates. Accounting for these fields recovered the previous starting states exactly. Two machines produced identical new recordings across all 14,660 updates."
+      "detail": "At setup the four earlier input recordings identified 96 retained launch directions and 16 position changes. In a separate 12v12 match the previous home direction recovered the original results through update 899. Restoring the old wave direction too recovered all 1,201 pairs of state checks. The new test checks the opening and the finish separately."
     },
     {
       "id": "rules-surviving-cloak",
@@ -2584,9 +2584,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Investigate a texture timeout under heavy CPU load",
-      "state": "The six-region Circle map loaded five times on the 9900X integrated GPU with no browser or renderer errors. The original desktop package timeout remains open.",
+      "state": "The Circle map that timed out during heavy CPU use passed the release recheck. The package served all 4,297 paths requested across 24 scenes. The two Circle maps also completed ordinary loading.",
       "why": "A busy machine should still load every required model and display its full details.",
-      "detail": "The five hardware runs used Builds 65 and 67, map seed 3 and the loading bypass. Reported load times ranged from 4.32 to 4.53 seconds. These are diagnostic builds. They do not verify the complete desktop release package or picture identity."
+      "detail": "A repeat verified the same texture bytes. The 9900X integrated GPU passed five trials on each Circle map with no browser or loading errors. No quality setting or timeout changed. The original overload remains relevant for slow machines."
     },
     {
       "id": "rules-clock-survey",
@@ -2653,6 +2653,17 @@
       "state": "In 12v12 a pod was destroyed one update earlier. The first health change traced to two beam lengths at update 5,856. Their earlier values pointed behind the emitter during an overlap.",
       "why": "Thousands of later differences can come from one earlier decision.",
       "detail": "The independent surface calculation predicted both new lengths. Restoring only the earlier lengths at that update recovered the previous shield values and the extra tick of pod life. The rule run completed 51,692 primary comparisons and 531 tests across 28 files in 78.5 seconds."
+    },
+    {
+      "id": "lessons-piloting-finish",
+      "lane": "building",
+      "area": "lessons",
+      "since": "2026-12-15",
+      "size": "small",
+      "title": "Verify the final Piloting capture on ordinary inputs",
+      "state": "The test now follows all 17 objectives and the HUD completion flag. After dying at the turret the pilot returned, destroyed it at update 12,032 and completed capture at 12,934. The same outcome appeared on two machines.",
+      "why": "The earlier test required the approach. The forced loss and recapture test could finish without proving a pilot could do it unaided.",
+      "detail": "The recording uses a fresh steering plan from one second after the turret objective. A checkpoint replay with the next 7,200 inputs reproduced every broadcast and the full state. A different steering plan stalled. The forced loss and recapture test remains separate."
     }
   ],
   "log": [
@@ -7959,6 +7970,10 @@
     {
       "at": "2026-12-15T23:26:00Z",
       "what": "Verified private server b5ac85c90 at 2026-12-15T23:12:59Z · All 61 live service and package checks passed. The game, batch and login services are healthy. The Rust gateway is serving WebTransport. The separate live browser flight is waiting for a quieter desktop."
+    },
+    {
+      "at": "2026-12-15T23:26:02Z",
+      "what": "Imported 11 items from tl-1215-2325.json (1 added, 4 updated, 6 moved): Record Build 65 deployment, the package recheck and the unaided Piloting capture"
     }
   ],
   "playtest": {
