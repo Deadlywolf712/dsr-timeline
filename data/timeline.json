@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T13:55:01Z",
+  "updated": "2026-12-15T14:35:16Z",
   "now": {
     "at": "2026-12-15T13:55:01Z",
     "text": "Build 62 is live. The unchanged Go repeat passed for Build 63. The latest candidate fixes three rules around respawn order, placement and outpost awards. Next up are trail effects on their final update and overlapping messages on unstable connections."
@@ -474,6 +474,15 @@
       "title": "Landing 52 · Verify which objects should stay visible after packet loss",
       "detail": "The last commit in the same merge changed two test files only. The old comparison still brought back objects that had left a player's view. The updated reference checks each component list independently. Restoring the original bug reproduced all seven mismatches. Dropping valid rows also failed.",
       "proof": "Two machines agreed across 2,700 updates, including 11 removed rows and 571 valid rows from earlier updates. All 65 checks in nine files passed. The 9900X also ran four Caddy checks skipped on another host. The combined result is 26,882 passed and 193 skipped across 2,735 files. The live game uses exactly the code in Landing 51."
+    },
+    {
+      "at": "2026-12-15T14:26:54Z",
+      "from": "42dbf7d40",
+      "to": "f001bda20",
+      "commits": 13,
+      "title": "Landing 53 · Credit the right system and reduce snapshot delays",
+      "detail": "Repairs now count the actual gain on the system that supplied it. Turret support follows the controller that fired the shot. Pilots count before stationary probes at outposts. The server can finish compression jobs that have not started yet. The client creates less temporary data while loading debris, shaders and the score header.",
+      "proof": "All four replay engines agreed across 14,660 updates. The full suite finished with 26,919 passes and 193 skips after repeating a failed memory check on the unchanged Go fallback. All 86 packaged launch checks, 24 scenes and 32 effects checks passed. A second check of the two scenes that warned when bypassing loading found no missing messages during ordinary play."
     }
   ],
   "items": [
@@ -7575,6 +7584,10 @@
     {
       "at": "2026-12-15T13:55:01Z",
       "what": "Now: Build 62 is live. The unchanged Go repeat passed for Build 63. The latest candidate fixes three rules around respawn order, placement and outpost awards. Next up are trail effects on their final update and overlapping messages on unstable connections."
+    },
+    {
+      "at": "2026-12-15T14:35:16Z",
+      "what": "Landed 42dbf7d40..f001bda20 (13 commits): Landing 53 · Credit the right system and reduce snapshot delays"
     }
   ],
   "playtest": {
