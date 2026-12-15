@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T06:44:43Z",
+  "updated": "2026-12-15T07:17:42Z",
   "now": {
     "at": "2026-12-15T06:44:43Z",
     "text": "Build 61 is live and verified in Chrome. The server held 60 simulation updates per second in a minute with 24 active seats on a clean local connection. We are measuring delivery gaps and checking original rules in batches. The new outpost and missing-packet fixes are still in testing."
@@ -661,11 +661,11 @@
       "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-02",
+      "size": "medium",
       "title": "Land the rules replay tool and check remaining scanner polls",
-      "state": "Checked 2026-12-06 on today's rules: its test passes and 9,892 of 9,924 archived original cases match (the 32 left are the Service Drone guard centre). Needs a three-line typing fix, then it rides the next page batch.",
+      "state": "Recovered the earlier replay branch. All 9,924 main cases matched, including 2,484 scanner polls and 360 targeting decisions. The checker now rejects missing results and unexpected differences.",
       "why": "Keeps automated replay checks against original captures in the repository and finishes the 2,484 unmeasured scanner polls and 10 sector Seeker target mismatches.",
-      "detail": "",
-      "size": "medium"
+      "detail": "The earlier replay lacked the scanner’s supplied height and the last published guard center. Restoring both let the decisions match. The Engineer’s three-second armor delay remains intentional. All 48 differences are visible, with a separate check of every delayed armor value and the original shield timing."
     },
     {
       "id": "tools-unlanded-test-harnesses",
@@ -1136,9 +1136,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Settle capture timing when ships and probes share an outpost",
-      "state": "Five equal Engineer probes could leave a rounding remainder that kept the old team in control for an extra update. The fix passed 233 checks. A second run on the integrated branch passed 179 checks, both type checks and 46,410 simulation updates. Five recorded matches matched twice.",
+      "state": "All 13 recorded empty-point updates matched, including the first decay. The occupied checks also matched 299 state transitions, 360 single-hull fleets and 83 mixed fleets calculated from the original rules.",
       "why": "A point can spend another tick under enemy control. Team tickets drain separately.",
-      "detail": "The original rounds each contribution before adding the team total. For 1,170 constant groups starting at zero, order alone never changed the capture update. When the fifth probe joined late, all orders finished on visit 327 or 328. Only the earlier charging order could change that result. The original visit order for that placement is unrecorded."
+      "detail": "Reusing a complete outpost added 0.03 strength from defenders after capture. The test now supplies just the listed occupants. Build 62 fixes the one-update probe remainder and who counts at the rim. Exact visitor order during a contested arrival still needs an original recording."
     },
     {
       "id": "triage-i08",
@@ -1940,9 +1940,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The server kept 60 simulation updates per second for a minute with 24 independent input streams on a clean local connection. All 1,946 checked views agreed. Everyone stayed connected. No simulation time was lost.",
+      "state": "With 24 distinct pilots, the server maintained 60 simulation updates per second on a clean local connection. Across seven runs all 12,814 sampled views agreed and no simulation time was lost. The server sometimes combined updates.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "To measure the server alone, all 24 clients decoded and acknowledged snapshots without running prediction. They received 58.8 complete updates per second. With one client predicting, delivery averaged 58.15 on Cross and 57.69 on Crown. The server still ran at 60. All 24 predicted together in six simulated-time trials. A sustained real-time run with all 24 predicting remains open."
+      "detail": "The first minute without client prediction delivered 58.8 updates per second. With one predicting client, delivery was 58.15 on Cross and 57.69 on Crown. Its 99th-percentile frame work took 11.16 and 14.35 ms respectively. Tests with 24 simultaneous predictors still use simulated time. A sustained real-time test of that combination remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2297,20 +2297,31 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep an old remote turn from causing an extra collision",
-      "state": "The proposed steering change is withheld. It removed both large jumps in 36 new matches and reduced combined display error by 29%, but only 83 of 96 predicted contact starts matched the server exactly.",
+      "state": "The display adjustment stays out of the build. In 120 fresh joins it affected seven of 240 pilots. All seven saw lower total and peak error. The largest jump fell from 233 to 173 units, still beyond the 75-unit limit.",
       "why": "A correction can move a pilot across the screen if a collision happened only on the predicting client.",
-      "detail": "Repeated frames gave 99% precision, while contact starts gave 86.5%. A separate display-only experiment improved two large jumps, but closer checks found jitter between refreshes, missed updates at 30 Hz, a first-shot offset and an old shift surviving a respawn. All four reproduced in tests. The experiment is outside the release."
+      "detail": "The longer comparison recovered 33 missing positions and matched all overlapping samples. Combined error fell 30% across the seven affected pilots. One large jump came from a collision predicted while replay was behind. The server never saw that contact. A different remote-turn experiment matched only 83 of 96 contact starts."
     },
     {
       "id": "rules-differential-runner",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Check rules against recorded answers in one run",
-      "state": "A new checker matched 20,978 original measurements for sector lookup, outposts and ore. It reports the first disagreement in each group. Timer traces, calculated boundaries and intentional rules are reported separately.",
+      "state": "One command checked 25,484 cases and 6,879 additional archived cases in 19.9 seconds on the 9900X. The two routes share 3,045 cargo inputs. They count once.",
       "why": "The game can reproduce a wrong decision consistently. Comparing against a separate answer can catch mistakes that repeat on every machine.",
-      "detail": "A control build with the old rim calculation and deliberately broken timing and upgrade boundaries produced 971 mismatches. The checker detected them. Another 742 occupied-outpost cases use calculations from the original logic. Native measurements for occupied visits and exact ties are still needed."
+      "detail": "The quick run separates 20,978 original component decisions, 2,678 traces, 1,769 calculated cases, 39 regression checks and 20 deliberate rule choices. A trial with known faults was rejected. It reported 971 disagreements in the quick checks and ten in the additional AI checks. Coverage of a whole match depends on its actual sequence of events."
+    },
+    {
+      "id": "net-full-seat-stalls",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Reduce delays when preparing 24 separate views",
+      "state": "In a 38-second test on the 9900X, 234 server updates took over 16.67 ms. On those updates the match thread spent 4.94 ms on average waiting for compression workers.",
+      "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
+      "detail": "The same wait averaged only 0.27 ms on slow updates in a laptop test. Encoding the views took much longer there. Removing workers helped some runs and hurt others. No live compression setting has changed."
     }
   ],
   "log": [
@@ -7441,6 +7452,10 @@
     {
       "at": "2026-12-15T06:44:43Z",
       "what": "Now: Build 61 is live and verified in Chrome. The server held 60 simulation updates per second in a minute with 24 active seats on a clean local connection. We are measuring delivery gaps and checking original rules in batches. The new outpost and missing-packet fixes are still in testing."
+    },
+    {
+      "at": "2026-12-15T07:17:42Z",
+      "what": "Imported 6 items from tl-1215-0717.json (1 added, 4 updated, 1 moved): Replay original rules in batches and separate server stalls from client prediction"
     }
   ],
   "playtest": {
