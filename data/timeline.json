@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T12:53:38Z",
+  "updated": "2026-12-15T13:55:00Z",
   "now": {
     "at": "2026-12-15T12:53:38Z",
     "text": "Build 62 is live. Build 63 passed its 86 local checks. The full suite found one memory failure in the Go fallback. The next candidate keeps remote controls working beyond the camera. A gateway experiment lost all three pilots in a tough Cross test and remains outside the release."
@@ -2053,7 +2053,7 @@
       "title": "Keep fresh updates flowing on a slow connection",
       "state": "In four matched two-pilot trials with heavy delay variation and 3% loss, a scheduling change kept eight of eight pilots connected. Five of eight stayed on the original settings. The median 99th-percentile confirmation time fell from 1,228 to 851 ms.",
       "why": "Repeatedly asking for more updates than a connection can deliver fills the queue and delays the next fresh picture of the match.",
-      "detail": "A tougher follow-up with three predicting pilots reversed that result on Cross. All three pilots disconnected with the change and two disconnected without it. On Crown the change kept all three connected and the baseline lost one. This experiment stays outside the release. I’m checking why the server sent 81 recovery copies during the worst run."
+      "detail": "A tougher three-pilot trial reversed that result on Cross. All three disconnected with the change, and two disconnected without it. A new instrumented trial caught four overlapping recovery messages sent to the pilot who disconnected. The connection had already slowed down when they started. The test changes stay outside the release while I check whether extending the wait for a prior delivery helps."
     },
     {
       "id": "assist-origin-settlement",
@@ -2337,9 +2337,42 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Check memory growth in the Go fallback",
-      "state": "The full Build 63 run passed 26,918 tests, skipped 193 and failed one. The fallback gateway completed 3,000 sessions with no failed sessions or handle growth. Resident memory rose from 14.7 MB after warm-up to 24.9 MB at the end, above the 25% limit.",
+      "state": "The unmodified Go repeat passed 3,000 sessions with six open handles throughout. Resident memory went from 22.0 to 20.6 MB. The original run went from 14.7 to 24.9 MB and exceeded its limit. The first failure stays on record.",
       "why": "A process can hold on to memory after work stops. Repeated readings help distinguish that from continued growth.",
-      "detail": "The Go code was unchanged. The Rust gateway passed its checks in the same group. I’m repeating the unmodified test and tracking memory and completed sessions separately over 7,000 connections."
+      "detail": "The same test on the same Build 63 code passed on repeat. A separate 7,000-session check finished with every connection closed and six open handles. The Rust gateway passed its longer run. The complete suite has 26,919 passing checks and 193 skipped after repeating the affected file."
+    },
+    {
+      "id": "rules-mobile-choices",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Keep simultaneous respawn sites in their original order",
+      "state": "When two launch probes appeared on the same update, removing an unrelated unit could reverse the respawn menu and select the wrong site in a tie. The candidate uses the order in which each probe or ship registered.",
+      "why": "A pilot should get the same launch choice on the server and in the menu after another object disappears.",
+      "detail": "Three new tests failed before the correction. All six passed on the candidate, including a restored snapshot and a list of 17 sites mixing Fabrication Probes and a Consul. The earlier test created its two probes on different updates."
+    },
+    {
+      "id": "rules-high-objectives",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Measure outpost awards from the ship’s actual height",
+      "state": "Assault and Shut Down could pay both a pilot and a helper for a kill just outside the 400-unit range. The old check ignored height. Of 504 boundary cases, 96 failed before the change and all 504 passed afterwards.",
+      "why": "A kill above or below an outpost should earn the same bonuses the original distance check gives.",
+      "detail": "The reference calculation uses all three coordinates and the original rounding order. Each case checks the killer, helper and basic awards. Defense already passed. These are deliberately chosen boundary cases. Their failure rate does not estimate how often a match is affected."
+    },
+    {
+      "id": "physics-mobile-launch-height",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Check launch clearance at the height of the probe",
+      "state": "A probe away from the play plane could move a respawning ship sideways to avoid a wall at ground level. A wall at the true launch height could go undetected. The correction passes height into the clearance check and keeps the resulting vertical displacement.",
+      "why": "The check that allows a pilot to launch and the placement on the next update should agree on the height of the site.",
+      "detail": "Four of six launch scenarios failed before the fix. Both signs of height and both ground controls passed afterwards. Together with the respawn list and score corrections, 154 focused tests and both type checks passed. These changes are pending the combined checks."
     }
   ],
   "log": [
@@ -7534,6 +7567,10 @@
     {
       "at": "2026-12-15T12:53:38Z",
       "what": "Now: Build 62 is live. Build 63 passed its 86 local checks. The full suite found one memory failure in the Go fallback. The next candidate keeps remote controls working beyond the camera. A gateway experiment lost all three pilots in a tough Cross test and remains outside the release."
+    },
+    {
+      "at": "2026-12-15T13:55:00Z",
+      "what": "Imported 5 items from tl-1215-launch-awards.json (3 added, 2 updated): Correct simultaneous launch choices, raised placements and outpost award boundaries in local testing"
     }
   ],
   "playtest": {
