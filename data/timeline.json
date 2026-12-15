@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T04:17:58Z",
+  "updated": "2026-12-15T05:00:34Z",
   "now": {
     "at": "2026-12-15T04:17:58Z",
     "text": "Build 61 agrees across four engines. A launch slowdown on a busy machine is under review, and the full suite is running. The next candidate fixes an outpost handover that could take an extra tick. Build 49 remains live."
@@ -1127,7 +1127,7 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Settle capture timing when ships and probes share an outpost",
-      "state": "Five equal Engineer probes exposed a rule error. After the other team drained exactly the same charge in two visits, a rounding remainder left the old team in control for one extra update. The fix passed 233 checks and both type checks.",
+      "state": "Five equal Engineer probes could leave a rounding remainder that kept the old team in control for an extra update. The fix passed 233 checks. A second run on the integrated branch passed 179 checks, both type checks and 46,410 simulation updates. Five recorded matches matched twice.",
       "why": "A point can spend another tick under enemy control. Team tickets drain separately.",
       "detail": "The original rounds each contribution before adding the team total. For 1,170 constant groups starting at zero, order alone never changed the capture update. When the fifth probe joined late, all orders finished on visit 327 or 328. Only the earlier charging order could change that result. The original visit order for that placement is unrecorded."
     },
@@ -2075,9 +2075,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 61 matched all 14,660 updates on four engines. Its first packaged launch failed the speed check. The input clock ran at 60 samples per second while the displayed game advanced only 39 updates per second.",
+      "state": "The same package passed all 86 checks on a quieter run. The displayed game advanced 59.94 times per second during flight, with no lost simulation time then. It still lost 1.68 seconds while loading.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "The host cores were fully occupied through the largest delays. The result stays recorded as a failure. A quieter trial of the same package is pending. The full suite is running. Build 49 remains live."
+      "detail": "The earlier run remains a failure at 39.2 updates per second when the host cores were saturated. The separate tab test returned each ship to the same player after a short absence and after bot cover. A second match, rejoining, and recovery after a graphics reset also passed. Split controls and the complete suite are still under review."
     },
     {
       "id": "capture-probe-rim",
@@ -2187,7 +2187,7 @@
       "title": "Ease the local camera when a death is likely",
       "state": "Across the complete 108-match simulation study, 136 of 137 warnings preceded confirmation of the same pilot’s death. Of these, 134 also came before the server death tick. That is 99.27% precision and 49.82% coverage of 273 local deaths.",
       "why": "A correct early cue could prevent the camera following a ship past the spot where it died. A false one could distract a pilot who is still flying.",
-      "detail": "Median lead was 33 ms over the server and 117 ms over local receipt. In two further real-time sessions, three of eight local deaths received a warning. All three came before the server event and reduced the camera’s largest step. The 200 ms session exceeded the host CPU budget. A new test measured no extra memory in either 12,000-frame camera path. Only the view changes. The server decides all outcomes."
+      "detail": "The camera started slowing a median 117 ms before local confirmation. In ten smaller sessions through the Rust gateway, six of twenty deaths received a warning. All six came before the server death, five reduced the largest camera step and one left it unchanged. These trials repeated some starting conditions. The server still decides every outcome."
     },
     {
       "id": "rules-spawn-nested",
@@ -2416,9 +2416,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep an old remote turn from causing an extra collision",
-      "state": "A slow prediction worker kept a remote pilot turning after newer controls arrived. In a controlled replay it predicted an extra collision and jumped 87.53 units. A trial limited the largest step to 3.44 and removed those false contacts.",
+      "state": "The proposed steering change is withheld. It removed both large jumps in 36 new matches and reduced combined display error by 29%, but only 83 of 96 predicted contact starts matched the server exactly.",
       "why": "A correction can move a pilot across the screen if a collision happened only on the predicting client.",
-      "detail": "Another jump dropped from 103.17 to 14.22 units, but other cases gained errors. Testing whether remembering the movement selected at each tick keeps prediction repeatable. The server still decides every contact. The trial stays separate from the release."
+      "detail": "Counting repeated frames would suggest 99% precision. Counting the start of each contact puts it at 86.5%. Two of the 72 pilots also had more display error. A separate experiment corrects the view using a server position from a tick already displayed, leaving the simulation alone."
     }
   ],
   "log": [
@@ -7513,6 +7513,10 @@
     {
       "at": "2026-12-15T04:17:58Z",
       "what": "Now: Build 61 agrees across four engines. A launch slowdown on a busy machine is under review, and the full suite is running. The next candidate fixes an outpost handover that could take an extra tick. Build 49 remains live."
+    },
+    {
+      "at": "2026-12-15T05:00:34Z",
+      "what": "Imported 4 items from tl-1215-0500.json (4 updated): Verify flight speed and hold a prediction change below the accuracy target"
     }
   ],
   "playtest": {
