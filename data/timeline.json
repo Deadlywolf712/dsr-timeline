@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T18:14:46Z",
+  "updated": "2026-12-15T18:14:47Z",
   "now": {
     "at": "2026-12-15T17:20:38Z",
     "text": "Build 63 is live. Build 64 passed the packaged launch, 24 scenes and a separate 39-second flight. Its full test run continues. New tests caught an EMP field missing a nearby shield and a flash appearing in the wrong place. Both fixes are under review."
@@ -1965,9 +1965,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "On the 9900X, all 24 clients sent controls in four one-minute matches. One, two, then three clients also ran their own simulations on Cross. Three did the same on Crown. The server kept 60 simulation updates per second. All 7,709 sampled views matched, with no disconnects or lost simulation time.",
+      "state": "All 24 clients sent controls in five one-minute tests on the 9900X. The server maintained 59.99 to 60.02 simulation updates per second. All 9,541 sampled views matched. There were no disconnects or lost simulation time.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The server published 59.4, 58.8 and 56.8 updates per second on Cross and 57.1 on Crown. Adding another local predictor would leave too little CPU time on the test host. A sustained match with 24 independently predicting clients remains open."
+      "detail": "On Cross, one, two, three and four clients also ran full local prediction. Delivery averaged 59.4, 58.8, 57.3 and 55.4 updates per second. Crown averaged 55.2 with four. The longest observed gap was 223 ms. The next step is to separate server, delivery and client delays. A sustained run with all 24 clients predicting remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2311,42 +2311,42 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find the pause several seconds after joining a fight",
-      "state": "In a 39-second Chrome test on the local Rust gateway, the two longest gaps lasted 59 and 63 ms. Browser memory cleanup took 31 and 62 ms of those gaps. All 86 local release checks passed.",
+      "state": "In Chrome, a 94 ms gap between frames included 88 ms of memory cleanup. At another point the game stayed on the same update for 169 ms while the browser kept drawing.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "There were 4,959 measured intervals. The last received world stayed unchanged for 257 ms at one point while prediction kept moving. The longest hold in the displayed world during regular callbacks was about 50 ms. This was one active pilot on a 24-seat host with bot fill off. A populated match is a separate measurement."
+      "detail": "The populated test ran through the local Rust gateway with bot fill enabled. The longest hold coincided with the client replaying 66 steps and moving back 19 ticks. The same PC ran the browser and server, so this case needs a repeat with the work split across machines. In a separate solo test the two longest gaps measured 59 and 63 ms."
     },
     {
       "id": "physics-touching-hull",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Resolve shots that start against a hull edge",
       "state": "A reversed shot in a Pirates match revealed that leaving a hull corner could still register a hit. A new checker tests 7,240 starting positions and directions on 28 hulls. The previous code gave 1,988 extra hits. A flat correction missed 234 valid hits. Checking individual triangles at initial contact matched all 7,240 answers.",
       "why": "Two triangles on the same wall can have different nearest points. A shot can move away from one and still move into the other.",
-      "detail": "The checker uses the original mesh vertices and independently calculates contact from the original direction tests. The cases deliberately start close to edges. They do not estimate how often players experience this. The revised version is being checked against complete matches."
+      "detail": "The checker uses the original mesh vertices and independently calculates contact from the original direction tests. The cases deliberately start close to edges. They do not estimate how often players experience this. Build 64 passed the full match replays on all four engines and is live."
     },
     {
       "id": "rules-guardians-route",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep Guardians on their own patrol route",
-      "state": "The squad could move an unrelated waypoint before switching to the right route. It could also skip the start of a new route because its number matched the point it just left. Five tests reproduced these failures. The candidate passed 39 focused checks and both type checks.",
+      "state": "The squad could move an unrelated waypoint before switching to the right route. It could also skip the start of a new route because its number matched the point it just left. Five tests reproduced these failures. The fix is live in Build 64.",
       "why": "A patrol can turn the wrong way for an update and disturb another squad's path.",
       "detail": "The first lookup now uses the route linked to the current wave. It compares distances in three dimensions with the original single precision and keeps the first equal point. Tests cover a close tie from Cross, active and inactive points, reused ships and restored state."
     },
     {
       "id": "net-offscreen-charge",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep remote controls working when the shot leaves the screen",
-      "state": "Flying away from a Marksman or Stinger shot could make the client forget it on release. The next press disagreed with the server. A candidate keeps the shot’s identity, checks that it is still alive and clears it on use, expiry or a rank change.",
+      "state": "Flying away from a Marksman or Stinger shot could make the client forget it on release. The next press disagreed with the server. Build 64 keeps the shot’s identity, checks that it is still alive and clears it on use, expiry or a rank change.",
       "why": "A pilot should be able to trigger an active ability at the same time as the server, even after receiving a correction.",
-      "detail": "A full distant object could reveal hit history and extend a traveling sound. The candidate keeps only its identity and checks that it is alive. Build 64 passed 609 focused tests and both type checks. Node, Chromium, Firefox and WebKit agreed on all 14,660 updates across 49 tables. The combined suite and packaged checks are running."
+      "detail": "The host can leave out the rest of the distant object, including its hit history. Keeping the identity alone fixed the next trigger without extending a travelling sound. The check covers 320 visits. All four replay engines agreed across 49 tables."
     },
     {
       "id": "net-go-churn",
@@ -2509,9 +2509,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Separate stale game updates from delayed controls",
-      "state": "In a difficult two-pilot test on Cross, one pilot disconnected despite the host running at 60 updates per second. During the slow periods, most of that pilot’s control inputs were still arriving on time.",
+      "state": "Two simulated links with a fixed 200 ms round trip and 3% loss delivered 52 to 55 updates per second. Adding 50 ms of delay variation reduced that to 13 to 18.",
       "why": "A pilot can be steering normally and still be looking at an old picture. Each direction needs its own timing.",
-      "detail": "With 200 ms round trip, jitter and 3% loss, the affected connection received about 11.5 game updates per second. On 1,229 of 1,317 sampled slow ticks, the newest reported state was already at least half a second old. The connection limits stay the same while I test ways to deliver fresher states."
+      "detail": "The gateway compares current delay with the fastest trip seen on the connection. On a variable link, that fast trip can be unusual. In the two runs with variable timing, the delay test alone explained 156 of 157 reductions in the sending window. Comparisons with bandwidth limits check whether an actual backlog still slows sending. The live connection policy is unchanged."
     },
     {
       "id": "physics-impact-height",
@@ -7795,6 +7795,10 @@
     {
       "at": "2026-12-15T18:14:46Z",
       "what": "Verified private server 3af39f2d6 at 2026-12-15T18:11:08Z · Chrome passed 82 live checks through the Rust WebTransport gateway. One press launched the ship in 245 ms. The client advanced at 59.8 updates per second over 10.57 seconds. There were no browser or HTTP errors. The optional password-entry test was skipped."
+    },
+    {
+      "at": "2026-12-15T18:14:47Z",
+      "what": "Imported 6 items from tl-1215-1813-build64.json (3 updated, 3 moved): Verify Build 64 and record the populated match, launch and connection tests"
     }
   ],
   "playtest": {
