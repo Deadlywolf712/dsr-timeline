@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T09:10:43Z",
+  "updated": "2026-12-15T10:01:44Z",
   "now": {
     "at": "2026-12-15T09:10:43Z",
     "text": "Build 61 is live. The Build 62 package passed 86 local checks, 24 scenes and 32 effects checks. The full suite found an outdated comparison for lost network packets. Two machines passed the corrected comparison. The remaining groups are running."
@@ -456,6 +456,15 @@
       "title": "Landing 50 · Recover controls, correct collisions and protect pilot credit",
       "detail": "Returning pilots regain their ships after temporary bot cover. Bot-only credit stays out of personal totals. Split-screen controls recover together. The camera can slow before the server confirms a likely death. Cargo spin, sector walls, crate pushes and collision history follow the measured movement more closely. The game prepares routes and the first player view earlier.",
       "proof": "The first full run passed 26,838 checks, skipped 193 and flagged one HUD allocation measurement. The unchanged file passed separately on the 9900X and Xeon. Four engines agreed on 14,660 updates. Five recordings matched twice. All 86 launch checks and 32 effects checks passed. All 4,297 requested paths were served across 24 scenes."
+    },
+    {
+      "at": "2026-12-15T09:54:11Z",
+      "from": "769363020",
+      "to": "bd5225b25",
+      "commits": 22,
+      "title": "Landing 51 · Correct outpost boundaries and missing network updates",
+      "detail": "An outpost now measures ships, drones and probes in its own frame, including right at the rim. A client missing a removal packet can use the server's current list to keep an object from reappearing. The server reuses a valid row order when gathering snapshots and skips distant bodies earlier when checking what wakes. The first single-command rules comparison covers 32,363 cases.",
+      "proof": "The initial run passed 26,877 checks and flagged one historical comparison for incomplete updates. The test-only follow-up covers that difference. Four engines agreed on all 14,660 updates. The release passed 86 launch checks, 24 scenes with 4,289 requested paths, 32 effects checks, split flight, graphics recovery and return from bot cover."
     }
   ],
   "items": [
@@ -655,17 +664,6 @@
       "state": "A full-quality browser match requested 2,830 individual draw buffers on the current path and zero with the shared-buffer option. Both used 6,075 shared slots and recorded no GPU errors.",
       "why": "Needs proof runs to verify correctness and speed before enabling by default.",
       "detail": "Twelve packaged frames matched exactly. Fewer buffer allocations alone do not demonstrate faster frame times. This option remains off by default until timing checks justify a change."
-    },
-    {
-      "id": "tools-rules-replay",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-02",
-      "size": "medium",
-      "title": "Land the rules replay tool and check remaining scanner polls",
-      "state": "Recovered the earlier replay branch. All 9,924 main cases matched, including 2,484 scanner polls and 360 targeting decisions. The checker now rejects missing results and unexpected differences.",
-      "why": "Keeps automated replay checks against original captures in the repository and finishes the 2,484 unmeasured scanner polls and 10 sector Seeker target mismatches.",
-      "detail": "The earlier replay lacked the scanner’s supplied height and the last published guard center. Restoring both let the decisions match. The Engineer’s three-second armor delay remains intentional. All 48 differences are visible, with a separate check of every delayed armor value and the original shield timing."
     },
     {
       "id": "tools-unlanded-test-harnesses",
@@ -2038,17 +2036,6 @@
       "detail": "One full-suite HUD measurement exceeded 2 bytes per call. The unchanged test passed separately on two machines. A follow-up checks the same 20,000 calls after compiler work settles and another 80,000 with compilation enabled. Both windows must meet the same limit."
     },
     {
-      "id": "capture-probe-rim",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-14",
-      "size": "small",
-      "title": "Use the same boundary for ships, drones and probes at an outpost",
-      "state": "A rotated ship on the exact rim of an outpost away from the map origin could count on the wrong side. Both errors reproduced. The corrected calculation passed 275 focused checks, including blocking, capture rewards and the timer after a contested point empties.",
-      "why": "When an object sits right on the edge, a rounding difference can decide whether the other team is allowed to keep capturing.",
-      "detail": "The candidate matched a separate calculation derived from the original on 32,768 deliberately borderline positions for ships, drones and probes. Three frigate shapes also passed 3,072 transformed queries against their local shape calculations. This measures the precision of the boundary. Normal match frequency is unknown. The chosen capture strengths stay in place."
-    },
-    {
       "id": "queue-size-pacing",
       "lane": "building",
       "area": "netcode",
@@ -2247,17 +2234,6 @@
       "detail": "Twenty comparisons across two sets of compiler settings produced the same data for all 174 drawing entries. The new split-view test follows a view as it moves and changes pixel ratio. A separate test of translucent shapes measured 2.04 bytes against a 2-byte limit once. All four isolated checks later measured zero. An expanded run passed 451 checks."
     },
     {
-      "id": "measurement-camera-inputs",
-      "lane": "building",
-      "area": "tools-and-tests",
-      "since": "2026-12-14",
-      "size": "small",
-      "title": "Check what the memory tests actually measure",
-      "state": "A new test found that one measurement helper kept only six inputs. It silently missed the switch for the online camera. The camera test now supplies all nine inputs and verifies 100 separate responses.",
-      "why": "An inactive feature can look cheap when a test never reaches the online path.",
-      "detail": "Checking 13 files exposed a second missed case. Overlapping lights can share an ID. Their test missed two event inputs in all 600 measured cycles. The revised test checks three distinct events every cycle, for both one and two local players. All 67 checks across 14 files and both type checks passed."
-    },
-    {
       "id": "playtest-completion-plan",
       "lane": "building",
       "area": "decisions",
@@ -2269,28 +2245,6 @@
       "detail": "Weeks 1–2 focus on Conquest stability. Weeks 3–4 target sustained load, complex rules and GPU behavior. Weeks 5–6 cover unfinished modes and services. Weeks 7–8 are for complete play sessions, fixes and release testing. Human Escape Run visits, sound selections and missing models remain schedule risks. A Rust rewrite can follow separately. There is no announced launch date."
     },
     {
-      "id": "net-snapshot-gather-order",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-14",
-      "size": "small",
-      "title": "Reuse the entity order when gathering a snapshot",
-      "state": "The server checks the previous row order before sorting again. Across two 12v12 maps, gathering state took 27–29% less time on the 9900X and 16–19% less on the Xeon.",
-      "why": "The server gathers current positions, health and other state before it decides what each player should receive. Sorting a table again when its order still holds costs time every update.",
-      "detail": "All 112 timing blocks improved for this step. An intentionally broken tie-break slipped through the old test and failed the new one. All 48 checks passed on the corrected test set, including two snapshots after restoring a 1,025-row table. End-to-end timing still varies, and a burst-loss case missed the delivery goal."
-    },
-    {
-      "id": "physics-wake-scan",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-14",
-      "size": "small",
-      "title": "Skip distant bodies earlier when checking which objects wake",
-      "state": "Four simulated 12v12 matches agreed on sleep state, connected groups and all 272 game-state checks. The faster wake checks reduced total simulation time by 5.2% in one Cross match and 1% in another. Crown and Diamond changed little.",
-      "why": "Objects that are far enough apart cannot wake each other. Checking their distance first avoids extra work without changing the order of nearby collisions.",
-      "detail": "The comparison used 120 timing blocks and checked 7.9 million body observations. All 194 focused tests passed, including original sleep recordings, rider contacts and the transitions through network restores."
-    },
-    {
       "id": "net-recovery-contact",
       "lane": "building",
       "area": "netcode",
@@ -2300,17 +2254,6 @@
       "state": "The display adjustment stays out of the build. In 120 fresh joins it affected seven of 240 pilots. All seven saw lower total and peak error. The largest jump fell from 233 to 173 units, still beyond the 75-unit limit.",
       "why": "A correction can move a pilot across the screen if a collision happened only on the predicting client.",
       "detail": "The longer comparison recovered 33 missing positions and matched all overlapping samples. Combined error fell 30% across the seven affected pilots. One large jump came from a collision predicted while replay was behind. The server never saw that contact. A different remote-turn experiment matched only 83 of 96 contact starts."
-    },
-    {
-      "id": "rules-differential-runner",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Check rules against recorded answers in one run",
-      "state": "One command checked 25,484 cases and 6,879 additional archived cases in 19.9 seconds on the 9900X. The two routes share 3,045 cargo inputs. They count once.",
-      "why": "The game can reproduce a wrong decision consistently. Comparing against a separate answer can catch mistakes that repeat on every machine.",
-      "detail": "The quick run separates 20,978 original component decisions, 2,678 traces, 1,769 calculations, 39 regression checks and 20 deliberate choices. The checker rejected 971 quick mismatches and ten more AI mismatches in a deliberately faulty build. The next expansion covers protection, respawn and ore drops."
     },
     {
       "id": "net-full-seat-stalls",
@@ -7509,6 +7452,10 @@
     {
       "at": "2026-12-15T09:10:43Z",
       "what": "Now: Build 61 is live. The Build 62 package passed 86 local checks, 24 scenes and 32 effects checks. The full suite found an outdated comparison for lost network packets. Two machines passed the corrected comparison. The remaining groups are running."
+    },
+    {
+      "at": "2026-12-15T10:01:44Z",
+      "what": "Landed 769363020..bd5225b25 (22 commits): Landing 51 · Correct outpost boundaries and missing network updates [removed capture-probe-rim, physics-wake-scan, net-snapshot-gather-order, tools-rules-replay, rules-differential-runner, measurement-camera-inputs]"
     }
   ],
   "playtest": {
