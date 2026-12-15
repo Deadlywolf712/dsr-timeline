@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T05:00:35Z",
+  "updated": "2026-12-15T05:39:14Z",
   "now": {
     "at": "2026-12-15T05:00:35Z",
     "text": "Build 61 passed all 86 checks on a quieter launch, plus tab recovery and graphics reset. Eight of 15 test groups have passed so far. A separate movement forecast missed the accuracy target and is staying out of the release. Build 49 remains live."
@@ -2075,9 +2075,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "The same package passed all 86 checks on a quieter run. The displayed game advanced 59.94 times per second during flight, with no lost simulation time then. It still lost 1.68 seconds while loading.",
+      "state": "The release passed all 86 launch checks on a quieter host. Flight advanced 59.94 times per second with no time lost in flight. Startup still lost 1.68 seconds. Both pilots recovered after a split-screen refocus, and all 24 scenes served all 4,297 requested files.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "The earlier run remains a failure at 39.2 updates per second when the host cores were saturated. The separate tab test returned each ship to the same player after a short absence and after bot cover. A second match, rejoining, and recovery after a graphics reset also passed. Split controls and the complete suite are still under review."
+      "detail": "A saturated run fell to 39.2 updates per second. That failure stays recorded. Rejoining, a second match, tab recovery after bot cover and graphics recovery passed. A HUD memory check exceeded its limit during the full suite and passed separately. The remaining groups are running."
     },
     {
       "id": "capture-probe-rim",
@@ -2086,9 +2086,9 @@
       "since": "2026-12-14",
       "size": "small",
       "title": "Use the same boundary for ships, drones and probes at an outpost",
-      "state": "Found examples in both directions. The game could include a probe that should be outside, or ignore a drone that should block the point. The correction passed 162 focused checks, keeping the chosen capture strengths.",
+      "state": "A rotated ship on the exact rim of an outpost away from the map origin could count on the wrong side. Both errors reproduced. The corrected calculation passed 275 focused checks, including blocking, capture rewards and the timer after a contested point empties.",
       "why": "When an object sits right on the edge, a rounding difference can decide whether the other team is allowed to keep capturing.",
-      "detail": "All 12 package probes are covered. The combined changes passed 225 checks with one check requiring the original files skipped. Both type checks, all 46,410 simulation lines and five recordings matched. The order of simultaneous visits remains a separate question."
+      "detail": "The candidate matched a separate calculation derived from the original on 32,768 deliberately borderline positions for ships, drones and probes. Three frigate shapes also passed 3,072 transformed queries against their local shape calculations. This measures the precision of the boundary. Normal match frequency is unknown. The chosen capture strengths stay in place."
     },
     {
       "id": "test-net-burst",
@@ -2396,7 +2396,7 @@
       "title": "Reuse the entity order when gathering a snapshot",
       "state": "The server checks the previous row order before sorting again. Across two 12v12 maps, gathering state took 27–29% less time on the 9900X and 16–19% less on the Xeon.",
       "why": "The server gathers current positions, health and other state before it decides what each player should receive. Sorting a table again when its order still holds costs time every update.",
-      "detail": "All 112 snapshot timing blocks improved. In separate two-client runs with delay or loss, ticks over 16 ms fell from 71 to 35 in total. Results vary with the actual fight. One burst-loss case still missed the delivery goal, and the simulation alone showed mixed results."
+      "detail": "All 112 timing blocks improved for this step. An intentionally broken tie-break slipped through the old test and failed the new one. All 48 checks passed on the corrected test set, including two snapshots after restoring a 1,025-row table. End-to-end timing still varies, and a burst-loss case missed the delivery goal."
     },
     {
       "id": "physics-wake-scan",
@@ -2418,7 +2418,7 @@
       "title": "Keep an old remote turn from causing an extra collision",
       "state": "The proposed steering change is withheld. It removed both large jumps in 36 new matches and reduced combined display error by 29%, but only 83 of 96 predicted contact starts matched the server exactly.",
       "why": "A correction can move a pilot across the screen if a collision happened only on the predicting client.",
-      "detail": "Counting repeated frames would suggest 99% precision. Counting the start of each contact puts it at 86.5%. Two of the 72 pilots also had more display error. A separate experiment corrects the view using a server position from a tick already displayed, leaving the simulation alone."
+      "detail": "Repeated frames gave 99% precision, while contact starts gave 86.5%. A separate display-only experiment improved two large jumps, but closer checks found jitter between refreshes, missed updates at 30 Hz, a first-shot offset and an old shift surviving a respawn. All four reproduced in tests. The experiment is outside the release."
     }
   ],
   "log": [
@@ -7521,6 +7521,10 @@
     {
       "at": "2026-12-15T05:00:35Z",
       "what": "Now: Build 61 passed all 86 checks on a quieter launch, plus tab recovery and graphics reset. Eight of 15 test groups have passed so far. A separate movement forecast missed the accuracy target and is staying out of the release. Build 49 remains live."
+    },
+    {
+      "at": "2026-12-15T05:39:14Z",
+      "what": "Imported 4 items from tl-1215-0539.json (4 updated): Check outpost boundaries, replay display and split-screen recovery"
     }
   ],
   "playtest": {
