@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T10:55:04Z",
+  "updated": "2026-12-15T11:47:54Z",
   "now": {
     "at": "2026-12-15T10:55:04Z",
     "text": "Build 62 is live. Build 63 is in testing. Three pilots ran their own simulations alongside 21 other clients for a minute on each map. All sampled views agreed. A separate test with jitter and loss cut delivery to 11–13 updates per second. I am tracing the delay and checking a shot that changed recipients in a Pirates match."
@@ -1131,10 +1131,10 @@
       "area": "rules",
       "since": "2026-11-28",
       "size": "large",
-      "title": "Ties: equal-score locks, equal rays, repairs and patrol routes",
+      "title": "Resolve equal target scores, hit times, repairs and patrol distances",
       "state": "Four cases exposed a pilot losing a tie to a stationary probe when object rows or map cells changed order. The original collision queries visit moving bodies first. A candidate now respects that order for equal lock scores, ray hits, repairs and Defense Transfer.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "The candidate passed 210 focused checks and reproduced all 14,660 updates from four recorded matches. A separate Pirates match changed at update 1,477, when a shot had two possible recipients. That change needs a direct check before release. Ties within the same group and patrol routes remain under review."
+      "detail": "In a Pirates match, a shot reached a separate scout and a moving wall at the start of the same update. The wall follows its owner but has its own static collider. The scout receives the hit under the original layer order. The host, local copy, correction and fresh join agreed. Ties within a layer remain open."
     },
     {
       "id": "triage-i07",
@@ -2029,9 +2029,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "Two predicting clients in a 12v12 match received about 59 updates per second with a steady 200 ms round trip. With 50 ms of jitter and 3% packet loss added to that test, they received only 11 to 13. The server still published 60. Both clients stayed connected.",
+      "state": "With two predicting pilots in a 12v12 match and a 200 ms round trip, uneven delay alone delivered about 59 updates per second. Three percent loss alone delivered about 55. Together they reduced delivery to 11–18 even with the server publishing 60. Some repeat trials lost connections.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "In the 90-second impaired run the longest waits for new game state lasted 419 and 522 ms. The 99th percentile of input confirmation time rose from about 290 ms to 877 and 1,130 ms. One pilot saw three abrupt position corrections. This used an isolated network simulator. The earlier camera fix still limits jumps during confirmed deaths."
+      "detail": "Disabling recovery packets and limiting the server to 20 updates a second both failed to prevent disconnects. Picking the newest update later kept both pilots connected in two trials but made one pilot wait longer. These experiments remain outside the release. The lab can now repeat separate loss and delay draws per direction. Real packet timing still varies."
     },
     {
       "id": "release-check-speed",
@@ -2152,7 +2152,7 @@
       "title": "Trace jumps while taking over a moving ship",
       "state": "Build 60 applied all 5,788 compared controls for 16 pilots in the gateway join test. The first press matched its assigned tick. An empty update before the first target no longer causes the same world to be restored on every frame.",
       "why": "Players see the opening seconds too. A clean result later in the match can hide a jump during a join.",
-      "detail": "One reproduction rebuilt an unchanged picture twenty times. The fix passed 60 checks and both type checks. Under a separate experiment allowing only one background simulation step per frame, an 88-unit jump still occurred. That replay change remains experimental."
+      "detail": "In an earlier case a client rebuilt the same picture twenty times. The fix passed 60 checks and both type checks. A further change helped the six hand-picked cases. It affected only three of 48 new pilot tracks and increased the error in one. I kept that change out of the release."
     },
     {
       "id": "net-timer-packing-cost",
@@ -2295,7 +2295,29 @@
       "title": "Find the pause several seconds after joining a fight",
       "state": "Three Chrome joins each had one frame gap over 50 ms in the next 35 seconds. The gaps lasted 71, 60 and 53 ms. In all three, the browser spent more than 90% of the gap compacting JavaScript memory on the main thread.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "These were local 12v12 joins on the packaged candidate using WebGPU. The pause arrived between eight and twenty seconds after loading. The trace ties the pause to collection. It does not yet identify which allocations to reduce. The test also saw gaps in simulation updates early in the match."
+      "detail": "For those three pauses the browser’s animation timestamps advanced only 7.5 to 8.1 ms. Measuring when each callback actually began captured all three in the correct interval. The tools count overlapping collections once and show the delay to the first callback separately. The pauses remain open."
+    },
+    {
+      "id": "physics-touching-hull",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Resolve shots that start against a hull edge",
+      "state": "A reversed shot in a Pirates match revealed that leaving a hull corner could still register a hit. A new checker tests 7,240 starting positions and directions on 28 hulls. The previous code gave 1,988 extra hits. A flat correction missed 234 valid hits. Checking individual triangles at initial contact matched all 7,240 answers.",
+      "why": "Two triangles on the same wall can have different nearest points. A shot can move away from one and still move into the other.",
+      "detail": "The checker uses the original mesh vertices and independently calculates contact from the original direction tests. The cases deliberately start close to edges. They do not estimate how often players experience this. The revised version is being checked against complete matches."
+    },
+    {
+      "id": "rules-guardians-route",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Keep Guardians on their own patrol route",
+      "state": "The squad could move an unrelated waypoint before switching to the right route. It could also skip the start of a new route because its number matched the point it just left. Five tests reproduced these failures. The candidate passed 39 focused checks and both type checks.",
+      "why": "A patrol can turn the wrong way for an update and disturb another squad's path.",
+      "detail": "The first lookup now uses the route linked to the current wave. It compares distances in three dimensions with the original single precision and keeps the first equal point. Tests cover a close tie from Cross, active and inactive points, reused ships and restored state."
     }
   ],
   "log": [
@@ -7474,6 +7496,10 @@
     {
       "at": "2026-12-15T10:55:04Z",
       "what": "Now: Build 62 is live. Build 63 is in testing. Three pilots ran their own simulations alongside 21 other clients for a minute on each map. All sampled views agreed. A separate test with jitter and loss cut delivery to 11–13 updates per second. I am tracing the delay and checking a shot that changed recipients in a Pirates match."
+    },
+    {
+      "at": "2026-12-15T11:47:54Z",
+      "what": "Imported 6 items from tl-1215-corners86.json (2 added, 4 updated): Compare 28 original hulls, check Guardians routes and measure real callback gaps"
     }
   ],
   "playtest": {
