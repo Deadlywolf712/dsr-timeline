@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T08:22:26Z",
+  "updated": "2026-12-15T09:10:42Z",
   "now": {
     "at": "2026-12-15T08:22:26Z",
     "text": "Build 61 remains live. Build 62 matched across four engines over 14,660 updates. The full suite and scene checks are running. The follow-up adds 10,747 rule comparisons and a separate check for all 16 home walls."
@@ -955,14 +955,14 @@
     },
     {
       "id": "rules-career-credit-and-order",
-      "lane": "to-do",
+      "lane": "building",
       "area": "rules",
       "since": "2026-12-04",
       "size": "medium",
-      "title": "Career totals that no screen shows yet",
-      "state": "Two career totals (repairs and turret support) count differently from the original, but no screen shows them today; they get fixed when account and career screens are built. A leaving player's probe keeping its Health bonus lands in rules batch 11 tonight; the rest was checked and needs nothing.",
-      "why": "Career numbers should match once players can see them.",
-      "detail": "Planned to split into two small tests-first branches."
+      "title": "Attribute repairs and turret support to the right system",
+      "state": "Eleven new checks failed on the old code. A repair now contributes the actual gain to the system that applied it. Turret support follows the firing turret, including what happens when it disappears before impact.",
+      "why": "Hits and repairs contribute to existing statistics for each ship and system. A pilot’s boost can be different from the turret’s boost.",
+      "detail": "The corrected build passed 211 focused checks and a second group of 190. In five recorded matches spanning 22,140 updates, all 1,208 other fields matched. Four further 12v12 recordings agreed outside these counters on 14,660 updates. Three reference matches need new fingerprints. No new account field or Fame reward is being added."
     },
     {
       "id": "rules-walls-orbit-angle",
@@ -2077,9 +2077,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Reduce the cost of rebuilding an incomplete update",
-      "state": "A missing removal packet could restore an object the server had explicitly left out of the current view. The follow-up respects that list. A real compressed packet failed before the change and passed afterward.",
+      "state": "A lost packet could restore a body the server had removed from view. The fix passed the real compressed packet test. A full-suite comparison reported seven differences because the old reference still restored those bodies and other components.",
       "why": "When a packet is lost the client has to combine current and older data before it can show the next picture.",
-      "detail": "All 81 focused checks passed. Two cases put the old position 40 or 475 units from the pilot. Objects still listed use the latest fallback. Losing the part with the list keeps the earlier cautious behavior. On an earlier 12v12 recording, grouping consecutive rows cut median reconstruction time from 11.0 to 4.5 ms."
+      "detail": "The independent reference now checks every table against the server’s component list before repairing contacts. On two machines, 56 incomplete updates with that list contained 11 excluded rows and 571 valid fallback rows. The nine-file check passed all 65 tests. Reinstating the old behavior reproduced all seven differences. Discarding valid survivors also failed."
     },
     {
       "id": "physics-sleep-spins",
@@ -2319,9 +2319,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce delays when preparing 24 separate views",
-      "state": "In a 38-second test on the 9900X, 234 server updates took over 16.67 ms. On those updates the match thread spent 4.94 ms on average waiting for compression workers.",
+      "state": "A server experiment lets the match thread take compression work that a worker has yet to start. On the Xeon with 24 local clients, the 99th percentile for updates that sent a snapshot fell from 45.4 to 39.3 ms on Cross and 46.3 to 37.8 ms on Crown.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
-      "detail": "The same wait averaged only 0.27 ms on slow updates in a laptop test. Encoding the views took much longer there. Removing workers helped some runs and hurt others. No live compression setting has changed."
+      "detail": "Both 92-second runs held 60 simulation updates per second. Publication averaged only 28.6 and 26.9 per second across both settings. All 2,253 sampled views agreed. The experiment reduced long waits but produced more updates over 25 ms on Cross. A separate 9900X comparison is queued. These clients sent controls and received views without running prediction."
     },
     {
       "id": "rules-respawn-wall-ore",
@@ -2332,7 +2332,7 @@
       "title": "Check protection, respawn timing and ore drops",
       "state": "The expanded checker passed 43,110 comparisons in 51 seconds on the Xeon. It now covers 93 protection decisions, 303 respawn menu states and 4,290 structure status outcomes recorded from the original.",
       "why": "An error of one update can let a player choose a ship early. Extending the core’s protection to every neighboring wall changes which objectives a team can damage.",
-      "detail": "The quick check covers 25,664 direct observations, 8,587 traces, 1,892 calculations, 68 regressions and 20 intended differences. The longer run adds 6,879 archive cases. Ore checks include 5,501 endpoint pairs and 408 rock counts. A separate test checks all 16 home walls as ownership changes. Deliberately wrong versions failed the relevant checks. The order in a crowded capture area still needs proof."
+      "detail": "The quick check covers 25,664 direct observations, 8,587 traces, 1,892 calculations, 68 regressions and 20 intended differences. The longer run adds 6,879 archive cases. Ore checks include 5,501 endpoint pairs and 408 rock counts. A separate test checks all 16 home walls as ownership changes. Deliberately wrong versions failed the relevant checks. The follow-up traced the original area query. The pilots count first and the static probes follow, giving visit 327 in the five-pilot test. Moving drones can share a pilot’s group, so their order remains open."
     },
     {
       "id": "net-compression-dictionary",
@@ -2344,6 +2344,17 @@
       "state": "A four-byte dictionary exposed a difference between fresh and reused memory. Both versions decoded to the expected game state. The candidate also produced matching packet bytes in the controlled 24-client run.",
       "why": "A test can miss a problem if it checks only the result after decompression. Different compressed lengths can affect how the server splits an update.",
       "detail": "The controlled test compared 37,515 pieces and 7,766 received states, including retries and changes to packet size. This test used optional dictionary compression. Live settings are unchanged. A separate experiment is measuring how much time a busy server spends waiting for workers."
+    },
+    {
+      "id": "frame-gc-after-join",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Find the pause several seconds after joining a fight",
+      "state": "Three Chrome joins each had one frame gap over 50 ms in the next 35 seconds. The gaps lasted 71, 60 and 53 ms. In all three, the browser spent more than 90% of the gap compacting JavaScript memory on the main thread.",
+      "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
+      "detail": "These were local 12v12 joins on the packaged candidate using WebGPU. The pause arrived between eight and twenty seconds after loading. The trace ties the pause to collection. It does not yet identify which allocations to reduce. The test also saw gaps in simulation updates early in the match."
     }
   ],
   "log": [
@@ -7490,6 +7501,10 @@
     {
       "at": "2026-12-15T08:22:26Z",
       "what": "Now: Build 61 remains live. Build 62 matched across four engines over 14,660 updates. The full suite and scene checks are running. The follow-up adds 10,747 rule comparisons and a separate check for all 16 home walls."
+    },
+    {
+      "at": "2026-12-15T09:10:42Z",
+      "what": "Imported 5 items from tl-1215-verified81.json (1 added, 3 updated, 1 moved): Trace a frame pause, isolate two credit bugs and check the partial update reference"
     }
   ],
   "playtest": {
