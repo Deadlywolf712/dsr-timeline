@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T10:01:47Z",
+  "updated": "2026-12-15T10:55:03Z",
   "now": {
     "at": "2026-12-15T10:01:47Z",
     "text": "Build 62 is live. Main has one additional test commit. The next build credits actual repairs and turret support, and reduces memory use during loading. A 24-client test on the 9900X cut slow server updates from 676 to 486 over the two maps. Chrome can still pause during memory cleanup."
@@ -969,7 +969,7 @@
       "title": "Attribute repairs and turret support to the right system",
       "state": "Eleven new checks failed on the old code. A repair now contributes the actual gain to the system that applied it. Turret support follows the firing turret, including what happens when it disappears before impact.",
       "why": "Hits and repairs contribute to existing statistics for each ship and system. A pilot’s boost can be different from the turret’s boost.",
-      "detail": "The corrected build passed 211 focused checks and a second group of 190. In five recorded matches spanning 22,140 updates, all 1,208 other fields matched. Four further 12v12 recordings agreed outside these counters on 14,660 updates. Three reference matches need new fingerprints. No new account field or Fame reward is being added."
+      "detail": "Across five recorded matches covering 22,140 updates, all 1,208 fields outside progress matched. Four 12v12 recordings agreed outside these counters on 14,660 updates. The three affected references were updated and all five matches repeated exactly. No new account field or Fame reward was added."
     },
     {
       "id": "rules-walls-orbit-angle",
@@ -1132,9 +1132,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Ties: equal-score locks, equal rays, repairs and patrol routes",
-      "state": "A five-way repair tie filled four places. A fifth equal score stayed out. When that ship needed more help, it took first place but the healer kept its current patient until the hold expired. All eight arrangements agreed on the host, a local copy, a corrected client and a fresh client.",
+      "state": "Four cases exposed a pilot losing a tie to a stationary probe when object rows or map cells changed order. The original collision queries visit moving bodies first. A candidate now respects that order for equal lock scores, ray hits, repairs and Defense Transfer.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "The same 57-check run also exercised target locks, equal ray hits and Defense Transfer. Changing insertion order, crossing a cell boundary and moving the last row into a freed slot can change the winner. The original first visitor in an exact tie still needs direct evidence."
+      "detail": "The candidate passed 210 focused checks and reproduced all 14,660 updates from four recorded matches. A separate Pirates match changed at update 1,477, when a shot had two possible recipients. That change needs a direct check before release. Ties within the same group and patrol routes remain under review."
     },
     {
       "id": "triage-i07",
@@ -1947,9 +1947,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "With 24 distinct pilots, the server maintained 60 simulation updates per second on a clean local connection. Across seven runs all 12,814 sampled views agreed and no simulation time was lost. The server sometimes combined updates.",
+      "state": "On the 9900X, all 24 clients sent controls in four one-minute matches. One, two, then three clients also ran their own simulations on Cross. Three did the same on Crown. The server kept 60 simulation updates per second. All 7,709 sampled views matched, with no disconnects or lost simulation time.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The first minute without client prediction delivered 58.8 updates per second. With one predicting client, delivery was 58.15 on Cross and 57.69 on Crown. Its 99th-percentile frame work took 11.16 and 14.35 ms respectively. Tests with 24 simultaneous predictors still use simulated time. A sustained real-time test of that combination remains open."
+      "detail": "The server published 59.4, 58.8 and 56.8 updates per second on Cross and 57.1 on Crown. Adding another local predictor would leave too little CPU time on the test host. A sustained match with 24 independently predicting clients remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2029,9 +2029,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "In five recorded deaths, the camera originally jumped 90 to 174 game units in one frame. Using the server’s confirmed position limited the largest step during those deaths to 15.2 units. Every view reached its final position.",
+      "state": "Two predicting clients in a 12v12 match received about 59 updates per second with a steady 200 ms round trip. With 50 ms of jitter and 3% packet loss added to that test, they received only 11 to 13. The server still published 60. Both clients stayed connected.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "The first camera change also caused two smaller jumps when the event arrived right away. Both were reproduced in tests. A follow-up eases the move to any newly confirmed location. It passed all 40 camera and death checks. The original network corrections are still recorded. A severe loss test still had a disconnect."
+      "detail": "In the 90-second impaired run the longest waits for new game state lasted 419 and 522 ms. The 99th percentile of input confirmation time rose from about 290 ms to 877 and 1,130 ms. One pilot saw three abrupt position corrections. This used an isolated network simulator. The earlier camera fix still limits jumps during confirmed deaths."
     },
     {
       "id": "release-check-speed",
@@ -2260,9 +2260,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce delays when preparing 24 separate views",
-      "state": "A server experiment lets the match thread take compression work that a worker has yet to start. On the Xeon with 24 local clients, the 99th percentile for updates that sent a snapshot fell from 45.4 to 39.3 ms on Cross and 46.3 to 37.8 ms on Crown.",
+      "state": "The server can now take over compression jobs that a worker has yet to start. Across Cross and Crown on the 9900X, 486 of 5,401 updates took longer than one tick, down from 676. The server combined 112 updates, down from 170.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
-      "detail": "Both 92-second runs held 60 simulation updates per second. Publication averaged only 28.6 and 26.9 per second across both settings. All 2,253 sampled views agreed. The experiment reduced long waits but produced more updates over 25 ms on Cross. A separate 9900X comparison is queued. These clients sent controls and received views without running prediction."
+      "detail": "A separate comparison alternated both settings in the same matches. On the 9900X, slow ticks fell from 620 to 389 out of 5,460 per setting. On the Xeon the slowest 1% improved, but more updates exceeded 25 ms and publication stayed below 30 per second. These tests used 24 clients sending controls without client prediction."
     },
     {
       "id": "rules-respawn-wall-ore",
@@ -7466,6 +7466,10 @@
     {
       "at": "2026-12-15T10:01:47Z",
       "what": "Now: Build 62 is live. Main has one additional test commit. The next build credits actual repairs and turret support, and reduces memory use during loading. A 24-client test on the 9900X cut slow server updates from 676 to 486 over the two maps. Chrome can still pause during memory cleanup."
+    },
+    {
+      "at": "2026-12-15T10:55:03Z",
+      "what": "Imported 5 items from tl-1215-receipts84.json (5 updated): Verify more 12v12 clients, isolate jitter and trace equal targets"
     }
   ],
   "playtest": {
