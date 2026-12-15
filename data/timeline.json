@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T18:14:48Z",
+  "updated": "2026-12-15T18:59:10Z",
   "now": {
     "at": "2026-12-15T18:14:48Z",
     "text": "Build 64 is live. Hull-edge contacts, patrol routes and off-screen triggers are fixed. Build 65 passed its 46,410-step comparison and five repeated matches. Its full test suite is running. I am checking the remaining pauses in populated matches."
@@ -1161,9 +1161,9 @@
       "since": "2026-11-28",
       "size": "medium",
       "title": "Settle capture timing when ships and probes share an outpost",
-      "state": "Build 63 counts moving pilots before stationary Fabrication Probes at a capture point. In a five-pilot test with four probes, three placements captured on the same visit, update 327. Reversing the classes can delay capture by one update.",
+      "state": "One or two moving Juggernaut drones blocked an active capture on the exact update they entered the ring. Holding both just outside let progress continue. Removing the holder confirmed that each arriving drone contributed the intended amount.",
       "why": "A point can spend another tick under enemy control. Team tickets drain separately.",
-      "detail": "The original visits dynamic bodies before static ones. All 13 recorded empty-point updates matched, as did 299 transitions, 360 single-hull fleets and 83 mixed fleets calculated from the original rules. Exact ordering among bodies within one group is still being checked."
+      "detail": "Build 63 counts moving pilots before stationary Fabrication Probes at a capture point. In a five-pilot test with four probes, three placements captured on the same visit, update 327. Reversing the classes can delay capture by one update. The original visits dynamic bodies before static ones. All 13 recorded empty-point updates matched, as did 299 transitions, 360 single-hull fleets and 83 mixed fleets calculated from the original rules. Exact ordering among bodies within one group is still being checked."
     },
     {
       "id": "triage-i08",
@@ -2025,9 +2025,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Remove temporary allocations during position corrections",
-      "state": "The first fix cut the measured allocation from 65,296 bytes to zero across 246 comparable corrections and passed both replay checks on the Xeon and the laptop. A one-ship test exposed a second case in the compiled game.",
+      "state": "A rare position snap could make the next 4,000 corrections allocate over 2 MiB. The same laptop test measured zero temporary bytes in that interval after separating the offset lookup and the final position update.",
       "why": "Creating objects at that point can add garbage collection work while a frame is waiting to be drawn.",
-      "detail": "The one-ship check now switches to depth and heading corrections after diagonal motion. Each of the four compiled movement patterns recorded zero bytes over 4,000 corrections. The laptop also recorded zero extra bytes in 244 stable readings. Seven files and both type checks passed on the Xeon."
+      "detail": "The test starts with 18,000 small corrections. It then triggers a first snap at 75 units and exercises another 250 snaps during the measured interval. The original code allocated 2,190,416 sampled bytes. Initial setup and the first snap stay separate. The full replay check also needs to remain stable on both machines."
     },
     {
       "id": "gpu-frustum-work",
@@ -2545,6 +2545,39 @@
       "state": "During a stall, one large update could cause later small changes to reserve the same large buffer every time. In a test with three 30 KiB changes the extra allocation fell from 3 MiB to 192 KiB.",
       "why": "Extra work on the browser’s main thread can interrupt the picture while the effects worker is busy.",
       "detail": "Four small buffers add 256 KiB at load. All eight original medium buffers and the full slot remain. A full update and twelve small changes can now wait together without a new allocation. Loading and play have separate counters. The laptop passed 38 focused checks. The effect on frame timing still needs a packaged test."
+    },
+    {
+      "id": "rules-ai-lock-time",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Match the exact update when an AI target lock expires",
+      "state": "Starting with exactly one update left, a healer could wait one update too long to switch patients. The same issue applied to enemy targets, action changes and a squad waiting for its leader. Seven checks failed before the change. All 165 related checks passed afterward.",
+      "why": "If a target is injured badly enough to take priority, it matters when a healer can switch.",
+      "detail": "The original subtracts a single-precision time step. Subtracting the higher-precision time from a single-precision timer could leave a tiny positive value. The change matches the original operation. The five ordinary durations checked from start to finish reached zero on the same update in both versions. The one-update delay was reproduced with a supplied remaining time. Its frequency in play is unknown."
+    },
+    {
+      "id": "tests-event-view",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Check shots at the listening position",
+      "state": "The test counted 120 remote shots and impacts in a fight. Only 60 were inside the viewing area. All 60 reached the client display queue with unlimited replay time.",
+      "why": "Knowing about a distant ship does not mean its gun should sound nearby. A projectile can also land nearby when its shooter is off screen.",
+      "detail": "Two versions of the client produced identical event records. The old test counted ships known to the client, including a distant turret. The new check uses the camera and event positions on the server. The closest excluded event was 27 units outside the box. The original timing limit and minimum delivery rates still apply in tests with stalls. The measurement stops at the display queue."
+    },
+    {
+      "id": "load-structure-wait",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Investigate a texture timeout under heavy CPU load",
+      "state": "One required glow texture exceeded 60 seconds during the Build 65 scene test. The package served the file and its contents matched Build 64. A second scene needed a fresh browser to finish.",
+      "why": "A busy machine should still load every required model and display its full details.",
+      "detail": "This happened while the desktop was busy and the test browser had low priority on two logical cores. The first seven scenes passed. Keep the failed result and repeat only incomplete scenes when there is enough CPU time. A separate full launch passed all 86 checks."
     }
   ],
   "log": [
@@ -7803,6 +7836,10 @@
     {
       "at": "2026-12-15T18:14:48Z",
       "what": "Now: Build 64 is live. Hull-edge contacts, patrol routes and off-screen triggers are fixed. Build 65 passed its 46,410-step comparison and five repeated matches. Its full test suite is running. I am checking the remaining pauses in populated matches."
+    },
+    {
+      "at": "2026-12-15T18:59:10Z",
+      "what": "Imported 5 items from tl-1215-1859.json (3 added, 2 updated): Check moving capture, AI target locks, visible events and a loading timeout"
     }
   ],
   "playtest": {
