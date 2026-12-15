@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T01:25:25Z",
+  "updated": "2026-12-15T01:29:57Z",
   "now": {
     "at": "2026-12-15T01:25:25Z",
     "text": "Build 60 passed 24 scenes and 32 effects checks. It remains off live after a memory test failed on two computers. Investigating the correction routine and a smaller warm-up for the first match."
@@ -2033,7 +2033,7 @@
       "title": "Remove temporary allocations during position corrections",
       "state": "Build 60 is withheld. On the 9900X and laptop the correction routine allocated while prediction was catching up after a stall. On all three machines it also allocated during ordinary switches to a corrected world.",
       "why": "Creating objects at that point can add garbage collection work while a frame is waiting to be drawn.",
-      "detail": "A separate test measured 248 corrections with before and after readings. The controls agreed on 247. Of those, 79 showed extra allocation, commonly 496 or 896 bytes. The earlier fix for rebuilding table accessors remains in place."
+      "detail": "In a direct check, 79 of 247 corrections with consistent control readings allocated extra bytes. The engine left its optimized correction loop on an axis comparison. Testing the same comparisons on every changed pose."
     },
     {
       "id": "physics-crate-early-push",
@@ -2308,7 +2308,7 @@
       "title": "Keep bot-only support out of a returning pilot’s personal totals",
       "state": "In the packaged 2v2 check, a brief tab switch gave the bot zero updates. A longer switch triggered cover after exactly 1,800 updates. The same ship accepted its pilot’s input 119 ms after return.",
       "why": "If the player also helped, the contribution should stay eligible until its original deadline. Bot cover should never extend it for the player.",
-      "detail": "The timing check passed. New tests found cases where personal credit leaked through after the controls returned. A bot’s effect could still be active and could land the final hit. Checking the personal award separately from the match totals."
+      "detail": "The temporary pilot’s lingering effects could give the returning player 75 Fame for an assist or credit for a kill. The new version passed 256 checks and both type checks. The match totals and events stayed identical. Checking the linked host as well."
     },
     {
       "id": "net-partial-contact-order",
@@ -7396,6 +7396,10 @@
     {
       "at": "2026-12-15T01:25:25Z",
       "what": "Now: Build 60 passed 24 scenes and 32 effects checks. It remains off live after a memory test failed on two computers. Investigating the correction routine and a smaller warm-up for the first match."
+    },
+    {
+      "at": "2026-12-15T01:29:57Z",
+      "what": "Imported 5 items from tl-1215-frame-60.json (5 updated): Record the correction failure, startup timing and temporary bot credit"
     }
   ],
   "playtest": {
