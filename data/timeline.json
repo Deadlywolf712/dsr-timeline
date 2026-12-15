@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T14:35:19Z",
+  "updated": "2026-12-15T15:31:50Z",
   "now": {
     "at": "2026-12-15T14:35:19Z",
     "text": "Build 63 is live. Repairs, turret support, outpost order and server compression changed. Separate local checks cover respawn sites, drone placement, Avenger and trail expiry. New traces separate slow frames from a stationary game clock."
@@ -2304,7 +2304,7 @@
       "title": "Find the pause several seconds after joining a fight",
       "state": "Three Chrome joins each had one frame gap over 50 ms in the next 35 seconds. The gaps lasted 71, 60 and 53 ms. In all three, the browser spent more than 90% of the gap compacting JavaScript memory on the main thread.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "For those three pauses the browser’s animation timestamps advanced only 7.5 to 8.1 ms. Measuring when each callback actually began captured all three in the correct interval. The tools count overlapping collections once and show the delay to the first callback separately. The pauses remain open."
+      "detail": "Three subsequent Build 63 joins had five callback gaps over 50 ms. Memory cleanup covered most of four gaps. The longest lasted 88 ms. System load varied and the machine counters had gaps, so this cannot establish a speed change between builds. Further measurements separate waiting for server updates from delays on the page thread."
     },
     {
       "id": "physics-touching-hull",
@@ -2337,7 +2337,7 @@
       "title": "Keep remote controls working when the shot leaves the screen",
       "state": "Flying away from a Marksman or Stinger shot could make the client forget it on release. The next press disagreed with the server. A candidate keeps the shot’s identity, checks that it is still alive and clears it on use, expiry or a rank change.",
       "why": "A pilot should be able to trigger an active ability at the same time as the server, even after receiving a correction.",
-      "detail": "Sending the full distant object could reveal hit history and extend a traveling sound. That approach was discarded. The identity fix passed 122 focused tests and two type checks, including corrections, fresh joins and a reused object number. In five matches, clearing only the new references in a comparison reproduced every previous fingerprint across 22,140 updates."
+      "detail": "A full distant object could reveal hit history and extend a traveling sound. The candidate keeps only its identity and checks that it is alive. Build 64 passed 609 focused tests and both type checks. Node, Chromium, Firefox and WebKit agreed on all 14,660 updates across 49 tables. The combined suite and packaged checks are running."
     },
     {
       "id": "net-go-churn",
@@ -2437,6 +2437,50 @@
       "state": "In three earlier Chrome joins, the displayed simulation stayed on one update for 192, 321 and 246 ms while callbacks kept arriving. In each case the client had reached its 60-update prediction limit.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
       "detail": "The diagnostic records frame callbacks, world steps, published states and received ticks separately. It excludes long gaps in the callback itself when measuring stationary game counters. The cause of the delayed snapshots is still under investigation."
+    },
+    {
+      "id": "net-queue-replay",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Reduce oversized state updates on delayed connections",
+      "state": "In a paired test of 15,904 updates, 3,845 could not fit the original datagram format. A compact format brought that down to 217. All 15,687 decoded updates in the new path matched the expected views.",
+      "why": "The first packet contained several descriptions of the same allocations and removals. That packet alone could exceed the size limit when the last acknowledgment was far behind.",
+      "detail": "The prototype rebuilds the data from the existing state and the list of released slots. It compares every byte before choosing the new format. The same data took 5.2% fewer bytes and 8.5% fewer datagrams on updates both formats could send. Partial delivery, wraparound, retirement and restored allocation order passed. The wire change remains experimental."
+    },
+    {
+      "id": "net-queue-loss",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Check that smaller updates improve actual play",
+      "state": "At 100 ms round trip with 1% loss, all six pilots on each version stayed connected across Cross and Crown. The longest gap fell from 64 to 48 ms. Each pilot received at least 59.6 updates per second.",
+      "why": "Making an update small enough to send does not guarantee that the connection can deliver the next one on time.",
+      "detail": "With 200 ms round trip, jitter and 3% loss, the new format needed 78 recovery copies compared with 125. Two of nine pilots disconnected on the new format and one of nine on the previous format. Reversing the order changed the outcome. These were real-time tests with three predicting clients and 21 bots per match. The severe case remains open."
+    },
+    {
+      "id": "net-one-correction",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Avoid repeating a prediction correction",
+      "state": "When an input changed with a newer server snapshot waiting, the client could simulate the same stretch twice. Three examples dropped from 38, 50 and 88 replay steps to 19, 25 and 44. The game states and event counts matched.",
+      "why": "If a correction takes more than a frame, the picture can stop moving even though the browser keeps drawing it.",
+      "detail": "An extended comparison found a visible difference. Repeating the assignment could move a shot to an older trajectory that was outside the matching radius of the last displayed shot. A focused test reproduces that mistake with both scheduling modes. I’m testing the fix with interrupted corrections and slower clients."
+    },
+    {
+      "id": "rules-rolled-launch",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-15",
+      "size": "medium",
+      "title": "Keep the exact direction on an unsteered launch",
+      "state": "An exact turn toward positive X could leave a small sideways velocity. Eight checks failed on the old code. The candidate keeps the two original components through joins, waves and restored countdowns.",
+      "why": "The direction used for clearance should match the direction that moves a ship out of its launch point.",
+      "detail": "The old test checked the angle and the number of random draws. The new tests also check the launch position and initial velocity. The laptop passed 50 tests and both type checks. Initial match placement is a separate comparison."
     }
   ],
   "log": [
@@ -7655,6 +7699,10 @@
     {
       "at": "2026-12-15T14:35:19Z",
       "what": "Now: Build 63 is live. Repairs, turret support, outpost order and server compression changed. Separate local checks cover respawn sites, drone placement, Avenger and trail expiry. New traces separate slow frames from a stationary game clock."
+    },
+    {
+      "at": "2026-12-15T15:31:50Z",
+      "what": "Imported 6 items from tl-1215-packet91.json (4 added, 2 updated): Track state size, prediction replay cost, launch precision and independent verification"
     }
   ],
   "playtest": {
