@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T22:39:38Z",
+  "updated": "2026-12-15T23:25:59Z",
   "now": {
     "at": "2026-12-15T22:39:38Z",
     "text": "Build 64 remains live. The next builds passed repeated playback and memory checks. A 248 ms update gap and one desktop scene timeout are still under investigation. The new collision test reproduced a prediction error in 16 of 32 cases."
@@ -492,6 +492,15 @@
       "title": "Landing 54 · Correct hull contacts, patrols and remote triggers",
       "detail": "Shots starting near a corner now check the individual hull surfaces. Moving and stationary targets resolve in the correct order when impact times tie. Guardians start on the route assigned to their wave. Remote shots keep their controls after leaving view.",
       "proof": "Node, Chromium, Firefox and WebKit agreed for all 14,660 updates. The full run reached 26,959 passes and 193 skips after repeating a menu memory test that failed once. All 86 packaged launch checks, 24 scenes and 32 effects checks passed. Five matches with 24 input streams produced 9,541 matching views with no disconnects."
+    },
+    {
+      "at": "2026-12-15T23:11:05Z",
+      "from": "3af39f2d6",
+      "to": "b5ac85c90",
+      "commits": 10,
+      "title": "Landing 55 · Keep spawn choices, drone positions and credit consistent",
+      "detail": "Launch probes stay in their registration order and check wall clearance at their own height. Service Drones follow the hull angle. Outpost rewards include height, Avenger follows the pilot and trail effects receive their last scheduled refresh.",
+      "proof": "Four engines agreed over 14,660 updates. All 86 package checks and 32 effects checks passed. The retry completed 24 scenes and served all 4,297 requested paths. The online trial matched 7,704 views with 24 input streams and up to three predicting clients."
     }
   ],
   "items": [
@@ -7942,6 +7951,10 @@
     {
       "at": "2026-12-15T22:39:38Z",
       "what": "Now: Build 64 remains live. The next builds passed repeated playback and memory checks. A 248 ms update gap and one desktop scene timeout are still under investigation. The new collision test reproduced a prediction error in 16 of 32 cases."
+    },
+    {
+      "at": "2026-12-15T23:25:59Z",
+      "what": "Landed 3af39f2d6..b5ac85c90 (10 commits): Landing 55 · Keep spawn choices, drone positions and credit consistent"
     }
   ],
   "playtest": {
