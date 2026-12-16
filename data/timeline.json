@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T00:02:45Z",
+  "updated": "2026-12-16T00:42:43Z",
   "now": {
     "at": "2026-12-16T00:02:45Z",
     "text": "Build 65 is live. The tutorial helper correctly heals allies. Its three-point hits came from a separate attack against an enemy. Build 66 is undergoing four-engine replay checks. Timing trials for larger matches are continuing."
@@ -1430,13 +1430,13 @@
     },
     {
       "id": "lessons-minor-flow-and-banner-details",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "lessons",
       "since": "2026-12-05",
-      "title": "Minor lesson banner, countdown-line, barrier timing, and recapture lock details [LS-10, LS-11, LS-24, LS-27]",
-      "state": "Traced minor lesson details, not started.",
-      "why": "Checks Piloting green start-banner text, HUD lines during start countdown, 0.1 s earlier sector-2 barrier wall spawn, and adds a test locking Piloting outpost recapture to level 0.",
-      "detail": ""
+      "title": "Check tutorial countdowns, barrier timing and recapture [LS-10, LS-11, LS-24, LS-27]",
+      "state": "Build 65 already uses the green waiting line for Piloting, opens the sector walls with the sector, and returns the starting outpost to level zero on recapture. Six new HUD cases also kept the first story line off the countdown and launch prompt.",
+      "why": "The player needs the right prompt at each step, and a pilot entering the new sector should meet its walls immediately.",
+      "detail": "Piloting sent its first story line 60 simulation updates after launch. Conquest sent it one update after launch. Both appeared at the next visible frame, including when the HUD received three or five updates together. Timing each message by its arrival frame instead broke three checks. The package contains the text for both keys."
     },
     {
       "id": "sound-late-join-music-and-probe-tail",
@@ -2505,7 +2505,7 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep the exact direction on an unsteered launch",
-      "state": "An exact turn toward positive X left a tiny sideways velocity. Fixed in a candidate for late joins, wave launches and the first launch in Conquest, Freeplay and both lessons.",
+      "state": "Build 66 has passed the replay check on Node, Chromium, Firefox and WebKit. Each engine agreed across all 49 tables at setup and on 14,660 updates. There were zero raw browser differences. The full release suite is running.",
       "why": "The direction used for clearance should match the direction that moves a ship out of its launch point.",
       "detail": "At setup the four earlier input recordings identified 96 retained launch directions and 16 position changes. In a separate 12v12 match the previous home direction recovered the original results through update 899. Restoring the old wave direction too recovered all 1,201 pairs of state checks. The new test checks the opening and the finish separately."
     },
@@ -2527,9 +2527,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Separate stale game updates from delayed controls",
-      "state": "Two simulated links with a fixed 200 ms round trip and 3% loss delivered 52 to 55 updates per second. Adding 50 ms of delay variation reduced that to 13 to 18.",
+      "state": "In the latest two-pilot tests the host held 60 updates per second. At 100 ms round trip and 1% loss both pilots received 59.7 updates per second. At 200 ms and 3% loss they received 56 to 57. Adding variable delay lowered delivery to 9–18 and one of four pilots disconnected.",
       "why": "A pilot can be steering normally and still be looking at an old picture. Each direction needs its own timing.",
-      "detail": "The gateway compares current delay with the fastest trip seen on the connection. On a variable link, that fast trip can be unusual. In the two runs with variable timing, the delay test alone explained 156 of 157 reductions in the sending window. Comparisons with bandwidth limits check whether an actual backlog still slows sending. The live connection policy is unchanged."
+      "detail": "Cross and Crown had the same severe link settings. All four pilots had identical views to the server where checked. One Crown pilot experienced at least 500 ms of sustained delay for five seconds. No timing limit was changed. The gateway replaced 715 waiting update groups on Crown. This remains open."
     },
     {
       "id": "physics-impact-height",
@@ -2661,7 +2661,7 @@
       "title": "Isolate which contact changes a match outcome",
       "state": "In 12v12 a pod was destroyed one update earlier. The first health change traced to two beam lengths at update 5,856. Their earlier values pointed behind the emitter during an overlap.",
       "why": "Thousands of later differences can come from one earlier decision.",
-      "detail": "The independent surface calculation predicted both new lengths. Restoring only the earlier lengths at that update recovered the previous shield values and the extra tick of pod life. The rule run completed 51,692 primary comparisons and 531 tests across 28 files in 78.5 seconds."
+      "detail": "Restoring only the two previous lengths recovered the earlier shield values and pod lifetime. The 9900X rule comparison checked 51,692 primary cases. Separately, the laptop and Xeon passed 603 tests across 42 files. Both reported the expected five saved match differences. Repeating each match produced identical files with unchanged seat inputs. The updated references are getting a separate check."
     },
     {
       "id": "lessons-piloting-finish",
@@ -8011,6 +8011,10 @@
     {
       "at": "2026-12-16T00:02:45Z",
       "what": "Now: Build 65 is live. The tutorial helper correctly heals allies. Its three-point hits came from a separate attack against an enemy. Build 66 is undergoing four-engine replay checks. Timing trials for larger matches are continuing."
+    },
+    {
+      "at": "2026-12-16T00:42:43Z",
+      "what": "Imported 4 items from tl-1216-0042.json (3 updated, 1 moved): Verify both tutorial starts and four simulation engines, record the variable-delay disconnect"
     }
   ],
   "playtest": {
