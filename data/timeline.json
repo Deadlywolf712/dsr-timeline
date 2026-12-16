@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T06:07:47Z",
+  "updated": "2026-12-16T07:14:24Z",
   "now": {
     "at": "2026-12-16T06:07:47Z",
     "text": "Build 65 is live. Build 67 passed 27,172 tests across 2,762 files with zero failures and 193 existing skips. The Rust test missed by one group passed separately on the same build. Browser verification awaits a quiet desktop."
@@ -741,7 +741,7 @@
       "title": "Check November graphics savings branch for remaining useful work [B7]",
       "state": "The review of 197 older changes led to three focused updates for the next build. The effects tests matched 1,307,904 output values. All 265,280 checked ship transforms and colour values also matched.",
       "why": "Effects and ship models can keep using CPU time even when they have nothing to draw. Recheck older ideas against the current renderer.",
-      "detail": "Five 25-second browser runs on six-sector Crown held close to 60 FPS on the integrated GPU. Both new runs had one callback over 50 ms. The frame report still requires a picture comparison, so these are diagnostic results. Earlier CPU-only checks confirmed fewer idle model updates and 89% less temporary memory in a cold 24-light test. Warm allocation stayed similar."
+      "detail": "Thirteen of the 18 test configurations selected a different snapshot mode than advertised. The corrected selections passed 98 tests. On the 9900X integrated GPU all five comparisons of split screen and all 15 comparisons of three held fight frames matched exactly. This covers those four pictures only. Both 25-second browser samples of the new renderer still had one callback above 50 ms."
     },
     {
       "id": "fx-november-pregen-review",
@@ -1951,9 +1951,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Of the original 489 items, 319 had their planned work delivered by Landing 38, 80 were deliberate, 79 were disproved and 11 needed more work. New discoveries and narrower follow-ups are tracked separately.",
-      "why": "The earlier estimate treated every planned item as finished, including work explicitly deferred during review.",
-      "detail": "The latest review closed the one remaining medium-impact entry about large collision queries. Among 55,016 functions the register now lists 131 low-impact questions. Fourteen focused tests passed, followed by 24 checks of the code register, parent bodies and restores. The number of open functions only measures that review. It leaves gameplay, timing and stability work separate."
+      "state": "Since the comparison command landed on 15 December, 16 groups of gameplay and physics fixes have been verified. Eight are live, five more are in Build 67 and three more are in Build 68.",
+      "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
+      "detail": "The tally counts one related change per simulation commit. It excludes three network changes and two performance changes. The first 15 include launch clearance, credit, AI timing, impact height, targeting ties and sector overlap. The latest is lesson object ownership. The older 489-item project list and 131 remaining code review flags cover different work. Neither gives a count of undiscovered rule differences."
     },
     {
       "id": "effects-finish-line",
@@ -1983,9 +1983,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "In five one-minute tests Build 67 held 60 simulation updates per second with 24 control streams and no disconnects. All 9,578 checked views matched.",
+      "state": "The next build held 60 simulation updates per second over six one-minute runs with 24 local control streams and no disconnections. All 11,433 checked views matched. Four clients predicted on Cross, two on Crown.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "One, two, three and four clients ran prediction on Cross, followed by four on Crown. The rest sent controls and received views. With four predicting, the host published about 56 updates per second. The longest observed gap was 192 ms across all five tests. These tests use the local Rust gateway without rendering. A full match with 24 independently predicting clients remains open."
+      "detail": "At those loads the host published about 55 and 54 updates per second. The longest gap was 198 ms. The CPU limit stopped further increases. Tests used the local Rust transport without rendering. A full match with 24 independently predicting computers remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2076,9 +2076,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "Build 63 passed 86 local checks and 82 live checks. Chrome launched on the first press in 134 ms. Over 10.69 seconds the client advanced 645 updates, the game world 648 and the incoming snapshot count 637. A separate hidden-tab test handed control back in 293 ms after 124 bot updates.",
+      "state": "The packaged Build 67 check caught a slow launch on Diamond. The browser callback was near 60 per second, but game progress was about seven updates per second. The candidate is withheld.",
       "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "A two-pilot control test timed out after refocus. A repeat with both pilot states recorded met the same six-second limit and confirmed all four control changes. The first timeout remains unexplained. A separate device-loss test restored the renderer and returned to flight."
+      "detail": "The desktop was busy with the browser and host running together. On the 9900X, both the live version and candidate held 60 updates per second in two runs each with the same map and seed. Those controls used a predicting client with no browser. The package still needs to pass a full browser check under stable load."
     },
     {
       "id": "queue-size-pacing",
@@ -2417,9 +2417,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The corrected Build 67 ran 51,692 primary comparisons and passed 531 tests across 28 files in 81.8 seconds on the laptop. Results agreed with the earlier Xeon check. Three further cargo cases passed in the next version of the full comparison.",
+      "state": "The expanded Build 68 check passed 52,196 primary cases and 571 tests in 31 files in 124 seconds on the Xeon. The first saved full run had 43,110 cases. Build 67 had 51,692.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The 518 new cases use the original geometry to calculate where a ship or shield is struck and which way its surface points. The primary count includes 25,664 original callback answers. Separate checks cover 33,408 equipment histories and 4,407 world records. The test inventory caught a missing set of individual cases. Three new tests cover inward and outward motion beside a raised, tilted or end-on capsule."
+      "detail": "The 52,196 cases include 25,664 original callback results, 8,587 traces, 10,978 calculated answers, 68 regression cases, 20 owner choices and 6,879 additional replay cases. The extra fitted-ship comparison separately records 48 expected differences from the approved Engineer armor delay. A complete pass establishes agreement only on the cases covered."
     },
     {
       "id": "rules-expiring-trails",
@@ -2747,9 +2747,20 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Prevent a slow compression worker from holding the whole match",
-      "state": "A 180 ms pause after a worker started kept the match waiting for 182–187 ms. With the candidate it waited 3.4–4.3 ms in six controlled trials. All returned data matched.",
+      "state": "With a compression worker deliberately stalled for 120 ms in a 24-client game, 16 of 24 observation windows exceeded 120 ms. None did with the fix. The longest remaining update in those windows was 43 ms.",
       "why": "A late worker can delay every player. The next job must also leave the previous worker’s input intact until it finishes.",
-      "detail": "The tests exposed four cases where recovery could use an empty list after the caller cleared the input. The candidate preserves the submitted bytes and ignores late output. It passed 48 tests across seven files and both type checks. A normal 24-client load is being checked separately. This experiment measures a forced stall."
+      "detail": "The laptop and 9900X sent identical bytes on the original and corrected versions. No emergency fallback was needed across 8,640 ordinary updates. Five new failures on the old code covered late results, overflow and worker exit after the caller reused its input. The candidate passed 60 combined checks on the laptop. These measurements isolate one cause of stalls."
+    },
+    {
+      "id": "rules-generated-parent",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Keep generated objects with the parent selected when they spawn",
+      "state": "Lesson parent assignments improved from 314 correct out of 504 to 504 out of 504. The 190 mismatches shared one underlying rule.",
+      "why": "Deleting a temporary relay can remove a reward or effect that should belong to the wider scene. Disabling a sender can also turn the wrong object off.",
+      "detail": "The comparison reads 565 links across ten lesson packages and counts each target once. An asteroid relay was taking its generated objects with it on update 182. A crate’s destruction effect disappeared on 302 while the actual reward survived. The corrected tests cover both of these, an activity change, a copy and two network restore paths. The runtime still represents one simultaneous instance per template."
     }
   ],
   "log": [
@@ -8148,6 +8159,10 @@
     {
       "at": "2026-12-16T06:07:47Z",
       "what": "Now: Build 65 is live. Build 67 passed 27,172 tests across 2,762 files with zero failures and 193 existing skips. The Rust test missed by one group passed separately on the same build. Browser verification awaits a quiet desktop."
+    },
+    {
+      "at": "2026-12-16T07:14:24Z",
+      "what": "Imported 7 items from tl-1216-0714.json (1 added, 6 updated): Report verified fixes separately from rule cases and describe the slow launch"
     }
   ],
   "playtest": {
