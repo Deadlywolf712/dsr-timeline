@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T18:47:41Z",
+  "updated": "2026-12-16T19:25:33Z",
   "now": {
     "at": "2026-12-16T18:47:41Z",
     "text": "Build 67 remains live. Build 68 awaits a quiet Windows package check. The development build passed 9,583 local network checks with up to four predictors. Browser tests found a repeatable pause when a pilot leaves and heavy HUD work just after loading."
@@ -2843,10 +2843,10 @@
       "area": "graphics-and-speed",
       "since": "2026-12-16",
       "size": "medium",
-      "title": "Keep a pilot leaving from freezing the view",
-      "state": "In four paired trials on Cross, preparing the replacement name cut the longest frame around a departure from 156–300 ms to 25–31 ms. The development change is on hold while we check the first seconds of play.",
+      "title": "Keep changes of pilot from freezing the view",
+      "state": "The revised HUD keeps the original roster and all 17 tested zoom sizes. In paired Cross flights the 17 transfers on departure took about 2 ms combined, down from 470–595 ms. First-second HUD work fell from about 574 ms to 132–155 ms.",
       "why": "A name change can stall the page while it waits for a small graphics upload.",
-      "detail": "Each departure required 17 uploads on the original path and none on the candidate. All 17 sizes of the sampled name matched byte for byte. The first roster reached the HUD after loading, and both versions spent about 600 ms of the first second preparing pictures. A smaller test atlas also grew by 4 MiB. Investigating the startup path and new names arriving in play."
+      "detail": "The new path matched all 20,884 sampled pixels and the old path stays available on devices that fail an image check. Two more trials used the checked path 213 times with no failed transfers. Each still had a gap over 50 ms near departure with little page work. A separate early roster experiment cut the number of zoom sizes in one trial and remains out. This change is under test."
     },
     {
       "id": "gpu-queue-pacing",
@@ -2855,9 +2855,9 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Keep recent controls visible when graphics fall behind",
-      "state": "A test on Cross limited how far drawing could run ahead of the graphics queue. The median time from a changed control marker to a completion callback fell from 231–263 ms to 61–65 ms, with more long gaps between pictures.",
+      "state": "With the limit active from the start of play on Cross, median time from a changed control marker to a GPU completion callback fell from 217–222 ms to 71–74 ms in paired 20-second trials. The game ran near 60 updates per second.",
       "why": "A reasonable average frame rate can hide old controls behind several unfinished frames.",
-      "detail": "The measurement includes the browser callback. Actual display latency remains unmeasured. Comparing different queue lengths and wake times on busy and lighter scenes before changing the default."
+      "detail": "Switching on the limit after the queue was full caused a burst of long gaps. Starting earlier avoided that burst. Both versions still had a slower stretch. These are completion callbacks on one system. The experiment leaves the public default unchanged. The next checks cover a lighter scene and a roster change."
     }
   ],
   "log": [
@@ -8364,6 +8364,10 @@
     {
       "at": "2026-12-16T18:47:41Z",
       "what": "Now: Build 67 remains live. Build 68 awaits a quiet Windows package check. The development build passed 9,583 local network checks with up to four predictors. Browser tests found a repeatable pause when a pilot leaves and heavy HUD work just after loading."
+    },
+    {
+      "at": "2026-12-16T19:25:33Z",
+      "what": "Imported 2 items from tl-copy-1925.json (2 updated): Check the HUD upload change, the first second of flight and graphics queue response."
     }
   ],
   "playtest": {
