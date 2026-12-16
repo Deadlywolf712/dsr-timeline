@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T19:25:35Z",
+  "updated": "2026-12-16T20:51:45Z",
   "now": {
     "at": "2026-12-16T19:25:35Z",
     "text": "Build 69 now uses a checked path for live HUD labels. All 125 focused tests passed. The client still has long frames under graphics and memory pressure. Build 67 remains live while Build 68 awaits its quiet Windows package check."
@@ -2855,9 +2855,31 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Keep recent controls visible when graphics fall behind",
-      "state": "With the limit active from the start of play on Cross, median time from a changed control marker to a GPU completion callback fell from 217–222 ms to 71–74 ms in paired 20-second trials. The game ran near 60 updates per second.",
+      "state": "With the quicker cloud update in both versions, the queue limit reduced the 95th percentile from 171–252 ms to 78–97 ms in four paired flights. The simulation ran at 59.98–60.01 updates per second.",
       "why": "A reasonable average frame rate can hide old controls behind several unfinished frames.",
-      "detail": "Switching on the limit after the queue was full caused a burst of long gaps. Starting earlier avoided that burst. Both versions still had a slower stretch. These are completion callbacks on one system. The experiment leaves the public default unchanged. The next checks cover a lighter scene and a roster change."
+      "detail": "These measurements end when the browser reports GPU completion. Three longer flights covered a clean connection, 1% loss and 200 ms round trip with 3% loss. All 249 checked states agreed. The four larger position corrections occurred on ships already marked dead. The clean flight still had six frame gaps over 50 ms."
+    },
+    {
+      "id": "gpu-cloud-columns",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "large",
+      "title": "Calculate each animated cloud column once",
+      "state": "In four matched Cross flights on integrated graphics, the existing path averaged 46.7–48.0 FPS and the experimental path averaged 59.5–60.0 FPS. Frames over 33 ms fell from 19 and 22 to 2 and 1.",
+      "why": "The shader repeated the expensive density calculation for the fog and its lighting. One pass can produce both results at the original resolution.",
+      "detail": "All 24 sampled textures in the second comparison matched the existing in-game path exactly. Native and browser tests also supported two simultaneous outputs. A different compute experiment changed some values on one device and stays out. The engine keeps Babylon for scene management. Full-frame and recovery checks remain open."
+    },
+    {
+      "id": "rule-contact-distance",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Apply the same distance rounding to area and trail contacts",
+      "state": "Two tests reproduced opposite errors at a contact boundary. A shared calculation fixed both. A separate check covers 13 objects and two overlapping trail nodes.",
+      "why": "The original callbacks round intermediate results to 32 bits. One of the game’s paths carried extra precision and could reach a different decision.",
+      "detail": "All 112 changed checks in the first replay comparison traced to one damage event at tick 533. Changes to the closest point on an extended field affect more events and are being reviewed separately. The active shield rule remains unchanged."
     }
   ],
   "log": [
@@ -8372,6 +8394,10 @@
     {
       "at": "2026-12-16T19:25:35Z",
       "what": "Now: Build 69 now uses a checked path for live HUD labels. All 125 focused tests passed. The client still has long frames under graphics and memory pressure. Build 67 remains live while Build 68 awaits its quiet Windows package check."
+    },
+    {
+      "at": "2026-12-16T20:51:45Z",
+      "what": "Imported 3 items from tl-field-2051.json (2 added, 1 updated): Check the effect of one cloud calculation per column and compare control timing. Reproduce two contact boundary errors."
     }
   ],
   "playtest": {
