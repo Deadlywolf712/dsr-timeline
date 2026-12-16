@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T09:28:20Z",
+  "updated": "2026-12-16T13:42:16Z",
   "now": {
     "at": "2026-12-16T09:28:20Z",
     "text": "Build 67 passed the hosted browser flight and all 82 checks. Two frames over 50 ms remain under review. Build 68 is in replay verification. A network experiment helped four rough connections but failed a bandwidth-limited case and stays out of the live build."
@@ -1960,9 +1960,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since the comparison command landed on 15 December, 16 groups of gameplay and physics fixes have been verified. Eight are live, five more are in Build 67 and three more are in Build 68.",
+      "state": "The team has verified 17 groups of gameplay and physics fixes since 15 December. Thirteen are live, three are in Build 68, and the Mining Colony fix is in the next build under test.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The tally counts one related change per simulation commit. It excludes three network changes and two performance changes. The first 15 include launch clearance, credit, AI timing, impact height, targeting ties and sector overlap. The latest is lesson object ownership. The older 489-item project list and 131 remaining code review flags cover different work. Neither gives a count of undiscovered rule differences."
+      "detail": "Build 65 shipped eight corrections and Build 67 shipped five more. Build 68 covers target selection on exact ties, arrivals between overlapping sectors, and ownership of generated objects in lessons. A new Mining Colony case exposed a difference outside the existing comparison set. The total number of remaining differences is unknown."
     },
     {
       "id": "effects-finish-line",
@@ -1992,9 +1992,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "The next build held 60 simulation updates per second over six one-minute runs with 24 local control streams and no disconnections. All 11,433 checked views matched. Four clients predicted on Cross, two on Crown.",
+      "state": "Four one-minute runs of the Build 68 candidate held 60 simulation updates per second and matched all 7,676 checked views. Each run carried 24 local control streams with up to three clients running prediction.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "At those loads the host published about 55 and 54 updates per second. The longest gap was 198 ms. The CPU limit stopped further increases. Tests used the local Rust transport without rendering. A full match with 24 independently predicting computers remains open."
+      "detail": "Cross and Crown delivered 56 to 59 updates per second on average. The longest interval between updates was 197 ms. CPU headroom limited prediction to three clients on the test host. A previous trial reached four on Cross. These local Rust WebTransport checks exclude rendering. A full match with 24 independently predicting clients remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2426,7 +2426,7 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The expanded Build 68 check passed 52,196 primary cases and 571 tests in 31 files in 124 seconds on the Xeon. The first saved full run had 43,110 cases. Build 67 had 51,692.",
+      "state": "The packaged Build 68 source passed all 52,196 primary cases in 94.65 seconds on the laptop. The same 571 tests across 31 files passed on the Xeon in 124 seconds. Build 67 covered 51,692 cases.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
       "detail": "The 52,196 cases include 25,664 original callback results, 8,587 traces, 10,978 calculated answers, 68 regression cases, 20 owner choices and 6,879 additional replay cases. The extra fitted-ship comparison separately records 48 expected differences from the approved Engineer armor delay. A complete pass establishes agreement only on the cases covered."
     },
@@ -2789,9 +2789,9 @@
       "since": "2026-12-16",
       "size": "small",
       "title": "Check when a whole group of resting objects wakes",
-      "state": "All 484 wake observations across 121 bodies and 13 scenes matched the original. The same answers survived copying the world, showing only one group member to a client and bringing the others back, and joining fresh.",
+      "state": "A retracting Mining Colony drill missed two wake-ups in a Cross test. The fix wakes the nearby object on updates 375 and 1,094, leaves the two farther objects asleep, and wakes nobody when the obstacle clears on update 675.",
       "why": "A new object near one end of an overlapping group can wake a distant member. A nearby disconnected group must stay asleep.",
-      "detail": "With our chosen starting phase, 15 bodies slept two ticks later. With each recorded starting counter all 121 sleep times agreed. The new checks include a 12-member group, a missing bridge and separate branches. Permanent removal while asleep is still a separate question."
+      "detail": "The original solver supplied 312 activation readings across 78 objects in ten layouts. These agree for the host, a copied world and a restored network state. The game test used an added station in Cross with normal timers. All 117 focused tests passed and five match recordings stayed identical. A separate investigation covers raising station shields."
     },
     {
       "id": "hud-direct-event-labels",
@@ -8261,6 +8261,10 @@
     {
       "at": "2026-12-16T09:28:20Z",
       "what": "Now: Build 67 passed the hosted browser flight and all 82 checks. Two frames over 50 ms remain under review. Build 68 is in replay verification. A network experiment helped four rough connections but failed a bandwidth-limited case and stays out of the live build."
+    },
+    {
+      "at": "2026-12-16T13:42:16Z",
+      "what": "Imported 4 items from tl-verified163.json (4 updated): Check the full Build 68 test run, separate connected seats from prediction, and record the new Mining Colony correction."
     }
   ],
   "playtest": {
