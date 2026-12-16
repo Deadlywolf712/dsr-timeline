@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T22:31:58Z",
+  "updated": "2026-12-16T22:31:59Z",
   "now": {
     "at": "2026-12-16T21:54:39Z",
     "text": "Build 67 is live. Build 68 passed menu, tab return, device recovery, split-screen score and effects checks. Packaged scenes are in review. On the Build 69 branch, two machines agree on the latest rules change and all 12 full-frame graphics comparisons matched."
@@ -1969,7 +1969,7 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Twenty-one verified groups of gameplay and physics corrections since 15 December. Thirteen are live, three are in Build 68 and five are in Build 69. A separate listener fix covers a constructed script case.",
+      "state": "Twenty-one verified groups of gameplay and physics corrections since 15 December. Build 68 brings the live count to sixteen. Five more are in Build 69. A separate listener fix covers a constructed script case.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
       "detail": "The newest correction fixes the rounding of area and trail contacts. The two preceding changes removed excess radar range from the warp core controller and restored collision on all four capital battery shields. We are still checking how ship attachments are positioned."
     },
@@ -2738,14 +2738,14 @@
     },
     {
       "id": "rules-warp-in-overlap",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-16",
       "size": "medium",
       "title": "Keep ships in their original sector during a capital ship arrival",
       "state": "The five-sector Cross and three-sector Crown each have a narrow overlap with one arrival slot. The original registers a ship in the first sector that contains it. The arrival sweep could destroy a ship already assigned to the neighbouring sector.",
       "why": "A pilot in the previous sector should survive the arrival. A pilot fully inside the arrival sector should still be caught.",
-      "detail": "Both tests reproduced a wrong death on update 64 of the staged countdown. The next build spares the ship on the boundary and preserves both controls. The same outcomes passed through a world copy, a full network restore and a partial update. The laptop passed 97 tests in seven files and both type checks. Live matches still keep bot visits disabled."
+      "detail": "Both tests reproduced a wrong death on update 64 of the staged countdown. Build 68 spares the ship on the boundary and preserves both controls. The same outcomes passed through a world copy, a full network restore and a partial update. The laptop passed 97 tests in seven files and both type checks. Live matches still keep bot visits disabled."
     },
     {
       "id": "tools-physics-arithmetic",
@@ -2760,18 +2760,18 @@
     },
     {
       "id": "net-worker-overrun",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-16",
       "size": "medium",
       "title": "Prevent a slow compression worker from holding the whole match",
       "state": "With a compression worker deliberately stalled for 120 ms in a 24-client game, 16 of 24 observation windows exceeded 120 ms. None did with the fix. The longest remaining update in those windows was 43 ms.",
       "why": "A late worker can delay every player. The next job must also leave the previous worker’s input intact until it finishes.",
-      "detail": "The laptop and 9900X sent identical bytes on the original and corrected versions. No emergency fallback was needed across 8,640 ordinary updates. Five new failures on the old code covered late results, overflow and worker exit after the caller reused its input. The candidate passed 60 combined checks on the laptop. These measurements isolate one cause of stalls."
+      "detail": "The laptop and 9900X sent identical bytes on the original and corrected versions. No emergency fallback was needed across 8,640 ordinary updates. Five new failures on the old code covered late results, overflow and worker exit after the caller reused its input. Build 68 passed 60 combined checks on the laptop. These measurements isolate one cause of stalls."
     },
     {
       "id": "rules-generated-parent",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-16",
       "size": "medium",
@@ -2782,7 +2782,7 @@
     },
     {
       "id": "gpu-recovery-panel",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-16",
       "size": "small",
@@ -2804,14 +2804,14 @@
     },
     {
       "id": "hud-direct-event-labels",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-16",
       "size": "small",
       "title": "Show event labels when a match skips the loading screen",
       "state": "Guardians, Comet Storms and Plasma Storms could be blank on direct starts. Preparing words when the worker supplies the world fixed all three. Both halves of the split screen showed the label after launch.",
       "why": "A loading screen can be skipped during testing. A label should still be legible when the world arrives later.",
-      "detail": "Tests now check missing glyphs even if the warning list fills up. Both new checks failed on the prior checker and passed with the change. A normal start, a direct start and a launch with the simulation worker disabled displayed the event correctly. Two active local pilots could see the label. Both type checks and 316 combined tests passed."
+      "detail": "All 24 packaged scenes and six additional normal starts passed. The storms and capital visit displayed their labels with no missing words or glyphs. The six regular starts included two Conquest layouts and a 24-ship spectator match. Split-screen pilots also saw the label."
     },
     {
       "id": "fx-geometry-sharing",
@@ -2889,6 +2889,28 @@
       "state": "Build 69 resolves two opposite boundary errors. Another check covers 13 objects and two overlapping trail nodes.",
       "why": "The original callbacks round intermediate results to 32 bits. One of the game’s paths carried extra precision and could reach a different decision.",
       "detail": "Three damage amounts changed in 36,904 recorded events. We independently recalculated each one using the original distance arithmetic. Two machines agreed on the new result, with no change to the other recorded state or five reference matches. The active shield rule remains unchanged."
+    },
+    {
+      "id": "gpu-empty-effects",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Skip empty effect batches during graphics replay",
+      "state": "In a private trial, 1,826 frames submitted 33,732 particle batches in place of 701,184. Every batch with particle data was still drawn.",
+      "why": "An empty batch can cost time even when it produces no pixels. The CPU already knows when both kinds of particles are absent.",
+      "detail": "Across six fixed 1080p scenes and 2,880 measured frames, the average main graphics pass fell from 5.29 ms to 5.22 ms. Images matched pixel for pixel. Both new tests caught the old behavior. The candidate passed 183 tests. Four live trials had mixed timing results and still showed a long browser cleanup."
+    },
+    {
+      "id": "gpu-memory-stalls",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "large",
+      "title": "Track browser cleanup after loading",
+      "state": "During a 59-second flight the longest gap was 55.6 ms. Chrome spent 44.8 ms compacting memory inside that gap, including 20 ms moving objects and updating references.",
+      "why": "Timings from different threads can overlap. A long frame can continue even after the next game state is ready.",
+      "detail": "The two later major collections took 15 ms and 9 ms. Another diagnostic removed every particle draw and still reproduced the long cleanup. We are measuring how much memory the game holds after entering play, including the cost of keeping graphics ready."
     }
   ],
   "log": [
@@ -8423,6 +8445,10 @@
     {
       "at": "2026-12-16T22:31:58Z",
       "what": "Landed 637d357c1..3a97dfaac (23 commits): Landing 58 · Keep arrival sectors, lesson objects and the scoreboard consistent"
+    },
+    {
+      "at": "2026-12-16T22:31:59Z",
+      "what": "Imported 9 items from tl-1216-land68.json (2 added, 2 updated, 5 moved): Land Build 68, record the new graphics comparisons and trace a long browser cleanup."
     }
   ],
   "playtest": {
