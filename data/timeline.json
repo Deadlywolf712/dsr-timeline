@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T05:10:45Z",
+  "updated": "2026-12-16T06:04:08Z",
   "now": {
     "at": "2026-12-16T05:10:45Z",
     "text": "Build 65 is live. Build 67 is packaged and eight of 13 release test groups have passed. All nine bot matches finished with no simulation violations. The next build fixes a rare death where two sectors overlap."
@@ -741,7 +741,7 @@
       "title": "Check November graphics savings branch for remaining useful work [B7]",
       "state": "The review of 197 older changes led to three focused updates for the next build. The effects tests matched 1,307,904 output values. All 265,280 checked ship transforms and colour values also matched.",
       "why": "Effects and ship models can keep using CPU time even when they have nothing to draw. Recheck older ideas against the current renderer.",
-      "detail": "The ship test skipped 35,830 of 66,553 batch updates. Sparse scenes took less CPU time and busy split-screen scenes stayed about even. A separate 24-light test cut temporary allocation by 89% before full compiler optimisation. Warm allocation stayed about the same. These measurements cover CPU work. Graphics hardware and frame times still need checking."
+      "detail": "Five 25-second browser runs on six-sector Crown held close to 60 FPS on the integrated GPU. Both new runs had one callback over 50 ms. The frame report still requires a picture comparison, so these are diagnostic results. Earlier CPU-only checks confirmed fewer idle model updates and 89% less temporary memory in a cold 24-light test. Warm allocation stayed similar."
     },
     {
       "id": "fx-november-pregen-review",
@@ -1071,7 +1071,7 @@
       "title": "Check original data tables and trace missing structure heights [TL-01]",
       "state": "The updated comparison matched horizontal position and heading on all 3,879 retained objects. It found 317 omitted local heights after earlier fixes. Of these, 139 differ by less than 0.001 units. The old count of 376 had no object list.",
       "why": "A manager, the unit it spawns and a visual effect can have different positions. Check where the game uses each height before changing it.",
-      "detail": "Earlier comparisons covered 44 regions, 177 map slots, all 15 tutorial packages, 632 rigid bodies, 34 collision meshes and 44 touch bindings. The current test supplies the omitted values in a separate build and records reads. The remaining review includes non-spherical inertia, event timing and visual placement."
+      "detail": "A test build supplied all 317 omitted values. No checked gameplay path read one. All 46,410 states, five recordings made twice and 175 gameplay tests matched. The first test probe incorrectly applied a station lookup to capital ship parts. The corrected probe covered the 12 stock structures, then deliberately read one station, one capital and one lesson height. All three values were reported. Presentation still needs a separate check."
     },
     {
       "id": "triage-f10",
@@ -2298,7 +2298,7 @@
       "title": "Reduce delays when preparing 24 separate views",
       "state": "Build 63 lets the server finish compression jobs a worker has yet to start. Across Cross and Crown on the 9900X, 486 of 5,401 updates took longer than one tick, down from 676. The server combined 112 updates, down from 170.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
-      "detail": "A separate comparison alternated both settings in the same matches. On the 9900X, slow ticks fell from 620 to 389 out of 5,460 per setting. On the Xeon the slowest 1% improved, but more updates exceeded 25 ms and publication stayed below 30 per second. These tests used 24 clients sending controls without client prediction."
+      "detail": "In an 18-second 24-client test on Crown, preparing snapshots took 13.9 ms of an 18.2 ms average server update on the laptop. Over half the table pairs were empty. Three candidate changes each matched all 252,694 replay messages, and a planted error was caught at the exact byte. Timing gains were too small to justify shipping these changes. This test uses scripted local clients."
     },
     {
       "id": "rules-respawn-wall-ore",
@@ -2529,7 +2529,7 @@
       "title": "Separate stale game updates from delayed controls",
       "state": "In the two-pilot test the server held 60 updates per second. Both clients received at least 59.7 updates per second at 100 ms round trip with 1% loss. With 200 ms and 3% loss, they received 57 to 59.",
       "why": "A pilot can be steering normally and still be looking at an old picture. Each direction needs its own timing.",
-      "detail": "With ±50 ms of variation, delivery fell to 9–14 updates per second in the two-pilot test. In a separate comparison, an experimental queue reduced the median longest gap from 420 to 325 ms across 15 pilot runs per setting. In 24 paired simulated links with the same nominal delay and loss, the time spent looking at a state at least 500 ms old fell from 35% to 21%. The longest gaps remained mixed. Deep buffering showed no gain. The experiment stays out of Build 67."
+      "detail": "The simulated link test reduced time with an old picture on the toughest profile from 35% to 21%. The exact Rust change then lost a pilot on five-sector Cross while the control stayed connected. The two builds used the same game and client programs. All 774 checked views matched in the new comparison. Keep the existing queue and the original high-ping limit."
     },
     {
       "id": "physics-impact-height",
@@ -2728,6 +2728,28 @@
       "state": "The five-sector Cross and three-sector Crown each have a narrow overlap with one arrival slot. The original registers a ship in the first sector that contains it. The arrival sweep could destroy a ship already assigned to the neighbouring sector.",
       "why": "A pilot in the previous sector should survive the arrival. A pilot fully inside the arrival sector should still be caught.",
       "detail": "Both tests reproduced a wrong death on update 64 of the staged countdown. The next build spares the ship on the boundary and preserves both controls. The same outcomes passed through a world copy, a full network restore and a partial update. The laptop passed 97 tests in seven files and both type checks. Live matches still keep bot visits disabled."
+    },
+    {
+      "id": "tools-physics-arithmetic",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Make the physics comparison reject missing checks and incomplete inputs",
+      "state": "The checker could report success on zero tests. With one build on both sides it also crashed on damping, reported 49 asteroid differences and reported 36 contact material differences in a 64-input sample.",
+      "why": "An arithmetic check must catch real differences and accept the same values when two paths store them differently.",
+      "detail": "Repaired the per-world buffers, missing spin inputs and stored material values. All 12 groups pass the self-check. Four deliberate errors were caught and four invalid selections were rejected. The next build saves about 14–18 KB per update in two bot matches. Its damping matched 500,000 inputs. A separate 100,000 asteroid and 300,000 material comparisons also agreed."
+    },
+    {
+      "id": "net-worker-overrun",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Prevent a slow compression worker from holding the whole match",
+      "state": "A 180 ms pause after a worker started kept the match waiting for 182–187 ms. With the candidate it waited 3.4–4.3 ms in six controlled trials. All returned data matched.",
+      "why": "A late worker can delay every player. The next job must also leave the previous worker’s input intact until it finishes.",
+      "detail": "The tests exposed four cases where recovery could use an empty list after the caller cleared the input. The candidate preserves the submitted bytes and ignores late output. It passed 48 tests across seven files and both type checks. A normal 24-client load is being checked separately. This experiment measures a forced stall."
     }
   ],
   "log": [
@@ -8114,6 +8136,10 @@
     {
       "at": "2026-12-16T05:10:45Z",
       "what": "Now: Build 65 is live. Build 67 is packaged and eight of 13 release test groups have passed. All nine bot matches finished with no simulation violations. The next build fixes a rare death where two sectors overlap."
+    },
+    {
+      "at": "2026-12-16T06:04:08Z",
+      "what": "Imported 6 items from tl-1216-0604.json (2 added, 4 updated): Record the compression stall and physics checker repairs"
     }
   ],
   "playtest": {
