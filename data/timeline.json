@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T02:45:23Z",
+  "updated": "2026-12-16T03:42:25Z",
   "now": {
     "at": "2026-12-16T02:45:23Z",
     "text": "Build 65 is live. Build 66 was withheld after a bot takeover showed an early collision. The fix passed the same 12 takeover tests. The initial launch and Freeplay differences have been traced. Further verification is underway."
@@ -1168,9 +1168,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
-      "state": "Four cases exposed a pilot losing a tie to a stationary probe when object rows or map cells changed order. The original collision queries visit moving bodies first. A candidate now respects that order for equal lock scores, ray hits, repairs and Defense Transfer.",
+      "state": "Three new checks caught an active object losing an equal lock or hit to a sleeping cargo container. The original visits active bodies before sleepers. A candidate for the next build passed all three checks plus 62 others.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "In a Pirates match, a shot reached a separate scout and a moving wall at the start of the same update. The wall follows its owner but has its own static collider. The scout receives the hit under the original layer order. The host, local copy, correction and fresh join agreed. Ties within a layer remain open."
+      "detail": "Two containers come to rest. Waking just one changes the winner on an exact tie. Moving the query 0.01 units toward the sleeping one still gives it the hit. Checks include a loose object without a health row and both full and incremental network restores. The five match recordings stayed unchanged. The original order within a single layer can still be uncertain."
     },
     {
       "id": "triage-i07",
@@ -1983,9 +1983,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "A further five real-time matches reached four predicting clients alongside the other control streams. All 9,446 views matched without disconnection. The host ran at 60 updates per second. At four predictors Crown delivered 54.3 updates per second.",
+      "state": "In five one-minute tests Build 67 held 60 simulation updates per second with 24 control streams and no disconnects. All 9,578 checked views matched.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The longest gap in the final match was 228 ms on an observer. That exceeds the 225 ms limit for adding predictors. Earlier follow-ups found a 221 ms wait when the server sent two updates only 14 ms apart, and one 93 ms wait with 89 ms between publications. Both the simulation work and the receiving processes need further checks. A real-time run with 24 predicting clients remains open."
+      "detail": "One, two, three and four clients ran prediction on Cross, followed by four on Crown. The rest sent controls and received views. With four predicting, the host published about 56 updates per second. The longest observed gap was 192 ms across all five tests. These tests use the local Rust gateway without rendering. A full match with 24 independently predicting clients remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2417,7 +2417,7 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "Build 65 checks that the expected tests actually ran. Its original rule comparison covered 51,174 primary cases. The next version added 518 geometry cases and completed 531 tests in 28 files in 78.5 seconds.",
+      "state": "The corrected Build 67 ran 51,692 primary comparisons and passed 531 tests across 28 files in 81.8 seconds on the laptop. Results agreed with the earlier Xeon check. Three further cargo cases passed in the next version of the full comparison.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
       "detail": "The 518 new cases use the original geometry to calculate where a ship or shield is struck and which way its surface points. The primary count includes 25,664 original callback answers. Separate checks cover 33,408 equipment histories and 4,407 world records. The test inventory caught a missing set of individual cases. Three new tests cover inward and outward motion beside a raised, tilted or end-on capsule."
     },
@@ -2527,9 +2527,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Separate stale game updates from delayed controls",
-      "state": "In the latest two-pilot tests the host held 60 updates per second. At 100 ms round trip and 1% loss both pilots received 59.7 updates per second. At 200 ms and 3% loss they received 56 to 57. Adding variable delay lowered delivery to 9–18 and one of four pilots disconnected.",
+      "state": "In the two-pilot test the server held 60 updates per second. Both clients received at least 59.7 updates per second at 100 ms round trip with 1% loss. With 200 ms and 3% loss, they received 57 to 59.",
       "why": "A pilot can be steering normally and still be looking at an old picture. Each direction needs its own timing.",
-      "detail": "Cross and Crown had the same severe link settings. All four pilots had identical views to the server where checked. One Crown pilot experienced at least 500 ms of sustained delay for five seconds. No timing limit was changed. The gateway replaced 715 waiting update groups on Crown. This remains open."
+      "detail": "Adding ±50 ms of variation brought delivery down to 9–14 updates per second. One pilot disconnected on Cross. An earlier repeat lost a pilot on Crown. All checked views matched. An experiment with a shorter send queue improved some long waits but reduced delivery in one comparison. No change to the live transport or the disconnect rule."
     },
     {
       "id": "physics-impact-height",
@@ -2692,9 +2692,9 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Use a received turn before predicting a collision",
-      "state": "Build 66 is withheld. One pilot taking a bot’s seat saw the same early collision on three pictures. The server first recorded contact two updates later. All 15 inherited control frames matched.",
+      "state": "The earlier build showed one collision two updates early. The corrected client uses one more received movement sample before holding a constant direction. All 397 pictures outside collisions in the original takeover check matched exactly.",
       "why": "When a pilot takes over a moving ship, even a short false push can leave a small jump on screen.",
-      "detail": "The other ship had stopped, and the client had that command before it received the whole next update. Using movement from the next complete input list removed the error in all 50 pictures outside real collisions. Firing, aim and local controls stay on the current update. All 12 takeover checks passed on the candidate. Further replays and a new release suite are required."
+      "detail": "Across 30 other paired joins, mean remote position error fell from 0.293 to 0.245 units and local error fell from 0.0446 to 0.0425. Local heading error rose slightly from 0.00335 to 0.00337 radians. The server positions, applied controls and order of pictures matched between runs. Five tests initially waited beyond the handshake deadline. Opening the connection after the match had started gave five valid comparisons. Two common controls matched exactly."
     },
     {
       "id": "fx-curve-lookup",
@@ -8068,6 +8068,10 @@
     {
       "at": "2026-12-16T02:45:23Z",
       "what": "Now: Build 65 is live. Build 66 was withheld after a bot takeover showed an early collision. The fix passed the same 12 takeover tests. The initial launch and Freeplay differences have been traced. Further verification is underway."
+    },
+    {
+      "at": "2026-12-16T03:42:25Z",
+      "what": "Imported 5 items from tl-1216-0342.json (5 updated): Compare 30 joins and check collision order for sleeping objects"
     }
   ],
   "playtest": {
