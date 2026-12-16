@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T09:20:06Z",
+  "updated": "2026-12-16T09:20:07Z",
   "now": {
     "at": "2026-12-16T08:58:08Z",
     "text": "Build 65 remains live. Build 67 served 4,297 requested files across 24 scenes. Build 68 fixed three missing captions on direct starts and matched 484 wake observations. The remaining release checks and work on delays under combined loss and jitter continue."
@@ -941,14 +941,14 @@
     },
     {
       "id": "net-hide-enemy-commander-pos",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-05",
       "size": "medium",
       "title": "Keep a hidden squad leader’s location private",
-      "state": "A candidate now keeps hidden leader positions out of opposing views. Nine checks failed on the earlier behavior. The revised version passed 75 focused checks, including dismissal and changes of team.",
+      "state": "Build 67 keeps hidden leader positions out of opposing views. Nine checks failed on the earlier behavior. The revised version passed 75 focused checks, including dismissal and changes of team.",
       "why": "Seeing an escort should not give away where its hidden leader is waiting.",
-      "detail": "Simply removing the position changed 16 escort decisions across two connection types. Sending the effect of the order kept all 2,412 compared decisions in agreement with the server. Before the first fresh view, movement differed by up to 0.412 world units. Wider tests are underway."
+      "detail": "Simply removing the position changed 16 escort decisions across two connection types. Sending the effect of the order kept all 2,412 compared decisions in agreement with the server. Before the first fresh view, movement differed by up to 0.412 world units. The full release suite passed."
     },
     {
       "id": "net-relay-age-and-unit-deaths",
@@ -1349,7 +1349,7 @@
     },
     {
       "id": "net-partial-world-zone-lag",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-05",
       "title": "Use new collision zones when a client prediction continues",
@@ -2080,14 +2080,14 @@
     },
     {
       "id": "release-check-speed",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "The unchanged Build 67 package passed all 86 desktop checks on a quiet run. Circle held 59.98 game ticks per second and drew 59.61 FPS. The earlier busy run drew 59.98 FPS while gameplay advanced at 7.16 ticks per second.",
+      "state": "Build 67 is live. The unchanged package passed 86 checks in a quiet run. Circle held 59.98 simulation updates per second at 59.61 FPS. The earlier busy run drew 59.98 FPS while gameplay advanced at 7.16 ticks per second.",
       "why": "The input loop can keep running while the game falls behind. Our old check only asked whether each counter increased.",
-      "detail": "The Build 67 package served all 4,297 files that 24 scenes requested. The quiet desktop lost 575 ms of host time before launch. Five regular starts ran without missing captions. The real vote chose Circle. The new report measures frames and slow frames after launch and preserves all four previous Windows speed verdicts."
+      "detail": "All 24 scenes opened and 4,297 requested files were served. Six additional starts with regular loading had no missing alert characters. A moving ship marker crossed one split-screen header. After the ships separated, all six paired captures matched pixel for pixel. A separate 575 ms loss of host time before launch remains under investigation."
     },
     {
       "id": "queue-size-pacing",
@@ -2498,23 +2498,23 @@
     },
     {
       "id": "net-one-correction",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Avoid repeating a prediction correction",
-      "state": "The client could replay the same stretch twice when an input changed with a newer snapshot waiting. The candidate needed 19, 25 and 44 replay steps instead of 38, 50 and 88. The same game states and events arrived. In a separate 115-frame exercise, replay work fell from 1,409 steps to 808.",
+      "state": "The client could replay the same stretch twice when an input changed with a newer snapshot waiting. Build 67 needed 19, 25 and 44 replay steps instead of 38, 50 and 88. The same game states and events arrived. In a separate 115-frame exercise, replay work fell from 1,409 steps to 808.",
       "why": "If a correction takes more than a frame, the picture can stop moving even though the browser keeps drawing it.",
-      "detail": "In a test with frequent corrections, the simulation repeated 1,409 steps over 115 frames. The candidate repeated 808. The old second correction could move a visible shot onto a trajectory that was too far from its original position, then remove it. The new test follows that shot across an interrupted correction. A second check kept shield and hull contacts intact and avoided repeating sounds already heard."
+      "detail": "In a test with frequent corrections, the simulation repeated 1,409 steps over 115 frames. Build 67 repeated 808. The old second correction could move a visible shot onto a trajectory that was too far from its original position, then remove it. The new test follows that shot across an interrupted correction. A second check kept shield and hull contacts intact and avoided repeating sounds already heard."
     },
     {
       "id": "rules-rolled-launch",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep the exact direction on an unsteered launch",
-      "state": "Node, Chromium, Firefox and WebKit agreed on all 49 tables at setup and throughout 14,660 updates on Build 66. Three map checks and two Freeplay recordings exposed older launch expectations.",
+      "state": "Node, Chromium, Firefox and WebKit agreed on all 49 tables at setup and throughout 14,660 updates on Build 67. Three map checks and two Freeplay recordings exposed older launch expectations.",
       "why": "The direction used for clearance should match the direction that moves a ship out of its launch point.",
       "detail": "On three maps, the new direction changed 15 positions and 30 velocities among 72 launches. Restoring the old formula reproduced all 339 ship records. Restoring only the initial and wave launch paths in Freeplay recovered every prior state and event in 3,600 updates. The new map checks require all 12 ships on each side to start at the right position and speed."
     },
@@ -2542,14 +2542,14 @@
     },
     {
       "id": "physics-impact-height",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep the contact point on the surface that was hit",
       "state": "A raised shield or an angled hull could give the correct time of impact and the wrong place for it. The previous calculation failed all 326 tested hull contacts. The correction passed those and 192 shield checks.",
       "why": "The contact point determines where an effect starts and which nearby pilots fall inside it.",
-      "detail": "The checker aims at the exposed faces of 13 ship meshes in two poses. It also tests the Juggernaut shield at two heights and from inside and outside. The expected points and directions come from the original geometry. These are calculated comparisons. In a separate simulated encounter the old version missed a shield 0.01 units inside the Herald’s EMP field. The candidate affected it and spared the shield just outside."
+      "detail": "The checker aims at the exposed faces of 13 ship meshes in two poses. It also tests the Juggernaut shield at two heights and from inside and outside. The expected points and directions come from the original geometry. These are calculated comparisons. In a separate simulated encounter the old version missed a shield 0.01 units inside the Herald’s EMP field. Build 67 affected it and spared the shield just outside."
     },
     {
       "id": "graphics-impact-alignment",
@@ -2619,7 +2619,7 @@
     },
     {
       "id": "net-pressed-in-flight",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-15",
       "size": "medium",
@@ -2630,7 +2630,7 @@
     },
     {
       "id": "tools-first-replay-change",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-15",
       "size": "medium",
@@ -8241,6 +8241,10 @@
     {
       "at": "2026-12-16T09:20:06Z",
       "what": "Verified private server 637d357c1 at 2026-12-16T09:18:08Z · The private release passed 61 hosted service and package checks. The game, batch service, login and Rust WebTransport gateway are healthy. The optional password check was skipped. A hosted browser flight is still pending."
+    },
+    {
+      "at": "2026-12-16T09:20:07Z",
+      "what": "Imported 8 items from tl-1216-landing57.json (8 moved): Ship Build 67 and close the verified launch, physics and prediction work"
     }
   ],
   "playtest": {
