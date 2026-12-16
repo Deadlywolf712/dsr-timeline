@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-15T23:34:11Z",
+  "updated": "2026-12-16T00:02:44Z",
   "now": {
     "at": "2026-12-15T23:34:11Z",
     "text": "Build 65 passed all 82 live checks. Main adds two test and documentation changes. A new 24-seat trial reached four predicting clients at 60 host updates per second. An observer waited 228 ms in the final match, so larger runs are still gated."
@@ -1020,14 +1020,14 @@
     },
     {
       "id": "lessons-conquest-helper-ai",
-      "lane": "to-do",
+      "lane": "built",
       "area": "lessons",
       "since": "2026-12-05",
-      "title": "Conquest lesson helper raider AI: following, leader hand-off, and unexpected 3-damage hits [LS-02, LS-03, LS-29]",
-      "state": "Traced (helper AI file unread); needs a trace and tests.",
-      "why": "Checks whether the helper raider should follow and heal the nearest player instead of idling, adopt the nearest player as leader every 0.5 s, and stop logging 3-damage hits from heal beams.",
-      "detail": "",
-      "size": "medium"
+      "size": "medium",
+      "title": "Verify who the Conquest helper follows, repairs and hits [LS-02, LS-03, LS-29]",
+      "state": "Build 65 already follows and heals the player. With no leader the helper chooses the nearest living teammate in a player seat. It keeps a living leader. The three-point hits came from two separate projectiles against the enemy, each matched to an impact on update 257.",
+      "why": "A player following the tutorial should be able to trust a friendly repair and understand damage numbers.",
+      "detail": "The original helper and assault raider reference the same hull. Their shields have different radii of 9 and 14. Both sizes were verified at the edges. Two injured pilots regained 69 missing armour each. The four new tests also ran against the live source. Deliberately removing repairs, changing the hit amount and swapping in the larger shield made them fail."
     },
     {
       "id": "physics-tilted-hull-and-3d-mounts",
@@ -1097,14 +1097,14 @@
     },
     {
       "id": "triage-h02",
-      "lane": "to-do",
+      "lane": "building",
       "area": "lessons",
       "since": "2026-11-28",
+      "size": "large",
       "title": "Complete authored content for all three tutorial lessons [H02]",
-      "state": "Partly done: launch, upgrade step/highlight, helper spawn, Piloting escorts, artifacts, and radar are in main, cut story lines are on their way, and lesson sounds are built; phantom turrets [LS-08], enemy-home escorts [LS-26], helper auto-lead [LS-29], Loadout offer [I11], and remaining stand-ins are not started.",
+      "state": "The Piloting start turret correction, Conquest home escorts, mines, guided loadout choice and helper leadership are already in Build 65. The earlier status was out of date. The remaining work includes outpost parts, timing and lesson flow.",
       "why": "Replaces the remaining substitute ships, structures, spawners, and graph stand-ins across all three tutorial lessons.",
-      "detail": "11-28 rules audit missing feature #2 (covers finding 51).",
-      "size": "large"
+      "detail": "The 23 defender tests read the original packages and checked which objects are created. The wider 12-file review passed 149 checks. A second machine passed 62 checks on the Build 65 source, including the new helper tests. Forced loss and unaided capture have separate checks. Other tutorial scenarios remain under review."
     },
     {
       "id": "triage-i01",
@@ -8003,6 +8003,10 @@
     {
       "at": "2026-12-15T23:34:11Z",
       "what": "Now: Build 65 passed all 82 live checks. Main adds two test and documentation changes. A new 24-seat trial reached four predicting clients at 60 host updates per second. An observer waited 228 ms in the final match, so larger runs are still gated."
+    },
+    {
+      "at": "2026-12-16T00:02:44Z",
+      "what": "Imported 2 items from tl-1216-0002.json (2 moved): Resolve the Conquest helper question and correct the lesson checklist"
     }
   ],
   "playtest": {
