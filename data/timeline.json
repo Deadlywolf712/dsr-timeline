@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T07:53:59Z",
+  "updated": "2026-12-16T08:58:07Z",
   "now": {
     "at": "2026-12-16T07:53:59Z",
     "text": "Build 65 remains live. The Build 67 package passed 86 checks in a quiet run and returned the same ship after 30 seconds hidden. Both candidates held 60 FPS in a one-minute bot match on integrated graphics. Build 68 also cleared a false warning after the graphics device recovered. More release checks are running."
@@ -2065,9 +2065,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "With two predicting pilots in a 12v12 match and a 200 ms round trip, uneven delay alone delivered about 59 updates per second. Three percent loss alone delivered about 55. Together they reduced delivery to 11–18 even with the server publishing 60. Some repeat trials lost connections.",
+      "state": "One browserless pilot held 60 simulation ticks per second in three new Cross runs. At 200 ms with 3% loss it received 58.5 updates per second. Variable delay alone gave 59.5. Both together gave 12.9, and the longest pause reached 316 ms.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "Disabling recovery packets and limiting the server to 20 updates a second both failed to prevent disconnects. Picking the newest update later kept both pilots connected in two trials but made one pilot wait longer. These experiments remain outside the release. The lab can now repeat separate loss and delay draws per direction. Real packet timing still varies."
+      "detail": "The host paced 1,619 updates in the 39-second combined case. Switching off repair improved one later Crown trial and hurt a Cross trial. Keep repair enabled. Tests now replay two real sequences of packet sizes and timing in the Rust simulator. They also check prediction lead against the whole nominal round trip on variable-delay links. The severe case remains open."
     },
     {
       "id": "release-check-speed",
@@ -2078,7 +2078,7 @@
       "title": "Detect a slow game even when pictures keep arriving",
       "state": "The unchanged Build 67 package passed all 86 desktop checks on a quiet run. Circle held 59.98 game ticks per second and drew 59.61 FPS. The earlier busy run drew 59.98 FPS while gameplay advanced at 7.16 ticks per second.",
       "why": "The input loop can keep running while the game falls behind. Our old check only asked whether each counter increased.",
-      "detail": "The vote selected Circle. The new report names the loaded map and measures frames and slow frames between the same two samples as the game clocks. It passed 171 checks, reproduced all four Windows verdicts and identified Circle in a fresh browser launch. The quiet desktop lost 575 ms at startup before the pilot launched. That delay still needs investigation."
+      "detail": "The Build 67 package served all 4,297 files that 24 scenes requested. The quiet desktop lost 575 ms of host time before launch. Five regular starts ran without missing captions. The real vote chose Circle. The new report measures frames and slow frames after launch and preserves all four previous Windows speed verdicts."
     },
     {
       "id": "queue-size-pacing",
@@ -2772,6 +2772,28 @@
       "state": "The old panel still covered gameplay 125 frames after a clean recovery. The fix cleared it when drawing resumed in one recovery and after two consecutive losses in a separate match.",
       "why": "A player needs to see the match after a successful recovery. A genuine failure still needs an actionable report.",
       "detail": "The earlier recovery check measured the score display and engine counters. The frozen-frame test hid the warning. The revised check fails if diagnostics still cover the game after recovery. Deliberately pinned diagnostics stayed available. After three unsuccessful recovery attempts the reload button was visible and clickable."
+    },
+    {
+      "id": "physics-wake-groups",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-16",
+      "size": "small",
+      "title": "Check when a whole group of resting objects wakes",
+      "state": "All 484 wake observations across 121 bodies and 13 scenes matched the original. The same answers survived copying the world, showing only one group member to a client and bringing the others back, and joining fresh.",
+      "why": "A new object near one end of an overlapping group can wake a distant member. A nearby disconnected group must stay asleep.",
+      "detail": "With our chosen starting phase, 15 bodies slept two ticks later. With each recorded starting counter all 121 sleep times agreed. The new checks include a 12-member group, a missing bridge and separate branches. Permanent removal while asleep is still a separate question."
+    },
+    {
+      "id": "hud-direct-event-labels",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "small",
+      "title": "Show event labels when a match skips the loading screen",
+      "state": "Guardians, Comet Storms and Plasma Storms could be blank on direct starts. Preparing words when the worker supplies the world fixed all three. Both halves of the split screen showed the label after launch.",
+      "why": "A loading screen can be skipped during testing. A label should still be legible when the world arrives later.",
+      "detail": "The release check now counts missing characters even after its warning list fills. Two new tests failed on the earlier checker and passed with the fix. All 316 combined checks and both type checks passed."
     }
   ],
   "log": [
@@ -8194,6 +8216,10 @@
     {
       "at": "2026-12-16T07:53:59Z",
       "what": "Now: Build 65 remains live. The Build 67 package passed 86 checks in a quiet run and returned the same ship after 30 seconds hidden. Both candidates held 60 FPS in a one-minute bot match on integrated graphics. Build 68 also cleared a false warning after the graphics device recovered. More release checks are running."
+    },
+    {
+      "at": "2026-12-16T08:58:07Z",
+      "what": "Imported 4 items from tl-1216-wake0858.json (2 added, 2 updated): Compare connected sleeping bodies and verify event captions"
     }
   ],
   "playtest": {
