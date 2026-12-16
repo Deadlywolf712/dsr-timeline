@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T03:42:26Z",
+  "updated": "2026-12-16T04:46:00Z",
   "now": {
     "at": "2026-12-16T03:42:26Z",
     "text": "Build 65 is live. Build 67 passed 126 focused checks and matched on four engines across 14,660 updates. The full release suite and packaging are underway. A separate fix for ties with sleeping objects is ready for the next build."
@@ -734,14 +734,14 @@
     },
     {
       "id": "gpu-november-savings",
-      "lane": "to-do",
+      "lane": "building",
       "area": "graphics-and-speed",
       "since": "2026-11-20",
+      "size": "medium",
       "title": "Check November graphics savings branch for remaining useful work [B7]",
-      "state": "To be confirmed: 197 November commits (light arguments, HUD markers, structure transforms, bundles, roster frames) were outside the recent sweep window.",
-      "why": "Needs one read against today's renderer to harvest anything still helpful and archive the rest.",
-      "detail": "",
-      "size": "medium"
+      "state": "The review of 197 older changes led to three focused updates for the next build. The effects tests matched 1,307,904 output values. All 265,280 checked ship transforms and colour values also matched.",
+      "why": "Effects and ship models can keep using CPU time even when they have nothing to draw. Recheck older ideas against the current renderer.",
+      "detail": "The ship test skipped 35,830 of 66,553 batch updates. Sparse scenes took less CPU time and busy split-screen scenes stayed about even. A separate 24-light test cut temporary allocation by 89% before full compiler optimisation. Warm allocation stayed about the same. These measurements cover CPU work. Graphics hardware and frame times still need checking."
     },
     {
       "id": "fx-november-pregen-review",
@@ -2529,7 +2529,7 @@
       "title": "Separate stale game updates from delayed controls",
       "state": "In the two-pilot test the server held 60 updates per second. Both clients received at least 59.7 updates per second at 100 ms round trip with 1% loss. With 200 ms and 3% loss, they received 57 to 59.",
       "why": "A pilot can be steering normally and still be looking at an old picture. Each direction needs its own timing.",
-      "detail": "Adding ±50 ms of variation brought delivery down to 9–14 updates per second. One pilot disconnected on Cross. An earlier repeat lost a pilot on Crown. All checked views matched. An experiment with a shorter send queue improved some long waits but reduced delivery in one comparison. No change to the live transport or the disconnect rule."
+      "detail": "With ±50 ms of additional variation, the two-pilot test fell to 9–14 updates per second. In a separate comparison with 15 pilot runs per setting, an experimental queue reduced the median longest gap from 420 to 325 ms. Four pilots disconnected with the current queue and two with the experiment. Delivery rates were similar, and one gap still reached 946 ms. The experiment stays out of Build 67."
     },
     {
       "id": "physics-impact-height",
@@ -2706,6 +2706,17 @@
       "state": "The full effects library took a median 444 ms to prepare on the laptop, down from 481. The Xeon took 619 ms, down from 647. Sampled allocations fell about 33 MB on both machines.",
       "why": "Checking for duplicate curves built long temporary text strings during loading.",
       "detail": "The new lookup checks the exact numbers before sharing a curve. All 63,060 evaluation results matched across 3,728 curves. Removing the final comparison made two different curves collide in a test. The full library kept all 2,647 definitions, 319 models and 369 drawing batches. This measures library preparation in Node. Browser frame times need a separate check."
+    },
+    {
+      "id": "tools-natural-match-checks",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Check full 12v12 bot matches on every Conquest layout",
+      "state": "Seven of nine layouts reached a natural win and passed the simulation checks through 15 seconds after the result. The other two are running.",
+      "why": "A short recording can miss failures late in a match or during the transition after a win.",
+      "detail": "The checks cover event loss, score changes, invalid numbers, table capacity and references to removed objects. The results include wins with tickets remaining on both sides and wins after one side ran out. These runs use bots and exercise the simulation alone."
     }
   ],
   "log": [
@@ -8076,6 +8087,10 @@
     {
       "at": "2026-12-16T03:42:26Z",
       "what": "Now: Build 65 is live. Build 67 passed 126 focused checks and matched on four engines across 14,660 updates. The full release suite and packaging are underway. A separate fix for ties with sleeping objects is ready for the next build."
+    },
+    {
+      "at": "2026-12-16T04:46:00Z",
+      "what": "Imported 3 items from tl-1216-0445.json (1 added, 1 updated, 1 moved): Check full matches, graphics work and uneven connections"
     }
   ],
   "playtest": {
