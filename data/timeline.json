@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T20:51:46Z",
+  "updated": "2026-12-16T21:54:38Z",
   "now": {
     "at": "2026-12-16T20:51:46Z",
     "text": "Build 67 is live. Build 68 passed the Windows smoke, tab return and device recovery checks. Effects and split-screen verification continue. On a development branch, Cross ran near 60 FPS with animated clouds. A rules change is under replay review."
@@ -1960,9 +1960,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Twenty verified groups of gameplay and physics corrections since 15 December. Thirteen are live, three are in Build 68 and four are in Build 69. A separate listener fix covers a constructed script case.",
+      "state": "Twenty-one verified groups of gameplay and physics corrections since 15 December. Thirteen are live, three are in Build 68 and five are in Build 69. A separate listener fix covers a constructed script case.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The latest change removes excess radar range from the warp core controller. The previous change restored the collision surface on all four capital battery shields. In Escape Run, an asteroid touched two shield triangles that the prior simulation missed. Both test machines reproduced that correction."
+      "detail": "The newest correction fixes the rounding of area and trail contacts. The two preceding changes removed excess radar range from the warp core controller and restored collision on all four capital battery shields. We are still checking how ship attachments are positioned."
     },
     {
       "id": "effects-finish-line",
@@ -2426,9 +2426,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "All 52,196 primary comparisons and 670 tests across 42 files passed in 118 seconds. The additional fitted-ship study keeps 48 approved differences visible.",
+      "state": "All 52,196 primary comparisons and 726 tests across 48 files passed in 160 seconds. The additional fitted-ship study keeps 48 approved differences visible.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "A new area test grows from nine targets through 257 and back to zero, including after a network restore. A deliberately limited copy failed on target eleven. Another check verifies that a delayed child inherits activity from the correct parent and only listeners configured to hear it receive the event. The total of 52,196 counts scenarios, and stays separate from these regression tests."
+      "detail": "Six more files are part of every full run. They cover contacts, including overlapping trails and area boundaries. A separate area check grows from nine targets through 257 and back to zero, including after a network restore. The comparison count covers situations and is separate from the number of regression tests."
     },
     {
       "id": "rules-expiring-trails",
@@ -2857,7 +2857,7 @@
       "title": "Keep recent controls visible when graphics fall behind",
       "state": "With the quicker cloud update in both versions, the queue limit reduced the 95th percentile from 171–252 ms to 78–97 ms in four paired flights. The simulation ran at 59.98–60.01 updates per second.",
       "why": "A reasonable average frame rate can hide old controls behind several unfinished frames.",
-      "detail": "These measurements end when the browser reports GPU completion. Three longer flights covered a clean connection, 1% loss and 200 ms round trip with 3% loss. All 249 checked states agreed. The four larger position corrections occurred on ships already marked dead. The clean flight still had six frame gaps over 50 ms."
+      "detail": "Three 65-second flights with performance tracing off covered clean service, 1% loss and 200 ms round trip with 3% loss. One graphical pilot and a second predicting client shared a 24-seat match with bots. All 250 checked states agreed. The flights had zero, one and one gaps over 50 ms. Earlier queue timings end at reported GPU completion."
     },
     {
       "id": "gpu-cloud-columns",
@@ -2866,9 +2866,9 @@
       "since": "2026-12-16",
       "size": "large",
       "title": "Calculate each animated cloud column once",
-      "state": "In four matched Cross flights on integrated graphics, the existing path averaged 46.7–48.0 FPS and the experimental path averaged 59.5–60.0 FPS. Frames over 33 ms fell from 19 and 22 to 2 and 1.",
+      "state": "Build 69 uses one calculation for both animated textures. GPU time per cloud update fell from 13.87 ms to 6.94 ms on the integrated graphics test. Four matched flights in Cross went from 46.7–48.0 FPS to 59.5–60.0 FPS.",
       "why": "The shader repeated the expensive density calculation for the fog and its lighting. One pass can produce both results at the original resolution.",
-      "detail": "All 24 sampled textures in the second comparison matched the existing in-game path exactly. Native and browser tests also supported two simultaneous outputs. A different compute experiment changed some values on one device and stays out. The engine keeps Babylon for scene management. Full-frame and recovery checks remain open."
+      "detail": "All 24 sampled textures and 12 full 1080p images matched the prior path exactly. Frames over 33 ms fell from 19 and 22 to 2 and 1 in matched flights. A different compute experiment changed values and stays out. Full packaged recovery checks remain open."
     },
     {
       "id": "rule-contact-distance",
@@ -2877,9 +2877,9 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Apply the same distance rounding to area and trail contacts",
-      "state": "Two tests reproduced opposite errors at a contact boundary. A shared calculation fixed both. A separate check covers 13 objects and two overlapping trail nodes.",
+      "state": "Build 69 resolves two opposite boundary errors. Another check covers 13 objects and two overlapping trail nodes.",
       "why": "The original callbacks round intermediate results to 32 bits. One of the game’s paths carried extra precision and could reach a different decision.",
-      "detail": "All 112 changed checks in the first replay comparison traced to one damage event at tick 533. Changes to the closest point on an extended field affect more events and are being reviewed separately. The active shield rule remains unchanged."
+      "detail": "Three damage amounts changed in 36,904 recorded events. We independently recalculated each one using the original distance arithmetic. Two machines agreed on the new result, with no change to the other recorded state or five reference matches. The active shield rule remains unchanged."
     }
   ],
   "log": [
@@ -8402,6 +8402,10 @@
     {
       "at": "2026-12-16T20:51:46Z",
       "what": "Now: Build 67 is live. Build 68 passed the Windows smoke, tab return and device recovery checks. Effects and split-screen verification continue. On a development branch, Cross ran near 60 FPS with animated clouds. A rules change is under replay review."
+    },
+    {
+      "at": "2026-12-16T21:54:38Z",
+      "what": "Imported 5 items from tl-astra-1216-2154.json (5 updated): Trace three corrected damage amounts, add six required suites and measure cloud rendering and frame gaps."
     }
   ],
   "playtest": {
