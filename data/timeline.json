@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T22:57:23Z",
+  "updated": "2026-12-16T23:56:17Z",
   "now": {
     "at": "2026-12-16T22:57:23Z",
     "text": "Build 68 passed all 82 hosted checks. One frame exceeded 50 ms during the 10.62-second flight. Build 69 is in four-engine replay. The next private changes address effect attachment height and memory used while loading."
@@ -1610,12 +1610,13 @@
     },
     {
       "id": "test-panel-banners-flaky",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "tools-and-tests",
-      "title": "Two memory tests can fail from measurement noise",
-      "state": "Found 2026-12-06: a banner memory test fails about 1 time in 55, and a ship-name-tag memory test failed once while the test server was busy and passed when run alone. Both measure tiny amounts of garbage by sampling, which misreads under load. Not started: make these checks repeat and take the middle value, so a landing is never held by noise.",
-      "why": "A test that fails at random hides real failures and holds up landings.",
-      "detail": ""
+      "size": "small",
+      "title": "Count the whole banner draw in memory tests",
+      "state": "The original test flagged a 9.2-byte sample once. Both releases passed 16 fresh runs each on two other machines. A separate experiment exposed a blind spot in the test.",
+      "why": "The JavaScript engine can charge an allocation to the calling function. Checking only certain source files can then miss a real problem.",
+      "detail": "A deliberate allocation of roughly 56 bytes per frame passed the original warm test. The revised test caught it both with and without the top compiler. It keeps the same 2-byte limit. A second test flagged an unexpected allocation when returning network buffers to the pool. The investigation into ship labels remains open."
     },
     {
       "id": "tests-scene-pinned-netcode",
@@ -1969,9 +1970,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Twenty-one verified groups of gameplay and physics corrections since 15 December. Build 68 brings the live count to sixteen. Five more are in Build 69. A separate listener fix covers a constructed script case.",
+      "state": "Twenty-two groups of rules and physics corrections verified since 15 December. Sixteen are live, five are in Build 69 and one is in Build 70. A separate listener fix covers a constructed script case.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The newest correction fixes the rounding of area and trail contacts. The two preceding changes removed excess radar range from the warp core controller and restored collision on all four capital battery shields. We are still checking how ship attachments are positioned."
+      "detail": "Build 69 matched every recorded update on four engines. The Build 70 height correction changed the local attachment coordinates and a handful of hit positions. The motion, damage and targets agreed. Ordering among equally ranked moving objects and some moving emitter transforms remain open."
     },
     {
       "id": "effects-finish-line",
@@ -2314,9 +2315,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce delays when preparing 24 separate views",
-      "state": "Build 63 lets the server finish compression jobs a worker has yet to start. Across Cross and Crown on the 9900X, 486 of 5,401 updates took longer than one tick, down from 676. The server combined 112 updates, down from 170.",
+      "state": "On the laptop, a game with 12 local clients kept its 60 Hz simulation but sent about 45 fresh updates per second in one run. Two traced repeats delivered 56 and 32. Every checked view agreed.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
-      "detail": "In an 18-second 24-client test on Crown, preparing snapshots took 13.9 ms of an 18.2 ms average server update on the laptop. Over half the table pairs were empty. Three candidate changes each matched all 252,694 replay messages, and a planted error was caught at the exact byte. Timing gains were too small to justify shipping these changes. This test uses scripted local clients."
+      "detail": "Preparing the changed data for 12 different views averaged 5–7 ms of each published update. Waiting for compression workers took under 0.1 ms. The same computer ran both the server and clients. A separate test found comparing motion was the most expensive table operation."
     },
     {
       "id": "rules-respawn-wall-ore",
@@ -2435,7 +2436,7 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "On a private branch, 52,196 primary comparisons and 729 tests in 48 files passed in 129.5 seconds.",
+      "state": "Build 69 passed 52,196 primary comparisons and 726 tests. The next private branch keeps those comparisons and adds three height tests, for 729 tests across 48 files.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
       "detail": "The latest three tests check a rising target, an offset shield and a station whose origin is 75 units below its colliders. All three exposed the prior problem. The comparison total counts situations, and a single change may affect many of them."
     },
@@ -2921,7 +2922,7 @@
       "title": "Keep an effect attached at the right height when a target moves",
       "state": "An effect aimed horizontally after its target rose eight units. The new version followed it at 53.1 degrees. It also preserved a shield offset and the mining station’s true origin.",
       "why": "A point on a collision surface can sit above or below the object it belongs to. The game needs the offset from the object to follow it correctly.",
-      "detail": "Across five comparisons of 270,853 event records, 14 hit positions changed by one floating-point step. Damage and target identities matched. Three saved matches also changed the coordinates stored on their targets. Independent replay is in progress."
+      "detail": "Two machines independently reproduced all 22,140 updates across five recorded matches. Three recordings changed as expected. The separate network test explained all 2,223 changed updates across four games. Only stored attachment coordinates and one hit position changed. The accepted player controls were identical."
     },
     {
       "id": "gpu-loading-memory",
@@ -2932,7 +2933,18 @@
       "title": "Avoid repeating shader and model preparation while loading",
       "state": "A browser test checked 96 reused shader expansions against fresh results. Every text matched exactly. A preliminary comparison with a model-loading change estimated 118 MiB fewer temporary allocations before readiness.",
       "why": "Much of the memory the browser has to clean up during the first seconds of play was created while preparing the scene.",
-      "detail": "The time to become ready was about 15.4 seconds in both sampled runs. The next test measures actual cleanup pauses. A separate check found that reusing a model packet in a conversion tool could corrupt its colours. The updated loader passed 175 tests and both type checks."
+      "detail": "In a four-flight trial, the worst gaps were 49 and 75 ms on the original and 42 and 52 ms after the changes. Each version had one gap over 50 ms. Removing all effects for diagnosis also left a 37 ms memory cleanup in one test. No quality reduction is planned."
+    },
+    {
+      "id": "net-flight-projection",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Avoid repeated asteroid work in network predictions",
+      "state": "The experimental predictor matched 1,606,440 values across whole and resumed forecasts. On the test laptop it used about 17% less time over one update and 31% less over five.",
+      "why": "The server predicts motion when deciding which changes to send. Rebuilding data that is immediately overwritten costs time on every update.",
+      "detail": "In eight simulated 24-client runs on Crown, both versions sent identical message streams. Whole-server timings varied across runs. A faster forecast alone does not establish how much time it will save in live play."
     }
   ],
   "log": [
@@ -8491,6 +8503,10 @@
     {
       "at": "2026-12-16T22:57:23Z",
       "what": "Now: Build 68 passed all 82 hosted checks. One frame exceeded 50 ms during the 10.62-second flight. Build 69 is in four-engine replay. The next private changes address effect attachment height and memory used while loading."
+    },
+    {
+      "at": "2026-12-16T23:56:17Z",
+      "what": "Imported 7 items from tl-1216-2356.json (1 added, 5 updated, 1 moved): Trace the height correction through every recorded update and distinguish network encoding from compression waits."
     }
   ],
   "playtest": {
