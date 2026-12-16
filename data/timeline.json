@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T00:42:44Z",
+  "updated": "2026-12-16T01:52:45Z",
   "now": {
     "at": "2026-12-16T00:42:44Z",
     "text": "Build 65 remains live. Four engines agreed on Build 66. The next candidate passed 603 focused checks and reproduced five changed recordings on two machines. The slow connection trial still lost one pilot on Crown."
@@ -932,14 +932,14 @@
     },
     {
       "id": "net-hide-enemy-commander-pos",
-      "lane": "to-do",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-12-05",
-      "title": "Pre-public security: hide hidden squad commander position from enemy clients",
-      "state": "Logged on the pre-public checklist after Rules Batch 1; accepted during testing, must be fixed before public launch.",
-      "why": "Six replicated AI columns currently send a hidden squad commander's position to any client seeing his escorts, which a modified client could read.",
-      "detail": "",
-      "size": "medium"
+      "size": "medium",
+      "title": "Keep a hidden squad leader’s location private",
+      "state": "A candidate now keeps hidden leader positions out of opposing views. Nine checks failed on the earlier behavior. The revised version passed 75 focused checks, including dismissal and changes of team.",
+      "why": "Seeing an escort should not give away where its hidden leader is waiting.",
+      "detail": "Simply removing the position changed 16 escort decisions across two connection types. Sending the effect of the order kept all 2,412 compared decisions in agreement with the server. Before the first fresh view, movement differed by up to 0.412 world units. Wider tests are underway."
     },
     {
       "id": "net-relay-age-and-unit-deaths",
@@ -1434,7 +1434,7 @@
       "area": "lessons",
       "since": "2026-12-05",
       "title": "Check tutorial countdowns, barrier timing and recapture [LS-10, LS-11, LS-24, LS-27]",
-      "state": "Build 65 already uses the green waiting line for Piloting, opens the sector walls with the sector, and returns the starting outpost to level zero on recapture. Six new HUD cases also kept the first story line off the countdown and launch prompt.",
+      "state": "Build 65 already uses the green waiting line for Piloting, brings the barrier walls up as soon as the sector opens, and returns the starting outpost to level zero on recapture. Six new HUD cases also kept the first story line off the countdown and launch prompt.",
       "why": "The player needs the right prompt at each step, and a pilot entering the new sector should meet its walls immediately.",
       "detail": "Piloting sent its first story line 60 simulation updates after launch. Conquest sent it one update after launch. Both appeared at the next visible frame, including when the HUD received three or five updates together. Timing each message by its arrival frame instead broke three checks. The package contains the text for both keys."
     },
@@ -1663,7 +1663,7 @@
       "title": "Ship-entry fix: small follow-ups from the review",
       "state": "From the review of 2026-12-06: if the one snapshot that carries a ship's neighbours is lost, that ship arrives the old way (never worse than before); a neighbour that enters on the very next snapshot gets no partners of its own. After entry a braking ship can still sit up to about 14 units off for a moment (the known limit, pinned as a failing test for a later fix).",
       "why": "Rare leftovers of the ship-entry fix; the last one is the visible remainder a later, persistent version would remove.",
-      "detail": ""
+      "detail": "The Build 66 comparison reported four cuts it could not make. They came from the same two updates in both measurements. A trace of the actual sends showed all 360 updates went out. Both flagged updates fit in five packets apiece, at most 849 bytes each including the header. The updated check counts compressed parts and passed on the Xeon with the same network limits."
     },
     {
       "id": "perf-lift-gpu-answer-slower",
@@ -2485,7 +2485,7 @@
       "title": "Check that smaller updates improve actual play",
       "state": "At 100 ms round trip with 1% loss, all six pilots on each version stayed connected across Cross and Crown. The longest gap fell from 64 to 48 ms. Each pilot received at least 59.6 updates per second.",
       "why": "Making an update small enough to send does not guarantee that the connection can deliver the next one on time.",
-      "detail": "With 200 ms round trip, jitter and 3% loss, the new format needed 78 recovery copies compared with 125. Two of nine pilots disconnected on the new format and one of nine on the previous format. Reversing the order changed the outcome. These were real-time tests with three predicting clients and 21 bots per match. The severe case remains open."
+      "detail": "The earlier three-pilot test disconnected two of nine on one version and one of nine on the other. The outcome changed when the order reversed. In a separate two-pilot test with 22 bots, delivery stayed at 56–57 updates per second with 200 ms round trip and 3% loss. Adding 50 ms of jitter reduced that to 9–18. One of four pilots disconnected. The server kept time and the received views matched."
     },
     {
       "id": "net-one-correction",
@@ -2661,7 +2661,7 @@
       "title": "Isolate which contact changes a match outcome",
       "state": "In 12v12 a pod was destroyed one update earlier. The first health change traced to two beam lengths at update 5,856. Their earlier values pointed behind the emitter during an overlap.",
       "why": "Thousands of later differences can come from one earlier decision.",
-      "detail": "Restoring only the two previous lengths recovered the earlier shield values and pod lifetime. The 9900X rule comparison checked 51,692 primary cases. Separately, the laptop and Xeon passed 603 tests across 42 files. Both reported the expected five saved match differences. Repeating each match produced identical files with unchanged seat inputs. The updated references are getting a separate check."
+      "detail": "Restoring only those two lengths recovered the earlier shields and pod lifetime. The original rule checks covered 51,692 cases. After updating the five references, the Xeon passed 603 tests in 42 files and reproduced all five recordings twice. Two machines independently generated identical inputs for the next four-engine comparison."
     },
     {
       "id": "lessons-piloting-finish",
@@ -2673,6 +2673,17 @@
       "state": "The test now follows all 17 objectives and the HUD completion flag. After dying at the turret the pilot returned, destroyed it at update 12,032 and completed capture at 12,934. The same outcome appeared on two machines.",
       "why": "The earlier test required the approach. The forced loss and recapture test could finish without proving a pilot could do it unaided.",
       "detail": "The pilot took over from the recorded approach at the turret. All 7,200 further inputs replayed from a checkpoint with identical broadcasts and state. The separate forced loss and retake passed. The wider lesson run passed 266 checks. The five skips also passed on a machine with the original files."
+    },
+    {
+      "id": "net-skip-unsent-views",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Skip building updates a slow connection cannot use",
+      "state": "In a 24-client test on the Xeon, the server built 4,358 views instead of 13,934. The bytes sent matched in four runs. It kept 203 views on average, down from 585.",
+      "why": "Building a separate picture of the game for a connection that must wait costs other players time and memory.",
+      "detail": "The server still forwarded roster changes and events. Average CPU time fell from 16.94 to 15.69 ms per update in that simulation. The slowest 1% of updates did not improve. When only half the connections were slow, the server avoided 4,296 of 17,253 views with no clear timing change. These were simulated links."
     }
   ],
   "log": [
@@ -8019,6 +8030,10 @@
     {
       "at": "2026-12-16T00:42:44Z",
       "what": "Now: Build 65 remains live. Four engines agreed on Build 66. The next candidate passed 603 focused checks and reproduced five changed recordings on two machines. The slow connection trial still lost one pilot on Crown."
+    },
+    {
+      "at": "2026-12-16T01:52:45Z",
+      "what": "Imported 6 items from tl-1216-0152.json (1 added, 4 updated, 1 moved): Trace two Crown updates and measure the cost of waiting for a slow connection"
     }
   ],
   "playtest": {
