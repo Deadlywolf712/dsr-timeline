@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T14:29:27Z",
+  "updated": "2026-12-16T15:42:45Z",
   "now": {
     "at": "2026-12-16T14:29:27Z",
     "text": "Live Build 67 remains in use. The Build 68 package fell behind during a desktop flight. A separate 1080p run on the same revision held 60 updates per second through three relaunches. Verification continues. Two station physics fixes passed in Build 69."
@@ -1960,9 +1960,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Eighteen groups of gameplay and physics fixes have been verified since 15 December. Thirteen are live, three are in Build 68 and two are in Build 69. The remaining total is unknown.",
+      "state": "Nineteen verified groups of gameplay and physics corrections since 15 December. Thirteen are live. Three are in Build 68 and three are in Build 69. An additional script fix covers a constructed case.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 65 shipped eight corrections and Build 67 shipped five more. Build 68 covers target selection on exact ties, arrivals near overlapping sectors and lesson object ownership. Build 69 restores wake-ups on drill retraction and station shield activation. A further check of capital power cores is underway."
+      "detail": "The latest correction restores the physical shield on all four capital battery variants. In the longer Escape Run test an asteroid reached two triangles that the prior version missed. Removing just that pair restored all 120 earlier checkpoints. The new result matched on two test machines. There is no known count of all remaining gameplay differences."
     },
     {
       "id": "effects-finish-line",
@@ -2338,9 +2338,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find the pause several seconds after joining a fight",
-      "state": "In Chrome, a 94 ms gap between frames included 88 ms of memory cleanup. At another point the game stayed on the same update for 169 ms while the browser kept drawing.",
+      "state": "The main browser thread spent 52.9 ms and 39.8 ms in major garbage collection during the longest frames of two short flights. Both pauses occurred 30 to 33 seconds after opening the page.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "The populated test ran through the local Rust gateway with bot fill enabled. The longest hold coincided with the client replaying 66 steps and moving back 19 ticks. The same PC ran the browser and server, so this case needs a repeat with the work split across machines. In a separate solo test the two longest gaps measured 59 and 63 ms."
+      "detail": "Both timings were inside the long interval observed by the game and a separate frame callback. The two runs used one visible pilot, one predicting peer and a bot-filled match. The game reported no pipeline builds or texture uploads in those frames. Other causes, including slow game updates while pictures keep arriving, remain under review."
     },
     {
       "id": "physics-touching-hull",
@@ -2426,9 +2426,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The expanded command passed 631 tests in 37 files and all 52,196 primary cases in 104 seconds on the laptop. A deliberately skipped station test on the Xeon produced a failure and no case total.",
+      "state": "The full check passed 639 tests in 38 files and all 52,196 primary comparisons in 108 seconds. A separate Escape Run check matched 563 checkpoints across Node, Chromium and Firefox.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The six additional files cover sleeping bodies, arrival sectors, asteroid motion and restored contacts. The report shows test counts separately. The 52,196 primary cases include 25,664 original callback results, 8,587 traces, 10,978 calculations, 68 regressions, 20 owner choices and 6,879 additional replay cases. Fitted ships also produced 48 expected differences from the approved Engineer armor delay."
+      "detail": "The primary total counts situations, including approved choices. An additional fitted-ship study keeps 48 expected differences visible. The script regression protects two existing listeners when another object appears. All 17 Piloting objectives completed. A second reward at the crate was intentional. The two drops have separate positions."
     },
     {
       "id": "rules-expiring-trails",
@@ -2470,9 +2470,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "A Build 68 package test drew 59 frames per second while the world advanced at 46 updates per second. The host lost 2.6 seconds during the sampled part of the flight. Build 67 remains live pending a repeat.",
+      "state": "A desktop package test drew 59 frames per second while the world advanced at 46 updates per second. A separate 150-second test on the same revision held 60 updates per second through three relaunches. Build 67 is still live.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "On a separate 9900X, the same revision and Circle layout held 60 updates per second. A 150-second 1080p test logged 9,000 frames, three deaths and three relaunches. The longest frame took 37.94 ms. The local correction was 3.93 game units and the largest remote correction was 7.68. None snapped. These are independent sessions on different systems."
+      "detail": "Two repeats of a 45-second browser and predicting peer test covered a clean link and a 100 ms link with 1% loss. All 261 checked views matched. The measurement tool now sends Leave before closing when a saved result is required. An abrupt browser exit took 19 seconds to clear. The server timeout and reconnect rules are unchanged."
     },
     {
       "id": "net-queue-replay",
@@ -2789,9 +2789,9 @@
       "since": "2026-12-16",
       "size": "small",
       "title": "Check when a whole group of resting objects wakes",
-      "state": "After damage, resting objects now wake when a shield returns on Mining and Research stations. In the tested conditions, Mining recharged on update 300. Research recharged on 91 after losing three generators.",
+      "state": "Newly active station and capital shields use their actual height and shape when they wake sleeping objects. The 19th gameplay correction treats the capital battery shield as a mesh with its own collision rules.",
       "why": "A new object near one end of an overlapping group can wake a distant member. A nearby disconnected group must stay asleep.",
-      "detail": "The shield study covered 22 static sphere additions using the original solver. The drill can regain its shield below the playfield. Rising with that shield active does not register it a second time. Only newly enabled parts trigger the wake-up. A separate study measured 312 activation states for 78 bodies near the retracting drill. Both fixes are in the next development build."
+      "detail": "Five new tests failed before the change. They cover all four variants, rotated shapes, network restoration and contact outside the smaller capsule. The mounted battery test also covers two cases where a shield is switched on with no charge. A repeated message leaves the sleepers undisturbed."
     },
     {
       "id": "hud-direct-event-labels",
@@ -8277,6 +8277,10 @@
     {
       "at": "2026-12-16T14:29:27Z",
       "what": "Now: Live Build 67 remains in use. The Build 68 package fell behind during a desktop flight. A separate 1080p run on the same revision held 60 updates per second through three relaunches. Verification continues. Two station physics fixes passed in Build 69."
+    },
+    {
+      "at": "2026-12-16T15:42:45Z",
+      "what": "Imported 5 items from tl-verified169.json (5 updated): Record the capital contact, three-engine Escape Run check, network departures and measured frame pauses."
     }
   ],
   "playtest": {
