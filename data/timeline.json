@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T07:14:25Z",
+  "updated": "2026-12-16T07:25:53Z",
   "now": {
     "at": "2026-12-16T07:14:25Z",
     "text": "Build 65 remains live. Build 67 passed 27,172 tests but missed its packaged browser speed check. Build 68 passed 52,196 rule comparisons, including 504 new checks of lesson object ownership. The next release still needs browser verification."
@@ -2076,9 +2076,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "The packaged Build 67 check caught a slow launch on Diamond. The browser callback was near 60 per second, but game progress was about seven updates per second. The candidate is withheld.",
-      "why": "The page can publish 60 frames per second while the game falls far behind. The former launch check only required each counter to increase.",
-      "detail": "The desktop was busy with the browser and host running together. On the 9900X, both the live version and candidate held 60 updates per second in two runs each with the same map and seed. Those controls used a predicting client with no browser. The package still needs to pass a full browser check under stable load."
+      "state": "The packaged Build 67 check caught a slow match on Circle. The browser published input about 60 times per second, but the game advanced only about seven ticks per second. Build 65 remains live.",
+      "why": "The input loop can keep running while the game falls behind. Our old check only asked whether each counter increased.",
+      "detail": "The desktop ran the host and browser together. We traced the first lobby vote to six-sector Circle. Diamond was the server startup setting. Both versions held 60 updates per second in two headless Diamond runs each on the 9900X. Those runs skipped the vote, so we need to check the real lobby and browser path on Circle. The candidate still has to pass the full packaged check."
     },
     {
       "id": "queue-size-pacing",
@@ -8167,6 +8167,10 @@
     {
       "at": "2026-12-16T07:14:25Z",
       "what": "Now: Build 65 remains live. Build 67 passed 27,172 tests but missed its packaged browser speed check. Build 68 passed 52,196 rule comparisons, including 504 new checks of lesson object ownership. The next release still needs browser verification."
+    },
+    {
+      "at": "2026-12-16T07:25:53Z",
+      "what": "Imported 1 items from tl-1216-vote0725.json (1 updated): Correct the map used in the browser speed check"
     }
   ],
   "playtest": {
