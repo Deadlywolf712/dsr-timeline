@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T17:08:32Z",
+  "updated": "2026-12-16T18:47:40Z",
   "now": {
     "at": "2026-12-16T17:08:32Z",
     "text": "Build 67 stays live while Build 68 waits for a quiet Windows package test. Build 69 corrects excess bot radar range and saves about 7 MiB of graphics memory on Crown. All 670 rules tests passed. Browser cleanup can still cause a long frame."
@@ -2338,9 +2338,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find the pause several seconds after joining a fight",
-      "state": "Chrome still spent about 40 ms collecting memory in one of the revised client’s longest frames. Cutting the duplicate effect buffers helps memory use. Longer flights are needed to establish a change in pacing.",
+      "state": "Five browser flights recorded 11,789 pictures. Of ten gaps longer than 50 ms, three included substantial memory cleanup, one involved a name change on the HUD and six remain unexplained.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "Two short flights per version kept the world close to 60 updates per second. The new revision’s longest frames were 51.75 ms on the clean connection and 31.41 ms with delay and loss. The previous revision measured 44.05 ms and 64.88 ms respectively. The order varies. Each version had one frame over 50 ms."
+      "detail": "The test matched 11,778 requests to simulation responses. One slow frame had fresh state ready in 4.8 ms. The browser then spent almost 49 ms collecting memory. Separate induced pauses verified that the simulation or the connection can hold a ship still while pictures keep arriving. No synchronous replay appeared in those ten long intervals."
     },
     {
       "id": "physics-touching-hull",
@@ -2836,6 +2836,28 @@
       "state": "Bots could see an off-screen target outside the crew’s actual scanner coverage. Each of six affected setups had 155 extra visible positions in a 39,600-point sweep. The fix removed all 155 in each setup.",
       "why": "The team should keep the warp core on its own radar without gaining vision of nearby enemies just because the core is there.",
       "detail": "In all eight original capital ship packages, each battery provides a scanner. Only the Data Junkie specialist adds a scanner at the warp core. That scanner kept its 2,500-unit range. Four tests failed on the old version and passed after the change. All five saved matches kept the same results."
+    },
+    {
+      "id": "gpu-roster-handoff",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Keep a pilot leaving from freezing the view",
+      "state": "In four paired trials on Cross, preparing the replacement name cut the longest frame around a departure from 156–300 ms to 25–31 ms. The development change is on hold while we check the first seconds of play.",
+      "why": "A name change can stall the page while it waits for a small graphics upload.",
+      "detail": "Each departure required 17 uploads on the original path and none on the candidate. All 17 sizes of the sampled name matched byte for byte. The first roster reached the HUD after loading, and both versions spent about 600 ms of the first second preparing pictures. A smaller test atlas also grew by 4 MiB. Investigating the startup path and new names arriving in play."
+    },
+    {
+      "id": "gpu-queue-pacing",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Keep recent controls visible when graphics fall behind",
+      "state": "A test on Cross limited how far drawing could run ahead of the graphics queue. The median time from a changed control marker to a completion callback fell from 231–263 ms to 61–65 ms, with more long gaps between pictures.",
+      "why": "A reasonable average frame rate can hide old controls behind several unfinished frames.",
+      "detail": "The measurement includes the browser callback. Actual display latency remains unmeasured. Comparing different queue lengths and wake times on busy and lighter scenes before changing the default."
     }
   ],
   "log": [
@@ -8334,6 +8356,10 @@
     {
       "at": "2026-12-16T17:08:32Z",
       "what": "Now: Build 67 stays live while Build 68 waits for a quiet Windows package test. Build 69 corrects excess bot radar range and saves about 7 MiB of graphics memory on Crown. All 670 rules tests passed. Browser cleanup can still cause a long frame."
+    },
+    {
+      "at": "2026-12-16T18:47:40Z",
+      "what": "Imported 3 items from tl-pacing-1847.json (2 added, 1 updated): Trace long frames across the browser, network and simulation. A departure fix still needs startup checks."
     }
   ],
   "playtest": {
