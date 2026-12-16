@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T07:25:54Z",
+  "updated": "2026-12-16T07:53:57Z",
   "now": {
     "at": "2026-12-16T07:25:54Z",
     "text": "Build 65 remains live. Build 67 passed 27,172 tests but ran slowly in the packaged browser check on Circle. Build 68 passed 52,196 rule comparisons and reproduced the same 14,660 updates on two machines. Browser verification is still open."
@@ -1833,7 +1833,7 @@
       "title": "Shorten loading and smooth the first seconds of a running match",
       "state": "In two full-quality joins, the same four names arrived before control. The HUD took 418 ms in the earlier trace and 107 ms in the revised one. Both message textures and the feed kept their existing layouts in the revised trace.",
       "why": "The first steering input should work promptly in solo and split-screen play.",
-      "detail": "A full two-match browser check verified brief tab loss, a 30-second grace period, temporary bot coverage and live controls on return. Split-screen input recovered without carrying a held stick over refocus. A separate GPU restoration check rebuilt the score display. Timing on the next launch and on rejoin remains open."
+      "detail": "Build 67 passed the two-match browser test. A short tab switch left the ship alone. On the longer switch the bot started at 30 seconds and handed back the same ship. The first two inputs were confirmed after 171 ms and 115 ms. Both split-screen controls passed. One 60-second active browser flight each on Builds 67 and 68 included a death and respawn, with the other seats filled by bots. The slowest frames took 37.63 and 39.26 ms. These runs excluded loading."
     },
     {
       "id": "advice-gemini-top-level-opinion",
@@ -2076,9 +2076,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Detect a slow game even when pictures keep arriving",
-      "state": "The packaged Build 67 check caught a slow match on Circle. The browser published input about 60 times per second, but the game advanced only about seven ticks per second. Build 65 remains live.",
+      "state": "The unchanged Build 67 package passed all 86 desktop checks on a quiet run. Circle held 59.98 game ticks per second and drew 59.61 FPS. The earlier busy run drew 59.98 FPS while gameplay advanced at 7.16 ticks per second.",
       "why": "The input loop can keep running while the game falls behind. Our old check only asked whether each counter increased.",
-      "detail": "The desktop ran the host and browser together. We traced the first lobby vote to six-sector Circle. Diamond was the server startup setting. Both versions held 60 updates per second in two headless Diamond runs each on the 9900X. Those runs skipped the vote, so we need to check the real lobby and browser path on Circle. The candidate still has to pass the full packaged check."
+      "detail": "The vote selected Circle. The new report names the loaded map and measures frames and slow frames between the same two samples as the game clocks. It passed 171 checks, reproduced all four Windows verdicts and identified Circle in a fresh browser launch. The quiet desktop lost 575 ms at startup before the pilot launched. That delay still needs investigation."
     },
     {
       "id": "queue-size-pacing",
@@ -2761,6 +2761,17 @@
       "state": "Lesson parent assignments improved from 314 correct out of 504 to 504 out of 504. The 190 mismatches shared one underlying rule.",
       "why": "Deleting a temporary relay can remove a reward or effect that should belong to the wider scene. Disabling a sender can also turn the wrong object off.",
       "detail": "The comparison reads 565 links across ten lesson packages and counts each target once. An asteroid relay was taking its generated objects with it on update 182. A crate’s destruction effect disappeared on 302 while the actual reward survived. The corrected tests cover both of these, an activity change, a copy and two network restore paths. The runtime still represents one simultaneous instance per template."
+    },
+    {
+      "id": "gpu-recovery-panel",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "small",
+      "title": "Clear the warning after the graphics device recovers",
+      "state": "The old panel still covered gameplay 125 frames after a clean recovery. The fix cleared it when drawing resumed in one recovery and after two consecutive losses in a separate match.",
+      "why": "A player needs to see the match after a successful recovery. A genuine failure still needs an actionable report.",
+      "detail": "The earlier recovery check measured the score display and engine counters. The frozen-frame test hid the warning. The revised check fails if diagnostics still cover the game after recovery. Deliberately pinned diagnostics stayed available. After three unsuccessful recovery attempts the reload button was visible and clickable."
     }
   ],
   "log": [
@@ -8175,6 +8186,10 @@
     {
       "at": "2026-12-16T07:25:54Z",
       "what": "Now: Build 65 remains live. Build 67 passed 27,172 tests but ran slowly in the packaged browser check on Circle. Build 68 passed 52,196 rule comparisons and reproduced the same 14,660 updates on two machines. Browser verification is still open."
+    },
+    {
+      "at": "2026-12-16T07:53:57Z",
+      "what": "Imported 3 items from tl-1216-restore0754.json (1 added, 2 updated): Check graphics recovery and measure real time in flight"
     }
   ],
   "playtest": {
