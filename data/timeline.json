@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T15:42:45Z",
+  "updated": "2026-12-16T16:46:31Z",
   "now": {
     "at": "2026-12-16T15:42:45Z",
     "text": "Build 67 is live. Windows package verification continues for Build 68. Build 69 corrects the capital shield contact and a script ordering edge case. Two early frame pauses were traced to browser memory cleanup. Work continues on reducing the cause."
@@ -1575,9 +1575,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "The source inventory matched 231,932 components across 3,331 files. The code inventory classified 55,016 functions. Those counts describe the search area. They do not establish a behavior match.",
+      "state": "The original data scan covers 231,932 components across 3,331 files. The review inventory contains 55,016 functions. Checking the collision settings and motion expansion resolved three of 131 review flags.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
-      "detail": "Map selection, region events and the tutorial packages have targeted comparisons. Review which secondary systems, Escape Run specialists and non-gameplay components still need direct checks. Separate original recordings from complete bot matches in the remake."
+      "detail": "The 128 open flags have the lowest impact rating and cover nine topics. A flag can describe one part of a larger question. The latest review verified the two collision presets in use and compared motion bounds with recorded ships and a moving asteroid. Compound attachments during a sudden move and at the end of a step still need testing."
     },
     {
       "id": "silent-mine-blast-conquest",
@@ -2426,9 +2426,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The full check passed 639 tests in 38 files and all 52,196 primary comparisons in 108 seconds. A separate Escape Run check matched 563 checkpoints across Node, Chromium and Firefox.",
+      "state": "The full command passed 661 tests across 41 files in 109 seconds. All 52,196 primary comparisons passed. An additional study keeps 48 approved differences visible.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The primary total counts situations, including approved choices. An additional fitted-ship study keeps 48 expected differences visible. The script regression protects two existing listeners when another object appears. All 17 Piloting objectives completed. A second reward at the crate was intentional. The two drops have separate positions."
+      "detail": "A new area test grows from nine targets through 257 and back to zero, including after a network restore. A deliberately limited copy failed on target eleven. Another check verifies that a delayed child inherits activity from the correct parent and only listeners configured to hear it receive the event. The total of 52,196 counts scenarios, and stays separate from these regression tests."
     },
     {
       "id": "rules-expiring-trails",
@@ -2803,6 +2803,28 @@
       "state": "Guardians, Comet Storms and Plasma Storms could be blank on direct starts. Preparing words when the worker supplies the world fixed all three. Both halves of the split screen showed the label after launch.",
       "why": "A loading screen can be skipped during testing. A label should still be legible when the world arrives later.",
       "detail": "Tests now check missing glyphs even if the warning list fills up. Both new checks failed on the prior checker and passed with the change. A normal start, a direct start and a launch with the simulation worker disabled displayed the event correctly. Two active local pilots could see the label. Both type checks and 316 combined tests passed."
+    },
+    {
+      "id": "fx-geometry-sharing",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Share the fixed parts of effects across materials",
+      "state": "On Crown, 801 effect meshes used 590 fewer GPU buffers. Their static geometry used about 7 MiB less on the GPU and another 7 MiB less in CPU arrays.",
+      "why": "Several versions of the same effect can use different lighting or colour while keeping exactly the same shape.",
+      "detail": "All 4,032 static vertex and index streams retained the same contents and layouts. Twenty image pairs matched exactly across split screen and three moments in a fight. The tests also covered separate animation data and a simulated device rebuild. The effect pools kept their original capacity. Frame timing remains a separate check."
+    },
+    {
+      "id": "fx-load-release",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "small",
+      "title": "Release incomplete effects after a file fails",
+      "state": "Fixed three ways an incomplete effect could stay registered for future matches. This also keeps valid sibling effects available when another part fails.",
+      "why": "One section can finish loading while another is still retrying a missing file. Leftover copies can retain memory or enter the next warm-up.",
+      "detail": "All four failure cases reproduced before the change and passed with the fix. Tests cover a failed second section under two art settings, a replacement body with an unreadable glow layer and a missing ring on the unsplit probe. A second check kept six shader sections usable when the first model could not finish."
     }
   ],
   "log": [
@@ -8285,6 +8307,10 @@
     {
       "at": "2026-12-16T15:42:45Z",
       "what": "Now: Build 67 is live. Windows package verification continues for Build 68. Build 69 corrects the capital shield contact and a script ordering edge case. Two early frame pauses were traced to browser memory cleanup. Work continues on reducing the cause."
+    },
+    {
+      "at": "2026-12-16T16:46:31Z",
+      "what": "Imported 4 items from tl-geometry175.json (2 added, 2 updated): Reduced duplicate effect geometry and fixed partial loads. Added crowded-area and delayed activation tests. Reviewed three collision settings and motion flags."
     }
   ],
   "playtest": {
