@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T01:52:47Z",
+  "updated": "2026-12-16T02:45:21Z",
   "now": {
     "at": "2026-12-16T01:52:47Z",
     "text": "Build 65 remains live. The Build 66 server sent all 360 Crown updates. Two triggered an error in the comparison tool. The corrected check passed on the Xeon. A separate 24-client experiment avoided 9,576 unnecessary views. Uneven connections still cause long gaps."
@@ -1663,7 +1663,7 @@
       "title": "Ship-entry fix: small follow-ups from the review",
       "state": "From the review of 2026-12-06: if the one snapshot that carries a ship's neighbours is lost, that ship arrives the old way (never worse than before); a neighbour that enters on the very next snapshot gets no partners of its own. After entry a braking ship can still sit up to about 14 units off for a moment (the known limit, pinned as a failing test for a later fix).",
       "why": "Rare leftovers of the ship-entry fix; the last one is the visible remainder a later, persistent version would remove.",
-      "detail": "The Build 66 comparison reported four cuts it could not make. They came from the same two updates in both measurements. A trace of the actual sends showed all 360 updates went out. Both flagged updates fit in five packets apiece, at most 849 bytes each including the header. The updated check counts compressed parts and passed on the Xeon with the same network limits."
+      "detail": "The Build 66 comparison reported four cuts it could not make. They came from the same two updates in both measurements. A trace of the actual sends showed all 360 updates went out. Both flagged updates fit in five packets apiece, at most 849 bytes each including the header. The updated check counts compressed parts and passed on the Xeon and laptop with identical byte counts. Allowing even one extra byte caused the new test to fail."
     },
     {
       "id": "perf-lift-gpu-answer-slower",
@@ -2505,9 +2505,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Keep the exact direction on an unsteered launch",
-      "state": "Build 66 has passed the replay check on Node, Chromium, Firefox and WebKit. Each engine agreed across all 49 tables at setup and on 14,660 updates. There were zero raw browser differences. The full release suite is running.",
+      "state": "Node, Chromium, Firefox and WebKit agreed on all 49 tables at setup and throughout 14,660 updates on Build 66. Three map checks and two Freeplay recordings exposed older launch expectations.",
       "why": "The direction used for clearance should match the direction that moves a ship out of its launch point.",
-      "detail": "At setup the four earlier input recordings identified 96 retained launch directions and 16 position changes. In a separate 12v12 match the previous home direction recovered the original results through update 899. Restoring the old wave direction too recovered all 1,201 pairs of state checks. The new test checks the opening and the finish separately."
+      "detail": "On three maps, the new direction changed 15 positions and 30 velocities among 72 launches. Restoring the old formula reproduced all 339 ship records. Restoring only the initial and wave launch paths in Freeplay recovered every prior state and event in 3,600 updates. The new map checks require all 12 ships on each side to start at the right position and speed."
     },
     {
       "id": "rules-surviving-cloak",
@@ -2683,7 +2683,29 @@
       "title": "Skip building updates a slow connection cannot use",
       "state": "In a 24-client test on the Xeon, the server built 4,358 views instead of 13,934. The bytes sent matched in four runs. It kept 203 views on average, down from 585.",
       "why": "Building a separate picture of the game for a connection that must wait costs other players time and memory.",
-      "detail": "The server still forwarded roster changes and events. Average CPU time fell from 16.94 to 15.69 ms per update in that simulation. The slowest 1% of updates did not improve. When only half the connections were slow, the server avoided 4,296 of 17,253 views with no clear timing change. These were simulated links."
+      "detail": "The server still forwarded roster changes and events. Average CPU time fell from 16.94 to 15.69 ms per update in one simulation. The slowest 1% did not improve. A second test saved 4,296 of 17,253 views. The outgoing bytes also matched in six more paired tests covering other connection types, compression and recovery settings."
+    },
+    {
+      "id": "net-early-takeover-contact",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Use a received turn before predicting a collision",
+      "state": "Build 66 is withheld. One pilot taking a bot’s seat saw the same early collision on three pictures. The server first recorded contact two updates later. All 15 inherited control frames matched.",
+      "why": "When a pilot takes over a moving ship, even a short false push can leave a small jump on screen.",
+      "detail": "The other ship had stopped, and the client had that command before it received the whole next update. Using movement from the next complete input list removed the error in all 50 pictures outside real collisions. Firing, aim and local controls stay on the current update. All 12 takeover checks passed on the candidate. Further replays and a new release suite are required."
+    },
+    {
+      "id": "fx-curve-lookup",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Reduce memory used to prepare effect curves",
+      "state": "The full effects library took a median 444 ms to prepare on the laptop, down from 481. The Xeon took 619 ms, down from 647. Sampled allocations fell about 33 MB on both machines.",
+      "why": "Checking for duplicate curves built long temporary text strings during loading.",
+      "detail": "The new lookup checks the exact numbers before sharing a curve. All 63,060 evaluation results matched across 3,728 curves. Removing the final comparison made two different curves collide in a test. The full library kept all 2,647 definitions, 319 models and 369 drawing batches. This measures library preparation in Node. Browser frame times need a separate check."
     }
   ],
   "log": [
@@ -8038,6 +8060,10 @@
     {
       "at": "2026-12-16T01:52:47Z",
       "what": "Now: Build 65 remains live. The Build 66 server sent all 360 Crown updates. Two triggered an error in the comparison tool. The corrected check passed on the Xeon. A separate 24-client experiment avoided 9,576 unnecessary views. Uneven connections still cause long gaps."
+    },
+    {
+      "at": "2026-12-16T02:45:21Z",
+      "what": "Imported 5 items from tl-1216-0245.json (2 added, 3 updated): Trace early contact during a bot takeover and measure effect setup"
     }
   ],
   "playtest": {
