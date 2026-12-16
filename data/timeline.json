@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T09:28:18Z",
+  "updated": "2026-12-16T09:28:19Z",
   "now": {
     "at": "2026-12-16T09:20:08Z",
     "text": "Build 67 is live. The hosted service and package checks passed. The fresh browser flight is next. Build 68 fixes direct-start captions and a warning after graphics recovery. Work continues on long waits when packet loss combines with uneven delay."
@@ -2074,9 +2074,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "One browserless pilot held 60 simulation ticks per second in three new Cross runs. At 200 ms with 3% loss it received 58.5 updates per second. Variable delay alone gave 59.5. Both together gave 12.9, and the longest pause reached 316 ms.",
+      "state": "In four live-protocol trials at 200 ms, 3% packet loss and highly variable delay, an experimental gateway delivered 16–27 updates per second versus 10–16 on the control. No mismatches or disconnections on those paths.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "The host paced 1,619 updates in the 39-second combined case. Switching off repair improved one later Crown trial and hurt a Cross trial. Keep repair enabled. Tests now replay two real sequences of packet sizes and timing in the Rust simulator. They also check prediction lead against the whole nominal round trip on variable-delay links. The severe case remains open."
+      "detail": "Testing a 60 KB/s limit exposed a cost. On Cross the experiment disconnected while the current gateway stayed connected. On Crown with both loss and the rate limit, the control lost its pilot. Keep the current gateway and the existing high-ping policy. The tests use a local link simulator and a real predicting client."
     },
     {
       "id": "release-check-speed",
@@ -2470,9 +2470,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "In three earlier Chrome joins, the displayed simulation stayed on one update for 192, 321 and 246 ms while callbacks kept arriving. In each case the client had reached its 60-update prediction limit.",
+      "state": "The fresh Build 67 browser flight on the private server reached 59.9 world updates per second and 59.5 FPS. Two frames took over 50 ms, none over 100 ms. The flight window lasted 10.58 seconds.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "The diagnostic records frame callbacks, world steps, published states and received ticks separately. It excludes long gaps in the callback itself when measuring stationary game counters. The cause of the delayed snapshots is still under investigation."
+      "detail": "On a loaded test desktop a separate launch drew 60 FPS while advancing just seven game ticks per second. The same package passed all 86 checks after the load fell. A new reporter counts frames during the observation window, without the time spent loading, and reports when the slow-frame sample buffer runs out."
     },
     {
       "id": "net-queue-replay",
@@ -2802,7 +2802,7 @@
       "title": "Show event labels when a match skips the loading screen",
       "state": "Guardians, Comet Storms and Plasma Storms could be blank on direct starts. Preparing words when the worker supplies the world fixed all three. Both halves of the split screen showed the label after launch.",
       "why": "A loading screen can be skipped during testing. A label should still be legible when the world arrives later.",
-      "detail": "The release check now counts missing characters even after its warning list fills. Two new tests failed on the earlier checker and passed with the fix. All 316 combined checks and both type checks passed."
+      "detail": "Tests now check missing glyphs even if the warning list fills up. Both new checks failed on the prior checker and passed with the change. A normal start, a direct start and a launch with the simulation worker disabled displayed the event correctly. Two active local pilots could see the label. Both type checks and 316 combined tests passed."
     }
   ],
   "log": [
@@ -8253,6 +8253,10 @@
     {
       "at": "2026-12-16T09:28:18Z",
       "what": "Verified private server 637d357c1 at 2026-12-16T09:25:36Z · Chrome launched on the first attempt in 129 ms. All 82 hosted checks passed with zero browser or HTTP errors, including the WebTransport flight and the expected WebSocket refusal. The optional password check was skipped. The game held 59.9 ticks per second. The server was healthy afterward."
+    },
+    {
+      "at": "2026-12-16T09:28:19Z",
+      "what": "Imported 3 items from tl-1216-flight67.json (3 updated): Verify the hosted match and record mixed results on bandwidth limits"
     }
   ],
   "playtest": {
