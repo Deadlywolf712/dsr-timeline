@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T22:57:22Z",
+  "updated": "2026-12-16T22:57:23Z",
   "now": {
     "at": "2026-12-16T22:32:00Z",
     "text": "Build 68 is live. The server is healthy and 61 hosted checks passed. A full browser flight is next. Build 69 is in local review. A separate rendering change preserved six images while cutting empty particle draws."
@@ -2435,9 +2435,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "All 52,196 primary comparisons and 726 tests across 48 files passed in 160 seconds. The additional fitted-ship study keeps 48 approved differences visible.",
+      "state": "On a private branch, 52,196 primary comparisons and 729 tests in 48 files passed in 129.5 seconds.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "Six more files are part of every full run. They cover contacts, including overlapping trails and area boundaries. A separate area check grows from nine targets through 257 and back to zero, including after a network restore. The comparison count covers situations and is separate from the number of regression tests."
+      "detail": "The latest three tests check a rising target, an offset shield and a station whose origin is 75 units below its colliders. All three exposed the prior problem. The comparison total counts situations, and a single change may affect many of them."
     },
     {
       "id": "rules-expiring-trails",
@@ -2479,9 +2479,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "A desktop package test drew 59 frames per second while the world advanced at 46 updates per second. A separate 150-second test on the same revision held 60 updates per second through three relaunches. Build 67 is still live.",
+      "state": "Build 68 on the private server ran at 59.9 world updates per second and 59.7 FPS after launch. It had one frame over 50 ms and none over 100 ms in 10.62 seconds.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "Two repeats of a 45-second browser and predicting peer test covered a clean link and a 100 ms link with 1% loss. All 261 checked views matched. The measurement tool now sends Leave before closing when a saved result is required. An abrupt browser exit took 19 seconds to clear. The server timeout and reconnect rules are unchanged."
+      "detail": "All 82 hosted checks passed, including a real browser over WebTransport. The optional password check was skipped. The server was healthy afterward. This short trial measures launch and continued progress. Sustained smoothness still needs longer tests."
     },
     {
       "id": "net-queue-replay",
@@ -2911,6 +2911,28 @@
       "state": "During a 59-second flight the longest gap was 55.6 ms. Chrome spent 44.8 ms compacting memory inside that gap, including 20 ms moving objects and updating references.",
       "why": "Timings from different threads can overlap. A long frame can continue even after the next game state is ready.",
       "detail": "The two later major collections took 15 ms and 9 ms. Another diagnostic removed every particle draw and still reproduced the long cleanup. We are measuring how much memory the game holds after entering play, including the cost of keeping graphics ready."
+    },
+    {
+      "id": "rule-follow-height",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Keep an effect attached at the right height when a target moves",
+      "state": "An effect aimed horizontally after its target rose eight units. The new version followed it at 53.1 degrees. It also preserved a shield offset and the mining station’s true origin.",
+      "why": "A point on a collision surface can sit above or below the object it belongs to. The game needs the offset from the object to follow it correctly.",
+      "detail": "Across five comparisons of 270,853 event records, 14 hit positions changed by one floating-point step. Damage and target identities matched. Three saved matches also changed the coordinates stored on their targets. Independent replay is in progress."
+    },
+    {
+      "id": "gpu-loading-memory",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Avoid repeating shader and model preparation while loading",
+      "state": "A browser test checked 96 reused shader expansions against fresh results. Every text matched exactly. A preliminary comparison with a model-loading change estimated 118 MiB fewer temporary allocations before readiness.",
+      "why": "Much of the memory the browser has to clean up during the first seconds of play was created while preparing the scene.",
+      "detail": "The time to become ready was about 15.4 seconds in both sampled runs. The next test measures actual cleanup pauses. A separate check found that reusing a model packet in a conversion tool could corrupt its colours. The updated loader passed 175 tests and both type checks."
     }
   ],
   "log": [
@@ -8461,6 +8483,10 @@
     {
       "at": "2026-12-16T22:57:22Z",
       "what": "Verified private server 3a97dfaac at 2026-12-16T22:54:53Z · Chrome launched on the first attempt in 269 ms. All 82 hosted checks passed with no HTTP or browser errors. The flight averaged 59.9 updates per second and 59.7 FPS. One frame took over 50 ms. WebTransport, WebSocket refusal and server health passed. Optional password entry was skipped."
+    },
+    {
+      "at": "2026-12-16T22:57:23Z",
+      "what": "Imported 4 items from tl-1216-flight68.json (2 added, 2 updated): Verify the hosted Build 68 flight and track target motion and shader preparation."
     }
   ],
   "playtest": {
