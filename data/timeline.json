@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T13:42:17Z",
+  "updated": "2026-12-16T14:29:26Z",
   "now": {
     "at": "2026-12-16T13:42:17Z",
     "text": "Build 67 is live. Build 68 passed 27,230 tests, with 193 skipped. Four engines agreed on 14,660 replay updates. Package checks in the browser continue. A separate Mining Colony fix passed two drill cycles. Station shield wake-ups are under review."
@@ -691,11 +691,11 @@
       "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-04",
+      "size": "medium",
       "title": "Graphics hitch-hunting measurement harness [B5]",
-      "state": "Built and used for heap snapshots and late-frame traces, not landed on main; two upload-census runs never ran.",
-      "why": "Decide whether to land the harness with tests or archive it, and rerun the R4a/R4b upload censuses to rank remaining GPU work.",
-      "detail": "",
-      "size": "medium"
+      "state": "The new graphics test checks which settings actually took effect. Ten hardware sessions used their requested switches. A separate flight reporter found all five planted stalls and none in the controls.",
+      "why": "Compare the intended settings and identify the slow part of a real flight before changing the renderer.",
+      "detail": "The first settings check failed 15 tests because comparisons inherited default features. After the fix, the effects replay and game reported the intended switches. Three sampled frames matched between the reference and alternate effects setup. The flight trace reports 35 fields and nine causes. The two earlier upload studies are recorded under remaining GPU work."
     },
     {
       "id": "gpu-switch-warmbudget",
@@ -1960,9 +1960,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The team has verified 17 groups of gameplay and physics fixes since 15 December. Thirteen are live, three are in Build 68, and the Mining Colony fix is in the next build under test.",
+      "state": "Eighteen groups of gameplay and physics fixes have been verified since 15 December. Thirteen are live, three are in Build 68 and two are in Build 69. The remaining total is unknown.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 65 shipped eight corrections and Build 67 shipped five more. Build 68 covers target selection on exact ties, arrivals between overlapping sectors, and ownership of generated objects in lessons. A new Mining Colony case exposed a difference outside the existing comparison set. The total number of remaining differences is unknown."
+      "detail": "Build 65 shipped eight corrections and Build 67 shipped five more. Build 68 covers target selection on exact ties, arrivals near overlapping sectors and lesson object ownership. Build 69 restores wake-ups on drill retraction and station shield activation. A further check of capital power cores is underway."
     },
     {
       "id": "effects-finish-line",
@@ -1992,9 +1992,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Four one-minute runs of the Build 68 candidate held 60 simulation updates per second and matched all 7,676 checked views. Each run carried 24 local control streams with up to three clients running prediction.",
+      "state": "Four one-minute runs of the Build 68 candidate held 60 simulation updates per second and matched all 7,676 checked views. All 24 local seats sent controls. Up to three clients ran prediction.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "Cross and Crown delivered 56 to 59 updates per second on average. The longest interval between updates was 197 ms. CPU headroom limited prediction to three clients on the test host. A previous trial reached four on Cross. These local Rust WebTransport checks exclude rendering. A full match with 24 independently predicting clients remains open."
+      "detail": "The host published 56 to 59 updates per second. The longest delivery gap was 70 ms among predicting clients and 197 ms among observers. A previous trial reached four predicting clients. These local Rust WebTransport tests exclude rendering. A full match with 24 independently predicting clients remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2426,9 +2426,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The packaged Build 68 source passed all 52,196 primary cases in 94.65 seconds on the laptop. The same 571 tests across 31 files passed on the Xeon in 124 seconds. Build 67 covered 51,692 cases.",
+      "state": "The expanded command passed 631 tests in 37 files and all 52,196 primary cases in 104 seconds on the laptop. A deliberately skipped station test on the Xeon produced a failure and no case total.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The 52,196 cases include 25,664 original callback results, 8,587 traces, 10,978 calculated answers, 68 regression cases, 20 owner choices and 6,879 additional replay cases. The extra fitted-ship comparison separately records 48 expected differences from the approved Engineer armor delay. A complete pass establishes agreement only on the cases covered."
+      "detail": "The six additional files cover sleeping bodies, arrival sectors, asteroid motion and restored contacts. The report shows test counts separately. The 52,196 primary cases include 25,664 original callback results, 8,587 traces, 10,978 calculations, 68 regressions, 20 owner choices and 6,879 additional replay cases. Fitted ships also produced 48 expected differences from the approved Engineer armor delay."
     },
     {
       "id": "rules-expiring-trails",
@@ -2470,9 +2470,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "The fresh Build 67 browser flight on the private server reached 59.9 world updates per second and 59.5 FPS. Two frames took over 50 ms, none over 100 ms. The flight window lasted 10.58 seconds.",
+      "state": "A Build 68 package test drew 59 frames per second while the world advanced at 46 updates per second. The host lost 2.6 seconds during the sampled part of the flight. Build 67 remains live pending a repeat.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "On a loaded test desktop a separate launch drew 60 FPS while advancing just seven game ticks per second. The same package passed all 86 checks after the load fell. A new reporter counts frames during the observation window, without the time spent loading, and reports when the slow-frame sample buffer runs out."
+      "detail": "On a separate 9900X, the same revision and Circle layout held 60 updates per second. A 150-second 1080p test logged 9,000 frames, three deaths and three relaunches. The longest frame took 37.94 ms. The local correction was 3.93 game units and the largest remote correction was 7.68. None snapped. These are independent sessions on different systems."
     },
     {
       "id": "net-queue-replay",
@@ -2789,9 +2789,9 @@
       "since": "2026-12-16",
       "size": "small",
       "title": "Check when a whole group of resting objects wakes",
-      "state": "A retracting Mining Colony drill missed two wake-ups in a Cross test. The fix wakes the nearby object on updates 375 and 1,094, leaves the two farther objects asleep, and wakes nobody when the obstacle clears on update 675.",
+      "state": "After damage, resting objects now wake when a shield returns on Mining and Research stations. In the tested conditions, Mining recharged on update 300. Research recharged on 91 after losing three generators.",
       "why": "A new object near one end of an overlapping group can wake a distant member. A nearby disconnected group must stay asleep.",
-      "detail": "The original solver supplied 312 activation readings across 78 objects in ten layouts. These agree for the host, a copied world and a restored network state. The game test used an added station in Cross with normal timers. All 117 focused tests passed and five match recordings stayed identical. A separate investigation covers raising station shields."
+      "detail": "The shield study covered 22 static sphere additions using the original solver. The drill can regain its shield below the playfield. Rising with that shield active does not register it a second time. Only newly enabled parts trigger the wake-up. A separate study measured 312 activation states for 78 bodies near the retracting drill. Both fixes are in the next development build."
     },
     {
       "id": "hud-direct-event-labels",
@@ -8269,6 +8269,10 @@
     {
       "at": "2026-12-16T13:42:17Z",
       "what": "Now: Build 67 is live. Build 68 passed 27,230 tests, with 193 skipped. Four engines agreed on 14,660 replay updates. Package checks in the browser continue. A separate Mining Colony fix passed two drill cycles. Station shield wake-ups are under review."
+    },
+    {
+      "at": "2026-12-16T14:29:26Z",
+      "what": "Imported 6 items from tl-measured166.json (6 updated): Record station fixes, distinguish primary comparisons from tests, and report the slow package flight alongside independent hardware results."
     }
   ],
   "playtest": {
