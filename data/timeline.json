@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T04:46:02Z",
+  "updated": "2026-12-16T05:10:39Z",
   "now": {
     "at": "2026-12-16T04:46:02Z",
     "text": "Build 65 is live. Build 67 is packaged. Six of 13 release test groups have passed. Browser checks are waiting for a quiet desktop. The next build has separate changes to collision ordering, effects and ship rendering."
@@ -1064,14 +1064,14 @@
     },
     {
       "id": "tools-finish-data-table-audit",
-      "lane": "to-do",
+      "lane": "building",
       "area": "tools-and-tests",
       "since": "2026-12-04",
-      "title": "Finish the interrupted original data-table audit and check 376 structure heights [TL-01]",
-      "state": "Stopped part way on 2026-12-04; needs resuming or restarting.",
-      "why": "Maps, events, regions, nebulae, tutorial data, masses, prop shapes, collision meshes, and touch bounds are still unread, and 376 structure objects differ in height.",
-      "detail": "",
-      "size": "large"
+      "size": "large",
+      "title": "Check original data tables and trace missing structure heights [TL-01]",
+      "state": "The updated comparison matched horizontal position and heading on all 3,879 retained objects. It found 317 omitted local heights after earlier fixes. Of these, 139 differ by less than 0.001 units. The old count of 376 had no object list.",
+      "why": "A manager, the unit it spawns and a visual effect can have different positions. Check where the game uses each height before changing it.",
+      "detail": "Earlier comparisons covered 44 regions, 177 map slots, all 15 tutorial packages, 632 rigid bodies, 34 collision meshes and 44 touch bindings. The current test supplies the omitted values in a separate build and records reads. The remaining review includes non-spherical inertia, event timing and visual placement."
     },
     {
       "id": "triage-f10",
@@ -1561,14 +1561,14 @@
     },
     {
       "id": "tools-unswept-original-domains",
-      "lane": "to-do",
+      "lane": "building",
       "area": "tools-and-tests",
       "since": "2026-11-28",
+      "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "Not started (catalogued as uncovered in the rules-status check).",
-      "why": "211 non-rule component types, AI secondary weapon tables, Escape Run specialist tables, 2,000+ sector/region files, and full-match recordings have not yet had a line-by-line sweep.",
-      "detail": "",
-      "size": "large"
+      "state": "The source inventory matched 231,932 components across 3,331 files. The code inventory classified 55,016 functions. Those counts describe the search area. They do not establish a behavior match.",
+      "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
+      "detail": "Map selection, region events and the tutorial packages have targeted comparisons. Review which secondary systems, Escape Run specialists and non-gameplay components still need direct checks. Separate original recordings from complete bot matches in the remake."
     },
     {
       "id": "silent-mine-blast-conquest",
@@ -2529,7 +2529,7 @@
       "title": "Separate stale game updates from delayed controls",
       "state": "In the two-pilot test the server held 60 updates per second. Both clients received at least 59.7 updates per second at 100 ms round trip with 1% loss. With 200 ms and 3% loss, they received 57 to 59.",
       "why": "A pilot can be steering normally and still be looking at an old picture. Each direction needs its own timing.",
-      "detail": "With ±50 ms of additional variation, the two-pilot test fell to 9–14 updates per second. In a separate comparison with 15 pilot runs per setting, an experimental queue reduced the median longest gap from 420 to 325 ms. Four pilots disconnected with the current queue and two with the experiment. Delivery rates were similar, and one gap still reached 946 ms. The experiment stays out of Build 67."
+      "detail": "With ±50 ms of variation, delivery fell to 9–14 updates per second in the two-pilot test. In a separate comparison, an experimental queue reduced the median longest gap from 420 to 325 ms across 15 pilot runs per setting. In 24 paired simulated links with the same nominal delay and loss, the time spent looking at a state at least 500 ms old fell from 35% to 21%. The longest gaps remained mixed. Deep buffering showed no gain. The experiment stays out of Build 67."
     },
     {
       "id": "physics-impact-height",
@@ -2714,9 +2714,20 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Check full 12v12 bot matches on every Conquest layout",
-      "state": "Seven of nine layouts reached a natural win and passed the simulation checks through 15 seconds after the result. The other two are running.",
+      "state": "All nine Conquest layouts reached a natural result. The checker covered 300,502 simulation updates, 87 captures and 5,052 death events including non-player objects. No violations appeared.",
       "why": "A short recording can miss failures late in a match or during the transition after a win.",
-      "detail": "The checks cover event loss, score changes, invalid numbers, table capacity and references to removed objects. The results include wins with tickets remaining on both sides and wins after one side ran out. These runs use bots and exercise the simulation alone."
+      "detail": "Six games ended on tickets and three ended with both teams still holding tickets. The checker continued for 15 seconds after each win. Two more games with test-only capital visits covered 117,980 updates and 45 captures. Both visitors escaped. Tickets stayed frozen during each visit and resumed afterwards. These simulations exercise bot crews. Human crew transfers remain open."
+    },
+    {
+      "id": "rules-warp-in-overlap",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-16",
+      "size": "medium",
+      "title": "Keep ships in their original sector during a capital ship arrival",
+      "state": "The five-sector Cross and three-sector Crown each have a narrow overlap with one arrival slot. The original registers a ship in the first sector that contains it. The arrival sweep could destroy a ship already assigned to the neighbouring sector.",
+      "why": "A pilot in the previous sector should survive the arrival. A pilot fully inside the arrival sector should still be caught.",
+      "detail": "Both tests reproduced a wrong death on update 64 of the staged countdown. The next build spares the ship on the boundary and preserves both controls. The same outcomes passed through a world copy, a full network restore and a partial update. The laptop passed 97 tests in seven files and both type checks. Live matches still keep bot visits disabled."
     }
   ],
   "log": [
@@ -8095,6 +8106,10 @@
     {
       "at": "2026-12-16T04:46:02Z",
       "what": "Now: Build 65 is live. Build 67 is packaged. Six of 13 release test groups have passed. Browser checks are waiting for a quiet desktop. The next build has separate changes to collision ordering, effects and ship rendering."
+    },
+    {
+      "at": "2026-12-16T05:10:39Z",
+      "what": "Imported 5 items from tl-1216-0510.json (1 added, 2 updated, 2 moved): Check all nine layouts and the capital ship arrival boundary"
     }
   ],
   "playtest": {
