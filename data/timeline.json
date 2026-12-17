@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T09:06:17Z",
+  "updated": "2026-12-17T09:43:51Z",
   "now": {
     "at": "2026-12-17T09:06:17Z",
     "text": "Build 71 is live. All 83 hosted browser checks passed. The private branch is testing grenade contacts, ray crossings and incoming-shot warnings. The next performance check targets memory cleanup and long gaps between page callbacks."
@@ -2376,9 +2376,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find the pause several seconds after joining a fight",
-      "state": "Five browser flights recorded 11,789 pictures. Of ten gaps longer than 50 ms, three included substantial memory cleanup, one involved a name change on the HUD and six remain unexplained.",
+      "state": "In eight local flights on two machines, normal startup led to eight gaps over 33 ms in 149 seconds. The other 149 seconds had none after the test browser collected memory before launching the ship.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "The test matched 11,778 requests to simulation responses. One slow frame had fresh state ready in 4.8 ms. The browser then spent almost 49 ms collecting memory. Separate induced pauses verified that the simulation or the connection can hold a ship still while pictures keep arriving. No synchronous replay appeared in those ten long intervals."
+      "detail": "The order was reversed on both machines. On Diamond the worst intervals were 82.94 and 80.99 ms normally, then 25.17 and 29.78 ms with early cleanup. On Circle, both normal runs crossed 33 ms. The browser’s debugging tools moved the work in this experiment. The game still needs an ordinary-browser fix."
     },
     {
       "id": "physics-touching-hull",
@@ -3102,9 +3102,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Preserve the timing of the worst frame during a stall",
-      "state": "Two network flights paired 5,341 page requests to their worker publications and reads. A separate test of the new report paired 2,052 more. It checks the main thread’s collection times separately from the page’s own work.",
+      "state": "The private build records the prior frame and the peak of a stall separately. Four network flights paired 11,212 requests with publication and read times. All seven delays over 50 ms had a new view ready within 20 ms.",
       "why": "The busiest stage in one frame should be compared with the delay that follows it.",
-      "detail": "The report uses request IDs and shared clock markers. It counts nested cleanup events only once. The ordinary network path reports actual worker publications. The forecast-specific checks still require their own markers."
+      "detail": "The opt-in browser trace uses two clock markers and combines overlapping garbage collection events. The logging change passed 333 checks and kept all 22,140 steps of five saved matches identical. Two large gaps without a main-thread collection remain under investigation."
     },
     {
       "id": "physics-cargo-pose",
@@ -3171,6 +3171,28 @@
       "state": "Build 71 served all 4,297 paths in 24 scenes. Six normal launches and all 32 effects tests passed. The two-target cloud pass increased the set of GPU programs from 231 to 232.",
       "why": "A check that pins the full set must keep detecting changes to existing shaders.",
       "detail": "The original release run flagged old program lists. All 231 earlier programs kept the same shader code and pipeline settings after looking up their indices. A separate control detected a changed cloud program and a changed earlier program. All 640 checks in the combined graphics and allocation rerun passed."
+    },
+    {
+      "id": "hud-pilot-score",
+      "lane": "building",
+      "area": "interface",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Keep pilot names clear of the score",
+      "state": "The private GPU display hides a name where it overlaps the score or tip, and dims the parts of the ship marker that intersect. Other names and the position of each marker stay unchanged.",
+      "why": "Two names obscured the title and scoring rate during a launch on Cross. A marker could also cover the red team’s score.",
+      "detail": "A held Cross frame placed two tags in the observed overlap positions. Only pixels in the two marker regions changed. Repeating the new frame gave an identical picture. The Xeon passed 183 checks, and the original-file comparison also passed on the 9900X."
+    },
+    {
+      "id": "gpu-effects-shared-geometry",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Share the fixed rectangle used by effects",
+      "state": "One full-quality Circle flight created 19,442 GPU buffers by launch. No new buffer appeared over the next 30 seconds. A separate inventory found 384 effect batches with identical rectangle data.",
+      "why": "Each batch draws distinct particles. The four corners and six indices of the rectangle are identical.",
+      "detail": "The experiment keeps the instance data for each view separate. The checks cover shape, draw order, device recovery and the costs of preparing and playing a match. A smaller buffer count alone does not establish smoother play."
     }
   ],
   "log": [
@@ -8841,6 +8863,10 @@
     {
       "at": "2026-12-17T09:06:17Z",
       "what": "Now: Build 71 is live. All 83 hosted browser checks passed. The private branch is testing grenade contacts, ray crossings and incoming-shot warnings. The next performance check targets memory cleanup and long gaps between page callbacks."
+    },
+    {
+      "at": "2026-12-17T09:43:51Z",
+      "what": "Imported 4 items from tl-1217-0943.json (2 added, 2 updated): Separated the cost of memory cleanup after launch on two machines. Checked the private score fix and started testing shared effect geometry."
     }
   ],
   "playtest": {
