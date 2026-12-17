@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T21:21:03Z",
+  "updated": "2026-12-17T21:54:49Z",
   "now": {
     "at": "2026-12-17T21:21:03Z",
     "text": "Build 74 is live. Build 75 matched all 14,660 replay updates across four engines and is in full testing. A separate Arc Cannon experiment corrected both missed hits and false hits on tilted shots."
@@ -2751,9 +2751,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Build 74 has 34 groups of corrections live since December 15. Three more in Build 75 cover hit credit across respawns, recharge timing and rotating defenders. The complete test run is in progress.",
+      "state": "38 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in Build 75 and one is in Build 76.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Node, Chromium, Firefox and WebKit agreed on all 14,660 recorded multiplayer updates, including raw floating-point values. The candidate also passed 434 focused tests, both type checks, 46,410 simulation checks and two runs of five full match recordings. The engine comparison checks agreement between platforms. It cannot prove every game rule is correct."
+      "detail": "Build 75 matched all 14,660 replay updates across four engines. The full release tests are running. The Build 76 Arc Cannon work passed 316 focused tests, two TypeScript checks, 46,410 simulation checkpoints and two runs of all five match recordings."
     },
     {
       "id": "effects-finish-line",
@@ -3140,9 +3140,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "Build 74 averaged 59.46 FPS during 10.7 seconds of live play. Three frame intervals exceeded 33 ms. Two measured 82.8 and 55.3 ms. Neither of those two had a rewind or a new graphics pipeline.",
+      "state": "A new Windows test saw local motion after 29 ms at first join and 621 ms on a later rejoin. The browser sent the rejoin key in 3.9 ms. A simulation request already in progress took 275 ms, including 265 ms inside the simulation interval.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "A separate 60-second flight on another machine produced 3,600 frames, one 38.4 ms interval and none over 50 ms. In a Windows test, input reached prediction in 294 ms at entry and 415 ms on a fresh join while the page kept drawing. Another test machine measured 26 and 30 ms. Identifying where that extra time went requires a trace of each stage."
+      "detail": "A controlled test reproduced all 19 updates of the recovery from the observed clocks. Skipping corrections showed steering in four updates instead of seven but used older information about other ships. Reducing the work per request also delayed the turn by one or two updates. Both experiments remain out. The initial pause is still under investigation."
     },
     {
       "id": "net-queue-replay",
@@ -3470,9 +3470,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Reduce the time spent replaying matches in tests",
-      "state": "On one test machine the quick rules check took 62 seconds with one worker and 32 with four. The full check took 204 seconds and 133 seconds respectively. Both comparisons returned identical results.",
+      "state": "The Build 75 release check spent 17 seconds on the app types and four on simulation types. Replaying the 46,410 simulation checkpoints took 139 seconds on the same machine. The full Build 74 suite took about 2½ hours.",
       "why": "The tests that simulate long matches are expensive. Changing how they load must preserve the rules, the simulation state and the checks that can fail.",
-      "detail": "The new worker option defaults to one and preserves the standard test runner. A separate experiment with native module loading shortened a long lesson test by 36.7% but failed on six files that inspect exported functions. It stays out of release testing."
+      "detail": "On one machine, four test workers reduced the quick rules check from 62 to 32 seconds and the full check from 204 to 133 seconds with equal coverage. Native module loading broke six tests that inspect exports. Release testing still uses the standard loader."
     },
     {
       "id": "rules-recharge-interval",
@@ -3514,9 +3514,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep an Arc Cannon’s damage area on its tilted beam",
-      "state": "The beam could angle up or down while the area around it stayed level. Across 42,768 targeted placements the old test build missed 316 contacts and counted 342 extra ones. The experimental change matched the independent geometric calculation on all of them.",
+      "state": "A tilted shot now uses the firing height of its own muzzle and the slope of the beam. The previous calculation missed 316 hits and added 342 false ones across 42,768 targeted placements. The new one agreed with all 42,768 independent calculations.",
       "why": "A target close to a tilted beam can otherwise take damage outside its range or escape damage inside it.",
-      "detail": "Both emitters were checked across nine combinations of pitch and roll, including 126 placements very close to the edge. In controlled damage tests 19 of 90 pilot placements changed result. In one 12v12 recording 43 of 9,240 updates changed contact or effect coordinates, with no change to health or deaths. The visual beam and its light now follow the contact in the experiment. This work is separate from Build 75."
+      "detail": "In controlled tests of a Vindicator, 11 shots now hit and eight now miss. In 20 visual checks the largest gap between the zap or light and its intended attachment fell from 13.95 game units to below 0.00001. In two recorded matches only coordinates changed. The two machines agreed on all four control streams. This is private Build 76 work."
     }
   ],
   "log": [
@@ -9339,6 +9339,10 @@
     {
       "at": "2026-12-17T21:21:03Z",
       "what": "Now: Build 74 is live. Build 75 matched all 14,660 replay updates across four engines and is in full testing. A separate Arc Cannon experiment corrected both missed hits and false hits on tilted shots."
+    },
+    {
+      "at": "2026-12-17T21:54:49Z",
+      "what": "Imported 4 items from tl-recovery-2154.json (4 updated): Trace first steering, check the moving beam and measure time spent checking the release."
     }
   ],
   "playtest": {
