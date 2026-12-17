@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-16T23:56:20Z",
+  "updated": "2026-12-17T00:48:55Z",
   "now": {
     "at": "2026-12-16T23:56:20Z",
     "text": "Build 68 remains live. Build 69 passed the four-engine replay and the full rules check. Two allocation tests flagged the release suite and passed separately. Build 70 corrects target height and model buffer reuse. Predicting asteroid motion is faster in a separate trial."
@@ -1613,10 +1613,10 @@
       "lane": "building",
       "area": "tools-and-tests",
       "size": "small",
-      "title": "Count the whole banner draw in memory tests",
-      "state": "The original test flagged a 9.2-byte sample once. Both releases passed 16 fresh runs each on two other machines. A separate experiment exposed a blind spot in the test.",
+      "title": "Catch memory use when the compiler moves work into the caller",
+      "state": "A deliberately added 56-byte banner allocation escaped the old warm test. Both ship label tests missed a 32-byte allocation. The revised checks catch each case with the original limits.",
       "why": "The JavaScript engine can charge an allocation to the calling function. Checking only certain source files can then miss a real problem.",
-      "detail": "A deliberate allocation of roughly 56 bytes per frame passed the original warm test. The revised test caught it both with and without the top compiler. It keeps the same 2-byte limit. A second test flagged an unexpected allocation when returning network buffers to the pool. The investigation into ship labels remains open."
+      "detail": "The first two Build 69 failures involved drawing a banner and returning network buffers. The same code passed in isolation. A separate network control now detects more than 100,000 bytes across 3,200 buffer returns. The game measured zero bytes in the same window. The 24-ship projection also measured zero in both compiler modes."
     },
     {
       "id": "tests-scene-pinned-netcode",
@@ -2942,9 +2942,20 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Avoid repeated asteroid work in network predictions",
-      "state": "The experimental predictor matched 1,606,440 values across whole and resumed forecasts. On the test laptop it used about 17% less time over one update and 31% less over five.",
+      "state": "In a controlled 24-client trial, the server spent 1.67% less time preparing network snapshots across 2,400 paired updates. The estimated range was 1.13–2.27%. The change is in the private Build 70 candidate.",
       "why": "The server predicts motion when deciding which changes to send. Rebuilding data that is immediately overwritten costs time on every update.",
-      "detail": "In eight simulated 24-client runs on Crown, both versions sent identical message streams. Whole-server timings varied across runs. A faster forecast alone does not establish how much time it will save in live play."
+      "detail": "One isolated laptop core ran both versions with the same inputs. A separate comparison across three network conditions matched all 310,377 messages and caught all three intentional byte changes. The predictor itself matched 1,606,440 values. Five saved matches and the 46,410-entry simulation trace still agreed."
+    },
+    {
+      "id": "net-session-summary",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Keep the final message count when a connection closes",
+      "state": "The Build 69 gateway delivered the expected messages in order and reported one oversized message immediately. Its final count sometimes went missing when another part of the connection closed first.",
+      "why": "Missing totals make it harder to tell why a player missed an update. The server should account for discarded messages even during a fast exit.",
+      "detail": "Pausing the reader at shutdown reproduced the timeout. With the fix, the identical test passed under that pause. All 132 Rust checks and seven Rust lane checks passed on the Xeon. The normal build and the Go fallback still need their release checks."
     }
   ],
   "log": [
@@ -8511,6 +8522,10 @@
     {
       "at": "2026-12-16T23:56:20Z",
       "what": "Now: Build 68 remains live. Build 69 passed the four-engine replay and the full rules check. Two allocation tests flagged the release suite and passed separately. Build 70 corrects target height and model buffer reuse. Predicting asteroid motion is faster in a separate trial."
+    },
+    {
+      "at": "2026-12-17T00:48:55Z",
+      "what": "Imported 3 items from tl-closure201.json (1 added, 2 updated): Trace the missing session total and measure 24-client snapshot cost"
     }
   ],
   "playtest": {
