@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T09:06:15Z",
+  "updated": "2026-12-17T09:06:16Z",
   "now": {
     "at": "2026-12-17T08:22:57Z",
     "text": "Build 70 is live. Build 71 passed the local gameplay and graphics checks. The full suite flagged older shader references and a variable startup allocation. Targeted checks are under review. The next branch corrects bullet and AI warning timing."
@@ -1998,9 +1998,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since December 15, 27 groups of gameplay and physics corrections have passed focused checks. Build 70 includes 22. Four more are in release testing for Build 71. A separate grenade correction is on the next private branch.",
+      "state": "Since December 15, 29 groups of gameplay and physics corrections have passed focused checks. Build 71 brought the live total to 26. The next three are on the private branch.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Seven groups since the architecture review cover area contact, target height, Scout routing, beam origins, grazing hits, probe heat and cargo grenade pose. Exact ordering within a physics layer remains open."
+      "detail": "The latest release covers Scout routing, the moving origin of the arc cannon, grazing triangle contacts and probe heat. Grenade pose, curved ray targets and bullet warnings are next. Equal contacts within one physics layer remain under review."
     },
     {
       "id": "effects-finish-line",
@@ -2508,9 +2508,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "In the latest hardware flight, the world ran at 59.94–60.06 ticks per second. Chrome drew 3,601 frames in 60 seconds with one frame over 33 ms and none over 50 ms. All 883 checked materials had the lighting conversion.",
+      "state": "The hosted seven-sector Cross run advanced at 60.46 ticks per second and received 59.89 updates per second. Chrome drew 629 frames in 10.54 seconds. Three frames exceeded 33 ms and one reached 70.84 ms.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "One predicting browser joined Circle through the menu. Bots filled the match. In a separate local test on a busy computer the browser still drew nearly 60 FPS while the server published just 12.5 snapshots per second. Separating the server CPU raised that to 39.8 but both local tests lost simulation time."
+      "detail": "The longest interval followed 7.95 ms of game work on the page. It had no rewind or graphics compilation. The 60-second local Circle run on Build 71 had 3,601 frames and none over 50 ms. The two runs differ in map, host and duration."
     },
     {
       "id": "net-queue-replay",
@@ -2937,9 +2937,9 @@
       "since": "2026-12-16",
       "size": "large",
       "title": "Track browser cleanup after loading",
-      "state": "In two local Diamond flights, a 58.55 ms gap included a 47.58 ms major collection and a 62.38 ms gap included a 52.19 ms major collection. In both cases the worker had published the next state within 10 ms.",
+      "state": "In four local Diamond flights, five of the seven frames over 50 ms overlapped major browser memory cleanup. One 86 ms interval included a 70.5 ms collection on the main thread.",
       "why": "Timings from different threads can overlap. A long frame can continue even after the next game state is ready.",
-      "detail": "A separate 174.87 ms gap had no main-thread collection, no new pipeline and no rewind. The worker had a state ready after 4.85 ms. Scheduling and graphics completion need separate checks. These are page callbacks on a local test host."
+      "detail": "The other two gaps reached 175 and 52 ms without a main-thread collection. The worker had published within five milliseconds in both. No new pipeline appeared in either interval. These are traced desktop flights, not player-wide statistics."
     },
     {
       "id": "rule-follow-height",
@@ -2987,7 +2987,7 @@
     },
     {
       "id": "rules-scout-wreck-path",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-17",
       "size": "medium",
@@ -2998,34 +2998,34 @@
     },
     {
       "id": "net-empty-views",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-17",
       "size": "small",
       "title": "Skip work when both player views have an empty table",
-      "state": "The next branch skips redundant work in empty tables. Across 4,800 timed updates for 24 clients, preparing a snapshot took 1.92% less time. Every one of 29,760 measured player views decoded correctly.",
+      "state": "Build 71 skips redundant work in empty tables. Across 4,800 timed updates for 24 clients, preparing a snapshot took 1.92% less time. Every one of 29,760 measured player views decoded correctly.",
       "why": "The server can avoid comparing empty rows while still sending removals when an object leaves a player’s view.",
       "detail": "The longer timing calibration passed. The estimated time savings were 1.58–2.24%. The same three network scenarios matched all 310,377 messages. A separate receiver check decoded every player view from 240 Crown and 1,000 Cross snapshots."
     },
     {
       "id": "rule-arc-frame",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep arc cannon contacts in the moving muzzle frame",
-      "state": "The simulation keeps the contact that won the range check and applies the muzzle rotations in order. The reference matched the beam frame and position in 861 checks. The Pirates fight used 715 contact queries instead of 1,177.",
+      "state": "Build 71 keeps the contact that won the range check and applies the muzzle rotations in order. The reference matched the beam frame and position in 861 checks. The Pirates fight used 715 contact queries instead of 1,177.",
       "why": "Rounding a beam origin to the wrong side of a surface can change which ship gets hit.",
       "detail": "With the old strict triangle test, moving the beam origin alone could turn a grazing hit into a miss. The combined changes kept both hits and the death. All 99 newly admitted crossings across four network recordings also passed an independent calculation."
     },
     {
       "id": "physics-edge-crossings",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Recover grazing hits along hull and barrier triangles",
-      "state": "The private Build 71 branch matched 28,420 triangle checks from three fights, including 215 hits on the back of a face. The old code missed 320 triangle crossings on those same inputs.",
+      "state": "Build 71 matched 28,420 triangle checks from three fights, including 215 hits on the back of a face. The old code missed 320 triangle crossings on those same inputs.",
       "why": "A strict triangle test could miss a ray near a shared edge, making survival depend on a small difference in the beam position.",
       "detail": "The reference first treated every ray as front-facing. Rechecking the actual face setting resolved the 215 apparent differences. A separate calculation agreed on 32,400 selected boundary cases, including 11,539 misses. These totals cover individual triangles. Several can be tested for one shot."
     },
@@ -3042,7 +3042,7 @@
     },
     {
       "id": "rules-replay-cascade",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-17",
       "size": "medium",
@@ -3053,29 +3053,29 @@
     },
     {
       "id": "net-tap-recovery",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep short combat presses through a clock correction",
-      "state": "In nine controlled trials the server acted on three of nine presses before the change. The private fix delivered all nine. A second group covering shorter pauses also delivered nine of nine.",
+      "state": "In nine controlled trials the server acted on three of nine presses before the change. Build 71 delivered all nine. A second group covering shorter pauses also delivered nine of nine.",
       "why": "A pilot can see an attack locally and then lose the shot when the server recovers from a pause.",
       "detail": "An early version repeated some muzzle events locally. The revised client displayed 66 firing events across nine scenarios, matching the server count. The checks include repeated presses, a delayed packet, two pilots, a menu, a focus change and a seat switch. Delivery latency after a stall still needs work."
     },
     {
       "id": "gpu-startup-pipeline-list",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Check for graphics programs missing during online startup",
-      "state": "All 38 missing graphics programs on Diamond are accounted for. One cloud program was absent. A late menu shutdown cleared a lighting step used by the other 37 programs. The same test now reports zero missing programs.",
+      "state": "Build 71 fixed all 38 missing programs reproduced on the Diamond menu path. One cloud pass was absent and a late menu shutdown cleared the lighting conversion required by 37 programs.",
       "why": "Compiling a new graphics program after control has passed to the pilot can cause a long frame.",
-      "detail": "The fixed online run used its prebuilt list for all 147 requested pipelines. A separate 60-second Circle flight found no missing or late pipelines. The 75 ms frame in Build 70 had no pipeline activity."
+      "detail": "The package test on Diamond recorded no missing programs. The hosted seven-sector Cross flight had one program missing before play. All 903 checked materials kept their lighting. No late pipelines were recorded."
     },
     {
       "id": "rules-probe-heat",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-17",
       "size": "medium",
@@ -3086,7 +3086,7 @@
     },
     {
       "id": "gpu-menu-lighting",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-17",
       "size": "medium",
@@ -3102,9 +3102,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Preserve the timing of the worst frame during a stall",
-      "state": "The new frame timings identified all four deliberate 60 ms pauses in the correct stage. Measurements ranged from 60.02 to 60.12 ms.",
+      "state": "Two network flights paired 5,341 page requests to their worker publications and reads. A separate test of the new report paired 2,052 more. It checks the main thread’s collection times separately from the page’s own work.",
       "why": "The busiest stage in one frame should be compared with the delay that follows it.",
-      "detail": "A paired laptop benchmark found 0.00028 ms of extra work per frame and no clear increase in allocated memory. An ordinary hardware flight will check the timing during play. The 75 ms delay captured on Build 70 remains unexplained."
+      "detail": "The report uses request IDs and shared clock markers. It counts nested cleanup events only once. The ordinary network path reports actual worker publications. The forecast-specific checks still require their own markers."
     },
     {
       "id": "physics-cargo-pose",
@@ -3130,7 +3130,7 @@
     },
     {
       "id": "tools-multiplayer-recordings",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-17",
       "size": "medium",
@@ -3148,7 +3148,7 @@
       "title": "Resolve a bullet hit and its warning in the same search",
       "state": "A shot that landed exactly at the end of its step could warn a bot and deal damage one update late. The trial now deals damage immediately at five tested speeds. A slightly more distant target still receives a warning.",
       "why": "The original game checks the path from the muzzle through the full warning distance. It separates damage and warnings by distance.",
-      "detail": "Across five scenarios, 137,964 movements kept the same immediate hit decisions when checked in the same world. The new path saved 134,783 extra searches. Small changes to warning strength can change later steering, so the recorded outcomes are under separate review."
+      "detail": "In five scenarios, 137,964 movements retained their immediate hit decisions and avoided 134,783 second searches. The bullet path took 16.6% less time on the laptop and 20.5% less on the Xeon in a paired 12v12 test. The impact on total simulation time was small."
     },
     {
       "id": "physics-curved-rays",
@@ -3163,14 +3163,14 @@
     },
     {
       "id": "tools-graphics-coverage",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Check the complete graphics package after a shader addition",
-      "state": "The private release served all 4,297 paths in 24 scenes. Six normal launches and all 32 effects tests passed. The two-target cloud pass increased the set of GPU programs from 231 to 232.",
+      "state": "Build 71 served all 4,297 paths in 24 scenes. Six normal launches and all 32 effects tests passed. The two-target cloud pass increased the set of GPU programs from 231 to 232.",
       "why": "A check that pins the full set must keep detecting changes to existing shaders.",
-      "detail": "The original release run flagged old program lists. All 231 earlier programs kept the same shader code and pipeline settings after looking up their indices. A separate control detected a changed cloud program and a changed earlier program. Full release checks are still running."
+      "detail": "The original release run flagged old program lists. All 231 earlier programs kept the same shader code and pipeline settings after looking up their indices. A separate control detected a changed cloud program and a changed earlier program. All 640 checks in the combined graphics and allocation rerun passed."
     }
   ],
   "log": [
@@ -8833,6 +8833,10 @@
     {
       "at": "2026-12-17T09:06:15Z",
       "what": "Verified private server 07f3ae09a at 2026-12-17T09:04:56Z · The hosted game passed 61 HTTP checks and 83 browser checks with zero errors. Chrome joined on the first attempt. Rust WebTransport, access control, lighting and WebSocket refusal passed. Optional password entry was skipped. A 10.54-second flight averaged 59.70 FPS with one 70.84 ms interval. Four later commits in the same merge only affect tests and their generator."
+    },
+    {
+      "at": "2026-12-17T09:06:16Z",
+      "what": "Imported 16 items from tl-1217-live71.json (5 updated, 11 moved): Published Build 71, including the restored menu lighting, input recovery, corrected beam contacts, Scout routing and probe heat."
     }
   ],
   "playtest": {
