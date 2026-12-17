@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T12:58:27Z",
+  "updated": "2026-12-17T14:08:11Z",
   "now": {
     "at": "2026-12-17T12:58:27Z",
     "text": "Build 72 is live. All 9,575 checked player views matched across five local 24-client sessions. The next build targets first deaths, shield and drone contacts, and memory pauses."
@@ -3142,9 +3142,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Measure repeated work in 24 player updates",
-      "state": "On the laptop, preparing player updates took 10.75 ms of a 14.50 ms average server tick on Cross. The slowest one percent of ticks exceeded 20 ms. This test runs on a local link without graphics.",
+      "state": "A server-only replay on the laptop used 1.6–1.7 ms per tick to prepare updates for one recipient, 6.5–7.3 ms for twelve, and 10.5–14.7 ms for twenty-four. This measurement excludes client prediction and transport.",
       "why": "A delay before the server sends a view can stall many players together.",
-      "detail": "The first timing setup gave a measurable advantage to one of two identical builds. Recording inputs in a separate process resolved that bias. Grouping columns by type saved 0.46% in 2,400 measured updates with 722,100 byte-identical messages, too small a gain to justify this version."
+      "detail": "Two orders of the same workload used four compression workers. A separate experiment shared some field comparisons. All 826,562 messages matched. CPU time fell by 1.39% and elapsed time by 0.53% on the Xeon. No server setting changed."
     },
     {
       "id": "tools-multiplayer-recordings",
@@ -3153,9 +3153,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Verify each step in four multiplayer recordings",
-      "state": "Build 72 agreed in Node, Chromium, Firefox and WebKit at the start and through 14,660 updates across 49 tables. Two machines recorded the same four sets of multiplayer controls.",
+      "state": "The private Build 73 candidate agrees in Node, Chromium, Firefox and WebKit through all 14,660 updates and 49 replicated tables. It kept the same pilot commands and initial states as Build 72.",
       "why": "A change to one shot can change a death, another projectile or the capture of an outpost later in a match.",
-      "detail": "All player controls and initial states match Build 71. Correcting round hits and incoming shot warnings changed 10,670 state fingerprints and 161 of 241 periodic checks. All engines reproduced the updated results."
+      "detail": "The new physics changed 4,416 fingerprints and 73 of 241 periodic checks. The stress fixture moves distant ships back toward the fight. An independent calculation agreed on 92,160 placement decisions. Compared with tilted shields alone, the drone correction changed one stored aiming height over 13 updates."
     },
     {
       "id": "rules-weapon-range",
@@ -3208,9 +3208,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Share the fixed rectangle used by effects",
-      "state": "In one 24-seat test, 384 effect batches reused the draw hosts’ rectangle. This removed 384 vertex buffers and 384 index buffers from startup. Four real rendered comparisons, including split screen, matched pixel for pixel.",
+      "state": "The private build avoids 384 duplicate vertex uploads and 384 duplicate index uploads at startup. All four active graphics device resets recovered, including both single and split views.",
       "why": "Each batch draws distinct particles. The four corners and six indices of the rectangle are identical.",
-      "detail": "Each batch still holds independent instance data. The test uses a single view and two views on separate maps. The next checks cover graphics recovery and elapsed time under load. These resource counts alone cannot establish smoother play."
+      "detail": "The original test assumed the number of effects batches would stay fixed. A second view can add more while playing. The revised test verifies all original meshes survive, checks every rectangle and confirms drawing resumes. Four earlier full images matched pixel for pixel. This does not establish a frame-rate improvement."
     },
     {
       "id": "physics-moving-shield",
@@ -3310,6 +3310,28 @@
       "state": "The private correction passes 3,240 targeted checks on tilted, level and raised launches. The earlier code missed 1,060 crossings, added 400 hits and placed 74 hits at the wrong distance.",
       "why": "A ship can release a drone above or below the play plane. A ray or area attack should meet the same target that a sphere query sees.",
       "detail": "Two launchers supplied 54 drone positions and the same 54 from restored games. The test deliberately stresses height. All five saved matches still agree. In three longer matches the only differing event field was one hit coordinate. Thirteen stored aim heights also changed."
+    },
+    {
+      "id": "net-pilot-isolation",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep a slow connection from disturbing other pilots",
+      "state": "With two predicting pilots and 22 bots, one pilot fell from 60 to 7.5 updates per second during uneven delivery. The steady pilot received 59.9. Both returned to 60. The server lost no simulation time.",
+      "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
+      "detail": "One longer test lost the impaired pilot and the first trace did not preserve a reason. The repeat kept both pilots connected but hit a host bottleneck after the link recovered. A separate high-ping test verified the server removed just one pilot and explained why. A 24-client check is queued."
+    },
+    {
+      "id": "net-prediction-distances",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Measure corrections on the local ship separately from delivery gaps",
+      "state": "Across 14 minutes of combined predicting-client time in five 24-client loopback matches, there were no hard snaps or clock jumps. The largest single adjustment before smoothing was 3.88 units.",
+      "why": "A long gap between server updates does not tell us how far a player’s own ship had to move after prediction.",
+      "detail": "The highest 99th-percentile adjustment for a pilot was about 0.0244 units. Delivery gaps reached 99 ms on predicting clients and 223 ms on other clients. Up to four clients predicted at once. A match with 24 independent predictors remains unverified."
     }
   ],
   "log": [
@@ -9032,6 +9054,10 @@
     {
       "at": "2026-12-17T12:58:27Z",
       "what": "Now: Build 72 is live. All 9,575 checked player views matched across five local 24-client sessions. The next build targets first deaths, shield and drone contacts, and memory pauses."
+    },
+    {
+      "at": "2026-12-17T14:08:11Z",
+      "what": "Imported 5 items from tl-1217-1408.json (2 added, 3 updated): Verified correction distances, recovery from a weak link and the next multiplayer recordings."
     }
   ],
   "playtest": {
