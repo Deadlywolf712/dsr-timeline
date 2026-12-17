@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T08:22:57Z",
+  "updated": "2026-12-17T09:06:14Z",
   "now": {
     "at": "2026-12-17T08:22:57Z",
     "text": "Build 70 is live. Build 71 passed the local gameplay and graphics checks. The full suite flagged older shader references and a variable startup allocation. Targeted checks are under review. The next branch corrects bullet and AI warning timing."
@@ -537,6 +537,15 @@
       "title": "Landing 59 · Correct shields, scanner range and area effects",
       "detail": "Build 70 corrects wake behavior for drills, station shields and capital batteries. It fixes scanner range, damage at the edge of an effect and attachment height on moving targets. It also reduces cloud, HUD and network work and keeps final gateway counts during shutdown.",
       "proof": "27,327 tests passed in 2,774 files with 193 skips. Four engines agreed on 14,660 updates. All 52,196 rule comparisons and 7,818 network view checks passed. All 4,297 requested files loaded over 24 scenes. Six ordinary starts, 32 effects tests, split control, tab return and graphics recovery passed."
+    },
+    {
+      "at": "2026-12-17T09:00:05Z",
+      "from": "94c828e8a",
+      "to": "07f3ae09a",
+      "commits": 13,
+      "title": "Landing 60 · Improve combat, input recovery and lighting",
+      "detail": "Build 71 restores grazing beam hits, respects the moving muzzle, corrects Scout routes around wrecks and resolves two probe heat limits. Short attack presses can survive clock recovery. Joining through the menu retains the intended lighting.",
+      "proof": "All 14,660 multiplayer updates matched on four engines. The hosted package passed 87 local launch checks, 24 scenes and all 32 effects tests. Five 24-client sessions agreed on all 9,548 player views. The release run exposed seven test failures, covered by the accompanying test update."
     }
   ],
   "items": [
@@ -8803,6 +8812,10 @@
     {
       "at": "2026-12-17T08:22:57Z",
       "what": "Now: Build 70 is live. Build 71 passed the local gameplay and graphics checks. The full suite flagged older shader references and a variable startup allocation. Targeted checks are under review. The next branch corrects bullet and AI warning timing."
+    },
+    {
+      "at": "2026-12-17T09:06:14Z",
+      "what": "Landed 94c828e8a..07f3ae09a (13 commits): Landing 60 · Improve combat, input recovery and lighting"
     }
   ],
   "playtest": {
