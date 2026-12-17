@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T22:35:24Z",
+  "updated": "2026-12-17T23:14:54Z",
   "now": {
     "at": "2026-12-17T22:35:24Z",
     "text": "Build 74 is live. Seven of 13 Build 75 test groups have passed so far. The private network worker is about 99% smaller in a standalone build. All 17,196 packet samples matched. Browser timing remains open."
@@ -2753,7 +2753,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "38 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in Build 75 and one is in Build 76.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 75 matched all 14,660 replay updates across four engines. The full release tests are running. The Build 76 Arc Cannon work passed 316 focused tests, two TypeScript checks, 46,410 simulation checkpoints and two runs of all five match recordings."
+      "detail": "Build 75 matched 14,660 replay updates across four engines. Its full release tests are running. The smaller network worker and tilted Arc Cannon in private Build 76 passed 497 focused tests, 46,410 checkpoints and all five recordings twice. The Warden surface comparison is still separate."
     },
     {
       "id": "effects-finish-line",
@@ -3525,9 +3525,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep the network worker independent of game content",
-      "state": "A standalone build of the network worker dropped from 9,539,266 to 96,919 bytes after separating the packet code from map, weapon and physics registration. The game still has all its content.",
+      "state": "The network worker no longer initializes weapons, physics and maps before opening a connection. Comparable standalone builds dropped from 9,539,266 to 96,919 bytes. The audit removed 20 obsolete permissions and the stricter suite passed all 198 tests.",
       "why": "The thread that handles steering and network traffic should be able to start without building another copy of the game registry.",
-      "detail": "In five new Node processes per version, median startup fell from 349 to 10 ms on one test laptop. The retained JavaScript heap increase fell from 33.65 MB to 0.31 MB. These measurements cover this worker alone. The two versions matched on 17,196 packet samples, 118,408 decoded control frames, 640 repairs and 1,920 network service calls. Browser timings are separate. The dependency audit flagged 20 entries which are no longer needed. The stricter list is being checked."
+      "detail": "Median load across five fresh Node processes per variant fell from 349 to 10 ms. The retained heap increase fell from 33.65 to 0.31 MB. Both versions matched on 17,196 packet samples, 118,408 decoded control frames and 640 repairs. On two machines, 14,660 simulation updates and all 241 periodic check words stayed identical. Browser timing is separate."
     },
     {
       "id": "net-first-input-clock",
@@ -3539,6 +3539,17 @@
       "state": "A network timer could send a zero tick after the first game state arrived. Prediction treated it as a clock reversal. The private fix forwards actual edits and acknowledges a request even when its old input batch has been discarded.",
       "why": "A short pause during launch can make the first steering input wait behind unnecessary simulation work.",
       "detail": "Two new tests failed on the old code. All 110 focused tests passed on the revised path. Across 32 paired schedules, the commands, sent inputs, server state and settled prediction agreed. Eight schedules triggered extra work on the old code. They now need three to eight simulation steps on the first response, down from 11 to 16. This does not explain every delay."
+    },
+    {
+      "id": "physics-arc-wall",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Check the Arc Cannon against an active Warden shield",
+      "state": "In 7,020 targeted comparisons the old code missed 58 contacts and added 46 extra ones. The trial matched every independent calculation across all three shield tiers. It also matched a separate 7,020 checks on turned shields.",
+      "why": "The shield can absorb a zap without losing health. A probe crossing the path of that zap can take the hit instead.",
+      "detail": "In 1,408 deliberately close probe placements, 252 took one more hit and 120 took one less. Separate low-armor tests confirmed thresholds for survival. Five focused tests failed before the fix and passed afterward, including a restore from a network snapshot. These placements target edges and cannot estimate normal match frequency."
     }
   ],
   "log": [
@@ -9377,6 +9388,10 @@
     {
       "at": "2026-12-17T22:35:24Z",
       "what": "Now: Build 74 is live. Seven of 13 Build 75 test groups have passed so far. The private network worker is about 99% smaller in a standalone build. All 17,196 packet samples matched. Browser timing remains open."
+    },
+    {
+      "at": "2026-12-17T23:14:54Z",
+      "what": "Imported 3 items from tl-wall-2315.json (1 added, 2 updated): Verify the worker dependency changes and trace a shield contact through damage and survival."
     }
   ],
   "playtest": {
