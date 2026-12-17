@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T18:39:41Z",
+  "updated": "2026-12-17T19:26:02Z",
   "now": {
     "at": "2026-12-17T18:39:41Z",
     "text": "Build 73 is live. Build 74 passed all 24 scenes and all six normal launches. Release testing continues. Two new gameplay fixes target kill credit after respawns and the exact update a device becomes ready."
@@ -1994,10 +1994,10 @@
       "lane": "building",
       "area": "graphics-and-speed",
       "size": "medium",
-      "title": "Make landings' tests faster",
-      "state": "Started (05:15 UTC, 9 December). Test-server time is what limits how fast work reaches main: three kinds of test must run alone, one at a time, and one of those stages has grown to about 290 files and three hours per landing. An audit from past runs is sorting which of them truly need to run alone; the rest move to the parallel stage. Also being set up: browser checks with software graphics on the second server, and landings now split their tests across both servers.",
-      "why": "You asked whether the test servers are really the bottleneck. They are, and the cause is how the tests are cut, not the hardware.",
-      "detail": ""
+      "title": "Shorten the wait for release checks",
+      "state": "The application and simulation type checks together took 22 seconds on the main test machine. The last three complete test runs took 2 hours 24 minutes to 2 hours 29 minutes each.",
+      "why": "Replaying network conditions and long matches accounts for much more time than checking the TypeScript types.",
+      "detail": "On the most recent complete run, 100 of 2,775 test files accounted for 67% of total time across the workers. We are looking at how this work is divided up while keeping isolated timing and browser tests separate."
     },
     {
       "id": "fx-complete-ledger-artifacts",
@@ -2025,9 +2025,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since December 15, 32 groups of gameplay corrections are live. Build 74 contains two more. The next two under review address hit order across respawns and recharge timing when a speed effect changes.",
+      "state": "Since December 15, 32 groups of corrections are live. Build 74 contains two more. Three further groups have passed focused checks for hit order across respawns, device recharge timing and rotating station defences.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The new rule comparisons passed all 52,916 primary inputs and 926 tests. The ordering fix preserved all five saved matches. The recharge change affected the 12v12 recording from tick 4,723 and needs a separate review. These counts describe known checks. They cannot establish a percentage for all possible game outcomes."
+      "detail": "The expanded checker passed 52,916 primary cases and 931 tests across 66 files. Two machines agreed on all 46,410 simulation checks and on the five revised match recordings. One recording differs from the prior baseline and remains under review. These counts cover known checks. They do not measure how close every game rule is to completion."
     },
     {
       "id": "effects-finish-line",
@@ -2732,10 +2732,10 @@
       "area": "tools-and-tests",
       "since": "2026-12-15",
       "size": "small",
-      "title": "Isolate which contact changes a match outcome",
-      "state": "In 12v12 a pod was destroyed one update earlier. The first health change traced to two beam lengths at update 5,856. Their earlier values pointed behind the emitter during an overlap.",
+      "title": "Trace the first decision that changes a match",
+      "state": "In a 24-bot match a rotating defender died one update later. Only the bots were then shown the old positions and speeds of six orbiting targets. That brought the same kill back to its old tick.",
       "why": "Thousands of later differences can come from one earlier decision.",
-      "detail": "Restoring only those two lengths recovered the earlier shields and pod lifetime. The original rule checks covered 51,692 cases. After updating the five references, the Xeon passed 603 tests in 42 files and reproduced all five recordings twice. Two machines independently generated identical inputs for the next four-engine comparison."
+      "detail": "The first steering change was at update 1,291. The first different button press came at 1,474. The same attacker dealt 29.325 damage at 1,504 before the change and 1,505 after it. Across the full fight, later choices diverged. This recording has no human inputs."
     },
     {
       "id": "lessons-piloting-finish",
@@ -3426,9 +3426,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep hidden draws from delaying the HUD during a normal join",
-      "state": "On one test machine, two comparisons in opposite order reduced time to play from 23.0 seconds to 12.0–12.3. The experiment waits to draw the unoccupied arena until the HUD finishes preparing.",
+      "state": "In two paired tests on one machine, reducing hidden scene draws cut the wait to play from 23.0 seconds to 12.0–12.3. A private candidate keeps updating the scene and finishing effects during HUD preparation.",
       "why": "Drawing a world that is still covered can leave the GPU too busy to finish the pieces the player will see immediately.",
-      "detail": "All 236 HUD updates completed in all four tests. GPU wait frames fell from 535 to 19 and from 527 to 14. No pipeline was created after play started. The Windows comparison did not exercise the new path. This wider experiment remains separate from the ended-round fix."
+      "detail": "All 236 HUD updates completed in each trial. GPU wait frames fell from 535 to 19 and from 527 to 14. Both new checks caught repeated hidden draws in the old code. All 166 focused checks passed with the change. Full browser checks for one and two local pilots remain."
     },
     {
       "id": "tests-runtime-cost",
@@ -3450,7 +3450,7 @@
       "title": "Apply a cooldown change after the interval already earned",
       "state": "A speed change could let Service Drones deploy one tick early. Across ten devices and four tiers the old countdown finished early in 39 targeted cases and late in 73. The candidate matched all 480.",
       "why": "The release that ends a recharge cannot also deploy a new squad. An error of one tick can change a player’s action.",
-      "detail": "Full Juggernaut tests used Overdrive and deployed actual drones. All 52 timings and 104 releases now agree. An earlier fix missed the Engineer’s custom launchers. The shared fix passed 344 tests and both type checks. The saved 12v12 match and the stress fight have changed, so review continues."
+      "detail": "In recorded matches 127 completed timers were also checked. Four of those deadlines changed by one update. In isolation, the recharge change preserved every event in the 12v12 recording."
     },
     {
       "id": "physics-ring-placement",
@@ -3459,9 +3459,20 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Use one rotation for a station’s weapons and their motion",
-      "state": "Over 20 simulated minutes two calculations of the same rotation drifted apart by about 0.24 game units at the rim. The candidate uses the stored rotation for heading and placement as well as velocity.",
+      "state": "Defenders now follow the rotation that drives their velocity. All 7,200 positions derived from recorded turns matched in the private test. The previous calculation differed on 6,807, usually by a tiny fraction of a game unit.",
       "why": "A tiny change in a moving target’s position can decide a grazing shot.",
-      "detail": "The original recording spans 1,200 updates on each ring. The new positions matched all 7,200 projections using those rotations and the local mounting points. The longer run tests agreement between two parts of the simulation. It is not a recording of 20 minutes of original play."
+      "detail": "The original rotation recordings cover 20 seconds per ring. Of 415,440 test shots aimed across hit boundaries across that interval, 612 changed result. This tests the boundary of a hit. It does not predict how often real fights will change."
+    },
+    {
+      "id": "tests-stopped-load",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Report a stopped load while waiting for a pilot",
+      "state": "A tab-return trial stopped during loading, before the tab was hidden. The test waited three minutes and lost the on-screen explanation. The new check reports a terminal screen immediately.",
+      "why": "A failed launch and a failed return from a hidden tab are separate problems.",
+      "detail": "Three focused checks failed on the old tools. All 185 checks passed with the change. A delayed page can still finish normally. The original startup failure remains open, and the 30-second control window is unchanged."
     }
   ],
   "log": [
@@ -9240,6 +9251,10 @@
     {
       "at": "2026-12-17T18:39:41Z",
       "what": "Now: Build 73 is live. Build 74 passed all 24 scenes and all six normal launches. Release testing continues. Two new gameplay fixes target kill credit after respawns and the exact update a device becomes ready."
+    },
+    {
+      "at": "2026-12-17T19:26:02Z",
+      "what": "Imported 7 items from tl-astra-1926.json (1 added, 6 updated): Track the effect of station rotation on a kill, 37 gameplay groups and a stopped loading screen"
     }
   ],
   "playtest": {
