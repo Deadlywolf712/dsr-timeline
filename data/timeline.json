@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T16:29:26Z",
+  "updated": "2026-12-17T17:28:09Z",
   "now": {
     "at": "2026-12-17T16:29:26Z",
     "text": "Build 73 is live with 32 groups of gameplay fixes since December 15. In a 24-client test, a bad link received 6.23 updates a second while the other 23 stayed above 59. Next up are the menu handoff, late joins and two more gameplay fixes."
@@ -2207,7 +2207,7 @@
       "title": "Wait for each scripted object’s own trigger",
       "state": "Starting Group 12 in the fifth lesson sector made eight effect objects live too soon. A second bug let a recreated object inherit the previous copy’s disabled state. Both fixes passed the focused checks.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
-      "detail": "Reviewed all 565 spawn links in the lesson data. Three pilot runs reached the crate and the upgrade, including a 65-second wait before shooting. Only one live crate appeared in each run. Both reward links still fired. Other repeated triggers and delayed effects remain under review."
+      "detail": "A trace counted 836 spawns across 67 templates in lesson tests. Eleven repeated while an earlier copy was live. Ten were the two-part reward and one was a waypoint. None had a stateful component to overwrite. Both lessons completed, including the Piloting retry after a failed capture. The waypoint repeat is under review."
     },
     {
       "id": "net-late-arrival-death",
@@ -3404,9 +3404,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep the match in control when the menu stops",
-      "state": "The first hosted test launched but reported zero materials. A fresh run showed a menu engine finishing after its canvas had been removed. The match engine took over 360 ms later and all 902 materials passed.",
+      "state": "The private client cancels an unfinished menu renderer when the player joins. Three controlled tests first caught the old renderer replacing the match engine and all three now pass.",
       "why": "When the menu finishes last, it can replace the active engine used for diagnostics and device recovery tests. The failed run did not record engine order.",
-      "detail": "Three controlled starts reproduced the overwrite during adapter selection, device startup and pipeline loading. Cancelling the old start fixed all three. The candidate passed 186 tests and both type checks. A full package check is next."
+      "detail": "Build 74 passed 87 checks in a locally staged release including a real menu launch. Its 871 Standard and 10 PBR materials kept their lighting conversion. All 585 client checks passed after correcting a shared test context and a missing GPU wait flag."
     },
     {
       "id": "net-loading-seat-transition",
@@ -3414,10 +3414,32 @@
       "area": "netcode",
       "since": "2026-12-17",
       "size": "medium",
-      "title": "Explain the wait when a round ends during loading",
-      "state": "One hosted join finished loading while the old match was ending. The client stayed connected, waited through the lobby and launched successfully in the next match.",
+      "title": "Give waiting players the next vote if their round ends during loading",
+      "state": "The lobby could reserve a place while the client still waited for a ship from the old round. The candidate now lets the player vote, skips the old results and waits for the new round to assign a ship.",
       "why": "Players need to see why they are waiting when the server cannot give them a ship in the old round.",
-      "detail": "The test observed a waiting client, an open lobby, a new round and a live ship. Check the visible loading and voting states before changing any timing."
+      "detail": "The browser voted, loaded a new map and launched the first pilot in single and split screen. It verified distinct ships for both local seats. In one controlled pair, avoiding hidden scene draws during HUD preparation shortened the wait to vote from 25.1 to 11.8 seconds. All 27 HUD steps completed. The server started counting down within three ticks of the control."
+    },
+    {
+      "id": "gpu-loading-hud-overlap",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep hidden draws from delaying the HUD during a normal join",
+      "state": "On one test machine, two comparisons in opposite order reduced time to play from 23.0 seconds to 12.0–12.3. The experiment waits to draw the unoccupied arena until the HUD finishes preparing.",
+      "why": "Drawing a world that is still covered can leave the GPU too busy to finish the pieces the player will see immediately.",
+      "detail": "All 236 HUD updates completed in all four tests. GPU wait frames fell from 535 to 19 and from 527 to 14. No pipeline was created after play started. The Windows comparison did not exercise the new path. This wider experiment remains separate from the ended-round fix."
+    },
+    {
+      "id": "tests-runtime-cost",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Reduce the time spent replaying matches in tests",
+      "state": "Type checking took 22 seconds on each of the last two release candidates. In the previous full suite, 100 of 2,775 files accounted for 67% of the sum of file durations.",
+      "why": "The tests that simulate long matches are expensive. Changing how they load must preserve the rules, the simulation state and the checks that can fail.",
+      "detail": "A 24-ship simulation in a server-style bundle used 32.8% and 40.6% less CPU per update on two machines than under the standard test runner. Seven state samples matched on each pass. This measures one scenario over 600 timed updates. The full suite still uses its existing runner."
     }
   ],
   "log": [
@@ -9180,6 +9202,10 @@
     {
       "at": "2026-12-17T16:29:26Z",
       "what": "Now: Build 73 is live with 32 groups of gameplay fixes since December 15. In a 24-client test, a bad link received 6.23 updates a second while the other 23 stayed above 59. Next up are the menu handoff, late joins and two more gameplay fixes."
+    },
+    {
+      "at": "2026-12-17T17:28:09Z",
+      "what": "Imported 5 items from tl-1217-next74.json (2 added, 3 updated): Record verified local launches, tests of the next vote, lesson triggers and the time spent running simulations."
     }
   ],
   "playtest": {
