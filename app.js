@@ -559,9 +559,15 @@
     );
   }
 
+  function matchingWork(entry, areaFilter, words) {
+    var work = Array.isArray(entry.completedItems) ? entry.completedItems : [];
+    return work.filter(function (item) { return itemMatchesFilter(item, areaFilter, words); });
+  }
+
   function landedMatchesFilter(entry, areaFilter, words) {
+    if (areaFilter === "all" && words.length === 0) return true;
+    if (matchingWork(entry, areaFilter, words).length) return true;
     if (areaFilter !== "all") return false;
-    if (words.length === 0) return true;
     return matchesWords(
       [
         entry.title || "",
@@ -610,6 +616,31 @@
       });
   }
 
+  function buildLandedWork(doc, entry, areaFilter, words) {
+    var filtered = areaFilter !== "all" || words.length > 0;
+    var matches = matchingWork(entry, areaFilter, words);
+    // A search can also find the landing itself by title or commit.
+    var items = matches.length ? matches : entry.completedItems;
+    if (!Array.isArray(items) || !items.length) return null;
+    var details = el(doc, "details", "landed-work");
+    var count = matches.length && filtered ? " matching " : " completed ";
+    details.appendChild(el(doc, "summary", "", items.length + count + (items.length === 1 ? "item" : "items")));
+    var opened = doc.__landingDetails || (doc.__landingDetails = Object.create(null));
+    details.open = filtered ? matches.length > 0 : !!opened[entry.to];
+    if (!filtered) details.addEventListener("toggle", function () { opened[entry.to] = details.open; });
+    items.forEach(function (item) {
+      var section = el(doc, "section");
+      section.setAttribute("data-completed-id", item.id);
+      section.appendChild(el(doc, "span", "item-area-tag", areaLabel(normalizeArea(item))));
+      section.appendChild(el(doc, "h4", "", item.title));
+      [item.state, item.why, item.detail].forEach(function (note) {
+        if (note) section.appendChild(el(doc, "p", "", note));
+      });
+      details.appendChild(section);
+    });
+    return details;
+  }
+
   function buildInMainSection(doc, landed, areaFilter, words) {
     var section = el(doc, "section", "timeline-section section-main");
     section.id = "in-main";
@@ -619,13 +650,6 @@
     });
 
     section.appendChild(buildSectionHeading(doc, "In Main", visible.length));
-
-    if (areaFilter !== "all") {
-      section.appendChild(
-        el(doc, "p", "empty-state", "Landings are not split by area — pick All above to view In Main.")
-      );
-      return section;
-    }
 
     if (visible.length === 0) {
       section.appendChild(el(doc, "p", "empty-state", "nothing here"));
@@ -656,6 +680,8 @@
       card.appendChild(el(doc, "h3", "landed-title", entry.title));
       card.appendChild(el(doc, "p", "landed-detail", entry.detail));
       card.appendChild(buildLabeledLine(doc, "landed-proof", "Proof:", entry.proof));
+      var work = buildLandedWork(doc, entry, areaFilter, words);
+      if (work) card.appendChild(work);
 
       li.appendChild(card);
       list.appendChild(li);
@@ -1084,7 +1110,8 @@
         if (state.area !== "all") filterDesc.push("area: " + areaLabel(state.area));
         if (words.length > 0) filterDesc.push("search: " + state.query.trim());
         filterStatus.textContent =
-          "Showing " + totalVisibleItems + " of " + data.items.length + " items (" + filterDesc.join(", ") + ")";
+          "Showing " + totalVisibleItems + " of " + data.items.length + " active items and " +
+          visibleLandedCount + (visibleLandedCount === 1 ? " landing" : " landings") + " (" + filterDesc.join(", ") + ")";
         filterStatus.removeAttribute("hidden");
       } else {
         filterStatus.textContent = "";

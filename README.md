@@ -44,7 +44,17 @@ node tools/log.mjs landed \
   --remove-item rules-batch-1
 ```
 
-(`--remove-item` is optional and may be repeated if one landing finishes multiple items.)
+`--remove-item` moves the full item into the landing. Repeat this flag for every completed item. The page keeps the notes searchable in **In Main** and excludes them from the active work count.
+
+### Link completed items to earlier landings
+
+Run `node tools/log.mjs link-landed --file completed.json` with the exact recorded commit and item IDs for each landing.
+
+```json
+[{ "to": "b7c19e042", "ids": ["rules-batch-1"] }]
+```
+
+Only link work after verifying which landing included it. The command checks every target and ID before writing. A history correction keeps the original landing and playtest times and adds no new closures to today’s count.
 
 ### Create or update a work item (`set-item`)
 

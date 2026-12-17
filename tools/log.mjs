@@ -115,6 +115,7 @@ function singleLine(text) {
 
 function validateTimelineData(data) {
   const errors = [];
+  const itemLists = [["items", data.items]];
   if (!isPlainObject(data)) {
     return ["Root JSON value must be an object."];
   }
@@ -172,6 +173,9 @@ function validateTimelineData(data) {
       if (!isNonEmptyString(entry.proof)) {
         errors.push(`${prefix}.proof must be a non-empty string.`);
       }
+      if (entry.completedItems !== undefined) {
+        itemLists.push([prefix + ".completedItems", entry.completedItems]);
+      }
     }
   }
 
@@ -189,13 +193,15 @@ function validateTimelineData(data) {
     }
   }
 
-  if (!Array.isArray(data.items)) {
-    errors.push("Top-level 'items' must be an array.");
-  } else {
+  for (const [name, items] of itemLists) {
+    if (!Array.isArray(items)) {
+      errors.push(name + " must be an array.");
+      continue;
+    }
     const seenIds = new Set();
-    for (let i = 0; i < data.items.length; i++) {
-      const item = data.items[i];
-      const prefix = `items[${i}]`;
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const prefix = `${name}[${i}]`;
       if (!isPlainObject(item)) {
         errors.push(`${prefix} must be an object.`);
         continue;
@@ -733,11 +739,48 @@ function withNowEntry(data, nowEntry) {
   return out;
 }
 
+// Keep the notes on the landing where the work reached main. Only the
+// active list contributes to outstanding work. Reopened items can have a
+// separate history in a later landing.
+function finishItems(data, entry, ids) {
+  for (const id of ids) {
+    const at = data.items.findIndex(item => item.id === id);
+    if (at < 0) throw new Error(`No active item with id '${id}'.`);
+    (entry.completedItems ??= []).push(data.items.splice(at, 1)[0]);
+  }
+}
+
+function saveLanding(nextData, previousRaw, now, logLine, noPush, pageUrl) {
+  nextData.updated = now;
+  nextData.log.push({ at: now, what: logLine });
+
+  const errors = validateTimelineData(nextData);
+  if (errors.length > 0) {
+    throw new Error(`Refused change: ${errors.join(" ; ")}`);
+  }
+
+  writeJsonAtomic(DATA_PATH, nextData);
+  const gitRes = commitAndMaybePush(logLine, noPush, previousRaw);
+  if (!gitRes.ok) {
+    if (gitRes.exitCode === 2) {
+      console.error(`COMMITTED LOCALLY (push failed, retry on next run): ${logLine} — ${gitRes.reason} | ${pageUrl}`);
+    } else {
+      console.error(`ERROR: ${gitRes.reason} | ${pageUrl}`);
+    }
+    return gitRes.exitCode;
+  }
+
+  const syncLabel = noPush ? "committed locally (--no-push)" : "committed and pushed";
+  console.log(`OK (${syncLabel}): ${logLine} | ${pageUrl}`);
+  return 0;
+}
+
 function formatUsage() {
   return [
     "Usage: node tools/log.mjs <command> [options] [--no-push]",
     "Commands:",
     "  landed --at <UTC ISO> --from <sha> --to <sha> --commits <n> --title <text> --detail <text> --proof <text> [--remove-item <id>]",
+    "  link-landed --file <json>   (attach active items to recorded landings)",
     "  playtest --at <UTC ISO> --to <landed sha> --proof <live check result>",
     "  set-item --id <id> --lane <on-its-way|built|building|to-do|waiting-on-owner|follow-up> --title <text> --state <text> --why <text> [--detail <text>] [--area <area>] [--since <YYYY-MM-DD>] [--size <small|medium|large>]",
     "  size-item --id <id> --size <small|medium|large> --why <one line>   (changes only the size)",
@@ -777,6 +820,29 @@ function handleCommand(argv) {
     return 0;
   }
 
+  if (command === "link-landed") {
+    const { values, noPush } = parseFlags(rest, { required: ["file"] });
+    const rows = JSON.parse(fs.readFileSync(path.resolve(values.file), "utf8"));
+    if (!Array.isArray(rows) || rows.length === 0) throw new Error("Expected a nonempty list of landings.");
+    const { raw, data } = readTimelineFile(DATA_PATH);
+    let count = 0;
+    const linked = new Set();
+    for (const row of rows) {
+      if (!isPlainObject(row) || !isNonEmptyString(row.to) || !Array.isArray(row.ids) ||
+          !row.ids.length || !row.ids.every(isNonEmptyString)) {
+        throw new Error("Each entry needs a landing commit and one or more item IDs.");
+      }
+      const matches = data.landed.filter(entry => entry.to === row.to);
+      if (matches.length !== 1) throw new Error(`Expected exactly one recorded landing for '${row.to}'.`);
+      finishItems(data, matches[0], row.ids);
+      linked.add(row.to);
+      count += row.ids.length;
+    }
+    // A history correction contributes no new closures to today's progress.
+    const note = `Linked ${count} completed ${count === 1 ? "item" : "items"} to past work in ${[...linked].join(", ")}.`;
+    return saveLanding(data, raw, nowUtcIso(), note, noPush, pageUrl);
+  }
+
   if (command === "landed") {
     const { values, multi, noPush } = parseFlags(rest, {
       required: ["at", "from", "to", "commits", "title", "detail", "proof"],
@@ -804,14 +870,6 @@ function handleCommand(argv) {
     const nextData = structuredClone(data);
 
     const removeIds = multi["remove-item"];
-    for (const id of removeIds) {
-      const idx = nextData.items.findIndex((item) => item.id === id);
-      if (idx === -1) {
-        throw new Error(`Cannot --remove-item '${id}': item not found.`);
-      }
-      nextData.items.splice(idx, 1);
-    }
-
     nextData.landed.push({
       at: values.at,
       from: values.from,
@@ -821,33 +879,13 @@ function handleCommand(argv) {
       detail: values.detail,
       proof: values.proof
     });
+    finishItems(nextData, nextData.landed.at(-1), removeIds);
 
     const now = nowUtcIso();
     const commitWord = commits === 1 ? "commit" : "commits";
     const removedSuffix = removeIds.length > 0 ? ` [removed ${removeIds.join(", ")}]` : "";
     const logLine = `Landed ${values.from}..${values.to} (${commits} ${commitWord}): ${singleLine(values.title)}${removedSuffix}`;
-    nextData.updated = now;
-    nextData.log.push({ at: now, what: logLine });
-
-    const errors = validateTimelineData(nextData);
-    if (errors.length > 0) {
-      throw new Error(`Refused change: ${errors.join(" ; ")}`);
-    }
-
-    writeJsonAtomic(DATA_PATH, nextData);
-    const gitRes = commitAndMaybePush(logLine, noPush, previousRaw);
-    if (!gitRes.ok) {
-      if (gitRes.exitCode === 2) {
-        console.error(`COMMITTED LOCALLY (push failed, retry on next run): ${logLine} — ${gitRes.reason} | ${pageUrl}`);
-      } else {
-        console.error(`ERROR: ${gitRes.reason} | ${pageUrl}`);
-      }
-      return gitRes.exitCode;
-    }
-
-    const syncLabel = noPush ? "committed locally (--no-push)" : "committed and pushed";
-    console.log(`OK (${syncLabel}): ${logLine} | ${pageUrl}`);
-    return 0;
+    return saveLanding(nextData, previousRaw, now, logLine, noPush, pageUrl);
   }
 
   if (command === "set-item") {
