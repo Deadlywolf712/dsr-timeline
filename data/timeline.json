@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T03:09:57Z",
+  "updated": "2026-12-17T03:55:28Z",
   "now": {
     "at": "2026-12-17T03:09:57Z",
     "text": "Build 68 is live. Build 70 passed the local browser launch, split input, tab return and device recovery checks. The complete suite and content sweep are still in progress. Separate beam and grazing-hit changes are under replay review."
@@ -2436,9 +2436,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The combined Build 70 passed 729 focused tests. A later trial including Scout route checks, beam positions and triangle edges passed 747 tests across 50 files. The primary comparison count stays at 52,196.",
+      "state": "Build 70 passed 729 focused tests. The combined route, beam and triangle fixes on the next branch passed 747 across 50 files. Both passed 52,196 primary comparisons.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The new cases first failed against earlier code. The full release suite, the focused comparison and the experiments with deliberately close grazes have different totals and scopes."
+      "detail": "Since December 15, 25 groups of corrections have passed focused checks. Sixteen are live, six more are in Build 70 and three more are in the private Build 71 branch. A group counts a related gameplay behavior and may include several fixes."
     },
     {
       "id": "rules-expiring-trails",
@@ -2612,9 +2612,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Investigate a texture timeout under heavy CPU load",
-      "state": "The Circle map that timed out during heavy CPU use passed the release recheck. The package served all 4,297 paths requested across 24 scenes. The two Circle maps also completed ordinary loading.",
+      "state": "Build 70 served all 4,297 requested files across 24 scenes. A direct repeat of the previously delayed texture returned the same 31,542 bytes as the source file and previous package.",
       "why": "A busy machine should still load every required model and display its full details.",
-      "detail": "A repeat verified the same texture bytes. The 9900X integrated GPU passed five trials on each Circle map with no browser or loading errors. No quality setting or timeout changed. The original overload remains relevant for slow machines."
+      "detail": "The earlier timeout occurred under heavy CPU load. Five hardware trials per Circle map passed. The loading deadline and graphics quality stay unchanged. Check normal loading and busy desktops separately."
     },
     {
       "id": "rules-clock-survey",
@@ -2986,9 +2986,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep arc cannon contacts in the moving muzzle frame",
-      "state": "The firing code now uses the contact that won the range check. It applies each gun and muzzle rotation in order. All 462 observed orientations in the Pirates trial matched the emitting beam.",
+      "state": "The simulation keeps the contact that won the range check and applies the muzzle rotations in order. The reference matched the beam frame and position in 861 checks. The Pirates fight used 715 contact queries instead of 1,177.",
       "why": "Rounding a beam origin to the wrong side of a surface can change which ship gets hit.",
-      "detail": "An independent calculation checked the projection, stored point and firing point over 861 cases. The fight repeated the same result with 715 contact queries instead of 1,177. The wider replay comparison is still open."
+      "detail": "With the old strict triangle test, moving the beam origin alone could turn a grazing hit into a miss. The combined changes kept both hits and the death. All 99 newly admitted crossings across four network recordings also passed an independent calculation."
     },
     {
       "id": "physics-edge-crossings",
@@ -2997,9 +2997,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Recover grazing hits along hull and barrier triangles",
-      "state": "In one targeted fight the previous code registered 52 of 61 examined hull crossings. The candidate registered all 61. Two earlier hits changed armor in the same update.",
+      "state": "The private Build 71 branch matched 28,420 triangle checks from three fights, including 215 hits on the back of a face. The old code missed 320 triangle crossings on those same inputs.",
       "why": "A strict triangle test could miss a ray near a shared edge, making survival depend on a small difference in the beam position.",
-      "detail": "An independent calculation based on the original game’s edge margin matched all 32,400 selected triangle cases, including 11,539 misses. This measures agreement near the boundary. Two saved matches need a separate review before release."
+      "detail": "The reference first treated every ray as front-facing. Rechecking the actual face setting resolved the 215 apparent differences. A separate calculation agreed on 32,400 selected boundary cases, including 11,539 misses. These totals cover individual triangles. Several can be tested for one shot."
     },
     {
       "id": "net-publish-delay",
@@ -3011,6 +3011,17 @@
       "state": "Across four one-minute 24-client runs the server kept close to 60 simulation ticks per second and published 58–59 snapshots per second. All 7,818 checked views agreed.",
       "why": "A client can wait for fresh information even if the simulation keeps running at the expected rate.",
       "detail": "Up to three clients ran prediction in that local test. The longest interval between received updates was 72 ms for a predicting client and 153 ms for a mirror client. One separate 60-second hardware flight had a longest frame of 40.13 ms. The Windows return test also showed slow confirmations during launch."
+    },
+    {
+      "id": "rules-replay-cascade",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Trace a grazing hit through kills and outpost capture",
+      "state": "On seven-sector Cross an enemy died 13 ticks earlier. The new route brought a pilot into a missile’s path and its team lost a contributor. The outpost reached 49.5 of 60 capture points before the recording ended.",
+      "why": "An early hit can change the outcome much later. Changing the expected replay before tracing the difference could hide an unrelated error.",
+      "detail": "Turning on only the early edge correction for that beam reproduced the later death and missed capture. Removing it from the revised game restored the capture. Recounting the ships inside the circle agreed for all 2,490 updates checked across both versions."
     }
   ],
   "log": [
@@ -8601,6 +8612,10 @@
     {
       "at": "2026-12-17T03:09:57Z",
       "what": "Now: Build 68 is live. Build 70 passed the local browser launch, split input, tab return and device recovery checks. The complete suite and content sweep are still in progress. Separate beam and grazing-hit changes are under replay review."
+    },
+    {
+      "at": "2026-12-17T03:55:28Z",
+      "what": "Imported 5 items from tl-replay215.json (1 added, 4 updated): Followed two earlier kills through the network recordings and verified all 24 packaged scenes"
     }
   ],
   "playtest": {
