@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T14:42:21Z",
+  "updated": "2026-12-17T15:22:39Z",
   "now": {
     "at": "2026-12-17T14:42:21Z",
     "text": "Build 72 is live. Build 73 passed all 24 local scenes and six normal starts. Its full release suite is running. Separate private fixes address repeated packet work and collision history after a Shift jump."
@@ -1248,14 +1248,14 @@
     },
     {
       "id": "triage-i08",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "bots",
       "since": "2026-11-28",
       "size": "medium",
       "title": "Recheck target selection when a unit is replaced in one update",
-      "state": "The test now forces a replacement in the same update. A turret selects the fresh rival and acts on the next AI visit only after detecting it again.",
+      "state": "In 32 controlled replacements, the turret waited for a fresh detection. After the trigger, the small gun fired one update later. The small beam made its first cast 31 updates later, including the charge.",
       "why": "A replacement should not inherit a target lock by taking the same slot.",
-      "detail": "Both replacement cases passed. Checking the first actual shot against original timing remains separate."
+      "detail": "The new and old units shared a slot but had different identities. Tests covered a due scan, a delayed scan and a target hidden on the first visit. Half restored the world through the network format. The controller, trigger and weapon output are checked separately."
     },
     {
       "id": "triage-i10",
@@ -3342,7 +3342,7 @@
       "title": "Keep two players’ packet retries independent",
       "state": "In two 24-client replays the candidate eliminated 1,667 repeated preparation passes across 6,714 retries. All 159,211 messages matched byte for byte.",
       "why": "Two players can need different packet sizes or have acknowledged different ticks. Their updates can share work if the underlying data still belongs to the right tick.",
-      "detail": "Three focused cases exposed stale data when changing a capture, a flight prediction or an encoding setting. These cases are synthetic. Normal replays showed repeated work. The 0.9% reduction in match-thread CPU was smaller than the 3.3% spread between identical builds. No speedup is claimed."
+      "detail": "The private fix passed 259 network tests. One optional benchmark skipped during that run was enabled separately. It compared all 24,000 decoded views in a 24-player test and found no differences. The measured 0.9% reduction in match-thread CPU remains below the 3.3% spread between identical builds."
     },
     {
       "id": "physics-shift-distance",
@@ -3365,6 +3365,28 @@
       "state": "Build 73 served 4,297 requested paths in 24 scenes. All six additional normal starts passed. The score matched pixel for pixel on six guarded split-screen captures across five score states.",
       "why": "A player can die between a reading and a screenshot. The compact score for a fallen player has a different size.",
       "detail": "The check verifies that both players are alive before and after each comparison. Two captures interrupted by deaths were discarded and repeated after relaunch. Local verification also included the 30-second hidden-tab handoff, graphics recovery and 32 effects tests. The full release tests are still running."
+    },
+    {
+      "id": "rules-battery-delivered-aim",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Check the new aim before a capital weapon fires",
+      "state": "The controller can ask a gun to fire using its previous bearing. The weapon also needs to check its new direction after turning. Five weapons across four tiers were missing that second check.",
+      "why": "A target moving behind the gun at the end of a charge could still draw fire. A burst already in progress should finish.",
+      "detail": "In 3,520 targeted cases, state differences fell from 1,088 to zero. On the release update the fix prevented 320 incorrect launches and retained all 560 valid ones. Half of the tests ran from a restored checkpoint. The test intentionally turns across the firing limit, so these counts do not estimate frequency in a match."
+    },
+    {
+      "id": "gpu-particle-readers",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Prepare particle data only for the objects the GPU reads",
+      "state": "In 7,200 paired updates, preparing particle data took 61.5% less time and produced 54% fewer data words. Browser median preparation time fell from 0.67 to 0.39 ms and from 0.685 to 0.405 ms in reverse order.",
+      "why": "Time spent preparing unused objects can leave the game showing an older effects frame. The overall frame time also depends on the rest of the game and the browser.",
+      "detail": "All readable object data agreed on the accepted frames. The checks included 432 skipped transfers and 81 simulated device resets. Three regression tests caught stale colors or positions after a missed transfer or device reset. The hardware check remains queued."
     }
   ],
   "log": [
@@ -9103,6 +9125,10 @@
     {
       "at": "2026-12-17T14:42:21Z",
       "what": "Now: Build 72 is live. Build 73 passed all 24 local scenes and six normal starts. Its full release suite is running. Separate private fixes address repeated packet work and collision history after a Shift jump."
+    },
+    {
+      "at": "2026-12-17T15:22:39Z",
+      "what": "Imported 4 items from tl-1217-1522.json (2 added, 1 updated, 1 moved): Verified first shots after target replacement, new battery firing checks and particle data reuse."
     }
   ],
   "playtest": {
