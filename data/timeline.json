@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T12:58:24Z",
+  "updated": "2026-12-17T12:58:25Z",
   "now": {
     "at": "2026-12-17T12:23:43Z",
     "text": "Build 71 is live. Build 72 release testing has two groups left. The Build 73 candidate reduced a controlled first combat banner from 193 to 24 ms. The next targets are memory cleanup and unstable connections."
@@ -564,6 +564,15 @@
       "title": "Landing 62 · Fix projectile contacts and keep the score readable",
       "detail": "Build 72 corrects the pose of newly released grenades, intersections with curved surfaces and the moment a bullet warns a pilot. Pilot names clear the score. The frame report separates a late frame from the work around it.",
       "proof": "All four simulation engines agreed on 14,660 multiplayer updates. Five local 24-client sessions matched 9,575 views. The game passed 819 focused tests with 52,196 primary cases, 87 package checks, 24 scenes and 32 effects tests."
+    },
+    {
+      "at": "2026-12-17T12:51:08Z",
+      "from": "a7334f88f",
+      "to": "aec568666",
+      "commits": 2,
+      "title": "Landing 63 · Restore the roster checks and explain Freeplay contacts",
+      "detail": "The roster test once again covers all three handoffs. Two reference games now record the reviewed impact positions and steering. These test changes leave the game files untouched.",
+      "proof": "Four assertions failed across two paths through Freeplay. A separate file stopped before its three tests started. After independent replay and targeted reruns on three machines, the reconciled total across 2,775 files is 27,371 passes, zero failures and 193 skips."
     }
   ],
   "items": [
@@ -8996,6 +9005,10 @@
     {
       "at": "2026-12-17T12:58:24Z",
       "what": "Landed a3b5b8f42..a7334f88f (10 commits): Landing 62 · Fix projectile contacts and keep the score readable"
+    },
+    {
+      "at": "2026-12-17T12:58:25Z",
+      "what": "Landed a7334f88f..aec568666 (2 commits): Landing 63 · Restore the roster checks and explain Freeplay contacts"
     }
   ],
   "playtest": {
