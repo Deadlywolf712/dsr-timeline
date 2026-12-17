@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T00:48:55Z",
+  "updated": "2026-12-17T01:41:14Z",
   "now": {
     "at": "2026-12-17T00:48:55Z",
     "text": "Build 68 is live. Build 69 exposed two memory test issues and a missing network report. Its changes are going into Build 70 with the fixes. A 24-client trial measured 1.67% less time preparing snapshots. The combined release still needs full testing."
@@ -1970,9 +1970,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Twenty-two groups of rules and physics corrections verified since 15 December. Sixteen are live, five are in Build 69 and one is in Build 70. A separate listener fix covers a constructed script case.",
+      "state": "Twenty-three groups of gameplay or physics corrections have passed focused checks since December 15. Sixteen are live, six are in the combined Build 70 candidate, and the latest Scout routing correction is separate.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 69 matched every recorded update on four engines. The Build 70 height correction changed the local attachment coordinates and a handful of hit positions. The motion, damage and targets agreed. Ordering among equally ranked moving objects and some moving emitter transforms remain open."
+      "detail": "Since the whole-system review, three corrections cover area contacts, target-relative height and routes around wrecks. Build 70 reproduced all 14,660 updates in four engines. Ties within one moving layer and some moving emitter coordinates remain open."
     },
     {
       "id": "effects-finish-line",
@@ -2436,9 +2436,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "Build 69 passed 52,196 primary comparisons and 726 tests. The next private branch keeps those comparisons and adds three height tests, for 729 tests across 48 files.",
+      "state": "The Build 70 candidate passed 52,196 primary comparisons and 729 tests. Adding two groups of routing tests took the checker to 743 tests across 50 files in 185 seconds.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The latest three tests check a rising target, an offset shield and a station whose origin is 75 units below its colliders. All three exposed the prior problem. The comparison total counts situations, and a single change may affect many of them."
+      "detail": "The same reference inputs still count once. Three new regression cases test a path right at the one-unit cutoff, a sloping path and what a Scout does when its path grazes a wreck. Each failed on the earlier code."
     },
     {
       "id": "rules-expiring-trails",
@@ -2867,7 +2867,7 @@
       "title": "Keep recent controls visible when graphics fall behind",
       "state": "With the quicker cloud update in both versions, the queue limit reduced the 95th percentile from 171–252 ms to 78–97 ms in four paired flights. The simulation ran at 59.98–60.01 updates per second.",
       "why": "A reasonable average frame rate can hide old controls behind several unfinished frames.",
-      "detail": "Three 65-second flights with performance tracing off covered clean service, 1% loss and 200 ms round trip with 3% loss. One graphical pilot and a second predicting client shared a 24-seat match with bots. All 250 checked states agreed. The flights had zero, one and one gaps over 50 ms. Earlier queue timings end at reported GPU completion."
+      "detail": "Three hardware flights had zero, one and one gap over 50 ms. All 250 checked states agreed. A separate device test now starts with three pending frames, restores, and verifies that late completions cannot wake or disable the replacement. Removing only the reset made that check fail."
     },
     {
       "id": "gpu-cloud-columns",
@@ -2955,7 +2955,29 @@
       "title": "Keep the final message count when a connection closes",
       "state": "The Build 69 gateway delivered the expected messages in order and reported one oversized message immediately. Its final count sometimes went missing when another part of the connection closed first.",
       "why": "Missing totals make it harder to tell why a player missed an update. The server should account for discarded messages even during a fast exit.",
-      "detail": "Pausing the reader at shutdown reproduced the timeout. With the fix, the identical test passed under that pause. All 132 Rust checks and seven Rust lane checks passed on the Xeon. The normal build and the Go fallback still need their release checks."
+      "detail": "The original lost the final count when the reader was interrupted. With the fix, the same interruption passed. The ordinary gateway passed 132 Rust tests and 37 integration checks. The Xeon skipped 17 Go tests. The full release run uses a machine with both gateways."
+    },
+    {
+      "id": "rules-scout-wreck-path",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep the correct Scout route at the edge of a wreck",
+      "state": "The corrected coordinates matched independent calculations for all 6,426 directed edges across 365 wreck graphs. A Scout already on a route changed steering at six selected positions.",
+      "why": "Near a grazing angle a tiny distance error can make an AI ship take a shortcut through a wreck or stay on a detour too long.",
+      "detail": "All 13,499 fixed waypoint pairs retained their visibility. Testing very close to the edges found changes in line of sight. An independent triangle-distance calculation agreed at the six selected positions. These targeted cases do not estimate frequency in ordinary matches."
+    },
+    {
+      "id": "net-empty-views",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Skip work when both player views have an empty table",
+      "state": "A separate 24-client test found roughly half the table visits had no rows on either side. Skipping redundant work reduced snapshot time by 1.92% over 4,800 paired updates.",
+      "why": "The server can avoid comparing empty rows while still sending removals when an object leaves a player’s view.",
+      "detail": "The first timing control was inconclusive. The longer calibration passed. The estimated time savings were 1.58–2.24%. A separate check over the same three network scenarios matched all 310,377 messages. This experiment is outside Build 70."
     }
   ],
   "log": [
@@ -8530,6 +8552,10 @@
     {
       "at": "2026-12-17T00:48:55Z",
       "what": "Now: Build 68 is live. Build 69 exposed two memory test issues and a missing network report. Its changes are going into Build 70 with the fixes. A 24-client trial measured 1.67% less time preparing snapshots. The combined release still needs full testing."
+    },
+    {
+      "at": "2026-12-17T01:41:14Z",
+      "what": "Imported 6 items from tl-routes205.json (2 added, 4 updated): Verify Scout route precision, device recovery and empty snapshot work"
     }
   ],
   "playtest": {
