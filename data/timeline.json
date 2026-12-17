@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T14:08:12Z",
+  "updated": "2026-12-17T14:42:20Z",
   "now": {
     "at": "2026-12-17T14:08:12Z",
     "text": "Build 72 is live. Build 73 has passed the four-engine replay and local browser launch. In a paired test one connection slowed to 7.5 updates per second while a healthy pilot kept 59.9. A larger check is queued."
@@ -3332,6 +3332,39 @@
       "state": "Across 14 minutes of combined predicting-client time in five 24-client loopback matches, there were no hard snaps or clock jumps. The largest single adjustment before smoothing was 3.88 units.",
       "why": "A long gap between server updates does not tell us how far a player’s own ship had to move after prediction.",
       "detail": "The highest 99th-percentile adjustment for a pilot was about 0.0244 units. Delivery gaps reached 99 ms on predicting clients and 223 ms on other clients. Up to four clients predicted at once. A match with 24 independent predictors remains unverified."
+    },
+    {
+      "id": "net-repeated-packet-work",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep two players’ packet retries independent",
+      "state": "In two 24-client replays the candidate eliminated 1,667 repeated preparation passes across 6,714 retries. All 159,211 messages matched byte for byte.",
+      "why": "Two players can need different packet sizes or have acknowledged different ticks. Their updates can share work if the underlying data still belongs to the right tick.",
+      "detail": "Three focused cases exposed stale data when changing a capture, a flight prediction or an encoding setting. These cases are synthetic. Normal replays showed repeated work. The 0.9% reduction in match-thread CPU was smaller than the 3.3% spread between identical builds. No speedup is claimed."
+    },
+    {
+      "id": "physics-shift-distance",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep the right collision history after a Shift jump",
+      "state": "The Razor and Leviathan can change speed after physics runs. A restored checkpoint could use that later speed when charging a jump against old contacts. A private fix uses the last integrated motion.",
+      "why": "The game uses the distance moved to decide how long it can trust earlier collision results. Steering should not change how far a ship already moved.",
+      "detail": "Of 13,824 targeted jumps, all 10,416 within range matched an independent calculation of the original arithmetic. On 3,408 long jumps we deliberately kept the distance at its maximum when the original 16-bit sum would wrap. The checks included 576 restores and 144 following physics steps. These counts do not estimate the frequency in matches."
+    },
+    {
+      "id": "tools-package-loading-scenes",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Verify startup and both split-screen scores on the packaged game",
+      "state": "Build 73 served 4,297 requested paths in 24 scenes. All six additional normal starts passed. The score matched pixel for pixel on six guarded split-screen captures across five score states.",
+      "why": "A player can die between a reading and a screenshot. The compact score for a fallen player has a different size.",
+      "detail": "The check verifies that both players are alive before and after each comparison. Two captures interrupted by deaths were discarded and repeated after relaunch. Local verification also included the 30-second hidden-tab handoff, graphics recovery and 32 effects tests. The full release tests are still running."
     }
   ],
   "log": [
@@ -9062,6 +9095,10 @@
     {
       "at": "2026-12-17T14:08:12Z",
       "what": "Now: Build 72 is live. Build 73 has passed the four-engine replay and local browser launch. In a paired test one connection slowed to 7.5 updates per second while a healthy pilot kept 59.9. A larger check is queued."
+    },
+    {
+      "at": "2026-12-17T14:42:20Z",
+      "what": "Imported 3 items from tl-1217-1442.json (3 added): Tested packet reuse, collision history after Shift jumps and the packaged game across 24 scenes."
     }
   ],
   "playtest": {
