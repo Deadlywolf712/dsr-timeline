@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T23:14:55Z",
+  "updated": "2026-12-17T23:39:10Z",
   "now": {
     "at": "2026-12-17T23:14:55Z",
     "text": "Build 74 is live. Nine of 13 Build 75 test groups have passed. The smaller network worker kept all 14,660 recorded updates unchanged. New tests show when a shield contact can decide whether an intervening probe survives."
@@ -2721,9 +2721,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Shorten the wait for release checks",
-      "state": "Build 74 took about 2 hours 28 minutes to verify across 2,775 files. All 13 test groups passed. The TypeScript checks used 18 seconds for the application and 4 seconds for the simulation.",
+      "state": "Build 75 finished the two TypeScript checks in 17 and 4 seconds. One effects test separately ran out of time after starting the same six suites under three asset configurations. The first two configurations took 97 seconds of its 120-second limit on a busy machine.",
       "why": "Replaying network conditions and long matches accounts for much more time than checking the TypeScript types.",
-      "detail": "The 54,600-update simulation trace used 142 seconds. Recording five matches twice used another 70. On a recent complete release, the 100 slowest files accounted for 67% of the time across test workers. Changing group sizes alone offers a small saving in historical estimates."
+      "detail": "Trying the same eight checks in three release suites. The optional missing pack must skip all eight. The required missing pack and a deliberately faulty pack must each fail with the right reasons. A real pack must pass. The time limit is unchanged. The previous full suite took about 2 hours 28 minutes."
     },
     {
       "id": "fx-complete-ledger-artifacts",
@@ -2751,9 +2751,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "38 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in Build 75 and one is in Build 76.",
+      "state": "39 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in Build 75 and two are in Build 76.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 75 matched 14,660 replay updates across four engines. Its full release tests are running. The smaller network worker and tilted Arc Cannon in private Build 76 passed 497 focused tests, 46,410 checkpoints and all five recordings twice. The Warden surface comparison is still separate."
+      "detail": "Build 75 matched 14,660 replay updates across four engines. Its full checks are running. In private Build 76, five new shield tests failed on the previous code and passed after the fix. All five recorded matches stayed unchanged. The stress match had one changed shield value over 49 updates and the same 170 deaths."
     },
     {
       "id": "effects-finish-line",
@@ -3547,9 +3547,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Check the Arc Cannon against an active Warden shield",
-      "state": "In 7,020 targeted comparisons the old code missed 58 contacts and added 46 extra ones. The trial matched every independent calculation across all three shield tiers. It also matched a separate 7,020 checks on turned shields.",
+      "state": "The private fix matched 21,060 independent geometry checks across three shield tiers, including turned and tilted surfaces. The prior version missed 118 contacts and added 103.",
       "why": "The shield can absorb a zap without losing health. A probe crossing the path of that zap can take the hit instead.",
-      "detail": "In 1,408 deliberately close probe placements, 252 took one more hit and 120 took one less. Separate low-armor tests confirmed thresholds for survival. Five focused tests failed before the fix and passed afterward, including a restore from a network snapshot. These placements target edges and cannot estimate normal match frequency."
+      "detail": "On tick 6,102 of a simulated stress match, one beam aimed almost exactly at its own endpoint and missed. The corrected ray hit triangle 26 and took 0.4875 shield. A second calculation confirmed the ray and surface. Across 1,408 deliberate probe placements, 252 took one more hit and 120 took one less. These edge cases cannot estimate normal match frequency. The original order of tied surfaces is still open."
     }
   ],
   "log": [
@@ -9396,6 +9396,10 @@
     {
       "at": "2026-12-17T23:14:55Z",
       "what": "Now: Build 74 is live. Nine of 13 Build 75 test groups have passed. The smaller network worker kept all 14,660 recorded updates unchanged. New tests show when a shield contact can decide whether an intervening probe survives."
+    },
+    {
+      "at": "2026-12-17T23:39:10Z",
+      "what": "Imported 3 items from tl-shield280.json (3 updated): Verified the changed shield hit independently and isolated a release test timeout."
     }
   ],
   "playtest": {
