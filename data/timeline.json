@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T16:29:24Z",
+  "updated": "2026-12-17T16:29:25Z",
   "now": {
     "at": "2026-12-17T15:22:40Z",
     "text": "Build 72 is live. Build 73 has passed nine of 13 test groups. Separate Build 74 checks cover capital weapons, collision history, packet retries and faster particle preparation."
@@ -2025,9 +2025,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since December 15, 29 groups of corrections are live. The next candidates cover tilted shields, contacts with elevated drones and attacks above or below the play plane.",
+      "state": "Since December 15, 32 groups of corrections have reached the playtest. Build 73 fixed tilted shields, the height of drone and bomb contacts, and the height check on cone attacks. Two more groups have passed focused tests.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 72 passed 52,196 primary cases and 819 tests. The private set includes 720 additional shield positions and passes 848 tests across 59 files. These counts describe tested inputs and offer no percentage for all possible game outcomes."
+      "detail": "Build 73 passed 52,916 primary cases and 848 focused tests. The next two groups cover collision history after a jump and the angle a capital weapon uses to fire. Together with the previous rules they passed 901 tests across 63 files. Case counts measure coverage of specific inputs. The total number of possible discrepancies remains unknown."
     },
     {
       "id": "effects-finish-line",
@@ -3212,18 +3212,18 @@
     },
     {
       "id": "gpu-effects-shared-geometry",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Share the fixed rectangle used by effects",
-      "state": "The private build avoids 384 duplicate vertex uploads and 384 duplicate index uploads at startup. All four active graphics device resets recovered, including both single and split views.",
+      "state": "Build 73 avoids 384 duplicate vertex uploads and 384 duplicate index uploads at startup. All four active graphics device resets recovered, including both single and split views.",
       "why": "Each batch draws distinct particles. The four corners and six indices of the rectangle are identical.",
       "detail": "The original test assumed the number of effects batches would stay fixed. A second view can add more while playing. The revised test verifies all original meshes survive, checks every rectangle and confirms drawing resumes. Four earlier full images matched pixel for pixel. This does not establish a frame-rate improvement."
     },
     {
       "id": "physics-moving-shield",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-17",
       "size": "medium",
@@ -3256,23 +3256,23 @@
     },
     {
       "id": "gpu-respawn-map",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Prepare the respawn map before the first death",
       "state": "The loading screen drew the ring and arrow more than 200,000 pixels out of view while waiting for a seat. Two unchanged first openings reached 92 and 115 ms. In two position trials the longest intervals were 25 and 30 ms.",
       "why": "Players should be able to choose a new ship immediately after a death.",
-      "detail": "Revealing each part separately traced five expensive shader compilations to the markers. The private fix draws them during loading and leaves the live map alone. All 222 tests passed. Chrome, Diamond, 23 bots and one pilot. Times cover the first 350 ms after the menu opens. Other pauses remain."
+      "detail": "Revealing each part separately traced five expensive shader compilations to the markers. Build 73 draws them during loading and leaves the live map alone. All 222 tests passed. Chrome, Diamond, 23 bots and one pilot. Times cover the first 350 ms after the menu opens. Other pauses remain."
     },
     {
       "id": "fx-phase-ready",
-      "lane": "building",
+      "lane": "built",
       "area": "effects",
       "since": "2026-12-17",
       "size": "small",
       "title": "Use completed effects when the browser resumes",
-      "state": "The private build checks once for a finished result when the wait expires. It still counts the full wait and rejects stale results or a failed worker.",
+      "state": "Build 73 checks once for a finished result when the wait expires. It still counts the full wait and rejects stale results or a failed worker.",
       "why": "If the browser pauses while the worker finishes, the old behavior could repeat an effects frame even though the right one was ready.",
       "detail": "Two traces paired 10,287 requests. Focused checks cover both worker phases, older results and a stopped worker. All 143 tests across 12 files passed. This change does not prevent the browser pause itself."
     },
@@ -3289,14 +3289,14 @@
     },
     {
       "id": "gpu-killer-banner",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep the first combat death smooth while joining an online match",
       "state": "The first banner after an opponent destroyed a ship took 201 ms in one Chrome fight. It reached 23 ms in another fight with the loading fix. The following respawn map and countdown each stayed below 24 ms.",
       "why": "A hidden pilot panel skipped the banner during loading. Its first display could hold the GPU process just as the death camera started.",
-      "detail": "Timed appearances in a running game measured 193 then 24 ms without preparation and 24 then 24 ms with it. Each trial used the same banner code. The private fix passed 271 focused tests. Combat observations used one automated pilot against bots. They need a repeat with the complete package. Memory cleanup still interrupted flight."
+      "detail": "Timed appearances in a running game measured 193 then 24 ms without preparation and 24 then 24 ms with it. Combat observations used one automated pilot against bots. The release passed the split-screen checks. Other pauses, including memory cleanup, remain under investigation."
     },
     {
       "id": "tools-freeplay-bullet-proof",
@@ -3311,12 +3311,12 @@
     },
     {
       "id": "physics-unit-volume",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep drone and bomb contacts at their real height",
-      "state": "The private correction passes 3,240 targeted checks on tilted, level and raised launches. The earlier code missed 1,060 crossings, added 400 hits and placed 74 hits at the wrong distance.",
+      "state": "The correction in Build 73 passes 3,240 targeted checks on tilted, level and raised launches. The earlier code missed 1,060 crossings, added 400 hits and placed 74 hits at the wrong distance.",
       "why": "A ship can release a drone above or below the play plane. A ray or area attack should meet the same target that a sphere query sees.",
       "detail": "Two launchers supplied 54 drone positions and the same 54 from restored games. The test deliberately stresses height. All five saved matches still agree. In three longer matches the only differing event field was one hit coordinate. Thirteen stored aim heights also changed."
     },
@@ -3327,9 +3327,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep a slow connection from disturbing other pilots",
-      "state": "With two predicting pilots and 22 bots, one pilot fell from 60 to 7.5 updates per second during uneven delivery. The steady pilot received 59.9. Both returned to 60. The server lost no simulation time.",
+      "state": "With 24 connected clients, an impaired pilot fell to 6.23 updates per second during the measured interval. The other 23 received 59.31 to 59.39 each. The simulation ran at 60.01 ticks per second. After recovery the impaired client received 57.96, in line with the others.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "One longer test lost the impaired pilot and the first trace did not preserve a reason. The repeat kept both pilots connected but hit a host bottleneck after the link recovered. A separate high-ping test verified the server removed just one pilot and explained why. A 24-client check is queued."
+      "detail": "Two controlled WebTransport runs checked 4,403 views with no mismatches, disconnections or discarded simulation time. Two clients ran prediction and 22 sent inputs and decoded state. One link had 18 seconds of delay, jitter and around 3% loss. This establishes isolation under those conditions. A severe sustained delay can still remove that player."
     },
     {
       "id": "net-prediction-distances",
@@ -3338,9 +3338,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "Across 14 minutes of combined predicting-client time in five 24-client loopback matches, there were no hard snaps or clock jumps. The largest single adjustment before smoothing was 3.88 units.",
+      "state": "In five local 24-client matches on Build 73, 9,617 views agreed. Over 14 combined minutes of pilot prediction we saw no hard snaps or clock jumps. The largest adjustment before smoothing was 2.83 units.",
       "why": "A long gap between server updates does not tell us how far a player’s own ship had to move after prediction.",
-      "detail": "The highest 99th-percentile adjustment for a pilot was about 0.0244 units. Delivery gaps reached 99 ms on predicting clients and 223 ms on other clients. Up to four clients predicted at once. A match with 24 independent predictors remains unverified."
+      "detail": "The largest pilot 99th percentile was about 0.0045 units. Update gaps reached 72 ms for predicting clients and 243 ms for others. Up to four clients predicted at once. The 24-client tests leave open the cost of 24 independent predictors."
     },
     {
       "id": "net-repeated-packet-work",
@@ -3384,7 +3384,7 @@
       "title": "Check the new aim before a capital weapon fires",
       "state": "The controller can ask a gun to fire using its previous bearing. The weapon also needs to check its new direction after turning. Five weapons across four tiers were missing that second check.",
       "why": "A target moving behind the gun at the end of a charge could still draw fire. A burst already in progress should finish.",
-      "detail": "In 3,520 targeted cases, state differences fell from 1,088 to zero. On the release update the fix prevented 320 incorrect launches and retained all 560 valid ones. Half of the tests ran from a restored checkpoint. The test intentionally turns across the firing limit, so these counts do not estimate frequency in a match."
+      "detail": "Of 3,520 targeted cases, 1,088 disagreed before and none after. The fix prevented 320 incorrect launches and kept 560 valid ones. Two machines reproduced the change in one of five recorded matches. The first rejected shot was 146.62 degrees off center, beyond the 145 degree limit. The invalid hit had reset shield recovery even with zero damage."
     },
     {
       "id": "gpu-particle-readers",
@@ -3395,7 +3395,29 @@
       "title": "Prepare particle data only for the objects the GPU reads",
       "state": "In 7,200 paired updates, preparing particle data took 61.5% less time and produced 54% fewer data words. Browser median preparation time fell from 0.67 to 0.39 ms and from 0.685 to 0.405 ms in reverse order.",
       "why": "Time spent preparing unused objects can leave the game showing an older effects frame. The overall frame time also depends on the rest of the game and the browser.",
-      "detail": "All readable object data agreed on the accepted frames. The checks included 432 skipped transfers and 81 simulated device resets. Three regression tests caught stale colors or positions after a missed transfer or device reset. The hardware check remains queued."
+      "detail": "All readable data agreed across accepted frames, including 432 skipped transfers and 81 simulated resets in the test sequence. Three regressions exposed stale colors or positions. All 17 hardware tests have now passed, including three WebGPU readbacks. The time savings apply to particle preparation alone."
+    },
+    {
+      "id": "tools-match-renderer",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep the match in control when the menu stops",
+      "state": "The first hosted test launched but reported zero materials. A fresh run showed a menu engine finishing after its canvas had been removed. The match engine took over 360 ms later and all 902 materials passed.",
+      "why": "When the menu finishes last, it can replace the active engine used for diagnostics and device recovery tests. The failed run did not record engine order.",
+      "detail": "Three controlled starts reproduced the overwrite during adapter selection, device startup and pipeline loading. Cancelling the old start fixed all three. The candidate passed 186 tests and both type checks. A full package check is next."
+    },
+    {
+      "id": "net-loading-seat-transition",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Explain the wait when a round ends during loading",
+      "state": "One hosted join finished loading while the old match was ending. The client stayed connected, waited through the lobby and launched successfully in the next match.",
+      "why": "Players need to see why they are waiting when the server cannot give them a ship in the old round.",
+      "detail": "The test observed a waiting client, an open lobby, a new round and a live ship. Check the visible loading and voting states before changing any timing."
     }
   ],
   "log": [
@@ -9150,6 +9172,10 @@
     {
       "at": "2026-12-17T16:29:24Z",
       "what": "Verified private server e3654ae38 at 2026-12-17T16:27:47Z · Build 73 passed 61 HTTP checks. The first flight launched but the lighting check saw zero materials. A fresh run with renderer logging passed all 83 checks, with optional password entry skipped. All 902 materials passed. Diamond averaged 59.01 FPS over 10.64 seconds with 14 intervals above 33 ms and one above 50 ms."
+    },
+    {
+      "at": "2026-12-17T16:29:25Z",
+      "what": "Imported 13 items from tl-1217-live73.json (2 added, 5 updated, 6 moved): Build 73 reached the playtest. Record both launches, the network isolation test and the pending handoff fix."
     }
   ],
   "playtest": {
