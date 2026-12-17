@@ -2016,9 +2016,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "30 correction groups have passed focused checks since December 15. Build 71 contains 26. Three are in Build 72 release testing and one more is on a private shield test.",
+      "state": "Since December 15, 29 groups of corrections are live. The next candidates cover tilted shields, contacts with elevated drones and attacks above or below the play plane.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 72 passed 52,196 primary cases and 819 tests. The separate shield candidate adds 720 independent geometry cases. Its full run passed 52,916 primary cases and 836 tests. The total measures tested inputs. Ties within one collision layer remain under review."
+      "detail": "Build 72 passed 52,196 primary cases and 819 tests. The private set includes 720 additional shield positions and passes 848 tests across 59 files. These counts describe tested inputs and offer no percentage for all possible game outcomes."
     },
     {
       "id": "effects-finish-line",
@@ -2526,9 +2526,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "The hosted seven-sector Cross run advanced at 60.46 ticks per second and received 59.89 updates per second. Chrome drew 629 frames in 10.54 seconds. Three frames exceeded 33 ms and one reached 70.84 ms.",
+      "state": "The hosted browser drew 636 frames in 10.62 seconds at 59.91 FPS. Frames longer than 33 ms totaled 1. Those longer than 50 ms totaled 1.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "The longest interval followed 7.95 ms of game work on the page. It had no rewind or graphics compilation. The 60-second local Circle run on Build 71 had 3,601 frames and none over 50 ms. The two runs differ in map, host and duration."
+      "detail": "Five local 24-client flights held 59.98 to 60.02 server updates per second. All 9,575 checked views matched. Up to four clients ran prediction. The longest update gap was 223 ms. One hardware Circle flight with bots had one interval over 50 ms in 3,599 frames. The instrumented repeat recorded 0 over 50 ms across 3600 frames."
     },
     {
       "id": "net-queue-replay",
@@ -3115,23 +3115,23 @@
     },
     {
       "id": "tools-frame-breakdown",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-17",
       "size": "small",
       "title": "Preserve the timing of the worst frame during a stall",
-      "state": "The private build records the prior frame and the peak of a stall separately. Four network flights paired 11,212 requests with publication and read times. All seven delays over 50 ms had a new view ready within 20 ms.",
+      "state": "Build 72 records the work leading into a hitch and the slowest frame separately. The network trace pairs page requests with worker publications and the time the page reads them.",
       "why": "The busiest stage in one frame should be compared with the delay that follows it.",
       "detail": "The opt-in browser trace uses two clock markers and combines overlapping garbage collection events. The logging change passed 333 checks and kept all 22,140 steps of five saved matches identical. Two large gaps without a main-thread collection remain under investigation."
     },
     {
       "id": "physics-cargo-pose",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep shots aligned with newly thrown grenades",
-      "state": "A horizontal shot could miss a grenade launched from a tilted container or hit one 15 units below its actual position. The private fix puts the hit at the measured surface and removes the extra hit.",
+      "state": "A horizontal shot could miss a grenade from a tilted container or hit one 15 units below its actual position. Build 72 uses the measured position and orientation as soon as the grenade leaves the container.",
       "why": "A new grenade inherits the container’s height and orientation before the game settles it onto the play plane.",
       "detail": "In 3,920 level casts chosen to expose the problem, errors fell from 2,432 to zero. All 2,240 sloped controls stayed correct. The five recorded games and four multiplayer replays showed no change. These tests do not estimate how common the bug is."
     },
@@ -3153,31 +3153,31 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Verify each step in four multiplayer recordings",
-      "state": "Build 71 agreed in Node, Chromium, Firefox and WebKit at the start and through all 14,660 updates across 49 tables. The laptop and Xeon independently recorded matching player controls.",
+      "state": "Build 72 agreed in Node, Chromium, Firefox and WebKit at the start and through 14,660 updates across 49 tables. Two machines recorded the same four sets of multiplayer controls.",
       "why": "A change to one shot can change a death, another projectile or the capture of an outpost later in a match.",
-      "detail": "The controls are unchanged from Build 70. The new gameplay rules changed 2,493 state fingerprints and 36 of 241 periodic checks. A second replay reproduced the new states, event digests and periodic checks."
+      "detail": "All player controls and initial states match Build 71. Correcting round hits and incoming shot warnings changed 10,670 state fingerprints and 161 of 241 periodic checks. All engines reproduced the updated results."
     },
     {
       "id": "rules-weapon-range",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Resolve a bullet hit and its warning in the same search",
-      "state": "A shot that landed exactly at the end of its step could warn a bot and deal damage one update late. The trial now deals damage immediately at five tested speeds. A slightly more distant target still receives a warning.",
+      "state": "A shot exactly at the end of its step now deals damage on that update at five tested speeds. The next representable position still warns the bot in advance.",
       "why": "The original game checks the path from the muzzle through the full warning distance. It separates damage and warnings by distance.",
       "detail": "In five scenarios, 137,964 movements retained their immediate hit decisions and avoided 134,783 second searches. The bullet path took 16.6% less time on the laptop and 20.5% less on the Xeon in a paired 12v12 test. The impact on total simulation time was small."
     },
     {
       "id": "physics-curved-rays",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-17",
       "size": "medium",
       "title": "Check ray crossings against the actual curved surface",
       "state": "The former search could report contact on a line that missed by 0.0004 game units. The new calculation matched all 2,000 ray trials, including 668 crossings.",
       "why": "The tolerance for sweeping a solid projectile can move the end of a ray and affect a later decision.",
-      "detail": "The ray change alone altered impact coordinates in 844 multiplayer updates. Restoring only those coordinates reproduced the old states. The four multiplayer recordings retained all their periodic network checks. The timing of AI warnings in Escape Run is being checked separately."
+      "detail": "This correction alone changed impact positions in 844 multiplayer updates. Restoring the previous positions restored the earlier states. All 241 periodic network checks agreed at this point. The later warning changes have separate tests."
     },
     {
       "id": "tools-graphics-coverage",
@@ -3186,18 +3186,18 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Check the complete graphics package after a shader addition",
-      "state": "Build 71 served all 4,297 paths in 24 scenes. Six normal launches and all 32 effects tests passed. The two-target cloud pass increased the set of GPU programs from 231 to 232.",
+      "state": "Build 72 served all 4,297 files requested in 24 scenes. Six normal launch paths and 32 effects tests passed. The GPU recovered after a deliberate device reset.",
       "why": "A check that pins the full set must keep detecting changes to existing shaders.",
-      "detail": "The original release run flagged old program lists. All 231 earlier programs kept the same shader code and pipeline settings after looking up their indices. A separate control detected a changed cloud program and a changed earlier program. All 640 checks in the combined graphics and allocation rerun passed."
+      "detail": "The combined package passed 87 launch checks. Six additional moving frames matched after recovery across four score states. The updated label rule was also checked with two overlapping pilot names."
     },
     {
       "id": "hud-pilot-score",
-      "lane": "building",
+      "lane": "built",
       "area": "interface",
       "since": "2026-12-17",
       "size": "small",
       "title": "Keep pilot names clear of the score",
-      "state": "The private GPU display hides a name where it overlaps the score or tip, and dims the parts of the ship marker that intersect. Other names and the position of each marker stay unchanged.",
+      "state": "A name that overlaps the score or hint now hides. The part of the marker that overlaps dims. The rest of the marker stays at its actual position.",
       "why": "Two names obscured the title and scoring rate during a launch on Cross. A marker could also cover the red team’s score.",
       "detail": "A held Cross frame placed two tags in the observed overlap positions. Only pixels in the two marker regions changed. Repeating the new frame gave an identical picture. The Xeon passed 183 checks, and the original-file comparison also passed on the 9900X."
     },
@@ -3236,14 +3236,14 @@
     },
     {
       "id": "tools-page-roster-coverage",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-17",
       "size": "small",
       "title": "Keep the roster memory check running after a timing change",
-      "state": "One Build 72 allocation test used a timer variable as the end of its code sample. Moving the timing work cut that sample short. Its three tests never ran in the first batch.",
+      "state": "The scanner handoff now marks the end of the roster test. All three checks ran under the original four-byte allocation limit on two machines.",
       "why": "A test that stops before its assertions cannot protect frame performance.",
-      "detail": "The corrected check ends at the scanner call. All three checks now run, and all 96 tests in the focused set passed. The four-byte limit stays in force. Full release tests and a second machine are still in progress."
+      "detail": "The full run originally failed before these tests started. The corrected fixture follows the same player selection through sound, rendering and the scanner in single and split views."
     },
     {
       "id": "gpu-respawn-map",
@@ -3291,14 +3291,25 @@
     },
     {
       "id": "tools-freeplay-bullet-proof",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-17",
       "size": "small",
       "title": "Explain the changed Freeplay recordings before updating them",
       "state": "A release check found different fingerprints in two 1,800-update games. All 1,789 event identities and values matched. The only event differences were 44 hit and impact positions, each within 1/8,192 of a game unit per coordinate.",
       "why": "Even a rounding change needs an explanation before a recording can become the new reference.",
-      "detail": "Switching the projectile calculation and warning arithmetic independently reproduced both the old and new recordings. One seed kept all states. The other shifted two pilots’ steering, starting with two warnings at update 722. Its states matched again from 974 onward. The two expected fingerprints were updated after that review. Focused checks passed on two machines."
+      "detail": "Four combinations of projectile movement and warning arithmetic reproduced the old and new recordings. Two warnings on update 722 affected steering for one seed. States agreed from 974 onward. Three machines passed the updated checks, including explicitly supplied defaults."
+    },
+    {
+      "id": "physics-unit-volume",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep drone and bomb contacts at their real height",
+      "state": "The private correction passes 3,240 targeted checks on tilted, level and raised launches. The earlier code missed 1,060 crossings, added 400 hits and placed 74 hits at the wrong distance.",
+      "why": "A ship can release a drone above or below the play plane. A ray or area attack should meet the same target that a sphere query sees.",
+      "detail": "Two launchers supplied 54 drone positions and the same 54 from restored games. The test deliberately stresses height. All five saved matches still agree. In three longer matches the only differing event field was one hit coordinate. Thirteen stored aim heights also changed."
     }
   ],
   "log": [
@@ -9013,6 +9024,10 @@
     {
       "at": "2026-12-17T12:58:26Z",
       "what": "Verified private server a7334f88f at 2026-12-17T12:56:52Z · Build 72 passed 61 HTTP and 83 browser checks. Optional password entry was skipped. Chrome launched on its first attempt with Rust WebTransport. The 10.62-second Diamond sample averaged 59.91 FPS with one interval over 33 ms, at 50.57 ms. Both later commits affect tests only."
+    },
+    {
+      "at": "2026-12-17T12:58:26Z",
+      "what": "Imported 12 items from tl-1217-live72.json (1 added, 4 updated, 7 moved): Launched Build 72 and verified the live match, the new recordings and the longer local network runs."
     }
   ],
   "playtest": {
