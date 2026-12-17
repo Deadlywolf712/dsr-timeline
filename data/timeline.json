@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T12:23:43Z",
+  "updated": "2026-12-17T12:58:24Z",
   "now": {
     "at": "2026-12-17T12:23:43Z",
     "text": "Build 71 is live. Build 72 release testing has two groups left. The Build 73 candidate reduced a controlled first combat banner from 193 to 24 ms. The next targets are memory cleanup and unstable connections."
@@ -555,6 +555,15 @@
       "title": "Landing 61 · Verify the new cloud program",
       "detail": "Test-only changes in the same merge keep all 231 earlier graphics programs pinned and verify the one new cloud program. All 45 per-object storage readers retain their approved layouts. The packaged game code is unchanged.",
       "proof": "The initial run passed 27,344 tests with seven failures and 193 skips. Six failures came from earlier shader lists or counts. One startup memory check passed in a fresh process with unchanged code and limits. The combined rerun passed all 640 tests including those seven. The reconciled count is 27,351 passes in 2,775 files."
+    },
+    {
+      "at": "2026-12-17T12:51:08Z",
+      "from": "a3b5b8f42",
+      "to": "a7334f88f",
+      "commits": 10,
+      "title": "Landing 62 · Fix projectile contacts and keep the score readable",
+      "detail": "Build 72 corrects the pose of newly released grenades, intersections with curved surfaces and the moment a bullet warns a pilot. Pilot names clear the score. The frame report separates a late frame from the work around it.",
+      "proof": "All four simulation engines agreed on 14,660 multiplayer updates. Five local 24-client sessions matched 9,575 views. The game passed 819 focused tests with 52,196 primary cases, 87 package checks, 24 scenes and 32 effects tests."
     }
   ],
   "items": [
@@ -8983,6 +8992,10 @@
     {
       "at": "2026-12-17T12:23:43Z",
       "what": "Now: Build 71 is live. Build 72 release testing has two groups left. The Build 73 candidate reduced a controlled first combat banner from 193 to 24 ms. The next targets are memory cleanup and unstable connections."
+    },
+    {
+      "at": "2026-12-17T12:58:24Z",
+      "what": "Landed a3b5b8f42..a7334f88f (10 commits): Landing 62 · Fix projectile contacts and keep the score readable"
     }
   ],
   "playtest": {
