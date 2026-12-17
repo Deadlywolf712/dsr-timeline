@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T04:39:40Z",
+  "updated": "2026-12-17T04:39:42Z",
   "now": {
     "at": "2026-12-17T03:55:29Z",
     "text": "Build 68 remains live. Build 70 passed 24 packaged scenes and 32 effects checks. The full release suite is running. The private Build 71 branch passed 747 focused tests with the route, beam and grazing-hit fixes together."
@@ -1195,7 +1195,7 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
-      "state": "Three new checks caught an active object losing an equal lock or hit to a sleeping cargo container. The original visits active bodies before sleepers. A candidate for the next build passed all three checks plus 62 others.",
+      "state": "Build 68 fixed an active object losing an equal lock or hit to a sleeping cargo container. The original visits active bodies before sleepers. All three new checks and 62 related checks passed.",
       "why": "Ties decide who gets targeted or healed first.",
       "detail": "Two containers come to rest. Waking just one changes the winner on an exact tie. Moving the query 0.01 units toward the sleeping one still gives it the hit. Checks include a loose object without a health row and both full and incremental network restores. The five match recordings stayed unchanged. The original order within a single layer can still be uncertain."
     },
@@ -1619,11 +1619,12 @@
     },
     {
       "id": "test-panel-banners-flaky",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
+      "since": "2026-12-17",
       "size": "small",
       "title": "Catch memory use when the compiler moves work into the caller",
-      "state": "A deliberately added 56-byte banner allocation escaped the old warm test. Both ship label tests missed a 32-byte allocation. The revised checks catch each case with the original limits.",
+      "state": "The improved tests caught a deliberately added 56-byte banner allocation and a 32-byte ship label allocation that the old tests missed. All seven areas that failed in Build 69 passed the complete Build 70 suite.",
       "why": "The JavaScript engine can charge an allocation to the calling function. Checking only certain source files can then miss a real problem.",
       "detail": "The first two Build 69 failures involved drawing a banner and returning network buffers. The same code passed in isolation. A separate network control now detects more than 100,000 bytes across 3,200 buffer returns. The game measured zero bytes in the same window. The 24-ship projection also measured zero in both compiler modes."
     },
@@ -1979,9 +1980,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Twenty-three groups of gameplay or physics corrections have passed focused checks since December 15. Sixteen are live, six are in the combined Build 70 candidate, and the latest Scout routing correction is separate.",
+      "state": "Since December 15, 25 groups of gameplay or physics corrections have passed focused checks. Build 70 brings the live total to 22. The private branch adds three more.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Since the whole-system review, three corrections cover area contacts, target-relative height and routes around wrecks. Build 70 reproduced all 14,660 updates in four engines. Ties within one moving layer and some moving emitter coordinates remain open."
+      "detail": "Five groups since the whole-system review cover area contacts, attachment height, routes around wrecks, moving beam origins and grazing hits. Body order within one physics layer can still affect an exact tie. The comparison totals cover tested cases."
     },
     {
       "id": "effects-finish-line",
@@ -2011,9 +2012,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Four one-minute runs of the Build 68 candidate held 60 simulation updates per second and matched all 7,676 checked views. All 24 local seats sent controls. Up to three clients ran prediction.",
+      "state": "Build 70 sustained 59.98–60.03 simulation ticks per second across four one-minute trials. All 24 clients sent controls. All 7,818 checked views matched. Up to three clients ran full prediction.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The host published 56 to 59 updates per second. The longest delivery gap was 70 ms among predicting clients and 197 ms among observers. A previous trial reached four predicting clients. These local Rust WebTransport tests exclude rendering. A full match with 24 independently predicting clients remains open."
+      "detail": "Local Rust WebTransport delivered about 58–59 updates per second. The longest delivery gap was 72 ms for a predicting client and 153 ms for a mirror. A separate hardware flight had one frame over 33 ms in 3,602 frames. A full match with 24 independently predicting clients still needs testing."
     },
     {
       "id": "physics-early-return-checks",
@@ -2445,9 +2446,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "Build 70 passed 729 focused tests. The combined route, beam and triangle fixes on the next branch passed 747 across 50 files. Both passed 52,196 primary comparisons.",
+      "state": "Build 70 passed 729 focused tests across 48 files. The combined route, beam and triangle fixes on the next branch passed 747 across 50 files. Both passed 52,196 primary comparisons.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "Since December 15, 25 groups of corrections have passed focused checks. Sixteen are live, six more are in Build 70 and three more are in the private Build 71 branch. A group counts a related gameplay behavior and may include several fixes."
+      "detail": "There are 22 live groups of corrections since December 15 and three additional groups in the private branch. A group covers a related behavior and can include several fixes. The primary total counts comparison cases."
     },
     {
       "id": "rules-expiring-trails",
@@ -2621,9 +2622,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Investigate a texture timeout under heavy CPU load",
-      "state": "Build 70 served all 4,297 requested files across 24 scenes. A direct repeat of the previously delayed texture returned the same 31,542 bytes as the source file and previous package.",
+      "state": "Build 70 served all 4,297 requested files across 24 scenes. Both Circle maps passed ordinary loading. A direct repeat of the delayed texture returned the same 31,542 bytes as the source file.",
       "why": "A busy machine should still load every required model and display its full details.",
-      "detail": "The earlier timeout occurred under heavy CPU load. Five hardware trials per Circle map passed. The loading deadline and graphics quality stay unchanged. Check normal loading and busy desktops separately."
+      "detail": "The earlier timeout happened under heavy CPU load. Five hardware trials on each Circle map passed without changing the deadline or graphics quality. Slow and overloaded machines still need observation."
     },
     {
       "id": "rules-clock-survey",
@@ -2803,12 +2804,12 @@
     },
     {
       "id": "physics-wake-groups",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
-      "since": "2026-12-16",
+      "since": "2026-12-17",
       "size": "small",
       "title": "Check when a whole group of resting objects wakes",
-      "state": "Newly active station and capital shields use their actual height and shape when they wake sleeping objects. The 19th gameplay correction treats the capital battery shield as a mesh with its own collision rules.",
+      "state": "Build 70 wakes nearby objects when a Mining Colony retracts its drill. Restored station shields use their actual height. Capital battery shields use their own mesh and collision rules.",
       "why": "A new object near one end of an overlapping group can wake a distant member. A nearby disconnected group must stay asleep.",
       "detail": "Five new tests failed before the change. They cover all four variants, rotated shapes, network restoration and contact outside the smaller capsule. The mounted battery test also covers two cases where a shield is switched on with no charge. A repeated message leaves the sleepers undisturbed."
     },
@@ -2825,9 +2826,9 @@
     },
     {
       "id": "fx-geometry-sharing",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
-      "since": "2026-12-16",
+      "since": "2026-12-17",
       "size": "medium",
       "title": "Share the fixed parts of effects across materials",
       "state": "On Crown, 801 effect meshes used 590 fewer GPU buffers. Their static geometry used about 7 MiB less on the GPU and another 7 MiB less in CPU arrays.",
@@ -2836,9 +2837,9 @@
     },
     {
       "id": "fx-load-release",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
-      "since": "2026-12-16",
+      "since": "2026-12-17",
       "size": "small",
       "title": "Release incomplete effects after a file fails",
       "state": "Fixed three ways an incomplete effect could stay registered for future matches. This also keeps valid sibling effects available when another part fails.",
@@ -2847,12 +2848,12 @@
     },
     {
       "id": "rules-warp-core-scanner",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
-      "since": "2026-12-16",
+      "since": "2026-12-17",
       "size": "medium",
       "title": "Remove extra radar range at the warp core",
-      "state": "Bots could see an off-screen target outside the crew’s actual scanner coverage. Each of six affected setups had 155 extra visible positions in a 39,600-point sweep. The fix removed all 155 in each setup.",
+      "state": "The warp core no longer lets bots see farther than the crew. The correction removed 155 extra visible positions from each of six affected setups in a 39,600-point sweep. All 33 scanner and lesson checks passed on Build 70.",
       "why": "The team should keep the warp core on its own radar without gaining vision of nearby enemies just because the core is there.",
       "detail": "In all eight original capital ship packages, each battery provides a scanner. Only the Data Junkie specialist adds a scanner at the warp core. That scanner kept its 2,500-unit range. Four tests failed on the old version and passed after the change. All five saved matches kept the same results."
     },
@@ -2863,9 +2864,9 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Keep changes of pilot from freezing the view",
-      "state": "The revised HUD keeps the original roster and all 17 tested zoom sizes. In paired Cross flights the 17 transfers on departure took about 2 ms combined, down from 470–595 ms. First-second HUD work fell from about 574 ms to 132–155 ms.",
+      "state": "Build 70 keeps all 17 tested roster zoom sizes. The transfers on departure took about 2 ms combined in the paired Cross flights.",
       "why": "A name change can stall the page while it waits for a small graphics upload.",
-      "detail": "The new path matched all 20,884 sampled pixels and the old path stays available on devices that fail an image check. Two more trials used the checked path 213 times with no failed transfers. Each still had a gap over 50 ms near departure with little page work. A separate early roster experiment cut the number of zoom sizes in one trial and remains out. This change is under test."
+      "detail": "The revised path matched all 20,884 sampled pixels. Two later flights used the checked path 213 times without a failed transfer. A long frame near departure remains under investigation."
     },
     {
       "id": "gpu-queue-pacing",
@@ -2880,36 +2881,36 @@
     },
     {
       "id": "gpu-cloud-columns",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
-      "since": "2026-12-16",
+      "since": "2026-12-17",
       "size": "large",
       "title": "Calculate each animated cloud column once",
-      "state": "Build 69 uses one calculation for both animated textures. GPU time per cloud update fell from 13.87 ms to 6.94 ms on the integrated graphics test. Four matched flights in Cross went from 46.7–48.0 FPS to 59.5–60.0 FPS.",
+      "state": "Build 70 calculates both animated cloud textures together. GPU time per update fell from 13.87 ms to 6.94 ms in a controlled integrated graphics test.",
       "why": "The shader repeated the expensive density calculation for the fog and its lighting. One pass can produce both results at the original resolution.",
-      "detail": "All 24 sampled textures and 12 full 1080p images matched the prior path exactly. Frames over 33 ms fell from 19 and 22 to 2 and 1 in matched flights. A different compute experiment changed values and stays out. Full packaged recovery checks remain open."
+      "detail": "All 24 sampled textures and 12 full 1080p images matched exactly. Frames over 33 ms fell from 19 and 22 to 2 and 1 in paired flights. Recovery of the packaged renderer passed."
     },
     {
       "id": "rule-contact-distance",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
-      "since": "2026-12-16",
+      "since": "2026-12-17",
       "size": "medium",
       "title": "Apply the same distance rounding to area and trail contacts",
-      "state": "Build 69 resolves two opposite boundary errors. Another check covers 13 objects and two overlapping trail nodes.",
+      "state": "Build 70 resolves two opposite errors at the edge of an area effect. The checks cover 13 objects, overlapping trail nodes and which surface supplied the contact.",
       "why": "The original callbacks round intermediate results to 32 bits. One of the game’s paths carried extra precision and could reach a different decision.",
       "detail": "Three damage amounts changed in 36,904 recorded events. We independently recalculated each one using the original distance arithmetic. Two machines agreed on the new result, with no change to the other recorded state or five reference matches. The active shield rule remains unchanged."
     },
     {
       "id": "gpu-empty-effects",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
-      "since": "2026-12-16",
+      "since": "2026-12-17",
       "size": "medium",
       "title": "Skip empty effect batches during graphics replay",
-      "state": "In a private trial, 1,826 frames submitted 33,732 particle batches in place of 701,184. Every batch with particle data was still drawn.",
+      "state": "Build 70 skips empty effect batches. Across 1,826 measured frames, submissions fell from 701,184 to 33,732. Every batch that contained particles was still drawn.",
       "why": "An empty batch can cost time even when it produces no pixels. The CPU already knows when both kinds of particles are absent.",
-      "detail": "Across six fixed 1080p scenes and 2,880 measured frames, the average main graphics pass fell from 5.29 ms to 5.22 ms. Images matched pixel for pixel. Both new tests caught the old behavior. The candidate passed 183 tests. Four live trials had mixed timing results and still showed a long browser cleanup."
+      "detail": "All six fixed 1080p scenes matched pixel for pixel. Average time for the main graphics pass fell from 5.29 ms to 5.22 ms. Longer trials still showed a browser cleanup pause."
     },
     {
       "id": "gpu-memory-stalls",
@@ -2924,12 +2925,12 @@
     },
     {
       "id": "rule-follow-height",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
-      "since": "2026-12-16",
+      "since": "2026-12-17",
       "size": "medium",
       "title": "Keep an effect attached at the right height when a target moves",
-      "state": "An effect aimed horizontally after its target rose eight units. The new version followed it at 53.1 degrees. It also preserved a shield offset and the mining station’s true origin.",
+      "state": "Build 70 keeps a moving effect at the target’s real height. A beam that used to aim horizontally followed a rise of eight units at 53.1 degrees. The shield offset and mining core height also matched.",
       "why": "A point on a collision surface can sit above or below the object it belongs to. The game needs the offset from the object to follow it correctly.",
       "detail": "Two machines independently reproduced all 22,140 updates across five recorded matches. Three recordings changed as expected. The separate network test explained all 2,223 changed updates across four games. Only stored attachment coordinates and one hit position changed. The accepted player controls were identical."
     },
@@ -2946,23 +2947,23 @@
     },
     {
       "id": "net-flight-projection",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
-      "since": "2026-12-16",
+      "since": "2026-12-17",
       "size": "medium",
       "title": "Avoid repeated asteroid work in network predictions",
-      "state": "In a controlled 24-client trial, the server spent 1.67% less time preparing network snapshots across 2,400 paired updates. The estimated range was 1.13–2.27%. The change is in the private Build 70 candidate.",
+      "state": "Build 70 avoids repeated work in the asteroid forecast. Preparing snapshots took 1.67% less time across 2,400 paired 24-client updates. The estimated savings were 1.13–2.27%.",
       "why": "The server predicts motion when deciding which changes to send. Rebuilding data that is immediately overwritten costs time on every update.",
       "detail": "One isolated laptop core ran both versions with the same inputs. A separate comparison across three network conditions matched all 310,377 messages and caught all three intentional byte changes. The predictor itself matched 1,606,440 values. Five saved matches and the 46,410-entry simulation trace still agreed."
     },
     {
       "id": "net-session-summary",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-17",
       "size": "small",
       "title": "Keep the final message count when a connection closes",
-      "state": "The repaired gateway passed all 132 Rust tests on the Xeon and 9900X. On the 9900X both gateways also passed the six live connection checks. Build 70 passed 86 local launch and transport checks.",
+      "state": "Build 70 keeps the final count when a connection closes during shutdown. The repaired gateway passed all 132 Rust tests on the Xeon and 9900X. All six linked gateway checks passed on the 9900X.",
       "why": "Missing totals make it harder to tell why a player missed an update. The server should account for discarded messages even during a fast exit.",
       "detail": "The original reader lost a final count if it was cancelled at shutdown. A forced interruption reproduced the timeout. The same interruption passed with the repair. End-to-end verification includes device recovery and the return of the same ship after 125 ticks under bot control."
     },
@@ -3031,6 +3032,17 @@
       "state": "On seven-sector Cross an enemy died 13 ticks earlier. The new route brought a pilot into a missile’s path and its team lost a contributor. The outpost reached 49.5 of 60 capture points before the recording ended.",
       "why": "An early hit can change the outcome much later. Changing the expected replay before tracing the difference could hide an unrelated error.",
       "detail": "Turning on only the early edge correction for that beam reproduced the later death and missed capture. Removing it from the revised game restored the capture. Recounting the ships inside the circle agreed for all 2,490 updates checked across both versions."
+    },
+    {
+      "id": "net-tap-recovery",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep short combat presses through a clock correction",
+      "state": "In nine controlled trials the server acted on three of nine presses before the change. The private fix delivered all nine. A second group covering shorter pauses also delivered nine of nine.",
+      "why": "A pilot can see an attack locally and then lose the shot when the server recovers from a pause.",
+      "detail": "An early version repeated some muzzle events locally. The revised client displayed 66 firing events across nine scenarios, matching the server count. The checks include repeated presses, a delayed packet, two pilots, a menu, a focus change and a seat switch. Delivery latency after a stall still needs work."
     }
   ],
   "log": [
@@ -8637,6 +8649,10 @@
     {
       "at": "2026-12-17T04:39:40Z",
       "what": "Verified private server 94c828e8a at 2026-12-17T04:38:36Z · Build 70 is live. The game, sign-in, match service, Rust WebTransport and access gate passed the health check. All 61 browser-free checks passed. The optional password entry check was skipped. A browser flight is next."
+    },
+    {
+      "at": "2026-12-17T04:39:42Z",
+      "what": "Imported 18 items from tl-1217-land70.json (1 added, 6 updated, 11 moved): Verified Build 70 on the private server and traced missed presses during recovery"
     }
   ],
   "playtest": {
