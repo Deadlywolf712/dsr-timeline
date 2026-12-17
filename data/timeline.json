@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T11:41:02Z",
+  "updated": "2026-12-17T12:23:43Z",
   "now": {
     "at": "2026-12-17T11:41:02Z",
     "text": "Build 71 is live. Build 72 is in release testing. The private Build 73 fix keeps the respawn map markers in view while loading. First-opening tests fell from 92–115 ms to 25–30 ms. Memory pauses remain."
@@ -3258,7 +3258,29 @@
       "title": "Test whether a shorter send queue helps uneven links",
       "state": "With large timing variation, two waiting slots reduced the 95th percentile of update age from about 434 to 382 ms. The average of the longest gaps grew from 302 to 335 ms. The test setting stays out of play.",
       "why": "Updates can arrive fresher on average and still produce a longer freeze.",
-      "detail": "Two virtual-time Rust experiments measured 448 runs across seven link profiles and two polling rates with 60 updates a second. Each profile has eight seeds per rate. These experiments used fixed packet sizes. A real match must confirm an improvement."
+      "detail": "Across 672 virtual runs including repeated controls, two smaller queue settings and omitting the recovery packet each increased the mean longest gap on the highly variable link. Removing recovery raised delivery from 12.6 to 15.0 updates per second there, but the gap increased from 302 to 370 ms. All three changes stay out. Fixed packet sizes limit this comparison."
+    },
+    {
+      "id": "gpu-killer-banner",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep the first combat death smooth while joining an online match",
+      "state": "The first banner after an opponent destroyed a ship took 201 ms in one Chrome fight. It reached 23 ms in another fight with the loading fix. The following respawn map and countdown each stayed below 24 ms.",
+      "why": "A hidden pilot panel skipped the banner during loading. Its first display could hold the GPU process just as the death camera started.",
+      "detail": "Timed appearances in a running game measured 193 then 24 ms without preparation and 24 then 24 ms with it. Each trial used the same banner code. The private fix passed 271 focused tests. Combat observations used one automated pilot against bots. They need a repeat with the complete package. Memory cleanup still interrupted flight."
+    },
+    {
+      "id": "tools-freeplay-bullet-proof",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Explain the changed Freeplay recordings before updating them",
+      "state": "A release check found different fingerprints in two 1,800-update games. All 1,789 event identities and values matched. The only event differences were 44 hit and impact positions, each within 1/8,192 of a game unit per coordinate.",
+      "why": "Even a rounding change needs an explanation before a recording can become the new reference.",
+      "detail": "Switching the projectile calculation and warning arithmetic independently reproduced both the old and new recordings. One seed kept all states. The other shifted two pilots’ steering, starting with two warnings at update 722. Its states matched again from 974 onward. The two expected fingerprints were updated after that review. Focused checks passed on two machines."
     }
   ],
   "log": [
@@ -8953,6 +8975,10 @@
     {
       "at": "2026-12-17T11:41:02Z",
       "what": "Now: Build 71 is live. Build 72 is in release testing. The private Build 73 fix keeps the respawn map markers in view while loading. First-opening tests fell from 92–115 ms to 25–30 ms. Memory pauses remain."
+    },
+    {
+      "at": "2026-12-17T12:23:43Z",
+      "what": "Imported 3 items from tl-1217-1224.json (2 added, 1 updated): Traced both Freeplay fingerprints, tested the first combat banner and measured the cost of removing network recovery."
     }
   ],
   "playtest": {
