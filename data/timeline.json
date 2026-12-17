@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T19:26:03Z",
+  "updated": "2026-12-17T20:11:20Z",
   "now": {
     "at": "2026-12-17T19:26:03Z",
     "text": "Build 73 is live. Build 74 passed all 24 scenes and six normal launches. Release checks continue. Two test machines now agree on the next changes to station defences, cooldown timing and hit credit."
@@ -1995,9 +1995,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Shorten the wait for release checks",
-      "state": "The application and simulation type checks together took 22 seconds on the main test machine. The last three complete test runs took 2 hours 24 minutes to 2 hours 29 minutes each.",
+      "state": "Build 74 took about 2 hours 28 minutes to verify across 2,775 files. All 13 test groups passed. The TypeScript checks used 18 seconds for the application and 4 seconds for the simulation.",
       "why": "Replaying network conditions and long matches accounts for much more time than checking the TypeScript types.",
-      "detail": "On the most recent complete run, 100 of 2,775 test files accounted for 67% of total time across the workers. We are looking at how this work is divided up while keeping isolated timing and browser tests separate."
+      "detail": "The 54,600-update simulation trace used 142 seconds. Recording five matches twice used another 70. On a recent complete release, the 100 slowest files accounted for 67% of the time across test workers. Changing group sizes alone offers a small saving in historical estimates."
     },
     {
       "id": "fx-complete-ledger-artifacts",
@@ -2025,9 +2025,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since December 15, 32 groups of corrections are live. Build 74 contains two more. Three further groups have passed focused checks for hit order across respawns, device recharge timing and rotating station defences.",
+      "state": "Since December 15, 32 groups of gameplay corrections are live. Two more passed the Build 74 suite. Three additional groups cover hit order across respawns, launcher timing and rotating station defences.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The expanded checker passed 52,916 primary cases and 931 tests across 66 files. Two machines agreed on all 46,410 simulation checks and on the five revised match recordings. One recording differs from the prior baseline and remains under review. These counts cover known checks. They do not measure how close every game rule is to completion."
+      "detail": "The Build 75 candidate passed 52,916 comparison cases and 931 tests in 66 files. Two machines reproduced all five match recordings. Only the 24-bot match changed. An independent replay matched all 14,660 recorded multiplayer states. Full release checks remain."
     },
     {
       "id": "effects-finish-line",
@@ -2057,9 +2057,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Across five 60-second trials, all 24 clients sent controls and all 9,548 checked views agreed. The Build 71 server sustained 59.99–60.01 ticks per second and lost no simulation time.",
+      "state": "Five one-minute matches on Build 74 ran at 59.99–60.01 simulation ticks per second. All 24 clients sent controls. Every one of the 9,742 checked views matched. No simulation time was lost.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "The local hardware budget supported four predicting clients. The other clients received mirror views. Maximum gaps between views reached 91 ms for a predictor and 198 ms for a mirror. A full match with 24 independently predicting players remains open."
+      "detail": "One to four clients ran prediction. Across 14 combined minutes of prediction there were no hard snaps or clock jumps. The longest gap between updates was 85.3 ms for a predicting client and 179.4 ms for a client with prediction disabled. Host and clients shared six logical CPUs. These are local connections."
     },
     {
       "id": "physics-early-return-checks",
@@ -2678,9 +2678,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find timer boundaries during existing matches and tests",
-      "state": "A temporary observer recorded 91,461,303 visits across all 80 places in this survey that add or subtract one frame step. Three needed closer inspection. All 16 sensor nodes returned with their shield. The research core had two tiny height errors. Probe activation follows the documented timing choice.",
+      "state": "The clock survey found three cases that needed review. Build 67 corrected the research core’s height on descent. All 16 tested sensor nodes returned with their shield. Probe activation follows the agreed timing choice.",
       "why": "Seeing which clocks approach a boundary in actual game code helps choose the next original rule to inspect.",
-      "detail": "Two heat calculations outside the original survey were corrected in Build 71. The shared cooldown had a separate boundary error. We are also measuring station ring positions against rotations recorded from the original game. The timing checks keep the agreed independence from ship age."
+      "detail": "The observer covered 91,461,303 visits at 80 clock updates. Separately, Build 71 corrected heat calculations. The latest private build preserves the fraction of a cooldown earned before the recharge rate changes."
     },
     {
       "id": "net-pressed-in-flight",
@@ -3162,7 +3162,7 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Verify each step in four multiplayer recordings",
-      "state": "The private Build 73 candidate agrees in Node, Chromium, Firefox and WebKit through all 14,660 updates and 49 replicated tables. It kept the same pilot commands and initial states as Build 72.",
+      "state": "Build 73 agreed in Node, Chromium, Firefox and WebKit through 14,660 updates and 49 tables. The user commands and starting states matched Build 72.",
       "why": "A change to one shot can change a death, another projectile or the capture of an outpost later in a match.",
       "detail": "The new physics changed 4,416 fingerprints and 73 of 241 periodic checks. The stress fixture moves distant ships back toward the fight. An independent calculation agreed on 92,160 placement decisions. Compared with tilted shields alone, the drone correction changed one stored aiming height over 13 updates."
     },
@@ -3327,9 +3327,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep a slow connection from disturbing other pilots",
-      "state": "With 24 connected clients, an impaired pilot fell to 6.23 updates per second during the measured interval. The other 23 received 59.31 to 59.39 each. The simulation ran at 60.01 ticks per second. After recovery the impaired client received 57.96, in line with the others.",
+      "state": "With a delay of 50–150 ms each way and about 3% loss on one link, the affected pilot received 6.92 updates per second in both trials. The other 23 clients received 59.08–59.38. The affected pilot recovered above 58 updates per second.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "Two controlled WebTransport runs checked 4,403 views with no mismatches, disconnections or discarded simulation time. Two clients ran prediction and 22 sent inputs and decoded state. One link had 18 seconds of delay, jitter and around 3% loss. This establishes isolation under those conditions. A severe sustained delay can still remove that player."
+      "detail": "Build 74 ran four 68-second tests with two predicting pilots. The first and last were controls. The faulty path lasted 18 seconds in each of the middle two. The comparison covers seconds 24–37 and the recovery window at 44–67. No server ticks were lost. All 8,765 state checks matched."
     },
     {
       "id": "net-prediction-distances",
@@ -3373,7 +3373,7 @@
       "title": "Verify startup and both split-screen scores on the packaged game",
       "state": "Build 73 served 4,297 requested paths in 24 scenes. All six additional normal starts passed. The score matched pixel for pixel on six guarded split-screen captures across five score states.",
       "why": "A player can die between a reading and a screenshot. The compact score for a fallen player has a different size.",
-      "detail": "The check verifies that both players are alive before and after each comparison. Two captures interrupted by deaths were discarded and repeated after relaunch. Local verification also included the 30-second hidden-tab handoff, graphics recovery and 32 effects tests. The full release tests are still running."
+      "detail": "Both pilots had to be alive before and after each score comparison. Two captures interrupted by deaths were repeated after relaunch. The 30-second hidden-tab handoff, graphics recovery and 32 effects tests passed. Across 13 release groups, 27,390 tests passed with no failures and 193 skips."
     },
     {
       "id": "rules-battery-delivered-aim",
@@ -3426,9 +3426,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep hidden draws from delaying the HUD during a normal join",
-      "state": "In two paired tests on one machine, reducing hidden scene draws cut the wait to play from 23.0 seconds to 12.0–12.3. A private candidate keeps updating the scene and finishing effects during HUD preparation.",
+      "state": "A new build reached play in 12.2 seconds solo and 14.8 seconds split screen in one hardware browser. Both ships responded to all four steering changes. The HUD still prepared all 27 solo steps and all 35 split-screen steps.",
       "why": "Drawing a world that is still covered can leave the GPU too busy to finish the pieces the player will see immediately.",
-      "detail": "All 236 HUD updates completed in each trial. GPU wait frames fell from 535 to 19 and from 527 to 14. Both new checks caught repeated hidden draws in the old code. All 166 focused checks passed with the change. Full browser checks for one and two local pilots remain."
+      "detail": "Two earlier solo comparisons ran in opposite orders. Repeating fewer hidden draws reduced time to play from 23 seconds to about 12 on this machine. In the new build the first 621 solo frames and 651 split-screen frames had no gap over 33 ms. The result on other devices may differ."
     },
     {
       "id": "tests-runtime-cost",
@@ -3470,9 +3470,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Report a stopped load while waiting for a pilot",
-      "state": "A tab-return trial stopped during loading, before the tab was hidden. The test waited three minutes and lost the on-screen explanation. The new check reports a terminal screen immediately.",
+      "state": "The new startup checks now report a stopped loading screen immediately. In a separate real tab test the server waited 30 seconds before handing the ship to a bot. The returning pilot took control again, relaunched after death, and steered twice.",
       "why": "A failed launch and a failed return from a hidden tab are separate problems.",
-      "detail": "Three focused checks failed on the old tools. All 185 checks passed with the change. A delayed page can still finish normally. The original startup failure remains open, and the 30-second control window is unchanged."
+      "detail": "The initial timeout on Windows happened before the tab was hidden. Its cause remains open. The hardware browser on another machine confirmed both trusted visibility changes, the next match and a fresh join. A separate visual check found a limitation in that browser’s screen capture."
     }
   ],
   "log": [
@@ -9259,6 +9259,10 @@
     {
       "at": "2026-12-17T19:26:03Z",
       "what": "Now: Build 73 is live. Build 74 passed all 24 scenes and six normal launches. Release checks continue. Two test machines now agree on the next changes to station defences, cooldown timing and hit credit."
+    },
+    {
+      "at": "2026-12-17T20:11:20Z",
+      "what": "Imported 9 items from tl-work-2011.json (9 updated): Record 24-client isolation, loading and replay results before linking shipped items to their landing"
     }
   ],
   "playtest": {
