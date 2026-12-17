@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T20:39:15Z",
+  "updated": "2026-12-17T20:39:16Z",
   "now": {
     "at": "2026-12-17T20:11:21Z",
     "text": "Build 73 is live. Build 74 passed all 13 test groups and four 24-client network trials. Browser verification continues. Earlier fixes are now searchable in their landing under In Main. The active list excludes those 64 completed items."
@@ -1304,6 +1304,83 @@
           "state": "Build 73 served 4,297 requested paths in 24 scenes. All six additional normal starts passed. The score matched pixel for pixel on six guarded split-screen captures across five score states.",
           "why": "A player can die between a reading and a screenshot. The compact score for a fallen player has a different size.",
           "detail": "Both pilots had to be alive before and after each score comparison. Two captures interrupted by deaths were repeated after relaunch. The 30-second hidden-tab handoff, graphics recovery and 32 effects tests passed. Across 13 release groups, 27,390 tests passed with no failures and 193 skips."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-17T20:29:13Z",
+      "from": "e3654ae38",
+      "to": "c3709b7cd",
+      "commits": 12,
+      "title": "Landing 65 · Correct Shift jumps and capital weapon aim and keep the next vote reachable",
+      "detail": "Build 74 handles packet retries separately for each client and cuts repeated work in particle updates. A late menu renderer can no longer replace the match renderer. A player without a ship can vote for the next round. Shift jumps count the movement that actually happened. Five capital weapons recheck their aim after turning.",
+      "proof": "All 13 groups passed with 27,420 passes and 193 skips. Four engines agreed on all 14,660 updates. Five local 24-client matches matched 9,742 checks. Four more runs, including two with one weak link, matched 8,765 checks. Six split-screen score captures matched pixel for pixel across five ticket states.",
+      "completedItems": [
+        {
+          "id": "physics-shift-distance",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep the right collision history after a Shift jump",
+          "state": "Build 74 uses the last integrated speed to account for travel during a Shift jump. Even when a later change alters speed, a restored checkpoint now spends the right amount of its old contact allowance.",
+          "why": "The game uses the distance moved to decide how long it can trust earlier collision results. Steering should not change how far a ship already moved.",
+          "detail": "Of 13,824 targeted jumps, all 10,416 within range matched an independent calculation of the original arithmetic. On 3,408 long jumps we deliberately kept the distance at its maximum when the original 16-bit sum would wrap. The checks included 576 restores and 144 following physics steps. These counts do not estimate the frequency in matches."
+        },
+        {
+          "id": "rules-battery-delivered-aim",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Check the new aim before a capital weapon fires",
+          "state": "The controller can ask a gun to fire using its previous bearing. The weapon also needs to check its new direction after turning. Five weapons across four tiers were missing that second check.",
+          "why": "A target moving behind the gun at the end of a charge could still draw fire. A burst already in progress should finish.",
+          "detail": "Of 3,520 targeted cases, 1,088 disagreed before and none after. The fix prevented 320 incorrect launches and kept 560 valid ones. Two machines reproduced the change in one of five recorded matches. The first rejected shot was 146.62 degrees off center, beyond the 145 degree limit. The invalid hit had reset shield recovery even with zero damage."
+        },
+        {
+          "id": "net-repeated-packet-work",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep two players’ packet retries independent",
+          "state": "In two 24-client replays the candidate eliminated 1,667 repeated preparation passes across 6,714 retries. All 159,211 messages matched byte for byte.",
+          "why": "Two players can need different packet sizes or have acknowledged different ticks. Their updates can share work if the underlying data still belongs to the right tick.",
+          "detail": "The private fix passed 259 network tests. One optional benchmark skipped during that run was enabled separately. It compared all 24,000 decoded views in a 24-player test and found no differences. The measured 0.9% reduction in match-thread CPU remains below the 3.3% spread between identical builds."
+        },
+        {
+          "id": "gpu-particle-readers",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Prepare particle data only for the objects the GPU reads",
+          "state": "In 7,200 paired updates, preparing particle data took 61.5% less time and produced 54% fewer data words. Browser median preparation time fell from 0.67 to 0.39 ms and from 0.685 to 0.405 ms in reverse order.",
+          "why": "Time spent preparing unused objects can leave the game showing an older effects frame. The overall frame time also depends on the rest of the game and the browser.",
+          "detail": "All readable data agreed across accepted frames, including 432 skipped transfers and 81 simulated resets in the test sequence. Three regressions exposed stale colors or positions. All 17 hardware tests have now passed, including three WebGPU readbacks. The time savings apply to particle preparation alone."
+        },
+        {
+          "id": "tools-match-renderer",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep the match in control when the menu stops",
+          "state": "Build 74 cancels an unfinished menu renderer when the player joins. Three controlled tests caught the old renderer replacing the match engine and all three now pass.",
+          "why": "When the menu finishes last, it can replace the active engine used for diagnostics and device recovery tests. The failed run did not record engine order.",
+          "detail": "The hosted flight checked 868 standard and 11 PBR materials. Every required pipeline was ready and none appeared late. The local package also passed all 24 scenes and six additional normal starts."
+        },
+        {
+          "id": "net-loading-seat-transition",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Give waiting players the next vote if their round ends during loading",
+          "state": "Build 74 lets a waiting pilot vote for the next match if the round ends before the pilot receives a ship. The previous results stay hidden. A fresh seat arrives with the new round.",
+          "why": "Players need to see why they are waiting when the server cannot give them a ship in the old round.",
+          "detail": "The browser voted, loaded a new map and launched the first pilot in single and split screen. It verified distinct ships for both local seats. In one controlled pair, avoiding hidden scene draws during HUD preparation shortened the wait to vote from 25.1 to 11.8 seconds. All 27 HUD steps completed. The server started counting down within three ticks of the control."
         }
       ]
     }
@@ -3374,72 +3451,6 @@
       "state": "In five local 24-client matches on Build 73, 9,617 views agreed. Over 14 combined minutes of pilot prediction we saw no hard snaps or clock jumps. The largest adjustment before smoothing was 2.83 units.",
       "why": "A long gap between server updates does not tell us how far a player’s own ship had to move after prediction.",
       "detail": "The largest pilot 99th percentile was about 0.0045 units. Update gaps reached 72 ms for predicting clients and 243 ms for others. Up to four clients predicted at once. The 24-client tests leave open the cost of 24 independent predictors."
-    },
-    {
-      "id": "net-repeated-packet-work",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep two players’ packet retries independent",
-      "state": "In two 24-client replays the candidate eliminated 1,667 repeated preparation passes across 6,714 retries. All 159,211 messages matched byte for byte.",
-      "why": "Two players can need different packet sizes or have acknowledged different ticks. Their updates can share work if the underlying data still belongs to the right tick.",
-      "detail": "The private fix passed 259 network tests. One optional benchmark skipped during that run was enabled separately. It compared all 24,000 decoded views in a 24-player test and found no differences. The measured 0.9% reduction in match-thread CPU remains below the 3.3% spread between identical builds."
-    },
-    {
-      "id": "physics-shift-distance",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep the right collision history after a Shift jump",
-      "state": "Build 74 uses the last integrated speed to account for travel during a Shift jump. Even when a later change alters speed, a restored checkpoint now spends the right amount of its old contact allowance.",
-      "why": "The game uses the distance moved to decide how long it can trust earlier collision results. Steering should not change how far a ship already moved.",
-      "detail": "Of 13,824 targeted jumps, all 10,416 within range matched an independent calculation of the original arithmetic. On 3,408 long jumps we deliberately kept the distance at its maximum when the original 16-bit sum would wrap. The checks included 576 restores and 144 following physics steps. These counts do not estimate the frequency in matches."
-    },
-    {
-      "id": "rules-battery-delivered-aim",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Check the new aim before a capital weapon fires",
-      "state": "The controller can ask a gun to fire using its previous bearing. The weapon also needs to check its new direction after turning. Five weapons across four tiers were missing that second check.",
-      "why": "A target moving behind the gun at the end of a charge could still draw fire. A burst already in progress should finish.",
-      "detail": "Of 3,520 targeted cases, 1,088 disagreed before and none after. The fix prevented 320 incorrect launches and kept 560 valid ones. Two machines reproduced the change in one of five recorded matches. The first rejected shot was 146.62 degrees off center, beyond the 145 degree limit. The invalid hit had reset shield recovery even with zero damage."
-    },
-    {
-      "id": "gpu-particle-readers",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Prepare particle data only for the objects the GPU reads",
-      "state": "In 7,200 paired updates, preparing particle data took 61.5% less time and produced 54% fewer data words. Browser median preparation time fell from 0.67 to 0.39 ms and from 0.685 to 0.405 ms in reverse order.",
-      "why": "Time spent preparing unused objects can leave the game showing an older effects frame. The overall frame time also depends on the rest of the game and the browser.",
-      "detail": "All readable data agreed across accepted frames, including 432 skipped transfers and 81 simulated resets in the test sequence. Three regressions exposed stale colors or positions. All 17 hardware tests have now passed, including three WebGPU readbacks. The time savings apply to particle preparation alone."
-    },
-    {
-      "id": "tools-match-renderer",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep the match in control when the menu stops",
-      "state": "Build 74 cancels an unfinished menu renderer when the player joins. Three controlled tests caught the old renderer replacing the match engine and all three now pass.",
-      "why": "When the menu finishes last, it can replace the active engine used for diagnostics and device recovery tests. The failed run did not record engine order.",
-      "detail": "The hosted flight checked 868 standard and 11 PBR materials. Every required pipeline was ready and none appeared late. The local package also passed all 24 scenes and six additional normal starts."
-    },
-    {
-      "id": "net-loading-seat-transition",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Give waiting players the next vote if their round ends during loading",
-      "state": "Build 74 lets a waiting pilot vote for the next match if the round ends before the pilot receives a ship. The previous results stay hidden. A fresh seat arrives with the new round.",
-      "why": "Players need to see why they are waiting when the server cannot give them a ship in the old round.",
-      "detail": "The browser voted, loaded a new map and launched the first pilot in single and split screen. It verified distinct ships for both local seats. In one controlled pair, avoiding hidden scene draws during HUD preparation shortened the wait to vote from 25.1 to 11.8 seconds. All 27 HUD steps completed. The server started counting down within three ticks of the control."
     },
     {
       "id": "gpu-loading-hud-overlap",
@@ -9308,6 +9319,10 @@
     {
       "at": "2026-12-17T20:39:15Z",
       "what": "Imported 7 items from tl-1217-live74.json (1 added, 6 updated): Verify six completed release items and follow the first control delay, two live pauses and the next physics issue"
+    },
+    {
+      "at": "2026-12-17T20:39:16Z",
+      "what": "Landed e3654ae38..c3709b7cd (12 commits): Landing 65 · Correct Shift jumps and capital weapon aim and keep the next vote reachable [removed physics-shift-distance, rules-battery-delivered-aim, net-repeated-packet-work, gpu-particle-readers, tools-match-renderer, net-loading-seat-transition]"
     }
   ],
   "playtest": {
