@@ -2490,9 +2490,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "Build 68 on the private server ran at 59.9 world updates per second and 59.7 FPS after launch. It had one frame over 50 ms and none over 100 ms in 10.62 seconds.",
+      "state": "In the hosted Build 70 flight, the world ran at 59.91 ticks/s, the server mirror at 60.00 ticks/s and Chrome at 59.72 FPS. One of 638 frames took over 50 ms. None took over 100 ms.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "All 82 hosted checks passed, including a real browser over WebTransport. The optional password check was skipped. The server was healthy afterward. This short trial measures launch and continued progress. Sustained smoothness still needs longer tests."
+      "detail": "The 10.68-second sample began after launch. The 74.97 ms frame recorded 2.72 ms rendering, with no new pipelines, texture uploads or correction jump. The measured work still leaves time unaccounted for."
     },
     {
       "id": "net-queue-replay",
@@ -3018,9 +3018,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Separate server delays from network and client stalls",
-      "state": "Across four one-minute 24-client runs the server kept close to 60 simulation ticks per second and published 58–59 snapshots per second. All 7,818 checked views agreed.",
+      "state": "On the 9900X a clean client showed local input after 30–46 ms. The matching server state appeared after 97–142 ms. This covers first join, a new round and a rejoin.",
       "why": "A client can wait for fresh information even if the simulation keeps running at the expected rate.",
-      "detail": "Up to three clients ran prediction in that local test. The longest interval between received updates was 72 ms for a predicting client and 153 ms for a mirror client. One separate 60-second hardware flight had a longest frame of 40.13 ms. The Windows return test also showed slow confirmations during launch."
+      "detail": "The server stored each control within 19 ms of keyboard delivery. It then waited four to seven simulation ticks for the assigned update. A separate shared Windows launch showed local motion in 27 ms and confirmation after 924 ms. The difference still needs a matched timing test."
     },
     {
       "id": "rules-replay-cascade",
@@ -3043,6 +3043,28 @@
       "state": "In nine controlled trials the server acted on three of nine presses before the change. The private fix delivered all nine. A second group covering shorter pauses also delivered nine of nine.",
       "why": "A pilot can see an attack locally and then lose the shot when the server recovers from a pause.",
       "detail": "An early version repeated some muzzle events locally. The revised client displayed 66 firing events across nine scenarios, matching the server count. The checks include repeated presses, a delayed packet, two pilots, a menu, a focus change and a seat switch. Delivery latency after a stall still needs work."
+    },
+    {
+      "id": "gpu-startup-pipeline-list",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Check for graphics programs missing during online startup",
+      "state": "The hosted Diamond launch reported 38 pipeline warnings. The direct Diamond check reported none. A run with the online lobby and the same map seed reproduced one asynchronous cloud program during loading.",
+      "why": "Compiling a new graphics program after control has passed to the pilot can cause a long frame.",
+      "detail": "A separate 75 ms frame recorded no pipeline creation. Compare loading and flight on both adapters before attributing a hitch to any of these warnings."
+    },
+    {
+      "id": "rules-probe-heat",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep the last turret shot after cooling under Overdrive",
+      "state": "The Engineer’s turret could overheat one shot early after 27 cooling ticks. An interrupted Suppression Probe could stop a tick early. The shared heat calculation passed 63 turret checks, 12 combat trials and nine interruption cases.",
+      "why": "Small changes in stored heat can move an actual shot or end a protective effect early.",
+      "detail": "With either friendly Overdrive source, the old result matched at 26 and 28 cooling ticks but diverged at 27. The corrected result also held after a rewind and after a network restore. The expanded checker passed 775 tests in 52 files and all 52,196 primary comparisons."
     }
   ],
   "log": [
@@ -8661,6 +8683,10 @@
     {
       "at": "2026-12-17T05:11:11Z",
       "what": "Verified private server 94c828e8a at 2026-12-17T04:59:55Z · All 82 hosted checks passed with no HTTP or browser errors. Chrome launched on the first attempt in 133 ms. The 10.68-second flight averaged 59.9 updates/s and 59.7 FPS, with one frame over 50 ms and none over 100 ms. WebTransport, WebSocket refusal and server health passed. Optional password entry was skipped. Graphics startup warnings remain under review."
+    },
+    {
+      "at": "2026-12-17T05:11:11Z",
+      "what": "Imported 4 items from tl-1217-flight70.json (2 added, 2 updated): Verified the hosted flight and separated the launch warnings from the long frame"
     }
   ],
   "playtest": {
