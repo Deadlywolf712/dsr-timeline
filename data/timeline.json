@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T17:28:10Z",
+  "updated": "2026-12-17T18:39:40Z",
   "now": {
     "at": "2026-12-17T17:28:10Z",
     "text": "Build 73 remains live. Build 74 passed the 87 local release checks and both replay passes. Full testing continues. A separate change cut a normal join from 23 seconds to about 12 in two comparisons on one machine."
@@ -1476,9 +1476,9 @@
       "area": "rules",
       "since": "2026-12-05",
       "title": "A pilot's mines, bombs and fields act in his own turn",
-      "state": "The combined tests cover the turn order of pilot-owned fields and probe components, including effects left by a pilot’s previous ship. The agreed behavior allowing two pilots to defeat each other in one update stays in place.",
+      "state": "A blast and a bullet from two pilots could hit in the wrong order after both pilots respawned. The newer shot could get the kill. The candidate finishes the older ship’s effects first.",
       "why": "Decides who hits first when two pilots trade blows in the same instant.",
-      "detail": "The drone check now distinguishes the owner’s turn from a later drone’s own turn. The remaining review covers which effects depend on the order of separate objects."
+      "detail": "Four of eight cases failed before the fix and all passed after. Live state, a full snapshot, a cropped view and an incremental update agreed. With full health one control left 25 armor instead of 20.81. These scenes force two respawns between updates. All 46,410 long simulation hashes and five saved matches stayed unchanged. The agreed rule for simultaneous kills still applies."
     },
     {
       "id": "rules-escape-battery-and-far-launch-check",
@@ -2025,9 +2025,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since December 15, 32 groups of corrections have reached the playtest. Build 73 fixed tilted shields, the height of drone and bomb contacts, and the height check on cone attacks. Two more groups have passed focused tests.",
+      "state": "Since December 15, 32 groups of gameplay corrections are live. Build 74 contains two more. The next two under review address hit order across respawns and recharge timing when a speed effect changes.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 73 passed 52,916 primary cases and 848 focused tests. The next two groups cover collision history after a jump and the angle a capital weapon uses to fire. Together with the previous rules they passed 901 tests across 63 files. Case counts measure coverage of specific inputs. The total number of possible discrepancies remains unknown."
+      "detail": "The new rule comparisons passed all 52,916 primary inputs and 926 tests. The ordering fix preserved all five saved matches. The recharge change affected the 12v12 recording from tick 4,723 and needs a separate review. These counts describe known checks. They cannot establish a percentage for all possible game outcomes."
     },
     {
       "id": "effects-finish-line",
@@ -2207,7 +2207,7 @@
       "title": "Wait for each scripted object’s own trigger",
       "state": "Starting Group 12 in the fifth lesson sector made eight effect objects live too soon. A second bug let a recreated object inherit the previous copy’s disabled state. Both fixes passed the focused checks.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
-      "detail": "A trace counted 836 spawns across 67 templates in lesson tests. Eleven repeated while an earlier copy was live. Ten were the two-part reward and one was a waypoint. None had a stateful component to overwrite. Both lessons completed, including the Piloting retry after a failed capture. The waypoint repeat is under review."
+      "detail": "Of 836 scripted spawns in lesson tests, 11 repeated while the same template was live. Ten were two-part rewards. One test injected a second instruction before a pilot death. In 14 normally timed cases including 13 deaths, the objective marker appeared once and cleared every time. Both lessons completed, including a failed capture followed by a retry."
     },
     {
       "id": "net-late-arrival-death",
@@ -2680,7 +2680,7 @@
       "title": "Find timer boundaries during existing matches and tests",
       "state": "A temporary observer recorded 91,461,303 visits across all 80 places in this survey that add or subtract one frame step. Three needed closer inspection. All 16 sensor nodes returned with their shield. The research core had two tiny height errors. Probe activation follows the documented timing choice.",
       "why": "Seeing which clocks approach a boundary in actual game code helps choose the next original rule to inspect.",
-      "detail": "The core now uses the elapsed time before its extra bookkeeping step. All 124 samples in each direction matched the expected heights. The seven final cases included the first level updates, an interruption during cloak, and a mining turret destroyed during the active update. Four scaled calculations were outside this survey. Visiting each site does not cover every duration."
+      "detail": "Two heat calculations outside the original survey were corrected in Build 71. The shared cooldown had a separate boundary error. We are also measuring station ring positions against rotations recorded from the original game. The timing checks keep the agreed independence from ship age."
     },
     {
       "id": "net-pressed-in-flight",
@@ -3406,7 +3406,7 @@
       "title": "Keep the match in control when the menu stops",
       "state": "The private client cancels an unfinished menu renderer when the player joins. Three controlled tests first caught the old renderer replacing the match engine and all three now pass.",
       "why": "When the menu finishes last, it can replace the active engine used for diagnostics and device recovery tests. The failed run did not record engine order.",
-      "detail": "Build 74 passed 87 checks in a locally staged release including a real menu launch. Its 871 Standard and 10 PBR materials kept their lighting conversion. All 585 client checks passed after correcting a shared test context and a missing GPU wait flag."
+      "detail": "Build 74 passed 87 local release checks and all 24 scenes, serving all 4,297 requested paths. Both rendering material types kept their lighting conversion. All six additional normal-start checks passed. A separate test stopped during loading before a tab switch. That error needs investigation."
     },
     {
       "id": "net-loading-seat-transition",
@@ -3437,9 +3437,31 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Reduce the time spent replaying matches in tests",
-      "state": "Type checking took 22 seconds on each of the last two release candidates. In the previous full suite, 100 of 2,775 files accounted for 67% of the sum of file durations.",
+      "state": "On one test machine the quick rules check took 62 seconds with one worker and 32 with four. The full check took 204 seconds and 133 seconds respectively. Both comparisons returned identical results.",
       "why": "The tests that simulate long matches are expensive. Changing how they load must preserve the rules, the simulation state and the checks that can fail.",
-      "detail": "A 24-ship simulation in a server-style bundle used 32.8% and 40.6% less CPU per update on two machines than under the standard test runner. Seven state samples matched on each pass. This measures one scenario over 600 timed updates. The full suite still uses its existing runner."
+      "detail": "The new worker option defaults to one and preserves the standard test runner. A separate experiment with native module loading shortened a long lesson test by 36.7% but failed on six files that inspect exported functions. It stays out of release testing."
+    },
+    {
+      "id": "rules-recharge-interval",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Apply a cooldown change after the interval already earned",
+      "state": "A speed change could let Service Drones deploy one tick early. Across ten devices and four tiers the old countdown finished early in 39 targeted cases and late in 73. The candidate matched all 480.",
+      "why": "The release that ends a recharge cannot also deploy a new squad. An error of one tick can change a player’s action.",
+      "detail": "Full Juggernaut tests used Overdrive and deployed actual drones. All 52 timings and 104 releases now agree. An earlier fix missed the Engineer’s custom launchers. The shared fix passed 344 tests and both type checks. The saved 12v12 match and the stress fight have changed, so review continues."
+    },
+    {
+      "id": "physics-ring-placement",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Use one rotation for a station’s weapons and their motion",
+      "state": "Over 20 simulated minutes two calculations of the same rotation drifted apart by about 0.24 game units at the rim. The candidate uses the stored rotation for heading and placement as well as velocity.",
+      "why": "A tiny change in a moving target’s position can decide a grazing shot.",
+      "detail": "The original recording spans 1,200 updates on each ring. The new positions matched all 7,200 projections using those rotations and the local mounting points. The longer run tests agreement between two parts of the simulation. It is not a recording of 20 minutes of original play."
     }
   ],
   "log": [
@@ -9210,6 +9232,10 @@
     {
       "at": "2026-12-17T17:28:10Z",
       "what": "Now: Build 73 remains live. Build 74 passed the 87 local release checks and both replay passes. Full testing continues. A separate change cut a normal join from 23 seconds to about 12 in two comparisons on one machine."
+    },
+    {
+      "at": "2026-12-17T18:39:40Z",
+      "what": "Imported 8 items from tl-client-1839.json (2 added, 6 updated): Record the hit order correction, recharge boundary, independent ring measurements and verified checker speed."
     }
   ],
   "playtest": {
