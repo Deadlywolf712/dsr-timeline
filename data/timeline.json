@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T01:41:15Z",
+  "updated": "2026-12-17T03:09:56Z",
   "now": {
     "at": "2026-12-17T01:41:15Z",
     "text": "Build 68 is live. Build 70 passed all four replay engines. Complete release testing is underway. Three groups of rule changes since the performance review cover area contacts, target height and Scout routes around wrecks. The Scout fix is on the next branch."
@@ -2436,9 +2436,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The Build 70 candidate passed 52,196 primary comparisons and 729 tests. Adding two groups of routing tests took the checker to 743 tests across 50 files in 185 seconds.",
+      "state": "The combined Build 70 passed 729 focused tests. A later trial including Scout route checks, beam positions and triangle edges passed 747 tests across 50 files. The primary comparison count stays at 52,196.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The same reference inputs still count once. Three new regression cases test a path right at the one-unit cutoff, a sloping path and what a Scout does when its path grazes a wreck. Each failed on the earlier code."
+      "detail": "The new cases first failed against earlier code. The full release suite, the focused comparison and the experiments with deliberately close grazes have different totals and scopes."
     },
     {
       "id": "rules-expiring-trails",
@@ -2953,9 +2953,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Keep the final message count when a connection closes",
-      "state": "The Build 69 gateway delivered the expected messages in order and reported one oversized message immediately. Its final count sometimes went missing when another part of the connection closed first.",
+      "state": "The repaired gateway passed all 132 Rust tests on the Xeon and 9900X. On the 9900X both gateways also passed the six live connection checks. Build 70 passed 86 local launch and transport checks.",
       "why": "Missing totals make it harder to tell why a player missed an update. The server should account for discarded messages even during a fast exit.",
-      "detail": "The original lost the final count when the reader was interrupted. With the fix, the same interruption passed. The ordinary gateway passed 132 Rust tests and 37 integration checks. The Xeon skipped 17 Go tests. The full release run uses a machine with both gateways."
+      "detail": "The original reader lost a final count if it was cancelled at shutdown. A forced interruption reproduced the timeout. The same interruption passed with the repair. End-to-end verification includes device recovery and the return of the same ship after 125 ticks under bot control."
     },
     {
       "id": "rules-scout-wreck-path",
@@ -2975,9 +2975,42 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Skip work when both player views have an empty table",
-      "state": "A separate 24-client test found roughly half the table visits had no rows on either side. Skipping redundant work reduced snapshot time by 1.92% over 4,800 paired updates.",
+      "state": "The next branch skips redundant work in empty tables. Across 4,800 timed updates for 24 clients, preparing a snapshot took 1.92% less time. Every one of 29,760 measured player views decoded correctly.",
       "why": "The server can avoid comparing empty rows while still sending removals when an object leaves a player’s view.",
-      "detail": "The first timing control was inconclusive. The longer calibration passed. The estimated time savings were 1.58–2.24%. A separate check over the same three network scenarios matched all 310,377 messages. This experiment is outside Build 70."
+      "detail": "The longer timing calibration passed. The estimated time savings were 1.58–2.24%. The same three network scenarios matched all 310,377 messages. A separate receiver check decoded every player view from 240 Crown and 1,000 Cross snapshots."
+    },
+    {
+      "id": "rule-arc-frame",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep arc cannon contacts in the moving muzzle frame",
+      "state": "The firing code now uses the contact that won the range check. It applies each gun and muzzle rotation in order. All 462 observed orientations in the Pirates trial matched the emitting beam.",
+      "why": "Rounding a beam origin to the wrong side of a surface can change which ship gets hit.",
+      "detail": "An independent calculation checked the projection, stored point and firing point over 861 cases. The fight repeated the same result with 715 contact queries instead of 1,177. The wider replay comparison is still open."
+    },
+    {
+      "id": "physics-edge-crossings",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Recover grazing hits along hull and barrier triangles",
+      "state": "In one targeted fight the previous code registered 52 of 61 examined hull crossings. The candidate registered all 61. Two earlier hits changed armor in the same update.",
+      "why": "A strict triangle test could miss a ray near a shared edge, making survival depend on a small difference in the beam position.",
+      "detail": "An independent calculation based on the original game’s edge margin matched all 32,400 selected triangle cases, including 11,539 misses. This measures agreement near the boundary. Two saved matches need a separate review before release."
+    },
+    {
+      "id": "net-publish-delay",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Separate server delays from network and client stalls",
+      "state": "Across four one-minute 24-client runs the server kept close to 60 simulation ticks per second and published 58–59 snapshots per second. All 7,818 checked views agreed.",
+      "why": "A client can wait for fresh information even if the simulation keeps running at the expected rate.",
+      "detail": "Up to three clients ran prediction in that local test. The longest interval between received updates was 72 ms for a predicting client and 153 ms for a mirror client. One separate 60-second hardware flight had a longest frame of 40.13 ms. The Windows return test also showed slow confirmations during launch."
     }
   ],
   "log": [
@@ -8560,6 +8593,10 @@
     {
       "at": "2026-12-17T01:41:15Z",
       "what": "Now: Build 68 is live. Build 70 passed all four replay engines. Complete release testing is underway. Three groups of rule changes since the performance review cover area contacts, target height and Scout routes around wrecks. The Scout fix is on the next branch."
+    },
+    {
+      "at": "2026-12-17T03:09:56Z",
+      "what": "Imported 6 items from tl-boundaries210.json (3 added, 3 updated): Trace beam positions, grazing hits and publication delays"
     }
   ],
   "playtest": {
