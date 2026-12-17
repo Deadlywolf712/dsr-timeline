@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T15:22:40Z",
+  "updated": "2026-12-17T16:29:23Z",
   "now": {
     "at": "2026-12-17T15:22:40Z",
     "text": "Build 72 is live. Build 73 has passed nine of 13 test groups. Separate Build 74 checks cover capital weapons, collision history, packet retries and faster particle preparation."
@@ -573,6 +573,15 @@
       "title": "Landing 63 · Restore the roster checks and explain Freeplay contacts",
       "detail": "The roster test once again covers all three handoffs. Two reference games now record the reviewed impact positions and steering. These test changes leave the game files untouched.",
       "proof": "Four assertions failed across two paths through Freeplay. A separate file stopped before its three tests started. After independent replay and targeted reruns on three machines, the reconciled total across 2,775 files is 27,371 passes, zero failures and 193 skips."
+    },
+    {
+      "at": "2026-12-17T16:03:47Z",
+      "from": "aec568666",
+      "to": "e3654ae38",
+      "commits": 11,
+      "title": "Landing 64 · Correct hits at different heights and prepare the first death screen",
+      "detail": "Build 73 follows the ship tilt for shields, checks drone and bomb contacts at their actual height and corrects cone attacks above and below the play plane. The game prepares the first banner and map before a late join, shares effect geometry and uses completed worker results after a pause.",
+      "proof": "All 13 groups passed on the first run. The suite recorded 27,390 passes, zero failures and 193 skips in 2,775 files. Four engines agreed on 14,660 multiplayer updates. Five 24-client runs matched all 9,617 checked views."
     }
   ],
   "items": [
@@ -9133,6 +9142,10 @@
     {
       "at": "2026-12-17T15:22:40Z",
       "what": "Now: Build 72 is live. Build 73 has passed nine of 13 test groups. Separate Build 74 checks cover capital weapons, collision history, packet retries and faster particle preparation."
+    },
+    {
+      "at": "2026-12-17T16:29:23Z",
+      "what": "Landed aec568666..e3654ae38 (11 commits): Landing 64 · Correct hits at different heights and prepare the first death screen"
     }
   ],
   "playtest": {
