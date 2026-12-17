@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T20:11:21Z",
+  "updated": "2026-12-17T20:39:15Z",
   "now": {
     "at": "2026-12-17T20:11:21Z",
     "text": "Build 73 is live. Build 74 passed all 13 test groups and four 24-client network trials. Browser verification continues. Earlier fixes are now searchable in their landing under In Main. The active list excludes those 64 completed items."
@@ -2674,9 +2674,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since December 15, 32 groups of gameplay corrections are live. Two more passed the Build 74 suite. Three additional groups cover hit order across respawns, launcher timing and rotating station defences.",
+      "state": "Build 74 brings the total to 34 groups of gameplay corrections live since December 15. Three further groups are in Build 75 verification. They cover hit credit across respawns, recharge timing and rotating defenders.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The Build 75 candidate passed 52,916 comparison cases and 931 tests in 66 files. Two machines reproduced all five match recordings. Only the 24-bot match changed. An independent replay matched all 14,660 recorded multiplayer states. Full release checks remain."
+      "detail": "The private candidate passed 434 focused tests, both type checks, the 46,410 simulation checks and all five recordings twice. The expanded rules comparison passed 52,916 primary cases and 931 tests in 66 files. Cross-browser verification remains."
     },
     {
       "id": "effects-finish-line",
@@ -3063,9 +3063,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "The hosted browser drew 636 frames in 10.62 seconds at 59.91 FPS. Frames longer than 33 ms totaled 1. Those longer than 50 ms totaled 1.",
+      "state": "Build 74 averaged 59.46 FPS during 10.7 seconds of live play. Three frame intervals exceeded 33 ms. Two measured 82.8 and 55.3 ms. Neither of those two had a rewind or a new graphics pipeline.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "Five local 24-client flights held 59.98 to 60.02 server updates per second. All 9,575 checked views matched. Up to four clients ran prediction. The longest update gap was 223 ms. One hardware Circle flight with bots had one interval over 50 ms in 3,599 frames. The instrumented repeat recorded 0 over 50 ms across 3600 frames."
+      "detail": "A separate 60-second flight on another machine produced 3,600 frames, one 38.4 ms interval and none over 50 ms. In a Windows test, input reached prediction in 294 ms at entry and 415 ms on a fresh join while the page kept drawing. Another test machine measured 26 and 30 ms. Identifying where that extra time went requires a trace of each stage."
     },
     {
       "id": "net-queue-replay",
@@ -3393,7 +3393,7 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep the right collision history after a Shift jump",
-      "state": "The Razor and Leviathan can change speed after physics runs. A restored checkpoint could use that later speed when charging a jump against old contacts. A private fix uses the last integrated motion.",
+      "state": "Build 74 uses the last integrated speed to account for travel during a Shift jump. Even when a later change alters speed, a restored checkpoint now spends the right amount of its old contact allowance.",
       "why": "The game uses the distance moved to decide how long it can trust earlier collision results. Steering should not change how far a ship already moved.",
       "detail": "Of 13,824 targeted jumps, all 10,416 within range matched an independent calculation of the original arithmetic. On 3,408 long jumps we deliberately kept the distance at its maximum when the original 16-bit sum would wrap. The checks included 576 restores and 144 following physics steps. These counts do not estimate the frequency in matches."
     },
@@ -3426,9 +3426,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep the match in control when the menu stops",
-      "state": "The private client cancels an unfinished menu renderer when the player joins. Three controlled tests first caught the old renderer replacing the match engine and all three now pass.",
+      "state": "Build 74 cancels an unfinished menu renderer when the player joins. Three controlled tests caught the old renderer replacing the match engine and all three now pass.",
       "why": "When the menu finishes last, it can replace the active engine used for diagnostics and device recovery tests. The failed run did not record engine order.",
-      "detail": "Build 74 passed 87 local release checks and all 24 scenes, serving all 4,297 requested paths. Both rendering material types kept their lighting conversion. All six additional normal-start checks passed. A separate test stopped during loading before a tab switch. That error needs investigation."
+      "detail": "The hosted flight checked 868 standard and 11 PBR materials. Every required pipeline was ready and none appeared late. The local package also passed all 24 scenes and six additional normal starts."
     },
     {
       "id": "net-loading-seat-transition",
@@ -3437,7 +3437,7 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Give waiting players the next vote if their round ends during loading",
-      "state": "The lobby could reserve a place while the client still waited for a ship from the old round. The candidate now lets the player vote, skips the old results and waits for the new round to assign a ship.",
+      "state": "Build 74 lets a waiting pilot vote for the next match if the round ends before the pilot receives a ship. The previous results stay hidden. A fresh seat arrives with the new round.",
       "why": "Players need to see why they are waiting when the server cannot give them a ship in the old round.",
       "detail": "The browser voted, loaded a new map and launched the first pilot in single and split screen. It verified distinct ships for both local seats. In one controlled pair, avoiding hidden scene draws during HUD preparation shortened the wait to vote from 25.1 to 11.8 seconds. All 27 HUD steps completed. The server started counting down within three ticks of the control."
     },
@@ -3492,9 +3492,20 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Report a stopped load while waiting for a pilot",
-      "state": "The new startup checks now report a stopped loading screen immediately. In a separate real tab test the server waited 30 seconds before handing the ship to a bot. The returning pilot took control again, relaunched after death, and steered twice.",
+      "state": "The packaged Build 74 passed the brief return, a 30-second handoff, a second match and a fresh join. The Windows test returned the same ship after 125 ticks of bot control. On the other host the ship was destroyed and the pilot relaunched.",
       "why": "A failed launch and a failed return from a hidden tab are separate problems.",
-      "detail": "The initial timeout on Windows happened before the tab was hidden. Its cause remains open. The hardware browser on another machine confirmed both trusted visibility changes, the next match and a fresh join. A separate visual check found a limitation in that browser’s screen capture."
+      "detail": "The first Windows attempt stopped before the tab was hidden. It lacked a terminal error description. The revised tool reports this immediately in three tests. The original failure’s cause remains unknown. Both completed trials used trusted browser events."
+    },
+    {
+      "id": "physics-beam-vertical",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep an Arc Cannon’s damage area on its tilted beam",
+      "state": "The beam could angle up or down while the area around it stayed level. Across 42,768 targeted placements the old test build missed 316 contacts and counted 342 extra ones. The experimental change matched the independent geometric calculation on all of them.",
+      "why": "A target close to a tilted beam can otherwise take damage outside its range or escape damage inside it.",
+      "detail": "Both emitters and nine combinations of pitch and roll were checked, including 126 placements very close to the edge. These are controlled cases. Normal match frequency and the effect on damage and replay still need verification."
     }
   ],
   "log": [
@@ -9293,6 +9304,10 @@
     {
       "at": "2026-12-17T20:11:21Z",
       "what": "Now: Build 73 is live. Build 74 passed all 13 test groups and four 24-client network trials. Browser verification continues. Earlier fixes are now searchable in their landing under In Main. The active list excludes those 64 completed items."
+    },
+    {
+      "at": "2026-12-17T20:39:15Z",
+      "what": "Imported 7 items from tl-1217-live74.json (1 added, 6 updated): Verify six completed release items and follow the first control delay, two live pauses and the next physics issue"
     }
   ],
   "playtest": {
