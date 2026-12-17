@@ -482,7 +482,42 @@
       "commits": 13,
       "title": "Landing 53 · Credit the right system and reduce snapshot delays",
       "detail": "Repairs now count the actual gain on the system that supplied it. Turret support follows the controller that fired the shot. Pilots count before stationary probes at outposts. The server can finish compression jobs that have not started yet. The client creates less temporary data while loading debris, shaders and the score header.",
-      "proof": "All four replay engines agreed across 14,660 updates. The full suite finished with 26,919 passes and 193 skips after repeating a failed memory check on the unchanged Go fallback. All 86 packaged launch checks, 24 scenes and 32 effects checks passed. A second check of the two scenes that warned when bypassing loading found no missing messages during ordinary play."
+      "proof": "All four replay engines agreed across 14,660 updates. The full suite finished with 26,919 passes and 193 skips after repeating a failed memory check on the unchanged Go fallback. All 86 packaged launch checks, 24 scenes and 32 effects checks passed. A second check of the two scenes that warned when bypassing loading found no missing messages during ordinary play.",
+      "completedItems": [
+        {
+          "id": "rules-career-credit-and-order",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-04",
+          "size": "medium",
+          "title": "Attribute repairs and turret support to the right system",
+          "state": "Build 63 credits the actual repair gain to the system that supplied it. Turret support follows the firing controller, even if the turret disappears before impact. Eleven checks failed on the old code.",
+          "why": "Hits and repairs contribute to existing statistics for each ship and system. A pilot’s boost can be different from the turret’s boost.",
+          "detail": "Across five recorded matches covering 22,140 updates, all 1,208 fields outside progress matched. Four 12v12 recordings agreed outside these counters on 14,660 updates. The three affected references were updated and all five matches repeated exactly. No new account field or Fame reward was added."
+        },
+        {
+          "id": "rules-respawn-wall-ore",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Check protection, respawn timing and ore drops",
+          "state": "Build 63 includes a 43,110-case comparison with checks for protection, respawn choices, structure permissions and ore drops. The recorded Xeon run took 51 seconds.",
+          "why": "An error of one update can let a player choose a ship early. Extending the core’s protection to every neighboring wall changes which objectives a team can damage.",
+          "detail": "The quick check covers 25,664 direct observations, 8,587 traces, 1,892 calculations, 68 regressions and 20 intended differences. The longer run adds 6,879 archive cases. Ore checks include 5,501 endpoint pairs and 408 rock counts. A separate test checks all 16 home walls as ownership changes. Deliberately wrong versions failed the relevant checks. The follow-up traced the original area query. The pilots count first and the static probes follow, giving visit 327 in the five-pilot test. Moving drones can share a pilot’s group, so their order remains open."
+        },
+        {
+          "id": "net-compression-dictionary",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-15",
+          "size": "small",
+          "title": "Keep network compression consistent when reusing memory",
+          "state": "Build 63 resolves a difference between a fresh compressor and one reused with a four-byte dictionary. Both decoded to the expected game state. Compressed bytes now agree as well.",
+          "why": "A test can miss a problem if it checks only the result after decompression. Different compressed lengths can affect how the server splits an update.",
+          "detail": "The controlled 24-client test compared 37,515 pieces and 7,766 received states, including retries and changes to packet size. This used optional dictionary compression. Live compression settings are unchanged."
+        }
+      ]
     },
     {
       "at": "2026-12-15T18:07:14Z",
@@ -491,7 +526,42 @@
       "commits": 11,
       "title": "Landing 54 · Correct hull contacts, patrols and remote triggers",
       "detail": "Shots starting near a corner now check the individual hull surfaces. Moving and stationary targets resolve in the correct order when impact times tie. Guardians start on the route assigned to their wave. Remote shots keep their controls after leaving view.",
-      "proof": "Node, Chromium, Firefox and WebKit agreed for all 14,660 updates. The full run reached 26,959 passes and 193 skips after repeating a menu memory test that failed once. All 86 packaged launch checks, 24 scenes and 32 effects checks passed. Five matches with 24 input streams produced 9,541 matching views with no disconnects."
+      "proof": "Node, Chromium, Firefox and WebKit agreed for all 14,660 updates. The full run reached 26,959 passes and 193 skips after repeating a menu memory test that failed once. All 86 packaged launch checks, 24 scenes and 32 effects checks passed. Five matches with 24 input streams produced 9,541 matching views with no disconnects.",
+      "completedItems": [
+        {
+          "id": "physics-touching-hull",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Resolve shots that start against a hull edge",
+          "state": "A reversed shot in a Pirates match revealed that leaving a hull corner could still register a hit. A new checker tests 7,240 starting positions and directions on 28 hulls. The previous code gave 1,988 extra hits. A flat correction missed 234 valid hits. Checking individual triangles at initial contact matched all 7,240 answers.",
+          "why": "Two triangles on the same wall can have different nearest points. A shot can move away from one and still move into the other.",
+          "detail": "The checker uses the original mesh vertices and independently calculates contact from the original direction tests. The cases deliberately start close to edges. They do not estimate how often players experience this. Build 64 passed the full match replays on all four engines and is live."
+        },
+        {
+          "id": "rules-guardians-route",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Keep Guardians on their own patrol route",
+          "state": "The squad could move an unrelated waypoint before switching to the right route. It could also skip the start of a new route because its number matched the point it just left. Five tests reproduced these failures. The fix is live in Build 64.",
+          "why": "A patrol can turn the wrong way for an update and disturb another squad's path.",
+          "detail": "The first lookup now uses the route linked to the current wave. It compares distances in three dimensions with the original single precision and keeps the first equal point. Tests cover a close tie from Cross, active and inactive points, reused ships and restored state."
+        },
+        {
+          "id": "net-offscreen-charge",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Keep remote controls working when the shot leaves the screen",
+          "state": "Flying away from a Marksman or Stinger shot could make the client forget it on release. The next press disagreed with the server. Build 64 keeps the shot’s identity, checks that it is still alive and clears it on use, expiry or a rank change.",
+          "why": "A pilot should be able to trigger an active ability at the same time as the server, even after receiving a correction.",
+          "detail": "The host can leave out the rest of the distant object, including its hit history. Keeping the identity alone fixed the next trigger without extending a travelling sound. The check covers 320 visits. All four replay engines agreed across 49 tables."
+        }
+      ]
     },
     {
       "at": "2026-12-15T23:11:05Z",
@@ -500,7 +570,75 @@
       "commits": 10,
       "title": "Landing 55 · Keep spawn choices, drone positions and credit consistent",
       "detail": "Launch probes stay in their registration order and check wall clearance at their own height. Service Drones follow the hull angle. Outpost rewards include height, Avenger follows the pilot and trail effects receive their last scheduled refresh.",
-      "proof": "Four engines agreed over 14,660 updates. All 86 package checks and 32 effects checks passed. The retry completed 24 scenes and served all 4,297 requested paths. The online trial matched 7,704 views with 24 input streams and up to three predicting clients."
+      "proof": "Four engines agreed over 14,660 updates. All 86 package checks and 32 effects checks passed. The retry completed 24 scenes and served all 4,297 requested paths. The online trial matched 7,704 views with 24 input streams and up to three predicting clients.",
+      "completedItems": [
+        {
+          "id": "rules-mobile-choices",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Keep simultaneous respawn sites in their original order",
+          "state": "Build 65 preserves registration order for simultaneous mobile launch sites. Removing a third unit could previously move the selected site to the wrong side of the map.",
+          "why": "A pilot should get the same launch choice on the server and in the menu after another object disappears.",
+          "detail": "Three new tests failed before the correction. All six passed on the candidate, including a restored snapshot and a list of 17 sites mixing Fabrication Probes and a Consul. The earlier test created its two probes on different updates."
+        },
+        {
+          "id": "rules-high-objectives",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Measure outpost awards from the ship’s actual height",
+          "state": "Assault and Shut Down could pay both a pilot and a helper for a kill just outside the 400-unit range. The old check ignored height. Of 504 boundary cases, 96 failed before the change and all 504 passed afterwards.",
+          "why": "A kill above or below an outpost should earn the same bonuses the original distance check gives.",
+          "detail": "The reference calculation uses all three coordinates and the original rounding order. Each case checks the killer, helper and basic awards. Defense already passed. These are deliberately chosen boundary cases. Their failure rate does not estimate how often a match is affected."
+        },
+        {
+          "id": "physics-mobile-launch-height",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Check launch clearance at the height of the probe",
+          "state": "A probe away from the play plane could move a respawning ship sideways to avoid a wall at ground level. A wall at the true launch height could go undetected. The correction passes height into the clearance check and keeps the resulting vertical displacement.",
+          "why": "The check that allows a pilot to launch and the placement on the next update should agree on the height of the site.",
+          "detail": "Four of six launch scenarios failed before the fix. Both signs of height and both ground controls passed afterwards. Together with the respawn list and score corrections, 154 focused tests and both type checks passed. Build 65 passed the combined checks and shipped."
+        },
+        {
+          "id": "rules-expiring-trails",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Refresh an effect on the last visit of a trail",
+          "state": "Build 65 refreshes the Warden speed change and Consul Burn on the last visit. Three targeted examples previously ended one update early. The separate damage duration rule stays in place.",
+          "why": "The original visits a ship before retiring the last node. A missed visit changes how long the ship remains slowed or on fire.",
+          "detail": "In a 24-ship match, the first changed timer at update 7,829 belonged to a Consul trail. A separate test that changed only the last visits reproduced all 46,410 comparison rows and five repeated recordings from that group."
+        },
+        {
+          "id": "rules-avenger-identity",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Keep Avenger credit with the right pilot",
+          "state": "Build 65 keeps the Avenger bonus with the pilot after a seat change. A substitute taking over Burn or Corrosive damage no longer gets mistaken for the original attacker.",
+          "why": "A ship can change hands before the three-second reward window closes. A delayed effect also needs to retain its original source.",
+          "detail": "Five cases failed with reused seats. Two more failed when a bot inherited Burn or Corrosive damage. On Build 65 the laptop passed 572 tests across 42 files. In a separate check, restoring the previous drone placement and comparing the previous source fields accounted for every changed state across four recordings."
+        },
+        {
+          "id": "physics-drones-in-flight",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Place Service Drones at the actual angle and height of the ship",
+          "state": "Stingers and Juggernauts used ground-level drone markers while the ship pitched, rolled or moved off the plane. All eight new cases failed before the correction and passed afterwards.",
+          "why": "A launch can push a drone away from a wall below it or put the drone inside a raised wall.",
+          "detail": "Both ship types now also pass a release while moving. The drone appears at the marker after the ship moves and begins steering on the next update. In four recorded matches, restoring just the previous placement brought back every original event sample. All 14,660 controls remained unchanged."
+        }
+      ]
     },
     {
       "at": "2026-12-15T23:32:32Z",
@@ -509,7 +647,20 @@
       "commits": 2,
       "title": "Landing 56 · Verify scanner previews and final effect refreshes",
       "detail": "Two tests now check the actual preview and final update rules. The preview leaves the match untouched. The last trail visit can refresh speed and Burn even when the remaining duration is zero.",
-      "proof": "The 2,749-file run passed 26,998 tests with two failed checks and 193 skips. The corrected tests passed in two independent groups of 57. Including focused repeats gives 27,003 passes and 193 skips. The two commits change tests and documentation only."
+      "proof": "The 2,749-file run passed 26,998 tests with two failed checks and 193 skips. The corrected tests passed in two independent groups of 57. Including focused repeats gives 27,003 passes and 193 skips. The two commits change tests and documentation only.",
+      "completedItems": [
+        {
+          "id": "tests-status-clock-scope",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Check the preview and last trail refresh against their actual rules",
+          "state": "The full run found two failed tests. The revised checks passed all 57 tests in eight files on each of two machines. The combined tally is 27,003 passed and 193 skipped.",
+          "why": "A test can reject the correct result if it assumes all effects use the same timer or confuses the scanner preview with game state.",
+          "detail": "The earlier full run passed 26,998 tests. One check now verifies that the preview leaves the match unchanged. Another separates effects that renew on their final visit from those that require time remaining. Deliberately restoring the old timing behavior failed five tests. The result combines the full run and focused repeats."
+        }
+      ]
     },
     {
       "at": "2026-12-16T09:16:10Z",
@@ -518,7 +669,106 @@
       "commits": 41,
       "title": "Landing 57 · Match contact points and keep corrections responsive",
       "detail": "Build 67 combines both reviewed batches. It preserves launch direction, fixes impact height and AI timing, prevents duplicate prediction work, and corrects stale collision zones. Hidden squad orders no longer reveal the location of the leader.",
-      "proof": "41 commits across 110 files. The combined suite passed 27,172 tests with 193 existing skips. Four engines agreed on 14,660 updates. All 51,692 rule comparisons and all 9,578 network view checks passed. Both split-screen pilots launched and steering returned to the same ship after bot cover."
+      "proof": "41 commits across 110 files. The combined suite passed 27,172 tests with 193 existing skips. Four engines agreed on 14,660 updates. All 51,692 rule comparisons and all 9,578 network view checks passed. Both split-screen pilots launched and steering returned to the same ship after bot cover.",
+      "completedItems": [
+        {
+          "id": "net-hide-enemy-commander-pos",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-05",
+          "size": "medium",
+          "title": "Keep a hidden squad leader’s location private",
+          "state": "Build 67 keeps hidden leader positions out of opposing views. Nine checks failed on the earlier behavior. The revised version passed 75 focused checks, including dismissal and changes of team.",
+          "why": "Seeing an escort should not give away where its hidden leader is waiting.",
+          "detail": "Simply removing the position changed 16 escort decisions across two connection types. Sending the effect of the order kept all 2,412 compared decisions in agreement with the server. Before the first fresh view, movement differed by up to 0.412 world units. The full release suite passed."
+        },
+        {
+          "id": "lessons-conquest-helper-ai",
+          "lane": "built",
+          "area": "lessons",
+          "since": "2026-12-05",
+          "size": "medium",
+          "title": "Verify who the Conquest helper follows, repairs and hits [LS-02, LS-03, LS-29]",
+          "state": "Build 65 already follows and heals the player. With no leader the helper chooses the nearest living teammate in a player seat. It keeps a living leader. The three-point hits came from two separate projectiles against the enemy, each matched to an impact on update 257.",
+          "why": "A player following the tutorial should be able to trust a friendly repair and understand damage numbers.",
+          "detail": "The original helper and assault raider reference the same hull. Their shields have different radii of 9 and 14. Both sizes were verified at the edges. Two injured pilots regained 69 missing armour each. The four new tests also ran against the live source. Deliberately removing repairs, changing the hit amount and swapping in the larger shield made them fail."
+        },
+        {
+          "id": "net-partial-world-zone-lag",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-05",
+          "title": "Use new collision zones when a client prediction continues",
+          "state": "An optional prediction mode could keep a zone even after the server supplied its replacement. During a three-ship squeeze, 16 of 32 combinations disagreed with a fresh simulation. The first correction matched all 32.",
+          "why": "The collision zone helps decide which contact gets resolved first. The client can have the right positions before a squeeze and still push the middle ship in a different direction.",
+          "detail": "The server can also remove a ship that the client still expects to collide with. Two more tests reproduced that problem. The correction passed all nine checks including the case where the ship disappears in the prediction first. All 22,140 saved simulation updates matched. This work covers an optional prediction path."
+        },
+        {
+          "id": "lessons-minor-flow-and-banner-details",
+          "lane": "built",
+          "area": "lessons",
+          "since": "2026-12-05",
+          "title": "Check tutorial countdowns, barrier timing and recapture [LS-10, LS-11, LS-24, LS-27]",
+          "state": "Build 65 already uses the green waiting line for Piloting, brings the barrier walls up as soon as the sector opens, and returns the starting outpost to level zero on recapture. Six new HUD cases also kept the first story line off the countdown and launch prompt.",
+          "why": "The player needs the right prompt at each step, and a pilot entering the new sector should meet its walls immediately.",
+          "detail": "Piloting sent its first story line 60 simulation updates after launch. Conquest sent it one update after launch. Both appeared at the next visible frame, including when the HUD received three or five updates together. Timing each message by its arrival frame instead broke three checks. The package contains the text for both keys."
+        },
+        {
+          "id": "net-one-correction",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Avoid repeating a prediction correction",
+          "state": "The client could replay the same stretch twice when an input changed with a newer snapshot waiting. Build 67 needed 19, 25 and 44 replay steps instead of 38, 50 and 88. The same game states and events arrived. In a separate 115-frame exercise, replay work fell from 1,409 steps to 808.",
+          "why": "If a correction takes more than a frame, the picture can stop moving even though the browser keeps drawing it.",
+          "detail": "In a test with frequent corrections, the simulation repeated 1,409 steps over 115 frames. Build 67 repeated 808. The old second correction could move a visible shot onto a trajectory that was too far from its original position, then remove it. The new test follows that shot across an interrupted correction. A second check kept shield and hull contacts intact and avoided repeating sounds already heard."
+        },
+        {
+          "id": "rules-rolled-launch",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Keep the exact direction on an unsteered launch",
+          "state": "Node, Chromium, Firefox and WebKit agreed on all 49 tables at setup and throughout 14,660 updates on Build 67. Three map checks and two Freeplay recordings exposed older launch expectations.",
+          "why": "The direction used for clearance should match the direction that moves a ship out of its launch point.",
+          "detail": "On three maps, the new direction changed 15 positions and 30 velocities among 72 launches. Restoring the old formula reproduced all 339 ship records. Restoring only the initial and wave launch paths in Freeplay recovered every prior state and event in 3,600 updates. The new map checks require all 12 ships on each side to start at the right position and speed."
+        },
+        {
+          "id": "physics-impact-height",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Keep the contact point on the surface that was hit",
+          "state": "A raised shield or an angled hull could give the correct time of impact and the wrong place for it. The previous calculation failed all 326 tested hull contacts. The correction passed those and 192 shield checks.",
+          "why": "The contact point determines where an effect starts and which nearby pilots fall inside it.",
+          "detail": "The checker aims at the exposed faces of 13 ship meshes in two poses. It also tests the Juggernaut shield at two heights and from inside and outside. The expected points and directions come from the original geometry. These are calculated comparisons. In a separate simulated encounter the old version missed a shield 0.01 units inside the Herald’s EMP field. Build 67 affected it and spared the shield just outside."
+        },
+        {
+          "id": "net-pressed-in-flight",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Keep a brief input when a correction is already running",
+          "state": "A complete button history now covers a missing snapshot even when another update arrives first. The earlier version passed 20 of 31 cases. The revision passed all 31, including the final eligible tick and the next tick after it.",
+          "why": "A quick tap could disappear or a projectile could appear to end twice when the connection stalled.",
+          "detail": "The client looks for an input change inside the affected interval. It skips stale work that never began and leaves later button changes for their own update. The same five network patterns kept the same server results. All 860 focused tests in 49 files passed on the reviewed build."
+        },
+        {
+          "id": "tools-first-replay-change",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-15",
+          "size": "medium",
+          "title": "Find where two saved matches first differ",
+          "state": "Saved recordings identified a split-screen launch change in 0.67 seconds. A new full replay report traced every changed field over 22,140 updates in five matches in 116 seconds. In four matches, differences stayed within timers, beam length and the placement or direction of effects.",
+          "why": "A single changed launch can alter thousands of later updates. Finding its first appearance narrows the search for the responsible rule.",
+          "detail": "The 12v12 recording first changed a timer on update 61, beam length on 509, and body and health records on 5,856. Restoring only two old beam lengths on that update reproduced the earlier pod lifetime and shield values. This lets the review separate one changed contact from its later effects."
+        }
+      ]
     },
     {
       "at": "2026-12-16T22:28:48Z",
@@ -527,7 +777,64 @@
       "commits": 23,
       "title": "Landing 58 · Keep arrival sectors, lesson objects and the scoreboard consistent",
       "detail": "Build 68 corrects equal-distance hits across physics layers, overlapping arrival sectors and generated lesson objects. It limits delays from a slow compression worker, restores missing event labels and clears the loading panel after a successful graphics recovery.",
-      "proof": "27,230 tests passed across 2,770 files with 193 skips. Four engines agreed on 14,660 updates. All 52,196 rule comparisons and 7,676 network view checks passed. The package served 4,297 requested files over 24 scenes. Six normal starts, bot handback, split controls, graphics recovery and all 32 effects checks passed."
+      "proof": "27,230 tests passed across 2,770 files with 193 skips. Four engines agreed on 14,660 updates. All 52,196 rule comparisons and 7,676 network view checks passed. The package served 4,297 requested files over 24 scenes. Six normal starts, bot handback, split controls, graphics recovery and all 32 effects checks passed.",
+      "completedItems": [
+        {
+          "id": "rules-warp-in-overlap",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-16",
+          "size": "medium",
+          "title": "Keep ships in their original sector during a capital ship arrival",
+          "state": "The five-sector Cross and three-sector Crown each have a narrow overlap with one arrival slot. The original registers a ship in the first sector that contains it. The arrival sweep could destroy a ship already assigned to the neighbouring sector.",
+          "why": "A pilot in the previous sector should survive the arrival. A pilot fully inside the arrival sector should still be caught.",
+          "detail": "Both tests reproduced a wrong death on update 64 of the staged countdown. Build 68 spares the ship on the boundary and preserves both controls. The same outcomes passed through a world copy, a full network restore and a partial update. The laptop passed 97 tests in seven files and both type checks. Live matches still keep bot visits disabled."
+        },
+        {
+          "id": "net-worker-overrun",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-16",
+          "size": "medium",
+          "title": "Prevent a slow compression worker from holding the whole match",
+          "state": "With a compression worker deliberately stalled for 120 ms in a 24-client game, 16 of 24 observation windows exceeded 120 ms. None did with the fix. The longest remaining update in those windows was 43 ms.",
+          "why": "A late worker can delay every player. The next job must also leave the previous worker’s input intact until it finishes.",
+          "detail": "The laptop and 9900X sent identical bytes on the original and corrected versions. No emergency fallback was needed across 8,640 ordinary updates. Five new failures on the old code covered late results, overflow and worker exit after the caller reused its input. Build 68 passed 60 combined checks on the laptop. These measurements isolate one cause of stalls."
+        },
+        {
+          "id": "rules-generated-parent",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-16",
+          "size": "medium",
+          "title": "Keep generated objects with the parent selected when they spawn",
+          "state": "Lesson parent assignments improved from 314 correct out of 504 to 504 out of 504. The 190 mismatches shared one underlying rule.",
+          "why": "Deleting a temporary relay can remove a reward or effect that should belong to the wider scene. Disabling a sender can also turn the wrong object off.",
+          "detail": "The comparison reads 565 links across ten lesson packages and counts each target once. An asteroid relay was taking its generated objects with it on update 182. A crate’s destruction effect disappeared on 302 while the actual reward survived. The corrected tests cover both of these, an activity change, a copy and two network restore paths. The runtime still represents one simultaneous instance per template."
+        },
+        {
+          "id": "gpu-recovery-panel",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-16",
+          "size": "small",
+          "title": "Clear the warning after the graphics device recovers",
+          "state": "The old panel still covered gameplay 125 frames after a clean recovery. The fix cleared it when drawing resumed in one recovery and after two consecutive losses in a separate match.",
+          "why": "A player needs to see the match after a successful recovery. A genuine failure still needs an actionable report.",
+          "detail": "The earlier recovery check measured the score display and engine counters. The frozen-frame test hid the warning. The revised check fails if diagnostics still cover the game after recovery. Deliberately pinned diagnostics stayed available. After three unsuccessful recovery attempts the reload button was visible and clickable."
+        },
+        {
+          "id": "hud-direct-event-labels",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-16",
+          "size": "small",
+          "title": "Show event labels when a match skips the loading screen",
+          "state": "Guardians, Comet Storms and Plasma Storms could be blank on direct starts. Preparing words when the worker supplies the world fixed all three. Both halves of the split screen showed the label after launch.",
+          "why": "A loading screen can be skipped during testing. A label should still be legible when the world arrives later.",
+          "detail": "All 24 packaged scenes and six additional normal starts passed. The storms and capital visit displayed their labels with no missing words or glyphs. The six regular starts included two Conquest layouts and a 24-ship spectator match. Split-screen pilots also saw the label."
+        }
+      ]
     },
     {
       "at": "2026-12-17T04:34:22Z",
@@ -536,7 +843,141 @@
       "commits": 39,
       "title": "Landing 59 · Correct shields, scanner range and area effects",
       "detail": "Build 70 corrects wake behavior for drills, station shields and capital batteries. It fixes scanner range, damage at the edge of an effect and attachment height on moving targets. It also reduces cloud, HUD and network work and keeps final gateway counts during shutdown.",
-      "proof": "27,327 tests passed in 2,774 files with 193 skips. Four engines agreed on 14,660 updates. All 52,196 rule comparisons and 7,818 network view checks passed. All 4,297 requested files loaded over 24 scenes. Six ordinary starts, 32 effects tests, split control, tab return and graphics recovery passed."
+      "proof": "27,327 tests passed in 2,774 files with 193 skips. Four engines agreed on 14,660 updates. All 52,196 rule comparisons and 7,818 network view checks passed. All 4,297 requested files loaded over 24 scenes. Six ordinary starts, 32 effects tests, split control, tab return and graphics recovery passed.",
+      "completedItems": [
+        {
+          "id": "gpu-hunt-harness",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-04",
+          "size": "medium",
+          "title": "Graphics hitch-hunting measurement harness [B5]",
+          "state": "The new graphics test checks which settings actually took effect. Ten hardware sessions used their requested switches. A separate flight reporter found all five planted stalls and none in the controls.",
+          "why": "Compare the intended settings and identify the slow part of a real flight before changing the renderer.",
+          "detail": "The first settings check failed 15 tests because comparisons inherited default features. After the fix, the effects replay and game reported the intended switches. Three sampled frames matched between the reference and alternate effects setup. The flight trace reports 35 fields and nine causes. The two earlier upload studies are recorded under remaining GPU work."
+        },
+        {
+          "id": "test-panel-banners-flaky",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Catch memory use when the compiler moves work into the caller",
+          "state": "The improved tests caught a deliberately added 56-byte banner allocation and a 32-byte ship label allocation that the old tests missed. All seven areas that failed in Build 69 passed the complete Build 70 suite.",
+          "why": "The JavaScript engine can charge an allocation to the calling function. Checking only certain source files can then miss a real problem.",
+          "detail": "The first two Build 69 failures involved drawing a banner and returning network buffers. The same code passed in isolation. A separate network control now detects more than 100,000 bytes across 3,200 buffer returns. The game measured zero bytes in the same window. The 24-ship projection also measured zero in both compiler modes."
+        },
+        {
+          "id": "physics-wake-groups",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Check when a whole group of resting objects wakes",
+          "state": "Build 70 wakes nearby objects when a Mining Colony retracts its drill. Restored station shields use their actual height. Capital battery shields use their own mesh and collision rules.",
+          "why": "A new object near one end of an overlapping group can wake a distant member. A nearby disconnected group must stay asleep.",
+          "detail": "Five new tests failed before the change. They cover all four variants, rotated shapes, network restoration and contact outside the smaller capsule. The mounted battery test also covers two cases where a shield is switched on with no charge. A repeated message leaves the sleepers undisturbed."
+        },
+        {
+          "id": "fx-geometry-sharing",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Share the fixed parts of effects across materials",
+          "state": "On Crown, 801 effect meshes used 590 fewer GPU buffers. Their static geometry used about 7 MiB less on the GPU and another 7 MiB less in CPU arrays.",
+          "why": "Several versions of the same effect can use different lighting or colour while keeping exactly the same shape.",
+          "detail": "All 4,032 static vertex and index streams retained the same contents and layouts. Twenty image pairs matched exactly across split screen and three moments in a fight. The tests also covered separate animation data and a simulated device rebuild. The effect pools kept their original capacity. Frame timing remains a separate check."
+        },
+        {
+          "id": "fx-load-release",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Release incomplete effects after a file fails",
+          "state": "Fixed three ways an incomplete effect could stay registered for future matches. This also keeps valid sibling effects available when another part fails.",
+          "why": "One section can finish loading while another is still retrying a missing file. Leftover copies can retain memory or enter the next warm-up.",
+          "detail": "All four failure cases reproduced before the change and passed with the fix. Tests cover a failed second section under two art settings, a replacement body with an unreadable glow layer and a missing ring on the unsplit probe. A second check kept six shader sections usable when the first model could not finish."
+        },
+        {
+          "id": "rules-warp-core-scanner",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Remove extra radar range at the warp core",
+          "state": "The warp core no longer lets bots see farther than the crew. The correction removed 155 extra visible positions from each of six affected setups in a 39,600-point sweep. All 33 scanner and lesson checks passed on Build 70.",
+          "why": "The team should keep the warp core on its own radar without gaining vision of nearby enemies just because the core is there.",
+          "detail": "In all eight original capital ship packages, each battery provides a scanner. Only the Data Junkie specialist adds a scanner at the warp core. That scanner kept its 2,500-unit range. Four tests failed on the old version and passed after the change. All five saved matches kept the same results."
+        },
+        {
+          "id": "gpu-cloud-columns",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "large",
+          "title": "Calculate each animated cloud column once",
+          "state": "Build 70 calculates both animated cloud textures together. GPU time per update fell from 13.87 ms to 6.94 ms in a controlled integrated graphics test.",
+          "why": "The shader repeated the expensive density calculation for the fog and its lighting. One pass can produce both results at the original resolution.",
+          "detail": "All 24 sampled textures and 12 full 1080p images matched exactly. Frames over 33 ms fell from 19 and 22 to 2 and 1 in paired flights. Recovery of the packaged renderer passed."
+        },
+        {
+          "id": "rule-contact-distance",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Apply the same distance rounding to area and trail contacts",
+          "state": "Build 70 resolves two opposite errors at the edge of an area effect. The checks cover 13 objects, overlapping trail nodes and which surface supplied the contact.",
+          "why": "The original callbacks round intermediate results to 32 bits. One of the game’s paths carried extra precision and could reach a different decision.",
+          "detail": "Three damage amounts changed in 36,904 recorded events. We independently recalculated each one using the original distance arithmetic. Two machines agreed on the new result, with no change to the other recorded state or five reference matches. The active shield rule remains unchanged."
+        },
+        {
+          "id": "gpu-empty-effects",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Skip empty effect batches during graphics replay",
+          "state": "Build 70 skips empty effect batches. Across 1,826 measured frames, submissions fell from 701,184 to 33,732. Every batch that contained particles was still drawn.",
+          "why": "An empty batch can cost time even when it produces no pixels. The CPU already knows when both kinds of particles are absent.",
+          "detail": "All six fixed 1080p scenes matched pixel for pixel. Average time for the main graphics pass fell from 5.29 ms to 5.22 ms. Longer trials still showed a browser cleanup pause."
+        },
+        {
+          "id": "rule-follow-height",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep an effect attached at the right height when a target moves",
+          "state": "Build 70 keeps a moving effect at the target’s real height. A beam that used to aim horizontally followed a rise of eight units at 53.1 degrees. The shield offset and mining core height also matched.",
+          "why": "A point on a collision surface can sit above or below the object it belongs to. The game needs the offset from the object to follow it correctly.",
+          "detail": "Two machines independently reproduced all 22,140 updates across five recorded matches. Three recordings changed as expected. The separate network test explained all 2,223 changed updates across four games. Only stored attachment coordinates and one hit position changed. The accepted player controls were identical."
+        },
+        {
+          "id": "net-flight-projection",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Avoid repeated asteroid work in network predictions",
+          "state": "Build 70 avoids repeated work in the asteroid forecast. Preparing snapshots took 1.67% less time across 2,400 paired 24-client updates. The estimated savings were 1.13–2.27%.",
+          "why": "The server predicts motion when deciding which changes to send. Rebuilding data that is immediately overwritten costs time on every update.",
+          "detail": "One isolated laptop core ran both versions with the same inputs. A separate comparison across three network conditions matched all 310,377 messages and caught all three intentional byte changes. The predictor itself matched 1,606,440 values. Five saved matches and the 46,410-entry simulation trace still agreed."
+        },
+        {
+          "id": "net-session-summary",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Keep the final message count when a connection closes",
+          "state": "Build 70 keeps the final count when a connection closes during shutdown. The repaired gateway passed all 132 Rust tests on the Xeon and 9900X. All six linked gateway checks passed on the 9900X.",
+          "why": "Missing totals make it harder to tell why a player missed an update. The server should account for discarded messages even during a fast exit.",
+          "detail": "The original reader lost a final count if it was cancelled at shutdown. A forced interruption reproduced the timeout. The same interruption passed with the repair. End-to-end verification includes device recovery and the return of the same ship after 125 ticks under bot control."
+        }
+      ]
     },
     {
       "at": "2026-12-17T09:00:05Z",
@@ -545,7 +986,108 @@
       "commits": 13,
       "title": "Landing 60 · Improve combat, input recovery and lighting",
       "detail": "Build 71 restores grazing beam hits, respects the moving muzzle, corrects Scout routes around wrecks and resolves two probe heat limits. Short attack presses can survive clock recovery. Joining through the menu retains the intended lighting.",
-      "proof": "All 14,660 multiplayer updates matched on four engines. The hosted package passed 87 local launch checks, 24 scenes and all 32 effects tests. Five 24-client sessions agreed on all 9,548 player views. The release run exposed seven test failures, covered by the accompanying test update."
+      "proof": "All 14,660 multiplayer updates matched on four engines. The hosted package passed 87 local launch checks, 24 scenes and all 32 effects tests. Five 24-client sessions agreed on all 9,548 player views. The release run exposed seven test failures, covered by the accompanying test update.",
+      "completedItems": [
+        {
+          "id": "rules-scout-wreck-path",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep the correct Scout route at the edge of a wreck",
+          "state": "The corrected coordinates matched independent calculations for all 6,426 directed edges across 365 wreck graphs. A Scout already on a route changed steering at six selected positions.",
+          "why": "Near a grazing angle a tiny distance error can make an AI ship take a shortcut through a wreck or stay on a detour too long.",
+          "detail": "All 13,499 fixed waypoint pairs retained their visibility. Testing very close to the edges found changes in line of sight. An independent triangle-distance calculation agreed at the six selected positions. These targeted cases do not estimate frequency in ordinary matches."
+        },
+        {
+          "id": "net-empty-views",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Skip work when both player views have an empty table",
+          "state": "Build 71 skips redundant work in empty tables. Across 4,800 timed updates for 24 clients, preparing a snapshot took 1.92% less time. Every one of 29,760 measured player views decoded correctly.",
+          "why": "The server can avoid comparing empty rows while still sending removals when an object leaves a player’s view.",
+          "detail": "The longer timing calibration passed. The estimated time savings were 1.58–2.24%. The same three network scenarios matched all 310,377 messages. A separate receiver check decoded every player view from 240 Crown and 1,000 Cross snapshots."
+        },
+        {
+          "id": "rule-arc-frame",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep arc cannon contacts in the moving muzzle frame",
+          "state": "Build 71 keeps the contact that won the range check and applies the muzzle rotations in order. The reference matched the beam frame and position in 861 checks. The Pirates fight used 715 contact queries instead of 1,177.",
+          "why": "Rounding a beam origin to the wrong side of a surface can change which ship gets hit.",
+          "detail": "With the old strict triangle test, moving the beam origin alone could turn a grazing hit into a miss. The combined changes kept both hits and the death. All 99 newly admitted crossings across four network recordings also passed an independent calculation."
+        },
+        {
+          "id": "physics-edge-crossings",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Recover grazing hits along hull and barrier triangles",
+          "state": "Build 71 matched 28,420 triangle checks from three fights, including 215 hits on the back of a face. The old code missed 320 triangle crossings on those same inputs.",
+          "why": "A strict triangle test could miss a ray near a shared edge, making survival depend on a small difference in the beam position.",
+          "detail": "The reference first treated every ray as front-facing. Rechecking the actual face setting resolved the 215 apparent differences. A separate calculation agreed on 32,400 selected boundary cases, including 11,539 misses. These totals cover individual triangles. Several can be tested for one shot."
+        },
+        {
+          "id": "rules-replay-cascade",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Trace a grazing hit through kills and outpost capture",
+          "state": "On seven-sector Cross an enemy died 13 ticks earlier. The new route brought a pilot into a missile’s path and its team lost a contributor. The outpost reached 49.5 of 60 capture points before the recording ended.",
+          "why": "An early hit can change the outcome much later. Changing the expected replay before tracing the difference could hide an unrelated error.",
+          "detail": "Turning on only the early edge correction for that beam reproduced the later death and missed capture. Removing it from the revised game restored the capture. Recounting the ships inside the circle agreed for all 2,490 updates checked across both versions."
+        },
+        {
+          "id": "net-tap-recovery",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep short combat presses through a clock correction",
+          "state": "In nine controlled trials the server acted on three of nine presses before the change. Build 71 delivered all nine. A second group covering shorter pauses also delivered nine of nine.",
+          "why": "A pilot can see an attack locally and then lose the shot when the server recovers from a pause.",
+          "detail": "An early version repeated some muzzle events locally. The revised client displayed 66 firing events across nine scenarios, matching the server count. The checks include repeated presses, a delayed packet, two pilots, a menu, a focus change and a seat switch. Delivery latency after a stall still needs work."
+        },
+        {
+          "id": "gpu-startup-pipeline-list",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Check for graphics programs missing during online startup",
+          "state": "Build 71 fixed all 38 missing programs reproduced on the Diamond menu path. One cloud pass was absent and a late menu shutdown cleared the lighting conversion required by 37 programs.",
+          "why": "Compiling a new graphics program after control has passed to the pilot can cause a long frame.",
+          "detail": "The package test on Diamond recorded no missing programs. The hosted seven-sector Cross flight had one program missing before play. All 903 checked materials kept their lighting. No late pipelines were recorded."
+        },
+        {
+          "id": "rules-probe-heat",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep the last turret shot after cooling under Overdrive",
+          "state": "The Engineer’s turret could overheat one shot early after 27 cooling ticks. An interrupted Suppression Probe could stop a tick early. The shared heat calculation passed 63 turret checks, 12 combat trials and nine interruption cases.",
+          "why": "Small changes in stored heat can move an actual shot or end a protective effect early.",
+          "detail": "With either friendly Overdrive source, the old result matched at 26 and 28 cooling ticks but diverged at 27. The corrected result also held after a rewind and after a network restore. The expanded checker passed 775 tests in 52 files and all 52,196 primary comparisons."
+        },
+        {
+          "id": "gpu-menu-lighting",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep match lighting intact when leaving the main menu",
+          "state": "The menu could finish starting after the pilot selected Join. Its shutdown removed the final lighting conversion from all 882 checked materials, making station surfaces too bright. The fix retained all 882.",
+          "why": "A pilot should see the same lighting whether they join through the menu or start a match directly.",
+          "detail": "A controlled engine transition changed 396,396 pixels in one frame and 477,112 in another. After the fix both frames matched direct launch pixel for pixel. The new release check inspects Standard and PBR materials in the active scene."
+        }
+      ]
     },
     {
       "at": "2026-12-17T09:00:05Z",
@@ -563,7 +1105,75 @@
       "commits": 10,
       "title": "Landing 62 · Fix projectile contacts and keep the score readable",
       "detail": "Build 72 corrects the pose of newly released grenades, intersections with curved surfaces and the moment a bullet warns a pilot. Pilot names clear the score. The frame report separates a late frame from the work around it.",
-      "proof": "All four simulation engines agreed on 14,660 multiplayer updates. Five local 24-client sessions matched 9,575 views. The game passed 819 focused tests with 52,196 primary cases, 87 package checks, 24 scenes and 32 effects tests."
+      "proof": "All four simulation engines agreed on 14,660 multiplayer updates. Five local 24-client sessions matched 9,575 views. The game passed 819 focused tests with 52,196 primary cases, 87 package checks, 24 scenes and 32 effects tests.",
+      "completedItems": [
+        {
+          "id": "tools-frame-breakdown",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Preserve the timing of the worst frame during a stall",
+          "state": "Build 72 records the work leading into a hitch and the slowest frame separately. The network trace pairs page requests with worker publications and the time the page reads them.",
+          "why": "The busiest stage in one frame should be compared with the delay that follows it.",
+          "detail": "The opt-in browser trace uses two clock markers and combines overlapping garbage collection events. The logging change passed 333 checks and kept all 22,140 steps of five saved matches identical. Two large gaps without a main-thread collection remain under investigation."
+        },
+        {
+          "id": "physics-cargo-pose",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep shots aligned with newly thrown grenades",
+          "state": "A horizontal shot could miss a grenade from a tilted container or hit one 15 units below its actual position. Build 72 uses the measured position and orientation as soon as the grenade leaves the container.",
+          "why": "A new grenade inherits the container’s height and orientation before the game settles it onto the play plane.",
+          "detail": "In 3,920 level casts chosen to expose the problem, errors fell from 2,432 to zero. All 2,240 sloped controls stayed correct. The five recorded games and four multiplayer replays showed no change. These tests do not estimate how common the bug is."
+        },
+        {
+          "id": "rules-weapon-range",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Resolve a bullet hit and its warning in the same search",
+          "state": "A shot exactly at the end of its step now deals damage on that update at five tested speeds. The next representable position still warns the bot in advance.",
+          "why": "The original game checks the path from the muzzle through the full warning distance. It separates damage and warnings by distance.",
+          "detail": "In five scenarios, 137,964 movements retained their immediate hit decisions and avoided 134,783 second searches. The bullet path took 16.6% less time on the laptop and 20.5% less on the Xeon in a paired 12v12 test. The impact on total simulation time was small."
+        },
+        {
+          "id": "physics-curved-rays",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Check ray crossings against the actual curved surface",
+          "state": "The former search could report contact on a line that missed by 0.0004 game units. The new calculation matched all 2,000 ray trials, including 668 crossings.",
+          "why": "The tolerance for sweeping a solid projectile can move the end of a ray and affect a later decision.",
+          "detail": "This correction alone changed impact positions in 844 multiplayer updates. Restoring the previous positions restored the earlier states. All 241 periodic network checks agreed at this point. The later warning changes have separate tests."
+        },
+        {
+          "id": "tools-graphics-coverage",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Check the complete graphics package after a shader addition",
+          "state": "Build 72 served all 4,297 files requested in 24 scenes. Six normal launch paths and 32 effects tests passed. The GPU recovered after a deliberate device reset.",
+          "why": "A check that pins the full set must keep detecting changes to existing shaders.",
+          "detail": "The combined package passed 87 launch checks. Six additional moving frames matched after recovery across four score states. The updated label rule was also checked with two overlapping pilot names."
+        },
+        {
+          "id": "hud-pilot-score",
+          "lane": "built",
+          "area": "interface",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Keep pilot names clear of the score",
+          "state": "A name that overlaps the score or hint now hides. The part of the marker that overlaps dims. The rest of the marker stays at its actual position.",
+          "why": "Two names obscured the title and scoring rate during a launch on Cross. A marker could also cover the red team’s score.",
+          "detail": "A held Cross frame placed two tags in the observed overlap positions. Only pixels in the two marker regions changed. Repeating the new frame gave an identical picture. The Xeon passed 183 checks, and the original-file comparison also passed on the 9900X."
+        }
+      ]
     },
     {
       "at": "2026-12-17T12:51:08Z",
@@ -572,7 +1182,31 @@
       "commits": 2,
       "title": "Landing 63 · Restore the roster checks and explain Freeplay contacts",
       "detail": "The roster test once again covers all three handoffs. Two reference games now record the reviewed impact positions and steering. These test changes leave the game files untouched.",
-      "proof": "Four assertions failed across two paths through Freeplay. A separate file stopped before its three tests started. After independent replay and targeted reruns on three machines, the reconciled total across 2,775 files is 27,371 passes, zero failures and 193 skips."
+      "proof": "Four assertions failed across two paths through Freeplay. A separate file stopped before its three tests started. After independent replay and targeted reruns on three machines, the reconciled total across 2,775 files is 27,371 passes, zero failures and 193 skips.",
+      "completedItems": [
+        {
+          "id": "tools-page-roster-coverage",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Keep the roster memory check running after a timing change",
+          "state": "The scanner handoff now marks the end of the roster test. All three checks ran under the original four-byte allocation limit on two machines.",
+          "why": "A test that stops before its assertions cannot protect frame performance.",
+          "detail": "The full run originally failed before these tests started. The corrected fixture follows the same player selection through sound, rendering and the scanner in single and split views."
+        },
+        {
+          "id": "tools-freeplay-bullet-proof",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Explain the changed Freeplay recordings before updating them",
+          "state": "A release check found different fingerprints in two 1,800-update games. All 1,789 event identities and values matched. The only event differences were 44 hit and impact positions, each within 1/8,192 of a game unit per coordinate.",
+          "why": "Even a rounding change needs an explanation before a recording can become the new reference.",
+          "detail": "Four combinations of projectile movement and warning arithmetic reproduced the old and new recordings. Two warnings on update 722 affected steering for one seed. States agreed from 974 onward. Three machines passed the updated checks, including explicitly supplied defaults."
+        }
+      ]
     },
     {
       "at": "2026-12-17T16:03:47Z",
@@ -581,7 +1215,97 @@
       "commits": 11,
       "title": "Landing 64 · Correct hits at different heights and prepare the first death screen",
       "detail": "Build 73 follows the ship tilt for shields, checks drone and bomb contacts at their actual height and corrects cone attacks above and below the play plane. The game prepares the first banner and map before a late join, shares effect geometry and uses completed worker results after a pause.",
-      "proof": "All 13 groups passed on the first run. The suite recorded 27,390 passes, zero failures and 193 skips in 2,775 files. Four engines agreed on 14,660 multiplayer updates. Five 24-client runs matched all 9,617 checked views."
+      "proof": "All 13 groups passed on the first run. The suite recorded 27,390 passes, zero failures and 193 skips in 2,775 files. Four engines agreed on 14,660 multiplayer updates. Five 24-client runs matched all 9,617 checked views.",
+      "completedItems": [
+        {
+          "id": "tools-multiplayer-recordings",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Verify each step in four multiplayer recordings",
+          "state": "Build 73 agreed in Node, Chromium, Firefox and WebKit through 14,660 updates and 49 tables. The user commands and starting states matched Build 72.",
+          "why": "A change to one shot can change a death, another projectile or the capture of an outpost later in a match.",
+          "detail": "The new physics changed 4,416 fingerprints and 73 of 241 periodic checks. The stress fixture moves distant ships back toward the fight. An independent calculation agreed on 92,160 placement decisions. Compared with tilted shields alone, the drone correction changed one stored aiming height over 13 updates."
+        },
+        {
+          "id": "gpu-effects-shared-geometry",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Share the fixed rectangle used by effects",
+          "state": "Build 73 avoids 384 duplicate vertex uploads and 384 duplicate index uploads at startup. All four active graphics device resets recovered, including both single and split views.",
+          "why": "Each batch draws distinct particles. The four corners and six indices of the rectangle are identical.",
+          "detail": "The original test assumed the number of effects batches would stay fixed. A second view can add more while playing. The revised test verifies all original meshes survive, checks every rectangle and confirms drawing resumes. Four earlier full images matched pixel for pixel. This does not establish a frame-rate improvement."
+        },
+        {
+          "id": "physics-moving-shield",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep the shield in place when a ship pitches or rolls",
+          "state": "A controlled comparison across all 15 pilot hulls found differences on nine. The old code disagreed in 304 of 720 contact scenarios. All 720 now agree with the independent calculation.",
+          "why": "Shots and explosions could disagree about where an offset shield was. A pitch of about 1.26° was enough to change a grazing hit.",
+          "detail": "A separate edge test ran 15,120 rays. The number of incorrect hit decisions fell from 1,016 to zero. All 840 level controls agreed before and after. These are deliberately difficult shots. The frequency in player matches is unknown."
+        },
+        {
+          "id": "gpu-respawn-map",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Prepare the respawn map before the first death",
+          "state": "The loading screen drew the ring and arrow more than 200,000 pixels out of view while waiting for a seat. Two unchanged first openings reached 92 and 115 ms. In two position trials the longest intervals were 25 and 30 ms.",
+          "why": "Players should be able to choose a new ship immediately after a death.",
+          "detail": "Revealing each part separately traced five expensive shader compilations to the markers. Build 73 draws them during loading and leaves the live map alone. All 222 tests passed. Chrome, Diamond, 23 bots and one pilot. Times cover the first 350 ms after the menu opens. Other pauses remain."
+        },
+        {
+          "id": "fx-phase-ready",
+          "lane": "built",
+          "area": "effects",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Use completed effects when the browser resumes",
+          "state": "Build 73 checks once for a finished result when the wait expires. It still counts the full wait and rejects stale results or a failed worker.",
+          "why": "If the browser pauses while the worker finishes, the old behavior could repeat an effects frame even though the right one was ready.",
+          "detail": "Two traces paired 10,287 requests. Focused checks cover both worker phases, older results and a stopped worker. All 143 tests across 12 files passed. This change does not prevent the browser pause itself."
+        },
+        {
+          "id": "gpu-killer-banner",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep the first combat death smooth while joining an online match",
+          "state": "The first banner after an opponent destroyed a ship took 201 ms in one Chrome fight. It reached 23 ms in another fight with the loading fix. The following respawn map and countdown each stayed below 24 ms.",
+          "why": "A hidden pilot panel skipped the banner during loading. Its first display could hold the GPU process just as the death camera started.",
+          "detail": "Timed appearances in a running game measured 193 then 24 ms without preparation and 24 then 24 ms with it. Combat observations used one automated pilot against bots. The release passed the split-screen checks. Other pauses, including memory cleanup, remain under investigation."
+        },
+        {
+          "id": "physics-unit-volume",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep drone and bomb contacts at their real height",
+          "state": "The correction in Build 73 passes 3,240 targeted checks on tilted, level and raised launches. The earlier code missed 1,060 crossings, added 400 hits and placed 74 hits at the wrong distance.",
+          "why": "A ship can release a drone above or below the play plane. A ray or area attack should meet the same target that a sphere query sees.",
+          "detail": "Two launchers supplied 54 drone positions and the same 54 from restored games. The test deliberately stresses height. All five saved matches still agree. In three longer matches the only differing event field was one hit coordinate. Thirteen stored aim heights also changed."
+        },
+        {
+          "id": "tools-package-loading-scenes",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Verify startup and both split-screen scores on the packaged game",
+          "state": "Build 73 served 4,297 requested paths in 24 scenes. All six additional normal starts passed. The score matched pixel for pixel on six guarded split-screen captures across five score states.",
+          "why": "A player can die between a reading and a screenshot. The compact score for a fallen player has a different size.",
+          "detail": "Both pilots had to be alive before and after each score comparison. Two captures interrupted by deaths were repeated after relaunch. The 30-second hidden-tab handoff, graphics recovery and 32 effects tests passed. Across 13 release groups, 27,390 tests passed with no failures and 193 skips."
+        }
+      ]
     }
   ],
   "items": [
@@ -748,17 +1472,6 @@
       "why": "Cuts CPU-to-GPU command overhead by combining sparse outline uploads and additive particle draws.",
       "detail": "",
       "size": "medium"
-    },
-    {
-      "id": "gpu-hunt-harness",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-04",
-      "size": "medium",
-      "title": "Graphics hitch-hunting measurement harness [B5]",
-      "state": "The new graphics test checks which settings actually took effect. Ten hardware sessions used their requested switches. A separate flight reporter found all five planted stalls and none in the controls.",
-      "why": "Compare the intended settings and identify the slow part of a real flight before changing the renderer.",
-      "detail": "The first settings check failed 15 tests because comparisons inherited default features. After the fix, the effects replay and game reported the intended switches. Three sampled frames matched between the reference and alternate effects setup. The flight trace reports 35 fields and nine causes. The two earlier upload studies are recorded under remaining GPU work."
     },
     {
       "id": "gpu-switch-warmbudget",
@@ -1003,17 +1716,6 @@
       "detail": "Two controlled comparisons estimated 155.52 to 153.85 KB/s during normal Conquest and 489.41 to 299.17 KB/s in a dense scene. A six-tick on-screen check found no change to position or heading. Wider game tests are underway."
     },
     {
-      "id": "net-hide-enemy-commander-pos",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-05",
-      "size": "medium",
-      "title": "Keep a hidden squad leader’s location private",
-      "state": "Build 67 keeps hidden leader positions out of opposing views. Nine checks failed on the earlier behavior. The revised version passed 75 focused checks, including dismissal and changes of team.",
-      "why": "Seeing an escort should not give away where its hidden leader is waiting.",
-      "detail": "Simply removing the position changed 16 escort decisions across two connection types. Sending the effect of the order kept all 2,412 compared decisions in agreement with the server. Before the first fresh view, movement differed by up to 0.412 world units. The full release suite passed."
-    },
-    {
       "id": "net-relay-age-and-unit-deaths",
       "lane": "built",
       "area": "netcode",
@@ -1069,17 +1771,6 @@
       "size": "small"
     },
     {
-      "id": "rules-career-credit-and-order",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-04",
-      "size": "medium",
-      "title": "Attribute repairs and turret support to the right system",
-      "state": "Build 63 credits the actual repair gain to the system that supplied it. Turret support follows the firing controller, even if the turret disappears before impact. Eleven checks failed on the old code.",
-      "why": "Hits and repairs contribute to existing statistics for each ship and system. A pilot’s boost can be different from the turret’s boost.",
-      "detail": "Across five recorded matches covering 22,140 updates, all 1,208 fields outside progress matched. Four 12v12 recordings agreed outside these counters on 14,660 updates. The three affected references were updated and all five matches repeated exactly. No new account field or Fame reward was added."
-    },
-    {
       "id": "rules-walls-orbit-angle",
       "lane": "built",
       "area": "rules",
@@ -1089,17 +1780,6 @@
       "state": "Mining Colony walls retain their individual slots and damage across drill cycles. Tests cover rebuilding a wall at the correct angle even after its table row moves, and what happens when the core dies.",
       "why": "Walls that reset their damage every drill cycle make a colony easier to crack than in the original.",
       "detail": "The integrated run included the three separate wall slots, drill visibility, core loss and the position and tilt of mounted barriers on moving ships. All 187 checks across 18 rule files passed."
-    },
-    {
-      "id": "lessons-conquest-helper-ai",
-      "lane": "built",
-      "area": "lessons",
-      "since": "2026-12-05",
-      "size": "medium",
-      "title": "Verify who the Conquest helper follows, repairs and hits [LS-02, LS-03, LS-29]",
-      "state": "Build 65 already follows and heals the player. With no leader the helper chooses the nearest living teammate in a player seat. It keeps a living leader. The three-point hits came from two separate projectiles against the enemy, each matched to an impact on update 257.",
-      "why": "A player following the tutorial should be able to trust a friendly repair and understand damage numbers.",
-      "detail": "The original helper and assault raider reference the same hull. Their shields have different radii of 9 and 14. Both sizes were verified at the edges. Two injured pilots regained 69 missing armour each. The four new tests also ran against the live source. Deliberately removing repairs, changing the hit amount and swapping in the larger shield made them fail."
     },
     {
       "id": "physics-tilted-hull-and-3d-mounts",
@@ -1411,16 +2091,6 @@
       "detail": "The server already samples repeated acknowledgements and the scoreboard displays ping. The live checks include the three-second stall and the repeated-packet case. The allocation fix passed its focused checks and is queued after Landing 49."
     },
     {
-      "id": "net-partial-world-zone-lag",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-05",
-      "title": "Use new collision zones when a client prediction continues",
-      "state": "An optional prediction mode could keep a zone even after the server supplied its replacement. During a three-ship squeeze, 16 of 32 combinations disagreed with a fresh simulation. The first correction matched all 32.",
-      "why": "The collision zone helps decide which contact gets resolved first. The client can have the right positions before a squeeze and still push the middle ship in a different direction.",
-      "detail": "The server can also remove a ship that the client still expects to collide with. Two more tests reproduced that problem. The correction passed all nine checks including the case where the ship disappears in the prediction first. All 22,140 saved simulation updates matched. This work covers an optional prediction path."
-    },
-    {
       "id": "net-chain-arcs-byte-note",
       "lane": "follow-up",
       "area": "netcode",
@@ -1499,16 +2169,6 @@
       "state": "No difference from the original is left here: the rows were checked (one kept as ours, two not differences). Only small tidy-ups of our own code remain; they do not count toward the rules finish line.",
       "why": "Keeps the code easy to extend.",
       "detail": ""
-    },
-    {
-      "id": "lessons-minor-flow-and-banner-details",
-      "lane": "built",
-      "area": "lessons",
-      "since": "2026-12-05",
-      "title": "Check tutorial countdowns, barrier timing and recapture [LS-10, LS-11, LS-24, LS-27]",
-      "state": "Build 65 already uses the green waiting line for Piloting, brings the barrier walls up as soon as the sector opens, and returns the starting outpost to level zero on recapture. Six new HUD cases also kept the first story line off the countdown and launch prompt.",
-      "why": "The player needs the right prompt at each step, and a pilot entering the new sector should meet its walls immediately.",
-      "detail": "Piloting sent its first story line 60 simulation updates after launch. Conquest sent it one update after launch. Both appeared at the next visible frame, including when the HUD received three or five updates together. Timing each message by its arrival frame instead broke three checks. The package contains the text for both keys."
     },
     {
       "id": "sound-late-join-music-and-probe-tail",
@@ -1661,17 +2321,6 @@
       "state": "Done 2026-12-06: the second copy of every take is on the F drive and checked file by file (16,467 files, 7.1 GB, none failed). The health check says OK: 3,689 takes, none lost, none unregistered. Still owed: a copy on a different physical drive, once C has been cleaned.",
       "why": "A copy on the same drive protects against deleting or overwriting, not against the drive failing.",
       "detail": ""
-    },
-    {
-      "id": "test-panel-banners-flaky",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Catch memory use when the compiler moves work into the caller",
-      "state": "The improved tests caught a deliberately added 56-byte banner allocation and a 32-byte ship label allocation that the old tests missed. All seven areas that failed in Build 69 passed the complete Build 70 suite.",
-      "why": "The JavaScript engine can charge an allocation to the calling function. Checking only certain source files can then miss a real problem.",
-      "detail": "The first two Build 69 failures involved drawing a banner and returning network buffers. The same code passed in isolation. A separate network control now detects more than 100,000 bytes across 3,200 buffer returns. The game measured zero bytes in the same window. The 24-ship projection also measured zero in both compiler modes."
     },
     {
       "id": "tests-scene-pinned-netcode",
@@ -2375,28 +3024,6 @@
       "detail": "Preparing the changed data for 12 different views averaged 5–7 ms of each published update. Waiting for compression workers took under 0.1 ms. The same computer ran both the server and clients. A separate test found comparing motion was the most expensive table operation."
     },
     {
-      "id": "rules-respawn-wall-ore",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Check protection, respawn timing and ore drops",
-      "state": "Build 63 includes a 43,110-case comparison with checks for protection, respawn choices, structure permissions and ore drops. The recorded Xeon run took 51 seconds.",
-      "why": "An error of one update can let a player choose a ship early. Extending the core’s protection to every neighboring wall changes which objectives a team can damage.",
-      "detail": "The quick check covers 25,664 direct observations, 8,587 traces, 1,892 calculations, 68 regressions and 20 intended differences. The longer run adds 6,879 archive cases. Ore checks include 5,501 endpoint pairs and 408 rock counts. A separate test checks all 16 home walls as ownership changes. Deliberately wrong versions failed the relevant checks. The follow-up traced the original area query. The pilots count first and the static probes follow, giving visit 327 in the five-pilot test. Moving drones can share a pilot’s group, so their order remains open."
-    },
-    {
-      "id": "net-compression-dictionary",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-15",
-      "size": "small",
-      "title": "Keep network compression consistent when reusing memory",
-      "state": "Build 63 resolves a difference between a fresh compressor and one reused with a four-byte dictionary. Both decoded to the expected game state. Compressed bytes now agree as well.",
-      "why": "A test can miss a problem if it checks only the result after decompression. Different compressed lengths can affect how the server splits an update.",
-      "detail": "The controlled 24-client test compared 37,515 pieces and 7,766 received states, including retries and changes to packet size. This used optional dictionary compression. Live compression settings are unchanged."
-    },
-    {
       "id": "frame-gc-after-join",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -2406,39 +3033,6 @@
       "state": "In eight local flights on two machines, normal startup led to eight gaps over 33 ms in 149 seconds. The other 149 seconds had none after the test browser collected memory before launching the ship.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
       "detail": "The order was reversed on both machines. On Diamond the worst intervals were 82.94 and 80.99 ms normally, then 25.17 and 29.78 ms with early cleanup. On Circle, both normal runs crossed 33 ms. The browser’s debugging tools moved the work in this experiment. The game still needs an ordinary-browser fix."
-    },
-    {
-      "id": "physics-touching-hull",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Resolve shots that start against a hull edge",
-      "state": "A reversed shot in a Pirates match revealed that leaving a hull corner could still register a hit. A new checker tests 7,240 starting positions and directions on 28 hulls. The previous code gave 1,988 extra hits. A flat correction missed 234 valid hits. Checking individual triangles at initial contact matched all 7,240 answers.",
-      "why": "Two triangles on the same wall can have different nearest points. A shot can move away from one and still move into the other.",
-      "detail": "The checker uses the original mesh vertices and independently calculates contact from the original direction tests. The cases deliberately start close to edges. They do not estimate how often players experience this. Build 64 passed the full match replays on all four engines and is live."
-    },
-    {
-      "id": "rules-guardians-route",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Keep Guardians on their own patrol route",
-      "state": "The squad could move an unrelated waypoint before switching to the right route. It could also skip the start of a new route because its number matched the point it just left. Five tests reproduced these failures. The fix is live in Build 64.",
-      "why": "A patrol can turn the wrong way for an update and disturb another squad's path.",
-      "detail": "The first lookup now uses the route linked to the current wave. It compares distances in three dimensions with the original single precision and keeps the first equal point. Tests cover a close tie from Cross, active and inactive points, reused ships and restored state."
-    },
-    {
-      "id": "net-offscreen-charge",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Keep remote controls working when the shot leaves the screen",
-      "state": "Flying away from a Marksman or Stinger shot could make the client forget it on release. The next press disagreed with the server. Build 64 keeps the shot’s identity, checks that it is still alive and clears it on use, expiry or a rank change.",
-      "why": "A pilot should be able to trigger an active ability at the same time as the server, even after receiving a correction.",
-      "detail": "The host can leave out the rest of the distant object, including its hit history. Keeping the identity alone fixed the next trigger without extending a travelling sound. The check covers 320 visits. All four replay engines agreed across 49 tables."
     },
     {
       "id": "net-go-churn",
@@ -2452,39 +3046,6 @@
       "detail": "The same test on the same Build 63 code passed on repeat. A separate 7,000-session check finished with every connection closed and six open handles. The Rust gateway passed its longer run. The complete suite has 26,919 passing checks and 193 skipped after repeating the affected file."
     },
     {
-      "id": "rules-mobile-choices",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Keep simultaneous respawn sites in their original order",
-      "state": "Build 65 preserves registration order for simultaneous mobile launch sites. Removing a third unit could previously move the selected site to the wrong side of the map.",
-      "why": "A pilot should get the same launch choice on the server and in the menu after another object disappears.",
-      "detail": "Three new tests failed before the correction. All six passed on the candidate, including a restored snapshot and a list of 17 sites mixing Fabrication Probes and a Consul. The earlier test created its two probes on different updates."
-    },
-    {
-      "id": "rules-high-objectives",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Measure outpost awards from the ship’s actual height",
-      "state": "Assault and Shut Down could pay both a pilot and a helper for a kill just outside the 400-unit range. The old check ignored height. Of 504 boundary cases, 96 failed before the change and all 504 passed afterwards.",
-      "why": "A kill above or below an outpost should earn the same bonuses the original distance check gives.",
-      "detail": "The reference calculation uses all three coordinates and the original rounding order. Each case checks the killer, helper and basic awards. Defense already passed. These are deliberately chosen boundary cases. Their failure rate does not estimate how often a match is affected."
-    },
-    {
-      "id": "physics-mobile-launch-height",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Check launch clearance at the height of the probe",
-      "state": "A probe away from the play plane could move a respawning ship sideways to avoid a wall at ground level. A wall at the true launch height could go undetected. The correction passes height into the clearance check and keeps the resulting vertical displacement.",
-      "why": "The check that allows a pilot to launch and the placement on the next update should agree on the height of the site.",
-      "detail": "Four of six launch scenarios failed before the fix. Both signs of height and both ground controls passed afterwards. Together with the respawn list and score corrections, 154 focused tests and both type checks passed. Build 65 passed the combined checks and shipped."
-    },
-    {
       "id": "tools-rule-coverage",
       "lane": "building",
       "area": "tools-and-tests",
@@ -2494,39 +3055,6 @@
       "state": "Build 71 passed 52,196 comparisons and 775 tests in 52 files. The next private build passed 819 tests in 57 files on the Xeon in 210 seconds, with the same primary comparisons.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
       "detail": "The extended set includes weapon rays, the moment a shot reaches a shield, warning strength, shot order and replay after a correction. The primary comparison count stays unchanged."
-    },
-    {
-      "id": "rules-expiring-trails",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Refresh an effect on the last visit of a trail",
-      "state": "Build 65 refreshes the Warden speed change and Consul Burn on the last visit. Three targeted examples previously ended one update early. The separate damage duration rule stays in place.",
-      "why": "The original visits a ship before retiring the last node. A missed visit changes how long the ship remains slowed or on fire.",
-      "detail": "In a 24-ship match, the first changed timer at update 7,829 belonged to a Consul trail. A separate test that changed only the last visits reproduced all 46,410 comparison rows and five repeated recordings from that group."
-    },
-    {
-      "id": "rules-avenger-identity",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Keep Avenger credit with the right pilot",
-      "state": "Build 65 keeps the Avenger bonus with the pilot after a seat change. A substitute taking over Burn or Corrosive damage no longer gets mistaken for the original attacker.",
-      "why": "A ship can change hands before the three-second reward window closes. A delayed effect also needs to retain its original source.",
-      "detail": "Five cases failed with reused seats. Two more failed when a bot inherited Burn or Corrosive damage. On Build 65 the laptop passed 572 tests across 42 files. In a separate check, restoring the previous drone placement and comparing the previous source fields accounted for every changed state across four recordings."
-    },
-    {
-      "id": "physics-drones-in-flight",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Place Service Drones at the actual angle and height of the ship",
-      "state": "Stingers and Juggernauts used ground-level drone markers while the ship pitched, rolled or moved off the plane. All eight new cases failed before the correction and passed afterwards.",
-      "why": "A launch can push a drone away from a wall below it or put the drone inside a raised wall.",
-      "detail": "Both ship types now also pass a release while moving. The drone appears at the marker after the ship moves and begins steering on the next update. In four recorded matches, restoring just the previous placement brought back every original event sample. All 14,660 controls remained unchanged."
     },
     {
       "id": "net-received-clock",
@@ -2562,28 +3090,6 @@
       "detail": "The earlier three-pilot test disconnected two of nine on one version and one of nine on the other. The outcome changed when the order reversed. In a separate two-pilot test with 22 bots, delivery stayed at 56–57 updates per second with 200 ms round trip and 3% loss. Adding 50 ms of jitter reduced that to 9–18. One of four pilots disconnected. The server kept time and the received views matched."
     },
     {
-      "id": "net-one-correction",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Avoid repeating a prediction correction",
-      "state": "The client could replay the same stretch twice when an input changed with a newer snapshot waiting. Build 67 needed 19, 25 and 44 replay steps instead of 38, 50 and 88. The same game states and events arrived. In a separate 115-frame exercise, replay work fell from 1,409 steps to 808.",
-      "why": "If a correction takes more than a frame, the picture can stop moving even though the browser keeps drawing it.",
-      "detail": "In a test with frequent corrections, the simulation repeated 1,409 steps over 115 frames. Build 67 repeated 808. The old second correction could move a visible shot onto a trajectory that was too far from its original position, then remove it. The new test follows that shot across an interrupted correction. A second check kept shield and hull contacts intact and avoided repeating sounds already heard."
-    },
-    {
-      "id": "rules-rolled-launch",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Keep the exact direction on an unsteered launch",
-      "state": "Node, Chromium, Firefox and WebKit agreed on all 49 tables at setup and throughout 14,660 updates on Build 67. Three map checks and two Freeplay recordings exposed older launch expectations.",
-      "why": "The direction used for clearance should match the direction that moves a ship out of its launch point.",
-      "detail": "On three maps, the new direction changed 15 positions and 30 velocities among 72 launches. Restoring the old formula reproduced all 339 ship records. Restoring only the initial and wave launch paths in Freeplay recovered every prior state and event in 3,600 updates. The new map checks require all 12 ships on each side to start at the right position and speed."
-    },
-    {
       "id": "rules-surviving-cloak",
       "lane": "building",
       "area": "rules",
@@ -2604,17 +3110,6 @@
       "state": "In the two-pilot test the server held 60 updates per second. Both clients received at least 59.7 updates per second at 100 ms round trip with 1% loss. With 200 ms and 3% loss, they received 57 to 59.",
       "why": "A pilot can be steering normally and still be looking at an old picture. Each direction needs its own timing.",
       "detail": "The simulated link test reduced time with an old picture on the toughest profile from 35% to 21%. The exact Rust change then lost a pilot on five-sector Cross while the control stayed connected. The two builds used the same game and client programs. All 774 checked views matched in the new comparison. Keep the existing queue and the original high-ping limit."
-    },
-    {
-      "id": "physics-impact-height",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Keep the contact point on the surface that was hit",
-      "state": "A raised shield or an angled hull could give the correct time of impact and the wrong place for it. The previous calculation failed all 326 tested hull contacts. The correction passed those and 192 shield checks.",
-      "why": "The contact point determines where an effect starts and which nearby pilots fall inside it.",
-      "detail": "The checker aims at the exposed faces of 13 ship meshes in two poses. It also tests the Juggernaut shield at two heights and from inside and outside. The expected points and directions come from the original geometry. These are calculated comparisons. In a separate simulated encounter the old version missed a shield 0.01 units inside the Herald’s EMP field. Build 67 affected it and spared the shield just outside."
     },
     {
       "id": "graphics-impact-alignment",
@@ -2681,39 +3176,6 @@
       "state": "The clock survey found three cases that needed review. Build 67 corrected the research core’s height on descent. All 16 tested sensor nodes returned with their shield. Probe activation follows the agreed timing choice.",
       "why": "Seeing which clocks approach a boundary in actual game code helps choose the next original rule to inspect.",
       "detail": "The observer covered 91,461,303 visits at 80 clock updates. Separately, Build 71 corrected heat calculations. The latest private build preserves the fraction of a cooldown earned before the recharge rate changes."
-    },
-    {
-      "id": "net-pressed-in-flight",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Keep a brief input when a correction is already running",
-      "state": "A complete button history now covers a missing snapshot even when another update arrives first. The earlier version passed 20 of 31 cases. The revision passed all 31, including the final eligible tick and the next tick after it.",
-      "why": "A quick tap could disappear or a projectile could appear to end twice when the connection stalled.",
-      "detail": "The client looks for an input change inside the affected interval. It skips stale work that never began and leaves later button changes for their own update. The same five network patterns kept the same server results. All 860 focused tests in 49 files passed on the reviewed build."
-    },
-    {
-      "id": "tools-first-replay-change",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Find where two saved matches first differ",
-      "state": "Saved recordings identified a split-screen launch change in 0.67 seconds. A new full replay report traced every changed field over 22,140 updates in five matches in 116 seconds. In four matches, differences stayed within timers, beam length and the placement or direction of effects.",
-      "why": "A single changed launch can alter thousands of later updates. Finding its first appearance narrows the search for the responsible rule.",
-      "detail": "The 12v12 recording first changed a timer on update 61, beam length on 509, and body and health records on 5,856. Restoring only two old beam lengths on that update reproduced the earlier pod lifetime and shield values. This lets the review separate one changed contact from its later effects."
-    },
-    {
-      "id": "tests-status-clock-scope",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-15",
-      "size": "medium",
-      "title": "Check the preview and last trail refresh against their actual rules",
-      "state": "The full run found two failed tests. The revised checks passed all 57 tests in eight files on each of two machines. The combined tally is 27,003 passed and 193 skipped.",
-      "why": "A test can reject the correct result if it assumes all effects use the same timer or confuses the scanner preview with game state.",
-      "detail": "The earlier full run passed 26,998 tests. One check now verifies that the preview leaves the match unchanged. Another separates effects that renew on their final visit from those that require time remaining. Deliberately restoring the old timing behavior failed five tests. The result combines the full run and focused repeats."
     },
     {
       "id": "net-snapshot-owner-cost",
@@ -2793,17 +3255,6 @@
       "detail": "Six games ended on tickets and three ended with both teams still holding tickets. The checker continued for 15 seconds after each win. Two more games with test-only capital visits covered 117,980 updates and 45 captures. Both visitors escaped. Tickets stayed frozen during each visit and resumed afterwards. These simulations exercise bot crews. Human crew transfers remain open."
     },
     {
-      "id": "rules-warp-in-overlap",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-16",
-      "size": "medium",
-      "title": "Keep ships in their original sector during a capital ship arrival",
-      "state": "The five-sector Cross and three-sector Crown each have a narrow overlap with one arrival slot. The original registers a ship in the first sector that contains it. The arrival sweep could destroy a ship already assigned to the neighbouring sector.",
-      "why": "A pilot in the previous sector should survive the arrival. A pilot fully inside the arrival sector should still be caught.",
-      "detail": "Both tests reproduced a wrong death on update 64 of the staged countdown. Build 68 spares the ship on the boundary and preserves both controls. The same outcomes passed through a world copy, a full network restore and a partial update. The laptop passed 97 tests in seven files and both type checks. Live matches still keep bot visits disabled."
-    },
-    {
       "id": "tools-physics-arithmetic",
       "lane": "building",
       "area": "tools-and-tests",
@@ -2813,94 +3264,6 @@
       "state": "The checker could report success on zero tests. With one build on both sides it also crashed on damping, reported 49 asteroid differences and reported 36 contact material differences in a 64-input sample.",
       "why": "An arithmetic check must catch real differences and accept the same values when two paths store them differently.",
       "detail": "Repaired the per-world buffers, missing spin inputs and stored material values. All 12 groups pass the self-check. Four deliberate errors were caught and four invalid selections were rejected. The next build saves about 14–18 KB per update in two bot matches. Its damping matched 500,000 inputs. A separate 100,000 asteroid and 300,000 material comparisons also agreed."
-    },
-    {
-      "id": "net-worker-overrun",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-16",
-      "size": "medium",
-      "title": "Prevent a slow compression worker from holding the whole match",
-      "state": "With a compression worker deliberately stalled for 120 ms in a 24-client game, 16 of 24 observation windows exceeded 120 ms. None did with the fix. The longest remaining update in those windows was 43 ms.",
-      "why": "A late worker can delay every player. The next job must also leave the previous worker’s input intact until it finishes.",
-      "detail": "The laptop and 9900X sent identical bytes on the original and corrected versions. No emergency fallback was needed across 8,640 ordinary updates. Five new failures on the old code covered late results, overflow and worker exit after the caller reused its input. Build 68 passed 60 combined checks on the laptop. These measurements isolate one cause of stalls."
-    },
-    {
-      "id": "rules-generated-parent",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-16",
-      "size": "medium",
-      "title": "Keep generated objects with the parent selected when they spawn",
-      "state": "Lesson parent assignments improved from 314 correct out of 504 to 504 out of 504. The 190 mismatches shared one underlying rule.",
-      "why": "Deleting a temporary relay can remove a reward or effect that should belong to the wider scene. Disabling a sender can also turn the wrong object off.",
-      "detail": "The comparison reads 565 links across ten lesson packages and counts each target once. An asteroid relay was taking its generated objects with it on update 182. A crate’s destruction effect disappeared on 302 while the actual reward survived. The corrected tests cover both of these, an activity change, a copy and two network restore paths. The runtime still represents one simultaneous instance per template."
-    },
-    {
-      "id": "gpu-recovery-panel",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-16",
-      "size": "small",
-      "title": "Clear the warning after the graphics device recovers",
-      "state": "The old panel still covered gameplay 125 frames after a clean recovery. The fix cleared it when drawing resumed in one recovery and after two consecutive losses in a separate match.",
-      "why": "A player needs to see the match after a successful recovery. A genuine failure still needs an actionable report.",
-      "detail": "The earlier recovery check measured the score display and engine counters. The frozen-frame test hid the warning. The revised check fails if diagnostics still cover the game after recovery. Deliberately pinned diagnostics stayed available. After three unsuccessful recovery attempts the reload button was visible and clickable."
-    },
-    {
-      "id": "physics-wake-groups",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Check when a whole group of resting objects wakes",
-      "state": "Build 70 wakes nearby objects when a Mining Colony retracts its drill. Restored station shields use their actual height. Capital battery shields use their own mesh and collision rules.",
-      "why": "A new object near one end of an overlapping group can wake a distant member. A nearby disconnected group must stay asleep.",
-      "detail": "Five new tests failed before the change. They cover all four variants, rotated shapes, network restoration and contact outside the smaller capsule. The mounted battery test also covers two cases where a shield is switched on with no charge. A repeated message leaves the sleepers undisturbed."
-    },
-    {
-      "id": "hud-direct-event-labels",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-16",
-      "size": "small",
-      "title": "Show event labels when a match skips the loading screen",
-      "state": "Guardians, Comet Storms and Plasma Storms could be blank on direct starts. Preparing words when the worker supplies the world fixed all three. Both halves of the split screen showed the label after launch.",
-      "why": "A loading screen can be skipped during testing. A label should still be legible when the world arrives later.",
-      "detail": "All 24 packaged scenes and six additional normal starts passed. The storms and capital visit displayed their labels with no missing words or glyphs. The six regular starts included two Conquest layouts and a 24-ship spectator match. Split-screen pilots also saw the label."
-    },
-    {
-      "id": "fx-geometry-sharing",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Share the fixed parts of effects across materials",
-      "state": "On Crown, 801 effect meshes used 590 fewer GPU buffers. Their static geometry used about 7 MiB less on the GPU and another 7 MiB less in CPU arrays.",
-      "why": "Several versions of the same effect can use different lighting or colour while keeping exactly the same shape.",
-      "detail": "All 4,032 static vertex and index streams retained the same contents and layouts. Twenty image pairs matched exactly across split screen and three moments in a fight. The tests also covered separate animation data and a simulated device rebuild. The effect pools kept their original capacity. Frame timing remains a separate check."
-    },
-    {
-      "id": "fx-load-release",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Release incomplete effects after a file fails",
-      "state": "Fixed three ways an incomplete effect could stay registered for future matches. This also keeps valid sibling effects available when another part fails.",
-      "why": "One section can finish loading while another is still retrying a missing file. Leftover copies can retain memory or enter the next warm-up.",
-      "detail": "All four failure cases reproduced before the change and passed with the fix. Tests cover a failed second section under two art settings, a replacement body with an unreadable glow layer and a missing ring on the unsplit probe. A second check kept six shader sections usable when the first model could not finish."
-    },
-    {
-      "id": "rules-warp-core-scanner",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Remove extra radar range at the warp core",
-      "state": "The warp core no longer lets bots see farther than the crew. The correction removed 155 extra visible positions from each of six affected setups in a 39,600-point sweep. All 33 scanner and lesson checks passed on Build 70.",
-      "why": "The team should keep the warp core on its own radar without gaining vision of nearby enemies just because the core is there.",
-      "detail": "In all eight original capital ship packages, each battery provides a scanner. Only the Data Junkie specialist adds a scanner at the warp core. That scanner kept its 2,500-unit range. Four tests failed on the old version and passed after the change. All five saved matches kept the same results."
     },
     {
       "id": "gpu-roster-handoff",
@@ -2925,39 +3288,6 @@
       "detail": "Three hardware flights had zero, one and one gap over 50 ms. All 250 checked states agreed. A separate device test now starts with three pending frames, restores, and verifies that late completions cannot wake or disable the replacement. Removing only the reset made that check fail."
     },
     {
-      "id": "gpu-cloud-columns",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "large",
-      "title": "Calculate each animated cloud column once",
-      "state": "Build 70 calculates both animated cloud textures together. GPU time per update fell from 13.87 ms to 6.94 ms in a controlled integrated graphics test.",
-      "why": "The shader repeated the expensive density calculation for the fog and its lighting. One pass can produce both results at the original resolution.",
-      "detail": "All 24 sampled textures and 12 full 1080p images matched exactly. Frames over 33 ms fell from 19 and 22 to 2 and 1 in paired flights. Recovery of the packaged renderer passed."
-    },
-    {
-      "id": "rule-contact-distance",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Apply the same distance rounding to area and trail contacts",
-      "state": "Build 70 resolves two opposite errors at the edge of an area effect. The checks cover 13 objects, overlapping trail nodes and which surface supplied the contact.",
-      "why": "The original callbacks round intermediate results to 32 bits. One of the game’s paths carried extra precision and could reach a different decision.",
-      "detail": "Three damage amounts changed in 36,904 recorded events. We independently recalculated each one using the original distance arithmetic. Two machines agreed on the new result, with no change to the other recorded state or five reference matches. The active shield rule remains unchanged."
-    },
-    {
-      "id": "gpu-empty-effects",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Skip empty effect batches during graphics replay",
-      "state": "Build 70 skips empty effect batches. Across 1,826 measured frames, submissions fell from 701,184 to 33,732. Every batch that contained particles was still drawn.",
-      "why": "An empty batch can cost time even when it produces no pixels. The CPU already knows when both kinds of particles are absent.",
-      "detail": "All six fixed 1080p scenes matched pixel for pixel. Average time for the main graphics pass fell from 5.29 ms to 5.22 ms. Longer trials still showed a browser cleanup pause."
-    },
-    {
       "id": "gpu-memory-stalls",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -2967,17 +3297,6 @@
       "state": "In four local Diamond flights, five of the seven frames over 50 ms overlapped major browser memory cleanup. One 86 ms interval included a 70.5 ms collection on the main thread.",
       "why": "Timings from different threads can overlap. A long frame can continue even after the next game state is ready.",
       "detail": "The other two gaps reached 175 and 52 ms without a main-thread collection. The worker had published within five milliseconds in both. No new pipeline appeared in either interval. These are traced desktop flights, not player-wide statistics."
-    },
-    {
-      "id": "rule-follow-height",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep an effect attached at the right height when a target moves",
-      "state": "Build 70 keeps a moving effect at the target’s real height. A beam that used to aim horizontally followed a rise of eight units at 53.1 degrees. The shield offset and mining core height also matched.",
-      "why": "A point on a collision surface can sit above or below the object it belongs to. The game needs the offset from the object to follow it correctly.",
-      "detail": "Two machines independently reproduced all 22,140 updates across five recorded matches. Three recordings changed as expected. The separate network test explained all 2,223 changed updates across four games. Only stored attachment coordinates and one hit position changed. The accepted player controls were identical."
     },
     {
       "id": "gpu-loading-memory",
@@ -2991,72 +3310,6 @@
       "detail": "In a four-flight trial, the worst gaps were 49 and 75 ms on the original and 42 and 52 ms after the changes. Each version had one gap over 50 ms. Removing all effects for diagnosis also left a 37 ms memory cleanup in one test. No quality reduction is planned."
     },
     {
-      "id": "net-flight-projection",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Avoid repeated asteroid work in network predictions",
-      "state": "Build 70 avoids repeated work in the asteroid forecast. Preparing snapshots took 1.67% less time across 2,400 paired 24-client updates. The estimated savings were 1.13–2.27%.",
-      "why": "The server predicts motion when deciding which changes to send. Rebuilding data that is immediately overwritten costs time on every update.",
-      "detail": "One isolated laptop core ran both versions with the same inputs. A separate comparison across three network conditions matched all 310,377 messages and caught all three intentional byte changes. The predictor itself matched 1,606,440 values. Five saved matches and the 46,410-entry simulation trace still agreed."
-    },
-    {
-      "id": "net-session-summary",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Keep the final message count when a connection closes",
-      "state": "Build 70 keeps the final count when a connection closes during shutdown. The repaired gateway passed all 132 Rust tests on the Xeon and 9900X. All six linked gateway checks passed on the 9900X.",
-      "why": "Missing totals make it harder to tell why a player missed an update. The server should account for discarded messages even during a fast exit.",
-      "detail": "The original reader lost a final count if it was cancelled at shutdown. A forced interruption reproduced the timeout. The same interruption passed with the repair. End-to-end verification includes device recovery and the return of the same ship after 125 ticks under bot control."
-    },
-    {
-      "id": "rules-scout-wreck-path",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep the correct Scout route at the edge of a wreck",
-      "state": "The corrected coordinates matched independent calculations for all 6,426 directed edges across 365 wreck graphs. A Scout already on a route changed steering at six selected positions.",
-      "why": "Near a grazing angle a tiny distance error can make an AI ship take a shortcut through a wreck or stay on a detour too long.",
-      "detail": "All 13,499 fixed waypoint pairs retained their visibility. Testing very close to the edges found changes in line of sight. An independent triangle-distance calculation agreed at the six selected positions. These targeted cases do not estimate frequency in ordinary matches."
-    },
-    {
-      "id": "net-empty-views",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Skip work when both player views have an empty table",
-      "state": "Build 71 skips redundant work in empty tables. Across 4,800 timed updates for 24 clients, preparing a snapshot took 1.92% less time. Every one of 29,760 measured player views decoded correctly.",
-      "why": "The server can avoid comparing empty rows while still sending removals when an object leaves a player’s view.",
-      "detail": "The longer timing calibration passed. The estimated time savings were 1.58–2.24%. The same three network scenarios matched all 310,377 messages. A separate receiver check decoded every player view from 240 Crown and 1,000 Cross snapshots."
-    },
-    {
-      "id": "rule-arc-frame",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep arc cannon contacts in the moving muzzle frame",
-      "state": "Build 71 keeps the contact that won the range check and applies the muzzle rotations in order. The reference matched the beam frame and position in 861 checks. The Pirates fight used 715 contact queries instead of 1,177.",
-      "why": "Rounding a beam origin to the wrong side of a surface can change which ship gets hit.",
-      "detail": "With the old strict triangle test, moving the beam origin alone could turn a grazing hit into a miss. The combined changes kept both hits and the death. All 99 newly admitted crossings across four network recordings also passed an independent calculation."
-    },
-    {
-      "id": "physics-edge-crossings",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Recover grazing hits along hull and barrier triangles",
-      "state": "Build 71 matched 28,420 triangle checks from three fights, including 215 hits on the back of a face. The old code missed 320 triangle crossings on those same inputs.",
-      "why": "A strict triangle test could miss a ray near a shared edge, making survival depend on a small difference in the beam position.",
-      "detail": "The reference first treated every ray as front-facing. Rechecking the actual face setting resolved the 215 apparent differences. A separate calculation agreed on 32,400 selected boundary cases, including 11,539 misses. These totals cover individual triangles. Several can be tested for one shot."
-    },
-    {
       "id": "net-publish-delay",
       "lane": "building",
       "area": "netcode",
@@ -3066,83 +3319,6 @@
       "state": "On the 9900X a clean client showed local input after 30–46 ms. The matching server state appeared after 97–142 ms. This covers first join, a new round and a rejoin.",
       "why": "A client can wait for fresh information even if the simulation keeps running at the expected rate.",
       "detail": "The server stored each control within 19 ms of keyboard delivery. It then waited four to seven simulation ticks for the assigned update. A separate shared Windows launch showed local motion in 27 ms and confirmation after 924 ms. The difference still needs a matched timing test."
-    },
-    {
-      "id": "rules-replay-cascade",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Trace a grazing hit through kills and outpost capture",
-      "state": "On seven-sector Cross an enemy died 13 ticks earlier. The new route brought a pilot into a missile’s path and its team lost a contributor. The outpost reached 49.5 of 60 capture points before the recording ended.",
-      "why": "An early hit can change the outcome much later. Changing the expected replay before tracing the difference could hide an unrelated error.",
-      "detail": "Turning on only the early edge correction for that beam reproduced the later death and missed capture. Removing it from the revised game restored the capture. Recounting the ships inside the circle agreed for all 2,490 updates checked across both versions."
-    },
-    {
-      "id": "net-tap-recovery",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep short combat presses through a clock correction",
-      "state": "In nine controlled trials the server acted on three of nine presses before the change. Build 71 delivered all nine. A second group covering shorter pauses also delivered nine of nine.",
-      "why": "A pilot can see an attack locally and then lose the shot when the server recovers from a pause.",
-      "detail": "An early version repeated some muzzle events locally. The revised client displayed 66 firing events across nine scenarios, matching the server count. The checks include repeated presses, a delayed packet, two pilots, a menu, a focus change and a seat switch. Delivery latency after a stall still needs work."
-    },
-    {
-      "id": "gpu-startup-pipeline-list",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Check for graphics programs missing during online startup",
-      "state": "Build 71 fixed all 38 missing programs reproduced on the Diamond menu path. One cloud pass was absent and a late menu shutdown cleared the lighting conversion required by 37 programs.",
-      "why": "Compiling a new graphics program after control has passed to the pilot can cause a long frame.",
-      "detail": "The package test on Diamond recorded no missing programs. The hosted seven-sector Cross flight had one program missing before play. All 903 checked materials kept their lighting. No late pipelines were recorded."
-    },
-    {
-      "id": "rules-probe-heat",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep the last turret shot after cooling under Overdrive",
-      "state": "The Engineer’s turret could overheat one shot early after 27 cooling ticks. An interrupted Suppression Probe could stop a tick early. The shared heat calculation passed 63 turret checks, 12 combat trials and nine interruption cases.",
-      "why": "Small changes in stored heat can move an actual shot or end a protective effect early.",
-      "detail": "With either friendly Overdrive source, the old result matched at 26 and 28 cooling ticks but diverged at 27. The corrected result also held after a rewind and after a network restore. The expanded checker passed 775 tests in 52 files and all 52,196 primary comparisons."
-    },
-    {
-      "id": "gpu-menu-lighting",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep match lighting intact when leaving the main menu",
-      "state": "The menu could finish starting after the pilot selected Join. Its shutdown removed the final lighting conversion from all 882 checked materials, making station surfaces too bright. The fix retained all 882.",
-      "why": "A pilot should see the same lighting whether they join through the menu or start a match directly.",
-      "detail": "A controlled engine transition changed 396,396 pixels in one frame and 477,112 in another. After the fix both frames matched direct launch pixel for pixel. The new release check inspects Standard and PBR materials in the active scene."
-    },
-    {
-      "id": "tools-frame-breakdown",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Preserve the timing of the worst frame during a stall",
-      "state": "Build 72 records the work leading into a hitch and the slowest frame separately. The network trace pairs page requests with worker publications and the time the page reads them.",
-      "why": "The busiest stage in one frame should be compared with the delay that follows it.",
-      "detail": "The opt-in browser trace uses two clock markers and combines overlapping garbage collection events. The logging change passed 333 checks and kept all 22,140 steps of five saved matches identical. Two large gaps without a main-thread collection remain under investigation."
-    },
-    {
-      "id": "physics-cargo-pose",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep shots aligned with newly thrown grenades",
-      "state": "A horizontal shot could miss a grenade from a tilted container or hit one 15 units below its actual position. Build 72 uses the measured position and orientation as soon as the grenade leaves the container.",
-      "why": "A new grenade inherits the container’s height and orientation before the game settles it onto the play plane.",
-      "detail": "In 3,920 level casts chosen to expose the problem, errors fell from 2,432 to zero. All 2,240 sloped controls stayed correct. The five recorded games and four multiplayer replays showed no change. These tests do not estimate how common the bug is."
     },
     {
       "id": "net-publish-cost",
@@ -3156,83 +3332,6 @@
       "detail": "Two orders of the same workload used four compression workers. A separate experiment shared some field comparisons. All 826,562 messages matched. CPU time fell by 1.39% and elapsed time by 0.53% on the Xeon. No server setting changed."
     },
     {
-      "id": "tools-multiplayer-recordings",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Verify each step in four multiplayer recordings",
-      "state": "Build 73 agreed in Node, Chromium, Firefox and WebKit through 14,660 updates and 49 tables. The user commands and starting states matched Build 72.",
-      "why": "A change to one shot can change a death, another projectile or the capture of an outpost later in a match.",
-      "detail": "The new physics changed 4,416 fingerprints and 73 of 241 periodic checks. The stress fixture moves distant ships back toward the fight. An independent calculation agreed on 92,160 placement decisions. Compared with tilted shields alone, the drone correction changed one stored aiming height over 13 updates."
-    },
-    {
-      "id": "rules-weapon-range",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Resolve a bullet hit and its warning in the same search",
-      "state": "A shot exactly at the end of its step now deals damage on that update at five tested speeds. The next representable position still warns the bot in advance.",
-      "why": "The original game checks the path from the muzzle through the full warning distance. It separates damage and warnings by distance.",
-      "detail": "In five scenarios, 137,964 movements retained their immediate hit decisions and avoided 134,783 second searches. The bullet path took 16.6% less time on the laptop and 20.5% less on the Xeon in a paired 12v12 test. The impact on total simulation time was small."
-    },
-    {
-      "id": "physics-curved-rays",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Check ray crossings against the actual curved surface",
-      "state": "The former search could report contact on a line that missed by 0.0004 game units. The new calculation matched all 2,000 ray trials, including 668 crossings.",
-      "why": "The tolerance for sweeping a solid projectile can move the end of a ray and affect a later decision.",
-      "detail": "This correction alone changed impact positions in 844 multiplayer updates. Restoring the previous positions restored the earlier states. All 241 periodic network checks agreed at this point. The later warning changes have separate tests."
-    },
-    {
-      "id": "tools-graphics-coverage",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Check the complete graphics package after a shader addition",
-      "state": "Build 72 served all 4,297 files requested in 24 scenes. Six normal launch paths and 32 effects tests passed. The GPU recovered after a deliberate device reset.",
-      "why": "A check that pins the full set must keep detecting changes to existing shaders.",
-      "detail": "The combined package passed 87 launch checks. Six additional moving frames matched after recovery across four score states. The updated label rule was also checked with two overlapping pilot names."
-    },
-    {
-      "id": "hud-pilot-score",
-      "lane": "built",
-      "area": "interface",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Keep pilot names clear of the score",
-      "state": "A name that overlaps the score or hint now hides. The part of the marker that overlaps dims. The rest of the marker stays at its actual position.",
-      "why": "Two names obscured the title and scoring rate during a launch on Cross. A marker could also cover the red team’s score.",
-      "detail": "A held Cross frame placed two tags in the observed overlap positions. Only pixels in the two marker regions changed. Repeating the new frame gave an identical picture. The Xeon passed 183 checks, and the original-file comparison also passed on the 9900X."
-    },
-    {
-      "id": "gpu-effects-shared-geometry",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Share the fixed rectangle used by effects",
-      "state": "Build 73 avoids 384 duplicate vertex uploads and 384 duplicate index uploads at startup. All four active graphics device resets recovered, including both single and split views.",
-      "why": "Each batch draws distinct particles. The four corners and six indices of the rectangle are identical.",
-      "detail": "The original test assumed the number of effects batches would stay fixed. A second view can add more while playing. The revised test verifies all original meshes survive, checks every rectangle and confirms drawing resumes. Four earlier full images matched pixel for pixel. This does not establish a frame-rate improvement."
-    },
-    {
-      "id": "physics-moving-shield",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep the shield in place when a ship pitches or rolls",
-      "state": "A controlled comparison across all 15 pilot hulls found differences on nine. The old code disagreed in 304 of 720 contact scenarios. All 720 now agree with the independent calculation.",
-      "why": "Shots and explosions could disagree about where an offset shield was. A pitch of about 1.26° was enough to change a grazing hit.",
-      "detail": "A separate edge test ran 15,120 rays. The number of incorrect hit decisions fell from 1,016 to zero. All 840 level controls agreed before and after. These are deliberately difficult shots. The frequency in player matches is unknown."
-    },
-    {
       "id": "net-delay-matched",
       "lane": "building",
       "area": "netcode",
@@ -3244,39 +3343,6 @@
       "detail": "The average congestion window fell to about 11 KB compared with 44–50 KB on the steady links. No pilot disconnected and all checked views matched. A separate two-pilot trial hit its host CPU limit. Treat these as controlled local measurements."
     },
     {
-      "id": "tools-page-roster-coverage",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Keep the roster memory check running after a timing change",
-      "state": "The scanner handoff now marks the end of the roster test. All three checks ran under the original four-byte allocation limit on two machines.",
-      "why": "A test that stops before its assertions cannot protect frame performance.",
-      "detail": "The full run originally failed before these tests started. The corrected fixture follows the same player selection through sound, rendering and the scanner in single and split views."
-    },
-    {
-      "id": "gpu-respawn-map",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Prepare the respawn map before the first death",
-      "state": "The loading screen drew the ring and arrow more than 200,000 pixels out of view while waiting for a seat. Two unchanged first openings reached 92 and 115 ms. In two position trials the longest intervals were 25 and 30 ms.",
-      "why": "Players should be able to choose a new ship immediately after a death.",
-      "detail": "Revealing each part separately traced five expensive shader compilations to the markers. Build 73 draws them during loading and leaves the live map alone. All 222 tests passed. Chrome, Diamond, 23 bots and one pilot. Times cover the first 350 ms after the menu opens. Other pauses remain."
-    },
-    {
-      "id": "fx-phase-ready",
-      "lane": "built",
-      "area": "effects",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Use completed effects when the browser resumes",
-      "state": "Build 73 checks once for a finished result when the wait expires. It still counts the full wait and rejects stale results or a failed worker.",
-      "why": "If the browser pauses while the worker finishes, the old behavior could repeat an effects frame even though the right one was ready.",
-      "detail": "Two traces paired 10,287 requests. Focused checks cover both worker phases, older results and a stopped worker. All 143 tests across 12 files passed. This change does not prevent the browser pause itself."
-    },
-    {
       "id": "net-handoff-depth",
       "lane": "building",
       "area": "netcode",
@@ -3286,39 +3352,6 @@
       "state": "With large timing variation, two waiting slots reduced the 95th percentile of update age from about 434 to 382 ms. The average of the longest gaps grew from 302 to 335 ms. The test setting stays out of play.",
       "why": "Updates can arrive fresher on average and still produce a longer freeze.",
       "detail": "Across 672 virtual runs including repeated controls, two smaller queue settings and omitting the recovery packet each increased the mean longest gap on the highly variable link. Removing recovery raised delivery from 12.6 to 15.0 updates per second there, but the gap increased from 302 to 370 ms. All three changes stay out. Fixed packet sizes limit this comparison."
-    },
-    {
-      "id": "gpu-killer-banner",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep the first combat death smooth while joining an online match",
-      "state": "The first banner after an opponent destroyed a ship took 201 ms in one Chrome fight. It reached 23 ms in another fight with the loading fix. The following respawn map and countdown each stayed below 24 ms.",
-      "why": "A hidden pilot panel skipped the banner during loading. Its first display could hold the GPU process just as the death camera started.",
-      "detail": "Timed appearances in a running game measured 193 then 24 ms without preparation and 24 then 24 ms with it. Combat observations used one automated pilot against bots. The release passed the split-screen checks. Other pauses, including memory cleanup, remain under investigation."
-    },
-    {
-      "id": "tools-freeplay-bullet-proof",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Explain the changed Freeplay recordings before updating them",
-      "state": "A release check found different fingerprints in two 1,800-update games. All 1,789 event identities and values matched. The only event differences were 44 hit and impact positions, each within 1/8,192 of a game unit per coordinate.",
-      "why": "Even a rounding change needs an explanation before a recording can become the new reference.",
-      "detail": "Four combinations of projectile movement and warning arithmetic reproduced the old and new recordings. Two warnings on update 722 affected steering for one seed. States agreed from 974 onward. Three machines passed the updated checks, including explicitly supplied defaults."
-    },
-    {
-      "id": "physics-unit-volume",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep drone and bomb contacts at their real height",
-      "state": "The correction in Build 73 passes 3,240 targeted checks on tilted, level and raised launches. The earlier code missed 1,060 crossings, added 400 hits and placed 74 hits at the wrong distance.",
-      "why": "A ship can release a drone above or below the play plane. A ray or area attack should meet the same target that a sphere query sees.",
-      "detail": "Two launchers supplied 54 drone positions and the same 54 from restored games. The test deliberately stresses height. All five saved matches still agree. In three longer matches the only differing event field was one hit coordinate. Thirteen stored aim heights also changed."
     },
     {
       "id": "net-pilot-isolation",
@@ -3363,17 +3396,6 @@
       "state": "The Razor and Leviathan can change speed after physics runs. A restored checkpoint could use that later speed when charging a jump against old contacts. A private fix uses the last integrated motion.",
       "why": "The game uses the distance moved to decide how long it can trust earlier collision results. Steering should not change how far a ship already moved.",
       "detail": "Of 13,824 targeted jumps, all 10,416 within range matched an independent calculation of the original arithmetic. On 3,408 long jumps we deliberately kept the distance at its maximum when the original 16-bit sum would wrap. The checks included 576 restores and 144 following physics steps. These counts do not estimate the frequency in matches."
-    },
-    {
-      "id": "tools-package-loading-scenes",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Verify startup and both split-screen scores on the packaged game",
-      "state": "Build 73 served 4,297 requested paths in 24 scenes. All six additional normal starts passed. The score matched pixel for pixel on six guarded split-screen captures across five score states.",
-      "why": "A player can die between a reading and a screenshot. The compact score for a fallen player has a different size.",
-      "detail": "Both pilots had to be alive before and after each score comparison. Two captures interrupted by deaths were repeated after relaunch. The 30-second hidden-tab handoff, graphics recovery and 32 effects tests passed. Across 13 release groups, 27,390 tests passed with no failures and 193 skips."
     },
     {
       "id": "rules-battery-delivered-aim",
@@ -9263,6 +9285,10 @@
     {
       "at": "2026-12-17T20:11:20Z",
       "what": "Imported 9 items from tl-work-2011.json (9 updated): Record 24-client isolation, loading and replay results before linking shipped items to their landing"
+    },
+    {
+      "at": "2026-12-17T20:11:20Z",
+      "what": "Linked 64 completed items to past work in f001bda20, 3af39f2d6, b5ac85c90, 8b0b0cb5c, 637d357c1, 3a97dfaac, 94c828e8a, 07f3ae09a, a7334f88f, aec568666, e3654ae38."
     }
   ],
   "playtest": {
