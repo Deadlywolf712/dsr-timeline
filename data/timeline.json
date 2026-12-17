@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T05:11:12Z",
+  "updated": "2026-12-17T06:10:22Z",
   "now": {
     "at": "2026-12-17T05:11:12Z",
     "text": "Build 70 is live and passed all 82 hosted checks. The private branch fixes missing combat presses and early probe overheating. Checking the long frame near launch and graphics startup warnings on Diamond."
@@ -1980,9 +1980,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since December 15, 25 groups of gameplay or physics corrections have passed focused checks. Build 70 brings the live total to 22. The private branch adds three more.",
+      "state": "Since December 15, 26 groups of gameplay and physics corrections have passed focused checks. Build 70 includes 22. Build 71 has four more in private testing.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Five groups since the whole-system review cover area contacts, attachment height, routes around wrecks, moving beam origins and grazing hits. Body order within one physics layer can still affect an exact tie. The comparison totals cover tested cases."
+      "detail": "Six groups since the architecture review cover area contact, target height, Scout routing, beam origins, grazing hits and probe heat. The two probe fixes share one calculation and count once. Exact ordering within one physics layer remains open."
     },
     {
       "id": "effects-finish-line",
@@ -2012,9 +2012,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Build 70 sustained 59.98–60.03 simulation ticks per second across four one-minute trials. All 24 clients sent controls. All 7,818 checked views matched. Up to three clients ran full prediction.",
+      "state": "Across five 60-second trials, all 24 clients sent controls and all 9,548 checked views agreed. The Build 71 server sustained 59.99–60.01 ticks per second and lost no simulation time.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "Local Rust WebTransport delivered about 58–59 updates per second. The longest delivery gap was 72 ms for a predicting client and 153 ms for a mirror. A separate hardware flight had one frame over 33 ms in 3,602 frames. A full match with 24 independently predicting clients still needs testing."
+      "detail": "The local hardware budget supported four predicting clients. The other clients received mirror views. Maximum gaps between views reached 91 ms for a predictor and 198 ms for a mirror. A full match with 24 independently predicting players remains open."
     },
     {
       "id": "physics-early-return-checks",
@@ -2446,9 +2446,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "Build 70 passed 729 focused tests across 48 files. The combined route, beam and triangle fixes on the next branch passed 747 across 50 files. Both passed 52,196 primary comparisons.",
+      "state": "The private Build 71 branch passed all 52,196 primary comparisons and 775 focused tests in 52 files. The full comparison took 187 seconds on one machine and 152 on another.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "There are 22 live groups of corrections since December 15 and three additional groups in the private branch. A group covers a related behavior and can include several fixes. The primary total counts comparison cases."
+      "detail": "The latest additions replay a Turret Probe cooling between bursts and a Suppression Probe after two interruptions. Each exposed a different failure at the heat limit. The primary comparison total excludes these added tests."
     },
     {
       "id": "rules-expiring-trails",
@@ -2490,9 +2490,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "In the hosted Build 70 flight, the world ran at 59.91 ticks/s, the server mirror at 60.00 ticks/s and Chrome at 59.72 FPS. One of 638 frames took over 50 ms. None took over 100 ms.",
+      "state": "In the latest hardware flight, the world ran at 59.94–60.06 ticks per second. Chrome drew 3,601 frames in 60 seconds with one frame over 33 ms and none over 50 ms. All 883 checked materials had the lighting conversion.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "The 10.68-second sample began after launch. The 74.97 ms frame recorded 2.72 ms rendering, with no new pipelines, texture uploads or correction jump. The measured work still leaves time unaccounted for."
+      "detail": "One predicting browser joined Circle through the menu. Bots filled the match. In a separate local test on a busy computer the browser still drew nearly 60 FPS while the server published just 12.5 snapshots per second. Separating the server CPU raised that to 39.8 but both local tests lost simulation time."
     },
     {
       "id": "net-queue-replay",
@@ -3051,9 +3051,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Check for graphics programs missing during online startup",
-      "state": "The hosted Diamond launch reported 38 pipeline warnings. The direct Diamond check reported none. A run with the online lobby and the same map seed reproduced one asynchronous cloud program during loading.",
+      "state": "All 38 missing graphics programs on Diamond are accounted for. One cloud program was absent. A late menu shutdown cleared a lighting step used by the other 37 programs. The same test now reports zero missing programs.",
       "why": "Compiling a new graphics program after control has passed to the pilot can cause a long frame.",
-      "detail": "A separate 75 ms frame recorded no pipeline creation. Compare loading and flight on both adapters before attributing a hitch to any of these warnings."
+      "detail": "The fixed online run used its prebuilt list for all 147 requested pipelines. A separate 60-second Circle flight found no missing or late pipelines. The 75 ms frame in Build 70 had no pipeline activity."
     },
     {
       "id": "rules-probe-heat",
@@ -3065,6 +3065,28 @@
       "state": "The Engineer’s turret could overheat one shot early after 27 cooling ticks. An interrupted Suppression Probe could stop a tick early. The shared heat calculation passed 63 turret checks, 12 combat trials and nine interruption cases.",
       "why": "Small changes in stored heat can move an actual shot or end a protective effect early.",
       "detail": "With either friendly Overdrive source, the old result matched at 26 and 28 cooling ticks but diverged at 27. The corrected result also held after a rewind and after a network restore. The expanded checker passed 775 tests in 52 files and all 52,196 primary comparisons."
+    },
+    {
+      "id": "gpu-menu-lighting",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep match lighting intact when leaving the main menu",
+      "state": "The menu could finish starting after the pilot selected Join. Its shutdown removed the final lighting conversion from all 882 checked materials, making station surfaces too bright. The fix retained all 882.",
+      "why": "A pilot should see the same lighting whether they join through the menu or start a match directly.",
+      "detail": "A controlled engine transition changed 396,396 pixels in one frame and 477,112 in another. After the fix both frames matched direct launch pixel for pixel. The new release check inspects Standard and PBR materials in the active scene."
+    },
+    {
+      "id": "tools-frame-breakdown",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Preserve the timing of the worst frame during a stall",
+      "state": "The previous report called a 75 ms frame a rendering spike but measured just 2.72 ms in the draw. A private test adds times for scene updates, effects, events, the scanner and other page work.",
+      "why": "The busiest stage in one frame should be compared with the delay that follows it.",
+      "detail": "The test records the start time of the longest frame and the end of a run of slow frames. It checks a deliberate pause separately from ordinary play. An effects worker wait can fall inside another measurement."
     }
   ],
   "log": [
@@ -8691,6 +8713,10 @@
     {
       "at": "2026-12-17T05:11:12Z",
       "what": "Now: Build 70 is live and passed all 82 hosted checks. The private branch fixes missing combat presses and early probe overheating. Checking the long frame near launch and graphics startup warnings on Diamond."
+    },
+    {
+      "at": "2026-12-17T06:10:22Z",
+      "what": "Imported 7 items from tl-1217-menu227.json (2 added, 5 updated): Restored lighting after a late menu shutdown and verified input recovery on the private branch"
     }
   ],
   "playtest": {
