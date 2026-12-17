@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T09:06:14Z",
+  "updated": "2026-12-17T09:06:15Z",
   "now": {
     "at": "2026-12-17T08:22:57Z",
     "text": "Build 70 is live. Build 71 passed the local gameplay and graphics checks. The full suite flagged older shader references and a variable startup allocation. Targeted checks are under review. The next branch corrects bullet and AI warning timing."
@@ -546,6 +546,15 @@
       "title": "Landing 60 · Improve combat, input recovery and lighting",
       "detail": "Build 71 restores grazing beam hits, respects the moving muzzle, corrects Scout routes around wrecks and resolves two probe heat limits. Short attack presses can survive clock recovery. Joining through the menu retains the intended lighting.",
       "proof": "All 14,660 multiplayer updates matched on four engines. The hosted package passed 87 local launch checks, 24 scenes and all 32 effects tests. Five 24-client sessions agreed on all 9,548 player views. The release run exposed seven test failures, covered by the accompanying test update."
+    },
+    {
+      "at": "2026-12-17T09:00:05Z",
+      "from": "07f3ae09a",
+      "to": "a3b5b8f42",
+      "commits": 4,
+      "title": "Landing 61 · Verify the new cloud program",
+      "detail": "Test-only changes in the same merge keep all 231 earlier graphics programs pinned and verify the one new cloud program. All 45 per-object storage readers retain their approved layouts. The packaged game code is unchanged.",
+      "proof": "The initial run passed 27,344 tests with seven failures and 193 skips. Six failures came from earlier shader lists or counts. One startup memory check passed in a fresh process with unchanged code and limits. The combined rerun passed all 640 tests including those seven. The reconciled count is 27,351 passes in 2,775 files."
     }
   ],
   "items": [
@@ -8816,6 +8825,10 @@
     {
       "at": "2026-12-17T09:06:14Z",
       "what": "Landed 94c828e8a..07f3ae09a (13 commits): Landing 60 · Improve combat, input recovery and lighting"
+    },
+    {
+      "at": "2026-12-17T09:06:15Z",
+      "what": "Landed 07f3ae09a..a3b5b8f42 (4 commits): Landing 61 · Verify the new cloud program"
     }
   ],
   "playtest": {
