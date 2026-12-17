@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T06:10:23Z",
+  "updated": "2026-12-17T06:54:04Z",
   "now": {
     "at": "2026-12-17T06:10:23Z",
     "text": "Build 70 is live. Build 71 is in multiplayer replay checks. Its private tests matched all 9,548 checked views across five 24-client runs and fixed washed-out station lighting after leaving the menu."
@@ -1980,9 +1980,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since December 15, 26 groups of gameplay and physics corrections have passed focused checks. Build 70 includes 22. Build 71 has four more in private testing.",
+      "state": "Since December 15, 27 groups of gameplay and physics corrections have passed focused checks. Build 70 includes 22. Four more are in release testing for Build 71. A separate grenade correction is on the next private branch.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Six groups since the architecture review cover area contact, target height, Scout routing, beam origins, grazing hits and probe heat. The two probe fixes share one calculation and count once. Exact ordering within one physics layer remains open."
+      "detail": "Seven groups since the architecture review cover area contact, target height, Scout routing, beam origins, grazing hits, probe heat and cargo grenade pose. Exact ordering within a physics layer remains open."
     },
     {
       "id": "effects-finish-line",
@@ -2446,9 +2446,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The private Build 71 branch passed all 52,196 primary comparisons and 775 focused tests in 52 files. The full comparison took 187 seconds on one machine and 152 on another.",
+      "state": "The final Build 71 code passed 52,196 comparisons and 775 tests in 52 files in 146 seconds on the laptop. Four additional cargo checks on the next branch brought the test count to 779.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The latest additions replay a Turret Probe cooling between bursts and a Suppression Probe after two interruptions. Each exposed a different failure at the heat limit. The primary comparison total excludes these added tests."
+      "detail": "The same 52,196 primary cases ran both times. The new checks use a restored cargo throw to exercise level shots, height, tilt, a moving capsule and a second target farther away."
     },
     {
       "id": "rules-expiring-trails",
@@ -3084,9 +3084,42 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Preserve the timing of the worst frame during a stall",
-      "state": "The previous report called a 75 ms frame a rendering spike but measured just 2.72 ms in the draw. A private test adds times for scene updates, effects, events, the scanner and other page work.",
+      "state": "The new frame timings identified all four deliberate 60 ms pauses in the correct stage. Measurements ranged from 60.02 to 60.12 ms.",
       "why": "The busiest stage in one frame should be compared with the delay that follows it.",
-      "detail": "The test records the start time of the longest frame and the end of a run of slow frames. It checks a deliberate pause separately from ordinary play. An effects worker wait can fall inside another measurement."
+      "detail": "A paired laptop benchmark found 0.00028 ms of extra work per frame and no clear increase in allocated memory. An ordinary hardware flight will check the timing during play. The 75 ms delay captured on Build 70 remains unexplained."
+    },
+    {
+      "id": "physics-cargo-pose",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep shots aligned with newly thrown grenades",
+      "state": "A horizontal shot could miss a grenade launched from a tilted container or hit one 15 units below its actual position. The private fix puts the hit at the measured surface and removes the extra hit.",
+      "why": "A new grenade inherits the container’s height and orientation before the game settles it onto the play plane.",
+      "detail": "In 3,920 level casts chosen to expose the problem, errors fell from 2,432 to zero. All 2,240 sloped controls stayed correct. The five recorded games and four multiplayer replays showed no change. These tests do not estimate how common the bug is."
+    },
+    {
+      "id": "net-publish-cost",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Measure repeated work in 24 player updates",
+      "state": "On the laptop, preparing player updates took 10.75 ms of a 14.50 ms average server tick on Cross. The slowest one percent of ticks exceeded 20 ms. This test runs on a local link without graphics.",
+      "why": "A delay before the server sends a view can stall many players together.",
+      "detail": "The Cross trial used roughly five different prior updates for 24 clients. The next check separates the work shared between clients from each player’s visibility, acknowledgments and private state."
+    },
+    {
+      "id": "tools-multiplayer-recordings",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Verify each step in four multiplayer recordings",
+      "state": "Build 71 agreed in Node, Chromium, Firefox and WebKit at the start and through all 14,660 updates across 49 tables. The laptop and Xeon independently recorded matching player controls.",
+      "why": "A change to one shot can change a death, another projectile or the capture of an outpost later in a match.",
+      "detail": "The controls are unchanged from Build 70. The new gameplay rules changed 2,493 state fingerprints and 36 of 241 periodic checks. A second replay reproduced the new states, event digests and periodic checks."
     }
   ],
   "log": [
@@ -8721,6 +8754,10 @@
     {
       "at": "2026-12-17T06:10:23Z",
       "what": "Now: Build 70 is live. Build 71 is in multiplayer replay checks. Its private tests matched all 9,548 checked views across five 24-client runs and fixed washed-out station lighting after leaving the menu."
+    },
+    {
+      "at": "2026-12-17T06:54:04Z",
+      "what": "Imported 6 items from tl-1217-pose229.json (3 added, 3 updated): Verified four multiplayer recordings and corrected newly thrown grenades on the next private branch."
     }
   ],
   "playtest": {
