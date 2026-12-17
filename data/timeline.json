@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T10:47:08Z",
+  "updated": "2026-12-17T11:41:02Z",
   "now": {
     "at": "2026-12-17T10:47:08Z",
     "text": "Build 71 is live. Build 72 agrees across four simulation engines. Release testing caught a broken memory test. A separate shield correction passes 720 new contact cases."
@@ -3225,7 +3225,40 @@
       "title": "Keep the roster memory check running after a timing change",
       "state": "One Build 72 allocation test used a timer variable as the end of its code sample. Moving the timing work cut that sample short. Its three tests never ran in the first batch.",
       "why": "A test that stops before its assertions cannot protect frame performance.",
-      "detail": "The replacement uses the final scanner call as its boundary and preserves the allocation threshold. All four simulation engines agree on the candidate’s 14,660 multiplayer steps. The test change and the rest of the suite are being verified."
+      "detail": "The corrected check ends at the scanner call. All three checks now run, and all 96 tests in the focused set passed. The four-byte limit stays in force. Full release tests and a second machine are still in progress."
+    },
+    {
+      "id": "gpu-respawn-map",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Prepare the respawn map before the first death",
+      "state": "The loading screen drew the ring and arrow more than 200,000 pixels out of view while waiting for a seat. Two unchanged first openings reached 92 and 115 ms. In two position trials the longest intervals were 25 and 30 ms.",
+      "why": "Players should be able to choose a new ship immediately after a death.",
+      "detail": "Revealing each part separately traced five expensive shader compilations to the markers. The private fix draws them during loading and leaves the live map alone. All 222 tests passed. Chrome, Diamond, 23 bots and one pilot. Times cover the first 350 ms after the menu opens. Other pauses remain."
+    },
+    {
+      "id": "fx-phase-ready",
+      "lane": "building",
+      "area": "effects",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Use completed effects when the browser resumes",
+      "state": "The private build checks once for a finished result when the wait expires. It still counts the full wait and rejects stale results or a failed worker.",
+      "why": "If the browser pauses while the worker finishes, the old behavior could repeat an effects frame even though the right one was ready.",
+      "detail": "Two traces paired 10,287 requests. Focused checks cover both worker phases, older results and a stopped worker. All 143 tests across 12 files passed. This change does not prevent the browser pause itself."
+    },
+    {
+      "id": "net-handoff-depth",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Test whether a shorter send queue helps uneven links",
+      "state": "With large timing variation, two waiting slots reduced the 95th percentile of update age from about 434 to 382 ms. The average of the longest gaps grew from 302 to 335 ms. The test setting stays out of play.",
+      "why": "Updates can arrive fresher on average and still produce a longer freeze.",
+      "detail": "Two virtual-time Rust experiments measured 448 runs across seven link profiles and two polling rates with 60 updates a second. Each profile has eight seeds per rate. These experiments used fixed packet sizes. A real match must confirm an improvement."
     }
   ],
   "log": [
@@ -8912,6 +8945,10 @@
     {
       "at": "2026-12-17T10:47:08Z",
       "what": "Now: Build 71 is live. Build 72 agrees across four simulation engines. Release testing caught a broken memory test. A separate shield correction passes 720 new contact cases."
+    },
+    {
+      "at": "2026-12-17T11:41:02Z",
+      "what": "Imported 4 items from tl-1217-1141.json (3 added, 1 updated): Measured the first respawn hitch, verified an effects worker fix and rejected a queue change that increased the longest gaps."
     }
   ],
   "playtest": {
