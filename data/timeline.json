@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T06:54:05Z",
+  "updated": "2026-12-17T08:22:56Z",
   "now": {
     "at": "2026-12-17T06:54:05Z",
     "text": "Build 70 is live. Build 71 passed all 14,660 multiplayer replay steps on four engines and is in release testing. The next private build fixes level shots against tilted cargo grenades. Server update costs are under review."
@@ -2446,9 +2446,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The final Build 71 code passed 52,196 comparisons and 775 tests in 52 files in 146 seconds on the laptop. Four additional cargo checks on the next branch brought the test count to 779.",
+      "state": "Build 71 passed 52,196 comparisons and 775 tests in 52 files. The next private build passed 819 tests in 57 files on the Xeon in 210 seconds, with the same primary comparisons.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The same 52,196 primary cases ran both times. The new checks use a restored cargo throw to exercise level shots, height, tilt, a moving capsule and a second target farther away."
+      "detail": "The extended set includes weapon rays, the moment a shot reaches a shield, warning strength, shot order and replay after a correction. The primary comparison count stays unchanged."
     },
     {
       "id": "rules-expiring-trails",
@@ -2919,9 +2919,9 @@
       "since": "2026-12-16",
       "size": "large",
       "title": "Track browser cleanup after loading",
-      "state": "During a 59-second flight the longest gap was 55.6 ms. Chrome spent 44.8 ms compacting memory inside that gap, including 20 ms moving objects and updating references.",
+      "state": "In two local Diamond flights, a 58.55 ms gap included a 47.58 ms major collection and a 62.38 ms gap included a 52.19 ms major collection. In both cases the worker had published the next state within 10 ms.",
       "why": "Timings from different threads can overlap. A long frame can continue even after the next game state is ready.",
-      "detail": "The two later major collections took 15 ms and 9 ms. Another diagnostic removed every particle draw and still reproduced the long cleanup. We are measuring how much memory the game holds after entering play, including the cost of keeping graphics ready."
+      "detail": "A separate 174.87 ms gap had no main-thread collection, no new pipeline and no rewind. The worker had a state ready after 4.85 ms. Scheduling and graphics completion need separate checks. These are page callbacks on a local test host."
     },
     {
       "id": "rule-follow-height",
@@ -3108,7 +3108,7 @@
       "title": "Measure repeated work in 24 player updates",
       "state": "On the laptop, preparing player updates took 10.75 ms of a 14.50 ms average server tick on Cross. The slowest one percent of ticks exceeded 20 ms. This test runs on a local link without graphics.",
       "why": "A delay before the server sends a view can stall many players together.",
-      "detail": "The Cross trial used roughly five different prior updates for 24 clients. The next check separates the work shared between clients from each player’s visibility, acknowledgments and private state."
+      "detail": "The first timing setup gave a measurable advantage to one of two identical builds. Recording inputs in a separate process resolved that bias. Grouping columns by type saved 0.46% in 2,400 measured updates with 722,100 byte-identical messages, too small a gain to justify this version."
     },
     {
       "id": "tools-multiplayer-recordings",
@@ -3120,6 +3120,39 @@
       "state": "Build 71 agreed in Node, Chromium, Firefox and WebKit at the start and through all 14,660 updates across 49 tables. The laptop and Xeon independently recorded matching player controls.",
       "why": "A change to one shot can change a death, another projectile or the capture of an outpost later in a match.",
       "detail": "The controls are unchanged from Build 70. The new gameplay rules changed 2,493 state fingerprints and 36 of 241 periodic checks. A second replay reproduced the new states, event digests and periodic checks."
+    },
+    {
+      "id": "rules-weapon-range",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Resolve a bullet hit and its warning in the same search",
+      "state": "A shot that landed exactly at the end of its step could warn a bot and deal damage one update late. The trial now deals damage immediately at five tested speeds. A slightly more distant target still receives a warning.",
+      "why": "The original game checks the path from the muzzle through the full warning distance. It separates damage and warnings by distance.",
+      "detail": "Across five scenarios, 137,964 movements kept the same immediate hit decisions when checked in the same world. The new path saved 134,783 extra searches. Small changes to warning strength can change later steering, so the recorded outcomes are under separate review."
+    },
+    {
+      "id": "physics-curved-rays",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Check ray crossings against the actual curved surface",
+      "state": "The former search could report contact on a line that missed by 0.0004 game units. The new calculation matched all 2,000 ray trials, including 668 crossings.",
+      "why": "The tolerance for sweeping a solid projectile can move the end of a ray and affect a later decision.",
+      "detail": "The ray change alone altered impact coordinates in 844 multiplayer updates. Restoring only those coordinates reproduced the old states. The four multiplayer recordings retained all their periodic network checks. The timing of AI warnings in Escape Run is being checked separately."
+    },
+    {
+      "id": "tools-graphics-coverage",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Check the complete graphics package after a shader addition",
+      "state": "The private release served all 4,297 paths in 24 scenes. Six normal launches and all 32 effects tests passed. The two-target cloud pass increased the set of GPU programs from 231 to 232.",
+      "why": "A check that pins the full set must keep detecting changes to existing shaders.",
+      "detail": "The original release run flagged old program lists. All 231 earlier programs kept the same shader code and pipeline settings after looking up their indices. A separate control detected a changed cloud program and a changed earlier program. Full release checks are still running."
     }
   ],
   "log": [
@@ -8762,6 +8795,10 @@
     {
       "at": "2026-12-17T06:54:05Z",
       "what": "Now: Build 70 is live. Build 71 passed all 14,660 multiplayer replay steps on four engines and is in release testing. The next private build fixes level shots against tilted cargo grenades. Server update costs are under review."
+    },
+    {
+      "at": "2026-12-17T08:22:56Z",
+      "what": "Imported 6 items from tl-1217-bullets232.json (3 added, 3 updated): Checked exact shot boundaries, isolated browser memory pauses and tested all 24 packaged scenes."
     }
   ],
   "playtest": {
