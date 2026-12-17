@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T09:43:51Z",
+  "updated": "2026-12-17T10:47:07Z",
   "now": {
     "at": "2026-12-17T09:43:51Z",
     "text": "Build 71 is live. Eight controlled flights linked several launch pauses to browser memory cleanup. Build 72 has passed 52,196 rule comparisons and 819 focused tests. Release checks continue."
@@ -1998,9 +1998,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since December 15, 29 groups of gameplay and physics corrections have passed focused checks. Build 71 brought the live total to 26. The next three are on the private branch.",
+      "state": "30 correction groups have passed focused checks since December 15. Build 71 contains 26. Three are in Build 72 release testing and one more is on a private shield test.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The latest release covers Scout routing, the moving origin of the arc cannon, grazing triangle contacts and probe heat. Grenade pose, curved ray targets and bullet warnings are next. Equal contacts within one physics layer remain under review."
+      "detail": "Build 72 passed 52,196 primary cases and 819 tests. The separate shield candidate adds 720 independent geometry cases. Its full run passed 52,916 primary cases and 836 tests. The total measures tested inputs. Ties within one collision layer remain under review."
     },
     {
       "id": "effects-finish-line",
@@ -3190,9 +3190,42 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Share the fixed rectangle used by effects",
-      "state": "One full-quality Circle flight created 19,442 GPU buffers by launch. No new buffer appeared over the next 30 seconds. A separate inventory found 384 effect batches with identical rectangle data.",
+      "state": "In one 24-seat test, 384 effect batches reused the draw hosts’ rectangle. This removed 384 vertex buffers and 384 index buffers from startup. Four real rendered comparisons, including split screen, matched pixel for pixel.",
       "why": "Each batch draws distinct particles. The four corners and six indices of the rectangle are identical.",
-      "detail": "The experiment keeps the instance data for each view separate. The checks cover shape, draw order, device recovery and the costs of preparing and playing a match. A smaller buffer count alone does not establish smoother play."
+      "detail": "Each batch still holds independent instance data. The test uses a single view and two views on separate maps. The next checks cover graphics recovery and elapsed time under load. These resource counts alone cannot establish smoother play."
+    },
+    {
+      "id": "physics-moving-shield",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Keep the shield in place when a ship pitches or rolls",
+      "state": "A controlled comparison across all 15 pilot hulls found differences on nine. The old code disagreed in 304 of 720 contact scenarios. All 720 now agree with the independent calculation.",
+      "why": "Shots and explosions could disagree about where an offset shield was. A pitch of about 1.26° was enough to change a grazing hit.",
+      "detail": "A separate edge test ran 15,120 rays. The number of incorrect hit decisions fell from 1,016 to zero. All 840 level controls agreed before and after. These are deliberately difficult shots. The frequency in player matches is unknown."
+    },
+    {
+      "id": "net-delay-matched",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-17",
+      "size": "medium",
+      "title": "Separate uneven delivery from long round trips",
+      "state": "With 3% loss and 117–118 ms average scheduled delay each way, one predicting pilot received 46–50 updates per second on steady links and 13 with variable delay. The server continued at 60 updates per second in all three trials.",
+      "why": "Maintaining packet order raises the mean delay on a link with variable latency. The test now measures that extra time and runs steady controls on either side.",
+      "detail": "The average congestion window fell to about 11 KB compared with 44–50 KB on the steady links. No pilot disconnected and all checked views matched. A separate two-pilot trial hit its host CPU limit. Treat these as controlled local measurements."
+    },
+    {
+      "id": "tools-page-roster-coverage",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Keep the roster memory check running after a timing change",
+      "state": "One Build 72 allocation test used a timer variable as the end of its code sample. Moving the timing work cut that sample short. Its three tests never ran in the first batch.",
+      "why": "A test that stops before its assertions cannot protect frame performance.",
+      "detail": "The replacement uses the final scanner call as its boundary and preserves the allocation threshold. All four simulation engines agree on the candidate’s 14,660 multiplayer steps. The test change and the rest of the suite are being verified."
     }
   ],
   "log": [
@@ -8871,6 +8904,10 @@
     {
       "at": "2026-12-17T09:43:51Z",
       "what": "Now: Build 71 is live. Eight controlled flights linked several launch pauses to browser memory cleanup. Build 72 has passed 52,196 rule comparisons and 819 focused tests. Release checks continue."
+    },
+    {
+      "at": "2026-12-17T10:47:07Z",
+      "what": "Imported 5 items from tl-1217-1046.json (3 added, 2 updated): Checked all pilot shield positions, separated link delay from jitter and verified the shared effect rectangle on real graphics hardware."
     }
   ],
   "playtest": {
