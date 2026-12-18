@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T16:36:12Z",
+  "updated": "2026-12-18T17:20:56Z",
   "now": {
     "at": "2026-12-18T16:36:12Z",
     "text": "Build 78 is live. The private collision changes reduced temporary memory in three 12v12 comparisons. Checking update times and the input-delay memory test before release."
@@ -2562,9 +2562,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "The data scan covers 231,932 components across 3,331 files. The code inventory covers 55,016 functions. Four of 131 review questions are now resolved, most recently the removal of a resting object.",
+      "state": "Review entries fell from 127 to 115 across seven topics. Five checks closed on attachment motion and hit selection. Seven other entries were timing code for the physics engine. The collision calculations they measure still have their own reviews.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
-      "detail": "The 127 open entries have the lowest impact rating and span nine topics. Several can describe parts of one question. Removing a resting object preserved the other bodies’ group through a partial network view. Joining two previously independent groups and moving a compound attachment suddenly still need separate checks."
+      "detail": "The original inventory covers 231,932 components and 55,016 functions. Checking the timing routines found five writers, a counter initializer and a dispatcher. Their labels mention contact and solver work, but those routines only record measurements. The notes now identify the Vindicator’s offset hull and the compressed mesh used for nebulae."
     },
     {
       "id": "silent-mine-blast-conquest",
@@ -2940,7 +2940,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "45 groups of rule and physics fixes have passed focused checks since December 15. Build 78 carries 42. Three are private, covering the collision search for attached shapes, the final bonus on vacant seats and when a missile can seek again after a ship is rebuilt.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 80 passed 54,966 comparisons and 959 tests in 66 files. Four runtimes agreed on all 14,660 multiplayer updates. The release suite flagged memory use in the automatic input delay while a player was dead. The isolated check passed on the laptop. A separate increase in the cost of collision searches was reproducible."
+      "detail": "Build 81 includes the held Builds 79 and 80. All 54,966 comparisons and 972 tests in 69 files passed. The laptop and Xeon recorded the same 14,660 updates. The previous inputs and state digests are unchanged. The separate release suite and cross-browser runs are still in progress."
     },
     {
       "id": "effects-finish-line",
@@ -3241,7 +3241,7 @@
       "title": "Include the full bounds of a shape attached to a moving hull",
       "state": "The previous search could miss a corner after rotation or ignore movement saved before a collision. It missed 256 of 384 constructed overlaps. The fix passed all 384. One saved 12v12 match changed on 128 of 9,240 updates, only in its overlap records.",
       "why": "The first search must include every possible contact before testing the actual shape. An overlooked corner can prevent a collision check entirely.",
-      "detail": "Tests now cover direct moves, turns on both sides of the rotation threshold and restoring a moving attachment from a full or incremental update. A broken copy that forgot a stopped attachment passed the first test. A tiny turn that changed only the attachment’s box exposed it. The real code passed 110 tests in nine files. The wider search still needs its performance check."
+      "detail": "For 485 attachment updates, independent Intel calculations matched all 6,790 values, including the collision cells. Using a body’s origin in place of its center of mass changed 72 sets of cells. Ignoring spin changed 180. Using movement from before a jump changed 120. The checks cover all 15 playable ships plus a Cross match."
     },
     {
       "id": "graphics-moving-tag-cost",
@@ -3725,7 +3725,18 @@
       "title": "Reduce temporary memory used to find collision pairs",
       "state": "The wider collision search raised allocation in one 12v12 Cross test from 389 KB to 416 KB per simulation update. Reusing motion values and mesh positions and avoiding repeated barrier lookups reduced it to 367 KB. A later stretch fell from 271 KB to 229 KB.",
       "why": "Temporary values increase the work the browser must do to reclaim memory. Reducing them can help even when the frame looks identical.",
-      "detail": "A simulated 40 ms connection with a server and one predicting player in the same process used 10.3% fewer bytes per update. The server, received and predicted states matched their respective controls. The timed interval increased from 11.19 to 11.65 ms per update in that run. Repeating timing checks before drawing a speed conclusion."
+      "detail": "Two ships touching at rest went from 104.4 to 6.0 bytes per physics step on the Xeon. The unchanged limit is 64. The laptop measured 6.7. Across 1,714,897 body visits the collision bounds and motion checksums matched. Eight network timing runs had overlapping ranges. A faster frame rate has yet to be demonstrated."
+    },
+    {
+      "id": "rules-multiple-recipients",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-18",
+      "size": "small",
+      "title": "Apply one effect per target and recruit one squad per press",
+      "state": "The mining ring reached the hull and rigid sphere of one unshielded ship. The expected single hit dealt 1.124 damage. A deliberate change that took the last result gave only 0.203. The same checks cover fourteen targets and two separate blasts in one update.",
+      "why": "Several physical shapes can belong to one target. Accepting the wrong result can reduce the damage or apply it twice.",
+      "detail": "The original ring visits every qualifying result. Commandeer stops when it binds one squad. With two eligible squads the project keeps its deliberate choice of the nearest squad. A test that selected the first eligible row instead picked the wrong one. All 52 focused tests passed with the intended behavior."
     }
   ],
   "log": [
@@ -9836,6 +9847,10 @@
     {
       "at": "2026-12-18T16:36:12Z",
       "what": "Now: Build 78 is live. The private collision changes reduced temporary memory in three 12v12 comparisons. Checking update times and the input-delay memory test before release."
+    },
+    {
+      "at": "2026-12-18T17:20:56Z",
+      "what": "Imported 5 items from tl-1218-verified1721.json (1 added, 4 updated): Check attached shapes and overlapping hits and distinguish the original timing reports from collision rules"
     }
   ],
   "playtest": {
