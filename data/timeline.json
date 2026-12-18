@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T04:20:58Z",
+  "updated": "2026-12-18T04:59:48Z",
   "now": {
     "at": "2026-12-18T04:20:58Z",
     "text": "Build 74 remains live. Build 76 passed the full test review and awaits Windows release checks. Build 77 passed the expanded rule checks. The current network work traces hit feedback and the cost of preparing 24 player views."
@@ -2783,9 +2783,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "All 24 clients ran full prediction together in two simulated 18-second tests. Every one of 51,840 accepted views matched. No hard jumps, clock jumps or missed inputs appeared on the clean and 50 ms round-trip links.",
+      "state": "All 24 clients predicted in four simulated tests at 60 Hz. The clean and 50 ms links matched 51,840 accepted views. At 100 ms round trip, 1% loss and ±20 ms jitter were tested separately. Those runs matched 49,120 more. Every seat supplied controls on all measured ticks.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "This is a correctness test in simulated time. Five separate real-time runs kept 24 active clients connected with one to four predicting. They matched 9,656 checks with one unclassified jump. One impaired client could fall to seven updates a second while the others remained above 59."
+      "detail": "The jitter run counted one hard move while a dead ship moved from its wreck to the launch point. Extending the recording confirmed that the server used the same point on update 1,505 and relaunched the ship on 1,508. With loss, the largest correction followed a server-confirmed death. The four measurements lasted 18 seconds each, with no clock jumps. Separate real-time tests used fewer predicting clients."
     },
     {
       "id": "physics-early-return-checks",
@@ -3096,9 +3096,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce delays when preparing 24 separate views",
-      "state": "With 24 recipients, simulated 3% loss and staggered delay, the isolated 9900X server averaged 8.16–8.20 ms per tick over a minute. It spent 5.64–5.68 ms preparing updates. Both runs matched all 540,091 messages including warm-up.",
+      "state": "Across two replays with the same input and 24 recipients, 50 of 53 late updates overlapped memory cleanup. No late tick occurred in both. The direct pause accounts for enough time to bring 20 of those 53 under the 16.67 ms budget.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
-      "detail": "The two runs exceeded 16.67 ms on 24 and 19 of 3,600 measured ticks. Both stayed within two consecutive late ticks. The slowest took 25.26 ms, including 20.76 ms preparing views. Comparing table changes took about 40% of the publication samples. These runs excluded graphics, the gateway and the client prediction workload."
+      "detail": "A separate one-minute measurement averaged 8.16–8.20 ms per server tick. A trial changed how a predicted turn is rounded and stored between updates. It kept the 540,091 outgoing messages identical. Sampled heap allocation during snapshot preparation fell from 981 MB to 883 MB. The trial still needs independent timing and compatibility checks."
     },
     {
       "id": "frame-gc-after-join",
@@ -3613,9 +3613,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Separate damage from touches and check the boundaries of hit reports",
-      "state": "In two simulated matches the report counted 28 zero-damage touches among 38 extra outgoing hits. Eight of 36 missing events were already present before measurement began.",
+      "state": "A revised report retained hits displayed before the timer started and separated 712 server touches that dealt no damage. It matched 3,590 of 3,621 outgoing damage events by attacker and target. All 25 discrepancies with a team confirmation were on the same target and tick.",
       "why": "Predicted hits and confirmed damage can arrive at different times. A boundary in the test should not create a false miss.",
-      "detail": "Compare the events the player saw with those accepted on the server. Some corrections identify the attacking team alone. Check those cases separately before changing combat or hit effects."
+      "detail": "Six more pairs involved matching projectile details under different IDs. Two predicted displays were taken back. The checker preserves strict totals because a team notice does not identify the attacker. Remaining cases and the new explanations are under test."
     }
   ],
   "log": [
@@ -9534,6 +9534,10 @@
     {
       "at": "2026-12-18T04:20:58Z",
       "what": "Now: Build 74 remains live. Build 76 passed the full test review and awaits Windows release checks. Build 77 passed the expanded rule checks. The current network work traces hit feedback and the cost of preparing 24 player views."
+    },
+    {
+      "at": "2026-12-18T04:59:48Z",
+      "what": "Imported 3 items from tl-0459-predict.json (3 updated): Trace the jitter correction to respawn and isolate memory pressure in multiplayer updates."
     }
   ],
   "playtest": {
