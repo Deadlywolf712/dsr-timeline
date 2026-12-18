@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T10:33:54Z",
+  "updated": "2026-12-18T11:04:39Z",
   "now": {
     "at": "2026-12-18T10:33:54Z",
     "text": "Build 76 is live. All four engines matched the Build 78 replay. Running the full suite and tracing two broad-phase overlaps that the earlier filter missed."
@@ -2913,9 +2913,9 @@
       "lane": "building",
       "area": "physics",
       "title": "Verify collision shortcuts against the full calculation",
-      "state": "All 96,636 comparisons matched across five matches and 124 tight-contact scenes. A separate test checked the older fixed-wall routine directly on both sides of a barrier.",
+      "state": "A wider search caught two missed missile and hull pairs in 5,400 updates. The experimental fix matched that search throughout. It also matched all 9,240 updates of a longer 12v12 replay.",
       "why": "Skipping work on distant or sleeping objects must preserve the outcome of the fight.",
-      "detail": "When distant, the full routine records extra cache entries. Motion and contact counts match throughout. By half a unit before contact even the full hashes agree. Current comets use the main collector in ordinary play."
+      "detail": "The previous filter changed 128 saved states in that longer replay. All three versions produced the same 48,672 hit events and 151 deaths. Checking each changed field and timing the cost before deciding which filter to use. The earlier wall and sleep checks still cover 96,636 comparisons."
     },
     {
       "id": "rules-chain-reverse-relay",
@@ -3481,9 +3481,9 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Keep recent controls visible when graphics fall behind",
-      "state": "With the quicker cloud update in both versions, the queue limit reduced the 95th percentile from 171–252 ms to 78–97 ms in four paired flights. The simulation ran at 59.98–60.01 updates per second.",
+      "state": "A headless Diamond flight averaged 59.95 FPS over 641 frames. No frame exceeded 33 ms. At 129 browser callbacks per second, 93 of 94 intervals over 20 ms spanned three callbacks.",
       "why": "A reasonable average frame rate can hide old controls behind several unfinished frames.",
-      "detail": "Three hardware flights had zero, one and one gap over 50 ms. All 250 checked states agreed. A separate device test now starts with three pending frames, restores, and verifies that late completions cannot wake or disable the replacement. Removing only the reset made that check fail."
+      "detail": "A controlled 60 Hz test placed two graphics completions just before a refresh. Two draws began only 0.25 ms apart. We need evidence this happens during play. The 72 ms Crown pause is still open. Earlier paired flights showed that limiting queued work reduced the 95th percentile from 171–252 ms to 78–97 ms."
     },
     {
       "id": "gpu-memory-stalls",
@@ -3514,9 +3514,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Separate server delays from network and client stalls",
-      "state": "On the 9900X a clean client showed local input after 30–46 ms. The matching server state appeared after 97–142 ms. This covers first join, a new round and a rejoin.",
+      "state": "In a local 12v12 match, the first returning control reached the network worker in 0.89 ms and appeared in the game after 77 ms. The next one appeared after 31 ms.",
       "why": "A client can wait for fresh information even if the simulation keeps running at the expected rate.",
-      "detail": "The server stored each control within 19 ms of keyboard delivery. It then waited four to seven simulation ticks for the assigned update. A separate shared Windows launch showed local motion in 27 ms and confirmation after 924 ms. The difference still needs a matched timing test."
+      "detail": "In a separate four-ship match, a press reached the network worker in 5.8 ms but took 149 ms to appear. Prediction stayed eight ticks beyond the local copy of server state. A test that deferred corrections saved three ticks on an input but let the last correction fall 36 ticks behind. That version is out."
     },
     {
       "id": "net-publish-cost",
@@ -9671,6 +9671,10 @@
     {
       "at": "2026-12-18T10:33:54Z",
       "what": "Now: Build 76 is live. All four engines matched the Build 78 replay. Running the full suite and tracing two broad-phase overlaps that the earlier filter missed."
+    },
+    {
+      "at": "2026-12-18T11:04:39Z",
+      "what": "Imported 3 items from tl-1104.json (3 updated): Compare collision search results and separate input delay from display timing."
     }
   ],
   "playtest": {
