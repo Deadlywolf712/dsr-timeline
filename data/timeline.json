@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T18:01:51Z",
+  "updated": "2026-12-18T18:41:32Z",
   "now": {
     "at": "2026-12-18T18:01:51Z",
     "text": "Build 78 is live. Testing Build 82 privately. It addresses a second collision memory cost, scripted parent selection and temporary buffers left behind on a network retry."
@@ -3294,9 +3294,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find the pause several seconds after joining a fight",
-      "state": "In eight local flights on two machines, normal startup led to eight gaps over 33 ms in 149 seconds. The other 149 seconds had none after the test browser collected memory before launching the ship.",
+      "state": "In eight private Chromium flights, the first major cleanup after 30 seconds took 27.65 to 41.30 ms. Delaying the pilot by eight seconds in four trials still put the pause near 30 seconds from page load.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "The order was reversed on both machines. On Diamond the worst intervals were 82.94 and 80.99 ms normally, then 25.17 and 29.78 ms with early cleanup. On Circle, both normal runs crossed 33 ms. The browser’s debugging tools moved the work in this experiment. The game still needs an ordinary-browser fix."
+      "detail": "Moving objects took a median 13.45 ms with ordinary launch timing and 9.59 ms in the delayed group. In two flights a second pause lasted about 38 ms, with more than 28 ms spent tracing reachable objects. The test delay and developer tools are absent from gameplay. Work continues on reducing the cost of the live scene."
     },
     {
       "id": "net-go-churn",
@@ -3624,9 +3624,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep a slow connection from disturbing other pilots",
-      "state": "In both 24-seat impairment tests the delayed pilot recovered to the same update rate as the other 23. The healthy pilots received 55.94 and 57.44 complete updates per second before the delay began, then 56.70 and 57.70 after recovery. All 8,652 view checks passed across these two trials and both controls.",
+      "state": "In two private Build 82 tests, one impaired client received 6.92 and 6.54 updates per second. The other 23 received 58.62 and 57.85. When the impairment ended the client recovered to 56.87 and 57.48.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "The healthy pilots’ temporarily higher rates while one seat was limited match the server’s publication counters. Their median 99th-percentile gap also improved after recovery compared with the start of the same games. The delayed seat’s own 95th-percentile delivery time returned from 280 and 154 ms to 11 and 9 ms. No recovery defect was visible in these local trials."
+      "detail": "Eight 24-client intervals totaled 512 seconds and 16,036 state comparisons with no differences. The server simulated 59.98 to 60.02 ticks per second. Each test used one to three predicting clients with observers in the remaining seats. A full match with 24 independently predicting players still needs its own evidence."
     },
     {
       "id": "net-prediction-distances",
@@ -3756,9 +3756,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "The December 13 audit had 163 open entries. Of those, 41 now have evidence of coverage and seven were performance instrumentation. The remaining 115 form a fixed list with a January 18 review target. New findings are counted separately.",
+      "state": "The January 18 target covers the 115 entries open on December 18. One is verified, 114 remain and zero new entries have been added. The first result covers how the physics tools read a stored center of mass, principal moments, rotation, mass and volume.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The starting list covers 61 collision and contact questions, 29 about the solver and constraints, 15 about sleeping and waking, six about mass and rotation, two about event order and two about object parenting. The review has a separate target from release testing."
+      "detail": "All 49,176 values matched in four captured records and 4,094 constructed records. The offline reader used to lose signed values in typed arrays. Tests catch this, an incorrect sign and a one-bit change in the scale. The gameplay tables stayed identical. Five mass and rotation questions remain alongside 61 collision, 29 constraint, 15 sleep, two event order and two parenting questions."
     }
   ],
   "log": [
@@ -9885,6 +9885,10 @@
     {
       "at": "2026-12-18T18:01:51Z",
       "what": "Now: Build 78 is live. Testing Build 82 privately. It addresses a second collision memory cost, scripted parent selection and temporary buffers left behind on a network retry."
+    },
+    {
+      "at": "2026-12-18T18:41:32Z",
+      "what": "Imported 3 items from tl-1218-control1841.json (3 updated): Verify packed physics data, test one slow connection and measure the cost of browser memory cleanup"
     }
   ],
   "playtest": {
