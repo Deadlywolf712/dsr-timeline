@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T15:16:29Z",
+  "updated": "2026-12-18T15:55:08Z",
   "now": {
     "at": "2026-12-18T15:16:29Z",
     "text": "Build 78 is live. Testing Builds 79 and 80 together. The changed Escape Run recording kept every hit and death. Investigating the 30-second cleanup pause in Chromium."
@@ -2562,9 +2562,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "The original data scan covers 231,932 components across 3,331 files. The review inventory contains 55,016 functions. Checking the collision settings and motion expansion resolved three of 131 review flags.",
+      "state": "The data scan covers 231,932 components across 3,331 files. The code inventory covers 55,016 functions. Four of 131 review questions are now resolved, most recently the removal of a resting object.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
-      "detail": "The 128 open flags have the lowest impact rating and cover nine topics. A flag can describe one part of a larger question. The latest review verified the two collision presets in use and compared motion bounds with recorded ships and a moving asteroid. Compound attachments during a sudden move and at the end of a step still need testing."
+      "detail": "The 127 open entries have the lowest impact rating and span nine topics. Several can describe parts of one question. Removing a resting object preserved the other bodies’ group through a partial network view. Joining two previously independent groups and moving a compound attachment suddenly still need separate checks."
     },
     {
       "id": "silent-mine-blast-conquest",
@@ -2940,7 +2940,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "45 groups of rule and physics fixes have passed focused checks since December 15. Build 78 carries 42. Three are private, covering the collision search for attached shapes, the final bonus on vacant seats and when a missile can seek again after a ship is rebuilt.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The combined private candidate passed 54,966 comparisons and 959 tests across 66 files. All 14,660 multiplayer updates retained the previous results. In a separate Escape Run recording, only two projectile fields changed for 13 updates. The 4,800-update match kept every one of its 8,635 events, including 5,431 hits and 16 deaths."
+      "detail": "Build 80 is packaged for private testing with all 16,233 site files present. The comparison suite passed 54,966 cases and 959 tests in 66 files. Node, Chromium, Firefox and WebKit agreed on all 14,660 multiplayer updates. The separate Escape Run recording kept all 8,635 events, including 5,431 hits and 16 deaths. The full release suite is running."
     },
     {
       "id": "effects-finish-line",
@@ -3118,9 +3118,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Wait for each scripted object’s own trigger",
-      "state": "Starting Group 12 in the fifth lesson sector made eight effect objects live too soon. A second bug let a recreated object inherit the previous copy’s disabled state. Both fixes passed the focused checks.",
+      "state": "Two earlier fixes prevent early starts in the fifth lesson and a stale disabled state on reused objects. A separate private test now covers a child and its parent being deleted just as the parent creates a replacement.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
-      "detail": "Of 836 scripted spawns in lesson tests, 11 repeated while the same template was live. Ten were two-part rewards. One test injected a second instruction before a pilot death. In 14 normally timed cases including 13 deaths, the objective marker appeared once and cleared every time. Both lessons completed, including a failed capture followed by a retry."
+      "detail": "In a constructed sequence, a delayed deletion could remove the replacement child. Giving only the parent a new identity still failed. The full fix passed 52 focused tests. Eight orderings ran twice each on the original simulation, a local copy, a full network restore and an incremental update. No repeat in a normal lesson has been confirmed for this particular sequence."
     },
     {
       "id": "net-late-arrival-death",
@@ -3318,7 +3318,7 @@
       "title": "Catch omitted checks when replaying the original rules",
       "state": "A deliberate removal of the 320 remote-input cases exposed a gap. The previous checker still reported success at 54,116 comparisons. A trial now checks a separate inventory and rejects the incomplete run by name.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The inventory requires 32 groups. A new test detonates three Marksman missile tiers in 96 controlled situations. It caught 62 wrong targets and the corresponding 62 wrong damage recipients on the earlier implementation. Six more headings expose an omitted collision margin. Removing that margin failed five of them. All 102 cases and 612 fields passed with the margin in place."
+      "detail": "The inventory now requires 34 groups. Each group must run its declared cases. For example, 44 cases check a seeker across a ship rebuild or death. A test version that skipped the actual rebuild once passed. After adding an independent check for the returning ship, that version failed all 40 affected cases and kept the four death controls."
     },
     {
       "id": "net-received-clock",
@@ -3703,7 +3703,7 @@
       "title": "Keep a seeker’s timer running when its target is rebuilt",
       "state": "A Consul pod could start looking for a new target on the first update after a rebuild. The original waits until update 30. The correction matched all 44 distinct cases across the four weapon tiers. Previously 32 failed.",
       "why": "A new life can reuse a ship’s slot. Acquiring it immediately can turn a missile toward another pilot almost half a second early.",
-      "detail": "Seven projectiles were tracking a single AI ship as it returned in Escape Run. Only their old target and remaining search time changed. On update 3,963 the previous and corrected recordings agreed again. Node, Chromium and Firefox matched at 577 checkpoints including every changed update. An independent test that skips the rebuild now fails all 40 affected cases. All four death-only controls remain green."
+      "detail": "Seven projectiles were tracking a single AI ship as it returned in Escape Run. Only their old target and remaining search time changed. On update 3,963 the previous and corrected recordings agreed again. Node, Chromium, Firefox and WebKit matched at 577 checkpoints including every changed update. An independent test that skips the rebuild now fails all 40 affected cases. All four death-only controls remain green."
     },
     {
       "id": "physics-sleep-removal",
@@ -9809,6 +9809,10 @@
     {
       "at": "2026-12-18T15:16:29Z",
       "what": "Now: Build 78 is live. Testing Builds 79 and 80 together. The changed Escape Run recording kept every hit and death. Investigating the 30-second cleanup pause in Chromium."
+    },
+    {
+      "at": "2026-12-18T15:55:08Z",
+      "what": "Imported 5 items from tl-1218-checks1556.json (5 updated): Verify four engines on the private build and check what survives a delayed deletion"
     }
   ],
   "playtest": {
