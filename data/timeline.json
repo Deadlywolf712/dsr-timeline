@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T13:55:54Z",
+  "updated": "2026-12-18T14:36:18Z",
   "now": {
     "at": "2026-12-18T13:55:54Z",
     "text": "Build 78 is live. All 75,305 events matched in four replays of the wider collision search. Checking three browsers, ship debris loading and the cost of a recovering connection."
@@ -2938,9 +2938,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Since December 15, 44 groups of rule and physics corrections have passed focused tests. Build 78 carries 42, including delayed asteroid spin, the order of overlapping shots and curved barrier contacts. The collision search and end-of-match Fame changes remain private.",
+      "state": "45 groups of rule and physics fixes have passed focused checks since December 15. Build 78 carries 42. Three are private, covering the collision search for attached shapes, the final bonus on vacant seats and when a missile can seek again after a ship is rebuilt.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "All 54,922 comparisons and 958 tests passed on the combined private candidate. Four saved multiplayer matches had 2,892 changed states. The wider collision search alone reproduced every change. All 75,305 game events matched, including 48,610 hits and 192 deaths. A separate Node replay confirmed each event digest. Cross-browser verification is still running."
+      "detail": "The combined private comparison passed 54,966 cases and 959 tests across 66 files. The laptop and 9900X produced identical multiplayer recordings. The missile correction left all 14,660 recorded multiplayer updates unchanged. A separate Escape Run recording changed for 13 updates and is being reviewed. Complex ties, lifetime boundaries and how the client restores them remain the priority."
     },
     {
       "id": "effects-finish-line",
@@ -3558,9 +3558,9 @@
       "since": "2026-12-16",
       "size": "large",
       "title": "Track browser cleanup after loading",
-      "state": "A 46-second Crown test recorded all 2,703 frame intervals. In three of the seven gaps above 50 ms, browser memory cleanup occupied most of the interval. The largest was 141 ms, with 130 ms in cleanup.",
+      "state": "Four flights without a memory profiler each had a long interval about 18.5 seconds after launch on Cross. Two more flights recorded browser cleanup during 39.96 ms of a 44.47 ms gap and 31.33 ms of a 35.53 ms gap.",
       "why": "Timings from different threads can overlap. A long frame can continue even after the next game state is ready.",
-      "detail": "All seven gaps coincided with samples over 90% CPU use on the shared machine. Two had no measured main-thread collection. The graphics queue held none of the seven. Five other queue wakes occurred. The first live Crown gap still lacks this level of timing."
+      "detail": "Both simulation results were ready in under 4 ms. The game took under 3.7 ms in the preceding frame. No held graphics request or cap skip appeared in either gap. The next experiment will vary when the pilot launches and check whether the interruption follows match time or browser activity."
     },
     {
       "id": "gpu-loading-memory",
@@ -3569,9 +3569,9 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Avoid repeating shader and model preparation while loading",
-      "state": "In one full browser load, preparing ship debris accounted for about 98 MiB of temporary allocations. A second recording with timing probes attributed about 27 MiB to the same function. During this second load, the game prepared 85,199 triangles across the 15 player models.",
+      "state": "New geometry loops produced the same 79 pieces across 15 loaded ships. All 85,199 triangles and their edge weights were checked. A further 148 generated models matched across 1,279,172 values.",
       "why": "Much of the memory the browser has to clean up during the first seconds of play was created while preparing the scene.",
-      "detail": "The separate timing study found nearly seven million comparisons to decide how brightly the torn edges glow. Tests are checking whether smaller geometry functions reduce temporary memory across repeated launches while preserving every triangle, centre and glow weight. These are measurements of loading work. They cannot establish the cause of a later frame delay."
+      "detail": "One trial exceeded the allocation ceiling on the laptop. The revised loop passed under that same ceiling and passed 89 tests plus both type checks, with one skip. In four launches without a memory profiler the original took 111 and 144 ms to prepare the pieces. The newer code took 56 and 114 ms. The ranges overlap. There is no demonstrated steady frame-rate gain."
     },
     {
       "id": "net-publish-delay",
@@ -3624,9 +3624,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep a slow connection from disturbing other pilots",
-      "state": "Four Build 78 sessions with 24 clients passed 8,652 checks. During the delayed link tests the affected pilot received 6.85–7.00 complete updates per second. The other 23 stayed above 57 and the simulation stayed near 60 Hz.",
+      "state": "In both 24-seat impairment tests the delayed pilot recovered to the same update rate as the other 23. The healthy pilots received 55.94 and 57.44 complete updates per second before the delay began, then 56.70 and 57.70 after recovery. All 8,652 view checks passed across these two trials and both controls.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "After recovery the affected seat returned to the same rate as its peers. Between the two windows the median for those peers fell by 1.00 and 1.15 updates per second. The two controls rose by 0.13 and 0.09. No simulation time was lost. Checking whether the extra work of serving the returning seat explains the difference."
+      "detail": "The healthy pilots’ temporarily higher rates while one seat was limited match the server’s publication counters. Their median 99th-percentile gap also improved after recovery compared with the start of the same games. The delayed seat’s own 95th-percentile delivery time returned from 280 and 154 ms to 11 and 9 ms. No recovery defect was visible in these local trials."
     },
     {
       "id": "net-prediction-distances",
@@ -3693,6 +3693,17 @@
       "state": "Removed the spurious match bonus on both an ordinary vacant ship and a visiting crew seat. A bot who takes over still counts as an occupant.",
       "why": "A departed player can leave time on a ship’s record. An empty seat cannot earn an additional win bonus.",
       "detail": "The original separates booking the result from settling existing earnings. Previously earned Fame stays on the record. The team category pass now treats the visiting crew separately. The tests found an error on the ship record. No incorrect account payout was established."
+    },
+    {
+      "id": "rules-seeker-replacement",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Keep a seeker’s timer running when its target is rebuilt",
+      "state": "A Consul pod could start looking for a new target on the first update after a rebuild. The original waits until update 30. The correction matched all 44 distinct cases across the four weapon tiers. Previously 32 failed.",
+      "why": "A new life can reuse a ship’s slot. Acquiring it immediately can turn a missile toward another pilot almost half a second early.",
+      "detail": "The original distinguishes a destroyed target from a live target that fails its lock test. The fix survived prediction copies, full snapshots and incremental updates. A second review found that removing the rebuild action entirely could fool the first version of the test. The revised test caught all 40 missing rebuilds. The four death-only controls stayed green."
     }
   ],
   "log": [
@@ -9771,6 +9782,10 @@
     {
       "at": "2026-12-18T13:55:54Z",
       "what": "Now: Build 78 is live. All 75,305 events matched in four replays of the wider collision search. Checking three browsers, ship debris loading and the cost of a recovering connection."
+    },
+    {
+      "at": "2026-12-18T14:36:18Z",
+      "what": "Imported 5 items from tl-1218-review1436.json (1 added, 4 updated): Verify seeker behavior, check network recovery against pre-delay play and identify two long Cross frames"
     }
   ],
   "playtest": {
