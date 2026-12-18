@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T00:04:09Z",
+  "updated": "2026-12-18T00:40:36Z",
   "now": {
     "at": "2026-12-18T00:04:09Z",
     "text": "Build 74 is live. Build 75 matched 9,569 network checks. A saved replay changed only in the station heading. The new reference passed on one machine. Checking the score display at launch and the staged effects pack before release."
@@ -2753,7 +2753,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "39 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in Build 75 and two are in Build 76.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 75 matched 14,660 replay updates across four engines. Its full checks are running. In private Build 76, five new shield tests failed on the previous code and passed after the fix. All five recorded matches stayed unchanged. The stress match had one changed shield value over 49 updates and the same 170 deaths."
+      "detail": "The combined private candidate passes 52,916 comparisons and 940 tests in 66 files. Five recorded matches played twice each. The four-engine comparison is running. The total counts distinct inputs and situations. It cannot measure what percentage of original rules are understood."
     },
     {
       "id": "effects-finish-line",
@@ -3437,9 +3437,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep a slow connection from disturbing other pilots",
-      "state": "With a delay of 50–150 ms each way and about 3% loss on one link, the affected pilot received 6.92 updates per second in both trials. The other 23 clients received 59.08–59.38. The affected pilot recovered above 58 updates per second.",
+      "state": "The 23 healthy clients in two 24-seat trials received 59.15 and 59.46 updates per second each during the impaired interval. The impaired client received 6.85 in both. All 8,908 checks matched across the two trials and two clean controls.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "Build 74 ran four 68-second tests with two predicting pilots. The first and last were controls. The faulty path lasted 18 seconds in each of the middle two. The comparison covers seconds 24–37 and the recovery window at 44–67. No server ticks were lost. All 8,765 state checks matched."
+      "detail": "During the slower 23-second recovery window, the returning client received 1,328 complete updates. Every other client got 1,328 or 1,329. The host still ran at 60 Hz. The shared rate fell to about 57.74 updates per second. There were no hard snaps or clock jumps. A small shared cost remains possible."
     },
     {
       "id": "net-prediction-distances",
@@ -3459,9 +3459,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep hidden draws from delaying the HUD during a normal join",
-      "state": "A new build reached play in 12.2 seconds solo and 14.8 seconds split screen in one hardware browser. Both ships responded to all four steering changes. The HUD still prepared all 27 solo steps and all 35 split-screen steps.",
+      "state": "With a seat assigned in a running match, the display could wait 83–100 ms before showing the score. The game now refreshes the seated HUD before the first visible draw. In three repeated launches the wait dropped from five, five and six browser frames to zero in each.",
       "why": "Drawing a world that is still covered can leave the GPU too busy to finish the pieces the player will see immediately.",
-      "detail": "The Windows package passed both the solo and split-screen scoreboard checks. A second computer later reported a missing GPU score header at the first launch. The report kept the failure but omitted the dimensions it measured. A new check captures the layout around launch, steering and tab return."
+      "detail": "The two-round tab test also passed after a prolonged absence, a respawn and a reload. A separate headless screenshot missed a known WebGPU color on the test machine. Reading the GPU canvas directly showed the score before and after a forced device loss. All nine score components recovered with the same artwork."
     },
     {
       "id": "tests-runtime-cost",
@@ -3525,9 +3525,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep the network worker independent of game content",
-      "state": "The network worker no longer initializes weapons, physics and maps before opening a connection. Comparable standalone builds dropped from 9,539,266 to 96,919 bytes. The audit removed 20 obsolete permissions and the stricter suite passed all 198 tests.",
+      "state": "A first reply from a new network worker took 235 ms before and 9 ms after in Chromium. Firefox went from 231 ms to 12 ms. Each median uses six starts with an uncached local download. The worker now imports 31 modules instead of 336.",
       "why": "The thread that handles steering and network traffic should be able to start without building another copy of the game registry.",
-      "detail": "Median load across five fresh Node processes per variant fell from 349 to 10 ms. The retained heap increase fell from 33.65 to 0.31 MB. Both versions matched on 17,196 packet samples, 118,408 decoded control frames and 640 repairs. On two machines, 14,660 simulation updates and all 241 periodic check words stayed identical. Browser timing is separate."
+      "detail": "Standalone worker code fell from 9,539,266 bytes to 96,919. The test covers startup through the first reply, before opening a connection. Both versions matched 17,196 packets, 118,408 decoded control frames and 640 repairs. The simulation still loads every map, weapon and collider. A new test prevents importing that registry into the network worker."
     },
     {
       "id": "net-first-input-clock",
@@ -3560,7 +3560,7 @@
       "title": "Explain the changed Crown network replay",
       "state": "One saved comparison failed in the full suite. Across 164 sampled worlds, 570 of 9,099,966 bytes changed. They all describe the rotation of station rings. Enabling the ring correction alone reproduced the new result.",
       "why": "A changed gameplay outcome can move a replay reference. Isolate the difference before updating the expected result.",
-      "detail": "All 3,889 input samples matched across two scenarios. Of 3,873 outbound packets, only the build number in each opening message changed. In both fighting runs the pilot saw 28 hits and lost none. The updated reference passed the laptop check. A second computer is also testing it."
+      "detail": "The updated reference passed on two computers. All 3,889 control samples matched. Of 3,873 outbound packets, only the build number in each opening message changed. The pilot saw 28 hits and lost none. The full review now accounts for 27,450 passes and 193 skips, including a separately required Rust check."
     },
     {
       "id": "load-invalid-effect-textures",
@@ -9434,6 +9434,10 @@
     {
       "at": "2026-12-18T00:04:09Z",
       "what": "Now: Build 74 is live. Build 75 matched 9,569 network checks. A saved replay changed only in the station heading. The new reference passed on one machine. Checking the score display at launch and the staged effects pack before release."
+    },
+    {
+      "at": "2026-12-18T00:40:36Z",
+      "what": "Imported 5 items from tl-active283.json (5 updated): Verified browser worker startup, first-frame HUD timing, 24-client recovery and the revised Crown reference."
     }
   ],
   "playtest": {
