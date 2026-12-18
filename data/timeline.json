@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T07:24:28Z",
+  "updated": "2026-12-18T07:56:23Z",
   "now": {
     "at": "2026-12-18T07:24:28Z",
     "text": "Build 74 remains live. The laptop and Xeon recorded the same five matches. Checking multiplayer recordings and repeated clock corrections. The 9900X is running the wider Build 77 suite."
@@ -1999,7 +1999,7 @@
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
       "state": "The first result among overlapping projectiles depended on table order. Four pairs of Swarm Pods in three fights were tied at the start of a hit. Nine configurations of a model of the original search agreed about all four. The private change corrected three selections and preserved one.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "All seven new cases passed, including movement and network restores. The 24-ship recording changed at update 859. All four engines agreed on the revised fight, including 92 changed event digests. A longer control reproduced all 46,410 checks by changing only two choices. The first affected death moved 17 ticks later in one fight and one tick earlier in another. Separate branches of the original search tree can still produce different orderings."
+      "detail": "A test in the wider suite caught projectile code in the generic collector. Moving it to projectile preparation preserved every one of 46,410 simulation checks and all five saved matches. Separate machines passed the same 139 tests without changing the failing test. Ties across different parts of the collision tree still need evidence."
     },
     {
       "id": "triage-i07",
@@ -3131,7 +3131,7 @@
       "title": "Catch omitted checks when replaying the original rules",
       "state": "A deliberate removal of the 320 remote-input cases exposed a gap. The previous checker still reported success at 54,116 comparisons. A trial now checks a separate inventory and rejects the incomplete run by name.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The full run still passed all 54,436 comparisons and 951 tests. The new inventory checks names, evidence categories, case counts and field counts for 31 groups. A TypeScript error in the temporary test wrapper is undergoing a separate recheck."
+      "detail": "All 54,436 comparisons and 951 tests passed with the inventory in place. The checker verifies the names, evidence types, case counts and field counts of 31 groups. The temporary driver and project TypeScript checks both pass. The driver’s first run had two unrelated type errors."
     },
     {
       "id": "net-received-clock",
@@ -3142,7 +3142,7 @@
       "title": "Find freezes while the browser keeps drawing",
       "state": "A repeat on six-sector Wedge measured 596 ms to local steering. A worker callback that began before the key took 281 ms of elapsed time and 76 ms on the CPU. No major or minor collection overlapped it. The next ten requests replayed 54 steps.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "The paired page and worker clocks agreed to within 0.01 ms. The PC was shared and the test ran at reduced priority. A later run retained its game timings but lost some browser events, so it cannot support the same memory conclusion. First input now has its own regression tests. Further browser verification is pending."
+      "detail": "A controlled test had the simulation worker handle one, two or all waiting batches before a picture. With two instead of one the steering response appeared a frame earlier after four stalls. Sometimes the client then simulated more steps. The test held the schedule fixed and did not measure display latency. No change to network flow control."
     },
     {
       "id": "net-queue-replay",
@@ -3503,9 +3503,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Report a stopped load while waiting for a pilot",
-      "state": "The packaged Build 74 passed the brief return, a 30-second handoff, a second match and a fresh join. The Windows test returned the same ship after 125 ticks of bot control. On the other host the ship was destroyed and the pilot relaunched.",
+      "state": "A private Build 76 test on Windows downloaded all 4,182 expected files, then timed out at the local join. The desktop averaged 97% CPU during sampled connection intervals. The server running on that same PC lost over 32 seconds of simulation time.",
       "why": "A failed launch and a failed return from a hidden tab are separate problems.",
-      "detail": "The first Windows attempt stopped before the tab was hidden. It lacked a terminal error description. The revised tool reports this immediately in three tests. The original failure’s cause remains unknown. Both completed trials used trusted browser events."
+      "detail": "The release remains on hold. A repeat will track the browser clock separately from server ticks, client snapshots and delayed responses. The earlier host and Build 74 checks remain separate from this result."
     },
     {
       "id": "physics-beam-vertical",
@@ -3637,7 +3637,7 @@
       "title": "Keep a backward clock correction from monopolizing the simulation worker",
       "state": "Revising inputs for an already shown tick is an exception to the usual eight-step budget. A controlled test reproduced 25 to 33 steps in one frame request. Spreading them across requests limited each to eight, with matching final states in all 24 tests.",
       "why": "The client has to correct a ship that the player already saw while continuing to process new controls.",
-      "detail": "The trial could take two or three extra requests before displaying the revised control. It stays experimental. Testing a second revision before the first one completes. The earlier Wedge join delay also occurred without a clock jump."
+      "detail": "In 18 further trials, final states agreed but four event streams changed when newer input replaced an earlier prediction. Five repeated corrections could leave the same picture on screen for seven requests. This experiment remains outside the game."
     }
   ],
   "log": [
@@ -9596,6 +9596,10 @@
     {
       "at": "2026-12-18T07:24:28Z",
       "what": "Now: Build 74 remains live. The laptop and Xeon recorded the same five matches. Checking multiplayer recordings and repeated clock corrections. The 9900X is running the wider Build 77 suite."
+    },
+    {
+      "at": "2026-12-18T07:56:23Z",
+      "what": "Imported 5 items from tl-0756-guard.json (5 updated): Moved projectile setup out of generic collision collection and compared recovery under repeated clock changes. Tracked a failed Windows package run."
     }
   ],
   "playtest": {
