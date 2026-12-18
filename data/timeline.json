@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T21:54:11Z",
+  "updated": "2026-12-18T22:35:59Z",
   "now": {
     "at": "2026-12-18T21:54:11Z",
     "text": "Build 78 is live. Build 82 passed the full test suite and is waiting on a packaged browser speed check. The December review has 93 entries left. The new HUD setup used 42% fewer command encoders per scene frame."
@@ -3858,6 +3858,50 @@
       "state": "In a 24-client Crown flight, one frame took 64.21 ms. The simulation worker had an update ready in 5.41 ms. Browser cleanup occupied 51.24 ms before the page read the result.",
       "why": "A ready prediction can reach the screen late when the page is busy. Tick rate alone cannot detect this.",
       "detail": "The server ran at 60.01 ticks per second. The browser paired 2,700 of 2,701 frame requests with responses. The first predicted frame followed each of 166 sampled inputs by one frame. The longest input sample took 19.7 ms. Physical display latency remains unmeasured."
+    },
+    {
+      "id": "gpu-instance-bounds",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Keep the order of transparent effects stable across loads",
+      "state": "The old bounds test compared two invalid results. In a real Babylon sort with draw calls recorded, the same three transparent batches produced six different orders. The private correction produced one order from all six creation sequences.",
+      "why": "Geometry with an invalid center gives the camera no meaningful distance. Transparent objects can overlap differently depending on which asset finished loading first.",
+      "detail": "In a separate check, all 90 test meshes had invalid centers after setup. The change keeps finite template geometry and sorts grouped instances by stable keys within their layer. Four tests failed with the previous code. All 185 focused checks passed with source data. A full browser comparison is queued."
+    },
+    {
+      "id": "tools-table-binds",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Detect material drawing allocations even when the compiler inlines the call",
+      "state": "A Build 83 measurement reported 3.75 bytes per picture against a zero limit. The old file-based check also missed a deliberately retained object in 15 of 16 samples. The revised check caught all 16 and all 16 clean samples were zero.",
+      "why": "A fast function can be combined with its caller. The memory profiler can then assign its cost to a different source file.",
+      "detail": "The new test lets pending compiler work finish before the measurement and keeps the existing file check. It also measures all allocations in a separate loop of material draws. No production browser flags or thresholds changed. The release review retains the original failure."
+    },
+    {
+      "id": "gpu-hud-delayed-write",
+      "lane": "built",
+      "area": "graphics-and-speed",
+      "since": "2026-12-18",
+      "size": "small",
+      "title": "Keep late cockpit panel updates through an interrupted draw",
+      "state": "Private Build 84 keeps a late panel update pending until the GPU call succeeds. A new value can still replace it before the retry.",
+      "why": "A cockpit message can mark itself clean before the drawing code gets a texture. If that call fails, the old picture can remain until something else changes.",
+      "detail": "Forced failures during texture acquisition and queue submission both lost the panel on the previous code. The updated path passed 163 focused checks on the Xeon and 54 on the laptop, with some overlap."
+    },
+    {
+      "id": "physics-active-joints",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Distinguish a real wake from repeated activation",
+      "state": "All 737 plane constraints start enabled. None of the 184,948 event links and 38,142 named references in the supplied data points directly to one. Repeating an activation leaves sleeping objects alone. Re-enabling a disabled joint wakes its group.",
+      "why": "Collision partners can go to sleep together. Moving, waking and removing one object are different operations.",
+      "detail": "Fifteen original-engine trials covered 52 bodies. The game reproduced the measured group timing through a network restore. A separate experiment placed a sleeping body between two resting groups. Checking how that path can arise in the game remains open."
     }
   ],
   "log": [
@@ -10032,6 +10076,10 @@
     {
       "at": "2026-12-18T21:54:11Z",
       "what": "Now: Build 78 is live. Build 82 passed the full test suite and is waiting on a packaged browser speed check. The December review has 93 entries left. The new HUD setup used 42% fewer command encoders per scene frame."
+    },
+    {
+      "at": "2026-12-18T22:35:59Z",
+      "what": "Imported 4 items from tl-1218-bounds2236.json (4 added): Record the transparent ordering correction, late panel retry and the wake and allocation checks"
     }
   ],
   "playtest": {
