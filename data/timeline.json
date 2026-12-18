@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T02:34:05Z",
+  "updated": "2026-12-18T03:10:04Z",
   "now": {
     "at": "2026-12-18T02:34:05Z",
     "text": "Build 74 stays live. The combined release passed six of the first seven test groups. Three tests in one harness reached the new HUD path without providing its seat state. Checking the repair while the other groups run. Two hosts reproduced all four multiplayer recordings for the delayed asteroid change."
@@ -2810,9 +2810,9 @@
       "lane": "follow-up",
       "area": "tools-and-tests",
       "title": "Check whether the frame and gate memory limits hold under load",
-      "state": "Both allocation failures passed in isolation on the original machine and the second one. The frame meter measured 16.2 bytes per refresh against its 24-byte limit on the first machine. No limit changed.",
+      "state": "An overlapping HUD test measured 2.012 bytes per frame against a strict 2-byte limit. In 18 fresh runs on two other machines the sampled amount was zero. Keeping one small object per frame on purpose measured over 32 bytes on each.",
       "why": "A noisy check can hide a real allocation that makes a long frame more likely.",
-      "detail": "The initial full run and both repeats are recorded separately in Landing 49. The remaining question is how to make the allocation measurements robust to compiler startup without overlooking a genuine regression."
+      "detail": "The candidate completes any pending compilation before taking the sample. The 16,000 warm-up calls, 6,000 measured frames and limit are unchanged. A separate guard now follows the light through the shared beam calculation. A new test checks a seat handover followed by steady flight. The laptop passed all 231 related checks. The original machine is queued for the same set."
     },
     {
       "id": "physics-mesh-key-memory",
@@ -3437,9 +3437,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep a slow connection from disturbing other pilots",
-      "state": "The 23 healthy clients in two 24-seat trials received 59.15 and 59.46 updates per second each during the impaired interval. The impaired client received 6.85 in both. All 8,908 checks matched across the two trials and two clean controls.",
+      "state": "Across four 24-client games on the combined candidate, all 8,795 checks matched. With added delay and loss on one client, the other 23 received 59.08–59.38 complete updates per second. The impaired client received 6.92 and 6.69. No game time was lost.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "During the slower 23-second recovery window, the returning client received 1,328 complete updates. Every other client got 1,328 or 1,329. The host still ran at 60 Hz. The shared rate fell to about 57.74 updates per second. There were no hard snaps or clock jumps. A small shared cost remains possible."
+      "detail": "During the following 23-second windows the returning client received 1,310 and 1,355 complete updates. Healthy clients got 1,308–1,310 and 1,355 respectively. Both pilots predicted. The remaining clients sent controls and received independent views. Part of the run overlapped a second test, so this measures recovery under load. It does not establish maximum server capacity."
     },
     {
       "id": "net-prediction-distances",
@@ -3461,7 +3461,7 @@
       "title": "Keep hidden draws from delaying the HUD during a normal join",
       "state": "With a seat assigned in a running match, the display could wait 83–100 ms before showing the score. The game now refreshes the seated HUD before the first visible draw. In three repeated launches the wait dropped from five, five and six browser frames to zero in each.",
       "why": "Drawing a world that is still covered can leave the GPU too busy to finish the pieces the player will see immediately.",
-      "detail": "The two-round tab test also passed after a prolonged absence, a respawn and a reload. A separate headless screenshot missed a known WebGPU color on the test machine. Reading the GPU canvas directly showed the score before and after a forced device loss. All nine score components recovered with the same artwork."
+      "detail": "The two-round tab test also passed after a prolonged absence, a respawn and a reload. A separate headless screenshot missed a known WebGPU color on the test machine. Reading the GPU canvas directly showed the score before and after a forced device loss. All nine score components recovered with the same artwork. The new regression check exercises both the first seated frame and the following frame."
     },
     {
       "id": "tests-runtime-cost",
@@ -9499,6 +9499,10 @@
     {
       "at": "2026-12-18T02:34:05Z",
       "what": "Now: Build 74 stays live. The combined release passed six of the first seven test groups. Three tests in one harness reached the new HUD path without providing its seat state. Checking the repair while the other groups run. Two hosts reproduced all four multiplayer recordings for the delayed asteroid change."
+    },
+    {
+      "at": "2026-12-18T03:10:04Z",
+      "what": "Imported 3 items from tl-0310-pilot-hud.json (3 updated): Record 96 independent connection traces and isolate two page test problems."
     }
   ],
   "playtest": {
