@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T11:42:48Z",
+  "updated": "2026-12-18T12:21:12Z",
   "now": {
     "at": "2026-12-18T11:42:48Z",
     "text": "Build 76 remains live. All 24 package scenes passed after one Wedge retry. Seven normal starts passed as well. Investigating the original timeout and a separate duplicate impact during replay."
@@ -3492,9 +3492,9 @@
       "since": "2026-12-16",
       "size": "large",
       "title": "Track browser cleanup after loading",
-      "state": "In four local Diamond flights, five of the seven frames over 50 ms overlapped major browser memory cleanup. One 86 ms interval included a 70.5 ms collection on the main thread.",
+      "state": "A 46-second Crown test recorded all 2,703 frame intervals. In three of the seven gaps above 50 ms, browser memory cleanup occupied most of the interval. The largest was 141 ms, with 130 ms in cleanup.",
       "why": "Timings from different threads can overlap. A long frame can continue even after the next game state is ready.",
-      "detail": "The other two gaps reached 175 and 52 ms without a main-thread collection. The worker had published within five milliseconds in both. No new pipeline appeared in either interval. These are traced desktop flights, not player-wide statistics."
+      "detail": "All seven gaps coincided with samples over 90% CPU use on the shared machine. Two had no measured main-thread collection. The graphics queue held none of the seven. Five other queue wakes occurred. The first live Crown gap still lacks this level of timing."
     },
     {
       "id": "gpu-loading-memory",
@@ -3635,9 +3635,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Catch shots that graze a curved barrier above or below their centre",
-      "state": "A curved shield caught a shot in the seven-sector Comet fight. The centre of the shot passed 1.966 units from the shield. Its radius was 2. The old code missed it. Counting the six-point hit moved one death from tick 1,905 to 1,861. Switching only the cast at tick 1,772 reproduced the change.",
+      "state": "Freeplay exposed 104 consecutive beam contacts against a curved shield. The previous slice put every contact too far inside. With the mesh fix, all 104 reached the right distance to within 0.001 units.",
       "why": "The first point of contact on a curved face can be above or below the centre of a shot. A section at the very top can even shrink to a single point.",
-      "detail": "Two independent calculations with the original triangles checked 20 selected casts. The revised code met the existing tolerance in every case. The previous code missed it seven times. The earlier 3,067-query study had 1,297 out of tolerance before the fix and none after. Two new tests preserve the first changed beam and the decisive shot. Waiting for combined verification."
+      "detail": "The old and new simulations agreed on target, damage, health and final state. Only the beam length and contact coordinates moved. The reviewed replay fingerprint changed for one seed. The other seed held. The follow-up ran 160 passing tests with one skipped."
     },
     {
       "id": "net-revision-budget",
@@ -3657,9 +3657,20 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Keep corrected rapid volleys from playing an impact twice",
-      "state": "A test with shots three ticks apart and a two-tick change to their firing time reproduced one extra impact. A simple preference for older shots failed when delivery order reversed.",
+      "state": "The old client reported too many effects in 525 of 11,705 generated comparisons. The revised matcher agreed with an independent count in every case, including volleys received out of order.",
       "why": "When the firing time shifts, a replay can mistake the next bullet for a shot the player already saw.",
-      "detail": "Checking short and long volleys in both directions. Each impact already shown must stay silent on replay, while the next new bullet still gets its effect."
+      "detail": "Shifting a rapid volley by two ticks can spend the next shot’s record. The new code reassigns those matches when necessary. A chain cannot reach behind a restored state to silence a new shot. Testing longer games before integration."
+    },
+    {
+      "id": "gpu-scenery-bands",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-18",
+      "size": "small",
+      "title": "Prepare terrain outlines without rescanning every edge",
+      "state": "Across nine maps, preparation of the filled terrain sections took 12.5 ms instead of 29.2 ms on the Xeon. Sampled allocation in the same loop fell from 52.8 MB to 11.7 MB.",
+      "why": "Preparing terrain while the arena loads creates short-lived arrays and repeatedly visits edges far from the current section.",
+      "detail": "All 38,004 pieces of real terrain and 12,791 pieces in generated tests retained their exact coordinates and drawing order. These are totals across a loading exercise. The effect on whole-match pauses is still unmeasured."
     }
   ],
   "log": [
@@ -9698,6 +9709,10 @@
     {
       "at": "2026-12-18T11:42:48Z",
       "what": "Now: Build 76 remains live. All 24 package scenes passed after one Wedge retry. Seven normal starts passed as well. Investigating the original timeout and a separate duplicate impact during replay."
+    },
+    {
+      "at": "2026-12-18T12:21:12Z",
+      "what": "Imported 4 items from tl-1221.json (1 added, 3 updated): Verify the Freeplay beam, rapid impact delivery, terrain preparation and a 46-second Crown trace."
     }
   ],
   "playtest": {
