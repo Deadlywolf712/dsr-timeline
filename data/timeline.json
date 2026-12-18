@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T04:59:49Z",
+  "updated": "2026-12-18T05:28:24Z",
   "now": {
     "at": "2026-12-18T04:59:49Z",
     "text": "Build 74 remains live. The Windows release checks are waiting for lighter desktop use. All four simulated 24-pilot runs matched every accepted view. The hard jump was a respawn relocation. Testing lower memory use during snapshot preparation."
@@ -3096,9 +3096,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce delays when preparing 24 separate views",
-      "state": "Across two replays with the same input and 24 recipients, 50 of 53 late updates overlapped memory cleanup. No late tick occurred in both. The direct pause accounts for enough time to bring 20 of those 53 under the 16.67 ms budget.",
+      "state": "In two runs with the same commands, 50 of 53 late updates overlapped memory cleanup. Removing just the measured pause would put 20 of those 53 back under the 16.67 ms budget. No tick was late in both runs.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
-      "detail": "A separate one-minute measurement averaged 8.16–8.20 ms per server tick. A trial changed how a predicted turn is rounded and stored between updates. It kept the 540,091 outgoing messages identical. Sampled heap allocation during snapshot preparation fell from 981 MB to 883 MB. The trial still needs independent timing and compatibility checks."
+      "detail": "The 24-player server averaged 8.16–8.20 ms per update in a separate one-minute trial. An experimental change to how it predicts heading reduced sampled allocations for preparing updates from 981 to 877 MB per minute. All 540,091 messages matched. A separate paired test found no reliable speed gain. A shared function raised allocations to 1,170 MB and was rejected."
     },
     {
       "id": "frame-gc-after-join",
@@ -3448,9 +3448,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "In five local 24-client matches on Build 73, 9,617 views agreed. Over 14 combined minutes of pilot prediction we saw no hard snaps or clock jumps. The largest adjustment before smoothing was 2.83 units.",
+      "state": "In five private Build 76 matches, all 9,656 checked views agreed. The predicting clients logged 14 combined minutes with zero clock jumps. The largest ordinary position correction was 0.215 units or less. One hard correction needs a trace.",
       "why": "A long gap between server updates does not tell us how far a player’s own ship had to move after prediction.",
-      "detail": "The largest pilot 99th percentile was about 0.0045 units. Update gaps reached 72 ms for predicting clients and 243 ms for others. Up to four clients predicted at once. The 24-client tests leave open the cost of 24 independent predictors."
+      "detail": "One to four pilots predicted while all 24 sent controls over real local connections. The largest gap for a predicting client was 99 ms. The hard correction involved a different ship from the respawn identified in a separate simulated test. Its cause is still open."
     },
     {
       "id": "gpu-loading-hud-overlap",
@@ -3580,9 +3580,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Count only hard jumps that reach a displayed picture",
-      "state": "The old report counted some moves that canceled and missed smaller moves that added up. The new report follows the final decision about what a player sees. Two machines agreed on all 4,800 artificial pictures and 11,917 rewinds.",
+      "state": "On two machines, the new report matched all 4,800 artificial pictures across 11,917 rewinds. It also labels a dead ship returning to the current launch camera point separately from a jump during flight.",
       "why": "We need to know when a pilot actually saw a ship jump, including a correction started while a worker was idle.",
-      "detail": "Eleven regressions failed on the old code and passed on the revised version, including two checks of the first two pictures read from the worker. The stress test used one or two local pilots and 24 ships. Movement and displayed offsets stayed identical with the probe off and on. The cases deliberately force jumps and cannot show how often they occur in ordinary games."
+      "detail": "The old report failed four new checks. The fix kept the raw movement and passed 140 focused tests on one machine and 78 on a second. In the 24-pilot jitter test, a dead ship moved 1,301 units and the camera held its position. The camera calculation cannot prove when the graphics card displayed a frame."
     },
     {
       "id": "physics-delayed-rocks",
@@ -3613,9 +3613,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Separate damage from touches and check the boundaries of hit reports",
-      "state": "A revised report retained hits displayed before the timer started and separated 712 server touches that dealt no damage. It matched 3,590 of 3,621 outgoing damage events by attacker and target. All 25 discrepancies with a team confirmation were on the same target and tick.",
+      "state": "The revised report matched 3,590 of 3,621 outgoing damage events by attacker and target. It separates 712 harmless touches and keeps hits displayed during warm-up. For 25 of the 31 unmatched events the team, victim and tick agreed, but the message omitted the attacker.",
       "why": "Predicted hits and confirmed damage can arrive at different times. A boundary in the test should not create a false miss.",
-      "detail": "Six more pairs involved matching projectile details under different IDs. Two predicted displays were taken back. The checker preserves strict totals because a team notice does not identify the attacker. Remaining cases and the new explanations are under test."
+      "detail": "Six remaining pairs had matching projectile details under different IDs. Ten displays had no strict match, including those six, two withdrawals and two under investigation. These explanations stay separate from the strict match count. The new checks cover measurement boundaries, duplicates and missing identities."
     }
   ],
   "log": [
@@ -9542,6 +9542,10 @@
     {
       "at": "2026-12-18T04:59:49Z",
       "what": "Now: Build 74 remains live. The Windows release checks are waiting for lighter desktop use. All four simulated 24-pilot runs matched every accepted view. The hard jump was a respawn relocation. Testing lower memory use during snapshot preparation."
+    },
+    {
+      "at": "2026-12-18T05:28:24Z",
+      "what": "Imported 4 items from tl-0528-cost.json (4 updated): Checked the respawn camera and damage reports. Compared server memory use on the same 24-client replay."
     }
   ],
   "playtest": {
