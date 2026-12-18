@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T13:00:21Z",
+  "updated": "2026-12-18T13:17:56Z",
   "now": {
     "at": "2026-12-18T13:00:21Z",
     "text": "Build 76 is live. The Build 78 suite finished with 27,531 tests passing after three reruns and 193 skipped. Checking a larger multiplayer flight before release. Build 79 remains private."
@@ -2128,9 +2128,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
-      "state": "The first result among overlapping projectiles depended on table order. Four pairs of Swarm Pods in three fights were tied at the start of a hit. Nine configurations of a model of the original search agreed about all four. The private change corrected three selections and preserved one.",
+      "state": "Build 78 picks between shots that overlap at the start of an update using the collision bounds before movement. Across four ties between Swarm Pods in three fights, nine configurations of a model of the original search agreed. The fix changed three selections and preserved one.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "A new missile entering between two older shots could make the result depend on a third missile that was never hit. Including it from the moment of insertion corrected the affected cases in a 96-detonation comparison. The real attack and the query chose the same target every time. All 46,410 simulation checks and all five reference games stayed unchanged."
+      "detail": "A separate private fix now includes a missile as soon as it launches. A third missile can change which of two other missiles gets hit. The previous version agreed on 34 of 96 detonations. The fix agreed on all 96. The order of shots spanning different parts of the search tree and other kinds of tied targets still need review."
     },
     {
       "id": "triage-i07",
@@ -2872,9 +2872,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "44 groups of rule and physics fixes have passed focused checks since December 15. Build 76 carries 39. The five private groups cover delayed asteroid spin, overlapping projectiles, curved shields, collision search bounds and end-of-match Fame.",
+      "state": "Since December 15, 44 groups of rule and physics corrections have passed focused tests. Build 78 carries 42, including delayed asteroid spin, the order of overlapping shots and curved barrier contacts. The collision search and end-of-match Fame changes remain private.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The last full rules comparison had 54,922 cases and 958 tests. The new Fame checks are separate. Two incorrect 122-point awards to vacant seats were reproduced. The fix passed 86 focused checks, with no change to the five recordings or 46,410 simulation samples compared against the preceding collision revision."
+      "detail": "Build 78 passed 54,436 comparisons. The private search revision passed 54,922 comparisons, including 384 new checks of the edges of moving shapes. Separate Fame tests reproduced two incorrect awards of 122 points to empty seats. Each set of related corrections counts as one group, regardless of how many cases exercise it."
     },
     {
       "id": "effects-finish-line",
@@ -3261,9 +3261,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "The live Crown flight averaged 59.61 FPS over 635 frames with gaps of 44.47 and 72.22 ms. The smaller gap included 34.73 ms of rendering work. The larger gap recorded only 5.53 ms of main game work. A repeated frame or a late correction needs its own timing evidence.",
+      "state": "The live Build 78 flight on Crown averaged 59.16 FPS over 630 frames. Three intervals exceeded 33 ms. The longest was 59.78 ms, with 5.56 ms inside the main game loop. The live measurement alone cannot explain the remaining time.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "One fully rendered 24-seat test rejoined Wedge during active play. The network worker received the first input in 0.89 ms. The picture request reached simulation at 26.73 ms and published at 57.07 ms. The page finished reading at 61.66 ms and first observed the turn at 77.16 ms. A later turn took 30.58 ms. The slower Windows example took 224 ms. More measurements are needed to explain the difference."
+      "detail": "A separate 24-seat match averaged 59.98 FPS with one fully rendered browser, three other predicting clients and 20 observers. A 45.31 ms gap coincided with 37.29 ms of garbage collection. On a heavily loaded Windows machine, three of seven long gaps overlapped collection for most of their duration. Other causes are still under review."
     },
     {
       "id": "net-queue-replay",
@@ -3382,9 +3382,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce temporary memory while preparing player views",
-      "state": "An additional 24-client test reused 350,608 temporary buffers out of 356,718 requests. The measured pool held 1.17 MB of idle payloads. All 534,629 datagrams and the ordered messages matched.",
+      "state": "Build 78 reuses the last sizes of the tables in each player view and avoids temporary objects in the turn calculation. This cut sampled allocations from 981 to 849 MB per simulated minute. All 191,785 messages matched in a test that filled returned buffers with invalid data.",
       "why": "Each of the 24 player views can add work and garbage to the same server update.",
-      "detail": "In separate measured minutes on the Xeon, temporary allocation for snapshots went from 769 MB to 725 MB. Idle payloads and writer views now clear between matches. The size of a network packet does not change. Overall CPU savings remain uncertain."
+      "detail": "A further private change reused 350,608 of 356,718 temporary arrays in 24-client tests. All 534,629 datagrams and the ordered messages matched. Sampled allocation on a different workload went from 769 to 725 MB per simulated minute. The 1.17 MB of idle payloads clear between matches. Allocation measures temporary memory created over time. Network packet sizes were unchanged."
     },
     {
       "id": "tests-rule-effects-across-match",
@@ -9736,6 +9736,10 @@
     {
       "at": "2026-12-18T13:00:21Z",
       "what": "Now: Build 76 is live. The Build 78 suite finished with 27,531 tests passing after three reruns and 193 skipped. Checking a larger multiplayer flight before release. Build 79 remains private."
+    },
+    {
+      "at": "2026-12-18T13:17:56Z",
+      "what": "Imported 9 items from tl-1218-live78.json (9 updated): Publish Build 78 flight results and keep the open frame delay and projectile checks visible"
     }
   ],
   "playtest": {
