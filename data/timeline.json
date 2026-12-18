@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T00:40:37Z",
+  "updated": "2026-12-18T01:20:51Z",
   "now": {
     "at": "2026-12-18T00:40:37Z",
     "text": "Build 74 stays live while the combined changes are tested. The first score display now arrives five to six frames earlier in the measured joins. The network worker starts in 9 ms in Chromium and 12 ms in Firefox on local tests. Checking the combined multiplayer recordings across four engines."
@@ -2753,7 +2753,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "39 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in Build 75 and two are in Build 76.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The combined private candidate passes 52,916 comparisons and 940 tests in 66 files. Five recorded matches played twice each. The four-engine comparison is running. The total counts distinct inputs and situations. It cannot measure what percentage of original rules are understood."
+      "detail": "In private Build 76, four engines agreed on all 14,660 multiplayer updates, including the raw values. The full simulation trace matched all 46,410 checkpoints. All five saved matches reproduced twice. The rules comparison covered 52,916 inputs and 940 tests. The separate delayed asteroid fix is under review."
     },
     {
       "id": "effects-finish-line",
@@ -2783,9 +2783,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Five Build 75 matches ran at 59.99–60.01 simulation ticks per second. All 24 clients sent controls. Every one of the 9,569 checked views matched. No simulation time was dropped.",
+      "state": "Five matches on the combined candidate kept all 24 clients connected. The host ran at 59.99–60.01 ticks per second and sent 54.08–59.55 updates per second. All 9,656 checked views matched. No simulation time was lost.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "One to four clients ran prediction. In 14 combined minutes they had zero hard snaps or clock jumps. The longest gap between received updates was 81.6 ms for a predicting player and 196.0 ms for a client without prediction. Host and clients shared six logical CPUs on one test machine. Publication averaged 55.4–59.3 updates per second."
+      "detail": "One to four clients ran prediction. Across 14 combined minutes there was one hard jump and no clock jumps. The old counter includes relaunches and kept no position history for that event. Added instrumentation to investigate. Separately, one minute of Circle combat produced 3,600 frames with one 34.5 ms interval and none above 50 ms."
     },
     {
       "id": "physics-early-return-checks",
@@ -3527,7 +3527,7 @@
       "title": "Keep the network worker independent of game content",
       "state": "A first reply from a new network worker took 235 ms before and 9 ms after in Chromium. Firefox went from 231 ms to 12 ms. Each median uses six starts with an uncached local download. The worker now imports 31 modules instead of 336.",
       "why": "The thread that handles steering and network traffic should be able to start without building another copy of the game registry.",
-      "detail": "Standalone worker code fell from 9,539,266 bytes to 96,919. The test covers startup through the first reply, before opening a connection. Both versions matched 17,196 packets, 118,408 decoded control frames and 640 repairs. The simulation still loads every map, weapon and collider. A new test prevents importing that registry into the network worker."
+      "detail": "In the actual packages the worker shrank from 9,571,053 to 97,784 bytes, or 811,933 to 28,594 with Brotli. Decompression reproduced the exact JavaScript in both cases. Neither worker imports another script. The standalone comparison matched 17,196 packet samples, 118,408 decoded control frames and 640 repairs. The simulation still loads the full registry."
     },
     {
       "id": "net-first-input-clock",
@@ -3572,6 +3572,28 @@
       "state": "Corrupt KTX2 data caused three unnecessary waits before the PNG could load. The private change reduced the invalid-file test from 4.33 seconds to 50 ms on one machine. A separate check confirmed that a temporary HTTP 503 still retried and recovered.",
       "why": "A player should be able to keep loading when an effect has a working backup image. The game still needs to retry temporary network errors.",
       "detail": "The loader now uses the same HTTP policy as structure models. A missing file or decode failure goes straight to the PNG. Tests include the actual texture decoder with deliberately mislabeled bytes. This timing measures the failure path. It says nothing about the speed of a normal download."
+    },
+    {
+      "id": "tests-published-corrections",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Count only hard jumps that reach a displayed picture",
+      "state": "Five targeted checks exposed incorrect counts. Two small corrections could add up to a real jump that the report missed. Two larger moves could cancel each other before the picture appeared and still be counted twice.",
+      "why": "We need to know when a pilot actually saw a ship jump, including a correction started while a worker was idle.",
+      "detail": "A trial receives the final decision from the code that smooths or snaps a ship. All 87 related checks passed in the first run. Testing the reported distance across several rewinds and the difference between a new life and a same-life correction."
+    },
+    {
+      "id": "physics-delayed-rocks",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Keep asteroid rotation stable when a capital ship arrives",
+      "state": "In 92 seeded tests, changing the arrival time changed the spin of the same asteroids. The trial matches the original sector calculation for all 2,591 rocks at both arrival times.",
+      "why": "The original prepares a sector from its saved seed before the capital ship arrives. Delaying the activation should not reroll the objects inside it.",
+      "detail": "Thirteen simulated arrivals matched 348 asteroid spins across 12 templates. Rewinding over the activation reproduced all 312 subsequent updates checked. Two longer bot battles changed. In both, the first different aim was at a rotating rock. Reviewing those outcomes separately."
     }
   ],
   "log": [
@@ -9442,6 +9464,10 @@
     {
       "at": "2026-12-18T00:40:37Z",
       "what": "Now: Build 74 stays live while the combined changes are tested. The first score display now arrives five to six frames earlier in the measured joins. The network worker starts in 9 ms in Chromium and 12 ms in Firefox on local tests. Checking the combined multiplayer recordings across four engines."
+    },
+    {
+      "at": "2026-12-18T01:20:51Z",
+      "what": "Imported 5 items from tl-verified285.json (2 added, 3 updated): Checked the shipped worker bytes and isolated separate faults in correction reporting and delayed asteroid spin."
     }
   ],
   "playtest": {
