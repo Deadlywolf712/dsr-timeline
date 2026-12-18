@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T20:11:03Z",
+  "updated": "2026-12-18T20:41:29Z",
   "now": {
     "at": "2026-12-18T20:11:03Z",
     "text": "Build 78 is live. Seven of 13 release test groups have passed for Build 82. Private Build 83 is testing script lifetimes and lower memory use for effects. The GPU timing run is queued."
@@ -3120,7 +3120,7 @@
       "title": "Wait for each scripted object’s own trigger",
       "state": "The new original-file check takes about four seconds on the Xeon. It matches all 7,661 unambiguous local parent choices across 334 packages. That includes 7,556 templates and 105 objects already present at load time.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
-      "detail": "The check reads 11,196 creation links. A deliberately incorrect shortcut changed ten parent choices and failed on a blast cannon. Three visual effects have four possible senders each and one test link has no local target. The companion check counts the separate owner selections for all 958 spawners."
+      "detail": "The source check distinguishes 7,556 templates from 105 already present objects across 11,196 creation links. It exposed ten wrong results when a test used the original file parent after a sender had moved. It also checks 958 spawners. Three client effects with multiple senders and one unmatched video test link are tracked explicitly."
     },
     {
       "id": "net-late-arrival-death",
@@ -3756,9 +3756,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "Two of the 115 entries open on December 18 are verified. 113 remain for the January 18 target. No new address has joined the open list. The two results cover reading packed physics data and removing event listeners. Separate bugs are tracked on their own cards.",
+      "state": "98 of the original 115 entries remain. Three have direct behavior coverage. Fourteen are engine routines for shape types absent from the observed game data and creation paths. No new addresses are open. Separately, 50 groups of gameplay corrections have passed focused tests since December 15. Of those, 42 are live.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The open questions cover 61 collision functions, 29 solver and constraint functions, 15 about sleeping and waking, five about mass and rotation, one about event delivery and two about parenting. We count concrete rule changes separately. From December 15, 49 groups of corrections passed focused tests. Of those, 42 are live and seven are private."
+      "detail": "The open set includes 47 collision queries, 29 solver and constraint functions, 15 sleeping and waking functions, five mass and rotation functions, one event delivery question and one question about inactive parents. The working target for the fixed list is January 18. Newly found bugs have their own cards."
     },
     {
       "id": "gpu-shared-hud-pass",
@@ -3803,6 +3803,17 @@
       "state": "The two draw groups each keep a single box for the same fixed rectangle. In a test of 45 batches the number of JavaScript objects reachable through their bounds fell from 1,755 to 78. Their actual shape and per-view instance buffers remain independent.",
       "why": "Hundreds of identical bounds leave extra objects for the browser to trace and move during cleanup.",
       "detail": "The new tests exercise all 15 nonempty combinations of four views, growing one buffer while a sibling stays untouched, and disposing a second group. The Xeon passed 114 checks. The memory count comes from a CPU test. Changes in real frame time remain unmeasured."
+    },
+    {
+      "id": "physics-shape-coverage",
+      "lane": "built",
+      "area": "rules",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Distinguish the collision shapes the game creates",
+      "state": "Traced 14 library routines to dynamic compound shapes or height fields. Neither appeared in the shipped shape inventory or normal game construction paths. The moving Vindicator uses a static compound. Nebulae use compressed meshes. Those paths stay under review.",
+      "why": "A broad library label can point to a different algorithm than the one a player actually encounters.",
+      "detail": "The scan covered 10,213 extracted files, 3,068 collider components and 41 collision meshes. Tests guard the inventory and the original files. A new loader, capture or asset using either family reopens the corresponding entries. These 14 classifications do not count as gameplay fixes."
     }
   ],
   "log": [
@@ -9953,6 +9964,10 @@
     {
       "at": "2026-12-18T20:11:03Z",
       "what": "Now: Build 78 is live. Seven of 13 release test groups have passed for Build 82. Private Build 83 is testing script lifetimes and lower memory use for effects. The GPU timing run is queued."
+    },
+    {
+      "at": "2026-12-18T20:41:29Z",
+      "what": "Imported 3 items from tl-1218-shapes2041.json (1 added, 2 updated): Confirm generated parent coverage and the two unused collision families"
     }
   ],
   "playtest": {
