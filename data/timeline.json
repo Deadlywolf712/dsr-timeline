@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T22:36:00Z",
+  "updated": "2026-12-18T23:26:24Z",
   "now": {
     "at": "2026-12-18T22:36:00Z",
     "text": "Build 78 remains live. Build 82 awaits the packaged browser check. The 93 remaining reviews include 15 sleep and wake questions. Private Build 84 fixed the ordering of transparent batches and retries interrupted cockpit draws."
@@ -2562,7 +2562,7 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "The December review began with 115 unresolved entries. After checking mass calculations and how the game uses their results, 93 remain across five topics. The December review card tracks discoveries separately.",
+      "state": "The December review began with 115 unresolved entries. A check of active plane constraints and the correction for returning mines leave 91 entries across five topics.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
       "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
     },
@@ -2938,9 +2938,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "51 groups of gameplay and physics corrections have passed focused checks since December 15. Build 78 carries 42. Nine are private. The latest repairs the orientation of generated bodies while preserving the original rows used to launch them.",
+      "state": "52 groups of gameplay and physics corrections have passed focused checks since December 15. Build 78 carries 42. Ten are private. The latest corrects which resting mines wake together after an EMP ends.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The first combined checker ran 32,363 cases. The expanded checker now passes 55,990 cases across 35 groups and 996 tests across 74 files. The rotation correction preserves five recorded matches and all 46,410 simulation results."
+      "detail": "The first combined checker ran 32,363 cases. Build 84 now passes 55,990 cases across 35 groups and 1,010 tests across 74 files. Five saved matches and all 46,410 simulation results agreed after the latest gameplay correction."
     },
     {
       "id": "effects-finish-line",
@@ -3756,9 +3756,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "93 of the original 115 entries remain. Eight have direct behavior checks. Fourteen are library routines for shapes absent from the observed game data and construction paths. No new addresses are open in the separate list.",
+      "state": "91 of the original 115 entries remain. Ten have direct behavior checks. Fourteen are library routines for shapes absent from the observed game data and construction paths. The separate discovery list has no new open function addresses.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The five mass calculations now have original results and checks against the game's motion data. The remaining questions cover 47 collision queries, 29 solver and constraint functions, 15 sleep and wake functions, one event delivery issue and one inactive parent issue. The January 18 target applies to the original list."
+      "detail": "The remaining reviews cover 47 collision queries, 29 solver and constraint functions, 13 sleeping and waking functions, one event delivery issue and one inactive parent issue. Two reviews closed on constraint activation and a body returning to a sleeping group. The January 18 target applies to the original list."
     },
     {
       "id": "gpu-shared-hud-pass",
@@ -3894,14 +3894,36 @@
     },
     {
       "id": "physics-active-joints",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-18",
       "size": "medium",
       "title": "Distinguish a real wake from repeated activation",
       "state": "All 737 plane constraints start enabled. None of the 184,948 event links and 38,142 named references in the supplied data points directly to one. Repeating an activation leaves sleeping objects alone. Re-enabling a disabled joint wakes its group.",
       "why": "Collision partners can go to sleep together. Moving, waking and removing one object are different operations.",
-      "detail": "Fifteen original-engine trials covered 52 bodies. The game reproduced the measured group timing through a network restore. A separate experiment placed a sleeping body between two resting groups. Checking how that path can arise in the game remains open."
+      "detail": "Fifteen original-engine trials covered 52 bodies. The four-body case reproduced the timing through a network restore. The 2D joint connects a moving body to the fixed world. A separate test found how a repeated collision message can change group membership without a two-body joint."
+    },
+    {
+      "id": "physics-mine-reinsertion",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Recheck sleeping neighbors when an EMP ends",
+      "state": "Removing the middle of a resting chain leaves its neighbors linked. In the original game, repeating collision enable on an isolated endpoint separates it without waking it. Both endpoints used to wake together in the remake. Private Build 84 corrects this.",
+      "why": "A sleeping mine can ignore an impulse. Waking it one step early changes the outcome of a nearby explosion.",
+      "detail": "The comparison covers 24 four-body scenes, 24 five-body scenes and 18 controlled overlap trials. A client that sees only one group member keeps its last confirmed label while others may still be nearby. The test also reuses the old leader in a new group."
+    },
+    {
+      "id": "tools-composite-contacts",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Recover missing contact records for compound shapes",
+      "state": "A recorder was skipping the child data of composite collision pairs. A new run of 37 scenes recovered 642 full child records, plus 54 missing references to solver data. Every body reading and parent cache matched the existing recordings across 2,566 steps.",
+      "why": "A parent can exist when the only information underneath it is a shape list or a distance check. Counting it as a full contact overstates contact coverage.",
+      "detail": "The original files showed 2,078 steps with composite headers. Only 642 had full child contacts. Work continues on the comparison code that reads shape keys separately from body identifiers. The independent randomized recorder already selected all three composite classes."
     }
   ],
   "log": [
@@ -10084,6 +10106,10 @@
     {
       "at": "2026-12-18T22:36:00Z",
       "what": "Now: Build 78 remains live. Build 82 awaits the packaged browser check. The 93 remaining reviews include 15 sleep and wake questions. Private Build 84 fixed the ordering of transparent batches and retries interrupted cockpit draws."
+    },
+    {
+      "at": "2026-12-18T23:26:24Z",
+      "what": "Imported 6 items from tl-1218-contacts2326.json (2 added, 3 updated, 1 moved): Verify two wake behaviors and correct how the contact recorder counts composite shapes"
     }
   ],
   "playtest": {
