@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T05:28:25Z",
+  "updated": "2026-12-18T06:08:11Z",
   "now": {
     "at": "2026-12-18T05:28:25Z",
     "text": "Build 74 is live. Build 76 has passed the 24-client checks with one hard correction still unclassified. Running the updated fight recordings in four engines and testing a smaller allocation change on the server."
@@ -1999,7 +1999,7 @@
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
       "state": "The first result among overlapping projectiles depended on table order. Four pairs of Swarm Pods in three fights were tied at the start of a hit. Nine configurations of a model of the original search agreed about all four. The private change corrected three selections and preserved one.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "Two tests failed before the fix. All seven new cases now pass, including movement and network restores. The first affected death in one long fight moved 17 ticks later and another moved one tick earlier. Changing only the two decisions reproduced all 46,410 revised checks. Other objects can occupy separate branches in the original search tree, where the order is less certain."
+      "detail": "All seven new cases passed, including movement and network restores. The 24-ship recording changed at update 859. All four engines agreed on the revised fight, including 92 changed event digests. A longer control reproduced all 46,410 checks by changing only two choices. The first affected death moved 17 ticks later in one fight and one tick earlier in another. Separate branches of the original search tree can still produce different orderings."
     },
     {
       "id": "triage-i07",
@@ -3096,9 +3096,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce delays when preparing 24 separate views",
-      "state": "In two runs with the same commands, 50 of 53 late updates overlapped memory cleanup. Removing just the measured pause would put 20 of those 53 back under the 16.67 ms budget. No tick was late in both runs.",
+      "state": "In eight alternating replays of a 24-player fight, the reference ran over 16.67 ms on 89 of 14,400 updates. The experimental server did so on 76 of 14,400. Garbage collections fell from 353 to 324.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
-      "detail": "The 24-player server averaged 8.16–8.20 ms per update in a separate one-minute trial. An experimental change to how it predicts heading reduced sampled allocations for preparing updates from 981 to 877 MB per minute. All 540,091 messages matched. A separate paired test found no reliable speed gain. A shared function raised allocations to 1,170 MB and was rejected."
+      "detail": "Both versions sent the same 540,091 messages in each replay. A separate paired test measured 0.4% less elapsed time for preparing updates. The CPU estimate was inconclusive. Results apply to this workload. Browser frame times and performance on different hardware need separate tests."
     },
     {
       "id": "frame-gc-after-join",
@@ -3129,9 +3129,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The Build 75 comparison passed 52,916 primary cases and 931 additional tests across 66 files. Those are checked situations. The total number of remaining differences from the original is unknown.",
+      "state": "Private Build 77 passed 52,916 primary comparisons and 950 tests in 66 files, up from 931 tests on Build 75. These count checked situations. The total number of remaining differences from the original is unknown.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "A controlled run with four workers reduced the short check from 62 to 32 seconds and the long check from 204 to 133 seconds with the same coverage. The new setting is optional. Two TypeScript checks took about 20 seconds combined on the faster test machine during the latest focused run."
+      "detail": "Node, Chromium, Firefox and WebKit reproduced every raw value checked across 14,660 updates in four matches. An independent replay agreed on every changed row. The checker also verifies the per-file test counts so an accidentally omitted group cannot disappear into the total."
     },
     {
       "id": "net-received-clock",
@@ -3261,9 +3261,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce temporary memory while preparing player views",
-      "state": "Reusing typed copies of the private columns and keeping a countdown in single precision reduced sampled allocation per update from 379 to 293 KiB on the 9900X. The laptop went from 409 to 328 KiB in a different scenario.",
+      "state": "A private server trial reduced sampled JavaScript allocations while preparing 24 views from 981 to 849 MB in a simulated minute. It keeps the most recently returned buffers and avoids making a temporary object for each predicted turn.",
       "why": "Each of the 24 player views can add work and garbage to the same server update.",
-      "detail": "The outgoing bytes matched the controls. A separate test moved a private slot into the public range and verified the previous value was cleared. Over repeated runs the slowest one percent of server ticks stayed close to 11 ms in the 9900X loopback test. There is no clear reduction in the worst frames yet."
+      "detail": "The laptop checked four scenarios at 60 or 20 updates per second. All four allocated fewer backing bytes and retained the same 32-buffer limit. On Crown at 60 Hz, allocations for the buffers went from 31,271 to 23,695. Idle buffers used 16.6 MB on average. These allocation totals add up temporary work over time. They do not measure RAM growth or traffic."
     },
     {
       "id": "tests-rule-effects-across-match",
@@ -3613,9 +3613,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Separate damage from touches and check the boundaries of hit reports",
-      "state": "The revised report matched 3,590 of 3,621 outgoing damage events by attacker and target. It separates 712 harmless touches and keeps hits displayed during warm-up. For 25 of the 31 unmatched events the team, victim and tick agreed, but the message omitted the attacker.",
+      "state": "Of 3,621 outgoing damage events, 3,590 matched by attacker and target. Another 25 had a team confirmation and six had evidence for a projectile ID change. All 31 stay outside the strict total.",
       "why": "Predicted hits and confirmed damage can arrive at different times. A boundary in the test should not create a false miss.",
-      "detail": "Six remaining pairs had matching projectile details under different IDs. Ten displays had no strict match, including those six, two withdrawals and two under investigation. These explanations stay separate from the strict match count. The new checks cover measurement boundaries, duplicates and missing identities."
+      "detail": "A new trace explained the last two extra client events. At ticks 1,128 and 1,129 the client predicted 0.23 damage to each of two short-lived projectiles. The server counted neither hit. The game’s damage-number check excluded both. The other eight extra events included six possible ID changes and two explicit withdrawals."
     }
   ],
   "log": [
@@ -9550,6 +9550,10 @@
     {
       "at": "2026-12-18T05:28:25Z",
       "what": "Now: Build 74 is live. Build 76 has passed the 24-client checks with one hard correction still unclassified. Running the updated fight recordings in four engines and testing a smaller allocation change on the server."
+    },
+    {
+      "at": "2026-12-18T06:08:11Z",
+      "what": "Imported 5 items from tl-0608-pools.json (5 updated): Verified the new four-engine replay, traced the remaining damage events and measured how often the server exceeded its time budget."
     }
   ],
   "playtest": {
