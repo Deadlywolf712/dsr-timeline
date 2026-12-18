@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T13:17:56Z",
+  "updated": "2026-12-18T13:17:57Z",
   "now": {
     "at": "2026-12-18T13:00:21Z",
     "text": "Build 76 is live. The Build 78 suite finished with 27,531 tests passing after three reruns and 193 skipped. Checking a larger multiplayer flight before release. Build 79 remains private."
@@ -1512,6 +1512,72 @@
           "state": "An earlier Build 76 test on Windows downloaded all 4,182 expected files, then timed out at the local join. The desktop averaged 97% CPU during sampled connection intervals. The server running on that same PC lost over 32 seconds of simulation time.",
           "why": "A failed launch and a failed return from a hidden tab are separate problems.",
           "detail": "The repeat passed all 87 Windows checks under the same deadlines. The local server reported no lost simulation time. An in-page timer revealed a 3.43-second browser task during loading. On a separate interval, messages reached the test tool up to 4.66 seconds late while the page kept running. The earlier failure remains unexplained."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-18T13:08:32Z",
+      "from": "9a7fa98c5",
+      "to": "4dd2635de",
+      "commits": 24,
+      "title": "Landing 67 · Preserve asteroid spin, resolve overlapping shots and catch grazing hits on curved shields",
+      "detail": "Build 78 includes Build 77. Asteroids keep their original spin when a capital ship arrives. Shots that overlap at the start of a turn use the earlier positions. The full curved surface now catches grazing shots. Preparing player views also creates less temporary memory. Network tests now separate delivery delays, camera moves and confirmed damage.",
+      "proof": "After three failures were investigated and the affected tests rerun, 27,531 passed and 193 were skipped. Four engines agreed on 14,660 updates. The network tests checked 11,621 views and a further 8,652 with slow connections and recovery. All 4,298 requested paths were served across 24 scenes.",
+      "completedItems": [
+        {
+          "id": "physics-delayed-rocks",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Keep asteroid rotation stable when a capital ship arrives",
+          "state": "In 23 layouts across 92 seeds, changing when a sector arrived used to change the initial spin of 2,591 rocks. After the correction the count fell to zero. In 13 natural arrivals all 348 initial spins agreed with the reference.",
+          "why": "The original prepares a sector from its saved seed before the capital ship arrives. Delaying the activation should not reroll the objects inside it.",
+          "detail": "Two of five saved matches changed. A small difference in a rock’s velocity affected the first aiming calculation and later changed combat. Two machines independently recorded the same four multiplayer replays. Only the build number in each setup changed. Those four scenarios do not cover all arrivals."
+        },
+        {
+          "id": "physics-dome-sweeps",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Catch shots that graze a curved barrier above or below their centre",
+          "state": "Freeplay exposed 104 consecutive beam contacts against a curved shield. The previous slice put every contact too far inside. With the mesh fix, all 104 reached the right distance to within 0.001 units.",
+          "why": "The first point of contact on a curved face can be above or below the centre of a shot. A section at the very top can even shrink to a single point.",
+          "detail": "The old and new simulations agreed on target, damage, health and final state. Only the beam length and contact coordinates moved. The reviewed replay fingerprint changed for one seed. The other seed held. The follow-up ran 160 passing tests with one skipped."
+        },
+        {
+          "id": "tests-published-corrections",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Count only hard jumps that reach a displayed picture",
+          "state": "On two machines, the new report matched all 4,800 artificial pictures across 11,917 rewinds. It also labels a dead ship returning to the current launch camera point separately from a jump during flight.",
+          "why": "We need to know when a pilot actually saw a ship jump, including a correction started while a worker was idle.",
+          "detail": "The old report failed four new checks. The fix kept the raw movement and passed 140 focused tests on one machine and 78 on a second. In the 24-pilot jitter test, a dead ship moved 1,301 units and the camera held its position. The camera calculation cannot prove when the graphics card displayed a frame."
+        },
+        {
+          "id": "net-delivery-metrics",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-18",
+          "size": "small",
+          "title": "Separate snapshot settings from actual delivery",
+          "state": "On the same test host, a fixed limit of 20 yielded 20.00 snapshots per second. At 60 with automatic fallback off, catch-up merged 36.68 updates per second, leaving 23.35. With fallback on, the cap reached 20 before measurement and the server built 19.92 per second.",
+          "why": "A lower measured rate can come from a configured limit, a busy server or a single slow connection. The remedy depends on which happened.",
+          "detail": "Three one-minute 24-client trials on the 9900X measured 712 kbps down and 86 kbps up per player in local UDP payloads. Two clients predicted. Snapshots used about 84% of incoming game bytes. All 5,837 checks matched. The new report separates rate steps, late updates and individual limits. Live settings are unchanged."
+        },
+        {
+          "id": "net-hit-report",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Separate damage from touches and check the boundaries of hit reports",
+          "state": "Of 3,621 outgoing damage events, all 3,590 strict matches agreed on the exact simulation tick. No matched display had a corresponding withdrawal. The other 31 remain separate, including 25 with a team confirmation and six possible projectile ID changes.",
+          "why": "Predicted hits and confirmed damage can arrive at different times. A boundary in the test should not create a false miss.",
+          "detail": "The new report flags possible withdrawals inside matching windows while preserving strict counts. Two new tests failed on the previous implementation. The revision passed 40 tests. Two extra client events affected predicted projectiles and produced no floating damage number."
         }
       ]
     }
@@ -3583,61 +3649,6 @@
       "state": "The Build 75 release check spent 17 seconds on the app types and four on simulation types. Replaying the 46,410 simulation checkpoints took 139 seconds on the same machine. The full Build 74 suite took about 2½ hours.",
       "why": "The tests that simulate long matches are expensive. Changing how they load must preserve the rules, the simulation state and the checks that can fail.",
       "detail": "On one machine, four test workers reduced the quick rules check from 62 to 32 seconds and the full check from 204 to 133 seconds with equal coverage. Native module loading broke six tests that inspect exports. Release testing still uses the standard loader."
-    },
-    {
-      "id": "tests-published-corrections",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Count only hard jumps that reach a displayed picture",
-      "state": "On two machines, the new report matched all 4,800 artificial pictures across 11,917 rewinds. It also labels a dead ship returning to the current launch camera point separately from a jump during flight.",
-      "why": "We need to know when a pilot actually saw a ship jump, including a correction started while a worker was idle.",
-      "detail": "The old report failed four new checks. The fix kept the raw movement and passed 140 focused tests on one machine and 78 on a second. In the 24-pilot jitter test, a dead ship moved 1,301 units and the camera held its position. The camera calculation cannot prove when the graphics card displayed a frame."
-    },
-    {
-      "id": "physics-delayed-rocks",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Keep asteroid rotation stable when a capital ship arrives",
-      "state": "In 23 layouts across 92 seeds, changing when a sector arrived used to change the initial spin of 2,591 rocks. After the correction the count fell to zero. In 13 natural arrivals all 348 initial spins agreed with the reference.",
-      "why": "The original prepares a sector from its saved seed before the capital ship arrives. Delaying the activation should not reroll the objects inside it.",
-      "detail": "Two of five saved matches changed. A small difference in a rock’s velocity affected the first aiming calculation and later changed combat. Two machines independently recorded the same four multiplayer replays. Only the build number in each setup changed. Those four scenarios do not cover all arrivals."
-    },
-    {
-      "id": "net-delivery-metrics",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-18",
-      "size": "small",
-      "title": "Separate snapshot settings from actual delivery",
-      "state": "On the same test host, a fixed limit of 20 yielded 20.00 snapshots per second. At 60 with automatic fallback off, catch-up merged 36.68 updates per second, leaving 23.35. With fallback on, the cap reached 20 before measurement and the server built 19.92 per second.",
-      "why": "A lower measured rate can come from a configured limit, a busy server or a single slow connection. The remedy depends on which happened.",
-      "detail": "Three one-minute 24-client trials on the 9900X measured 712 kbps down and 86 kbps up per player in local UDP payloads. Two clients predicted. Snapshots used about 84% of incoming game bytes. All 5,837 checks matched. The new report separates rate steps, late updates and individual limits. Live settings are unchanged."
-    },
-    {
-      "id": "net-hit-report",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Separate damage from touches and check the boundaries of hit reports",
-      "state": "Of 3,621 outgoing damage events, all 3,590 strict matches agreed on the exact simulation tick. No matched display had a corresponding withdrawal. The other 31 remain separate, including 25 with a team confirmation and six possible projectile ID changes.",
-      "why": "Predicted hits and confirmed damage can arrive at different times. A boundary in the test should not create a false miss.",
-      "detail": "The new report flags possible withdrawals inside matching windows while preserving strict counts. Two new tests failed on the previous implementation. The revision passed 40 tests. Two extra client events affected predicted projectiles and produced no floating damage number."
-    },
-    {
-      "id": "physics-dome-sweeps",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Catch shots that graze a curved barrier above or below their centre",
-      "state": "Freeplay exposed 104 consecutive beam contacts against a curved shield. The previous slice put every contact too far inside. With the mesh fix, all 104 reached the right distance to within 0.001 units.",
-      "why": "The first point of contact on a curved face can be above or below the centre of a shot. A section at the very top can even shrink to a single point.",
-      "detail": "The old and new simulations agreed on target, damage, health and final state. Only the beam length and contact coordinates moved. The reviewed replay fingerprint changed for one seed. The other seed held. The follow-up ran 160 passing tests with one skipped."
     },
     {
       "id": "net-revision-budget",
@@ -9740,6 +9751,10 @@
     {
       "at": "2026-12-18T13:17:56Z",
       "what": "Imported 9 items from tl-1218-live78.json (9 updated): Publish Build 78 flight results and keep the open frame delay and projectile checks visible"
+    },
+    {
+      "at": "2026-12-18T13:17:57Z",
+      "what": "Landed 9a7fa98c5..4dd2635de (24 commits): Landing 67 · Preserve asteroid spin, resolve overlapping shots and catch grazing hits on curved shields [removed physics-delayed-rocks, physics-dome-sweeps, tests-published-corrections, net-delivery-metrics, net-hit-report]"
     }
   ],
   "playtest": {
