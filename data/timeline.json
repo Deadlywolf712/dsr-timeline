@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T03:10:04Z",
+  "updated": "2026-12-18T03:45:48Z",
   "now": {
     "at": "2026-12-18T03:10:04Z",
     "text": "Build 74 stays live. Eleven release groups have finished. Nine passed directly. Five failures in the other two now pass on the laptop, with a repeat queued on the original machine. All 36 Windows effects checks passed. The delayed sector candidate matched 46,410 simulation checks and replayed five saved matches twice on each of two hosts."
@@ -1997,9 +1997,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
-      "state": "Build 68 fixed an active object losing an equal lock or hit to a sleeping cargo container. The original visits active bodies before sleepers. All three new checks and 62 related checks passed.",
+      "state": "Across nine recordings, two sphere sweeps began in contact with two Swarm Pods at once. Changing which pod a Quill hit altered later ship hits. The two death events stayed the same. Nine versions of the original search model agreed on both choices. The game agreed on the first and differed on the second.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "Two containers come to rest. Waking just one changes the winner on an exact tie. Moving the query 0.01 units toward the sleeping one still gives it the hit. Checks include a loose object without a health row and both full and incremental network restores. The five match recordings stayed unchanged. The original order within a single layer can still be uncertain."
+      "detail": "The private change uses the order of the targets’ collision bounds before physics moves them. Two tests failed on the previous code and now pass across four copies of the world. In the 24-ship stress recording the outcome matched changing only the second choice through all 3,860 updates. The search model is based on the original routines. We do not have a recording of the original tree for this scene."
     },
     {
       "id": "triage-i07",
@@ -2753,7 +2753,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "40 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in private Build 75, two in Build 76 and one in Build 77.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "In Build 76, four engines agreed on all 14,660 multiplayer updates, including the raw values. The simulation trace matched all 46,410 checkpoints. Five saved matches reproduced twice. The rules comparison covered 52,916 inputs and 940 tests. The next questions include tied targets within one layer and concurrent copies of scripted encounters."
+      "detail": "The private delayed-sector build passed all 52,916 comparison cases and 943 tests in 66 files on the laptop in 153 seconds. The combined Build 76 release passed 27,474 checks after rechecking five initial failures. The count of corrected groups excludes the projectile tie now under test."
     },
     {
       "id": "effects-finish-line",
@@ -2810,9 +2810,9 @@
       "lane": "follow-up",
       "area": "tools-and-tests",
       "title": "Check whether the frame and gate memory limits hold under load",
-      "state": "An overlapping HUD test measured 2.012 bytes per frame against a strict 2-byte limit. In 18 fresh runs on two other machines the sampled amount was zero. Keeping one small object per frame on purpose measured over 32 bytes on each.",
+      "state": "The 9900X reproduced the HUD measurement variation. One ordinary sample read 1.808 bytes per frame. All nine samples with pending compilation finished first read zero across the three hosts. Each deliberate allocation measured more than 32 bytes per frame.",
       "why": "A noisy check can hide a real allocation that makes a long frame more likely.",
-      "detail": "The candidate completes any pending compilation before taking the sample. The 16,000 warm-up calls, 6,000 measured frames and limit are unchanged. A separate guard now follows the light through the shared beam calculation. A new test checks a seat handover followed by steady flight. The laptop passed all 231 related checks. The original machine is queued for the same set."
+      "detail": "The original full run had five failures. Three missed a new seat input, one followed a call that moved and one exceeded the two-byte allocation limit. All 231 focused checks passed on both the laptop and the 9900X after fixing the tests. One extra check verifies the first seated picture. The sampling window and allocation limit are unchanged."
     },
     {
       "id": "physics-mesh-key-memory",
@@ -3604,7 +3604,7 @@
       "title": "Separate snapshot settings from actual delivery",
       "state": "On the same test host, a fixed limit of 20 yielded 20.00 snapshots per second. At 60 with automatic fallback off, catch-up merged 36.68 updates per second, leaving 23.35. With fallback on, the cap reached 20 before measurement and the server built 19.92 per second.",
       "why": "A lower measured rate can come from a configured limit, a busy server or a single slow connection. The remedy depends on which happened.",
-      "detail": "The server still simulated about 60 ticks per second in all three runs. The report shows the cap at both ends, changes during the run, overload windows, discarded time and individual connection limits. Across five separate 24-client runs Build 76 averaged 684 kbps of incoming game data per player. Build 74 averaged 719 kbps. Fight differences prevent a direct savings claim."
+      "detail": "Three one-minute 24-client trials on the 9900X measured 712 kbps down and 86 kbps up per player in local UDP payloads. Two clients predicted. Snapshots used about 84% of incoming game bytes. All 5,837 checks matched. The new report separates rate steps, late updates and individual limits. Live settings are unchanged."
     }
   ],
   "log": [
@@ -9507,6 +9507,10 @@
     {
       "at": "2026-12-18T03:10:04Z",
       "what": "Now: Build 74 stays live. Eleven release groups have finished. Nine passed directly. Five failures in the other two now pass on the laptop, with a repeat queued on the original machine. All 36 Windows effects checks passed. The delayed sector candidate matched 46,410 simulation checks and replayed five saved matches twice on each of two hosts."
+    },
+    {
+      "at": "2026-12-18T03:45:48Z",
+      "what": "Imported 4 items from tl-0345-recheck.json (4 updated): Verify the full release retests and trace two simultaneous projectile contacts."
     }
   ],
   "playtest": {
