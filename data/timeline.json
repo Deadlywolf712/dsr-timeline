@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-17T23:39:11Z",
+  "updated": "2026-12-18T00:04:08Z",
   "now": {
     "at": "2026-12-17T23:39:11Z",
     "text": "Build 74 is live. Eleven of 13 Build 75 test groups have passed. In private Build 76 a shield fix matched 21,060 edge checks. A separate calculation confirmed the changed shot against the actual shield mesh."
@@ -2721,9 +2721,9 @@
       "area": "graphics-and-speed",
       "size": "medium",
       "title": "Shorten the wait for release checks",
-      "state": "Build 75 finished the two TypeScript checks in 17 and 4 seconds. One effects test separately ran out of time after starting the same six suites under three asset configurations. The first two configurations took 97 seconds of its 120-second limit on a busy machine.",
+      "state": "The full Build 75 run took about 2½ hours. The app and simulation type checks took 17 and 4 seconds. Three effects pack checks used 18 separate file launches and hit a 120-second timeout on a busy desktop.",
       "why": "Replaying network conditions and long matches accounts for much more time than checking the TypeScript types.",
-      "detail": "Trying the same eight checks in three release suites. The optional missing pack must skip all eight. The required missing pack and a deliberately faulty pack must each fail with the right reasons. A real pack must pass. The time limit is unchanged. The previous full suite took about 2 hours 28 minutes."
+      "detail": "Grouping the eight disk checks into three release suites cut those launches to nine. The parent check fell from 43.6 to 28.1 seconds on a laptop and from 52.5 to 32.0 seconds on a second machine. All 94 test outcomes and the 24 expected results in the child processes agreed. The timeout is unchanged. The real pack still needs a quiet release check."
     },
     {
       "id": "fx-complete-ledger-artifacts",
@@ -2783,9 +2783,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Five one-minute matches on Build 74 ran at 59.99–60.01 simulation ticks per second. All 24 clients sent controls. Every one of the 9,742 checked views matched. No simulation time was lost.",
+      "state": "Five Build 75 matches ran at 59.99–60.01 simulation ticks per second. All 24 clients sent controls. Every one of the 9,569 checked views matched. No simulation time was dropped.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "One to four clients ran prediction. Across 14 combined minutes of prediction there were no hard snaps or clock jumps. The longest gap between updates was 85.3 ms for a predicting client and 179.4 ms for a client with prediction disabled. Host and clients shared six logical CPUs. These are local connections."
+      "detail": "One to four clients ran prediction. In 14 combined minutes they had zero hard snaps or clock jumps. The longest gap between received updates was 81.6 ms for a predicting player and 196.0 ms for a client without prediction. Host and clients shared six logical CPUs on one test machine. Publication averaged 55.4–59.3 updates per second."
     },
     {
       "id": "physics-early-return-checks",
@@ -3461,7 +3461,7 @@
       "title": "Keep hidden draws from delaying the HUD during a normal join",
       "state": "A new build reached play in 12.2 seconds solo and 14.8 seconds split screen in one hardware browser. Both ships responded to all four steering changes. The HUD still prepared all 27 solo steps and all 35 split-screen steps.",
       "why": "Drawing a world that is still covered can leave the GPU too busy to finish the pieces the player will see immediately.",
-      "detail": "Two earlier solo comparisons ran in opposite orders. Repeating fewer hidden draws reduced time to play from 23 seconds to about 12 on this machine. In the new build the first 621 solo frames and 651 split-screen frames had no gap over 33 ms. The result on other devices may differ."
+      "detail": "The Windows package passed both the solo and split-screen scoreboard checks. A second computer later reported a missing GPU score header at the first launch. The report kept the failure but omitted the dimensions it measured. A new check captures the layout around launch, steering and tab return."
     },
     {
       "id": "tests-runtime-cost",
@@ -3550,6 +3550,28 @@
       "state": "The private fix matched 21,060 independent geometry checks across three shield tiers, including turned and tilted surfaces. The prior version missed 118 contacts and added 103.",
       "why": "The shield can absorb a zap without losing health. A probe crossing the path of that zap can take the hit instead.",
       "detail": "On tick 6,102 of a simulated stress match, one beam aimed almost exactly at its own endpoint and missed. The corrected ray hit triangle 26 and took 0.4875 shield. A second calculation confirmed the ray and surface. Across 1,408 deliberate probe placements, 252 took one more hit and 120 took one less. These edge cases cannot estimate normal match frequency. The original order of tied surfaces is still open."
+    },
+    {
+      "id": "tests-crown-replay-reference",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Explain the changed Crown network replay",
+      "state": "One saved comparison failed in the full suite. Across 164 sampled worlds, 570 of 9,099,966 bytes changed. They all describe the rotation of station rings. Enabling the ring correction alone reproduced the new result.",
+      "why": "A changed gameplay outcome can move a replay reference. Isolate the difference before updating the expected result.",
+      "detail": "All 3,889 input samples matched across two scenarios. Of 3,873 outbound packets, only the build number in each opening message changed. In both fighting runs the pilot saw 28 hits and lost none. The updated reference passed the laptop check. A second computer is also testing it."
+    },
+    {
+      "id": "load-invalid-effect-textures",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-17",
+      "size": "small",
+      "title": "Use the fallback image promptly when a texture is invalid",
+      "state": "Corrupt KTX2 data caused three unnecessary waits before the PNG could load. The private change reduced the invalid-file test from 4.33 seconds to 50 ms on one machine. A separate check confirmed that a temporary HTTP 503 still retried and recovered.",
+      "why": "A player should be able to keep loading when an effect has a working backup image. The game still needs to retry temporary network errors.",
+      "detail": "The loader now uses the same HTTP policy as structure models. A missing file or decode failure goes straight to the PNG. Tests include the actual texture decoder with deliberately mislabeled bytes. This timing measures the failure path. It says nothing about the speed of a normal download."
     }
   ],
   "log": [
@@ -9404,6 +9426,10 @@
     {
       "at": "2026-12-17T23:39:11Z",
       "what": "Now: Build 74 is live. Eleven of 13 Build 75 test groups have passed. In private Build 76 a shield fix matched 21,060 edge checks. A separate calculation confirmed the changed shot against the actual shield mesh."
+    },
+    {
+      "at": "2026-12-18T00:04:08Z",
+      "what": "Imported 5 items from tl-prediction282.json (2 added, 3 updated): Traced the Crown replay difference to ring headings and measured effect recovery and 24-client traffic."
     }
   ],
   "playtest": {
