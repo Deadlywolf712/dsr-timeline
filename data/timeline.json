@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T01:20:53Z",
+  "updated": "2026-12-18T02:00:53Z",
   "now": {
     "at": "2026-12-18T01:20:53Z",
     "text": "Build 74 stays live. Three of 13 combined release groups have passed so far. Four engines agree on all 14,660 replay updates. Separate tests are checking the jump report and the effect of asteroid rotation on two bot matches."
@@ -3580,9 +3580,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Count only hard jumps that reach a displayed picture",
-      "state": "Five targeted checks exposed incorrect counts. Two small corrections could add up to a real jump that the report missed. Two larger moves could cancel each other before the picture appeared and still be counted twice.",
+      "state": "The old report counted some moves that canceled and missed smaller moves that added up. The new report follows the final decision about what a player sees. Two machines agreed on all 4,800 artificial pictures and 11,917 rewinds.",
       "why": "We need to know when a pilot actually saw a ship jump, including a correction started while a worker was idle.",
-      "detail": "A trial receives the final decision from the code that smooths or snaps a ship. All 87 related checks passed in the first run. Testing the reported distance across several rewinds and the difference between a new life and a same-life correction."
+      "detail": "Eleven regressions failed on the old code and passed on the revised version, including two checks of the first two pictures read from the worker. The stress test used one or two local pilots and 24 ships. Movement and displayed offsets stayed identical with the probe off and on. The cases deliberately force jumps and cannot show how often they occur in ordinary games."
     },
     {
       "id": "physics-delayed-rocks",
@@ -3591,9 +3591,20 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Keep asteroid rotation stable when a capital ship arrives",
-      "state": "In 92 seeded tests, changing the arrival time changed the spin of the same asteroids. The trial matches the original sector calculation for all 2,591 rocks at both arrival times.",
+      "state": "The trial reproduced 348 asteroid spins across 13 arrivals in 12 templates. All 312 subsequent updates matched when the game rewound through the arrival. Three new tests also replay activation from a network snapshot.",
       "why": "The original prepares a sector from its saved seed before the capital ship arrives. Delaying the activation should not reroll the objects inside it.",
-      "detail": "Thirteen simulated arrivals matched 348 asteroid spins across 12 templates. Rewinding over the activation reproduced all 312 subsequent updates checked. Two longer bot battles changed. In both, the first different aim was at a rotating rock. Reviewing those outcomes separately."
+      "detail": "Earlier, changing just the arrival tick rerolled all 2,591 tested rocks. In two long recordings the first different aim was at the same rock with slightly different velocity. Damage first changed on updates 615 and 1,044. Replaying the earlier spin and height inputs reproduced the prior recordings. The revised results agree between machines."
+    },
+    {
+      "id": "net-delivery-metrics",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-18",
+      "size": "small",
+      "title": "Separate snapshot settings from actual delivery",
+      "state": "One loaded server ran 3,601 simulation ticks in 60 seconds. It built 1,249 snapshots and merged 2,352 into later updates while catching up. It recorded no rate change and no individual throttling. The new report displays these counts separately.",
+      "why": "A lower measured rate can come from a configured limit, a busy server or a single slow connection. The remedy depends on which happened.",
+      "detail": "The combined release averaged 684 kbps of incoming game data across five local 24-client runs. The last live build averaged 719 kbps. The fights differed, so these results cannot prove a reduction. In three smaller trials with at least 58 updates per second, snapshots used 79–85% of incoming game bytes."
     }
   ],
   "log": [
@@ -9472,6 +9483,10 @@
     {
       "at": "2026-12-18T01:20:53Z",
       "what": "Now: Build 74 stays live. Three of 13 combined release groups have passed so far. Four engines agree on all 14,660 replay updates. Separate tests are checking the jump report and the effect of asteroid rotation on two bot matches."
+    },
+    {
+      "at": "2026-12-18T02:00:53Z",
+      "what": "Imported 3 items from tl-packet287.json (1 added, 2 updated): Measured what uses bandwidth, separated rate changes from catch-up and checked restored asteroid behavior."
     }
   ],
   "playtest": {
