@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T06:45:58Z",
+  "updated": "2026-12-18T07:24:27Z",
   "now": {
     "at": "2026-12-18T06:45:58Z",
     "text": "Build 74 is live. The private barrier fix passed all 1,520 new geometry checks. Three recorded matches changed. Checking exactly which contacts explain the differences and measuring their cost while Build 77 continues its full suite."
@@ -2751,9 +2751,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "41 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in Build 75, two in Build 76 and two in Build 77.",
+      "state": "42 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Private builds 75 through 78 add three, two, two and one, respectively.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The private candidate passed all 52,916 comparison cases and 950 tests in 66 files. Seven new cases cover overlapping projectiles. All five saved matches reproduced twice. Two longer bot fights and one 24-ship stress recording changed for traced reasons."
+      "detail": "Build 78 adds level contacts against mesh barriers. The latest complete rules comparison covered 54,436 cases and 951 tests in 66 files. Separate checks use the original two collider files, 3,067 queries from bot games and 1,520 contacts with known target, position, fraction and normal."
     },
     {
       "id": "effects-finish-line",
@@ -3129,9 +3129,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The combined private branch passed 54,436 primary comparisons and 951 tests across 66 files. That adds 1,520 barrier contacts and one test to Build 77’s 52,916 comparisons and 950 tests.",
+      "state": "A deliberate removal of the 320 remote-input cases exposed a gap. The previous checker still reported success at 54,116 comparisons. A trial now checks a separate inventory and rejects the incomplete run by name.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The new cases check the target, contact fraction, 3D point and normal at two radii on the original mesh faces. All 12,160 fields matched. Their answers come from geometry. They are separate from the 25,664 original callback results. These counts measure tested situations and cannot give a percentage of all rules."
+      "detail": "The full run still passed all 54,436 comparisons and 951 tests. The new inventory checks names, evidence categories, case counts and field counts for 31 groups. A TypeScript error in the temporary test wrapper is undergoing a separate recheck."
     },
     {
       "id": "net-received-clock",
@@ -3613,9 +3613,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Separate damage from touches and check the boundaries of hit reports",
-      "state": "Of 3,621 outgoing damage events, 3,590 matched by attacker and target. Another 25 had a team confirmation and six had evidence for a projectile ID change. All 31 stay outside the strict total.",
+      "state": "Of 3,621 outgoing damage events, all 3,590 strict matches agreed on the exact simulation tick. No matched display had a corresponding withdrawal. The other 31 remain separate, including 25 with a team confirmation and six possible projectile ID changes.",
       "why": "Predicted hits and confirmed damage can arrive at different times. A boundary in the test should not create a false miss.",
-      "detail": "A new trace explained the last two extra client events. At ticks 1,128 and 1,129 the client predicted 0.23 damage to each of two short-lived projectiles. The server counted neither hit. The game’s damage-number check excluded both. The other eight extra events included six possible ID changes and two explicit withdrawals."
+      "detail": "The new report flags possible withdrawals inside matching windows while preserving strict counts. Two new tests failed on the previous implementation. The revision passed 40 tests. Two extra client events affected predicted projectiles and produced no floating damage number."
     },
     {
       "id": "physics-dome-sweeps",
@@ -3626,7 +3626,18 @@
       "title": "Catch shots that graze a curved barrier above or below their centre",
       "state": "A flat slice missed a radius-2 sweep against the Phalanx dome on Crown at tick 1,812. A 3D test caught it. Across 3,067 queries in three recorded bot fights the old method fell outside the geometric tolerance 1,297 times. The candidate had no misses, extra hits or tolerance failures.",
       "why": "The first point of contact on a curved face can be above or below the centre of a shot. A section at the very top can even shrink to a single point.",
-      "detail": "Of 1,520 deliberately difficult contacts on ten original shapes, 1,440 failed the previous calculation. All 1,520 passed with the triangle calculation. The check derives positions, contact times and normals from the faces. Replaying three changed matches to verify the consequences before release."
+      "detail": "Two independent machines recorded five matches twice each. A change to the sphere tests alone reproduced all revised checks in the three affected matches. All 185 deaths there remained unchanged. A separate comet stress match had 184 deaths instead of 190. The first different beam length was on update 289. Verifying the combined game."
+    },
+    {
+      "id": "net-revision-budget",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Keep a backward clock correction from monopolizing the simulation worker",
+      "state": "Revising inputs for an already shown tick is an exception to the usual eight-step budget. A controlled test reproduced 25 to 33 steps in one frame request. Spreading them across requests limited each to eight, with matching final states in all 24 tests.",
+      "why": "The client has to correct a ship that the player already saw while continuing to process new controls.",
+      "detail": "The trial could take two or three extra requests before displaying the revised control. It stays experimental. Testing a second revision before the first one completes. The earlier Wedge join delay also occurred without a clock jump."
     }
   ],
   "log": [
@@ -9577,6 +9588,10 @@
     {
       "at": "2026-12-18T06:45:58Z",
       "what": "Now: Build 74 is live. The private barrier fix passed all 1,520 new geometry checks. Three recorded matches changed. Checking exactly which contacts explain the differences and measuring their cost while Build 77 continues its full suite."
+    },
+    {
+      "at": "2026-12-18T07:24:27Z",
+      "what": "Imported 5 items from tl-0724-clocks.json (1 added, 4 updated): Separated verified barrier contacts, replay timing and damage feedback. Tested the checker against an intentionally missing group."
     }
   ],
   "playtest": {
