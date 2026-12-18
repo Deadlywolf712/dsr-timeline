@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T13:17:58Z",
+  "updated": "2026-12-18T13:55:53Z",
   "now": {
     "at": "2026-12-18T13:17:58Z",
     "text": "Build 78 is live with three more groups of rule and physics fixes. Investigating the longest frame delays and checking how wider collision searches affect four saved multiplayer matches."
@@ -2940,7 +2940,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "Since December 15, 44 groups of rule and physics corrections have passed focused tests. Build 78 carries 42, including delayed asteroid spin, the order of overlapping shots and curved barrier contacts. The collision search and end-of-match Fame changes remain private.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 78 passed 54,436 comparisons. The private search revision passed 54,922 comparisons, including 384 new checks of the edges of moving shapes. Separate Fame tests reproduced two incorrect awards of 122 points to empty seats. Each set of related corrections counts as one group, regardless of how many cases exercise it."
+      "detail": "All 54,922 comparisons and 958 tests passed on the combined private candidate. Four saved multiplayer matches had 2,892 changed states. The wider collision search alone reproduced every change. All 75,305 game events matched, including 48,610 hits and 192 deaths. A separate Node replay confirmed each event digest. Cross-browser verification is still running."
     },
     {
       "id": "effects-finish-line",
@@ -3238,10 +3238,10 @@
       "area": "physics",
       "since": "2026-12-14",
       "size": "small",
-      "title": "Keep collision checks fast when the second object carries a shape",
-      "state": "In 8,000 lookups after switching sides, sampled allocation dropped from 6.1 MB to zero. In the longer replay it fell about 25% over 5,840 prediction steps. The server finished in the same state and all 58 view checks agreed.",
-      "why": "A rarely used way of reading the same bounds slowed down checks for many other moving objects. The engine should be able to reuse the work it already prepared.",
-      "detail": "The same side still takes priority. In paired timing tests the two memory fixes together changed total time by +0.93% on the laptop and −0.02% on the Xeon. Over 3,000 frames per machine, the 99th percentile improved by less than 1% on both. The evidence supports lower allocation. There is no clear overall speed gain."
+      "title": "Include the full bounds of a shape attached to a moving hull",
+      "state": "The previous search could miss a corner after rotation or ignore movement saved before a collision. It missed 256 of 384 constructed overlaps. The fix passed all 384. One saved 12v12 match changed on 128 of 9,240 updates, only in its overlap records.",
+      "why": "The first search must include every possible contact before testing the actual shape. An overlooked corner can prevent a collision check entirely.",
+      "detail": "An independent control expanded the search by 48 game units for every eligible hull. Across 14,660 multiplayer updates it gave exactly the same results as the private fix. Excluding just the overlap records left zero changed states compared with Build 78. Other stress fights can produce different internal projectile numbers. The affected impacts in those fights retained their identity after correction."
     },
     {
       "id": "graphics-moving-tag-cost",
@@ -3547,9 +3547,9 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Keep recent controls visible when graphics fall behind",
-      "state": "A headless Diamond flight averaged 59.95 FPS over 641 frames. No frame exceeded 33 ms. At 129 browser callbacks per second, 93 of 94 intervals over 20 ms spanned three callbacks.",
+      "state": "A new private report counts browser callbacks, cap skips and graphics queue holds separately. All 16,502 selected refresh timestamps were unchanged across 43,560 controlled callbacks at six display rates. In 1,266 intervals a wake and a skipped refresh both occurred.",
       "why": "A reasonable average frame rate can hide old controls behind several unfinished frames.",
-      "detail": "A controlled 60 Hz test placed two graphics completions just before a refresh. Two draws began only 0.25 ms apart. We need evidence this happens during play. The 72 ms Crown pause is still open. Earlier paired flights showed that limiting queued work reduced the 95th percentile from 171–252 ms to 78–97 ms."
+      "detail": "During a profiled Cross flight the longest gap was 40.54 ms. It had one callback, no queue hold and a 24.1 ms delay between the selected timestamp and game entry. A 33.55 ms gap had two holds and one replacement. These counters describe how a frame reached the game. They cannot establish when it appeared on the display. The launch profiler changes timing."
     },
     {
       "id": "gpu-memory-stalls",
@@ -3569,9 +3569,9 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Avoid repeating shader and model preparation while loading",
-      "state": "A browser test checked 96 reused shader expansions against fresh results. Every text matched exactly. A preliminary comparison with a model-loading change estimated 118 MiB fewer temporary allocations before readiness.",
+      "state": "In one full browser load, preparing ship debris accounted for about 98 MiB of temporary allocations. A second recording with timing probes attributed about 27 MiB to the same function. During this second load, the game prepared 85,199 triangles across the 15 player models.",
       "why": "Much of the memory the browser has to clean up during the first seconds of play was created while preparing the scene.",
-      "detail": "In a four-flight trial, the worst gaps were 49 and 75 ms on the original and 42 and 52 ms after the changes. Each version had one gap over 50 ms. Removing all effects for diagnosis also left a 37 ms memory cleanup in one test. No quality reduction is planned."
+      "detail": "The separate timing study found nearly seven million comparisons to decide how brightly the torn edges glow. Tests are checking whether smaller geometry functions reduce temporary memory across repeated launches while preserving every triangle, centre and glow weight. These are measurements of loading work. They cannot establish the cause of a later frame delay."
     },
     {
       "id": "net-publish-delay",
@@ -3624,9 +3624,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep a slow connection from disturbing other pilots",
-      "state": "Across four 24-client games on the combined candidate, all 8,795 checks matched. With added delay and loss on one client, the other 23 received 59.08–59.38 complete updates per second. The impaired client received 6.92 and 6.69. No game time was lost.",
+      "state": "Four Build 78 sessions with 24 clients passed 8,652 checks. During the delayed link tests the affected pilot received 6.85–7.00 complete updates per second. The other 23 stayed above 57 and the simulation stayed near 60 Hz.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "Four additional 24-client matches with one delayed, lossy link passed 8,788 checks. Across the four impaired windows the slow link received 6.69–7.15 updates per second. The other 23 received at least 59. Both versions kept the simulation at 60 Hz with no lost time. All four delayed pilots recovered. These runs used two predictors and 22 other active senders and receivers."
+      "detail": "After recovery the affected seat returned to the same rate as its peers. Between the two windows the median for those peers fell by 1.00 and 1.15 updates per second. The two controls rose by 0.13 and 0.09. No simulation time was lost. Checking whether the extra work of serving the returning seat explains the difference."
     },
     {
       "id": "net-prediction-distances",
@@ -9763,6 +9763,10 @@
     {
       "at": "2026-12-18T13:17:58Z",
       "what": "Now: Build 78 is live with three more groups of rule and physics fixes. Investigating the longest frame delays and checking how wider collision searches affect four saved multiplayer matches."
+    },
+    {
+      "at": "2026-12-18T13:55:53Z",
+      "what": "Imported 5 items from tl-1218-replay1356.json (5 updated): Account for all changed collision records, compare refresh timing and measure recovering connections"
     }
   ],
   "playtest": {
