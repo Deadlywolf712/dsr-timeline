@@ -1383,6 +1383,137 @@
           "detail": "The browser voted, loaded a new map and launched the first pilot in single and split screen. It verified distinct ships for both local seats. In one controlled pair, avoiding hidden scene draws during HUD preparation shortened the wait to vote from 25.1 to 11.8 seconds. All 27 HUD steps completed. The server started counting down within three ticks of the control."
         }
       ]
+    },
+    {
+      "at": "2026-12-18T09:45:36Z",
+      "from": "c3709b7cd",
+      "to": "9a7fa98c5",
+      "commits": 26,
+      "title": "Landing 66 · Correct hit order, recharge timing and beam contacts, and shorten startup",
+      "detail": "Build 76 includes the Build 75 changes. Persistent attacks keep their earlier turn after a respawn. Cooldown changes preserve elapsed time. Station defenders move with the ring. The Arc Cannon follows tilted surfaces and checks the actual shield. The network worker starts with less code. A report with no input target no longer triggers a rewind. The seated cockpit updates before its first visible draw.",
+      "proof": "After reviewing five failures and rerunning the affected tests, 27,474 passed and 193 were skipped. All four engines matched 14,660 updates. The transport tests checked 9,656 views and 8,795 more with isolation and recovery. Both pilots showed the same score in six paired captures. The package served 4,298 requested paths across 24 scenes.",
+      "completedItems": [
+        {
+          "id": "rules-player-owned-units-turn-order",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-05",
+          "title": "A pilot's mines, bombs and fields act in his own turn",
+          "state": "A blast and a bullet from two pilots could hit in the wrong order after both pilots respawned. The newer shot could get the kill. The correction finishes the older ship’s effects first.",
+          "why": "Decides who hits first when two pilots trade blows in the same instant.",
+          "detail": "Four of eight cases failed before the fix and all passed after. Live state, a full snapshot, a cropped view and an incremental update agreed. With full health one control left 25 armor instead of 20.81. These scenes force two respawns between updates. All 46,410 long simulation hashes and five saved matches stayed unchanged. The agreed rule for simultaneous kills still applies."
+        },
+        {
+          "id": "rules-recharge-interval",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Apply a cooldown change after the interval already earned",
+          "state": "A speed change could let Service Drones deploy one tick early. Across ten devices and four tiers the old countdown finished early in 39 targeted cases and late in 73. The correction matched all 480.",
+          "why": "The release that ends a recharge cannot also deploy a new squad. An error of one tick can change a player’s action.",
+          "detail": "In recorded matches 127 completed timers were also checked. Four of those deadlines changed by one update. In isolation, the recharge change preserved every event in the 12v12 recording."
+        },
+        {
+          "id": "physics-ring-placement",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Use one rotation for a station’s weapons and their motion",
+          "state": "Defenders now follow the rotation that drives their velocity. All 7,200 positions derived from recorded turns matched in the release test. The previous calculation differed on 6,807, usually by a tiny fraction of a game unit.",
+          "why": "A tiny change in a moving target’s position can decide a grazing shot.",
+          "detail": "The original rotation recordings cover 20 seconds per ring. Of 415,440 test shots aimed across hit boundaries across that interval, 612 changed result. This tests the boundary of a hit. It does not predict how often real fights will change."
+        },
+        {
+          "id": "physics-beam-vertical",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep an Arc Cannon’s damage area on its tilted beam",
+          "state": "A tilted shot now uses the firing height of its own muzzle and the slope of the beam. The previous calculation missed 316 hits and added 342 false ones across 42,768 targeted placements. The new one agreed with all 42,768 independent calculations.",
+          "why": "A target close to a tilted beam can otherwise take damage outside its range or escape damage inside it.",
+          "detail": "In controlled tests of a Vindicator, 11 shots now hit and eight now miss. In 20 visual checks the largest gap between the zap or light and its intended attachment fell from 13.95 game units to below 0.00001. In two recorded matches only coordinates changed. The two machines agreed on all four control streams."
+        },
+        {
+          "id": "physics-arc-wall",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Check the Arc Cannon against an active Warden shield",
+          "state": "The fix matched 21,060 independent geometry checks across three shield tiers, including turned and tilted surfaces. The prior version missed 118 contacts and added 103.",
+          "why": "The shield can absorb a zap without losing health. A probe crossing the path of that zap can take the hit instead.",
+          "detail": "On tick 6,102 of a simulated stress match, one beam aimed almost exactly at its own endpoint and missed. The corrected ray hit triangle 26 and took 0.4875 shield. A second calculation confirmed the ray and surface. Across 1,408 deliberate probe placements, 252 took one more hit and 120 took one less. These edge cases cannot estimate normal match frequency. The original order of tied surfaces is still open."
+        },
+        {
+          "id": "net-worker-dependencies",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep the network worker independent of game content",
+          "state": "A first reply from a new network worker took 235 ms before and 9 ms after in Chromium. Firefox went from 231 ms to 12 ms. Each median uses six starts with an uncached local download. The worker now imports 31 modules instead of 336.",
+          "why": "The thread that handles steering and network traffic should be able to start without building another copy of the game registry.",
+          "detail": "In the actual packages the worker shrank from 9,571,053 to 97,784 bytes, or 811,933 to 28,594 with Brotli. Decompression reproduced the exact JavaScript in both cases. Neither worker imports another script. The standalone comparison matched 17,196 packet samples, 118,408 decoded control frames and 640 repairs. The simulation still loads the full registry."
+        },
+        {
+          "id": "net-first-input-clock",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Stop an empty clock report from triggering a rewind during launch",
+          "state": "A network timer could send a zero tick after the first game state arrived. Prediction treated it as a clock reversal. The fix forwards actual edits and acknowledges a request even when its old input batch has been discarded.",
+          "why": "A short pause during launch can make the first steering input wait behind unnecessary simulation work.",
+          "detail": "Two new tests failed on the old code. All 110 focused tests passed on the revised path. Across 32 paired schedules, the commands, sent inputs, server state and settled prediction agreed. Eight schedules triggered extra work on the old code. They now need three to eight simulation steps on the first response, down from 11 to 16. This does not explain every delay."
+        },
+        {
+          "id": "gpu-loading-hud-overlap",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "medium",
+          "title": "Keep hidden draws from delaying the HUD during a normal join",
+          "state": "With a seat assigned in a running match, the display could wait 83–100 ms before showing the score. The game now refreshes the seated HUD before the first visible draw. In three repeated launches the wait dropped from five, five and six browser frames to zero in each.",
+          "why": "Drawing a world that is still covered can leave the GPU too busy to finish the pieces the player will see immediately.",
+          "detail": "The two-round tab test also passed after a prolonged absence, a respawn and a reload. A separate headless screenshot missed a known WebGPU color on the test machine. Reading the GPU canvas directly showed the score before and after a forced device loss. All nine score components recovered with the same artwork. The new regression check exercises both the first seated frame and the following frame."
+        },
+        {
+          "id": "tests-crown-replay-reference",
+          "lane": "building",
+          "area": "tools-and-tests",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Explain the changed Crown network replay",
+          "state": "One saved comparison failed in the full suite. Across 164 sampled worlds, 570 of 9,099,966 bytes changed. They all describe the rotation of station rings. Enabling the ring correction alone reproduced the new result.",
+          "why": "A changed gameplay outcome can move a replay reference. Isolate the difference before updating the expected result.",
+          "detail": "The updated reference passed on two computers. All 3,889 control samples matched. Of 3,873 outbound packets, only the build number in each opening message changed. The pilot saw 28 hits and lost none. The full review now accounts for 27,450 passes and 193 skips, including a separately required Rust check."
+        },
+        {
+          "id": "load-invalid-effect-textures",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Use the fallback image promptly when a texture is invalid",
+          "state": "Corrupt KTX2 data caused three unnecessary waits before the PNG could load. The change reduced the invalid-file test from 4.33 seconds to 50 ms on one machine. A separate check confirmed that a temporary HTTP 503 still retried and recovered.",
+          "why": "A player should be able to keep loading when an effect has a working backup image. The game still needs to retry temporary network errors.",
+          "detail": "The loader now uses the same HTTP policy as structure models. A missing file or decode failure goes straight to the PNG. Tests include the actual texture decoder with deliberately mislabeled bytes. This timing measures the failure path. It says nothing about the speed of a normal download."
+        },
+        {
+          "id": "tests-stopped-load",
+          "lane": "building",
+          "area": "tools-and-tests",
+          "since": "2026-12-17",
+          "size": "small",
+          "title": "Report a stopped load while waiting for a pilot",
+          "state": "An earlier Build 76 test on Windows downloaded all 4,182 expected files, then timed out at the local join. The desktop averaged 97% CPU during sampled connection intervals. The server running on that same PC lost over 32 seconds of simulation time.",
+          "why": "A failed launch and a failed return from a hidden tab are separate problems.",
+          "detail": "The repeat passed all 87 Windows checks under the same deadlines. The local server reported no lost simulation time. An in-page timer revealed a 3.43-second browser task during loading. On a separate interval, messages reached the test tool up to 4.66 seconds late while the page kept running. The earlier failure remains unexplained."
+        }
+      ]
     }
   ],
   "items": [
@@ -2216,16 +2347,6 @@
       "state": "The empty-squad alert case is covered. Two passing tests check how a new escort reads the previous guard update with both possible orderings of the station and squad.",
       "why": "Differences in controller order can change which observation reaches a pilot first.",
       "detail": "The separate question is whether global registration order changes outcomes when turrets, escort ships and drones act together."
-    },
-    {
-      "id": "rules-player-owned-units-turn-order",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-05",
-      "title": "A pilot's mines, bombs and fields act in his own turn",
-      "state": "A blast and a bullet from two pilots could hit in the wrong order after both pilots respawned. The newer shot could get the kill. The correction finishes the older ship’s effects first.",
-      "why": "Decides who hits first when two pilots trade blows in the same instant.",
-      "detail": "Four of eight cases failed before the fix and all passed after. Live state, a full snapshot, a cropped view and an incremental update agreed. With full health one control left 25 armor instead of 20.81. These scenes force two respawns between updates. All 46,410 long simulation hashes and five saved matches stayed unchanged. The agreed rule for simultaneous kills still applies."
     },
     {
       "id": "rules-escape-battery-and-far-launch-check",
@@ -3453,17 +3574,6 @@
       "detail": "One to four pilots predicted while all 24 sent controls over real local connections. The largest gap for a predicting client was 99 ms. The hard correction involved a different ship from the respawn identified in a separate simulated test. Its cause is still open."
     },
     {
-      "id": "gpu-loading-hud-overlap",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep hidden draws from delaying the HUD during a normal join",
-      "state": "With a seat assigned in a running match, the display could wait 83–100 ms before showing the score. The game now refreshes the seated HUD before the first visible draw. In three repeated launches the wait dropped from five, five and six browser frames to zero in each.",
-      "why": "Drawing a world that is still covered can leave the GPU too busy to finish the pieces the player will see immediately.",
-      "detail": "The two-round tab test also passed after a prolonged absence, a respawn and a reload. A separate headless screenshot missed a known WebGPU color on the test machine. Reading the GPU canvas directly showed the score before and after a forced device loss. All nine score components recovered with the same artwork. The new regression check exercises both the first seated frame and the following frame."
-    },
-    {
       "id": "tests-runtime-cost",
       "lane": "building",
       "area": "tools-and-tests",
@@ -3473,105 +3583,6 @@
       "state": "The Build 75 release check spent 17 seconds on the app types and four on simulation types. Replaying the 46,410 simulation checkpoints took 139 seconds on the same machine. The full Build 74 suite took about 2½ hours.",
       "why": "The tests that simulate long matches are expensive. Changing how they load must preserve the rules, the simulation state and the checks that can fail.",
       "detail": "On one machine, four test workers reduced the quick rules check from 62 to 32 seconds and the full check from 204 to 133 seconds with equal coverage. Native module loading broke six tests that inspect exports. Release testing still uses the standard loader."
-    },
-    {
-      "id": "rules-recharge-interval",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Apply a cooldown change after the interval already earned",
-      "state": "A speed change could let Service Drones deploy one tick early. Across ten devices and four tiers the old countdown finished early in 39 targeted cases and late in 73. The correction matched all 480.",
-      "why": "The release that ends a recharge cannot also deploy a new squad. An error of one tick can change a player’s action.",
-      "detail": "In recorded matches 127 completed timers were also checked. Four of those deadlines changed by one update. In isolation, the recharge change preserved every event in the 12v12 recording."
-    },
-    {
-      "id": "physics-ring-placement",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Use one rotation for a station’s weapons and their motion",
-      "state": "Defenders now follow the rotation that drives their velocity. All 7,200 positions derived from recorded turns matched in the release test. The previous calculation differed on 6,807, usually by a tiny fraction of a game unit.",
-      "why": "A tiny change in a moving target’s position can decide a grazing shot.",
-      "detail": "The original rotation recordings cover 20 seconds per ring. Of 415,440 test shots aimed across hit boundaries across that interval, 612 changed result. This tests the boundary of a hit. It does not predict how often real fights will change."
-    },
-    {
-      "id": "tests-stopped-load",
-      "lane": "building",
-      "area": "tools-and-tests",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Report a stopped load while waiting for a pilot",
-      "state": "An earlier Build 76 test on Windows downloaded all 4,182 expected files, then timed out at the local join. The desktop averaged 97% CPU during sampled connection intervals. The server running on that same PC lost over 32 seconds of simulation time.",
-      "why": "A failed launch and a failed return from a hidden tab are separate problems.",
-      "detail": "The repeat passed all 87 Windows checks under the same deadlines. The local server reported no lost simulation time. An in-page timer revealed a 3.43-second browser task during loading. On a separate interval, messages reached the test tool up to 4.66 seconds late while the page kept running. The earlier failure remains unexplained."
-    },
-    {
-      "id": "physics-beam-vertical",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep an Arc Cannon’s damage area on its tilted beam",
-      "state": "A tilted shot now uses the firing height of its own muzzle and the slope of the beam. The previous calculation missed 316 hits and added 342 false ones across 42,768 targeted placements. The new one agreed with all 42,768 independent calculations.",
-      "why": "A target close to a tilted beam can otherwise take damage outside its range or escape damage inside it.",
-      "detail": "In controlled tests of a Vindicator, 11 shots now hit and eight now miss. In 20 visual checks the largest gap between the zap or light and its intended attachment fell from 13.95 game units to below 0.00001. In two recorded matches only coordinates changed. The two machines agreed on all four control streams."
-    },
-    {
-      "id": "net-worker-dependencies",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Keep the network worker independent of game content",
-      "state": "A first reply from a new network worker took 235 ms before and 9 ms after in Chromium. Firefox went from 231 ms to 12 ms. Each median uses six starts with an uncached local download. The worker now imports 31 modules instead of 336.",
-      "why": "The thread that handles steering and network traffic should be able to start without building another copy of the game registry.",
-      "detail": "In the actual packages the worker shrank from 9,571,053 to 97,784 bytes, or 811,933 to 28,594 with Brotli. Decompression reproduced the exact JavaScript in both cases. Neither worker imports another script. The standalone comparison matched 17,196 packet samples, 118,408 decoded control frames and 640 repairs. The simulation still loads the full registry."
-    },
-    {
-      "id": "net-first-input-clock",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Stop an empty clock report from triggering a rewind during launch",
-      "state": "A network timer could send a zero tick after the first game state arrived. Prediction treated it as a clock reversal. The fix forwards actual edits and acknowledges a request even when its old input batch has been discarded.",
-      "why": "A short pause during launch can make the first steering input wait behind unnecessary simulation work.",
-      "detail": "Two new tests failed on the old code. All 110 focused tests passed on the revised path. Across 32 paired schedules, the commands, sent inputs, server state and settled prediction agreed. Eight schedules triggered extra work on the old code. They now need three to eight simulation steps on the first response, down from 11 to 16. This does not explain every delay."
-    },
-    {
-      "id": "physics-arc-wall",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-17",
-      "size": "medium",
-      "title": "Check the Arc Cannon against an active Warden shield",
-      "state": "The fix matched 21,060 independent geometry checks across three shield tiers, including turned and tilted surfaces. The prior version missed 118 contacts and added 103.",
-      "why": "The shield can absorb a zap without losing health. A probe crossing the path of that zap can take the hit instead.",
-      "detail": "On tick 6,102 of a simulated stress match, one beam aimed almost exactly at its own endpoint and missed. The corrected ray hit triangle 26 and took 0.4875 shield. A second calculation confirmed the ray and surface. Across 1,408 deliberate probe placements, 252 took one more hit and 120 took one less. These edge cases cannot estimate normal match frequency. The original order of tied surfaces is still open."
-    },
-    {
-      "id": "tests-crown-replay-reference",
-      "lane": "building",
-      "area": "tools-and-tests",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Explain the changed Crown network replay",
-      "state": "One saved comparison failed in the full suite. Across 164 sampled worlds, 570 of 9,099,966 bytes changed. They all describe the rotation of station rings. Enabling the ring correction alone reproduced the new result.",
-      "why": "A changed gameplay outcome can move a replay reference. Isolate the difference before updating the expected result.",
-      "detail": "The updated reference passed on two computers. All 3,889 control samples matched. Of 3,873 outbound packets, only the build number in each opening message changed. The pilot saw 28 hits and lost none. The full review now accounts for 27,450 passes and 193 skips, including a separately required Rust check."
-    },
-    {
-      "id": "load-invalid-effect-textures",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-17",
-      "size": "small",
-      "title": "Use the fallback image promptly when a texture is invalid",
-      "state": "Corrupt KTX2 data caused three unnecessary waits before the PNG could load. The change reduced the invalid-file test from 4.33 seconds to 50 ms on one machine. A separate check confirmed that a temporary HTTP 503 still retried and recovered.",
-      "why": "A player should be able to keep loading when an effect has a working backup image. The game still needs to retry temporary network errors.",
-      "detail": "The loader now uses the same HTTP policy as structure models. A missing file or decode failure goes straight to the PNG. Tests include the actual texture decoder with deliberately mislabeled bytes. This timing measures the failure path. It says nothing about the speed of a normal download."
     },
     {
       "id": "tests-published-corrections",
@@ -9640,6 +9651,10 @@
     {
       "at": "2026-12-18T09:53:57Z",
       "what": "Imported 14 items from tl-1218-live76.json (14 updated): Verify Build 76 in a hosted game and retain the two measured delays"
+    },
+    {
+      "at": "2026-12-18T09:53:57Z",
+      "what": "Landed c3709b7cd..9a7fa98c5 (26 commits): Landing 66 · Correct hit order, recharge timing and beam contacts, and shorten startup [removed rules-player-owned-units-turn-order, rules-recharge-interval, physics-ring-placement, physics-beam-vertical, physics-arc-wall, net-worker-dependencies, net-first-input-clock, gpu-loading-hud-overlap, tests-crown-replay-reference, load-invalid-effect-textures, tests-stopped-load]"
     }
   ],
   "playtest": {
