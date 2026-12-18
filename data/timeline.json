@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T15:55:10Z",
+  "updated": "2026-12-18T16:36:11Z",
   "now": {
     "at": "2026-12-18T15:55:10Z",
     "text": "Build 78 is live. Build 80 includes 79 and is packaged for private testing. Four engines agreed on 14,660 multiplayer updates and 577 extra Escape Run checkpoints. Full release checks are running."
@@ -2940,7 +2940,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "45 groups of rule and physics fixes have passed focused checks since December 15. Build 78 carries 42. Three are private, covering the collision search for attached shapes, the final bonus on vacant seats and when a missile can seek again after a ship is rebuilt.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 80 is packaged for private testing with all 16,233 site files present. The comparison suite passed 54,966 cases and 959 tests in 66 files. Node, Chromium, Firefox and WebKit agreed on all 14,660 multiplayer updates. The separate Escape Run recording kept all 8,635 events, including 5,431 hits and 16 deaths. The full release suite is running."
+      "detail": "Build 80 passed 54,966 comparisons and 959 tests in 66 files. Four runtimes agreed on all 14,660 multiplayer updates. The release suite flagged memory use in the automatic input delay while a player was dead. The isolated check passed on the laptop. A separate increase in the cost of collision searches was reproducible."
     },
     {
       "id": "effects-finish-line",
@@ -3241,7 +3241,7 @@
       "title": "Include the full bounds of a shape attached to a moving hull",
       "state": "The previous search could miss a corner after rotation or ignore movement saved before a collision. It missed 256 of 384 constructed overlaps. The fix passed all 384. One saved 12v12 match changed on 128 of 9,240 updates, only in its overlap records.",
       "why": "The first search must include every possible contact before testing the actual shape. An overlooked corner can prevent a collision check entirely.",
-      "detail": "An independent control expanded the search by 48 game units for every eligible hull. Across 14,660 multiplayer updates it gave exactly the same results as the private fix. Excluding just the overlap records left zero changed states compared with Build 78. Other stress fights can produce different internal projectile numbers. The affected impacts in those fights retained their identity after correction."
+      "detail": "Tests now cover direct moves, turns on both sides of the rotation threshold and restoring a moving attachment from a full or incremental update. A broken copy that forgot a stopped attachment passed the first test. A tiny turn that changed only the attachment’s box exposed it. The real code passed 110 tests in nine files. The wider search still needs its performance check."
     },
     {
       "id": "graphics-moving-tag-cost",
@@ -3715,6 +3715,17 @@
       "state": "Removing the middle of three resting bombs leaves the survivors asleep. Waking either still wakes the pair. The same behavior held after a prediction copy and after returning from a network view that omitted one of the survivors.",
       "why": "An expired object should not wake the rest of the group. A new object reusing the old slot should not inherit the group.",
       "detail": "The original deletion path removes the named body from the group. Six files passed 103 checks on the laptop. A deliberately broken version that discarded the group failed all three removal cases. A second version that ignored the identity of a newly reused slot failed the recycling check. No gameplay adjustment was needed for this case."
+    },
+    {
+      "id": "physics-query-allocation",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Reduce temporary memory used to find collision pairs",
+      "state": "The wider collision search raised allocation in one 12v12 Cross test from 389 KB to 416 KB per simulation update. Reusing motion values and mesh positions and avoiding repeated barrier lookups reduced it to 367 KB. A later stretch fell from 271 KB to 229 KB.",
+      "why": "Temporary values increase the work the browser must do to reclaim memory. Reducing them can help even when the frame looks identical.",
+      "detail": "A simulated 40 ms connection with a server and one predicting player in the same process used 10.3% fewer bytes per update. The server, received and predicted states matched their respective controls. The timed interval increased from 11.19 to 11.65 ms per update in that run. Repeating timing checks before drawing a speed conclusion."
     }
   ],
   "log": [
@@ -9817,6 +9828,10 @@
     {
       "at": "2026-12-18T15:55:10Z",
       "what": "Now: Build 78 is live. Build 80 includes 79 and is packaged for private testing. Four engines agreed on 14,660 multiplayer updates and 577 extra Escape Run checkpoints. Full release checks are running."
+    },
+    {
+      "at": "2026-12-18T16:36:11Z",
+      "what": "Imported 3 items from tl-1218-cell1637.json (1 added, 2 updated): Measure the cost of collision searches and test a stopped attachment after restoring a packet"
     }
   ],
   "playtest": {
