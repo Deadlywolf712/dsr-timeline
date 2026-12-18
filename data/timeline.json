@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T09:03:52Z",
+  "updated": "2026-12-18T09:42:51Z",
   "now": {
     "at": "2026-12-18T09:03:52Z",
     "text": "Build 74 is live. Build 76 passed all 87 Windows package checks on the measured repeat. The new missile order passed 956 tests and 54,436 comparison cases in private testing."
@@ -1999,7 +1999,7 @@
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
       "state": "The first result among overlapping projectiles depended on table order. Four pairs of Swarm Pods in three fights were tied at the start of a hit. Nine configurations of a model of the original search agreed about all four. The private change corrected three selections and preserved one.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "With three overlapping missiles, removing the untouched pod could change which of the other two took the hit. Newly inserted scatter missiles now join the comparison immediately. All 72 small groups agreed with a model of the original order within a single leaf, including 59 ties. All 144 restores matched. Visits across different leaves still need separate evidence."
+      "detail": "A new missile entering between two older shots could make the result depend on a third missile that was never hit. Including it from the moment of insertion corrected the affected cases in a 96-detonation comparison. The real attack and the query chose the same target every time. All 46,410 simulation checks and all five reference games stayed unchanged."
     },
     {
       "id": "triage-i07",
@@ -2753,7 +2753,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "42 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Private builds 75 through 78 add three, two, two and one, respectively.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 78 adds level contacts against mesh barriers. The latest complete rules comparison covered 54,436 cases and 951 tests in 66 files. Separate checks use the original two collider files, 3,067 queries from bot games and 1,520 contacts with known target, position, fraction and normal."
+      "detail": "The latest private checker passed 54,532 cases and 957 tests in 66 files. The newly generated scatter missiles extend the existing projectile-order rule. The count stays at 42 groups. A separate comparison with the original single-leaf insertion order covered 72 groups of missiles and 144 restores. Ordering across different leaves is still open."
     },
     {
       "id": "effects-finish-line",
@@ -3131,7 +3131,7 @@
       "title": "Catch omitted checks when replaying the original rules",
       "state": "A deliberate removal of the 320 remote-input cases exposed a gap. The previous checker still reported success at 54,116 comparisons. A trial now checks a separate inventory and rejects the incomplete run by name.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "All 54,436 comparisons and 951 tests passed with the inventory in place. The checker verifies the names, evidence types, case counts and field counts of 31 groups. The temporary driver and project TypeScript checks both pass. The driver’s first run had two unrelated type errors."
+      "detail": "The inventory now requires 32 groups. A new check detonates three tiers of Marksman missiles at 16 headings, with and without a nearby pod. It caught 62 incorrect target choices in 96 deliberately difficult setups on the previous build. All 576 checked fields matched after the correction. The 31 existing groups kept the same answers."
     },
     {
       "id": "net-received-clock",
@@ -3263,7 +3263,7 @@
       "title": "Reduce temporary memory while preparing player views",
       "state": "Reusing a recently returned buffer of the same size and changing the turn calculation cut sampled allocations while preparing views from 981 to 849 MB per simulated minute. A test filled returned buffers with invalid data. All 191,785 messages still matched after 64,046 reuses.",
       "why": "Each of the 24 player views can add work and garbage to the same server update.",
-      "detail": "The recorder kept packets longer than the live sender requires. A controlled comparison on newer code copied 436,293 borrowed datagrams into reusable verification storage. Both runs produced the same 540,002 messages. During a measured minute, sampled snapshot allocations changed from 863 to 772 MB. This corrects a benchmark cost. The deployed gateway has its own copying and memory costs."
+      "detail": "In a newer 24-client test the server reused 350,608 of 356,718 temporary compression buffers. Every byte was checked after reuse. All 540,002 messages matched. Sampled snapshot allocations fell from 776 to 721 MB per simulated minute. The first speed comparison had fewer ticks over 20 ms but a roughly 2% higher average preparation time. Testing on another CPU before deciding."
     },
     {
       "id": "tests-rule-effects-across-match",
@@ -9620,6 +9620,10 @@
     {
       "at": "2026-12-18T09:03:52Z",
       "what": "Now: Build 74 is live. Build 76 passed all 87 Windows package checks on the measured repeat. The new missile order passed 956 tests and 54,436 comparison cases in private testing."
+    },
+    {
+      "at": "2026-12-18T09:42:51Z",
+      "what": "Imported 4 items from tl-0943-insertion.json (4 updated): Check 96 scatter detonations against original ordering and measure server buffer reuse"
     }
   ],
   "playtest": {
