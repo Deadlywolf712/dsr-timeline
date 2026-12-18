@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T03:45:50Z",
+  "updated": "2026-12-18T04:20:57Z",
   "now": {
     "at": "2026-12-18T03:45:50Z",
     "text": "Build 74 stays live. Build 76 finished all 13 groups. After reruns, 27,474 tests passed, 193 skipped and no failures remain. The Rust checks also passed. Package and browser checks await lighter desktop load. A new test found a projectile tie that changed later hits in a recorded fight."
@@ -1997,9 +1997,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
-      "state": "Across nine recordings, two sphere sweeps began in contact with two Swarm Pods at once. Changing which pod a Quill hit altered later ship hits. The two death events stayed the same. Nine versions of the original search model agreed on both choices. The game agreed on the first and differed on the second.",
+      "state": "The first result among overlapping projectiles depended on table order. Four pairs of Swarm Pods in three fights were tied at the start of a hit. Nine configurations of a model of the original search agreed about all four. The private change corrected three selections and preserved one.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "The private change uses the order of the targets’ collision bounds before physics moves them. Two tests failed on the previous code and now pass across four copies of the world. In the 24-ship stress recording the outcome matched changing only the second choice through all 3,860 updates. The search model is based on the original routines. We do not have a recording of the original tree for this scene."
+      "detail": "Two tests failed before the fix. All seven new cases now pass, including movement and network restores. The first affected death in one long fight moved 17 ticks later and another moved one tick earlier. Changing only the two decisions reproduced all 46,410 revised checks. Other objects can occupy separate branches in the original search tree, where the order is less certain."
     },
     {
       "id": "triage-i07",
@@ -2751,9 +2751,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "40 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in private Build 75, two in Build 76 and one in Build 77.",
+      "state": "41 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in Build 75, two in Build 76 and two in Build 77.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The private delayed-sector build passed all 52,916 comparison cases and 943 tests in 66 files on the laptop in 153 seconds. The combined Build 76 release passed 27,474 checks after rechecking five initial failures. The count of corrected groups excludes the projectile tie now under test."
+      "detail": "The private candidate passed all 52,916 comparison cases and 950 tests in 66 files. Seven new cases cover overlapping projectiles. All five saved matches reproduced twice. Two longer bot fights and one 24-ship stress recording changed for traced reasons."
     },
     {
       "id": "effects-finish-line",
@@ -2783,9 +2783,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Sustain responsive 12v12 play with predicting clients",
-      "state": "Five matches on the combined candidate kept all 24 clients connected. The host ran at 59.99–60.01 ticks per second and sent 54.08–59.55 updates per second. All 9,656 checked views matched. No simulation time was lost.",
+      "state": "All 24 clients ran full prediction together in two simulated 18-second tests. Every one of 51,840 accepted views matched. No hard jumps, clock jumps or missed inputs appeared on the clean and 50 ms round-trip links.",
       "why": "One-minute averages can hide pauses. Check the host and every player before increasing the load.",
-      "detail": "One to four clients ran prediction. Across 14 combined minutes there was one hard jump and no clock jumps. The old counter includes relaunches and kept no position history for that event. Added instrumentation to investigate. Separately, one minute of Circle combat produced 3,600 frames with one 34.5 ms interval and none above 50 ms."
+      "detail": "This is a correctness test in simulated time. Five separate real-time runs kept 24 active clients connected with one to four predicting. They matched 9,656 checks with one unclassified jump. One impaired client could fall to seven updates a second while the others remained above 59."
     },
     {
       "id": "physics-early-return-checks",
@@ -3096,9 +3096,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce delays when preparing 24 separate views",
-      "state": "On the laptop, a game with 12 local clients kept its 60 Hz simulation but sent about 45 fresh updates per second in one run. Two traced repeats delivered 56 and 32. Every checked view agreed.",
+      "state": "With 24 recipients, simulated 3% loss and staggered delay, the isolated 9900X server averaged 8.16–8.20 ms per tick over a minute. It spent 5.64–5.68 ms preparing updates. Both runs matched all 540,091 messages including warm-up.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
-      "detail": "Preparing the changed data for 12 different views averaged 5–7 ms of each published update. Waiting for compression workers took under 0.1 ms. The same computer ran both the server and clients. A separate test found comparing motion was the most expensive table operation."
+      "detail": "The two runs exceeded 16.67 ms on 24 and 19 of 3,600 measured ticks. Both stayed within two consecutive late ticks. The slowest took 25.26 ms, including 20.76 ms preparing views. Comparing table changes took about 40% of the publication samples. These runs excluded graphics, the gateway and the client prediction workload."
     },
     {
       "id": "frame-gc-after-join",
@@ -3605,6 +3605,17 @@
       "state": "On the same test host, a fixed limit of 20 yielded 20.00 snapshots per second. At 60 with automatic fallback off, catch-up merged 36.68 updates per second, leaving 23.35. With fallback on, the cap reached 20 before measurement and the server built 19.92 per second.",
       "why": "A lower measured rate can come from a configured limit, a busy server or a single slow connection. The remedy depends on which happened.",
       "detail": "Three one-minute 24-client trials on the 9900X measured 712 kbps down and 86 kbps up per player in local UDP payloads. Two clients predicted. Snapshots used about 84% of incoming game bytes. All 5,837 checks matched. The new report separates rate steps, late updates and individual limits. Live settings are unchanged."
+    },
+    {
+      "id": "net-hit-report",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Separate damage from touches and check the boundaries of hit reports",
+      "state": "In two simulated matches the report counted 28 zero-damage touches among 38 extra outgoing hits. Eight of 36 missing events were already present before measurement began.",
+      "why": "Predicted hits and confirmed damage can arrive at different times. A boundary in the test should not create a false miss.",
+      "detail": "Compare the events the player saw with those accepted on the server. Some corrections identify the attacking team alone. Check those cases separately before changing combat or hit effects."
     }
   ],
   "log": [
@@ -9515,6 +9526,10 @@
     {
       "at": "2026-12-18T03:45:50Z",
       "what": "Now: Build 74 stays live. Build 76 finished all 13 groups. After reruns, 27,474 tests passed, 193 skipped and no failures remain. The Rust checks also passed. Package and browser checks await lighter desktop load. A new test found a projectile tie that changed later hits in a recorded fight."
+    },
+    {
+      "at": "2026-12-18T04:20:57Z",
+      "what": "Imported 5 items from tl-0421-full-views.json (1 added, 4 updated): Trace the projectile tie, isolate server timing and test all 24 predictors."
     }
   ],
   "playtest": {
