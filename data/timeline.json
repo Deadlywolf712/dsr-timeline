@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T17:20:57Z",
+  "updated": "2026-12-18T18:01:50Z",
   "now": {
     "at": "2026-12-18T17:20:57Z",
     "text": "Build 78 remains live. Build 81 fixes a memory regression in the private tests and preserves the recorded multiplayer states. The code review has 115 open entries across seven topics."
@@ -2940,7 +2940,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "45 groups of rule and physics fixes have passed focused checks since December 15. Build 78 carries 42. Three are private, covering the collision search for attached shapes, the final bonus on vacant seats and when a missile can seek again after a ship is rebuilt.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Build 81 includes the held Builds 79 and 80. All 54,966 comparisons and 972 tests in 69 files passed. The laptop and Xeon recorded the same 14,660 updates. The previous inputs and state digests are unchanged. The separate release suite and cross-browser runs are still in progress."
+      "detail": "The first combined checker on December 15 ran 32,363 cases. The original 15 groups kept their counts and 19 new groups added 22,603 cases. All 54,966 passed on Build 81, alongside 972 tests in 69 files. Four runtimes matched all 14,660 multiplayer updates. Build 82 is in private testing."
     },
     {
       "id": "effects-finish-line",
@@ -3118,9 +3118,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Wait for each scripted object’s own trigger",
-      "state": "Two earlier fixes prevent early starts in the fifth lesson and a stale disabled state on reused objects. A separate private test now covers a child and its parent being deleted just as the parent creates a replacement.",
+      "state": "A constructed script with a template earlier in the file than its sender attached five objects to the wrong parent. The new compiler follows the sender chain before play, so these objects deactivate and disappear with the right parent.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
-      "detail": "In a constructed sequence, a delayed deletion could remove the replacement child. Giving only the parent a new identity still failed. The full fix passed 52 focused tests. Eight orderings ran twice each on the original simulation, a local copy, a full network restore and an incremental update. No repeat in a normal lesson has been confirmed for this particular sequence."
+      "detail": "Another test made a deleted object replace itself under the same parent. Reversing the order previously attached the replacement to the file root. The corrected version preserved the parent in both orders. These are constructed cases. The earlier original-data check covers 504 destinations in ten lessons."
     },
     {
       "id": "net-late-arrival-death",
@@ -3723,9 +3723,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Reduce temporary memory used to find collision pairs",
-      "state": "The wider collision search raised allocation in one 12v12 Cross test from 389 KB to 416 KB per simulation update. Reusing motion values and mesh positions and avoiding repeated barrier lookups reduced it to 367 KB. A later stretch fell from 271 KB to 229 KB.",
+      "state": "Two Justicars touching at rest fell from 104.4 to 6.0 allocated bytes per physics step. A second scene with five ships and a wall still exceeded its 64-byte limit. Sharing the ship height calculation reduced it from about 90 to about 25 bytes. The solver itself measured zero.",
       "why": "Temporary values increase the work the browser must do to reclaim memory. Reducing them can help even when the frame looks identical.",
-      "detail": "Two ships touching at rest went from 104.4 to 6.0 bytes per physics step on the Xeon. The unchanged limit is 64. The laptop measured 6.7. Across 1,714,897 body visits the collision bounds and motion checksums matched. Eight network timing runs had overlapping ranges. A faster frame rate has yet to be demonstrated."
+      "detail": "The earlier collision search work cut temporary memory by 10.3% to 15.8% in three comparisons. The new height check made 121,330 comparisons across 79 world states, including 615 tilted ship poses. All outputs matched. This does not establish a change in frame rate."
     },
     {
       "id": "rules-multiple-recipients",
@@ -3737,6 +3737,28 @@
       "state": "The mining ring reached the hull and rigid sphere of one unshielded ship. The expected single hit dealt 1.124 damage. A deliberate change that took the last result gave only 0.203. The same checks cover fourteen targets and two separate blasts in one update.",
       "why": "Several physical shapes can belong to one target. Accepting the wrong result can reduce the damage or apply it twice.",
       "detail": "The original ring visits every qualifying result. Commandeer stops when it binds one squad. With two eligible squads the project keeps its deliberate choice of the nearest squad. A test that selected the first eligible row instead picked the wrong one. All 52 focused tests passed with the intended behavior."
+    },
+    {
+      "id": "net-retry-ownership",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-18",
+      "size": "small",
+      "title": "Reuse pieces of a snapshot when a later piece is too large",
+      "state": "In a test with 700 bytes for the first piece and 400 for each following piece, the encoder needed to retry after filling 45 buffers. The old path returned none of those 45 for reuse. The fix returned all of them before retrying.",
+      "why": "A late retry can make the server allocate a second set of buffers. A buffer that is still being sent must remain untouched.",
+      "detail": "The new test checks every outgoing byte against a clean encoding. It verifies the list of new objects and makes sure pending pieces own separate buffers. The Xeon passed 85 tests in 15 files and recorded five matches twice with identical results."
+    },
+    {
+      "id": "tools-december-review",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-18",
+      "size": "large",
+      "title": "Resolve the 115 review entries open on December 18",
+      "state": "The December 13 audit had 163 open entries. Of those, 41 now have evidence of coverage and seven were performance instrumentation. The remaining 115 form a fixed list with a January 18 review target. New findings are counted separately.",
+      "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
+      "detail": "The starting list covers 61 collision and contact questions, 29 about the solver and constraints, 15 about sleeping and waking, six about mass and rotation, two about event order and two about object parenting. The review has a separate target from release testing."
     }
   ],
   "log": [
@@ -9855,6 +9877,10 @@
     {
       "at": "2026-12-18T17:20:57Z",
       "what": "Now: Build 78 remains live. Build 81 fixes a memory regression in the private tests and preserves the recorded multiplayer states. The code review has 115 open entries across seven topics."
+    },
+    {
+      "at": "2026-12-18T18:01:50Z",
+      "what": "Imported 5 items from tl-1218-checks1802.json (2 added, 3 updated): Keep the December review list separate from new findings and verify snapshot retries"
     }
   ],
   "playtest": {
