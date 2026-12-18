@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T21:18:05Z",
+  "updated": "2026-12-18T21:54:10Z",
   "now": {
     "at": "2026-12-18T21:18:05Z",
     "text": "Build 78 is live. Build 82 is held for a packaged browser speed check. Build 83 matched all 14,660 ticks in four runtimes. The expanded rules checker passed 55,990 cases and 990 tests. The December list has 98 open entries."
@@ -2562,7 +2562,7 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "The December 18 review started with 115 unresolved entries after earlier work brought the count down from 127. Of those 115, 98 remain across six topics. The December review card tracks newly discovered issues separately.",
+      "state": "The December review began with 115 unresolved entries. After checking mass calculations and how the game uses their results, 93 remain across five topics. The December review card tracks discoveries separately.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
       "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
     },
@@ -2938,9 +2938,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "50 groups of gameplay and physics corrections have passed focused checks since December 15. Build 78 carries 42. The eight private groups cover collision searches, end bonuses, missile tracking, packed numbers and four script lifetime and ordering issues.",
+      "state": "51 groups of gameplay and physics corrections have passed focused checks since December 15. Build 78 carries 42. Nine are private. The latest repairs the orientation of generated bodies while preserving the original rows used to launch them.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The first combined checker ran 32,363 cases. Build 83 passed 54,966 cases and 985 tests. The expanded checker passed 55,990 cases across 35 groups and 990 tests in 71 files on the same game code. Four runtimes also agreed on every one of 14,660 multiplayer updates."
+      "detail": "The first combined checker ran 32,363 cases. The expanded checker now passes 55,990 cases across 35 groups and 996 tests across 74 files. The rotation correction preserves five recorded matches and all 46,410 simulation results."
     },
     {
       "id": "effects-finish-line",
@@ -3296,7 +3296,7 @@
       "title": "Find the pause several seconds after joining a fight",
       "state": "In eight private Chromium flights, the first major cleanup after 30 seconds took 27.65 to 41.30 ms. Delaying the pilot by eight seconds in four trials still put the pause near 30 seconds from page load.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "Moving objects took a median 13.45 ms with ordinary launch timing and 9.59 ms in the delayed group. In two flights a second pause lasted about 38 ms, with more than 28 ms spent tracing reachable objects. The test delay and developer tools are absent from gameplay. Work continues on reducing the cost of the live scene."
+      "detail": "In a separate eight-flight HUD comparison, the longest gap in each flight included 27.50 to 39.12 ms of browser cleanup. Each following frame callback started less than 0.8 ms after cleanup ended. That locates the delay in those intervals. It does not identify which allocations caused it."
     },
     {
       "id": "net-go-churn",
@@ -3756,9 +3756,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "98 of the original 115 entries remain. Three have direct behavior coverage. Fourteen are engine routines for shape types absent from the observed game data and creation paths. No new addresses are open. Separately, 50 groups of gameplay corrections have passed focused tests since December 15. Of those, 42 are live.",
+      "state": "93 of the original 115 entries remain. Eight have direct behavior checks. Fourteen are library routines for shapes absent from the observed game data and construction paths. No new addresses are open in the separate list.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The open set includes 47 collision queries, 29 solver and constraint functions, 15 sleeping and waking functions, five mass and rotation functions, one event delivery question and one question about inactive parents. The working target for the fixed list is January 18. Newly found bugs have their own cards."
+      "detail": "The five mass calculations now have original results and checks against the game's motion data. The remaining questions cover 47 collision queries, 29 solver and constraint functions, 15 sleep and wake functions, one event delivery issue and one inactive parent issue. The January 18 target applies to the original list."
     },
     {
       "id": "gpu-shared-hud-pass",
@@ -3767,9 +3767,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Send ready HUD canvases to the GPU together",
-      "state": "Across 2,649 full-quality frames the HUD created 6,642 command encoders. In a recording test the private change sends three independent passes with one encoder. A later tray update still draws immediately.",
+      "state": "The hardware browser used 3,830 HUD command encoders for 6,456 passes across 2,648 frames. The earlier version used 6,642 encoders across 2,649 frames. That is 42% fewer per scene frame. A panel updated later still draws immediately.",
       "why": "Shared commands can save setup work. If a canvas fails, the game must not remember unsubmitted pictures as complete.",
-      "detail": "Tests caught a stale link to a freed texture and a missed retry after an interrupted frame. The updated code passed 245 checks on the Xeon and 130 on the laptop, with some overlap. A real GPU comparison is queued. There is no measured frame-time improvement yet."
+      "detail": "The two versions used the same browser and machine with different panel activity. A real GPU recovery test on Build 82 restored all nine measured parts of the final panel. Long frame gaps remain with the cheaper setup. A separate experiment is isolating the cost of drawing the HUD."
     },
     {
       "id": "rules-signed-exponent",
@@ -3817,14 +3817,14 @@
     },
     {
       "id": "physics-mass-assembly",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-18",
       "size": "medium",
       "title": "Check how a body gains mass and spin from its parts",
-      "state": "The original engine and the new offline replay agreed on 99,543 values in 1,024 assemblies. A deliberate rotation error failed 926 assemblies. The first four use the three asteroid sizes and the Vindicator compound. The rest use controlled inputs.",
+      "state": "All 99,543 values agreed across 1,024 original mass assemblies. All 75 dynamic motion descriptors matched the four packed inverse terms and rotation. The collision solver matched the original center, orientation and inverses for three asteroid sizes at 18 scales each.",
       "why": "A mass set off center changes how a hit turns a ship. A rotated shape must turn its center and its resistance to spin together.",
-      "detail": "The checker follows 2,549 parts through rotation, translation and combination. It calculates each final result from the inputs and checks the four recorded shapes against the game tables. The five mass entries remain open while we verify which operations the game uses."
+      "detail": "An incorrect matrix product failed 926 assemblies. Removing the near-unit scale cutoff broke the new asteroid check while the old scales still passed. Decorative boxes keep exact zero centers. The original test hulls differed by under 0.0000001 units. Reopen on any change to the shapes or mass setup."
     },
     {
       "id": "perf-package-advancement",
@@ -3833,9 +3833,31 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Check match speed with the packaged browser under load",
-      "state": "A local Build 82 browser launched but advanced at 50.6 ticks per second. Its server view reached 54.3. During a surge in machine load the local host dropped 1.69 seconds. Release is on hold pending a repeat with the same speed requirement.",
+      "state": "All 13 release groups passed, with 27,581 tests passing and the same 193 skips as Build 78. The first local browser launched but advanced at 50.6 ticks per second under heavy CPU load. The host dropped 1.69 seconds. The packaged speed check remains open.",
       "why": "A smooth input stream can mask a simulation falling behind. Measure both the local prediction and the flow of server updates.",
       "detail": "Three separate laptop runs used the same map, team sizes and seed argument. Each sustained 60 ticks per second with no drops and no prediction mismatches for one client among 24 ships. They used a headless client. The browser and server workload together still need to pass."
+    },
+    {
+      "id": "physics-dynamic-rotation-repair",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Repair distorted launch rotations before creating a body",
+      "state": "Private Build 84 shares one repair routine between scenery and newly created bodies. A dropped pickup just beyond the tolerance and an item generated at a rounded angle both failed before the change and passed afterward.",
+      "why": "Physics can require a corrected orientation while launch velocity still depends on the original axes. Keep both available.",
+      "detail": "On 4,096 constructed inputs the original accepted 1,767 and repaired 2,329. The new path matched every decision, axis and rotation. The old fallback differed on 2,280 rejected inputs, including differences in quaternion sign. Frequency in normal play is unknown."
+    },
+    {
+      "id": "net-crown-frame-read",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Measure the wait after prediction finishes",
+      "state": "In a 24-client Crown flight, one frame took 64.21 ms. The simulation worker had an update ready in 5.41 ms. Browser cleanup occupied 51.24 ms before the page read the result.",
+      "why": "A ready prediction can reach the screen late when the page is busy. Tick rate alone cannot detect this.",
+      "detail": "The server ran at 60.01 ticks per second. The browser paired 2,700 of 2,701 frame requests with responses. The first predicted frame followed each of 166 sampled inputs by one frame. The longest input sample took 19.7 ms. Physical display latency remains unmeasured."
     }
   ],
   "log": [
@@ -10002,6 +10024,10 @@
     {
       "at": "2026-12-18T21:18:05Z",
       "what": "Now: Build 78 is live. Build 82 is held for a packaged browser speed check. Build 83 matched all 14,660 ticks in four runtimes. The expanded rules checker passed 55,990 cases and 990 tests. The December list has 98 open entries."
+    },
+    {
+      "at": "2026-12-18T21:54:10Z",
+      "what": "Imported 9 items from tl-1218-hud2154.json (2 added, 6 updated, 1 moved): Verify five mass calculations and show the measured HUD and frame timings"
     }
   ],
   "playtest": {
