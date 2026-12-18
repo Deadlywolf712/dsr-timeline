@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T11:04:40Z",
+  "updated": "2026-12-18T11:42:48Z",
   "now": {
     "at": "2026-12-18T11:04:40Z",
     "text": "Build 76 is live. Build 78 passed the local launch, tab return and split-screen checks. The full suite is running. Testing collision history and how quickly steering appears after a pause."
@@ -2872,9 +2872,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "42 groups of rules and physics corrections have passed focused checks since December 15. Build 76 carries 39 of them. The remaining three cover delayed asteroid rotation, opening projectile ties and contact with curved barriers.",
+      "state": "43 groups of rules and physics corrections have passed focused checks since December 15. Build 76 carries 39. The other four cover delayed asteroid spin, overlapping projectile starts, curved barriers and the outer collision search.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The private comparison now checks 54,538 cases and 957 tests in 66 files. All four engines agreed on Build 78’s 14,660 replay updates. A further six headings in Build 79 check the collision margin for newly created missiles. The engine’s ordering across different branches of its collision tree remains an open question."
+      "detail": "The private comparison now passes 54,922 cases and 958 tests across 66 files. The new 384 cases check two hulls at eight headings, both sides of each axis, two motion states and three positions relative to a cell edge. These are derived from geometry and include no new recordings of the original game."
     },
     {
       "id": "effects-finish-line",
@@ -2913,9 +2913,9 @@
       "lane": "building",
       "area": "physics",
       "title": "Verify collision shortcuts against the full calculation",
-      "state": "A wider search caught two missed missile and hull pairs in 5,400 updates. The experimental fix matched that search throughout. It also matched all 9,240 updates of a longer 12v12 replay.",
+      "state": "The old search missed 256 of the 384 new boundary cases. The fix passed all 384. It also matched an intentionally wide search on 46,410 sampled hashes and passed 150 focused tests.",
       "why": "Skipping work on distant or sleeping objects must preserve the outcome of the fight.",
-      "detail": "The previous filter changed 128 saved states in that longer replay. All three versions produced the same 48,672 hit events and 151 deaths. Checking each changed field and timing the cost before deciding which filter to use. The earlier wall and sleep checks still cover 96,636 comparisons."
+      "detail": "All 128 changes to the 12v12 recording were in the overlap table. Separate combat tests changed four projectile IDs in impact records. The client recognized all four during correction. Across those two tests the 33,061 hits and 224 deaths agreed. A fresh recording and independent playback remain."
     },
     {
       "id": "rules-chain-reverse-relay",
@@ -3649,6 +3649,17 @@
       "state": "Revising inputs for an already shown tick is an exception to the usual eight-step budget. A controlled test reproduced 25 to 33 steps in one frame request. Spreading them across requests limited each to eight, with matching final states in all 24 tests.",
       "why": "The client has to correct a ship that the player already saw while continuing to process new controls.",
       "detail": "A stricter limit changed four of 18 event streams and could hold one picture for seven requests. A separate 20-session stall experiment varied the order of incoming state and local input. Processing two state batches showed the turn one request earlier, but changed prediction work from 102 steps to 71 with no delay and to 127 with 40 ms of simulated delay. Server controls were unchanged. Both experiments remain outside the game."
+    },
+    {
+      "id": "net-impact-overlap",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Keep corrected rapid volleys from playing an impact twice",
+      "state": "A test with shots three ticks apart and a two-tick change to their firing time reproduced one extra impact. A simple preference for older shots failed when delivery order reversed.",
+      "why": "When the firing time shifts, a replay can mistake the next bullet for a shot the player already saw.",
+      "detail": "Checking short and long volleys in both directions. Each impact already shown must stay silent on replay, while the next new bullet still gets its effect."
     }
   ],
   "log": [
@@ -9679,6 +9690,10 @@
     {
       "at": "2026-12-18T11:04:40Z",
       "what": "Now: Build 76 is live. Build 78 passed the local launch, tab return and split-screen checks. The full suite is running. Testing collision history and how quickly steering appears after a pause."
+    },
+    {
+      "at": "2026-12-18T11:42:48Z",
+      "what": "Imported 3 items from tl-1142.json (1 added, 2 updated): Verify 384 hull boundary cases and reproduce a duplicate effect during rapid fire."
     }
   ],
   "playtest": {
