@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T09:53:59Z",
+  "updated": "2026-12-18T10:33:53Z",
   "now": {
     "at": "2026-12-18T09:53:59Z",
     "text": "Build 76 is live. It includes five more groups of rules and physics fixes. Tracking the 72 ms frame gap on Crown, late steering after rejoining Wedge, and the remaining projectile and barrier cases."
@@ -2874,7 +2874,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "42 groups of rules and physics corrections have passed focused checks since December 15. Build 76 carries 39 of them. The remaining three cover delayed asteroid rotation, opening projectile ties and contact with curved barriers.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The latest private checker passed 54,532 cases and 957 tests in 66 files. The newly generated scatter missiles extend the existing projectile-order rule. The count stays at 42 groups. A separate comparison with the original single-leaf insertion order covered 72 groups of missiles and 144 restores. Ordering across different leaves is still open."
+      "detail": "The private comparison now checks 54,538 cases and 957 tests in 66 files. All four engines agreed on Build 78’s 14,660 replay updates. A further six headings in Build 79 check the collision margin for newly created missiles. The engine’s ordering across different branches of its collision tree remains an open question."
     },
     {
       "id": "effects-finish-line",
@@ -3252,7 +3252,7 @@
       "title": "Catch omitted checks when replaying the original rules",
       "state": "A deliberate removal of the 320 remote-input cases exposed a gap. The previous checker still reported success at 54,116 comparisons. A trial now checks a separate inventory and rejects the incomplete run by name.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The inventory now requires 32 groups. A new check detonates three tiers of Marksman missiles at 16 headings, with and without a nearby pod. It caught 62 incorrect target choices in 96 deliberately difficult setups on the previous build. All 576 checked fields matched after the correction. The 31 existing groups kept the same answers."
+      "detail": "The inventory requires 32 groups. A new test detonates three Marksman missile tiers in 96 controlled situations. It caught 62 wrong targets and the corresponding 62 wrong damage recipients on the earlier implementation. Six more headings expose an omitted collision margin. Removing that margin failed five of them. All 102 cases and 612 fields passed with the margin in place."
     },
     {
       "id": "net-received-clock",
@@ -3263,7 +3263,7 @@
       "title": "Find freezes while the browser keeps drawing",
       "state": "The live Crown flight averaged 59.61 FPS over 635 frames with gaps of 44.47 and 72.22 ms. The smaller gap included 34.73 ms of rendering work. The larger gap recorded only 5.53 ms of main game work. A repeated frame or a late correction needs its own timing evidence.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "On a new Windows rejoin the page sent steering after 1.94 ms. Prediction showed it at 224 ms and the local copy of the server view at 522 ms. Six 2v2 Wedge trials with a 32-tick pause ran prediction on a separate thread. First inputs at join took 30–122 ms after the press. After one second of play they took 20–24 ms. The worker test measures delivery to the caller, before rendering."
+      "detail": "One fully rendered 24-seat test rejoined Wedge during active play. The network worker received the first input in 0.89 ms. The picture request reached simulation at 26.73 ms and published at 57.07 ms. The page finished reading at 61.66 ms and first observed the turn at 77.16 ms. A later turn took 30.58 ms. The slower Windows example took 224 ms. More measurements are needed to explain the difference."
     },
     {
       "id": "net-queue-replay",
@@ -3560,7 +3560,7 @@
       "title": "Keep a slow connection from disturbing other pilots",
       "state": "Across four 24-client games on the combined candidate, all 8,795 checks matched. With added delay and loss on one client, the other 23 received 59.08–59.38 complete updates per second. The impaired client received 6.92 and 6.69. No game time was lost.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "During the following 23-second windows the returning client received 1,310 and 1,355 complete updates. Healthy clients got 1,308–1,310 and 1,355 respectively. Both pilots predicted. The remaining clients sent controls and received independent views. Part of the run overlapped a second test, so this measures recovery under load. It does not establish maximum server capacity."
+      "detail": "Four additional 24-client matches with one delayed, lossy link passed 8,788 checks. Across the four impaired windows the slow link received 6.69–7.15 updates per second. The other 23 received at least 59. Both versions kept the simulation at 60 Hz with no lost time. All four delayed pilots recovered. These runs used two predictors and 22 other active senders and receivers."
     },
     {
       "id": "net-prediction-distances",
@@ -9663,6 +9663,10 @@
     {
       "at": "2026-12-18T09:53:59Z",
       "what": "Now: Build 76 is live. It includes five more groups of rules and physics fixes. Tracking the 72 ms frame gap on Crown, late steering after rejoining Wedge, and the remaining projectile and barrier cases."
+    },
+    {
+      "at": "2026-12-18T10:33:53Z",
+      "what": "Imported 4 items from tl-1031-control.json (4 updated): Trace a Wedge rejoin across both workers and guard missile rounding boundaries"
     }
   ],
   "playtest": {
