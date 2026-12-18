@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T20:41:30Z",
+  "updated": "2026-12-18T21:18:04Z",
   "now": {
     "at": "2026-12-18T20:41:30Z",
     "text": "Build 78 is live. Nine of 13 release test groups passed for Build 82. Build 83 passed 54,966 comparisons and 985 tests in the rules checker. The December review has 98 original entries left."
@@ -2562,9 +2562,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "Review entries fell from 127 to 115 across seven topics. Five checks closed on attachment motion and hit selection. Seven other entries were timing code for the physics engine. The collision calculations they measure still have their own reviews.",
+      "state": "The December 18 review started with 115 unresolved entries after earlier work brought the count down from 127. Of those 115, 98 remain across six topics. The December review card tracks newly discovered issues separately.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
-      "detail": "The original inventory covers 231,932 components and 55,016 functions. Checking the timing routines found five writers, a counter initializer and a dispatcher. Their labels mention contact and solver work, but those routines only record measurements. The notes now identify the Vindicator’s offset hull and the compressed mesh used for nebulae."
+      "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
     },
     {
       "id": "silent-mine-blast-conquest",
@@ -2938,9 +2938,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "45 groups of rule and physics fixes have passed focused checks since December 15. Build 78 carries 42. Three are private, covering the collision search for attached shapes, the final bonus on vacant seats and when a missile can seek again after a ship is rebuilt.",
+      "state": "50 groups of gameplay and physics corrections have passed focused checks since December 15. Build 78 carries 42. The eight private groups cover collision searches, end bonuses, missile tracking, packed numbers and four script lifetime and ordering issues.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The first combined checker on December 15 ran 32,363 cases. The original 15 groups kept their counts and 19 new groups added 22,603 cases. All 54,966 passed on Build 81, alongside 972 tests in 69 files. Four runtimes matched all 14,660 multiplayer updates. Build 82 is in private testing."
+      "detail": "The first combined checker ran 32,363 cases. Build 83 passed 54,966 cases and 985 tests. The expanded checker passed 55,990 cases across 35 groups and 990 tests in 71 files on the same game code. Four runtimes also agreed on every one of 14,660 multiplayer updates."
     },
     {
       "id": "effects-finish-line",
@@ -3814,6 +3814,28 @@
       "state": "Traced 14 library routines to dynamic compound shapes or height fields. Neither appeared in the shipped shape inventory or normal game construction paths. The moving Vindicator uses a static compound. Nebulae use compressed meshes. Those paths stay under review.",
       "why": "A broad library label can point to a different algorithm than the one a player actually encounters.",
       "detail": "The scan covered 10,213 extracted files, 3,068 collider components and 41 collision meshes. Tests guard the inventory and the original files. A new loader, capture or asset using either family reopens the corresponding entries. These 14 classifications do not count as gameplay fixes."
+    },
+    {
+      "id": "physics-mass-assembly",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Check how a body gains mass and spin from its parts",
+      "state": "The original engine and the new offline replay agreed on 99,543 values in 1,024 assemblies. A deliberate rotation error failed 926 assemblies. The first four use the three asteroid sizes and the Vindicator compound. The rest use controlled inputs.",
+      "why": "A mass set off center changes how a hit turns a ship. A rotated shape must turn its center and its resistance to spin together.",
+      "detail": "The checker follows 2,549 parts through rotation, translation and combination. It calculates each final result from the inputs and checks the four recorded shapes against the game tables. The five mass entries remain open while we verify which operations the game uses."
+    },
+    {
+      "id": "perf-package-advancement",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Check match speed with the packaged browser under load",
+      "state": "A local Build 82 browser launched but advanced at 50.6 ticks per second. Its server view reached 54.3. During a surge in machine load the local host dropped 1.69 seconds. Release is on hold pending a repeat with the same speed requirement.",
+      "why": "A smooth input stream can mask a simulation falling behind. Measure both the local prediction and the flow of server updates.",
+      "detail": "Three separate laptop runs used the same map, team sizes and seed argument. Each sustained 60 ticks per second with no drops and no prediction mismatches for one client among 24 ships. They used a headless client. The browser and server workload together still need to pass."
     }
   ],
   "log": [
@@ -9972,6 +9994,10 @@
     {
       "at": "2026-12-18T20:41:30Z",
       "what": "Now: Build 78 is live. Nine of 13 release test groups passed for Build 82. Build 83 passed 54,966 comparisons and 985 tests in the rules checker. The December review has 98 original entries left."
+    },
+    {
+      "at": "2026-12-18T21:18:04Z",
+      "what": "Imported 4 items from tl-1218-pose2118.json (2 added, 2 updated): Add mass comparison results and record the packaged browser speed hold"
     }
   ],
   "playtest": {
