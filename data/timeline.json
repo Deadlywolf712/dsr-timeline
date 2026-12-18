@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T06:08:11Z",
+  "updated": "2026-12-18T06:45:57Z",
   "now": {
     "at": "2026-12-18T06:08:11Z",
     "text": "Build 74 is live. Build 77 passed four-engine comparison and the full rules check. Its wider test suite is running. A separate 24-player experiment reduced late server updates from 89 to 76 in four replay minutes."
@@ -3096,9 +3096,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce delays when preparing 24 separate views",
-      "state": "In eight alternating replays of a 24-player fight, the reference ran over 16.67 ms on 89 of 14,400 updates. The experimental server did so on 76 of 14,400. Garbage collections fell from 353 to 324.",
+      "state": "In eight alternating replays with 24 clients, server ticks over 16.67 ms dropped from 89 to 76 out of 14,400 per version. The 99th percentile moved from 13.24 to 12.66 ms. Updates over 20 ms were effectively unchanged at 23 and 24.",
       "why": "The server can keep the game clock on time by combining updates. Players then wait longer for fresh positions.",
-      "detail": "Both versions sent the same 540,091 messages in each replay. A separate paired test measured 0.4% less elapsed time for preparing updates. The CPU estimate was inconclusive. Results apply to this workload. Browser frame times and performance on different hardware need separate tests."
+      "detail": "Both implementations sent the same 540,091 messages each run. Garbage collections fell from 353 to 324. A separate timing test showed 0.4% less elapsed time with no clear CPU difference. The longest stalls and browser frame pacing need separate checks."
     },
     {
       "id": "frame-gc-after-join",
@@ -3129,9 +3129,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "Private Build 77 passed 52,916 primary comparisons and 950 tests in 66 files, up from 931 tests on Build 75. These count checked situations. The total number of remaining differences from the original is unknown.",
+      "state": "The combined private branch passed 54,436 primary comparisons and 951 tests across 66 files. That adds 1,520 barrier contacts and one test to Build 77’s 52,916 comparisons and 950 tests.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "Node, Chromium, Firefox and WebKit reproduced every raw value checked across 14,660 updates in four matches. An independent replay agreed on every changed row. The checker also verifies the per-file test counts so an accidentally omitted group cannot disappear into the total."
+      "detail": "The new cases check the target, contact fraction, 3D point and normal at two radii on the original mesh faces. All 12,160 fields matched. Their answers come from geometry. They are separate from the 25,664 original callback results. These counts measure tested situations and cannot give a percentage of all rules."
     },
     {
       "id": "net-received-clock",
@@ -3261,9 +3261,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce temporary memory while preparing player views",
-      "state": "A private server trial reduced sampled JavaScript allocations while preparing 24 views from 981 to 849 MB in a simulated minute. It keeps the most recently returned buffers and avoids making a temporary object for each predicted turn.",
+      "state": "Reusing a recently returned buffer of the same size and changing the turn calculation cut sampled allocations while preparing views from 981 to 849 MB per simulated minute. A test filled returned buffers with invalid data. All 191,785 messages still matched after 64,046 reuses.",
       "why": "Each of the 24 player views can add work and garbage to the same server update.",
-      "detail": "The laptop checked four scenarios at 60 or 20 updates per second. All four allocated fewer backing bytes and retained the same 32-buffer limit. On Crown at 60 Hz, allocations for the buffers went from 31,271 to 23,695. Idle buffers used 16.6 MB on average. These allocation totals add up temporary work over time. They do not measure RAM growth or traffic."
+      "detail": "A separate five-minute run with 24 simulated connections sent 2,675,467 messages. After forced cleanup, the JavaScript heap went from 81.4 MiB after warm-up to 92.8 MiB in minutes four and five. The whole process ended at 855.4 MiB. The test checked memory retention. Forced cleanup makes this run unsuitable for measuring speed."
     },
     {
       "id": "tests-rule-effects-across-match",
@@ -3616,6 +3616,17 @@
       "state": "Of 3,621 outgoing damage events, 3,590 matched by attacker and target. Another 25 had a team confirmation and six had evidence for a projectile ID change. All 31 stay outside the strict total.",
       "why": "Predicted hits and confirmed damage can arrive at different times. A boundary in the test should not create a false miss.",
       "detail": "A new trace explained the last two extra client events. At ticks 1,128 and 1,129 the client predicted 0.23 damage to each of two short-lived projectiles. The server counted neither hit. The game’s damage-number check excluded both. The other eight extra events included six possible ID changes and two explicit withdrawals."
+    },
+    {
+      "id": "physics-dome-sweeps",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Catch shots that graze a curved barrier above or below their centre",
+      "state": "A flat slice missed a radius-2 sweep against the Phalanx dome on Crown at tick 1,812. A 3D test caught it. Across 3,067 queries in three recorded bot fights the old method fell outside the geometric tolerance 1,297 times. The candidate had no misses, extra hits or tolerance failures.",
+      "why": "The first point of contact on a curved face can be above or below the centre of a shot. A section at the very top can even shrink to a single point.",
+      "detail": "Of 1,520 deliberately difficult contacts on ten original shapes, 1,440 failed the previous calculation. All 1,520 passed with the triangle calculation. The check derives positions, contact times and normals from the faces. Replaying three changed matches to verify the consequences before release."
     }
   ],
   "log": [
@@ -9558,6 +9569,10 @@
     {
       "at": "2026-12-18T06:08:11Z",
       "what": "Now: Build 74 is live. Build 77 passed four-engine comparison and the full rules check. Its wider test suite is running. A separate 24-player experiment reduced late server updates from 89 to 76 in four replay minutes."
+    },
+    {
+      "at": "2026-12-18T06:45:57Z",
+      "what": "Imported 4 items from tl-0646-dome.json (1 added, 3 updated): Verified 54,436 comparisons and checked the new server buffers with invalid data before reuse."
     }
   ],
   "playtest": {
