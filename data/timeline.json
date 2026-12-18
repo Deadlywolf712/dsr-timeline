@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T19:23:26Z",
+  "updated": "2026-12-18T20:11:02Z",
   "now": {
     "at": "2026-12-18T19:23:26Z",
     "text": "Build 78 is live. Build 82 is packaged and undergoing release checks. Two of the 115 December review entries are verified. 113 remain. A separate GPU test is measuring changes to HUD submission."
@@ -3118,9 +3118,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Wait for each scripted object’s own trigger",
-      "state": "A broader comparison checked the parent chosen for 7,556 generated objects across 334 packages. Every result with a single expected parent agreed. The earlier lesson check covered 504 destinations. The new comparison includes files outside those lessons.",
+      "state": "The new original-file check takes about four seconds on the Xeon. It matches all 7,661 unambiguous local parent choices across 334 packages. That includes 7,556 templates and 105 objects already present at load time.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
-      "detail": "The scan found 11,196 creation links. Three light effects each had four possible senders and were flagged separately. Another 211 links refer to objects already present at load time. One link in a test file had no local target. Matching the tree alone does not prove every effect starts or stops at the right time."
+      "detail": "The check reads 11,196 creation links. A deliberately incorrect shortcut changed ten parent choices and failed on a blast cannon. Three visual effects have four possible senders each and one test link has no local target. The companion check counts the separate owner selections for all 958 spawners."
     },
     {
       "id": "net-late-arrival-death",
@@ -3781,6 +3781,28 @@
       "state": "An independent CPU check found a signed conversion returning zero where the reference returned 32,768. The new version matches 20,798 three-value inputs, including 802 more cases around negative rounding and extreme sizes.",
       "why": "The three numbers share an exponent. Changing that exponent can produce an invalid intermediate value from finite inputs.",
       "detail": "This is a constructed case outside the original 115. It has not appeared in a match. All 46,410 saved simulation checks were byte-identical after the fix. The separate packed record comparison also matched all 49,176 physical values."
+    },
+    {
+      "id": "rules-queued-lifetime",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Keep a replacement from claiming messages sent by an earlier object",
+      "state": "The previous code lost the identity of the sender after its slot was reused. A private change remembers the original lifetime. With 1,024 deletions and delayed messages the first fix took 41.55 ms. The new approach took 1.61 ms in the same constructed workload.",
+      "why": "A delayed action can require the original sender. Reusing a slot must not make a retired sender appear to be alive again.",
+      "detail": "The test covers a later update and both passes of the current queue. Across 2,400 lesson updates, all 147 events agreed with the baseline and ten checkpoint restores passed. Script checkpoints gain four bytes per waiting message and their schema changes. The ordinary 49-table checkpoint stayed byte-identical. These timings do not explain every browser pause."
+    },
+    {
+      "id": "gpu-effect-rectangle-bounds",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-18",
+      "size": "small",
+      "title": "Share fixed bounds between effect rectangles",
+      "state": "The two draw groups each keep a single box for the same fixed rectangle. In a test of 45 batches the number of JavaScript objects reachable through their bounds fell from 1,755 to 78. Their actual shape and per-view instance buffers remain independent.",
+      "why": "Hundreds of identical bounds leave extra objects for the browser to trace and move during cleanup.",
+      "detail": "The new tests exercise all 15 nonempty combinations of four views, growing one buffer while a sibling stays untouched, and disposing a second group. The Xeon passed 114 checks. The memory count comes from a CPU test. Changes in real frame time remain unmeasured."
     }
   ],
   "log": [
@@ -9923,6 +9945,10 @@
     {
       "at": "2026-12-18T19:23:26Z",
       "what": "Now: Build 78 is live. Build 82 is packaged and undergoing release checks. Two of the 115 December review entries are verified. 113 remain. A separate GPU test is measuring changes to HUD submission."
+    },
+    {
+      "at": "2026-12-18T20:11:02Z",
+      "what": "Imported 3 items from tl-1218-messages2011.json (2 added, 1 updated): Record the delayed sender test, effect memory comparison and broader parent checks"
     }
   ],
   "playtest": {
