@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T07:56:24Z",
+  "updated": "2026-12-18T08:26:10Z",
   "now": {
     "at": "2026-12-18T07:56:24Z",
     "text": "Build 74 is live. Build 78 passed the original collision architecture test on two machines. A Windows package check timed out under high CPU load. Checking the cause before deployment."
@@ -3010,7 +3010,7 @@
       "title": "Keep bot-only support out of a returning pilot’s personal totals",
       "state": "In the packaged 2v2 check, a brief tab switch gave the bot zero updates. A longer switch triggered cover after exactly 1,800 updates. The same ship accepted its pilot’s input 119 ms after return.",
       "why": "If the player also helped, the contribution should stay eligible until its original deadline. Bot cover should never extend it for the player.",
-      "detail": "A timed effect created by the bot could keep renewing an assist or deal the final damage after handback. Linked-host checks confirmed that 109 and 165 Fame now stay out of personal credit. Reapplying an effect as the pilot still counts. The correction passed 258 distinct checks with matching game state and events."
+      "detail": "Two delayed bot effects worth 109 and 165 Fame were already excluded. Three more result checks now cover returning just before the match ends, returning after the results and staying hidden. The score included 140 points. All three tests gave the player 40 points in both their rating and their account. The bot earned the other 100. The last tick counted as player time only when they returned before it."
     },
     {
       "id": "net-partial-contact-order",
@@ -3021,7 +3021,7 @@
       "title": "Check collision order when only nearby objects are sent",
       "state": "The corrected test matched all 30 full-world replays within 0.01 units. All four files passed 52 checks and both type checks. The existing client already kept the server’s collision groups.",
       "why": "Simulating only the part of the map sent to the player should preserve the motion of their own ship.",
-      "detail": "The old test moved four bodies from group 15 to group 3, which changed the order of five contacts. Keeping the server groups removed all eight measured differences. Removing group centers from a complete world brought the problem back. This fix changes the test alone."
+      "detail": "An earlier test incorrectly changed four collision groups. Preserving the server groups resolved all eight differences. A separate test moved a ship from the second storage row to the first while it was resting against a wall. Uninterrupted play, a copied world and a restored snapshot all agreed on the following 30 ticks. Repeating with the counter at its rollover boundary gave the same result."
     },
     {
       "id": "view-remap-split-sky",
@@ -3624,9 +3624,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Catch shots that graze a curved barrier above or below their centre",
-      "state": "A flat slice missed a radius-2 sweep against the Phalanx dome on Crown at tick 1,812. A 3D test caught it. Across 3,067 queries in three recorded bot fights the old method fell outside the geometric tolerance 1,297 times. The candidate had no misses, extra hits or tolerance failures.",
+      "state": "A curved shield caught a shot in the seven-sector Comet fight. The centre of the shot passed 1.966 units from the shield. Its radius was 2. The old code missed it. Counting the six-point hit moved one death from tick 1,905 to 1,861. Switching only the cast at tick 1,772 reproduced the change.",
       "why": "The first point of contact on a curved face can be above or below the centre of a shot. A section at the very top can even shrink to a single point.",
-      "detail": "Two independent machines recorded five matches twice each. A change to the sphere tests alone reproduced all revised checks in the three affected matches. All 185 deaths there remained unchanged. A separate comet stress match had 184 deaths instead of 190. The first different beam length was on update 289. Verifying the combined game."
+      "detail": "Two independent calculations with the original triangles checked 20 selected casts. The revised code met the existing tolerance in every case. The previous code missed it seven times. The earlier 3,067-query study had 1,297 out of tolerance before the fix and none after. Two new tests preserve the first changed beam and the decisive shot. Waiting for combined verification."
     },
     {
       "id": "net-revision-budget",
@@ -3637,7 +3637,7 @@
       "title": "Keep a backward clock correction from monopolizing the simulation worker",
       "state": "Revising inputs for an already shown tick is an exception to the usual eight-step budget. A controlled test reproduced 25 to 33 steps in one frame request. Spreading them across requests limited each to eight, with matching final states in all 24 tests.",
       "why": "The client has to correct a ship that the player already saw while continuing to process new controls.",
-      "detail": "In 18 further trials, final states agreed but four event streams changed when newer input replaced an earlier prediction. Five repeated corrections could leave the same picture on screen for seven requests. This experiment remains outside the game."
+      "detail": "A stricter limit changed four of 18 event streams and could hold one picture for seven requests. A separate 20-session stall experiment varied the order of incoming state and local input. Processing two state batches showed the turn one request earlier, but changed prediction work from 102 steps to 71 with no delay and to 127 with 40 ms of simulated delay. Server controls were unchanged. Both experiments remain outside the game."
     }
   ],
   "log": [
@@ -9604,6 +9604,10 @@
     {
       "at": "2026-12-18T07:56:24Z",
       "what": "Now: Build 74 is live. Build 78 passed the original collision architecture test on two machines. A Windows package check timed out under high CPU load. Checking the cause before deployment."
+    },
+    {
+      "at": "2026-12-18T08:26:10Z",
+      "what": "Imported 4 items from tl-0826-checks.json (4 updated): Trace the Comet barrier hit, final human credit, contact memory and input delays"
     }
   ],
   "playtest": {
