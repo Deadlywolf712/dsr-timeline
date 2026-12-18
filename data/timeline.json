@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T09:48:44Z",
+  "updated": "2026-12-18T09:53:57Z",
   "now": {
     "at": "2026-12-18T09:48:44Z",
     "text": "Build 76 is on the private server. All 61 hosted HTTP checks passed. The hosted browser flight is pending before the playtest marker advances."
@@ -2223,7 +2223,7 @@
       "area": "rules",
       "since": "2026-12-05",
       "title": "A pilot's mines, bombs and fields act in his own turn",
-      "state": "A blast and a bullet from two pilots could hit in the wrong order after both pilots respawned. The newer shot could get the kill. The candidate finishes the older ship’s effects first.",
+      "state": "A blast and a bullet from two pilots could hit in the wrong order after both pilots respawned. The newer shot could get the kill. The correction finishes the older ship’s effects first.",
       "why": "Decides who hits first when two pilots trade blows in the same instant.",
       "detail": "Four of eight cases failed before the fix and all passed after. Live state, a full snapshot, a cropped view and an incremental update agreed. With full health one control left 25 armor instead of 20.81. These scenes force two respawns between updates. All 46,410 long simulation hashes and five saved matches stayed unchanged. The agreed rule for simultaneous kills still applies."
     },
@@ -2751,7 +2751,7 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "42 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Private builds 75 through 78 add three, two, two and one, respectively.",
+      "state": "42 groups of rules and physics corrections have passed focused checks since December 15. Build 76 carries 39 of them. The remaining three cover delayed asteroid rotation, opening projectile ties and contact with curved barriers.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
       "detail": "The latest private checker passed 54,532 cases and 957 tests in 66 files. The newly generated scatter missiles extend the existing projectile-order rule. The count stays at 42 groups. A separate comparison with the original single-leaf insertion order covered 72 groups of missiles and 144 restores. Ordering across different leaves is still open."
     },
@@ -3140,7 +3140,7 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find freezes while the browser keeps drawing",
-      "state": "A repeat on six-sector Wedge measured 596 ms to local steering. A worker callback that began before the key took 281 ms of elapsed time and 76 ms on the CPU. No major or minor collection overlapped it. The next ten requests replayed 54 steps.",
+      "state": "The live Crown flight averaged 59.61 FPS over 635 frames with gaps of 44.47 and 72.22 ms. The smaller gap included 34.73 ms of rendering work. The larger gap recorded only 5.53 ms of main game work. A repeated frame or a late correction needs its own timing evidence.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
       "detail": "On a new Windows rejoin the page sent steering after 1.94 ms. Prediction showed it at 224 ms and the local copy of the server view at 522 ms. Six 2v2 Wedge trials with a 32-tick pause ran prediction on a separate thread. First inputs at join took 30–122 ms after the press. After one second of play they took 20–24 ms. The worker test measures delivery to the caller, before rendering."
     },
@@ -3263,7 +3263,7 @@
       "title": "Reduce temporary memory while preparing player views",
       "state": "Reusing a recently returned buffer of the same size and changing the turn calculation cut sampled allocations while preparing views from 981 to 849 MB per simulated minute. A test filled returned buffers with invalid data. All 191,785 messages still matched after 64,046 reuses.",
       "why": "Each of the 24 player views can add work and garbage to the same server update.",
-      "detail": "In a newer 24-client test the server reused 350,608 of 356,718 temporary compression buffers. Every byte was checked after reuse. All 540,002 messages matched. Sampled snapshot allocations fell from 776 to 721 MB per simulated minute. The first speed comparison had fewer ticks over 20 ms but a roughly 2% higher average preparation time. Testing on another CPU before deciding."
+      "detail": "A new buffer cache reused 350,608 of 356,718 temporary arrays. All 540,002 messages matched. Sampled allocations dropped from 776 to 721 MB per simulated minute, but mean preparation time went up on the first host. On the second host the last run slowed considerably. The change stays experimental while the timing comparison is refined."
     },
     {
       "id": "tests-rule-effects-across-match",
@@ -3481,7 +3481,7 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Apply a cooldown change after the interval already earned",
-      "state": "A speed change could let Service Drones deploy one tick early. Across ten devices and four tiers the old countdown finished early in 39 targeted cases and late in 73. The candidate matched all 480.",
+      "state": "A speed change could let Service Drones deploy one tick early. Across ten devices and four tiers the old countdown finished early in 39 targeted cases and late in 73. The correction matched all 480.",
       "why": "The release that ends a recharge cannot also deploy a new squad. An error of one tick can change a player’s action.",
       "detail": "In recorded matches 127 completed timers were also checked. Four of those deadlines changed by one update. In isolation, the recharge change preserved every event in the 12v12 recording."
     },
@@ -3492,7 +3492,7 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Use one rotation for a station’s weapons and their motion",
-      "state": "Defenders now follow the rotation that drives their velocity. All 7,200 positions derived from recorded turns matched in the private test. The previous calculation differed on 6,807, usually by a tiny fraction of a game unit.",
+      "state": "Defenders now follow the rotation that drives their velocity. All 7,200 positions derived from recorded turns matched in the release test. The previous calculation differed on 6,807, usually by a tiny fraction of a game unit.",
       "why": "A tiny change in a moving target’s position can decide a grazing shot.",
       "detail": "The original rotation recordings cover 20 seconds per ring. Of 415,440 test shots aimed across hit boundaries across that interval, 612 changed result. This tests the boundary of a hit. It does not predict how often real fights will change."
     },
@@ -3503,7 +3503,7 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Report a stopped load while waiting for a pilot",
-      "state": "A private Build 76 test on Windows downloaded all 4,182 expected files, then timed out at the local join. The desktop averaged 97% CPU during sampled connection intervals. The server running on that same PC lost over 32 seconds of simulation time.",
+      "state": "An earlier Build 76 test on Windows downloaded all 4,182 expected files, then timed out at the local join. The desktop averaged 97% CPU during sampled connection intervals. The server running on that same PC lost over 32 seconds of simulation time.",
       "why": "A failed launch and a failed return from a hidden tab are separate problems.",
       "detail": "The repeat passed all 87 Windows checks under the same deadlines. The local server reported no lost simulation time. An in-page timer revealed a 3.43-second browser task during loading. On a separate interval, messages reached the test tool up to 4.66 seconds late while the page kept running. The earlier failure remains unexplained."
     },
@@ -3516,7 +3516,7 @@
       "title": "Keep an Arc Cannon’s damage area on its tilted beam",
       "state": "A tilted shot now uses the firing height of its own muzzle and the slope of the beam. The previous calculation missed 316 hits and added 342 false ones across 42,768 targeted placements. The new one agreed with all 42,768 independent calculations.",
       "why": "A target close to a tilted beam can otherwise take damage outside its range or escape damage inside it.",
-      "detail": "In controlled tests of a Vindicator, 11 shots now hit and eight now miss. In 20 visual checks the largest gap between the zap or light and its intended attachment fell from 13.95 game units to below 0.00001. In two recorded matches only coordinates changed. The two machines agreed on all four control streams. This is private Build 76 work."
+      "detail": "In controlled tests of a Vindicator, 11 shots now hit and eight now miss. In 20 visual checks the largest gap between the zap or light and its intended attachment fell from 13.95 game units to below 0.00001. In two recorded matches only coordinates changed. The two machines agreed on all four control streams."
     },
     {
       "id": "net-worker-dependencies",
@@ -3536,7 +3536,7 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Stop an empty clock report from triggering a rewind during launch",
-      "state": "A network timer could send a zero tick after the first game state arrived. Prediction treated it as a clock reversal. The private fix forwards actual edits and acknowledges a request even when its old input batch has been discarded.",
+      "state": "A network timer could send a zero tick after the first game state arrived. Prediction treated it as a clock reversal. The fix forwards actual edits and acknowledges a request even when its old input batch has been discarded.",
       "why": "A short pause during launch can make the first steering input wait behind unnecessary simulation work.",
       "detail": "Two new tests failed on the old code. All 110 focused tests passed on the revised path. Across 32 paired schedules, the commands, sent inputs, server state and settled prediction agreed. Eight schedules triggered extra work on the old code. They now need three to eight simulation steps on the first response, down from 11 to 16. This does not explain every delay."
     },
@@ -3547,7 +3547,7 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Check the Arc Cannon against an active Warden shield",
-      "state": "The private fix matched 21,060 independent geometry checks across three shield tiers, including turned and tilted surfaces. The prior version missed 118 contacts and added 103.",
+      "state": "The fix matched 21,060 independent geometry checks across three shield tiers, including turned and tilted surfaces. The prior version missed 118 contacts and added 103.",
       "why": "The shield can absorb a zap without losing health. A probe crossing the path of that zap can take the hit instead.",
       "detail": "On tick 6,102 of a simulated stress match, one beam aimed almost exactly at its own endpoint and missed. The corrected ray hit triangle 26 and took 0.4875 shield. A second calculation confirmed the ray and surface. Across 1,408 deliberate probe placements, 252 took one more hit and 120 took one less. These edge cases cannot estimate normal match frequency. The original order of tied surfaces is still open."
     },
@@ -3569,7 +3569,7 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Use the fallback image promptly when a texture is invalid",
-      "state": "Corrupt KTX2 data caused three unnecessary waits before the PNG could load. The private change reduced the invalid-file test from 4.33 seconds to 50 ms on one machine. A separate check confirmed that a temporary HTTP 503 still retried and recovered.",
+      "state": "Corrupt KTX2 data caused three unnecessary waits before the PNG could load. The change reduced the invalid-file test from 4.33 seconds to 50 ms on one machine. A separate check confirmed that a temporary HTTP 503 still retried and recovered.",
       "why": "A player should be able to keep loading when an effect has a working backup image. The game still needs to retry temporary network errors.",
       "detail": "The loader now uses the same HTTP policy as structure models. A missing file or decode failure goes straight to the PNG. Tests include the actual texture decoder with deliberately mislabeled bytes. This timing measures the failure path. It says nothing about the speed of a normal download."
     },
@@ -9636,6 +9636,10 @@
     {
       "at": "2026-12-18T09:48:44Z",
       "what": "Now: Build 76 is on the private server. All 61 hosted HTTP checks passed. The hosted browser flight is pending before the playtest marker advances."
+    },
+    {
+      "at": "2026-12-18T09:53:57Z",
+      "what": "Imported 14 items from tl-1218-live76.json (14 updated): Verify Build 76 in a hosted game and retain the two measured delays"
     }
   ],
   "playtest": {
