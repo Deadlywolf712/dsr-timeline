@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T12:21:13Z",
+  "updated": "2026-12-18T13:00:20Z",
   "now": {
     "at": "2026-12-18T12:21:13Z",
     "text": "Build 76 is live. Build 78 has two investigated test failures and three test groups still running or queued. The compression rerun passed. Independent geometry checks explain the Freeplay change."
@@ -2872,9 +2872,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "43 groups of rules and physics corrections have passed focused checks since December 15. Build 76 carries 39. The other four cover delayed asteroid spin, overlapping projectile starts, curved barriers and the outer collision search.",
+      "state": "44 groups of rule and physics fixes have passed focused checks since December 15. Build 76 carries 39. The five private groups cover delayed asteroid spin, overlapping projectiles, curved shields, collision search bounds and end-of-match Fame.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The private comparison now passes 54,922 cases and 958 tests across 66 files. The new 384 cases check two hulls at eight headings, both sides of each axis, two motion states and three positions relative to a cell edge. These are derived from geometry and include no new recordings of the original game."
+      "detail": "The last full rules comparison had 54,922 cases and 958 tests. The new Fame checks are separate. Two incorrect 122-point awards to vacant seats were reproduced. The fix passed 86 focused checks, with no change to the five recordings or 46,410 simulation samples compared against the preceding collision revision."
     },
     {
       "id": "effects-finish-line",
@@ -2986,9 +2986,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Reduce long waits for server updates on uneven connections",
-      "state": "In four live-protocol trials at 200 ms, 3% packet loss and highly variable delay, an experimental gateway delivered 16–27 updates per second versus 10–16 on the control. No mismatches or disconnections on those paths.",
+      "state": "In two of four 24-client matches, one connection was deliberately slowed. That client received 6.85–7 updates per second during the impaired window. The other 23 averaged about 58. The server kept running at about 60 ticks per second.",
       "why": "Steering can look smooth locally while the player waits too long to see the latest result of an action.",
-      "detail": "Testing a 60 KB/s limit exposed a cost. On Cross the experiment disconnected while the current gateway stayed connected. On Crown with both loss and the rate limit, the control lost its pilot. Keep the current gateway and the existing high-ping policy. The tests use a local link simulator and a real predicting client."
+      "detail": "Median delivery on steady connections was 58.0 and 58.7 in the two clean windows, 57.7 and 58.8 in the two impaired windows. The affected client returned to 56.7 and 57.7, matching its peers. Across all four runs 8,652 view checks agreed. These were local Rust WebTransport sessions with two predicting clients."
     },
     {
       "id": "release-check-speed",
@@ -3382,9 +3382,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Reduce temporary memory while preparing player views",
-      "state": "Reusing a recently returned buffer of the same size and changing the turn calculation cut sampled allocations while preparing views from 981 to 849 MB per simulated minute. A test filled returned buffers with invalid data. All 191,785 messages still matched after 64,046 reuses.",
+      "state": "An additional 24-client test reused 350,608 temporary buffers out of 356,718 requests. The measured pool held 1.17 MB of idle payloads. All 534,629 datagrams and the ordered messages matched.",
       "why": "Each of the 24 player views can add work and garbage to the same server update.",
-      "detail": "A new buffer cache reused 350,608 of 356,718 temporary arrays. All 540,002 messages matched. Sampled allocations dropped from 776 to 721 MB per simulated minute, but mean preparation time went up on the first host. On the second host the last run slowed considerably. The change stays experimental while the timing comparison is refined."
+      "detail": "In separate measured minutes on the Xeon, temporary allocation for snapshots went from 769 MB to 725 MB. Idle payloads and writer views now clear between matches. The size of a network packet does not change. Overall CPU savings remain uncertain."
     },
     {
       "id": "tests-rule-effects-across-match",
@@ -3671,6 +3671,17 @@
       "state": "Across nine maps, preparation of the filled terrain sections took 12.5 ms instead of 29.2 ms on the Xeon. Sampled allocation in the same loop fell from 52.8 MB to 11.7 MB.",
       "why": "Preparing terrain while the arena loads creates short-lived arrays and repeatedly visits edges far from the current section.",
       "detail": "All 38,004 pieces of real terrain and 12,791 pieces in generated tests retained their exact coordinates and drawing order. These are totals across a loading exercise. The effect on whole-match pauses is still unmeasured."
+    },
+    {
+      "id": "rules-occupied-bonus",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-18",
+      "size": "small",
+      "title": "Skip empty seats when awarding the final match bonus",
+      "state": "Removed the spurious match bonus on both an ordinary vacant ship and a visiting crew seat. A bot who takes over still counts as an occupant.",
+      "why": "A departed player can leave time on a ship’s record. An empty seat cannot earn an additional win bonus.",
+      "detail": "The original separates booking the result from settling existing earnings. Previously earned Fame stays on the record. The team category pass now treats the visiting crew separately. The tests found an error on the ship record. No incorrect account payout was established."
     }
   ],
   "log": [
@@ -9717,6 +9728,10 @@
     {
       "at": "2026-12-18T12:21:13Z",
       "what": "Now: Build 76 is live. Build 78 has two investigated test failures and three test groups still running or queued. The compression rerun passed. Independent geometry checks explain the Freeplay change."
+    },
+    {
+      "at": "2026-12-18T13:00:20Z",
+      "what": "Imported 4 items from tl-1300.json (1 added, 3 updated): Check match-end points, late packet recovery and temporary server memory."
     }
   ],
   "playtest": {
