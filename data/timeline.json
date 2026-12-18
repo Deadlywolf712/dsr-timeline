@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T08:26:10Z",
+  "updated": "2026-12-18T09:03:51Z",
   "now": {
     "at": "2026-12-18T08:26:10Z",
     "text": "Build 74 is live. Two machines produced matching multiplayer recordings for Build 78. Five new barrier and bot credit checks passed. Broader checks continue before deployment."
@@ -1999,7 +1999,7 @@
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
       "state": "The first result among overlapping projectiles depended on table order. Four pairs of Swarm Pods in three fights were tied at the start of a hit. Nine configurations of a model of the original search agreed about all four. The private change corrected three selections and preserved one.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "A test in the wider suite caught projectile code in the generic collector. Moving it to projectile preparation preserved every one of 46,410 simulation checks and all five saved matches. Separate machines passed the same 139 tests without changing the failing test. Ties across different parts of the collision tree still need evidence."
+      "detail": "With three overlapping missiles, removing the untouched pod could change which of the other two took the hit. Newly inserted scatter missiles now join the comparison immediately. All 72 small groups agreed with a model of the original order within a single leaf, including 59 ties. All 144 restores matched. Visits across different leaves still need separate evidence."
     },
     {
       "id": "triage-i07",
@@ -2723,7 +2723,7 @@
       "title": "Shorten the wait for release checks",
       "state": "The full Build 75 run took about 2½ hours. The app and simulation type checks took 17 and 4 seconds. Three effects pack checks used 18 separate file launches and hit a 120-second timeout on a busy desktop.",
       "why": "Replaying network conditions and long matches accounts for much more time than checking the TypeScript types.",
-      "detail": "Grouping the eight disk checks into three release suites cut those launches to nine. The parent check fell from 43.6 to 28.1 seconds on a laptop and from 52.5 to 32.0 seconds on a second machine. All 94 test outcomes and the 24 expected results in the child processes agreed. The timeout is unchanged. The real pack still needs a quiet release check."
+      "detail": "The Windows package passed all 87 checks on a quieter run with the same deadlines. A one-second page timer and the time its messages reached the test tool exposed two delays during loading. A page task took 3.43 seconds. At a different time, samples arrived 4.66 seconds late while the page clock kept advancing. The server reported zero lost simulation time. The earlier timeout remains unexplained."
     },
     {
       "id": "fx-complete-ledger-artifacts",
@@ -3142,7 +3142,7 @@
       "title": "Find freezes while the browser keeps drawing",
       "state": "A repeat on six-sector Wedge measured 596 ms to local steering. A worker callback that began before the key took 281 ms of elapsed time and 76 ms on the CPU. No major or minor collection overlapped it. The next ten requests replayed 54 steps.",
       "why": "A browser can keep drawing smoothly while the ship stops moving. The usual FPS average misses this.",
-      "detail": "A controlled test had the simulation worker handle one, two or all waiting batches before a picture. With two instead of one the steering response appeared a frame earlier after four stalls. Sometimes the client then simulated more steps. The test held the schedule fixed and did not measure display latency. No change to network flow control."
+      "detail": "On a new Windows rejoin the page sent steering after 1.94 ms. Prediction showed it at 224 ms and the local copy of the server view at 522 ms. Six 2v2 Wedge trials with a 32-tick pause ran prediction on a separate thread. First inputs at join took 30–122 ms after the press. After one second of play they took 20–24 ms. The worker test measures delivery to the caller, before rendering."
     },
     {
       "id": "net-queue-replay",
@@ -3263,7 +3263,7 @@
       "title": "Reduce temporary memory while preparing player views",
       "state": "Reusing a recently returned buffer of the same size and changing the turn calculation cut sampled allocations while preparing views from 981 to 849 MB per simulated minute. A test filled returned buffers with invalid data. All 191,785 messages still matched after 64,046 reuses.",
       "why": "Each of the 24 player views can add work and garbage to the same server update.",
-      "detail": "A separate five-minute run with 24 simulated connections sent 2,675,467 messages. After forced cleanup, the JavaScript heap went from 81.4 MiB after warm-up to 92.8 MiB in minutes four and five. The whole process ended at 855.4 MiB. The test checked memory retention. Forced cleanup makes this run unsuitable for measuring speed."
+      "detail": "The recorder kept packets longer than the live sender requires. A controlled comparison on newer code copied 436,293 borrowed datagrams into reusable verification storage. Both runs produced the same 540,002 messages. During a measured minute, sampled snapshot allocations changed from 863 to 772 MB. This corrects a benchmark cost. The deployed gateway has its own copying and memory costs."
     },
     {
       "id": "tests-rule-effects-across-match",
@@ -9612,6 +9612,10 @@
     {
       "at": "2026-12-18T08:26:10Z",
       "what": "Now: Build 74 is live. Two machines produced matching multiplayer recordings for Build 78. Five new barrier and bot credit checks passed. Broader checks continue before deployment."
+    },
+    {
+      "at": "2026-12-18T09:03:51Z",
+      "what": "Imported 4 items from tl-0904-stalls.json (4 updated): Trace command delivery and the packet recorder. Check where a new missile enters a contact tie."
     }
   ],
   "playtest": {
