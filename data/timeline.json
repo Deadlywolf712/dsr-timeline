@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T18:41:32Z",
+  "updated": "2026-12-18T19:23:25Z",
   "now": {
     "at": "2026-12-18T18:41:32Z",
     "text": "Build 78 is live. Private Build 82 passed 16,036 state checks with 24 clients. The first of 115 December review entries is verified. The other 114 remain open."
@@ -3019,9 +3019,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Deliver scripted events to the right listeners in order",
-      "state": "Fixed two ordering errors. A listener created while handling a message heard it too soon. A package loaded later could jump ahead of the earlier listeners. The correct order now survives local copying and a network restore.",
+      "state": "Recreating a live listener in a constructed broadcast made it miss two messages. The fix keeps its position until it retires. All 255 nonempty combinations of the eight message slots delivered the expected 1,024 outputs. A second instance still worked after a network restore.",
       "why": "A message can arrive after the object that sent it is gone. The listener settings decide whether to accept it.",
-      "detail": "All 65 supplied lesson listeners were checked, including eight on objects created later. Two 960-tick lesson exercises produced the same 262 events before and after the fix. One deferred load changed its registration record as expected. Overlapping copies of a single generated object and callbacks outside the script system remain open."
+      "detail": "The full scan identified 867 event components. Native callbacks found in the original code belonged to the options screen, where 45 menu rows and 11 sliders use 112 bindings. Removing one script listener leaves an identically named listener in another instance active. Multiple simultaneous copies of the same template within one instance remain open."
     },
     {
       "id": "net-rewind-memory-repeat",
@@ -3118,9 +3118,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Wait for each scripted object’s own trigger",
-      "state": "A constructed script with a template earlier in the file than its sender attached five objects to the wrong parent. The new compiler follows the sender chain before play, so these objects deactivate and disappear with the right parent.",
+      "state": "A broader comparison checked the parent chosen for 7,556 generated objects across 334 packages. Every result with a single expected parent agreed. The earlier lesson check covered 504 destinations. The new comparison includes files outside those lessons.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
-      "detail": "Another test made a deleted object replace itself under the same parent. Reversing the order previously attached the replacement to the file root. The corrected version preserved the parent in both orders. These are constructed cases. The earlier original-data check covers 504 destinations in ten lessons."
+      "detail": "The scan found 11,196 creation links. Three light effects each had four possible senders and were flagged separately. Another 211 links refer to objects already present at load time. One link in a test file had no local target. Matching the tree alone does not prove every effect starts or stops at the right time."
     },
     {
       "id": "net-late-arrival-death",
@@ -3756,9 +3756,31 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "The January 18 target covers the 115 entries open on December 18. One is verified, 114 remain and zero new entries have been added. The first result covers how the physics tools read a stored center of mass, principal moments, rotation, mass and volume.",
+      "state": "Two of the 115 entries open on December 18 are verified. 113 remain for the January 18 target. No new address has joined the open list. The two results cover reading packed physics data and removing event listeners. Separate bugs are tracked on their own cards.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "All 49,176 values matched in four captured records and 4,094 constructed records. The offline reader used to lose signed values in typed arrays. Tests catch this, an incorrect sign and a one-bit change in the scale. The gameplay tables stayed identical. Five mass and rotation questions remain alongside 61 collision, 29 constraint, 15 sleep, two event order and two parenting questions."
+      "detail": "The open questions cover 61 collision functions, 29 solver and constraint functions, 15 about sleeping and waking, five about mass and rotation, one about event delivery and two about parenting. We count concrete rule changes separately. From December 15, 49 groups of corrections passed focused tests. Of those, 42 are live and seven are private."
+    },
+    {
+      "id": "gpu-shared-hud-pass",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-18",
+      "size": "medium",
+      "title": "Send ready HUD canvases to the GPU together",
+      "state": "Across 2,649 full-quality frames the HUD created 6,642 command encoders. In a recording test the private change sends three independent passes with one encoder. A later tray update still draws immediately.",
+      "why": "Shared commands can save setup work. If a canvas fails, the game must not remember unsubmitted pictures as complete.",
+      "detail": "Tests caught a stale link to a freed texture and a missed retry after an interrupted frame. The updated code passed 245 checks on the Xeon and 130 on the laptop, with some overlap. A real GPU comparison is queued. There is no measured frame-time improvement yet."
+    },
+    {
+      "id": "rules-signed-exponent",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-18",
+      "size": "small",
+      "title": "Keep signed physics values at extreme differences in size",
+      "state": "An independent CPU check found a signed conversion returning zero where the reference returned 32,768. The new version matches 20,798 three-value inputs, including 802 more cases around negative rounding and extreme sizes.",
+      "why": "The three numbers share an exponent. Changing that exponent can produce an invalid intermediate value from finite inputs.",
+      "detail": "This is a constructed case outside the original 115. It has not appeared in a match. All 46,410 saved simulation checks were byte-identical after the fix. The separate packed record comparison also matched all 49,176 physical values."
     }
   ],
   "log": [
@@ -9893,6 +9915,10 @@
     {
       "at": "2026-12-18T18:41:32Z",
       "what": "Now: Build 78 is live. Private Build 82 passed 16,036 state checks with 24 clients. The first of 115 December review entries is verified. The other 114 remain open."
+    },
+    {
+      "at": "2026-12-18T19:23:25Z",
+      "what": "Imported 5 items from tl-1218-owners1923.json (2 added, 3 updated): Check event lifetimes, wider parent assignments and the signed conversion edge"
     }
   ],
   "playtest": {
