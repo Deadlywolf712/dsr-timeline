@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T14:36:21Z",
+  "updated": "2026-12-18T15:16:28Z",
   "now": {
     "at": "2026-12-18T14:36:21Z",
     "text": "Build 78 is live. A private missile fix passed 44 cases. The four multiplayer replays stayed identical. Checking 13 changed updates in Escape Run and addressing a repeatable pause on Cross."
@@ -2940,7 +2940,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "45 groups of rule and physics fixes have passed focused checks since December 15. Build 78 carries 42. Three are private, covering the collision search for attached shapes, the final bonus on vacant seats and when a missile can seek again after a ship is rebuilt.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The combined private comparison passed 54,966 cases and 959 tests across 66 files. The laptop and 9900X produced identical multiplayer recordings. The missile correction left all 14,660 recorded multiplayer updates unchanged. A separate Escape Run recording changed for 13 updates and is being reviewed. Complex ties, lifetime boundaries and how the client restores them remain the priority."
+      "detail": "The combined private candidate passed 54,966 comparisons and 959 tests across 66 files. All 14,660 multiplayer updates retained the previous results. In a separate Escape Run recording, only two projectile fields changed for 13 updates. The 4,800-update match kept every one of its 8,635 events, including 5,431 hits and 16 deaths."
     },
     {
       "id": "effects-finish-line",
@@ -3558,9 +3558,9 @@
       "since": "2026-12-16",
       "size": "large",
       "title": "Track browser cleanup after loading",
-      "state": "Four flights without a memory profiler each had a long interval about 18.5 seconds after launch on Cross. Two more flights recorded browser cleanup during 39.96 ms of a 44.47 ms gap and 31.33 ms of a 35.53 ms gap.",
+      "state": "Four Cross flights experienced a major browser cleanup between 30.266 and 30.291 seconds after opening the page. Waiting eight additional seconds before launch brought the hitch forward by about eight seconds in the flight. Moving the browser’s memory-reduction timer in an isolated test moved the pause too.",
       "why": "Timings from different threads can overlap. A long frame can continue even after the next game state is ready.",
-      "detail": "Both simulation results were ready in under 4 ms. The game took under 3.7 ms in the preceding frame. No held graphics request or cap skip appeared in either gap. The next experiment will vary when the pilot launches and check whether the interruption follows match time or browser activity."
+      "detail": "In the two later-timer tests cleanup began at 36.24 and 36.30 seconds. Across all eight trials the game entered its next frame within one millisecond of the end of cleanup. No queue hold appeared in those peaks. No browser setting changed for players. Trying to reuse half a million strings added about 50 ms at load and did not reliably shorten the stall. The experiment stays out of the game."
     },
     {
       "id": "gpu-loading-memory",
@@ -3703,7 +3703,18 @@
       "title": "Keep a seeker’s timer running when its target is rebuilt",
       "state": "A Consul pod could start looking for a new target on the first update after a rebuild. The original waits until update 30. The correction matched all 44 distinct cases across the four weapon tiers. Previously 32 failed.",
       "why": "A new life can reuse a ship’s slot. Acquiring it immediately can turn a missile toward another pilot almost half a second early.",
-      "detail": "The original distinguishes a destroyed target from a live target that fails its lock test. The fix survived prediction copies, full snapshots and incremental updates. A second review found that removing the rebuild action entirely could fool the first version of the test. The revised test caught all 40 missing rebuilds. The four death-only controls stayed green."
+      "detail": "Seven projectiles were tracking a single AI ship as it returned in Escape Run. Only their old target and remaining search time changed. On update 3,963 the previous and corrected recordings agreed again. Node, Chromium and Firefox matched at 577 checkpoints including every changed update. An independent test that skips the rebuild now fails all 40 affected cases. All four death-only controls remain green."
+    },
+    {
+      "id": "physics-sleep-removal",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-18",
+      "size": "small",
+      "title": "Check that removing a resting object preserves the sleeping group",
+      "state": "Removing the middle of three resting bombs leaves the survivors asleep. Waking either still wakes the pair. The same behavior held after a prediction copy and after returning from a network view that omitted one of the survivors.",
+      "why": "An expired object should not wake the rest of the group. A new object reusing the old slot should not inherit the group.",
+      "detail": "The original deletion path removes the named body from the group. Six files passed 103 checks on the laptop. A deliberately broken version that discarded the group failed all three removal cases. A second version that ignored the identity of a newly reused slot failed the recycling check. No gameplay adjustment was needed for this case."
     }
   ],
   "log": [
@@ -9790,6 +9801,10 @@
     {
       "at": "2026-12-18T14:36:21Z",
       "what": "Now: Build 78 is live. A private missile fix passed 44 cases. The four multiplayer replays stayed identical. Checking 13 changed updates in Escape Run and addressing a repeatable pause on Cross."
+    },
+    {
+      "at": "2026-12-18T15:16:28Z",
+      "what": "Imported 4 items from tl-1218-sleep1516.json (1 added, 3 updated): Explain the Escape Run replay change, check sleeping groups after removal and trace the Cross pause to a browser timer"
     }
   ],
   "playtest": {
