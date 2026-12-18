@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T02:00:54Z",
+  "updated": "2026-12-18T02:34:04Z",
   "now": {
     "at": "2026-12-18T02:00:54Z",
     "text": "Build 74 stays live. Five of 13 combined release groups have passed. The package and four-engine replay are ready. Testing a report that separates configured limits, catch-up and individual connection delays. Windows checks are waiting for lighter desktop use."
@@ -2751,9 +2751,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "39 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in Build 75 and two are in Build 76.",
+      "state": "40 groups of gameplay corrections have passed focused tests since December 15. Build 74 has 34 live. Three more are in private Build 75, two in Build 76 and one in Build 77.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "In private Build 76, four engines agreed on all 14,660 multiplayer updates, including the raw values. The full simulation trace matched all 46,410 checkpoints. All five saved matches reproduced twice. The rules comparison covered 52,916 inputs and 940 tests. The separate delayed asteroid fix is under review."
+      "detail": "In Build 76, four engines agreed on all 14,660 multiplayer updates, including the raw values. The simulation trace matched all 46,410 checkpoints. Five saved matches reproduced twice. The rules comparison covered 52,916 inputs and 940 tests. The next questions include tied targets within one layer and concurrent copies of scripted encounters."
     },
     {
       "id": "effects-finish-line",
@@ -3591,9 +3591,9 @@
       "since": "2026-12-18",
       "size": "medium",
       "title": "Keep asteroid rotation stable when a capital ship arrives",
-      "state": "The trial reproduced 348 asteroid spins across 13 arrivals in 12 templates. All 312 subsequent updates matched when the game rewound through the arrival. Three new tests also replay activation from a network snapshot.",
+      "state": "In 23 layouts across 92 seeds, changing when a sector arrived used to change the initial spin of 2,591 rocks. After the correction the count fell to zero. In 13 natural arrivals all 348 initial spins agreed with the reference.",
       "why": "The original prepares a sector from its saved seed before the capital ship arrives. Delaying the activation should not reroll the objects inside it.",
-      "detail": "Earlier, changing just the arrival tick rerolled all 2,591 tested rocks. In two long recordings the first different aim was at the same rock with slightly different velocity. Damage first changed on updates 615 and 1,044. Replaying the earlier spin and height inputs reproduced the prior recordings. The revised results agree between machines."
+      "detail": "Two of five saved matches changed. A small difference in a rock’s velocity affected the first aiming calculation and later changed combat. Two machines independently recorded the same four multiplayer replays. Only the build number in each setup changed. Those four scenarios do not cover all arrivals."
     },
     {
       "id": "net-delivery-metrics",
@@ -3602,9 +3602,9 @@
       "since": "2026-12-18",
       "size": "small",
       "title": "Separate snapshot settings from actual delivery",
-      "state": "One loaded server ran 3,601 simulation ticks in 60 seconds. It built 1,249 snapshots and merged 2,352 into later updates while catching up. It recorded no rate change and no individual throttling. The new report displays these counts separately.",
+      "state": "On the same test host, a fixed limit of 20 yielded 20.00 snapshots per second. At 60 with automatic fallback off, catch-up merged 36.68 updates per second, leaving 23.35. With fallback on, the cap reached 20 before measurement and the server built 19.92 per second.",
       "why": "A lower measured rate can come from a configured limit, a busy server or a single slow connection. The remedy depends on which happened.",
-      "detail": "The combined release averaged 684 kbps of incoming game data across five local 24-client runs. The last live build averaged 719 kbps. The fights differed, so these results cannot prove a reduction. In three smaller trials with at least 58 updates per second, snapshots used 79–85% of incoming game bytes."
+      "detail": "The server still simulated about 60 ticks per second in all three runs. The report shows the cap at both ends, changes during the run, overload windows, discarded time and individual connection limits. Across five separate 24-client runs Build 76 averaged 684 kbps of incoming game data per player. Build 74 averaged 719 kbps. Fight differences prevent a direct savings claim."
     }
   ],
   "log": [
@@ -9491,6 +9491,10 @@
     {
       "at": "2026-12-18T02:00:54Z",
       "what": "Now: Build 74 stays live. Five of 13 combined release groups have passed. The package and four-engine replay are ready. Testing a report that separates configured limits, catch-up and individual connection delays. Windows checks are waiting for lighter desktop use."
+    },
+    {
+      "at": "2026-12-18T02:34:04Z",
+      "what": "Imported 3 items from tl-0234-rate-rock.json (3 updated): Count the delayed asteroid correction and distinguish the three causes of slower snapshot delivery."
     }
   ],
   "playtest": {
