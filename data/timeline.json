@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T18:12:44Z",
+  "updated": "2026-12-19T19:30:16Z",
   "now": {
     "at": "2026-12-19T18:12:44Z",
     "text": "Build 88 is live. The next build is in combined testing. 57 of the original 115 review entries remain. Long browser pauses are still under investigation."
@@ -4009,9 +4009,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep a slow connection from disturbing other pilots",
-      "state": "In the two impaired windows of the Build 89 test the affected pilot received 6.46 and 6.69 complete updates per second. All 23 other clients stayed above 56. The host maintained 60 simulation updates per second.",
+      "state": "The Build 90 candidate passed 23,831 state comparisons across 12 windows with 24 clients. In two difficult intervals the impaired pilot received 6.77 and 6.85 complete updates a second. The other 23 stayed above 59.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "The pilot recovered to 56.09 and 58.52 updates per second. One abrupt position change was recorded on that pilot. Across 11 windows, 21,697 authority comparisons matched. These were automated clients with one to four full predictors. A room of 24 independent predicting players still needs separate proof."
+      "detail": "The affected pilot recovered to 59.09 and 59.13 updates a second. No host time was lost and no own-ship snaps were recorded. Five partial updates occurred during the wider run. Between one and four clients predicted, with the other clients sending controls and processing the server view."
     },
     {
       "id": "net-prediction-distances",
@@ -4185,9 +4185,42 @@
       "since": "2026-12-19",
       "size": "medium",
       "title": "Track long browser pauses after joining Crown",
-      "state": "In a 45 second test with 24 clients the 99th percentile frame was 18.85 ms. One interval reached 94.9 ms. The simulation worker had its result ready after 7.1 ms. Browser memory collection took 80.5 ms between callbacks.",
+      "state": "A repeat of the Crown browser flight reached 51.28 ms on its longest frame. Memory collection covered 46.17 ms of that interval. The worker took 3.72 ms to deliver its result.",
       "why": "A pilot can see a pause even when the server and simulation worker stay on time. A good average can hide that pause.",
-      "detail": "Across all eleven measured windows, 21,688 comparisons matched. One to four clients ran prediction. No server time was lost. The next browser measurement separates the phases of memory collection. The comparison includes tracing overhead."
+      "detail": "The earlier 94.9 ms frame and this one show that cleanup costs can vary. The new trace caught a major collection that took about 44 ms and reduced the used JavaScript heap by about 21 MB. Its largest phases included relocating objects and following references between JavaScript and browser objects. The timing still needs work."
+    },
+    {
+      "id": "gpu-light-buffer-transfer",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Compare lighting independently of the scene engine",
+      "state": "The new light buffer produced the same 4,608 bytes as before on 72 light records. Chrome WebGPU and native Rust wgpu evaluated 9,216 points on the same GPU. The maximum difference in any linear color channel was below one millionth.",
+      "why": "The light on a moving ship must follow its current pose and view, including while a network correction is fading. A replacement renderer needs those same inputs.",
+      "detail": "Both paths agreed on which light sets applied. Twenty points at a line light’s exact radius differed between zero and an amount below 0.000000011. A separate test moved a ship to another storage row and reused the first. Neither view inherited the other object’s offset. This checks one lighting function and gives no overall speed comparison."
+    },
+    {
+      "id": "physics-mine-reregister",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Recheck an initial mine overlap when collision is enabled again",
+      "state": "In a controlled mine test the original engine resumed contact after re-registration. Our earlier code still ignored it. Nine checks caught the discrepancy. The new code passed the contact, sleep, state transfer and full-update checks.",
+      "why": "If collision is registered again when an EMP ends, the old exception for objects that overlapped at creation should no longer apply.",
+      "detail": "The check used 96 controlled reference scenes with two or three spheres and four distances. The mine’s ordinary delayed arming has its own control case. The frequency of this unusual starting arrangement in a match is unknown."
+    },
+    {
+      "id": "tools-contact-boundaries",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-19",
+      "size": "small",
+      "title": "Check contact streams before the recorder removes duplicates",
+      "state": "The old recorder keeps only the first copy of a parent pair. A separate reader checked 44,379 parent records directly in 16,200 observations across 72 controlled scenes.",
+      "why": "A recording that drops repeated keys cannot establish whether the engine wrote any in the first place.",
+      "detail": "No duplicate parent was found at the sampled stages before collision, after collision or after solving. The internal list immediately before sorting still needs separate evidence. Child shape keys are allowed to repeat across different parents."
     }
   ],
   "log": [
@@ -10510,6 +10543,10 @@
     {
       "at": "2026-12-19T18:12:44Z",
       "what": "Now: Build 88 is live. The next build is in combined testing. 57 of the original 115 review entries remain. Long browser pauses are still under investigation."
+    },
+    {
+      "at": "2026-12-19T19:30:16Z",
+      "what": "Imported 5 items from tl-1219-1930.json (3 added, 2 updated): Compared lighting on two GPU paths, verified repeated mine contact and tested another 24-client build"
     }
   ],
   "playtest": {
