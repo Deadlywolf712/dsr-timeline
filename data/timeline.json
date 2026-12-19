@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T21:14:22Z",
+  "updated": "2026-12-19T22:10:32Z",
   "now": {
     "at": "2026-12-19T21:14:22Z",
     "text": "Build 88 is live. Private testing has reached 69,468 rule comparisons. The December review has 56 questions left, all in physics."
@@ -2947,9 +2947,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "Of 55,016 classified functions, the 56 open entries are all in the physics review. There are 35 on queries and contact generation, 13 on sleep and activation, and eight on constraints or solving.",
+      "state": "Of 55,016 classified functions, all 52 open entries concern physics. There are 31 on collision queries and contacts, 13 on sleep and activation, and eight on constraints or solving.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
-      "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
+      "detail": "The inventory covers 231,932 components and 55,016 functions. Two reviewed paths handle a moving sphere against a single hull. Two others require a filter absent from the supplied game objects. Stationary overlaps and the compressed mesh used for nebulae still need review."
     },
     {
       "id": "silent-mine-blast-conquest",
@@ -3323,9 +3323,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The latest complete rules run passed 69,468 comparisons and 1,190 tests in 96 files. The laptop and the Xeon produced identical match recordings. All 14,660 controls and simulation hashes matched the preceding candidate.",
+      "state": "The latest combined run passed 83,568 comparisons and 1,196 tests in 97 files. Two machines produced identical match recordings. Across 14,660 updates, controls and simulation hashes matched the preceding candidate.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The 13,460 additional cases cover one interaction between a swept sphere and an offset hull. The full run now includes 40,148 native cases. Counts refer to individual scenarios. The fixed December review tracks unresolved questions separately. Later pickup and grazing changes have their own checks."
+      "detail": "The 37 groups include 54,248 cases measured directly in the original engine. The latest addition checks rotated hulls and the ends of a beam. One interaction can generate thousands of checks. The December list tracks the outstanding questions separately."
     },
     {
       "id": "effects-finish-line",
@@ -4053,9 +4053,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "59 of the original 115 entries have been resolved. The latest review separates what an object can do, when it updates and whether it can be seen. Both generated reports passed an independent recheck.",
+      "state": "63 of 115 review entries have been resolved. The latest four cover two paths verified against the original engine and two that require an optional filter absent in the game. Both generated reports passed independent checks.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The 56 open entries concern collision queries and contacts (35), sleep and activation (13), and constraints or the solver (8). The January 18 target applies to this original list. New defects found during testing are tracked separately."
+      "detail": "The 52 remaining entries concern collision queries and contacts (31), sleep and activation (13), and constraints or solving (8). The January 18 target applies to this original list. Newly discovered issues are tracked separately."
     },
     {
       "id": "perf-package-advancement",
@@ -4251,9 +4251,9 @@
       "since": "2026-12-19",
       "size": "medium",
       "title": "Let Defense Transfer reach the intended teammate",
-      "state": "In a forced overlap a Trader could give its defense and repair bonuses to a Vindicator behind the direction of the beam. The corrected targeting reached the teammate in front. The old targeting failed 3,852 of 13,460 directed cast checks and the new version passed every one.",
+      "state": "A Trader could give bonuses to a Vindicator behind the beam instead of the teammate in front. The new targeting matches all 27,560 hit decisions from the original engine, including 10,169 hits.",
       "why": "A beam that starts inside an ally and travels outward should be able to leave that ally. Reversing the beam should hit them immediately.",
-      "detail": "This set emphasizes difficult starting positions. It does not estimate how often a match is affected. The largest difference in hit distance was 0.041 game units. A separate follow-up is checking extremely shallow passes along the outside boundary."
+      "detail": "The initial repair passed 13,460 cases and missed 630 in the expanded set. Correcting the beam direction and the hull calculation resolved those decisions. The largest remaining difference in hit distance is 0.041 game units on the rotated set. These deliberately difficult examples do not measure how often this happens in a match."
     },
     {
       "id": "rules-pickup-departure",
@@ -4273,9 +4273,9 @@
       "since": "2026-12-19",
       "size": "medium",
       "title": "Measure server time during loading and after launch",
-      "state": "All 87 Windows release checks passed. The extra host timing check caught 427 milliseconds of dropped time while the page was still loading. After launch the game displayed 633 frames with none longer than 50 milliseconds.",
+      "state": "All 87 Windows release checks passed. An extra timing check caught 427 milliseconds of dropped host time while loading on a busy shared computer. Repeating the same map and seed on separate hardware held 60 updates per second with no dropped server time.",
       "why": "A server and graphics-heavy client running on the same computer can compete for processing time just as the match starts.",
-      "detail": "The host lost no further time during the measured flight. The same map and seed are queued for a separate hardware run. The candidate also passed full loading, tab return and six split-screen header comparisons."
+      "detail": "The second run covered 3,602 frames. The two longest browser gaps, about 42 and 50 milliseconds, overlapped major memory cleanup. The first run lost no more host time during flight. The loading problem on the shared computer remains open."
     }
   ],
   "log": [
@@ -10622,6 +10622,10 @@
     {
       "at": "2026-12-19T21:14:22Z",
       "what": "Now: Build 88 is live. Private testing has reached 69,468 rule comparisons. The December review has 56 questions left, all in physics."
+    },
+    {
+      "at": "2026-12-19T22:10:32Z",
+      "what": "Imported 5 items from tl-1219-2210.json (5 updated): Matched 27,560 beam decisions and narrowed the December physics review to 52 entries"
     }
   ],
   "playtest": {
