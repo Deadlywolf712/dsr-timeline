@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T17:30:47Z",
+  "updated": "2026-12-19T18:12:35Z",
   "now": {
     "at": "2026-12-19T17:30:47Z",
     "text": "Build 88 remains live. The private fix recovered seven missed launches in a 12-case slowdown test. The full Build 89 run is still in progress."
@@ -4053,9 +4053,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "The original review list has 60 entries left and 55 resolved. Two more collision functions now have direct comparisons. A third check established which scripted listeners the game can create more than once.",
+      "state": "58 of the original 115 entries have been resolved. The latest three cover two contact ordering functions and the data passed to collision processing.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The 60 open entries cover 38 collision queries, 13 sleeping and waking functions, eight solver and constraint functions and one inactive parent question. The January 18 target applies to this fixed list. New findings stay separate."
+      "detail": "Of the 57 open entries, 35 concern collision queries, 13 involve sleeping and waking, eight cover constraints or the solver, and one concerns a parent object that is inactive or hidden. The January 18 target applies to this original list."
     },
     {
       "id": "perf-package-advancement",
@@ -4152,9 +4152,9 @@
       "since": "2026-12-19",
       "size": "medium",
       "title": "Keep a launch when the client clock steps back",
-      "state": "A slow host missed 7 of 12 launches when the pilot released Confirm after seeing the ship fly. The candidate completed all 12 on the same schedule. The five that already worked kept their timing.",
+      "state": "A long host stall followed by a second correction lost three of five launches even after the initial fix. All five now reached the server and accepted steering.",
       "why": "The server replaces a pilot’s queued controls after a clock correction. Losing Confirm can leave the server waiting at the launch point while the pilot is already steering.",
-      "detail": "Both input paths reproduced the error. Only the same seat, device profile and original pending tick qualify for recovery. Across 87,600 seat inputs, all 1,768 restored confirmations passed the input checks. Brief returns to the countdown can still happen under the simulated slowdown. The earlier browser timeout has no input trace to confirm its cause."
+      "detail": "The first test detected invalid restored presses but missed legitimate ones that disappeared. The revised check examines both directions. In 87,600 seat updates it found 2,084 eligible confirmations. All 2,084 returned on the right tick, including after a clock restart. These were deliberately harsh timing tests. The combined release checks are running."
     },
     {
       "id": "gpu-empty-outlines",
@@ -4165,7 +4165,29 @@
       "title": "Skip empty outlines and idle effect transforms",
       "state": "In one Cross flight, 1.46 million of 1.49 million outline checks found both batches empty. Under similar occupancy the revised CPU work for outlines fell from 16.9 to 9.6 microseconds per benchmark frame.",
       "why": "A batch needs to be ready when an effect returns. Preparing every empty one also costs time in frames where it draws nothing.",
-      "detail": "The first approach made effect checks slower. Reusing references to live counts reduced that part from 19.5 to 14.7 microseconds in the paired test. At full occupancy there was no clear win. The output buffers matched, including the first active frame. A full hardware comparison is pending."
+      "detail": "The hardware comparison checked 4,065 frames with no differences in visible objects, transforms, counts or resource bindings and no missed draws. During the flight, 1.39 million empty transforms were skipped. The timing improvement is measured for these two operations alone."
+    },
+    {
+      "id": "physics-continuing-pair-order",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Check the order of contacts that carry over to the next update",
+      "state": "Both original sorting functions matched the simulator on 10,800 visits across 60 lists and all 136 links between simulation cells. Eight deliberate ordering errors failed the comparison.",
+      "why": "When several objects push the same ship, solving the contacts in another order can change the result.",
+      "detail": "A separate test found 39 cases where contacts for two different body pairs shared the same two shape keys. The recorder checks now reject swapping these references in either direction. Treatment of duplicate parent records and changes of cell remain open."
+    },
+    {
+      "id": "gpu-crown-collection",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Track long browser pauses after joining Crown",
+      "state": "In a 45 second test with 24 clients the 99th percentile frame was 18.85 ms. One interval reached 94.9 ms. The simulation worker had its result ready after 7.1 ms. Browser memory collection took 80.5 ms between callbacks.",
+      "why": "A pilot can see a pause even when the server and simulation worker stay on time. A good average can hide that pause.",
+      "detail": "Across all eleven measured windows, 21,688 comparisons matched. One to four clients ran prediction. No server time was lost. The next browser measurement separates the phases of memory collection. The comparison includes tracing overhead."
     }
   ],
   "log": [
@@ -10480,6 +10502,10 @@
     {
       "at": "2026-12-19T17:30:47Z",
       "what": "Now: Build 88 remains live. The private fix recovered seven missed launches in a 12-case slowdown test. The full Build 89 run is still in progress."
+    },
+    {
+      "at": "2026-12-19T18:12:35Z",
+      "what": "Imported 5 items from tl-1219-1812.json (2 added, 3 updated): Verified the order of continuing contacts and caught missed launches after two clock corrections"
     }
   ],
   "playtest": {
