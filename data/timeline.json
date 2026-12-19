@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T22:58:25Z",
+  "updated": "2026-12-19T23:25:05Z",
   "now": {
     "at": "2026-12-19T22:58:25Z",
     "text": "Build 88 is live. Testing stationary contacts and AI steering. The December list has 52 entries left. Release checks continue."
@@ -2947,9 +2947,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "Of 55,016 classified functions, all 52 open entries concern physics. There are 31 on collision queries and contacts, 13 on sleep and activation, and eight on constraints or solving.",
+      "state": "Of 55,016 classified functions, 50 remain under review. There are 29 for collision queries and contacts, 13 for sleep and activation and eight for constraints or solving.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
-      "detail": "The inventory covers 231,932 components and 55,016 functions. Two reviewed paths handle a moving sphere against a single hull. Two others require a filter absent from the supplied game objects. Stationary overlaps and the compressed mesh used for nebulae still need review."
+      "detail": "The original builder produced active search trees on 42 registered mesh configurations. Two alternative paths require a missing tree or a separate scaling step. The standard meshes use neither. Cones, positive-distance searches and additional surfaces still need separate checks."
     },
     {
       "id": "silent-mine-blast-conquest",
@@ -3323,9 +3323,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The latest combined run passed 83,568 comparisons and 1,196 tests in 97 files. Two machines produced identical match recordings. Across 14,660 updates, controls and simulation hashes matched the preceding candidate.",
+      "state": "The combined rules run passed 109,488 comparisons across 39 groups, including 80,168 cases measured in the original engine. The run also passed 1,205 tests in 98 files.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "That complete run includes 54,248 native cases. The newer stationary contact checks have their own results below. The next combined run must include the changed AI replay, the new gameplay examples and all earlier checks."
+      "detail": "The latest checks exercise stationary spheres and capsules against both the rigid shape and the armor surface. A paired observation counts additional fields without increasing the scenario total. Four saved matches and a network replay changed under the new steering. Separate tests cover those recordings."
     },
     {
       "id": "effects-finish-line",
@@ -4053,9 +4053,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "63 of 115 review entries have been resolved. The latest four cover two paths verified against the original engine and two that require an optional filter absent in the game. Both generated reports passed independent checks.",
+      "state": "65 of 115 review entries have been resolved. The latest two concern unused alternatives in the external mesh search. The generator reproduced both reports without changes.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The 52 remaining entries concern collision queries and contacts (31), sleep and activation (13), and constraints or solving (8). The January 18 target applies to this original list. Newly discovered issues are tracked separately."
+      "detail": "The original list now has 50 open entries, all in physics. They cover collision queries and contacts (29), sleep and activation (13) and constraints or solving (8). January 18 remains a target for that fixed list. New issues are recorded separately."
     },
     {
       "id": "perf-package-advancement",
@@ -4297,7 +4297,7 @@
       "title": "Verify AI steering when a ship approaches a Vindicator",
       "state": "An archived 24-player match changed on update 11. Only one pilot's steering inputs and velocity differed at that moment. Returning just the old AI code reproduced the previous state at every update through 1,200.",
       "why": "Navigation uses the depth of an overlap. Two calculations can agree on a hit and still send the pilot in slightly different directions.",
-      "detail": "The recorded approaches now match the original calculations for all 60 sets of endpoints, depths and steering responses. The updated replay was identical on two test computers. The first three approaches are being added as permanent examples. The shared match and scoring rules remain under test."
+      "detail": "All 60 recorded approaches match the original endpoints, depth and steering calculation. The first three are permanent tests. Across five longer matches, restoring just the old AI and area queries reproduces the previous results. Both fighting workers still show 28 own hits with none withdrawn."
     },
     {
       "id": "tools-refresh-estimator",
@@ -4306,9 +4306,20 @@
       "since": "2026-12-19",
       "size": "medium",
       "title": "Measure allocation in the display refresh estimator",
-      "state": "One 144 Hz test exceeded its memory allocation limit. The result varied with JavaScript compiler timing. The original ceiling stays in place while an alternative is measured.",
+      "state": "Reusing the ordered refresh measurements preserved all 513,000 draw decisions. The later version passed the warm and cold allocation checks on the laptop and Xeon. The earlier release also passed a separate 150-test rerun on the 9900X.",
       "why": "A pacing change needs to preserve which pictures are drawn as well as the reported display rate.",
-      "detail": "The first alternative preserved 513,000 pacing decisions on 19 rates. It was slower in paired timings and failed a separate allocation check, so it was discarded. A rolling window is being compared against the original calculation."
+      "detail": "Across 160,000 timestamps on the laptop the median meter time went from 31.0 to 19.4 milliseconds. This measures the estimator alone. The first alternative was slower and was discarded. Compiler timing can still affect allocation measurements."
+    },
+    {
+      "id": "tools-steering-replay",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Explain the new steering and aiming results in five saved matches",
+      "state": "Two independent recordings agreed on all 22,140 updates. Four match recordings changed on the private branch. Duel remained identical. The first differences were steering and velocity.",
+      "why": "An updated reference should preserve evidence of why the previous match changed.",
+      "detail": "The later change in Conquest was a beam aiming point. The original engine selected the same armor triangle, position and contact depth as the new code. Split-screen first changed state at update 10 and the scripted pilot changed its first command at 1,065. Replay and navigation checks are running on the combined branch."
     }
   ],
   "log": [
@@ -10671,6 +10682,10 @@
     {
       "at": "2026-12-19T22:58:25Z",
       "what": "Now: Build 88 is live. Testing stationary contacts and AI steering. The December list has 52 entries left. Release checks continue."
+    },
+    {
+      "at": "2026-12-19T23:25:05Z",
+      "what": "Imported 6 items from tl-1219-2325.json (1 added, 5 updated): Checked 109,488 comparisons, traced the replay changes and narrowed the fixed December review to 50"
     }
   ],
   "playtest": {
