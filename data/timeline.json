@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T15:45:50Z",
+  "updated": "2026-12-19T16:49:43Z",
   "now": {
     "at": "2026-12-19T15:45:50Z",
     "text": "Build 88 is live. The private asteroid timing fix reproduced the expected return in all 18 cases. Testing the last stage of joining a match and reducing the amount of data the browser has to keep alive."
@@ -3399,14 +3399,14 @@
     },
     {
       "id": "rules-broadcast-source",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-13",
       "size": "small",
       "title": "Deliver scripted events to the right listeners in order",
-      "state": "A package waiting to load could create an object too early. Four targeted cases reproduced this. The private fix passed 92 tests, including copies of the same package at different stages of loading.",
+      "state": "All 52 listeners in the active lessons are created at load. None of the 413 generation links can duplicate those listeners or their ancestors. The two rewards from one crate remain separate.",
       "why": "A message can arrive after the object that sent it is gone. The listener settings decide whether to accept it.",
-      "detail": "In the lessons, 46 switches have automatic startup enabled. Restoring their signals activated all eight objects checked directly. The full Piloting route cleared the turret and captured the outpost with ordinary player input. The test pilot kept moving while firing at the objective. The separate forced loss and retry still passed."
+      "detail": "Of the original event components, 227 under locally generated objects lead to interface actions and animations. The new tests follow those links and reject unknown outputs. The game still has a general restriction on simultaneous copies of a template within one script instance."
     },
     {
       "id": "net-rewind-memory-repeat",
@@ -4009,9 +4009,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep a slow connection from disturbing other pilots",
-      "state": "In two private Build 88 trials the impaired client received 6.54 and 7.00 complete updates per second. The other 23 held 57.77 and 58.15. The affected client recovered to 56.39 and 58.65 once its connection cleared.",
+      "state": "In the two impaired windows of the Build 89 test the affected pilot received 6.46 and 6.69 complete updates per second. All 23 other clients stayed above 56. The host maintained 60 simulation updates per second.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "Eleven controlled 24-client tests covered 677 seconds and 21,801 matching state checks. With enough processor capacity, the server published 59.99 to 60.01 updates per second as prediction increased from two clients to four. The test with less capacity ran at 55.64 to 58.37. A full room of 24 predicting players on separate machines remains unverified."
+      "detail": "The pilot recovered to 56.09 and 58.52 updates per second. One abrupt position change was recorded on that pilot. Across 11 windows, 21,697 authority comparisons matched. These were automated clients with one to four full predictors. A room of 24 independent predicting players still needs separate proof."
     },
     {
       "id": "net-prediction-distances",
@@ -4053,9 +4053,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "63 of the original 115 entries remain. The 52 reviewed entries include 24 with gameplay or storage checks, 19 for unused shapes or joints and nine for data preparation. New findings stay separate.",
+      "state": "The original review list has 60 entries left and 55 resolved. Two more collision functions now have direct comparisons. A third check established which scripted listeners the game can create more than once.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The remaining questions cover 40 collision queries, eight solver and constraint functions, 13 sleep and wake functions, an event delivery issue and one inactive parent issue. The January 18 target applies to the December list."
+      "detail": "The 60 open entries cover 38 collision queries, 13 sleeping and waking functions, eight solver and constraint functions and one inactive parent question. The January 18 target applies to this fixed list. New findings stay separate."
     },
     {
       "id": "perf-package-advancement",
@@ -4108,20 +4108,42 @@
       "since": "2026-12-19",
       "size": "medium",
       "title": "Keep the loading screen up for assemblies requested during the final draw",
-      "state": "The original fix in Build 88 deals with work arriving before the loading checks finish. Eight new tests reproduced another window during the hidden opening frames or while the page waits for the GPU.",
+      "state": "Thirteen cases now test the time between the loading checks and taking control. A new assembly can still arrive while the game waits for a ship. Both routes now wait for it and only one ready message goes out.",
       "why": "If the server shows a new structure at that point, a pilot can see an error even though the required model is still arriving.",
-      "detail": "The private change passed all eight new cases and 359 related checks. The new wait still fails if the load makes no progress for two minutes. Separate checks cover the brief period between sending the ready message and receiving the actual ship."
+      "detail": "All 373 targeted checks passed. Both a Linux hardware browser and a Windows package run completed two rounds, a background takeover and a reload. An earlier Windows run timed out on a steering check in the second round under host load. Its precise cause is still under review."
     },
     {
       "id": "gpu-template-boxes",
-      "lane": "building",
+      "lane": "follow-up",
       "area": "graphics-and-speed",
       "since": "2026-12-19",
       "size": "medium",
       "title": "Check the cost of keeping unused mesh bounds in memory",
-      "state": "During a minute of piloted flight the browser did not read any of 2,108 fixed template boxes. One experiment retained about 203,000 fewer objects after a separate join.",
+      "state": "The private experiment saved about 203,000 objects after a join. The two original flights had longest intervals of 34.2 and 39.3 ms. The two experimental flights had 43.8 and 35.5 ms.",
       "why": "Babylon keeps corners and directions for each box even when the game handles visibility itself. The bounding spheres still matter for draw order.",
-      "detail": "The experiment rebuilds derived geometry on demand and keeps a weak reference to the existing box. Rendering, device recovery, references held by other code and actual frame times need separate checks."
+      "detail": "The experiment remains outside the build. It did not show consistent frame-time savings. A box shared with a different mesh would also need clearer ownership before being rebuilt on demand."
+    },
+    {
+      "id": "physics-triangle-leaves",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Verify the shape and facing of collision triangles",
+      "state": "Both original builders and the simulation agreed on all 17,504 face-plane values and 19,692 support points across 2,188 distinct scenery triangles.",
+      "why": "A reversed face can change which side of a wreck a ship hits. An equal-distance tie can change which point is reused on the next update.",
+      "detail": "The eight-sector map supplied 10,608 triangles before removing duplicates. All 27 ordered and tied projection cases agreed. Seven deliberate one-bit corruptions were detected. The separate questions about visiting multiple surfaces and resolving a collision remain open."
+    },
+    {
+      "id": "gpu-recipe-lamp-buffer",
+      "lane": "built",
+      "area": "graphics-and-speed",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Select effect lights from their existing frame buffer",
+      "state": "The renderer can now select visible lights without reserving an additional 4,096 objects. The smallest benchmark was effectively unchanged. At full capacity, a two-view selection took 189 microseconds instead of 231.",
+      "why": "Multiple views need the same lamp positions and colors. Keeping another object for every possible light adds work during loading and memory cleanup.",
+      "detail": "The candidate passed 255 checks on hardware with the original assets. The output buffers matched the earlier path for ties, short lists, dense scenes and two views. The timed unit was light selection. A change in overall frame rate has not been established."
     }
   ],
   "log": [
@@ -10420,6 +10442,10 @@
     {
       "at": "2026-12-19T15:45:50Z",
       "what": "Now: Build 88 is live. The private asteroid timing fix reproduced the expected return in all 18 cases. Testing the last stage of joining a match and reducing the amount of data the browser has to keep alive."
+    },
+    {
+      "at": "2026-12-19T16:49:43Z",
+      "what": "Imported 7 items from tl-1219-1649.json (2 added, 3 updated, 2 moved): Checked the original mesh builders, isolated a slow link in two traffic tests and traced which scripts can be created twice"
     }
   ],
   "playtest": {
