@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T06:33:57Z",
+  "updated": "2026-12-19T07:25:24Z",
   "now": {
     "at": "2026-12-19T06:33:57Z",
     "text": "Build 78 is live. Six private takeover runs passed, including held steering, early release and real chat. The review has 66 entries left. Verifying the combined physics changes across machines and browsers."
@@ -2938,9 +2938,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "52 groups of gameplay and physics corrections have passed focused checks since December 15. Build 78 carries 42. Ten are private. The latest corrects which resting mines wake together after an EMP ends.",
+      "state": "Private Build 88 passed 55,990 comparisons and 1,135 tests in 87 files. All four engines agreed on every update in four recordings covering 14,660 simulation steps.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The earliest combined run covered 32,363 cases. The current private build passes 55,990 comparisons in 35 groups and 1,031 tests in 83 files. Several checks observe the same input through different paths, so they stay outside the primary count."
+      "detail": "The newest physics repair preserves travel already used when a mesh loses an invalid child contact. Across 6,820 archived scenes the comparison stayed unchanged, including 38 differences in the list of inactive objects. The counts track cases and tests. The separate December review counts open questions."
     },
     {
       "id": "effects-finish-line",
@@ -3118,9 +3118,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Wait for each scripted object’s own trigger",
-      "state": "The new original-file check takes about four seconds on the Xeon. It matches all 7,661 unambiguous local parent choices across 334 packages. That includes 7,556 templates and 105 objects already present at load time.",
+      "state": "All 7,661 unambiguous local parent choices still match. A new check follows 168 capital ship links. The 136 attached effects follow the parent through activation, shutdown and restore. The 32 final effects stay independent.",
       "why": "A scripted group can contain timers that should start immediately and effects that must wait for a later message.",
-      "detail": "The source check distinguishes 7,556 templates from 105 already present objects across 11,196 creation links. It exposed ten wrong results when a test used the original file parent after a sender had moved. It also checks 958 spawners. Three client effects with multiple senders and one unmatched video test link are tracked explicitly."
+      "detail": "The resource manager also loads separately. A new test left ore on the map while its asteroid regrew after 2,009 updates. These focused checks used supplied package data. Inactive parents and simultaneous copies of a template still need more coverage."
     },
     {
       "id": "net-late-arrival-death",
@@ -3624,9 +3624,9 @@
       "since": "2026-12-17",
       "size": "medium",
       "title": "Keep a slow connection from disturbing other pilots",
-      "state": "In two private Build 82 tests, one impaired client received 6.92 and 6.54 updates per second. The other 23 received 58.62 and 57.85. When the impairment ended the client recovered to 56.87 and 57.48.",
+      "state": "In two private Build 88 trials the impaired client received 6.54 and 7.00 complete updates per second. The other 23 held 57.77 and 58.15. The affected client recovered to 56.39 and 58.65 once its connection cleared.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "Eight 24-client intervals totaled 512 seconds and 16,036 state comparisons with no differences. The server simulated 59.98 to 60.02 ticks per second. Each test used one to three predicting clients with observers in the remaining seats. A full match with 24 independently predicting players still needs its own evidence."
+      "detail": "Seven 24-client tests covered 452 seconds and 14,296 matching state checks. The server ran at 59.98 to 60.01 ticks per second with no lost simulation time. These controlled tests used one or two predicting clients with observers in the remaining seats. A full room of 24 predicting players on separate machines remains unverified."
     },
     {
       "id": "net-prediction-distances",
@@ -10340,6 +10340,10 @@
     {
       "at": "2026-12-19T06:33:57Z",
       "what": "Now: Build 78 is live. Six private takeover runs passed, including held steering, early release and real chat. The review has 66 entries left. Verifying the combined physics changes across machines and browsers."
+    },
+    {
+      "at": "2026-12-19T07:25:24Z",
+      "what": "Imported 3 items from tl-1219-isolation0725.json (3 updated): Verified recovery for a slow pilot, reviewed asteroid regrowth and matched four engines in private tests"
     }
   ],
   "playtest": {
