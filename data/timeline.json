@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T07:25:28Z",
+  "updated": "2026-12-19T07:55:31Z",
   "now": {
     "at": "2026-12-19T07:25:28Z",
     "text": "Build 78 is live. Private Build 88 passed the four engine replay and two weak connection tests with 24 clients. Checking the packaged game, graphics and server timing."
@@ -2562,7 +2562,7 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "Of the 66 open entries, 43 involve collision queries. Four routines that appeared to test collisions perform the same temporary storage work. The functions that actually evaluate the geometry get separate checks.",
+      "state": "Of the 63 open entries, 40 involve collision queries. Three shared routines calculate a search box and return a distance limit. The routines that search inside the box and select a hit are still under review.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
       "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
     },
@@ -3626,7 +3626,7 @@
       "title": "Keep a slow connection from disturbing other pilots",
       "state": "In two private Build 88 trials the impaired client received 6.54 and 7.00 complete updates per second. The other 23 held 57.77 and 58.15. The affected client recovered to 56.39 and 58.65 once its connection cleared.",
       "why": "A player on a poor link may get fewer updates. Other pilots should still have responsive controls and a steady match clock.",
-      "detail": "Seven 24-client tests covered 452 seconds and 14,296 matching state checks. The server ran at 59.98 to 60.01 ticks per second with no lost simulation time. These controlled tests used one or two predicting clients with observers in the remaining seats. A full room of 24 predicting players on separate machines remains unverified."
+      "detail": "Eleven controlled 24-client tests covered 677 seconds and 21,801 matching state checks. With enough processor capacity, the server published 59.99 to 60.01 updates per second as prediction increased from two clients to four. The test with less capacity ran at 55.64 to 58.37. A full room of 24 predicting players on separate machines remains unverified."
     },
     {
       "id": "net-prediction-distances",
@@ -3756,9 +3756,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "66 of the original 115 entries remain. Of the 49 resolved entries, 24 have gameplay or storage checks, 19 concern unused shapes or joint types and six only move or prepare data. New findings stay separate.",
+      "state": "63 of the original 115 entries remain. The 52 reviewed entries include 24 with gameplay or storage checks, 19 for unused shapes or joints and nine for data preparation. New findings stay separate.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The remaining questions cover 43 collision queries, eight solver and constraint functions, 13 sleeping and waking functions, one event delivery issue and one inactive parent issue. The January 18 target applies to the December list."
+      "detail": "The remaining questions cover 40 collision queries, eight solver and constraint functions, 13 sleep and wake functions, an event delivery issue and one inactive parent issue. The January 18 target applies to the December list."
     },
     {
       "id": "gpu-shared-hud-pass",
@@ -4077,7 +4077,7 @@
       "title": "Give graphics checks enough time for every scene",
       "state": "The test queue treated all 19 pipeline scenes as one. Their play time alone is 751 seconds, longer than the 600 seconds they were assigned. The client now lists the scenes individually when both versions use the same definitions.",
       "why": "A graphics test that times out gives no verdict and can keep a release waiting.",
-      "detail": "Two explicit groups completed all 19 scenes. The queue and test fixes passed 76 checks. An additional control verified the slower laptop setting and the default setting independently."
+      "detail": "Build 88 completed all 19 scenes in one scheduled hardware run. The renderer used 3,415 prepared pipelines with no missing entries, no graphics validation errors and no pipeline creation after the loading screen cleared."
     }
   ],
   "log": [
@@ -10348,6 +10348,10 @@
     {
       "at": "2026-12-19T07:25:28Z",
       "what": "Now: Build 78 is live. Private Build 88 passed the four engine replay and two weak connection tests with 24 clients. Checking the packaged game, graphics and server timing."
+    },
+    {
+      "at": "2026-12-19T07:55:31Z",
+      "what": "Imported 4 items from tl-1219-checks0755.json (4 updated): Verified 19 graphics scenes and 11 multiplayer runs, and traced three collision helpers"
     }
   ],
   "playtest": {
