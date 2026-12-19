@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T00:08:58Z",
+  "updated": "2026-12-19T01:03:57Z",
   "now": {
     "at": "2026-12-19T00:08:58Z",
     "text": "Build 78 is live. Our test recorder now reads missing collision details. The solver matched all 101,433 values in 124 squeeze scenes. Private Build 84 is in browser replay. The December review has 91 entries left."
@@ -2562,7 +2562,7 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "The December review began with 115 unresolved entries. A check of active plane constraints and the correction for returning mines leave 91 entries across five topics.",
+      "state": "The December review started with 115 entries. That list now has 86 entries across five topics. The five latest decisions cover how contact data is stored in the original engine and what the game must remember for the next update.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
       "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
     },
@@ -2940,7 +2940,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "52 groups of gameplay and physics corrections have passed focused checks since December 15. Build 78 carries 42. Ten are private. The latest corrects which resting mines wake together after an EMP ends.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The first combined checker ran 32,363 cases. Build 84 now passes 55,990 cases across 35 groups and 1,010 tests across 74 files. Five saved matches and all 46,410 simulation results agreed after the latest gameplay correction."
+      "detail": "The first combined checker ran 32,363 cases. Private Build 85 passes 55,990 cases across 35 groups and 1,024 tests in 78 files. The added tests include deliberately broken controls and repeat some situations already counted. The primary case count stays the same. Build 84 matched across four engines for all 14,660 ticks."
     },
     {
       "id": "effects-finish-line",
@@ -3756,9 +3756,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "91 of the original 115 entries remain. Ten have direct behavior checks. Fourteen are library routines for shapes absent from the observed game data and construction paths. The separate discovery list has no new open function addresses.",
+      "state": "86 of the original 115 entries remain. Fifteen now have direct behavior or storage checks. Fourteen concern library shapes absent from the observed game data and construction paths. No new open addresses have been added to this count.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The remaining reviews cover 47 collision queries, 29 solver and constraint functions, 13 sleeping and waking functions, one event delivery issue and one inactive parent issue. Two reviews closed on constraint activation and a body returning to a sleeping group. The January 18 target applies to the original list."
+      "detail": "The remaining reviews cover 47 collision queries, 24 solver and constraint functions, 13 sleeping and waking functions, one event delivery question and one inactive parent question. Five entries closed after checking who owns each saved contact and how the solver reserves space for it. The January 18 target applies to the original list."
     },
     {
       "id": "gpu-shared-hud-pass",
@@ -3769,7 +3769,7 @@
       "title": "Send ready HUD canvases to the GPU together",
       "state": "The hardware browser used 3,830 HUD command encoders for 6,456 passes across 2,648 frames. The earlier version used 6,642 encoders across 2,649 frames. That is 42% fewer per scene frame. A panel updated later still draws immediately.",
       "why": "Shared commands can save setup work. If a canvas fails, the game must not remember unsubmitted pictures as complete.",
-      "detail": "The two versions used the same browser and machine with different panel activity. A real GPU recovery test on Build 82 restored all nine measured parts of the final panel. Long frame gaps remain with the cheaper setup. A separate experiment is isolating the cost of drawing the HUD."
+      "detail": "Four diagnostic flights kept HUD preparation active. Omitting 2,649 main HUD draws and all late draws in the two middle flights left peaks of 43.22 and 36.43 ms. Normal flights peaked at 40.94 and 40.44 ms. In all four, the next frame began within 0.2 ms of a major browser cleanup ending. The cost of preparing the HUD is being checked separately."
     },
     {
       "id": "rules-signed-exponent",
@@ -3857,7 +3857,7 @@
       "title": "Measure the wait after prediction finishes",
       "state": "In a 24-client Crown flight, one frame took 64.21 ms. The simulation worker had an update ready in 5.41 ms. Browser cleanup occupied 51.24 ms before the page read the result.",
       "why": "A ready prediction can reach the screen late when the page is busy. Tick rate alone cannot detect this.",
-      "detail": "The server ran at 60.01 ticks per second. The browser paired 2,700 of 2,701 frame requests with responses. The first predicted frame followed each of 166 sampled inputs by one frame. The longest input sample took 19.7 ms. Physical display latency remains unmeasured."
+      "detail": "Build 83 reproduced a 63.16 ms gap. The worker finished in 4.20 ms and cleanup overlapped 57.72 ms. The browser matched 2,706 of 2,707 requests to a read. All 166 input samples reached prediction on the next frame. The longest sample took 18.61 ms. This measures the browser through prediction and excludes physical display latency."
     },
     {
       "id": "gpu-instance-bounds",
@@ -3868,18 +3868,18 @@
       "title": "Keep the order of transparent effects stable across loads",
       "state": "The old bounds test compared two invalid results. In a real Babylon sort with draw calls recorded, the same three transparent batches produced six different orders. The private correction produced one order from all six creation sequences.",
       "why": "Geometry with an invalid center gives the camera no meaningful distance. Transparent objects can overlap differently depending on which asset finished loading first.",
-      "detail": "In a separate check, all 90 test meshes had invalid centers after setup. The change keeps finite template geometry and sorts grouped instances by stable keys within their layer. Four tests failed with the previous code. All 185 focused checks passed with source data. A full browser comparison is queued."
+      "detail": "A hardware browser found 2,204 invalid bounds out of 2,216 before the fix and zero afterward. The first probe looked for the transparent draws after the frame was replayed. That list was empty in both runs. A new check is queued to sample the actual sort while the frame is being recorded."
     },
     {
       "id": "tools-table-binds",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-18",
       "size": "medium",
       "title": "Detect material drawing allocations even when the compiler inlines the call",
       "state": "A Build 83 measurement reported 3.75 bytes per picture against a zero limit. The old file-based check also missed a deliberately retained object in 15 of 16 samples. The revised check caught all 16 and all 16 clean samples were zero.",
       "why": "A fast function can be combined with its caller. The memory profiler can then assign its cost to a different source file.",
-      "detail": "The full Build 83 run finished with 27,598 passes, this one failure and the same 193 skips as Build 82. The Rust gateway passed 132 tests and 24 integration checks. The updated memory test waits for warm-up and measures all draws as well as the original files. The zero limit stays in place. Confirmation on the release machine is pending."
+      "detail": "The initial Build 83 run had 27,598 passes, one failure and the same 193 skips as Build 82. The revised guard kept the zero limit and passed seven checks on the same hardware. Only the test changed. The first failure stays recorded. The Build 84 suite includes the revised check."
     },
     {
       "id": "gpu-hud-delayed-write",
@@ -3935,6 +3935,28 @@
       "state": "The solver and sleep transition matched all 101,433 values across 124 original squeeze scenes, including 7,645 impulses and 5,018 contact status values.",
       "why": "A ship can move correctly on this update but use another contact’s saved impulse on the next one. Deliberately swapping two destinations left the current motion unchanged while 5,848 saved values failed.",
       "detail": "The test uses recorded contacts and independently checked solve order. Of 2,841 steps, six include a ship falling asleep and 22 include unrelated sleeping ships. The recording supplies the sleep decision. The test checks how the game handles it. Timing that decision remains a separate question."
+    },
+    {
+      "id": "gpu-scaled-notice-position",
+      "lane": "built",
+      "area": "interface",
+      "since": "2026-12-19",
+      "size": "small",
+      "title": "Keep alerts and notices aligned through fullscreen and split views",
+      "state": "The old notice panel stayed 602 pixels wide at 1440p. In the corrected browser flight it grew to 802.66 pixels and returned to 602 at 1080p. Both text atlases stayed intact.",
+      "why": "Text can become small or sit off center when a resized view keeps the same GPU texture.",
+      "detail": "A hardware browser ran four viewport sizes. Three tests reproduced the old width and origin errors, including reuse in a shifted split view. Both TypeScript checks, 65 laptop checks and 344 server checks passed. The fix is in private Build 85."
+    },
+    {
+      "id": "gpu-buffer-lifetime",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Release temporary buffer references when scenes and views go away",
+      "state": "In a renderer teardown test, the engine kept all 136 sampled objects across four disposed scenes. With ownership attached to the individual resources, all 136 became collectible and the engine kept zero related entries.",
+      "why": "The same engine can outlive many maps and cameras. Keeping their buffers in its list adds memory and makes later operations search through old entries.",
+      "detail": "The controlled test uses Babylon without a physical GPU. The initial fix passed 98 checks and both TypeScript checks. A separate device restoration test reproduced an upload through the previous device. Wider verification is running. Frame time impact remains unmeasured."
     }
   ],
   "log": [
@@ -10133,6 +10155,10 @@
     {
       "at": "2026-12-19T00:08:58Z",
       "what": "Now: Build 78 is live. Our test recorder now reads missing collision details. The solver matched all 101,433 values in 124 squeeze scenes. Private Build 84 is in browser replay. The December review has 91 entries left."
+    },
+    {
+      "at": "2026-12-19T01:03:57Z",
+      "what": "Imported 9 items from tl-1219-hud0104.json (2 added, 6 updated, 1 moved): Verify contact storage, fix scaled HUD placement and trace memory across renderer teardown"
     }
   ],
   "playtest": {
