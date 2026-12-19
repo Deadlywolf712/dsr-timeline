@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T20:09:29Z",
+  "updated": "2026-12-19T21:14:17Z",
   "now": {
     "at": "2026-12-19T20:09:29Z",
     "text": "Build 88 is live. Of the original 115 review entries, 59 are resolved and 56 remain. The next build is undergoing multiplayer and graphics checks."
@@ -2947,7 +2947,7 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "Of the 63 open entries, 40 involve collision queries. Three shared routines calculate a search box and return a distance limit. The routines that search inside the box and select a hit are still under review.",
+      "state": "Of 55,016 classified functions, the 56 open entries are all in the physics review. There are 35 on queries and contact generation, 13 on sleep and activation, and eight on constraints or solving.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
       "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
     },
@@ -3323,9 +3323,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Private Build 88 passed 55,990 comparisons and 1,135 tests in 87 files. All four engines agreed on every update in four recordings covering 14,660 simulation steps.",
+      "state": "The latest complete rules run passed 69,468 comparisons and 1,190 tests in 96 files. The laptop and the Xeon produced identical match recordings. All 14,660 controls and simulation hashes matched the preceding candidate.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The newest physics repair preserves travel already used when a mesh loses an invalid child contact. Across 6,820 archived scenes the comparison stayed unchanged, including 38 differences in the list of inactive objects. The counts track cases and tests. The separate December review counts open questions."
+      "detail": "The 13,460 additional cases cover one interaction between a swept sphere and an offset hull. The full run now includes 40,148 native cases. Counts refer to individual scenarios. The fixed December review tracks unresolved questions separately. Later pickup and grazing changes have their own checks."
     },
     {
       "id": "effects-finish-line",
@@ -3703,7 +3703,7 @@
       "title": "Catch omitted checks when replaying the original rules",
       "state": "A deliberate removal of the 320 remote-input cases exposed a gap. The previous checker still reported success at 54,116 comparisons. A trial now checks a separate inventory and rejects the incomplete run by name.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The inventory now requires 34 groups. Each group must run its declared cases. For example, 44 cases check a seeker across a ship rebuild or death. A test version that skipped the actual rebuild once passed. After adding an independent check for the returning ship, that version failed all 40 affected cases and kept the four death controls."
+      "detail": "The inventory now requires 37 groups. Each group must run its declared cases. For example, 44 cases check a seeker across a ship rebuild or death. A test version that skipped the actual rebuild once passed. After adding an independent check for the returning ship, that version failed all 40 affected cases and kept the four death controls."
     },
     {
       "id": "net-received-clock",
@@ -4243,6 +4243,39 @@
       "state": "The last possible damage area can start 13 updates after fuse expiry. It stops on update 14 and disappears with the mine on update 20. A chase due on update 14 cannot create a fresh area.",
       "why": "A client waiting for confirmation of a mine’s removal must never keep dealing damage through its child.",
       "detail": "Both new tests passed in the server and prediction checks. Both detected a one-update shift in either direction in separate test builds. These were controlled boundary checks, with no gameplay timing change."
+    },
+    {
+      "id": "rules-trader-beam",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Let Defense Transfer reach the intended teammate",
+      "state": "In a forced overlap a Trader could give its defense and repair bonuses to a Vindicator behind the direction of the beam. The corrected targeting reached the teammate in front. The old targeting failed 3,852 of 13,460 directed cast checks and the new version passed every one.",
+      "why": "A beam that starts inside an ally and travels outward should be able to leave that ally. Reversing the beam should hit them immediately.",
+      "detail": "This set emphasizes difficult starting positions. It does not estimate how often a match is affected. The largest difference in hit distance was 0.041 game units. A separate follow-up is checking extremely shallow passes along the outside boundary."
+    },
+    {
+      "id": "rules-pickup-departure",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-19",
+      "size": "small",
+      "title": "Preserve contested ore order when a different pilot leaves",
+      "state": "Removing a pilot at another pickup could change who got ten ore and who got five. The fix passed 105 checks and both type checks, including a network update and a restored copy of the encounter.",
+      "why": "A pilot elsewhere in the match disconnecting should never change the order already established by a pickup.",
+      "detail": "Two of four controls failed before the repair. Tests cover equal and unequal starting positions, both orders of packet creation and more than one departure. The separate extra sound for an empty transfer remains open."
+    },
+    {
+      "id": "tools-cross-startup",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Measure server time during loading and after launch",
+      "state": "All 87 Windows release checks passed. The extra host timing check caught 427 milliseconds of dropped time while the page was still loading. After launch the game displayed 633 frames with none longer than 50 milliseconds.",
+      "why": "A server and graphics-heavy client running on the same computer can compete for processing time just as the match starts.",
+      "detail": "The host lost no further time during the measured flight. The same map and seed are queued for a separate hardware run. The candidate also passed full loading, tab return and six split-screen header comparisons."
     }
   ],
   "log": [
@@ -10581,6 +10614,10 @@
     {
       "at": "2026-12-19T20:09:29Z",
       "what": "Now: Build 88 is live. Of the original 115 review entries, 59 are resolved and 56 remain. The next build is undergoing multiplayer and graphics checks."
+    },
+    {
+      "at": "2026-12-19T21:14:17Z",
+      "what": "Imported 6 items from tl-1219-2114.json (3 added, 3 updated): Verified a friendly beam correction and a pickup ordering fix, and separated the loading stall from gameplay"
     }
   ],
   "playtest": {
