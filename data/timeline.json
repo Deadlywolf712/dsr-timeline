@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T02:38:55Z",
+  "updated": "2026-12-19T03:46:32Z",
   "now": {
     "at": "2026-12-19T02:38:55Z",
     "text": "Build 78 is live. Private Build 85 passed 55,990 primary comparisons and 1,027 tests. The December review has 73 entries left. Testing a correction for turret team lighting."
@@ -2562,7 +2562,7 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "The December review has 73 entries left. All 737 joints in the supplied game data keep bodies on the play plane. Of those, 580 also use two rows that constrain rotation. Five library functions turned out to run only for other types of joint.",
+      "state": "The December review has 72 open entries. The latest comparison verifies how the physics solver reconstructs contact points from saved data, including contacts with moving objects and fixed geometry in both orders.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
       "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
     },
@@ -2940,7 +2940,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "52 groups of gameplay and physics corrections have passed focused checks since December 15. Build 78 carries 42. Ten are private. The latest corrects which resting mines wake together after an EMP ends.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The first combined checker ran 32,363 cases. The latest private revision passed 55,990 cases across 35 groups and 1,027 tests in 81 files. Several tests revisit the same contact with different storage or deliberately corrupted data. The primary count stays the same."
+      "detail": "The earliest combined run covered 32,363 cases. The current private build passes 55,990 comparisons in 35 groups and 1,031 tests in 83 files. Several checks observe the same input through different paths, so they stay outside the primary count."
     },
     {
       "id": "effects-finish-line",
@@ -3756,9 +3756,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "73 of the 115 entries remain. Of the 42 reviewed, 23 have direct behavior or storage checks. Fourteen concern absent collision shapes and five handle joint types outside the supplied game data. No additional function addresses have been added to this list.",
+      "state": "72 of the original 115 entries remain. Twenty-four now have direct behavior or storage checks. Fourteen concern absent shapes and five involve joint types absent from the game data. New findings remain separate.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The open questions cover 47 collision queries, 11 solver and constraint functions, 13 sleeping and waking functions, one event delivery issue and one inactive parent issue. The January 18 working target applies to the original list."
+      "detail": "The open questions cover 47 collision queries, 10 solver and constraint functions, 13 sleeping and waking functions, one event delivery issue and one inactive parent issue. The January 18 working target applies to the original list."
     },
     {
       "id": "gpu-shared-hud-pass",
@@ -4001,6 +4001,39 @@
       "state": "A playtest flagged the appearance of enemy turrets. On the beam turret, the smaller 32 by 32 texture kept just 16 percent of the intended team light. The trial kept 99.7 percent at that size.",
       "why": "A turret can appear dark or washed out when the game blends the glow with its color mask. Players need to be able to identify the team from the normal game camera.",
       "detail": "The trial changes the smaller texture levels while preserving every full-size image. Across nine model parts at three resolutions, the software projection was closer to a high-resolution reference and less sensitive to small camera movements. The browser and hardware checks are still pending."
+    },
+    {
+      "id": "physics-restore-witnesses",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Verify restored contact positions against recorded movement",
+      "state": "Every coordinate of 16,384 contact points matched the original calculation through both the solver and the compact history used after corrections. All 16,384 distances and 8,384 minimum distances matched too.",
+      "why": "A client rolling back to a previous update needs the same points of contact to reproduce the next collision. The test can detect an incorrect plane even when the first point still looks right.",
+      "detail": "The comparison used 303 scenes. Removing the stored plane changed 12,454 coordinate values. Two test readers now use the same response byte for rejected contacts. This checks reconstruction. The decision to carry a contact into the next update remains separately tested."
+    },
+    {
+      "id": "physics-rotation-guard",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Protect the shared rotation calculation after moving it",
+      "state": "The full Build 84 run flagged a function moved into a shared file. The reviewed rotation check in Build 85 now protects both files and caught a deliberate edit.",
+      "why": "Changing a stored checksum without checking what moved could leave the rotation math unprotected.",
+      "detail": "All 100,283 conversion inputs agreed. The before and after scene reports matched for all 6,820 recordings. The 38 remaining differences are unchanged, unused triangle-list markers on wrecks. Their parent IDs were verified. All measured motion, contact and impulse values agreed."
+    },
+    {
+      "id": "net-first-controls-after-bot",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Measure the first seconds after taking over a bot ship",
+      "state": "Comparing the live and private builds from a fresh browser. Recording when the server assigns the ship, when the loading screen clears and which frame first shows the steering command.",
+      "why": "A stable match can still have a rough start if the first active frame has to finish preparing the ship and its HUD.",
+      "detail": "Separate loading time, seat wait, first visible frames and steady flight. Keep local and remote correction measurements separate."
     }
   ],
   "log": [
@@ -10223,6 +10256,10 @@
     {
       "at": "2026-12-19T02:38:55Z",
       "what": "Now: Build 78 is live. Private Build 85 passed 55,990 primary comparisons and 1,027 tests. The December review has 73 entries left. Testing a correction for turret team lighting."
+    },
+    {
+      "at": "2026-12-19T03:46:32Z",
+      "what": "Imported 6 items from tl-1219-planes0346.json (3 added, 3 updated): Verify reconstructed contact points and compare the start of a flight after bot takeover"
     }
   ],
   "playtest": {
