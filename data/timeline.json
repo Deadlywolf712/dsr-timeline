@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T04:37:24Z",
+  "updated": "2026-12-19T05:27:23Z",
   "now": {
     "at": "2026-12-19T04:37:24Z",
     "text": "Build 78 is live. The private turret fix restored team colors on the GPU. In six 12v12 bot takeovers the first predicted response took a median 28 ms with the trial fix and 55 ms without it. Release checks are running."
@@ -3019,9 +3019,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Deliver scripted events to the right listeners in order",
-      "state": "Recreating a live listener in a constructed broadcast made it miss two messages. The fix keeps its position until it retires. All 255 nonempty combinations of the eight message slots delivered the expected 1,024 outputs. A second instance still worked after a network restore.",
+      "state": "A package waiting to load could create an object too early. Four targeted cases reproduced this. The private fix passed 92 tests, including copies of the same package at different stages of loading.",
       "why": "A message can arrive after the object that sent it is gone. The listener settings decide whether to accept it.",
-      "detail": "The full scan identified 867 event components. Native callbacks found in the original code belonged to the options screen, where 45 menu rows and 11 sliders use 112 bindings. Removing one script listener leaves an identically named listener in another instance active. Multiple simultaneous copies of the same template within one instance remain open."
+      "detail": "Another check found 46 lesson relays with automatic startup enabled. Restoring their signals brought eight missing lesson objects to life in focused tests. The automated pilot then failed at the turret during a full run. The change stays separate from Build 86 while we investigate."
     },
     {
       "id": "net-rewind-memory-repeat",
@@ -4031,9 +4031,31 @@
       "since": "2026-12-19",
       "size": "medium",
       "title": "Improve the first steering response after taking over a bot",
-      "state": "Six fresh browser joins in a 12v12 test showed a median 55 ms from input to the first frame with predicted steering. Limiting extra frames hidden behind the loading screen during the last GPU wait brought that to 28 ms.",
+      "state": "The first steering press after takeover appeared in a median 26 ms across three private Build 86 joins. Two other tests held a key down before the loading screen cleared. Both ships stayed idle until release. Tracing the held input separately.",
       "why": "A flight can feel stable after a rough first second if the GPU is still drawing frames the player never saw.",
-      "detail": "Three runs per setting on the same machine. The loading screen cleared in about 9.4 seconds in both. This measures when the client submitted a frame. Monitor display time was outside the test. The server confirmed steering in a median 154 ms before and 159 ms after."
+      "detail": "The earlier paired trial reduced the median from 55 to 28 ms by limiting extra frames during the final GPU wait. No extra loading step was needed. Timing ends at predicted frame submission. A tap released before handover did not carry over."
+    },
+    {
+      "id": "physics-carry-recovery",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Recover from a damaged saved collision",
+      "state": "Private Build 86 rebuilds a contact if any of its saved points would pass an invalid number into the solver. A healthy neighbor at the same wall seam remains usable. The check covers prediction rewind and the next two visits.",
+      "why": "A bad number in one contact could propagate to a ship over several updates. The tests deliberately damaged saved contacts. No natural occurrence has been observed.",
+      "detail": "The laptop and Xeon recorded identical control streams. Across four matches, Node, Chromium, Firefox and WebKit agreed on all 14,660 updates. The 6,820 recorded physics cases also reproduced the previous results, including the same 38 differences in saved wreck data across 36 scenes."
+    },
+    {
+      "id": "net-diamond-host-cpu",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Separate host overload from network delays on Diamond",
+      "state": "A saturated desktop drew close to 60 frames per second while the game world advanced only 3.2 ticks per second. In isolation, the same map and server program advanced the displayed world at 59.96 to 60.04 ticks per second across six windows.",
+      "why": "Smooth camera movement can hide a server that cannot advance the game. The browser and the match clock need separate checks.",
+      "detail": "The isolated test used one browser with 24 available seats, first empty and then filled with bots. All five JavaScript server files matched the private Build 85 package byte for byte. No simulation time was lost. A new end-to-end check through the sign-in service is still due."
     }
   ],
   "log": [
@@ -10272,6 +10294,10 @@
     {
       "at": "2026-12-19T04:37:24Z",
       "what": "Now: Build 78 is live. The private turret fix restored team colors on the GPU. In six 12v12 bot takeovers the first predicted response took a median 28 ms with the trial fix and 55 ms without it. Release checks are running."
+    },
+    {
+      "at": "2026-12-19T05:27:23Z",
+      "what": "Imported 4 items from tl-1219-replay0527.json (2 added, 2 updated): Checked replay agreement in four engines and separated a held key problem from fresh steering input"
     }
   ],
   "playtest": {
