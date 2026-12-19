@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T03:46:37Z",
+  "updated": "2026-12-19T04:37:18Z",
   "now": {
     "at": "2026-12-19T03:46:37Z",
     "text": "Build 78 is live. Private Build 85 passed 55,990 primary comparisons and 1,031 tests. The December review has 72 entries left. Checking enemy turret lighting and the first steering input after taking over a bot ship."
@@ -3997,10 +3997,10 @@
       "area": "graphics-and-speed",
       "since": "2026-12-19",
       "size": "medium",
-      "title": "Keep turret lights in team colors at gameplay distance",
-      "state": "A playtest flagged the appearance of enemy turrets. On the beam turret, the smaller 32 by 32 texture kept just 16 percent of the intended team light. The trial kept 99.7 percent at that size.",
-      "why": "A turret can appear dark or washed out when the game blends the glow with its color mask. Players need to be able to identify the team from the normal game camera.",
-      "detail": "The trial changes the smaller texture levels while preserving every full-size image. Across nine model parts at three resolutions, the software projection was closer to a high-resolution reference and less sensitive to small camera movements. The browser and hardware checks are still pending."
+      "title": "Keep enemy turrets and their team lights visible",
+      "state": "The black outline covered the turret body on the GPU. A private fix keeps the outline at the edges. Four views now show the metal and team colors, including a working station turret at the same camera position and game tick.",
+      "why": "Players need to recognize a turret and its team at normal camera distance. Preserving lights on small textures helped one part of the image but the body stayed dark.",
+      "detail": "Forcing the outline to write depth kept it off the turret surface. All four views were identical between builds with outlines disabled. The separate lighting change kept 99.7 percent of the intended team light on a small beam turret texture. Checking precompiled graphics settings and other outlined objects."
     },
     {
       "id": "physics-restore-witnesses",
@@ -4030,10 +4030,10 @@
       "area": "netcode",
       "since": "2026-12-19",
       "size": "medium",
-      "title": "Measure the first seconds after taking over a bot ship",
-      "state": "Comparing the live and private builds from a fresh browser. Recording when the server assigns the ship, when the loading screen clears and which frame first shows the steering command.",
-      "why": "A stable match can still have a rough start if the first active frame has to finish preparing the ship and its HUD.",
-      "detail": "Separate loading time, seat wait, first visible frames and steady flight. Keep local and remote correction measurements separate."
+      "title": "Improve the first steering response after taking over a bot",
+      "state": "Six fresh browser joins in a 12v12 test showed a median 55 ms from input to the first frame with predicted steering. Limiting extra frames hidden behind the loading screen during the last GPU wait brought that to 28 ms.",
+      "why": "A flight can feel stable after a rough first second if the GPU is still drawing frames the player never saw.",
+      "detail": "Three runs per setting on the same machine. The loading screen cleared in about 9.4 seconds in both. This measures when the client submitted a frame. Monitor display time was outside the test. The server confirmed steering in a median 154 ms before and 159 ms after."
     }
   ],
   "log": [
@@ -10264,6 +10264,10 @@
     {
       "at": "2026-12-19T03:46:37Z",
       "what": "Now: Build 78 is live. Private Build 85 passed 55,990 primary comparisons and 1,031 tests. The December review has 72 entries left. Checking enemy turret lighting and the first steering input after taking over a bot ship."
+    },
+    {
+      "at": "2026-12-19T04:37:18Z",
+      "what": "Imported 2 items from tl-1219-turrets0437.json (2 updated): Found the cause of black turret bodies and tested faster first controls after bot takeover"
     }
   ],
   "playtest": {
