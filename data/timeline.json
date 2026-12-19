@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T23:25:10Z",
+  "updated": "2026-12-19T23:59:16Z",
   "now": {
     "at": "2026-12-19T23:25:10Z",
     "text": "Build 88 is live. Private testing passed 109,488 rule comparisons. 65 of the 115 December questions are resolved, with 50 physics entries remaining."
@@ -1963,6 +1963,83 @@
           "state": "The old bounds test compared two invalid results. In a real Babylon sort with draw calls recorded, the same three transparent batches produced six different orders. The private correction produced one order from all six creation sequences.",
           "why": "Geometry with an invalid center gives the camera no meaningful distance. Transparent objects can overlap differently depending on which asset finished loading first.",
           "detail": "A hardware browser found 2,204 invalid bounds out of 2,216 before the fix and zero afterward. The first probe looked for the transparent draws after the frame was replayed. That list was empty in both runs. A new check is queued to sample the actual sort while the frame is being recorded."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T23:55:07Z",
+      "from": "a31b5205f",
+      "to": "a313d1136",
+      "commits": 37,
+      "title": "Landing 69 · Keep a launch through a clock correction and wait for late structure requests",
+      "detail": "The online loading screen waits for structure work requested during the final graphics check. A pending launch keeps its place through a timing correction. Destroyed asteroids wait for the last dependent effect to finish before regrowth. Effect lights read directly from the frame buffer.",
+      "proof": "27,767 tests across 2,807 files passed after targeted reruns. The Rust gateway passed 132 tests. One display allocation check exceeded budget once, then passed unchanged on the same machine. A separate loading test lost host time when the browser and server shared a busy computer. A separate host held 60 updates per second with no time lost.",
+      "completedItems": [
+        {
+          "id": "rules-rock-owner-time",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Start regrowth after the last asteroid effect has cleared",
+          "state": "The private correction passed 18 destruction cases. Eight previously allowed the timer to start too early. In the 12v12 Conquest recording the first changed deadline moved from update 857 to 861.",
+          "why": "An asteroid and its fragments have different chains of parent objects. The parent checks its children before the last hazard graphic disappears.",
+          "detail": "At update 612 only the deadline changed. The first difference outside the spawner table came at update 4,738. Restoring the old rule reproduced all 9,240 previous fingerprints. Two processors agreed on the new recordings. The timing comparison uses a separate calculation based on the original code and asset data."
+        },
+        {
+          "id": "net-final-structure-hold",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Keep the loading screen up for assemblies requested during the final draw",
+          "state": "Thirteen cases now test the time between the loading checks and taking control. A new assembly can still arrive while the game waits for a ship. Both routes now wait for it and only one ready message goes out.",
+          "why": "If the server shows a new structure at that point, a pilot can see an error even though the required model is still arriving.",
+          "detail": "All 373 targeted checks passed. Both a Linux hardware browser and a Windows package run completed two rounds, a background takeover and a reload. An earlier Windows run timed out on a steering check in the second round under host load. Its precise cause is still under review."
+        },
+        {
+          "id": "physics-triangle-leaves",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Verify the shape and facing of collision triangles",
+          "state": "Both original builders and the simulation agreed on all 17,504 face-plane values and 19,692 support points across 2,188 distinct scenery triangles.",
+          "why": "A reversed face can change which side of a wreck a ship hits. An equal-distance tie can change which point is reused on the next update.",
+          "detail": "The eight-sector map supplied 10,608 triangles before removing duplicates. All 27 ordered and tied projection cases agreed. Seven deliberate one-bit corruptions were detected. The separate questions about visiting multiple surfaces and resolving a collision remain open."
+        },
+        {
+          "id": "gpu-recipe-lamp-buffer",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Select effect lights from their existing frame buffer",
+          "state": "The renderer can now select visible lights without reserving an additional 4,096 objects. The smallest benchmark was effectively unchanged. At full capacity, a two-view selection took 189 microseconds instead of 231.",
+          "why": "Multiple views need the same lamp positions and colors. Keeping another object for every possible light adds work during loading and memory cleanup.",
+          "detail": "The candidate passed 255 checks on hardware with the original assets. The output buffers matched the earlier path for ties, short lists, dense scenes and two views. The timed unit was light selection. A change in overall frame rate has not been established."
+        },
+        {
+          "id": "net-confirm-rewind",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Keep a launch when the client clock steps back",
+          "state": "A long host stall followed by a second correction lost three of five launches even after the initial fix. All five now reached the server and accepted steering.",
+          "why": "The server replaces a pilot’s queued controls after a clock correction. Losing Confirm can leave the server waiting at the launch point while the pilot is already steering.",
+          "detail": "The first test detected invalid restored presses but missed legitimate ones that disappeared. The revised check examines both directions. In 87,600 seat updates it found 2,084 eligible confirmations. All 2,084 returned on the right tick, including after a clock restart. These were deliberately harsh timing tests. The combined release checks are running."
+        },
+        {
+          "id": "physics-continuing-pair-order",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Check the order of contacts that carry over to the next update",
+          "state": "Both original sorting functions matched the simulator on 10,800 visits across 60 lists and all 136 links between simulation cells. Eight deliberate ordering errors failed the comparison.",
+          "why": "When several objects push the same ship, solving the contacts in another order can change the result.",
+          "detail": "A separate test found 39 cases where contacts for two different body pairs shared the same two shape keys. The recorder checks now reject swapping these references in either direction. Treatment of duplicate parent records and changes of cell remain open."
         }
       ]
     }
@@ -4091,28 +4168,6 @@
       "detail": "The isolated test used one browser with 24 available seats, first empty and then filled with bots. All five JavaScript server files matched the private Build 85 package byte for byte. No simulation time was lost. A new end-to-end check through the sign-in service is still due."
     },
     {
-      "id": "rules-rock-owner-time",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Start regrowth after the last asteroid effect has cleared",
-      "state": "The private correction passed 18 destruction cases. Eight previously allowed the timer to start too early. In the 12v12 Conquest recording the first changed deadline moved from update 857 to 861.",
-      "why": "An asteroid and its fragments have different chains of parent objects. The parent checks its children before the last hazard graphic disappears.",
-      "detail": "At update 612 only the deadline changed. The first difference outside the spawner table came at update 4,738. Restoring the old rule reproduced all 9,240 previous fingerprints. Two processors agreed on the new recordings. The timing comparison uses a separate calculation based on the original code and asset data."
-    },
-    {
-      "id": "net-final-structure-hold",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Keep the loading screen up for assemblies requested during the final draw",
-      "state": "Thirteen cases now test the time between the loading checks and taking control. A new assembly can still arrive while the game waits for a ship. Both routes now wait for it and only one ready message goes out.",
-      "why": "If the server shows a new structure at that point, a pilot can see an error even though the required model is still arriving.",
-      "detail": "All 373 targeted checks passed. Both a Linux hardware browser and a Windows package run completed two rounds, a background takeover and a reload. An earlier Windows run timed out on a steering check in the second round under host load. Its precise cause is still under review."
-    },
-    {
       "id": "gpu-template-boxes",
       "lane": "follow-up",
       "area": "graphics-and-speed",
@@ -4124,39 +4179,6 @@
       "detail": "The experiment remains outside the build. It did not show consistent frame-time savings. A box shared with a different mesh would also need clearer ownership before being rebuilt on demand."
     },
     {
-      "id": "physics-triangle-leaves",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Verify the shape and facing of collision triangles",
-      "state": "Both original builders and the simulation agreed on all 17,504 face-plane values and 19,692 support points across 2,188 distinct scenery triangles.",
-      "why": "A reversed face can change which side of a wreck a ship hits. An equal-distance tie can change which point is reused on the next update.",
-      "detail": "The eight-sector map supplied 10,608 triangles before removing duplicates. All 27 ordered and tied projection cases agreed. Seven deliberate one-bit corruptions were detected. The separate questions about visiting multiple surfaces and resolving a collision remain open."
-    },
-    {
-      "id": "gpu-recipe-lamp-buffer",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Select effect lights from their existing frame buffer",
-      "state": "The renderer can now select visible lights without reserving an additional 4,096 objects. The smallest benchmark was effectively unchanged. At full capacity, a two-view selection took 189 microseconds instead of 231.",
-      "why": "Multiple views need the same lamp positions and colors. Keeping another object for every possible light adds work during loading and memory cleanup.",
-      "detail": "The candidate passed 255 checks on hardware with the original assets. The output buffers matched the earlier path for ties, short lists, dense scenes and two views. The timed unit was light selection. A change in overall frame rate has not been established."
-    },
-    {
-      "id": "net-confirm-rewind",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Keep a launch when the client clock steps back",
-      "state": "A long host stall followed by a second correction lost three of five launches even after the initial fix. All five now reached the server and accepted steering.",
-      "why": "The server replaces a pilot’s queued controls after a clock correction. Losing Confirm can leave the server waiting at the launch point while the pilot is already steering.",
-      "detail": "The first test detected invalid restored presses but missed legitimate ones that disappeared. The revised check examines both directions. In 87,600 seat updates it found 2,084 eligible confirmations. All 2,084 returned on the right tick, including after a clock restart. These were deliberately harsh timing tests. The combined release checks are running."
-    },
-    {
       "id": "gpu-empty-outlines",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -4166,17 +4188,6 @@
       "state": "In one Cross flight, 1.46 million of 1.49 million outline checks found both batches empty. Under similar occupancy the revised CPU work for outlines fell from 16.9 to 9.6 microseconds per benchmark frame.",
       "why": "A batch needs to be ready when an effect returns. Preparing every empty one also costs time in frames where it draws nothing.",
       "detail": "The hardware comparison checked 4,065 frames with no differences in visible objects, transforms, counts or resource bindings and no missed draws. During the flight, 1.39 million empty transforms were skipped. The timing improvement is measured for these two operations alone."
-    },
-    {
-      "id": "physics-continuing-pair-order",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Check the order of contacts that carry over to the next update",
-      "state": "Both original sorting functions matched the simulator on 10,800 visits across 60 lists and all 136 links between simulation cells. Eight deliberate ordering errors failed the comparison.",
-      "why": "When several objects push the same ship, solving the contacts in another order can change the result.",
-      "detail": "A separate test found 39 cases where contacts for two different body pairs shared the same two shape keys. The recorder checks now reject swapping these references in either direction. Treatment of duplicate parent records and changes of cell remain open."
     },
     {
       "id": "gpu-crown-collection",
@@ -10690,6 +10701,10 @@
     {
       "at": "2026-12-19T23:25:10Z",
       "what": "Now: Build 88 is live. Private testing passed 109,488 rule comparisons. 65 of the 115 December questions are resolved, with 50 physics entries remaining."
+    },
+    {
+      "at": "2026-12-19T23:59:16Z",
+      "what": "Landed a31b5205f..a313d1136 (37 commits): Landing 69 · Keep a launch through a clock correction and wait for late structure requests [removed rules-rock-owner-time, net-final-structure-hold, physics-triangle-leaves, gpu-recipe-lamp-buffer, net-confirm-rewind, physics-continuing-pair-order]"
     }
   ],
   "playtest": {
