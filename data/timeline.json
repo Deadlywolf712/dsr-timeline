@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T16:49:48Z",
+  "updated": "2026-12-19T17:30:41Z",
   "now": {
     "at": "2026-12-19T16:49:48Z",
     "text": "Build 88 is live. Build 89 passed four-engine playback and the 24-client checks. The full regression run is in progress. The original December review has 60 entries open."
@@ -4144,6 +4144,28 @@
       "state": "The renderer can now select visible lights without reserving an additional 4,096 objects. The smallest benchmark was effectively unchanged. At full capacity, a two-view selection took 189 microseconds instead of 231.",
       "why": "Multiple views need the same lamp positions and colors. Keeping another object for every possible light adds work during loading and memory cleanup.",
       "detail": "The candidate passed 255 checks on hardware with the original assets. The output buffers matched the earlier path for ties, short lists, dense scenes and two views. The timed unit was light selection. A change in overall frame rate has not been established."
+    },
+    {
+      "id": "net-confirm-rewind",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Keep a launch when the client clock steps back",
+      "state": "A slow host missed 7 of 12 launches when the pilot released Confirm after seeing the ship fly. The candidate completed all 12 on the same schedule. The five that already worked kept their timing.",
+      "why": "The server replaces a pilot’s queued controls after a clock correction. Losing Confirm can leave the server waiting at the launch point while the pilot is already steering.",
+      "detail": "Both input paths reproduced the error. Only the same seat, device profile and original pending tick qualify for recovery. Across 87,600 seat inputs, all 1,768 restored confirmations passed the input checks. Brief returns to the countdown can still happen under the simulated slowdown. The earlier browser timeout has no input trace to confirm its cause."
+    },
+    {
+      "id": "gpu-empty-outlines",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Skip empty outlines and idle effect transforms",
+      "state": "In one Cross flight, 1.46 million of 1.49 million outline checks found both batches empty. Under similar occupancy the revised CPU work for outlines fell from 16.9 to 9.6 microseconds per benchmark frame.",
+      "why": "A batch needs to be ready when an effect returns. Preparing every empty one also costs time in frames where it draws nothing.",
+      "detail": "The first approach made effect checks slower. Reusing references to live counts reduced that part from 19.5 to 14.7 microseconds in the paired test. At full occupancy there was no clear win. The output buffers matched, including the first active frame. A full hardware comparison is pending."
     }
   ],
   "log": [
@@ -10450,6 +10472,10 @@
     {
       "at": "2026-12-19T16:49:48Z",
       "what": "Now: Build 88 is live. Build 89 passed four-engine playback and the 24-client checks. The full regression run is in progress. The original December review has 60 entries open."
+    },
+    {
+      "at": "2026-12-19T17:30:41Z",
+      "what": "Imported 2 items from tl-1219-1730.json (2 added): Reproduced a lost launch on both input paths and checked the cost of preparing empty effects"
     }
   ],
   "playtest": {
