@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T19:30:26Z",
+  "updated": "2026-12-19T20:09:23Z",
   "now": {
     "at": "2026-12-19T19:30:26Z",
     "text": "Build 88 is live. The new input and rendering work is in combined testing. The fixed December review has 57 entries left. A small lighting test compared native Rust and browser output."
@@ -3580,7 +3580,7 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Keep bot-only support out of a returning pilot’s personal totals",
-      "state": "In the packaged 2v2 check, a brief tab switch gave the bot zero updates. A longer switch triggered cover after exactly 1,800 updates. The same ship accepted its pilot’s input 119 ms after return.",
+      "state": "A new real browser test of the candidate kept the same ship through a short tab switch and a longer absence. Bot control began after 1,800 hidden updates, lasted 125 updates, and ended on return. The pilot’s input took 98 ms in that run.",
       "why": "If the player also helped, the contribution should stay eligible until its original deadline. Bot cover should never extend it for the player.",
       "detail": "Two delayed bot effects worth 109 and 165 Fame were already excluded. Three more result checks now cover returning just before the match ends, returning after the results and staying hidden. The score included 140 points. All three tests gave the player 40 points in both their rating and their account. The bot earned the other 100. The last tick counted as player time only when they returned before it."
     },
@@ -4053,9 +4053,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "58 of the original 115 entries have been resolved. The latest three cover two contact ordering functions and the data passed to collision processing.",
+      "state": "59 of the original 115 entries have been resolved. The latest review separates what an object can do, when it updates and whether it can be seen. Both generated reports passed an independent recheck.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "Of the 57 open entries, 35 concern collision queries, 13 involve sleeping and waking, eight cover constraints or the solver, and one concerns a parent object that is inactive or hidden. The January 18 target applies to this original list."
+      "detail": "The 56 open entries concern collision queries and contacts (35), sleep and activation (13), and constraints or the solver (8). The January 18 target applies to this original list. New defects found during testing are tracked separately."
     },
     {
       "id": "perf-package-advancement",
@@ -4221,6 +4221,28 @@
       "state": "The old recorder keeps only the first copy of a parent pair. A separate reader checked 44,379 parent records directly in 16,200 observations across 72 controlled scenes.",
       "why": "A recording that drops repeated keys cannot establish whether the engine wrote any in the first place.",
       "detail": "No duplicate parent was found at the sampled stages before collision, after collision or after solving. The internal list immediately before sorting still needs separate evidence. Child shape keys are allowed to repeat across different parents."
+    },
+    {
+      "id": "tools-inherited-activity",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Check which settings a new object inherits from its parent",
+      "state": "The original engine delivered all 24,576 expected notifications for 4,096 combinations of activity, updating and visibility. Initializing the same children again produced no duplicate notifications.",
+      "why": "Hiding a ship can suppress its muzzle flash while a projectile it has already fired stays visible. The result depends on where the effect was created.",
+      "detail": "The content check covered 56,814 base objects in 3,194 packages. Of 329 links under a parent that can hide them, 327 were warp or visibility effects. Two came from a HUD mockup. The check covers the supplied content."
+    },
+    {
+      "id": "tools-mine-child-timing",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-19",
+      "size": "small",
+      "title": "Catch a Hunter Mine that shuts down one update early or late",
+      "state": "The last possible damage area can start 13 updates after fuse expiry. It stops on update 14 and disappears with the mine on update 20. A chase due on update 14 cannot create a fresh area.",
+      "why": "A client waiting for confirmation of a mine’s removal must never keep dealing damage through its child.",
+      "detail": "Both new tests passed in the server and prediction checks. Both detected a one-update shift in either direction in separate test builds. These were controlled boundary checks, with no gameplay timing change."
     }
   ],
   "log": [
@@ -10551,6 +10573,10 @@
     {
       "at": "2026-12-19T19:30:26Z",
       "what": "Now: Build 88 is live. The new input and rendering work is in combined testing. The fixed December review has 57 entries left. A small lighting test compared native Rust and browser output."
+    },
+    {
+      "at": "2026-12-19T20:09:23Z",
+      "what": "Imported 4 items from tl-1219-2010.json (2 added, 2 updated): Verified inherited object state and mine shutdown timing, then checked the review count and tab handover"
     }
   ],
   "playtest": {
