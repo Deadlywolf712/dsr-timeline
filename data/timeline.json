@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T11:37:51Z",
+  "updated": "2026-12-19T15:45:46Z",
   "now": {
     "at": "2026-12-19T11:37:51Z",
     "text": "Build 88 is live. The new build fixes a stall when rejoining and keeps the first steering input after a bot handover. The hosted flight had one 68 ms frame. Startup delays and frame pacing remain under review."
@@ -3679,9 +3679,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find the pause several seconds after joining a fight",
-      "state": "In eight private Chromium flights, the first major cleanup after 30 seconds took 27.65 to 41.30 ms. Delaying the pilot by eight seconds in four trials still put the pause near 30 seconds from page load.",
+      "state": "A controlled flight on the same five-sector Cross map and seed as the Build 88 live check recorded a 46.6 ms gap between callbacks. A major browser collection occupied 31.3 ms inside it.",
       "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "In a separate eight-flight HUD comparison, the longest gap in each flight included 27.50 to 39.12 ms of browser cleanup. Each following frame callback started less than 0.8 ms after cleanup ended. That locates the delay in those intervals. It does not identify which allocations caused it."
+      "detail": "In eight earlier flights the first large collection was near 30 seconds after navigation. The live 68 ms gap has no matching browser trace and its cause is still open. New tests measure how many objects remain in memory after startup and which ones the renderer uses."
     },
     {
       "id": "net-go-churn",
@@ -4089,6 +4089,39 @@
       "state": "A saturated desktop drew close to 60 frames per second while the game world advanced only 3.2 ticks per second. In isolation, the same map and server program advanced the displayed world at 59.96 to 60.04 ticks per second across six windows.",
       "why": "Smooth camera movement can hide a server that cannot advance the game. The browser and the match clock need separate checks.",
       "detail": "The isolated test used one browser with 24 available seats, first empty and then filled with bots. All five JavaScript server files matched the private Build 85 package byte for byte. No simulation time was lost. A new end-to-end check through the sign-in service is still due."
+    },
+    {
+      "id": "rules-rock-owner-time",
+      "lane": "built",
+      "area": "rules",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Start regrowth after the last asteroid effect has cleared",
+      "state": "The private correction passed 18 destruction cases. Eight previously allowed the timer to start too early. In the 12v12 Conquest recording the first changed deadline moved from update 857 to 861.",
+      "why": "An asteroid and its fragments have different chains of parent objects. The parent checks its children before the last hazard graphic disappears.",
+      "detail": "At update 612 only the deadline changed. The first difference outside the spawner table came at update 4,738. Restoring the old rule reproduced all 9,240 previous fingerprints. Two processors agreed on the new recordings. The timing comparison uses a separate calculation based on the original code and asset data."
+    },
+    {
+      "id": "net-final-structure-hold",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Keep the loading screen up for assemblies requested during the final draw",
+      "state": "The original fix in Build 88 deals with work arriving before the loading checks finish. Eight new tests reproduced another window during the hidden opening frames or while the page waits for the GPU.",
+      "why": "If the server shows a new structure at that point, a pilot can see an error even though the required model is still arriving.",
+      "detail": "The private change passed all eight new cases and 359 related checks. The new wait still fails if the load makes no progress for two minutes. Separate checks cover the brief period between sending the ready message and receiving the actual ship."
+    },
+    {
+      "id": "gpu-template-boxes",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Check the cost of keeping unused mesh bounds in memory",
+      "state": "During a minute of piloted flight the browser did not read any of 2,108 fixed template boxes. One experiment retained about 203,000 fewer objects after a separate join.",
+      "why": "Babylon keeps corners and directions for each box even when the game handles visibility itself. The bounding spheres still matter for draw order.",
+      "detail": "The experiment rebuilds derived geometry on demand and keeps a weak reference to the existing box. Rendering, device recovery, references held by other code and actual frame times need separate checks."
     }
   ],
   "log": [
@@ -10379,6 +10412,10 @@
     {
       "at": "2026-12-19T11:37:51Z",
       "what": "Now: Build 88 is live. The new build fixes a stall when rejoining and keeps the first steering input after a bot handover. The hosted flight had one 68 ms frame. Startup delays and frame pacing remain under review."
+    },
+    {
+      "at": "2026-12-19T15:45:46Z",
+      "what": "Imported 4 items from tl-1219-1545.json (3 added, 1 updated): Verified the regrowth timer correction, reproduced the late loading race and traced a delayed frame on Cross"
     }
   ],
   "playtest": {
