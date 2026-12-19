@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T07:55:35Z",
+  "updated": "2026-12-19T11:37:49Z",
   "now": {
     "at": "2026-12-19T07:55:35Z",
     "text": "Build 78 is live. Private Build 88 passed 19 graphics scenes and 11 network tests with 24 clients. Checking two browser pauses and the Windows package. The December review has 63 entries left."
@@ -1578,6 +1578,391 @@
           "state": "Of 3,621 outgoing damage events, all 3,590 strict matches agreed on the exact simulation tick. No matched display had a corresponding withdrawal. The other 31 remain separate, including 25 with a team confirmation and six possible projectile ID changes.",
           "why": "Predicted hits and confirmed damage can arrive at different times. A boundary in the test should not create a false miss.",
           "detail": "The new report flags possible withdrawals inside matching windows while preserving strict counts. Two new tests failed on the previous implementation. The revision passed 40 tests. Two extra client events affected predicted projectiles and produced no floating damage number."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T11:33:29Z",
+      "from": "4dd2635de",
+      "to": "a31b5205f",
+      "commits": 106,
+      "title": "Landing 68 · Restore steering after a bot handover and fix a late join that could stall during loading",
+      "detail": "Build 88 rechecks map structures that arrive after the lobby opens. It keeps the first steering input after a bot handover, improves distant turret lighting and shares work between cockpit panels. Other changes cover seeker timing, match bonuses for occupied seats, repeated shot effects, collision recovery and cargo selection.",
+      "proof": "Five checks failed in the original suite. All five passed on targeted reruns. Including four new cases, the combined result was 27,712 passing and 193 skipped. Four engines agreed through 14,660 updates. All 24 packaged scenes passed with 4,298 requested files served. The two-round rejoin passed on Windows and Linux.",
+      "completedItems": [
+        {
+          "id": "physics-shape-coverage",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Distinguish the collision shapes the game creates",
+          "state": "Traced 14 library routines to dynamic compound shapes or height fields. Neither appeared in the shipped shape inventory or normal game construction paths. The moving Vindicator uses a static compound. Nebulae use compressed meshes. Those paths stay under review.",
+          "why": "A broad library label can point to a different algorithm than the one a player actually encounters.",
+          "detail": "The scan covered 10,213 extracted files, 3,068 collider components and 41 collision meshes. Tests guard the inventory and the original files. A new loader, capture or asset using either family reopens the corresponding entries. These 14 classifications do not count as gameplay fixes."
+        },
+        {
+          "id": "physics-mass-assembly",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Check how a body gains mass and spin from its parts",
+          "state": "All 99,543 values agreed across 1,024 original mass assemblies. All 75 dynamic motion descriptors matched the four packed inverse terms and rotation. The collision solver matched the original center, orientation and inverses for three asteroid sizes at 18 scales each.",
+          "why": "A mass set off center changes how a hit turns a ship. A rotated shape must turn its center and its resistance to spin together.",
+          "detail": "An incorrect matrix product failed 926 assemblies. Removing the near-unit scale cutoff broke the new asteroid check while the old scales still passed. Decorative boxes keep exact zero centers. The original test hulls differed by under 0.0000001 units. Reopen on any change to the shapes or mass setup."
+        },
+        {
+          "id": "physics-dynamic-rotation-repair",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Repair distorted launch rotations before creating a body",
+          "state": "Private Build 84 shares one repair routine between scenery and newly created bodies. A dropped pickup just beyond the tolerance and an item generated at a rounded angle both failed before the change and passed afterward.",
+          "why": "Physics can require a corrected orientation while launch velocity still depends on the original axes. Keep both available.",
+          "detail": "On 4,096 constructed inputs the original accepted 1,767 and repaired 2,329. The new path matched every decision, axis and rotation. The old fallback differed on 2,280 rejected inputs, including differences in quaternion sign. Frequency in normal play is unknown."
+        },
+        {
+          "id": "tools-table-binds",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Detect material drawing allocations even when the compiler inlines the call",
+          "state": "A Build 83 measurement reported 3.75 bytes per picture against a zero limit. The old file-based check also missed a deliberately retained object in 15 of 16 samples. The revised check caught all 16 and all 16 clean samples were zero.",
+          "why": "A fast function can be combined with its caller. The memory profiler can then assign its cost to a different source file.",
+          "detail": "The initial Build 83 run had 27,598 passes, one failure and the same 193 skips as Build 82. The revised guard kept the zero limit and passed seven checks on the same hardware. Only the test changed. The first failure stays recorded. The Build 84 suite includes the revised check."
+        },
+        {
+          "id": "gpu-hud-delayed-write",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-18",
+          "size": "small",
+          "title": "Keep late cockpit panel updates through an interrupted draw",
+          "state": "Private Build 84 keeps a late panel update pending until the GPU call succeeds. A new value can still replace it before the retry.",
+          "why": "A cockpit message can mark itself clean before the drawing code gets a texture. If that call fails, the old picture can remain until something else changes.",
+          "detail": "Forced failures during texture acquisition and queue submission both lost the panel on the previous code. The updated path passed 163 focused checks on the Xeon and 54 on the laptop, with some overlap."
+        },
+        {
+          "id": "physics-active-joints",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Distinguish a real wake from repeated activation",
+          "state": "All 737 plane constraints start enabled. None of the 184,948 event links and 38,142 named references in the supplied data points directly to one. Repeating an activation leaves sleeping objects alone. Re-enabling a disabled joint wakes its group.",
+          "why": "Collision partners can go to sleep together. Moving, waking and removing one object are different operations.",
+          "detail": "Fifteen original-engine trials covered 52 bodies. The four-body case reproduced the timing through a network restore. The 2D joint connects a moving body to the fixed world. A separate test found how a repeated collision message can change group membership without a two-body joint."
+        },
+        {
+          "id": "physics-mine-reinsertion",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Recheck sleeping neighbors when an EMP ends",
+          "state": "Removing the middle of a resting chain leaves its neighbors linked. In the original game, repeating collision enable on an isolated endpoint separates it without waking it. Both endpoints used to wake together in the remake. Private Build 84 corrects this.",
+          "why": "A sleeping mine can ignore an impulse. Waking it one step early changes the outcome of a nearby explosion.",
+          "detail": "The comparison covers 24 four-body scenes, 24 five-body scenes and 18 controlled overlap trials. A client that sees only one group member keeps its last confirmed label while others may still be nearby. The test also reuses the old leader in a new group."
+        },
+        {
+          "id": "tools-composite-contacts",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Recover the contact details our test recorder missed",
+          "state": "Our test tool skipped some contacts inside complex shapes. Replaying 37 scenes recovered 642 full contacts and 54 missing links to solver data. All earlier body and parent readings matched across 2,566 updates.",
+          "why": "A shape can be close enough for a distance check without making contact. We now check the shape and its owner before comparing the result.",
+          "detail": "The updated reader accepts both recorded sizes and checks later contacts inside the same block. The solver matched 104,615 of 104,615 values, up from 102,204. All 595 tests across 38 files and both TypeScript checks passed. This repair affects verification only."
+        },
+        {
+          "id": "physics-squeeze-history",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Check which contact remembers a collision when several happen together",
+          "state": "The solver and sleep transition matched all 101,433 values across 124 original squeeze scenes, including 7,645 impulses and 5,018 contact status values.",
+          "why": "A ship can move correctly on this update but use another contact’s saved impulse on the next one. Deliberately swapping two destinations left the current motion unchanged while 5,848 saved values failed.",
+          "detail": "The test uses recorded contacts and independently checked solve order. Of 2,841 steps, six include a ship falling asleep and 22 include unrelated sleeping ships. The recording supplies the sleep decision. The test checks how the game handles it. Timing that decision remains a separate question."
+        },
+        {
+          "id": "gpu-scaled-notice-position",
+          "lane": "built",
+          "area": "interface",
+          "since": "2026-12-19",
+          "size": "small",
+          "title": "Keep alerts and notices aligned through fullscreen and split views",
+          "state": "The old notice panel stayed 602 pixels wide at 1440p. In the corrected browser flight it grew to 802.66 pixels and returned to 602 at 1080p. Both text atlases stayed intact.",
+          "why": "Text can become small or sit off center when a resized view keeps the same GPU texture.",
+          "detail": "A hardware browser ran four viewport sizes. Three tests reproduced the old width and origin errors, including reuse in a shifted split view. Both TypeScript checks, 65 laptop checks and 344 server checks passed. The fix is in private Build 85."
+        },
+        {
+          "id": "gpu-buffer-lifetime",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Release temporary buffer references when scenes and views go away",
+          "state": "After four renderer teardowns, the old code retained all 1,032 sampled buffer objects and 3,080 tracking entries. The updated code kept zero of either. It also uses the replacement graphics device for shadow updates after recovery.",
+          "why": "The same engine can outlive many maps and cameras. Keeping their buffers in its list adds memory and makes later operations search through old entries.",
+          "detail": "The earlier 136-object test and the larger one both used a simulated GPU with real Babylon objects. The fix passed 584 checks and both TypeScript checks. Another 300 checks covered the optional indirect path, which remains off by default. These are lifetime and correctness results. Hardware timing is separate."
+        },
+        {
+          "id": "gpu-scene-ownership",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Retire old scenes and keep render targets that still have work",
+          "state": "The old renderer retained all 712 sampled objects across four scene changes. With the corrected lifetimes, none remained after cleanup in the two test environments. All 780 checks in the broader run passed.",
+          "why": "A retired scene can otherwise keep its meshes and graphics data alive. A shadow pass may still need a mesh that has left the main view.",
+          "detail": "The tests exercise overlapping engine lifetimes, scene disposal, detached meshes, explicit rendering targets and extra callbacks after a particle batch retires. They use controlled cleanup and a simulated GPU. The frame-time impact remains under measurement."
+        },
+        {
+          "id": "physics-contact-reuse",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Follow contact data from one update into the next",
+          "state": "All 13,200 motion frame values, 36,821 setup values and 10,110 direct replay values matched the original. A second test sends the same contacts through the game’s compact storage. All 2,967 resulting motion, impulse and status values matched.",
+          "why": "Direct playback can miss a change in what the game keeps between updates.",
+          "detail": "In 50 of 102 friction cases, compact storage recomputes a value the original kept. The recorded mode ignores that field. Invalidating it left all 2,187 relevant outputs unchanged. Removing the active limit changed 1,930 of them. The recording supplies the decision to reuse a contact. Other modes remain separate."
+        },
+        {
+          "id": "physics-check-plane-loads",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Check plane and rotation constraints against recorded motion",
+          "state": "All 160 row values and 12 visible force results matched. Four further rotation values did not appear in the recording. A separate check used tilted objects and hulls with an offset center of mass.",
+          "why": "An upright ship can keep looking correct with a broken rotation lock. Tilted objects reveal errors that are hard to spot while flying.",
+          "detail": "The game matched 3,120 recorded motion values across 208 updates. Removing the rotation locks changed 631 results and reversing their order changed 449. The two separate controls that disabled just one lock changed 521 and 592."
+        },
+        {
+          "id": "gpu-turret-light-distance",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Keep enemy turrets and their team lights visible",
+          "state": "The black outline covered the turret body on the GPU. A private fix keeps the outline at the edges. Four views now show the metal and team colors, including a working station turret at the same camera position and game tick.",
+          "why": "Players need to recognize a turret and its team at normal camera distance. Preserving lights on small textures helped one part of the image but the body stayed dark.",
+          "detail": "All 19 GPU scenes passed. The browser used the precompiled graphics settings 3,415 times across two runs. Nothing was missing or compiled after loading. Four matched views also verified the body and the outline separately. These are private build results."
+        },
+        {
+          "id": "physics-restore-witnesses",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Verify restored contact positions against recorded movement",
+          "state": "Every coordinate of 16,384 contact points matched the original calculation through both the solver and the compact history used after corrections. All 16,384 distances and 8,384 minimum distances matched too.",
+          "why": "A client rolling back to a previous update needs the same points of contact to reproduce the next collision. The test can detect an incorrect plane even when the first point still looks right.",
+          "detail": "The comparison used 303 scenes. Removing the stored plane changed 12,454 coordinate values. Two test readers now use the same response byte for rejected contacts. This checks reconstruction. The decision to carry a contact into the next update remains separately tested."
+        },
+        {
+          "id": "physics-rotation-guard",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Protect the shared rotation calculation after moving it",
+          "state": "The full Build 84 run flagged a function moved into a shared file. The reviewed rotation check in Build 85 now protects both files and caught a deliberate edit.",
+          "why": "Changing a stored checksum without checking what moved could leave the rotation math unprotected.",
+          "detail": "All 100,283 conversion inputs agreed. The before and after scene reports matched for all 6,820 recordings. The 38 remaining differences are unchanged, unused triangle-list markers on wrecks. Their parent IDs were verified. All measured motion, contact and impulse values agreed."
+        },
+        {
+          "id": "net-first-controls-after-bot",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Keep steering responsive when a pilot takes over a bot",
+          "state": "Six fresh 12v12 joins passed in a private browser test. A press after takeover reached a predicted frame in a median 27 ms. A held key survived loading. A tap released beforehand stayed released.",
+          "why": "A flight can feel stable after a rough first second if the GPU is still drawing frames the player never saw.",
+          "detail": "The loading screen used to focus a real chat field. That cleared held keys about 760 ms before the ship appeared. The fix uses a sample panel. S and the down arrow both worked through handover. The test opened chat twice per run. No typing steered the ship. The longest measured interval around first chat open was 16.86 ms."
+        },
+        {
+          "id": "physics-carry-recovery",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Recover from a damaged saved collision",
+          "state": "Private Build 86 rebuilds a contact if any of its saved points would pass an invalid number into the solver. A healthy neighbor at the same wall seam remains usable. The check covers prediction rewind and the next two visits.",
+          "why": "A bad number in one contact could propagate to a ship over several updates. The tests deliberately damaged saved contacts. No natural occurrence has been observed.",
+          "detail": "The laptop and Xeon recorded identical control streams. Across four matches, Node, Chromium, Firefox and WebKit agreed on all 14,660 updates. The 6,820 recorded physics cases also reproduced the previous results, including the same 38 differences in saved wreck data across 36 scenes."
+        },
+        {
+          "id": "physics-cargo-table-sharing",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-19",
+          "size": "small",
+          "title": "Share repeated cargo choices across placements",
+          "state": "Sharing immutable choices removed 15,387 arrays in the private build. All 19,572 target references across 80 placements stayed in order.",
+          "why": "Repeating the same cargo choice table thousands of times creates extra work for the browser when it cleans up memory.",
+          "detail": "The game still rolls every choice separately. Both content registration and the ordered target list matched the prior build. The Xeon passed 142 tests in 22 files. The effect on frame time remains unmeasured."
+        },
+        {
+          "id": "tools-pipeline-scene-times",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-19",
+          "size": "small",
+          "title": "Give graphics checks enough time for every scene",
+          "state": "The test queue treated all 19 pipeline scenes as one. Their play time alone is 751 seconds, longer than the 600 seconds they were assigned. The client now lists the scenes individually when both versions use the same definitions.",
+          "why": "A graphics test that times out gives no verdict and can keep a release waiting.",
+          "detail": "Build 88 completed all 19 scenes in one scheduled hardware run. The renderer used 3,415 prepared pipelines with no missing entries, no graphics validation errors and no pipeline creation after the loading screen cleared."
+        },
+        {
+          "id": "net-impact-overlap",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Keep corrected rapid volleys from playing an impact twice",
+          "state": "The old client reported too many effects in 525 of 11,705 generated comparisons. The revised matcher agreed with an independent count in every case, including volleys received out of order.",
+          "why": "When the firing time shifts, a replay can mistake the next bullet for a shot the player already saw.",
+          "detail": "Shifting a rapid volley by two ticks can spend the next shot’s record. The new code reassigns those matches when necessary. A chain cannot reach behind a restored state to silence a new shot. Testing longer games before integration."
+        },
+        {
+          "id": "gpu-scenery-bands",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-18",
+          "size": "small",
+          "title": "Prepare terrain outlines without rescanning every edge",
+          "state": "Across nine maps, preparation of the filled terrain sections took 12.5 ms instead of 29.2 ms on the Xeon. Sampled allocation in the same loop fell from 52.8 MB to 11.7 MB.",
+          "why": "Preparing terrain while the arena loads creates short-lived arrays and repeatedly visits edges far from the current section.",
+          "detail": "All 38,004 pieces of real terrain and 12,791 pieces in generated tests retained their exact coordinates and drawing order. These are totals across a loading exercise. The effect on whole-match pauses is still unmeasured."
+        },
+        {
+          "id": "rules-occupied-bonus",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-18",
+          "size": "small",
+          "title": "Skip empty seats when awarding the final match bonus",
+          "state": "Removed the spurious match bonus on both an ordinary vacant ship and a visiting crew seat. A bot who takes over still counts as an occupant.",
+          "why": "A departed player can leave time on a ship’s record. An empty seat cannot earn an additional win bonus.",
+          "detail": "The original separates booking the result from settling existing earnings. Previously earned Fame stays on the record. The team category pass now treats the visiting crew separately. The tests found an error on the ship record. No incorrect account payout was established."
+        },
+        {
+          "id": "rules-seeker-replacement",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Keep a seeker’s timer running when its target is rebuilt",
+          "state": "A Consul pod could start looking for a new target on the first update after a rebuild. The original waits until update 30. The correction matched all 44 distinct cases across the four weapon tiers. Previously 32 failed.",
+          "why": "A new life can reuse a ship’s slot. Acquiring it immediately can turn a missile toward another pilot almost half a second early.",
+          "detail": "Seven projectiles were tracking a single AI ship as it returned in Escape Run. Only their old target and remaining search time changed. On update 3,963 the previous and corrected recordings agreed again. Node, Chromium, Firefox and WebKit matched at 577 checkpoints including every changed update. An independent test that skips the rebuild now fails all 40 affected cases. All four death-only controls remain green."
+        },
+        {
+          "id": "physics-sleep-removal",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-18",
+          "size": "small",
+          "title": "Check that removing a resting object preserves the sleeping group",
+          "state": "Removing the middle of three resting bombs leaves the survivors asleep. Waking either still wakes the pair. The same behavior held after a prediction copy and after returning from a network view that omitted one of the survivors.",
+          "why": "An expired object should not wake the rest of the group. A new object reusing the old slot should not inherit the group.",
+          "detail": "The original deletion path removes the named body from the group. Six files passed 103 checks on the laptop. A deliberately broken version that discarded the group failed all three removal cases. A second version that ignored the identity of a newly reused slot failed the recycling check. No gameplay adjustment was needed for this case."
+        },
+        {
+          "id": "physics-query-allocation",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Reduce temporary memory used to find collision pairs",
+          "state": "Two Justicars touching at rest fell from 104.4 to 6.0 allocated bytes per physics step. A second scene with five ships and a wall still exceeded its 64-byte limit. Sharing the ship height calculation reduced it from about 90 to about 25 bytes. The solver itself measured zero.",
+          "why": "Temporary values increase the work the browser must do to reclaim memory. Reducing them can help even when the frame looks identical.",
+          "detail": "The earlier collision search work cut temporary memory by 10.3% to 15.8% in three comparisons. The new height check made 121,330 comparisons across 79 world states, including 615 tilted ship poses. All outputs matched. This does not establish a change in frame rate."
+        },
+        {
+          "id": "rules-multiple-recipients",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-18",
+          "size": "small",
+          "title": "Apply one effect per target and recruit one squad per press",
+          "state": "The mining ring reached the hull and rigid sphere of one unshielded ship. The expected single hit dealt 1.124 damage. A deliberate change that took the last result gave only 0.203. The same checks cover fourteen targets and two separate blasts in one update.",
+          "why": "Several physical shapes can belong to one target. Accepting the wrong result can reduce the damage or apply it twice.",
+          "detail": "The original ring visits every qualifying result. Commandeer stops when it binds one squad. With two eligible squads the project keeps its deliberate choice of the nearest squad. A test that selected the first eligible row instead picked the wrong one. All 52 focused tests passed with the intended behavior."
+        },
+        {
+          "id": "net-retry-ownership",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-18",
+          "size": "small",
+          "title": "Reuse pieces of a snapshot when a later piece is too large",
+          "state": "In a test with 700 bytes for the first piece and 400 for each following piece, the encoder needed to retry after filling 45 buffers. The old path returned none of those 45 for reuse. The fix returned all of them before retrying.",
+          "why": "A late retry can make the server allocate a second set of buffers. A buffer that is still being sent must remain untouched.",
+          "detail": "The new test checks every outgoing byte against a clean encoding. It verifies the list of new objects and makes sure pending pieces own separate buffers. The Xeon passed 85 tests in 15 files and recorded five matches twice with identical results."
+        },
+        {
+          "id": "gpu-shared-hud-pass",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Send ready HUD canvases to the GPU together",
+          "state": "The hardware browser used 3,830 HUD command encoders for 6,456 passes across 2,648 frames. The earlier version used 6,642 encoders across 2,649 frames. That is 42% fewer per scene frame. A panel updated later still draws immediately.",
+          "why": "Shared commands can save setup work. If a canvas fails, the game must not remember unsubmitted pictures as complete.",
+          "detail": "Four diagnostic flights kept HUD preparation active. Omitting 2,649 main HUD draws and all late draws in the two middle flights left peaks of 43.22 and 36.43 ms. Normal flights peaked at 40.94 and 40.44 ms. In all four, the next frame began within 0.2 ms of a major browser cleanup ending. The cost of preparing the HUD is being checked separately."
+        },
+        {
+          "id": "rules-signed-exponent",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-18",
+          "size": "small",
+          "title": "Keep signed physics values at extreme differences in size",
+          "state": "An independent CPU check found a signed conversion returning zero where the reference returned 32,768. The new version matches 20,798 three-value inputs, including 802 more cases around negative rounding and extreme sizes.",
+          "why": "The three numbers share an exponent. Changing that exponent can produce an invalid intermediate value from finite inputs.",
+          "detail": "This is a constructed case outside the original 115. It has not appeared in a match. All 46,410 saved simulation checks were byte-identical after the fix. The separate packed record comparison also matched all 49,176 physical values."
+        },
+        {
+          "id": "rules-queued-lifetime",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Keep a replacement from claiming messages sent by an earlier object",
+          "state": "The previous code lost the identity of the sender after its slot was reused. A private change remembers the original lifetime. With 1,024 deletions and delayed messages the first fix took 41.55 ms. The new approach took 1.61 ms in the same constructed workload.",
+          "why": "A delayed action can require the original sender. Reusing a slot must not make a retired sender appear to be alive again.",
+          "detail": "The test covers a later update and both passes of the current queue. Across 2,400 lesson updates, all 147 events agreed with the baseline and ten checkpoint restores passed. Script checkpoints gain four bytes per waiting message and their schema changes. The ordinary 49-table checkpoint stayed byte-identical. These timings do not explain every browser pause."
+        },
+        {
+          "id": "gpu-effect-rectangle-bounds",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-18",
+          "size": "small",
+          "title": "Share fixed bounds between effect rectangles",
+          "state": "The two draw groups each keep a single box for the same fixed rectangle. In a test of 45 batches the number of JavaScript objects reachable through their bounds fell from 1,755 to 78. Their actual shape and per-view instance buffers remain independent.",
+          "why": "Hundreds of identical bounds leave extra objects for the browser to trace and move during cleanup.",
+          "detail": "The new tests exercise all 15 nonempty combinations of four views, growing one buffer while a sibling stays untouched, and disposing a second group. The Xeon passed 114 checks. The memory count comes from a CPU test. Changes in real frame time remain unmeasured."
+        },
+        {
+          "id": "gpu-instance-bounds",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-18",
+          "size": "medium",
+          "title": "Keep the order of transparent effects stable across loads",
+          "state": "The old bounds test compared two invalid results. In a real Babylon sort with draw calls recorded, the same three transparent batches produced six different orders. The private correction produced one order from all six creation sequences.",
+          "why": "Geometry with an invalid center gives the camera no meaningful distance. Transparent objects can overlap differently depending on which asset finished loading first.",
+          "detail": "A hardware browser found 2,204 invalid bounds out of 2,216 before the fix and zero afterward. The first probe looked for the transparent draws after the frame was replayed. That list was empty in both runs. A new check is queued to sample the actual sort while the frame is being recorded."
         }
       ]
     }
@@ -3662,94 +4047,6 @@
       "detail": "A stricter limit changed four of 18 event streams and could hold one picture for seven requests. A separate 20-session stall experiment varied the order of incoming state and local input. Processing two state batches showed the turn one request earlier, but changed prediction work from 102 steps to 71 with no delay and to 127 with 40 ms of simulated delay. Server controls were unchanged. Both experiments remain outside the game."
     },
     {
-      "id": "net-impact-overlap",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Keep corrected rapid volleys from playing an impact twice",
-      "state": "The old client reported too many effects in 525 of 11,705 generated comparisons. The revised matcher agreed with an independent count in every case, including volleys received out of order.",
-      "why": "When the firing time shifts, a replay can mistake the next bullet for a shot the player already saw.",
-      "detail": "Shifting a rapid volley by two ticks can spend the next shot’s record. The new code reassigns those matches when necessary. A chain cannot reach behind a restored state to silence a new shot. Testing longer games before integration."
-    },
-    {
-      "id": "gpu-scenery-bands",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-18",
-      "size": "small",
-      "title": "Prepare terrain outlines without rescanning every edge",
-      "state": "Across nine maps, preparation of the filled terrain sections took 12.5 ms instead of 29.2 ms on the Xeon. Sampled allocation in the same loop fell from 52.8 MB to 11.7 MB.",
-      "why": "Preparing terrain while the arena loads creates short-lived arrays and repeatedly visits edges far from the current section.",
-      "detail": "All 38,004 pieces of real terrain and 12,791 pieces in generated tests retained their exact coordinates and drawing order. These are totals across a loading exercise. The effect on whole-match pauses is still unmeasured."
-    },
-    {
-      "id": "rules-occupied-bonus",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-18",
-      "size": "small",
-      "title": "Skip empty seats when awarding the final match bonus",
-      "state": "Removed the spurious match bonus on both an ordinary vacant ship and a visiting crew seat. A bot who takes over still counts as an occupant.",
-      "why": "A departed player can leave time on a ship’s record. An empty seat cannot earn an additional win bonus.",
-      "detail": "The original separates booking the result from settling existing earnings. Previously earned Fame stays on the record. The team category pass now treats the visiting crew separately. The tests found an error on the ship record. No incorrect account payout was established."
-    },
-    {
-      "id": "rules-seeker-replacement",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Keep a seeker’s timer running when its target is rebuilt",
-      "state": "A Consul pod could start looking for a new target on the first update after a rebuild. The original waits until update 30. The correction matched all 44 distinct cases across the four weapon tiers. Previously 32 failed.",
-      "why": "A new life can reuse a ship’s slot. Acquiring it immediately can turn a missile toward another pilot almost half a second early.",
-      "detail": "Seven projectiles were tracking a single AI ship as it returned in Escape Run. Only their old target and remaining search time changed. On update 3,963 the previous and corrected recordings agreed again. Node, Chromium, Firefox and WebKit matched at 577 checkpoints including every changed update. An independent test that skips the rebuild now fails all 40 affected cases. All four death-only controls remain green."
-    },
-    {
-      "id": "physics-sleep-removal",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-18",
-      "size": "small",
-      "title": "Check that removing a resting object preserves the sleeping group",
-      "state": "Removing the middle of three resting bombs leaves the survivors asleep. Waking either still wakes the pair. The same behavior held after a prediction copy and after returning from a network view that omitted one of the survivors.",
-      "why": "An expired object should not wake the rest of the group. A new object reusing the old slot should not inherit the group.",
-      "detail": "The original deletion path removes the named body from the group. Six files passed 103 checks on the laptop. A deliberately broken version that discarded the group failed all three removal cases. A second version that ignored the identity of a newly reused slot failed the recycling check. No gameplay adjustment was needed for this case."
-    },
-    {
-      "id": "physics-query-allocation",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Reduce temporary memory used to find collision pairs",
-      "state": "Two Justicars touching at rest fell from 104.4 to 6.0 allocated bytes per physics step. A second scene with five ships and a wall still exceeded its 64-byte limit. Sharing the ship height calculation reduced it from about 90 to about 25 bytes. The solver itself measured zero.",
-      "why": "Temporary values increase the work the browser must do to reclaim memory. Reducing them can help even when the frame looks identical.",
-      "detail": "The earlier collision search work cut temporary memory by 10.3% to 15.8% in three comparisons. The new height check made 121,330 comparisons across 79 world states, including 615 tilted ship poses. All outputs matched. This does not establish a change in frame rate."
-    },
-    {
-      "id": "rules-multiple-recipients",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-18",
-      "size": "small",
-      "title": "Apply one effect per target and recruit one squad per press",
-      "state": "The mining ring reached the hull and rigid sphere of one unshielded ship. The expected single hit dealt 1.124 damage. A deliberate change that took the last result gave only 0.203. The same checks cover fourteen targets and two separate blasts in one update.",
-      "why": "Several physical shapes can belong to one target. Accepting the wrong result can reduce the damage or apply it twice.",
-      "detail": "The original ring visits every qualifying result. Commandeer stops when it binds one squad. With two eligible squads the project keeps its deliberate choice of the nearest squad. A test that selected the first eligible row instead picked the wrong one. All 52 focused tests passed with the intended behavior."
-    },
-    {
-      "id": "net-retry-ownership",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-18",
-      "size": "small",
-      "title": "Reuse pieces of a snapshot when a later piece is too large",
-      "state": "In a test with 700 bytes for the first piece and 400 for each following piece, the encoder needed to retry after filling 45 buffers. The old path returned none of those 45 for reuse. The fix returned all of them before retrying.",
-      "why": "A late retry can make the server allocate a second set of buffers. A buffer that is still being sent must remain untouched.",
-      "detail": "The new test checks every outgoing byte against a clean encoding. It verifies the list of new objects and makes sure pending pieces own separate buffers. The Xeon passed 85 tests in 15 files and recorded five matches twice with identical results."
-    },
-    {
       "id": "tools-december-review",
       "lane": "building",
       "area": "tools-and-tests",
@@ -3759,72 +4056,6 @@
       "state": "63 of the original 115 entries remain. The 52 reviewed entries include 24 with gameplay or storage checks, 19 for unused shapes or joints and nine for data preparation. New findings stay separate.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
       "detail": "The remaining questions cover 40 collision queries, eight solver and constraint functions, 13 sleep and wake functions, an event delivery issue and one inactive parent issue. The January 18 target applies to the December list."
-    },
-    {
-      "id": "gpu-shared-hud-pass",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Send ready HUD canvases to the GPU together",
-      "state": "The hardware browser used 3,830 HUD command encoders for 6,456 passes across 2,648 frames. The earlier version used 6,642 encoders across 2,649 frames. That is 42% fewer per scene frame. A panel updated later still draws immediately.",
-      "why": "Shared commands can save setup work. If a canvas fails, the game must not remember unsubmitted pictures as complete.",
-      "detail": "Four diagnostic flights kept HUD preparation active. Omitting 2,649 main HUD draws and all late draws in the two middle flights left peaks of 43.22 and 36.43 ms. Normal flights peaked at 40.94 and 40.44 ms. In all four, the next frame began within 0.2 ms of a major browser cleanup ending. The cost of preparing the HUD is being checked separately."
-    },
-    {
-      "id": "rules-signed-exponent",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-18",
-      "size": "small",
-      "title": "Keep signed physics values at extreme differences in size",
-      "state": "An independent CPU check found a signed conversion returning zero where the reference returned 32,768. The new version matches 20,798 three-value inputs, including 802 more cases around negative rounding and extreme sizes.",
-      "why": "The three numbers share an exponent. Changing that exponent can produce an invalid intermediate value from finite inputs.",
-      "detail": "This is a constructed case outside the original 115. It has not appeared in a match. All 46,410 saved simulation checks were byte-identical after the fix. The separate packed record comparison also matched all 49,176 physical values."
-    },
-    {
-      "id": "rules-queued-lifetime",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Keep a replacement from claiming messages sent by an earlier object",
-      "state": "The previous code lost the identity of the sender after its slot was reused. A private change remembers the original lifetime. With 1,024 deletions and delayed messages the first fix took 41.55 ms. The new approach took 1.61 ms in the same constructed workload.",
-      "why": "A delayed action can require the original sender. Reusing a slot must not make a retired sender appear to be alive again.",
-      "detail": "The test covers a later update and both passes of the current queue. Across 2,400 lesson updates, all 147 events agreed with the baseline and ten checkpoint restores passed. Script checkpoints gain four bytes per waiting message and their schema changes. The ordinary 49-table checkpoint stayed byte-identical. These timings do not explain every browser pause."
-    },
-    {
-      "id": "gpu-effect-rectangle-bounds",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-18",
-      "size": "small",
-      "title": "Share fixed bounds between effect rectangles",
-      "state": "The two draw groups each keep a single box for the same fixed rectangle. In a test of 45 batches the number of JavaScript objects reachable through their bounds fell from 1,755 to 78. Their actual shape and per-view instance buffers remain independent.",
-      "why": "Hundreds of identical bounds leave extra objects for the browser to trace and move during cleanup.",
-      "detail": "The new tests exercise all 15 nonempty combinations of four views, growing one buffer while a sibling stays untouched, and disposing a second group. The Xeon passed 114 checks. The memory count comes from a CPU test. Changes in real frame time remain unmeasured."
-    },
-    {
-      "id": "physics-shape-coverage",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Distinguish the collision shapes the game creates",
-      "state": "Traced 14 library routines to dynamic compound shapes or height fields. Neither appeared in the shipped shape inventory or normal game construction paths. The moving Vindicator uses a static compound. Nebulae use compressed meshes. Those paths stay under review.",
-      "why": "A broad library label can point to a different algorithm than the one a player actually encounters.",
-      "detail": "The scan covered 10,213 extracted files, 3,068 collider components and 41 collision meshes. Tests guard the inventory and the original files. A new loader, capture or asset using either family reopens the corresponding entries. These 14 classifications do not count as gameplay fixes."
-    },
-    {
-      "id": "physics-mass-assembly",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Check how a body gains mass and spin from its parts",
-      "state": "All 99,543 values agreed across 1,024 original mass assemblies. All 75 dynamic motion descriptors matched the four packed inverse terms and rotation. The collision solver matched the original center, orientation and inverses for three asteroid sizes at 18 scales each.",
-      "why": "A mass set off center changes how a hit turns a ship. A rotated shape must turn its center and its resistance to spin together.",
-      "detail": "An incorrect matrix product failed 926 assemblies. Removing the near-unit scale cutoff broke the new asteroid check while the old scales still passed. Decorative boxes keep exact zero centers. The original test hulls differed by under 0.0000001 units. Reopen on any change to the shapes or mass setup."
     },
     {
       "id": "perf-package-advancement",
@@ -3838,17 +4069,6 @@
       "detail": "Three separate laptop runs used the same map, team sizes and seed argument. Each sustained 60 ticks per second with no drops and no prediction mismatches for one client among 24 ships. They used a headless client. The browser and server workload together still need to pass."
     },
     {
-      "id": "physics-dynamic-rotation-repair",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Repair distorted launch rotations before creating a body",
-      "state": "Private Build 84 shares one repair routine between scenery and newly created bodies. A dropped pickup just beyond the tolerance and an item generated at a rounded angle both failed before the change and passed afterward.",
-      "why": "Physics can require a corrected orientation while launch velocity still depends on the original axes. Keep both available.",
-      "detail": "On 4,096 constructed inputs the original accepted 1,767 and repaired 2,329. The new path matched every decision, axis and rotation. The old fallback differed on 2,280 rejected inputs, including differences in quaternion sign. Frequency in normal play is unknown."
-    },
-    {
       "id": "net-crown-frame-read",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -3860,193 +4080,6 @@
       "detail": "Build 83 reproduced a 63.16 ms gap. The worker finished in 4.20 ms and cleanup overlapped 57.72 ms. The browser matched 2,706 of 2,707 requests to a read. All 166 input samples reached prediction on the next frame. The longest sample took 18.61 ms. This measures the browser through prediction and excludes physical display latency."
     },
     {
-      "id": "gpu-instance-bounds",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Keep the order of transparent effects stable across loads",
-      "state": "The old bounds test compared two invalid results. In a real Babylon sort with draw calls recorded, the same three transparent batches produced six different orders. The private correction produced one order from all six creation sequences.",
-      "why": "Geometry with an invalid center gives the camera no meaningful distance. Transparent objects can overlap differently depending on which asset finished loading first.",
-      "detail": "A hardware browser found 2,204 invalid bounds out of 2,216 before the fix and zero afterward. The first probe looked for the transparent draws after the frame was replayed. That list was empty in both runs. A new check is queued to sample the actual sort while the frame is being recorded."
-    },
-    {
-      "id": "tools-table-binds",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Detect material drawing allocations even when the compiler inlines the call",
-      "state": "A Build 83 measurement reported 3.75 bytes per picture against a zero limit. The old file-based check also missed a deliberately retained object in 15 of 16 samples. The revised check caught all 16 and all 16 clean samples were zero.",
-      "why": "A fast function can be combined with its caller. The memory profiler can then assign its cost to a different source file.",
-      "detail": "The initial Build 83 run had 27,598 passes, one failure and the same 193 skips as Build 82. The revised guard kept the zero limit and passed seven checks on the same hardware. Only the test changed. The first failure stays recorded. The Build 84 suite includes the revised check."
-    },
-    {
-      "id": "gpu-hud-delayed-write",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-18",
-      "size": "small",
-      "title": "Keep late cockpit panel updates through an interrupted draw",
-      "state": "Private Build 84 keeps a late panel update pending until the GPU call succeeds. A new value can still replace it before the retry.",
-      "why": "A cockpit message can mark itself clean before the drawing code gets a texture. If that call fails, the old picture can remain until something else changes.",
-      "detail": "Forced failures during texture acquisition and queue submission both lost the panel on the previous code. The updated path passed 163 focused checks on the Xeon and 54 on the laptop, with some overlap."
-    },
-    {
-      "id": "physics-active-joints",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Distinguish a real wake from repeated activation",
-      "state": "All 737 plane constraints start enabled. None of the 184,948 event links and 38,142 named references in the supplied data points directly to one. Repeating an activation leaves sleeping objects alone. Re-enabling a disabled joint wakes its group.",
-      "why": "Collision partners can go to sleep together. Moving, waking and removing one object are different operations.",
-      "detail": "Fifteen original-engine trials covered 52 bodies. The four-body case reproduced the timing through a network restore. The 2D joint connects a moving body to the fixed world. A separate test found how a repeated collision message can change group membership without a two-body joint."
-    },
-    {
-      "id": "physics-mine-reinsertion",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Recheck sleeping neighbors when an EMP ends",
-      "state": "Removing the middle of a resting chain leaves its neighbors linked. In the original game, repeating collision enable on an isolated endpoint separates it without waking it. Both endpoints used to wake together in the remake. Private Build 84 corrects this.",
-      "why": "A sleeping mine can ignore an impulse. Waking it one step early changes the outcome of a nearby explosion.",
-      "detail": "The comparison covers 24 four-body scenes, 24 five-body scenes and 18 controlled overlap trials. A client that sees only one group member keeps its last confirmed label while others may still be nearby. The test also reuses the old leader in a new group."
-    },
-    {
-      "id": "tools-composite-contacts",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-18",
-      "size": "medium",
-      "title": "Recover the contact details our test recorder missed",
-      "state": "Our test tool skipped some contacts inside complex shapes. Replaying 37 scenes recovered 642 full contacts and 54 missing links to solver data. All earlier body and parent readings matched across 2,566 updates.",
-      "why": "A shape can be close enough for a distance check without making contact. We now check the shape and its owner before comparing the result.",
-      "detail": "The updated reader accepts both recorded sizes and checks later contacts inside the same block. The solver matched 104,615 of 104,615 values, up from 102,204. All 595 tests across 38 files and both TypeScript checks passed. This repair affects verification only."
-    },
-    {
-      "id": "physics-squeeze-history",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Check which contact remembers a collision when several happen together",
-      "state": "The solver and sleep transition matched all 101,433 values across 124 original squeeze scenes, including 7,645 impulses and 5,018 contact status values.",
-      "why": "A ship can move correctly on this update but use another contact’s saved impulse on the next one. Deliberately swapping two destinations left the current motion unchanged while 5,848 saved values failed.",
-      "detail": "The test uses recorded contacts and independently checked solve order. Of 2,841 steps, six include a ship falling asleep and 22 include unrelated sleeping ships. The recording supplies the sleep decision. The test checks how the game handles it. Timing that decision remains a separate question."
-    },
-    {
-      "id": "gpu-scaled-notice-position",
-      "lane": "built",
-      "area": "interface",
-      "since": "2026-12-19",
-      "size": "small",
-      "title": "Keep alerts and notices aligned through fullscreen and split views",
-      "state": "The old notice panel stayed 602 pixels wide at 1440p. In the corrected browser flight it grew to 802.66 pixels and returned to 602 at 1080p. Both text atlases stayed intact.",
-      "why": "Text can become small or sit off center when a resized view keeps the same GPU texture.",
-      "detail": "A hardware browser ran four viewport sizes. Three tests reproduced the old width and origin errors, including reuse in a shifted split view. Both TypeScript checks, 65 laptop checks and 344 server checks passed. The fix is in private Build 85."
-    },
-    {
-      "id": "gpu-buffer-lifetime",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Release temporary buffer references when scenes and views go away",
-      "state": "After four renderer teardowns, the old code retained all 1,032 sampled buffer objects and 3,080 tracking entries. The updated code kept zero of either. It also uses the replacement graphics device for shadow updates after recovery.",
-      "why": "The same engine can outlive many maps and cameras. Keeping their buffers in its list adds memory and makes later operations search through old entries.",
-      "detail": "The earlier 136-object test and the larger one both used a simulated GPU with real Babylon objects. The fix passed 584 checks and both TypeScript checks. Another 300 checks covered the optional indirect path, which remains off by default. These are lifetime and correctness results. Hardware timing is separate."
-    },
-    {
-      "id": "gpu-scene-ownership",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Retire old scenes and keep render targets that still have work",
-      "state": "The old renderer retained all 712 sampled objects across four scene changes. With the corrected lifetimes, none remained after cleanup in the two test environments. All 780 checks in the broader run passed.",
-      "why": "A retired scene can otherwise keep its meshes and graphics data alive. A shadow pass may still need a mesh that has left the main view.",
-      "detail": "The tests exercise overlapping engine lifetimes, scene disposal, detached meshes, explicit rendering targets and extra callbacks after a particle batch retires. They use controlled cleanup and a simulated GPU. The frame-time impact remains under measurement."
-    },
-    {
-      "id": "physics-contact-reuse",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Follow contact data from one update into the next",
-      "state": "All 13,200 motion frame values, 36,821 setup values and 10,110 direct replay values matched the original. A second test sends the same contacts through the game’s compact storage. All 2,967 resulting motion, impulse and status values matched.",
-      "why": "Direct playback can miss a change in what the game keeps between updates.",
-      "detail": "In 50 of 102 friction cases, compact storage recomputes a value the original kept. The recorded mode ignores that field. Invalidating it left all 2,187 relevant outputs unchanged. Removing the active limit changed 1,930 of them. The recording supplies the decision to reuse a contact. Other modes remain separate."
-    },
-    {
-      "id": "physics-check-plane-loads",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Check plane and rotation constraints against recorded motion",
-      "state": "All 160 row values and 12 visible force results matched. Four further rotation values did not appear in the recording. A separate check used tilted objects and hulls with an offset center of mass.",
-      "why": "An upright ship can keep looking correct with a broken rotation lock. Tilted objects reveal errors that are hard to spot while flying.",
-      "detail": "The game matched 3,120 recorded motion values across 208 updates. Removing the rotation locks changed 631 results and reversing their order changed 449. The two separate controls that disabled just one lock changed 521 and 592."
-    },
-    {
-      "id": "gpu-turret-light-distance",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Keep enemy turrets and their team lights visible",
-      "state": "The black outline covered the turret body on the GPU. A private fix keeps the outline at the edges. Four views now show the metal and team colors, including a working station turret at the same camera position and game tick.",
-      "why": "Players need to recognize a turret and its team at normal camera distance. Preserving lights on small textures helped one part of the image but the body stayed dark.",
-      "detail": "All 19 GPU scenes passed. The browser used the precompiled graphics settings 3,415 times across two runs. Nothing was missing or compiled after loading. Four matched views also verified the body and the outline separately. These are private build results."
-    },
-    {
-      "id": "physics-restore-witnesses",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Verify restored contact positions against recorded movement",
-      "state": "Every coordinate of 16,384 contact points matched the original calculation through both the solver and the compact history used after corrections. All 16,384 distances and 8,384 minimum distances matched too.",
-      "why": "A client rolling back to a previous update needs the same points of contact to reproduce the next collision. The test can detect an incorrect plane even when the first point still looks right.",
-      "detail": "The comparison used 303 scenes. Removing the stored plane changed 12,454 coordinate values. Two test readers now use the same response byte for rejected contacts. This checks reconstruction. The decision to carry a contact into the next update remains separately tested."
-    },
-    {
-      "id": "physics-rotation-guard",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Protect the shared rotation calculation after moving it",
-      "state": "The full Build 84 run flagged a function moved into a shared file. The reviewed rotation check in Build 85 now protects both files and caught a deliberate edit.",
-      "why": "Changing a stored checksum without checking what moved could leave the rotation math unprotected.",
-      "detail": "All 100,283 conversion inputs agreed. The before and after scene reports matched for all 6,820 recordings. The 38 remaining differences are unchanged, unused triangle-list markers on wrecks. Their parent IDs were verified. All measured motion, contact and impulse values agreed."
-    },
-    {
-      "id": "net-first-controls-after-bot",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Keep steering responsive when a pilot takes over a bot",
-      "state": "Six fresh 12v12 joins passed in a private browser test. A press after takeover reached a predicted frame in a median 27 ms. A held key survived loading. A tap released beforehand stayed released.",
-      "why": "A flight can feel stable after a rough first second if the GPU is still drawing frames the player never saw.",
-      "detail": "The loading screen used to focus a real chat field. That cleared held keys about 760 ms before the ship appeared. The fix uses a sample panel. S and the down arrow both worked through handover. The test opened chat twice per run. No typing steered the ship. The longest measured interval around first chat open was 16.86 ms."
-    },
-    {
-      "id": "physics-carry-recovery",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Recover from a damaged saved collision",
-      "state": "Private Build 86 rebuilds a contact if any of its saved points would pass an invalid number into the solver. A healthy neighbor at the same wall seam remains usable. The check covers prediction rewind and the next two visits.",
-      "why": "A bad number in one contact could propagate to a ship over several updates. The tests deliberately damaged saved contacts. No natural occurrence has been observed.",
-      "detail": "The laptop and Xeon recorded identical control streams. Across four matches, Node, Chromium, Firefox and WebKit agreed on all 14,660 updates. The 6,820 recorded physics cases also reproduced the previous results, including the same 38 differences in saved wreck data across 36 scenes."
-    },
-    {
       "id": "net-diamond-host-cpu",
       "lane": "building",
       "area": "netcode",
@@ -4056,28 +4089,6 @@
       "state": "A saturated desktop drew close to 60 frames per second while the game world advanced only 3.2 ticks per second. In isolation, the same map and server program advanced the displayed world at 59.96 to 60.04 ticks per second across six windows.",
       "why": "Smooth camera movement can hide a server that cannot advance the game. The browser and the match clock need separate checks.",
       "detail": "The isolated test used one browser with 24 available seats, first empty and then filled with bots. All five JavaScript server files matched the private Build 85 package byte for byte. No simulation time was lost. A new end-to-end check through the sign-in service is still due."
-    },
-    {
-      "id": "physics-cargo-table-sharing",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-19",
-      "size": "small",
-      "title": "Share repeated cargo choices across placements",
-      "state": "Sharing immutable choices removed 15,387 arrays in the private build. All 19,572 target references across 80 placements stayed in order.",
-      "why": "Repeating the same cargo choice table thousands of times creates extra work for the browser when it cleans up memory.",
-      "detail": "The game still rolls every choice separately. Both content registration and the ordered target list matched the prior build. The Xeon passed 142 tests in 22 files. The effect on frame time remains unmeasured."
-    },
-    {
-      "id": "tools-pipeline-scene-times",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-19",
-      "size": "small",
-      "title": "Give graphics checks enough time for every scene",
-      "state": "The test queue treated all 19 pipeline scenes as one. Their play time alone is 751 seconds, longer than the 600 seconds they were assigned. The client now lists the scenes individually when both versions use the same definitions.",
-      "why": "A graphics test that times out gives no verdict and can keep a release waiting.",
-      "detail": "Build 88 completed all 19 scenes in one scheduled hardware run. The renderer used 3,415 prepared pipelines with no missing entries, no graphics validation errors and no pipeline creation after the loading screen cleared."
     }
   ],
   "log": [
@@ -10356,6 +10367,10 @@
     {
       "at": "2026-12-19T07:55:35Z",
       "what": "Now: Build 78 is live. Private Build 88 passed 19 graphics scenes and 11 network tests with 24 clients. Checking two browser pauses and the Windows package. The December review has 63 entries left."
+    },
+    {
+      "at": "2026-12-19T11:37:49Z",
+      "what": "Landed 4dd2635de..a31b5205f (106 commits): Landing 68 · Restore steering after a bot handover and fix a late join that could stall during loading [removed physics-shape-coverage, physics-mass-assembly, physics-dynamic-rotation-repair, tools-table-binds, gpu-hud-delayed-write, physics-active-joints, physics-mine-reinsertion, tools-composite-contacts, physics-squeeze-history, gpu-scaled-notice-position, gpu-buffer-lifetime, gpu-scene-ownership, physics-contact-reuse, physics-check-plane-loads, gpu-turret-light-distance, physics-restore-witnesses, physics-rotation-guard, net-first-controls-after-bot, physics-carry-recovery, physics-cargo-table-sharing, tools-pipeline-scene-times, net-impact-overlap, gpu-scenery-bands, rules-occupied-bonus, rules-seeker-replacement, physics-sleep-removal, physics-query-allocation, rules-multiple-recipients, net-retry-ownership, gpu-shared-hud-pass, rules-signed-exponent, rules-queued-lifetime, gpu-effect-rectangle-bounds, gpu-instance-bounds]"
     }
   ],
   "playtest": {
