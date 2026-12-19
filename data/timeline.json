@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T22:10:38Z",
+  "updated": "2026-12-19T22:58:20Z",
   "now": {
     "at": "2026-12-19T22:10:38Z",
     "text": "Build 88 is live. The private branch passed 83,568 comparisons. The December review has 52 questions left, all in physics."
@@ -3325,7 +3325,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "The latest combined run passed 83,568 comparisons and 1,196 tests in 97 files. Two machines produced identical match recordings. Across 14,660 updates, controls and simulation hashes matched the preceding candidate.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The 37 groups include 54,248 cases measured directly in the original engine. The latest addition checks rotated hulls and the ends of a beam. One interaction can generate thousands of checks. The December list tracks the outstanding questions separately."
+      "detail": "That complete run includes 54,248 native cases. The newer stationary contact checks have their own results below. The next combined run must include the changed AI replay, the new gameplay examples and all earlier checks."
     },
     {
       "id": "effects-finish-line",
@@ -4276,6 +4276,39 @@
       "state": "All 87 Windows release checks passed. An extra timing check caught 427 milliseconds of dropped host time while loading on a busy shared computer. Repeating the same map and seed on separate hardware held 60 updates per second with no dropped server time.",
       "why": "A server and graphics-heavy client running on the same computer can compete for processing time just as the match starts.",
       "detail": "The second run covered 3,602 frames. The two longest browser gaps, about 42 and 50 milliseconds, overlapped major memory cleanup. The first run lost no more host time during flight. The loading problem on the shared computer remains open."
+    },
+    {
+      "id": "rules-grappler-slow",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Check the Grappler slow against armor and rigid contacts",
+      "state": "The previous build missed 339 slow contacts and added 240 in a 6,075-case boundary test. The current experiment agrees with all 6,075 expected decisions. Four gameplay tests failed on the old code and now pass.",
+      "why": "The slowing field can reach two different shapes while shields are down. A targeting error can wrongly slow a pilot or let the pilot escape an effect.",
+      "detail": "The reference combines separate original measurements of the rigid body and armor at the same poses. The game test runs the ordinary effect filter. A separate sample checked 25,920 placements across all 18 armor meshes. All decisions matched, along with the selected triangle, point and depth on 12,207 contacts. These cases target difficult boundaries and do not measure error rates in live matches."
+    },
+    {
+      "id": "rules-ai-approach",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Verify AI steering when a ship approaches a Vindicator",
+      "state": "An archived 24-player match changed on update 11. Only one pilot's steering inputs and velocity differed at that moment. Returning just the old AI code reproduced the previous state at every update through 1,200.",
+      "why": "Navigation uses the depth of an overlap. Two calculations can agree on a hit and still send the pilot in slightly different directions.",
+      "detail": "The recorded approaches now match the original calculations for all 60 sets of endpoints, depths and steering responses. The updated replay was identical on two test computers. The first three approaches are being added as permanent examples. The shared match and scoring rules remain under test."
+    },
+    {
+      "id": "tools-refresh-estimator",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Measure allocation in the display refresh estimator",
+      "state": "One 144 Hz test exceeded its memory allocation limit. The result varied with JavaScript compiler timing. The original ceiling stays in place while an alternative is measured.",
+      "why": "A pacing change needs to preserve which pictures are drawn as well as the reported display rate.",
+      "detail": "The first alternative preserved 513,000 pacing decisions on 19 rates. It was slower in paired timings and failed a separate allocation check, so it was discarded. A rolling window is being compared against the original calculation."
     }
   ],
   "log": [
@@ -10630,6 +10663,10 @@
     {
       "at": "2026-12-19T22:10:38Z",
       "what": "Now: Build 88 is live. The private branch passed 83,568 comparisons. The December review has 52 questions left, all in physics."
+    },
+    {
+      "at": "2026-12-19T22:58:20Z",
+      "what": "Imported 4 items from tl-1219-2258.json (3 added, 1 updated): Tested the Grappler slow against both shapes, traced the first AI steering change and identified an intermittent display meter result"
     }
   ],
   "playtest": {
