@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-18T23:26:28Z",
+  "updated": "2026-12-19T00:08:53Z",
   "now": {
     "at": "2026-12-18T23:26:28Z",
     "text": "Build 78 is live. The December review has 91 entries left. Private Build 84 passed 55,990 comparisons and 1,010 tests. The original physics recorder recovered missing child data across 37 scenes."
@@ -3879,7 +3879,7 @@
       "title": "Detect material drawing allocations even when the compiler inlines the call",
       "state": "A Build 83 measurement reported 3.75 bytes per picture against a zero limit. The old file-based check also missed a deliberately retained object in 15 of 16 samples. The revised check caught all 16 and all 16 clean samples were zero.",
       "why": "A fast function can be combined with its caller. The memory profiler can then assign its cost to a different source file.",
-      "detail": "The new test lets pending compiler work finish before the measurement and keeps the existing file check. It also measures all allocations in a separate loop of material draws. No production browser flags or thresholds changed. The release review retains the original failure."
+      "detail": "The full Build 83 run finished with 27,598 passes, this one failure and the same 193 skips as Build 82. The Rust gateway passed 132 tests and 24 integration checks. The updated memory test waits for warm-up and measures all draws as well as the original files. The zero limit stays in place. Confirmation on the release machine is pending."
     },
     {
       "id": "gpu-hud-delayed-write",
@@ -3916,14 +3916,25 @@
     },
     {
       "id": "tools-composite-contacts",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-18",
       "size": "medium",
-      "title": "Recover missing contact records for compound shapes",
-      "state": "A recorder was skipping the child data of composite collision pairs. A new run of 37 scenes recovered 642 full child records, plus 54 missing references to solver data. Every body reading and parent cache matched the existing recordings across 2,566 steps.",
-      "why": "A parent can exist when the only information underneath it is a shape list or a distance check. Counting it as a full contact overstates contact coverage.",
-      "detail": "The original files showed 2,078 steps with composite headers. Only 642 had full child contacts. Work continues on the comparison code that reads shape keys separately from body identifiers. The independent randomized recorder already selected all three composite classes."
+      "title": "Recover the contact details our test recorder missed",
+      "state": "Our test tool skipped some contacts inside complex shapes. Replaying 37 scenes recovered 642 full contacts and 54 missing links to solver data. All earlier body and parent readings matched across 2,566 updates.",
+      "why": "A shape can be close enough for a distance check without making contact. We now check the shape and its owner before comparing the result.",
+      "detail": "The updated reader accepts both recorded sizes and checks later contacts inside the same block. The solver matched 104,615 of 104,615 values, up from 102,204. All 595 tests across 38 files and both TypeScript checks passed. This repair affects verification only."
+    },
+    {
+      "id": "physics-squeeze-history",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Check which contact remembers a collision when several happen together",
+      "state": "The solver and sleep transition matched all 101,433 values across 124 original squeeze scenes, including 7,645 impulses and 5,018 contact status values.",
+      "why": "A ship can move correctly on this update but use another contact’s saved impulse on the next one. Deliberately swapping two destinations left the current motion unchanged while 5,848 saved values failed.",
+      "detail": "The test uses recorded contacts and independently checked solve order. Of 2,841 steps, six include a ship falling asleep and 22 include unrelated sleeping ships. The recording supplies the sleep decision. The test checks how the game handles it. Timing that decision remains a separate question."
     }
   ],
   "log": [
@@ -10114,6 +10125,10 @@
     {
       "at": "2026-12-18T23:26:28Z",
       "what": "Now: Build 78 is live. The December review has 91 entries left. Private Build 84 passed 55,990 comparisons and 1,010 tests. The original physics recorder recovered missing child data across 37 scenes."
+    },
+    {
+      "at": "2026-12-19T00:08:53Z",
+      "what": "Imported 3 items from tl-1219-squeeze483.json (1 added, 1 updated, 1 moved): Verify the recorder repair and trace saved impulses through crowded collisions"
     }
   ],
   "playtest": {
