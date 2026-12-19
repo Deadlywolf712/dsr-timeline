@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T01:04:09Z",
+  "updated": "2026-12-19T01:58:45Z",
   "now": {
     "at": "2026-12-19T01:04:09Z",
     "text": "Build 78 is live. Private Build 85 fixes notice sizing. The expanded rules run passed 55,990 cases and 1,024 tests. The December list has 86 entries left. A renderer memory fix is in testing."
@@ -2562,7 +2562,7 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "The December review started with 115 entries. That list now has 86 entries across five topics. The five latest decisions cover how contact data is stored in the original engine and what the game must remember for the next update.",
+      "state": "Of the December list’s 115 entries, 81 are still under review. The latest five findings concern contact preparation and how the game reuses contact data. The checks distinguish cases where the final result agrees despite different storage.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
       "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
     },
@@ -2940,7 +2940,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "52 groups of gameplay and physics corrections have passed focused checks since December 15. Build 78 carries 42. Ten are private. The latest corrects which resting mines wake together after an EMP ends.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The first combined checker ran 32,363 cases. Private Build 85 passes 55,990 cases across 35 groups and 1,024 tests in 78 files. The added tests include deliberately broken controls and repeat some situations already counted. The primary case count stays the same. Build 84 matched across four engines for all 14,660 ticks."
+      "detail": "The first combined checker ran 32,363 cases. The latest private revision passed 55,990 cases across 35 groups and 1,026 tests in 80 files. Several tests revisit the same contact with different storage or deliberately corrupted data. The count of primary situations stays the same."
     },
     {
       "id": "effects-finish-line",
@@ -3756,9 +3756,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "86 of the original 115 entries remain. Fifteen now have direct behavior or storage checks. Fourteen concern library shapes absent from the observed game data and construction paths. No new open addresses have been added to this count.",
+      "state": "81 of the original 115 entries remain. Twenty have direct behavior or storage checks. Fourteen concern library shapes absent from the observed game data and construction paths. The separate list of newly identified function addresses is empty.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The remaining reviews cover 47 collision queries, 24 solver and constraint functions, 13 sleeping and waking functions, one event delivery question and one inactive parent question. Five entries closed after checking who owns each saved contact and how the solver reserves space for it. The January 18 target applies to the original list."
+      "detail": "The remaining questions cover 47 collision queries, 19 solver and constraint functions, 13 sleeping and waking functions, one event delivery issue and one inactive parent issue. Five more reviews closed on contact preparation, copying and replay. The January 18 working target applies to the original list."
     },
     {
       "id": "gpu-shared-hud-pass",
@@ -3949,14 +3949,36 @@
     },
     {
       "id": "gpu-buffer-lifetime",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-19",
       "size": "medium",
       "title": "Release temporary buffer references when scenes and views go away",
-      "state": "In a renderer teardown test, the engine kept all 136 sampled objects across four disposed scenes. With ownership attached to the individual resources, all 136 became collectible and the engine kept zero related entries.",
+      "state": "After four renderer teardowns, the old code retained all 1,032 sampled buffer objects and 3,080 tracking entries. The updated code kept zero of either. It also uses the replacement graphics device for shadow updates after recovery.",
       "why": "The same engine can outlive many maps and cameras. Keeping their buffers in its list adds memory and makes later operations search through old entries.",
-      "detail": "The controlled test uses Babylon without a physical GPU. The initial fix passed 98 checks and both TypeScript checks. A separate device restoration test reproduced an upload through the previous device. Wider verification is running. Frame time impact remains unmeasured."
+      "detail": "The earlier 136-object test and the larger one both used a simulated GPU with real Babylon objects. The fix passed 584 checks and both TypeScript checks. Another 300 checks covered the optional indirect path, which remains off by default. These are lifetime and correctness results. Hardware timing is separate."
+    },
+    {
+      "id": "gpu-scene-ownership",
+      "lane": "built",
+      "area": "graphics-and-speed",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Retire old scenes and keep render targets that still have work",
+      "state": "The old renderer retained all 712 sampled objects across four scene changes. With the corrected lifetimes, none remained after cleanup in the two test environments. All 780 checks in the broader run passed.",
+      "why": "A retired scene can otherwise keep its meshes and graphics data alive. A shadow pass may still need a mesh that has left the main view.",
+      "detail": "The tests exercise overlapping engine lifetimes, scene disposal, detached meshes, explicit rendering targets and extra callbacks after a particle batch retires. They use controlled cleanup and a simulated GPU. The frame-time impact remains under measurement."
+    },
+    {
+      "id": "physics-contact-reuse",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-19",
+      "size": "medium",
+      "title": "Follow contact data from one update into the next",
+      "state": "All 13,200 motion frame values, 36,821 setup values and 10,110 direct replay values matched the original. A second test sends the same contacts through the game’s compact storage. All 2,967 resulting motion, impulse and status values matched.",
+      "why": "Direct playback can miss a change in what the game keeps between updates.",
+      "detail": "In 50 of 102 friction cases, compact storage recomputes a value the original kept. The recorded mode ignores that field. Invalidating it left all 2,187 relevant outputs unchanged. Removing the active limit changed 1,930 of them. The recording supplies the decision to reuse a contact. Other modes remain separate."
     }
   ],
   "log": [
@@ -10163,6 +10185,10 @@
     {
       "at": "2026-12-19T01:04:09Z",
       "what": "Now: Build 78 is live. Private Build 85 fixes notice sizing. The expanded rules run passed 55,990 cases and 1,024 tests. The December list has 86 entries left. A renderer memory fix is in testing."
+    },
+    {
+      "at": "2026-12-19T01:58:45Z",
+      "what": "Imported 6 items from tl-1219-contacts0159.json (2 added, 3 updated, 1 moved): Verify saved contact results and retire renderer resources after scene changes"
     }
   ],
   "playtest": {
