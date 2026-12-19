@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T06:04:08Z",
+  "updated": "2026-12-19T06:33:54Z",
   "now": {
     "at": "2026-12-19T06:04:08Z",
     "text": "Build 78 is live. The private turret fix passed all 19 graphics scenes. The Piloting test completed the capture and passed the forced retry. The December review has 70 open entries. Testing the held steering key through a bot takeover."
@@ -2562,7 +2562,7 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "The December review has 70 open entries. The latest check verified 8,384 contact header copies and 262 synthetic notification records. The decision to send the notification remains under review.",
+      "state": "Of the 66 open entries, 43 involve collision queries. Four routines that appeared to test collisions perform the same temporary storage work. The functions that actually evaluate the geometry get separate checks.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
       "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
     },
@@ -3756,9 +3756,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "70 of the original 115 entries remain. Twenty-four have gameplay checks. Fourteen concern absent shapes, five involve unused joint types and two only copy or prepare data for the solver. New findings remain separate.",
+      "state": "66 of the original 115 entries remain. Of the 49 resolved entries, 24 have gameplay or storage checks, 19 concern unused shapes or joint types and six only move or prepare data. New findings stay separate.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The open questions cover 47 collision queries, eight solver and constraint functions, 13 sleeping and waking functions, one event delivery issue and one inactive parent issue. The January 18 working target applies to the original list."
+      "detail": "The remaining questions cover 43 collision queries, eight solver and constraint functions, 13 sleeping and waking functions, one event delivery issue and one inactive parent issue. The January 18 target applies to the December list."
     },
     {
       "id": "gpu-shared-hud-pass",
@@ -4026,14 +4026,14 @@
     },
     {
       "id": "net-first-controls-after-bot",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-19",
       "size": "medium",
-      "title": "Improve the first steering response after taking over a bot",
-      "state": "A fresh steering press took a median 26 ms in three joins. A key held earlier could be lost when the loading screen focused a hidden chat field. The private fix prepares a sample panel without opening real chat.",
+      "title": "Keep steering responsive when a pilot takes over a bot",
+      "state": "Six fresh 12v12 joins passed in a private browser test. A press after takeover reached a predicted frame in a median 27 ms. A held key survived loading. A tap released beforehand stayed released.",
       "why": "A flight can feel stable after a rough first second if the GPU is still drawing frames the player never saw.",
-      "detail": "The trigger occurred roughly 760 ms before takeover. The same focus change cleared both S and the down arrow. The fix passed 216 tests including chat drafts and interrupted loading. Checking that held movement survives and a quick tap stays released in a real browser."
+      "detail": "The loading screen used to focus a real chat field. That cleared held keys about 760 ms before the ship appeared. The fix uses a sample panel. S and the down arrow both worked through handover. The test opened chat twice per run. No typing steered the ship. The longest measured interval around first chat open was 16.86 ms."
     },
     {
       "id": "physics-carry-recovery",
@@ -4067,6 +4067,17 @@
       "state": "Sharing immutable choices removed 15,387 arrays in the private build. All 19,572 target references across 80 placements stayed in order.",
       "why": "Repeating the same cargo choice table thousands of times creates extra work for the browser when it cleans up memory.",
       "detail": "The game still rolls every choice separately. Both content registration and the ordered target list matched the prior build. The Xeon passed 142 tests in 22 files. The effect on frame time remains unmeasured."
+    },
+    {
+      "id": "tools-pipeline-scene-times",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-19",
+      "size": "small",
+      "title": "Give graphics checks enough time for every scene",
+      "state": "The test queue treated all 19 pipeline scenes as one. Their play time alone is 751 seconds, longer than the 600 seconds they were assigned. The client now lists the scenes individually when both versions use the same definitions.",
+      "why": "A graphics test that times out gives no verdict and can keep a release waiting.",
+      "detail": "Two explicit groups completed all 19 scenes. The queue and test fixes passed 76 checks. An additional control verified the slower laptop setting and the default setting independently."
     }
   ],
   "log": [
@@ -10321,6 +10332,10 @@
     {
       "at": "2026-12-19T06:04:08Z",
       "what": "Now: Build 78 is live. The private turret fix passed all 19 graphics scenes. The Piloting test completed the capture and passed the forced retry. The December review has 70 open entries. Testing the held steering key through a bot takeover."
+    },
+    {
+      "at": "2026-12-19T06:33:54Z",
+      "what": "Imported 4 items from tl-1219-steer0634.json (1 added, 2 updated, 1 moved): Verified steering through takeover, corrected the graphics test timing and reviewed four collision entry points"
     }
   ],
   "playtest": {
