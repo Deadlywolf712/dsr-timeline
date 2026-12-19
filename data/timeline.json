@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T05:27:27Z",
+  "updated": "2026-12-19T06:04:02Z",
   "now": {
     "at": "2026-12-19T05:27:27Z",
     "text": "Build 78 is live. Private Build 86 matched all 14,660 replay updates across four engines. It passed 55,990 primary comparisons and 1,088 tests. Checking keys held through takeover and the full Piloting lesson."
@@ -2562,7 +2562,7 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Audit remaining unswept original data and code domains",
-      "state": "The December review has 72 open entries. The latest comparison verifies how the physics solver reconstructs contact points from saved data, including contacts with moving objects and fixed geometry in both orders.",
+      "state": "The December review has 70 open entries. The latest check verified 8,384 contact header copies and 262 synthetic notification records. The decision to send the notification remains under review.",
       "why": "Some original systems have broad data coverage and little direct evidence from complete matches.",
       "detail": "The inventory covers 231,932 components and 55,016 functions. Seven earlier entries only record timings. The current review separates shape families present in game data from library features with no observed use. The Vindicator compound and the compressed mesh used for nebulae both remain in scope."
     },
@@ -3021,7 +3021,7 @@
       "title": "Deliver scripted events to the right listeners in order",
       "state": "A package waiting to load could create an object too early. Four targeted cases reproduced this. The private fix passed 92 tests, including copies of the same package at different stages of loading.",
       "why": "A message can arrive after the object that sent it is gone. The listener settings decide whether to accept it.",
-      "detail": "Another check found 46 lesson relays with automatic startup enabled. Restoring their signals brought eight missing lesson objects to life in focused tests. The automated pilot then failed at the turret during a full run. The change stays separate from Build 86 while we investigate."
+      "detail": "In the lessons, 46 switches have automatic startup enabled. Restoring their signals activated all eight objects checked directly. The full Piloting route cleared the turret and captured the outpost with ordinary player input. The test pilot kept moving while firing at the objective. The separate forced loss and retry still passed."
     },
     {
       "id": "net-rewind-memory-repeat",
@@ -3756,9 +3756,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "72 of the original 115 entries remain. Twenty-four now have direct behavior or storage checks. Fourteen concern absent shapes and five involve joint types absent from the game data. New findings remain separate.",
+      "state": "70 of the original 115 entries remain. Twenty-four have gameplay checks. Fourteen concern absent shapes, five involve unused joint types and two only copy or prepare data for the solver. New findings remain separate.",
       "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The open questions cover 47 collision queries, 10 solver and constraint functions, 13 sleeping and waking functions, one event delivery issue and one inactive parent issue. The January 18 working target applies to the original list."
+      "detail": "The open questions cover 47 collision queries, eight solver and constraint functions, 13 sleeping and waking functions, one event delivery issue and one inactive parent issue. The January 18 working target applies to the original list."
     },
     {
       "id": "gpu-shared-hud-pass",
@@ -3993,14 +3993,14 @@
     },
     {
       "id": "gpu-turret-light-distance",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-19",
       "size": "medium",
       "title": "Keep enemy turrets and their team lights visible",
       "state": "The black outline covered the turret body on the GPU. A private fix keeps the outline at the edges. Four views now show the metal and team colors, including a working station turret at the same camera position and game tick.",
       "why": "Players need to recognize a turret and its team at normal camera distance. Preserving lights on small textures helped one part of the image but the body stayed dark.",
-      "detail": "Forcing the outline to write depth kept it off the turret surface. All four views were identical between builds with outlines disabled. The separate lighting change kept 99.7 percent of the intended team light on a small beam turret texture. Checking precompiled graphics settings and other outlined objects."
+      "detail": "All 19 GPU scenes passed. The browser used the precompiled graphics settings 3,415 times across two runs. Nothing was missing or compiled after loading. Four matched views also verified the body and the outline separately. These are private build results."
     },
     {
       "id": "physics-restore-witnesses",
@@ -4031,9 +4031,9 @@
       "since": "2026-12-19",
       "size": "medium",
       "title": "Improve the first steering response after taking over a bot",
-      "state": "The first steering press after takeover appeared in a median 26 ms across three private Build 86 joins. Two other tests held a key down before the loading screen cleared. Both ships stayed idle until release. Tracing the held input separately.",
+      "state": "A fresh steering press took a median 26 ms in three joins. A key held earlier could be lost when the loading screen focused a hidden chat field. The private fix prepares a sample panel without opening real chat.",
       "why": "A flight can feel stable after a rough first second if the GPU is still drawing frames the player never saw.",
-      "detail": "The earlier paired trial reduced the median from 55 to 28 ms by limiting extra frames during the final GPU wait. No extra loading step was needed. Timing ends at predicted frame submission. A tap released before handover did not carry over."
+      "detail": "The trigger occurred roughly 760 ms before takeover. The same focus change cleared both S and the down arrow. The fix passed 216 tests including chat drafts and interrupted loading. Checking that held movement survives and a quick tap stays released in a real browser."
     },
     {
       "id": "physics-carry-recovery",
@@ -4056,6 +4056,17 @@
       "state": "A saturated desktop drew close to 60 frames per second while the game world advanced only 3.2 ticks per second. In isolation, the same map and server program advanced the displayed world at 59.96 to 60.04 ticks per second across six windows.",
       "why": "Smooth camera movement can hide a server that cannot advance the game. The browser and the match clock need separate checks.",
       "detail": "The isolated test used one browser with 24 available seats, first empty and then filled with bots. All five JavaScript server files matched the private Build 85 package byte for byte. No simulation time was lost. A new end-to-end check through the sign-in service is still due."
+    },
+    {
+      "id": "physics-cargo-table-sharing",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-19",
+      "size": "small",
+      "title": "Share repeated cargo choices across placements",
+      "state": "Sharing immutable choices removed 15,387 arrays in the private build. All 19,572 target references across 80 placements stayed in order.",
+      "why": "Repeating the same cargo choice table thousands of times creates extra work for the browser when it cleans up memory.",
+      "detail": "The game still rolls every choice separately. Both content registration and the ordered target list matched the prior build. The Xeon passed 142 tests in 22 files. The effect on frame time remains unmeasured."
     }
   ],
   "log": [
@@ -10302,6 +10313,10 @@
     {
       "at": "2026-12-19T05:27:27Z",
       "what": "Now: Build 78 is live. Private Build 86 matched all 14,660 replay updates across four engines. It passed 55,990 primary comparisons and 1,088 tests. Checking keys held through takeover and the full Piloting lesson."
+    },
+    {
+      "at": "2026-12-19T06:04:02Z",
+      "what": "Imported 6 items from tl-1219-recovery0604.json (1 added, 4 updated, 1 moved): Verified all 19 graphics scenes, the Piloting retry and the two physics storage functions"
     }
   ],
   "playtest": {
