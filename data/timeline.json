@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T03:02:43Z",
+  "updated": "2026-12-20T03:15:55Z",
   "now": {
     "at": "2026-12-20T03:02:43Z",
     "text": "Build 93 is live. The next private build covers three missed nebula contacts and improved hitch diagnostics. The expanded checker passed 130,183 comparisons."
@@ -3554,9 +3554,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The December review has 37 of 115 entries left. The latest private run passed 130,183 comparisons in 41 groups, including 100,863 original-engine answers. It also passed 1,220 tests in 100 files.",
-      "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "Since the 50-entry update, six functions gained comparison coverage and seven were identified as engine paths outside the current collision setup. The other 37 cover 16 contact and query functions, 13 sleep and wake functions and eight solver functions. Multiple functions can affect a single rule."
+      "state": "The next private build passed 130,183 comparisons across 41 groups, including 100,863 against original-engine answers. The combined run also passed 1,230 tests across 100 files.",
+      "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
+      "detail": "The 35 remaining entries in the December review concern physics. The latest runtime checks also exercised one Frozen field and two Fiery fields at the recorded positions and 12 neighbouring controls. These field changes follow Build 93."
     },
     {
       "id": "effects-finish-line",
@@ -3910,9 +3910,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find the pause several seconds after joining a fight",
-      "state": "A controlled flight on the same five-sector Cross map and seed as the Build 88 live check recorded a 46.6 ms gap between callbacks. A major browser collection occupied 31.3 ms inside it.",
-      "why": "A short pause in the middle of a fight is visible even at a high average frame rate.",
-      "detail": "In eight earlier flights the first large collection was near 30 seconds after navigation. The live 68 ms gap has no matching browser trace and its cause is still open. New tests measure how many objects remain in memory after startup and which ones the renderer uses."
+      "state": "Build 93 on live had two slow intervals in 633 frames. The longer interval took 108.4 ms. The game recorded 5.0 ms of page work and an animation timestamp 88.0 ms old. No pipeline miss or resync was recorded.",
+      "why": "The game can be late entering a frame even when drawing takes only a few milliseconds.",
+      "detail": "A separate 104 ms interval in a local trace overlapped 91.7 ms of memory collection. The live flight has no matching collection trace, so its cause is still open. On a separate host, ten screenshots each took 209 to 256 ms to return but none overlapped a frame above 25 ms. Keep those timings separate."
     },
     {
       "id": "net-go-churn",
@@ -4284,9 +4284,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "65 of 115 review entries have been resolved. The latest two concern unused alternatives in the external mesh search. The generator reproduced both reports without changes.",
-      "why": "A growing set of tests should not obscure progress on the original questions. An entry identifies a function that needs review. Several entries can concern one behavior.",
-      "detail": "The original list now has 50 open entries, all in physics. They cover collision queries and contacts (29), sleep and activation (13) and constraints or solving (8). January 18 remains a target for that fixed list. New issues are recorded separately."
+      "state": "80 entries have been resolved. The last two were a cast visitor without a registered compressed target and a scaled target branch that the supplied world setup bypasses. Both generated reports reproduced exactly.",
+      "why": "Each entry represents a function to investigate. Several functions can affect the same behavior.",
+      "detail": "The remaining 35 functions cover 14 contact and collision queries, 13 sleep and activation checks and eight constraint and solver functions. New issues can arise separately."
     },
     {
       "id": "perf-package-advancement",
@@ -4383,9 +4383,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Measure what happens between frames",
-      "state": "A new private hitch report separates delayed animation callbacks. An optional hardware trace lines up game frames, garbage collection, main-thread tasks, compositor work and GPU process activity.",
-      "why": "A long frame can contain very little rendering work. Matching timestamps helps focus the next test.",
-      "detail": "On Circle a 104 ms interval overlapped 91.7 ms of page-thread memory collection. Only 1.2 ms of collection overlapped a 43.9 ms interval. The earlier untraced control peaked at 45.1 ms. The local host lost time under load during the trace. Use these runs for diagnosis only. The tool passed 135 checks and both type checks."
+      "state": "The private trace matches page frames to memory collection, main-thread tasks and compositor and GPU-process activity. The hitch log now distinguishes delayed callbacks.",
+      "why": "A timing overlap points to the next experiment. It does not establish causation on its own.",
+      "detail": "The diagnostics passed 135 tests and both type checks. On a dedicated host, two untraced and two traced 15-second windows held the simulation and outgoing publication near 60 per second. The two traced windows covered 1,803 frames with a maximum interval of 21.0 ms. The same diagnostic on a busy shared Windows computer coincided with lost host time."
     },
     {
       "id": "rules-nebula-limits",
@@ -10815,6 +10815,10 @@
     {
       "at": "2026-12-20T03:02:43Z",
       "what": "Now: Build 93 is live. The next private build covers three missed nebula contacts and improved hitch diagnostics. The expanded checker passed 130,183 comparisons."
+    },
+    {
+      "at": "2026-12-20T03:15:55Z",
+      "what": "Imported 4 items from tl-1220-0315.json (4 updated): Verified two cast routes and separated live launch timing from controlled capture tests"
     }
   ],
   "playtest": {
