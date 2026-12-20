@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T08:03:57Z",
+  "updated": "2026-12-20T09:20:02Z",
   "now": {
     "at": "2026-12-20T08:03:57Z",
     "text": "Build 94 is live. Build 95 is in full verification. The private review has 29 functions left out of 115. The latest work checks bot steering and structure contacts."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The private build following Build 94 passed 233,863 cases in 42 groups, including 206,389 with answers from the original engine. It also passed 1,236 tests across 101 files.",
+      "state": "The revised Build 95 passed 233,863 cases across 42 groups, including 206,389 with original answers. Another 1,236 tests passed across 101 files.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The December review is down to 29 functions. A later branch now checks every direction between waypoints on 380 graphs. That adds 27,886 cases outside the Build 95 count. The graph verifier reproduced all results from the original files."
+      "detail": "The next branch checks 27,886 directions between waypoints and 17,760 structure contacts and misses. One saved 1,200-update match caught a changed steering input in that branch. The previous result is still pinned while the complete history is compared."
     },
     {
       "id": "effects-finish-line",
@@ -4328,9 +4328,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "86 of 115 functions have been resolved on the private branch. Three of the latest five cover active collision searches. The other two are optional cache helpers bypassed by the game. Regenerating both reports produced no further changes.",
+      "state": "87 of the 115 functions have been resolved in private testing. The latest one covers which triangle the collision search chooses and which surface point it returns. Both reports were regenerated and checked.",
       "why": "Each entry represents a function to investigate. Several functions can affect the same behavior.",
-      "detail": "Of the 29 remaining functions, eight involve spatial queries and contacts, 13 cover sleep and activation, and eight concern constraints and the solver. The current check covers structure collisions at the edges of shields, turrets and power cores."
+      "detail": "Of the 28 remaining functions, seven involve spatial queries and contacts, 13 cover sleep and activation, and eight concern constraints and the solver."
     },
     {
       "id": "perf-package-advancement",
@@ -4438,9 +4438,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Steer from the contacted surface of a turret",
-      "state": "On two Freeplay recordings, a simpler check found the same 266 contacts but placed 242 impact points differently. Those differences changed 124 computed steering vectors. A private fix matched the original geometry on all 266.",
+      "state": "A new comparison checks 4,800 distinct placements through 74 collider roles on 44 structures. All 170,836 fields now match the original. Earlier tests could agree that a hit happened while disagreeing on where to steer.",
       "why": "Where a bot touches an obstacle helps it choose how to turn around it.",
-      "detail": "A control exposed a small distinction between the body and the collision mount. Using the actual mount height also reproduced the first complete steering result in both recordings. Other structure shapes and combined replays are under review."
+      "detail": "Two Freeplay patrols take a revised turn on update three. Restoring the previous steering reproduces both earlier 1,800-update histories. The old obstacle check would have missed 31 contacts on the new Escape Run route. All 31,768 queries along that route matched the original."
     },
     {
       "id": "net-bandwidth-cost",
@@ -4452,6 +4452,17 @@
       "state": "In regular 24-client tests, the median server output per player was 678 kbps for Build 94 and 676 kbps for private Build 95. These samples exclude initial downloads.",
       "why": "Extra CPU cost can delay updates even with no increase in packet size.",
       "detail": "Build 95 matched 21,809 checks across 11 windows. Four predicting clients held 60 updates per second on twelve shared cores. The six-core test stopped at two during overlapping runs. In a separate alternating comparison the laptop used about 1.5 percent more simulation CPU on Cross."
+    },
+    {
+      "id": "net-station-memory",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Reduce memory churn when sending station updates",
+      "state": "An allocation test caught extra temporary values as more station rows were encoded. The revised loop passed the same limit. Two independent comparisons each preserved all 212,603 messages in order.",
+      "why": "Repeating small allocations across players can interrupt a busy match when the runtime collects memory.",
+      "detail": "New recordings from two machines matched byte for byte. All 14,660 updates agreed across four engines. The larger release suite and hardware checks are still in progress."
     }
   ],
   "log": [
@@ -10922,6 +10933,10 @@
     {
       "at": "2026-12-20T08:03:57Z",
       "what": "Now: Build 94 is live. Build 95 is in full verification. The private review has 29 functions left out of 115. The latest work checks bot steering and structure contacts."
+    },
+    {
+      "at": "2026-12-20T09:20:02Z",
+      "what": "Imported 4 items from tl-1220-0920.json (1 added, 3 updated): Verified structure contacts and checked the corrected station encoder"
     }
   ],
   "playtest": {
