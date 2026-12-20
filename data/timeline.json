@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T04:12:30Z",
+  "updated": "2026-12-20T05:29:58Z",
   "now": {
     "at": "2026-12-20T04:12:30Z",
     "text": "Build 93 is live. Private Build 94 passed 24 scene loads and 25,935 multiplayer checks. The full suite is running. The December review has 35 physics entries left."
@@ -3554,9 +3554,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The next private build passed 130,183 comparisons across 41 groups, including 100,863 against original-engine answers. The combined run also passed 1,230 tests across 100 files.",
+      "state": "A private simulation branch after Build 94 passed 233,863 cases in 42 groups. Of these, 206,389 use original-engine answers. It passed 1,231 tests across 100 files.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The 35 remaining entries in the December review concern physics. The latest runtime checks also exercised one Frozen field and two Fiery fields at the recorded positions and 12 neighbouring controls. These field changes follow Build 93."
+      "detail": "The increase includes 103,680 additional armor trajectories. The 326 exposed hull contacts and 1,520 barrier contacts already counted now use recorded points and normals instead of idealized estimates. The December review has 34 entries open."
     },
     {
       "id": "effects-finish-line",
@@ -4284,9 +4284,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "80 entries have been resolved. The last two were a cast visitor without a registered compressed target and a scaled target branch that the supplied world setup bypasses. Both generated reports reproduced exactly.",
+      "state": "81 entries have been resolved. The latest is the external mesh search used for weapon hits and launch clearance. Regenerating the two reports produced no further changes.",
       "why": "Each entry represents a function to investigate. Several functions can affect the same behavior.",
-      "detail": "The remaining 35 functions cover 14 contact and collision queries, 13 sleep and activation checks and eight constraint and solver functions. New issues can arise separately."
+      "detail": "Of the 34 remaining functions, 13 involve contacts and spatial queries, 13 cover sleep and activation, and eight concern constraints and the solver. Separate questions can still emerge while following the callers."
     },
     {
       "id": "perf-package-advancement",
@@ -4405,9 +4405,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check weapon impact points on moving hulls",
-      "state": "A separate experiment after Build 94 matched 127,872 armor sweeps and 27,560 rigid hull sweeps against the original. All 49,084 hits matched in distance, contact point and surface normal.",
+      "state": "A private change matched 29,090 directed sphere checks on the same five recorded histories. The original and new calculations agreed on every decision and all 18,673 contact points, normals and distances.",
       "why": "A small difference at the surface can change beam length or how a pilot steers to avoid an incoming shot.",
-      "detail": "The first changes in five recorded matches involve beam contacts and avoidance. The original collector confirmed 326 exposed face contacts, including 163 where ideal geometry exceeded the old tolerance. Match behavior and processing cost are still under review."
+      "detail": "A Raider hit and a blocked frigate launch had been missed. All 5,376 launch decisions now match, including a path that changes with a 0.001-unit sideways shift. A separate ray ended exactly at a tilted hull. The original and new tests both exclude it. Full recordings and independent replay checks are in progress."
     }
   ],
   "log": [
@@ -10842,6 +10842,10 @@
     {
       "at": "2026-12-20T04:12:30Z",
       "what": "Now: Build 93 is live. Private Build 94 passed 24 scene loads and 25,935 multiplayer checks. The full suite is running. The December review has 35 physics entries left."
+    },
+    {
+      "at": "2026-12-20T05:29:58Z",
+      "what": "Imported 3 items from tl-1220-0530.json (3 updated): Verified directed impacts and launch clearance against the original engine"
     }
   ],
   "playtest": {
