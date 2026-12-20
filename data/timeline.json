@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T11:26:49Z",
+  "updated": "2026-12-20T12:51:56Z",
   "now": {
     "at": "2026-12-20T11:26:49Z",
     "text": "Build 94 is live. We have resolved 90 of the 115 December review entries in private testing. The 25 remaining entries cover physics. We are checking a timer difference and a late shader before release."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The latest full private comparison passed 285,292 cases in 45 groups, including 257,818 answers from the original engine. Separate group tests now cover 72 simultaneous sleep and wake scenarios.",
+      "state": "The combined Build 96 candidate passed 285,292 comparisons in 45 groups, including 257,818 original engine answers. Another 1,324 focused checks passed in the rules suite.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "A different starting timer can change when a group rests. We are checking when that can matter during a match. The counts describe specific comparisons and open questions. Several functions can affect the same rule."
+      "detail": "A later branch fixes how objects slow down. Its measured results are tracked separately from the 25 open December items. The older list only tracks questions already known on December 18."
     },
     {
       "id": "effects-finish-line",
@@ -4462,7 +4462,7 @@
       "title": "Reduce memory churn when sending station updates",
       "state": "A byte comparison matched all 212,603 outgoing messages and the revised encoder passed the existing allocation limit. Twelve private test windows with 24 connected clients completed 23,790 checks.",
       "why": "Repeating small allocations across players can interrupt a busy match when the runtime collects memory.",
-      "detail": "A 12-processor test ran four predicting clients. A smaller shared host stopped at three to keep CPU headroom. One separate crowded desktop run lost simulation time. The release is still in testing."
+      "detail": "Some earlier performance trials inherited the test setting when compiling the server. Three replacements now require identical server files to the packaged build. Four fresh starts with one predicting client passed on that build. The 24-client checks are pending."
     },
     {
       "id": "rules-asteroid-avoidance",
@@ -4484,7 +4484,7 @@
       "title": "Check when connected bodies go to sleep together",
       "state": "At matching timer offsets, all 72 scenarios agreed across four original engine configurations. Each run checked 49,440 individual body updates and the membership of each sleeping group.",
       "why": "Two bodies can be part of the same group before their surfaces touch. Moving a link just as the group goes to sleep can affect which neighbors wake up.",
-      "detail": "Our fixed starting timer changed 478 awake flags. All 72 scenarios finished in the same state. In one forced move the difference lasted 20 ticks. Giving the original the same starting timer reproduced our result exactly. The practical impact remains open."
+      "detail": "A three-tick shift on one cargo container changed an asteroid contact at 38.5 seconds, a ship contact at 43.6 seconds and later combat. A separate shift on 75 mines left every game event unchanged. Those are deliberate stress tests. We cannot infer the frequency of differences in real matches."
     },
     {
       "id": "graphics-entry-crystals",
@@ -4493,9 +4493,31 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Prepare the asteroid entrance crystals before they come into view",
-      "state": "A flight exposed an unprepared shader 34 seconds after loading. Drawing the crystals under five lighting setups identified four missing programs. A private change adds all four and keeps every earlier pipeline.",
+      "state": "All 1,509 requests in ten hardware tests used prepared pipelines. Each of five lighting setups ran with normal sampling and with four samples per pixel. The original Circle flight also passed with zero missing or late pipelines.",
       "why": "The background changes the number of lights and shadows on these crystals. A camera tour can miss the entire combination.",
-      "detail": "The shader appeared at a different time from a long frame. The frame pause remains a separate investigation. Testing continues with optional anti-aliasing and ordinary online play."
+      "detail": "The private package carries four additional programs and 20 more pipeline entries, including target changes. Every previous entry stayed intact. One 99 ms frame occurred with zero new pipelines, so the frame investigation continues."
+    },
+    {
+      "id": "physics-drag-impulse",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-20",
+      "size": "large",
+      "title": "Apply drag in the frame used by the original physics engine",
+      "state": "The new calculation matched all 5,120 direct comparisons bit for bit. The earlier version showed nonzero differences in 3,937 of those controlled cases. Most changes were small.",
+      "why": "A small change to the spin of a cargo container can change where a passing asteroid strikes it. The simulation and the network predictor need to agree on where the asteroid will go.",
+      "detail": "An independent replay checked 6,144 container updates across 96 launches. Motion and sleep timing matched. Two resting containers report a different sign on zero spin. This work is on a separate branch and has not reached the live game."
+    },
+    {
+      "id": "graphics-online-frame-pauses",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Separate first-flight pauses from server startup and shader work",
+      "state": "One 72 ms frame overlapped 64 ms of browser garbage collection. Another 45 ms interval had no collection. Both runs had continuous server updates after the opening ticks.",
+      "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
+      "detail": "A memory check now identifies which objects hold large buffers. A stereo music cache accounts for one group of them. We have no evidence yet that retaining those samples caused the long frame."
     }
   ],
   "log": [
@@ -10990,6 +11012,10 @@
     {
       "at": "2026-12-20T11:26:49Z",
       "what": "Now: Build 94 is live. We have resolved 90 of the 115 December review entries in private testing. The 25 remaining entries cover physics. We are checking a timer difference and a late shader before release."
+    },
+    {
+      "at": "2026-12-20T12:51:56Z",
+      "what": "Imported 6 items from tl-1220-1252.json (2 added, 4 updated): Verified ten hardware lighting cases and compared drag against 5,120 original results"
     }
   ],
   "playtest": {
