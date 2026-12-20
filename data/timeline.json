@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T18:37:39Z",
+  "updated": "2026-12-20T19:10:57Z",
   "now": {
     "at": "2026-12-20T18:37:39Z",
     "text": "Build 94 is live. Build 99 served all 4,298 files requested in 24 scenes. A reload timeout and the remaining full-suite checks still need review. The next rules branch has 15 entries open."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The working list has 15 open entries. Seven cover spatial queries and contacts and eight cover the solver. The start timer uses the documented fixed phase. The next review checks blast impulses and the order of collision work.",
+      "state": "The working list has 15 open entries. Seven cover spatial queries and contacts and eight cover the solver. The current review follows how the original engine builds constraint rows and decides which contacts to reuse.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The follow-up branch passed 285,292 comparisons, including 257,818 original answers, plus 1,352 checks across 111 files. The new area test also caught where a rock can pass a surface check yet fail a range check."
+      "detail": "In the latest focused solver check, 11 bodies ran through three poses and four updates in each of two scheduling modes. All 5,424 compared values agreed. The combined run also passed 148 tests across 17 files."
     },
     {
       "id": "effects-finish-line",
@@ -4559,7 +4559,7 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Verify correction and contact changes against recorded matches",
-      "state": "Build 99 passed all 14,660 replay updates across four engines. The full test run is still underway. It flagged a home-ring test that fed recorded velocities to one solver and required the other to calculate them.",
+      "state": "Build 99 passed all 14,660 replay updates across four engines. The full run flagged two issues so far. The home-ring comparison now checks both recorded and calculated approaches. A high-latency crowd test still exceeds its limit.",
       "why": "When an inactive object returns, a replay must restore the same collision history as the running game.",
       "detail": "The archived approach remains intact. A second test runs the original drag calculation between solver steps. Both approaches retained all 64 contacts across 16 consecutive updates. The original engine verified 72 home-ring trajectories. The corrected tests and both type checks passed."
     },
@@ -4614,9 +4614,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Use the rotating asteroid’s actual surface for area hits",
-      "state": "In a focused set of 64 queries and a broader sample of 3,303, both the hit decisions and the measured surface values agreed with the original engine. The damage path now uses the rotated height. The separate push path is being checked.",
+      "state": "The candidate now uses the original surface contact for a blast’s push and spin. At the first changed push in each of three match recordings, both the point and direction matched the original engine exactly.",
       "why": "An asteroid’s bounds can sit above or below the play plane as the body turns. That height changes the strength of an explosion even when the contact decision stays the same.",
-      "detail": "One molten field reached a rock’s surface, but the centre was 0.0036 units outside its range. A cloak field had a similar case. The old recorded matches return when only the old area behavior is restored. Four trajectories change with the repair, including two with changes confined to event positions."
+      "detail": "The surface check agreed on all 64 focused cases and a separate sample of 3,303. One molten field touched the surface but fell 0.0036 units short of the distance required to apply its effect. Repeating the recordings gave the same results. The recorded controls did not change."
     },
     {
       "id": "net-single-peer-drop",
@@ -4636,9 +4636,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Verify the packaged scenes and both split-screen views",
-      "state": "Build 99 supplied all 4,298 requested files across 24 scenes. In the hardware pipeline test, all 4,172 requests were ready and listed. Both split-screen headers matched through six checks.",
+      "state": "The standard loading run served all 3,240 files across 22 scenes. Its only pipeline warning came from the ship gallery, which opens without a loading screen. There were no missing files or message display errors.",
       "why": "Every scene needs its own assets and render setup. A missing effect may be invisible until its first appearance.",
-      "detail": "The fast asset sweep produced 34 loading warnings before use. The ordinary loading path has a separate check. In split screen, all 5,529,600 compared pixels matched. A forced device loss restored successfully."
+      "detail": "The accelerated run served 4,298 files in 24 scenes. All 4,172 hardware pipeline requests were ready. Across six split-screen checks all 5,529,600 compared pixels matched. A forced device loss restored successfully."
     },
     {
       "id": "net-tab-reload-99",
@@ -4647,9 +4647,20 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Confirm steering after tab return, death and reload",
-      "state": "The first browser completed the short absence, 30-second cover, relaunch and reload. A second test passed cover and relaunch but timed out waiting for the server to confirm steering after reload.",
+      "state": "On the repeat run, the host stayed near 60 Hz. After a death and 132 updates of bot cover, the original seat returned. The server confirmed steering in 100 ms and 97 ms on the two checks. After reload the confirmation took 572 ms.",
       "why": "A locally responsive ship can mask an input that the server has not received or applied yet.",
-      "detail": "The failed test recorded 56 server updates in three seconds. The input reached the page promptly. A fresh test keeps the original timeout and measures the server throughout the match."
+      "detail": "The first run timed out after three seconds in which the server advanced only 56 updates. The repeat kept the same timeout. A separate experiment tests when a slow client can safely restart a correction without delaying a pending hit."
+    },
+    {
+      "id": "net-crowd-steering",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Reduce visible corrections in crowded fights at high latency",
+      "state": "Two independent runs each saw 32 visible easing corrections across six of 22 bots in 20 seconds at 200 ms latency. The rate of 96 per minute exceeded the limit of 90. Neither run had an abrupt snap. At 100 ms there were no visible corrections.",
+      "why": "After the last confirmed steering input, a scout can reverse direction while a distant viewer still expects full thrust. The error grows with the time left to predict.",
+      "detail": "Both runs measured the same 95th percentile position errors of 0.25 units at 100 ms and 2.451 at 200 ms. The current experiment keeps the six confirmed inputs, the bots’ decisions and the network budget unchanged."
     }
   ],
   "log": [
@@ -11200,6 +11211,10 @@
     {
       "at": "2026-12-20T18:37:39Z",
       "what": "Now: Build 94 is live. Build 99 served all 4,298 files requested in 24 scenes. A reload timeout and the remaining full-suite checks still need review. The next rules branch has 15 entries open."
+    },
+    {
+      "at": "2026-12-20T19:10:57Z",
+      "what": "Imported 7 items from tl-1220-1911.json (1 added, 6 updated): Verified explosion contacts, standard loading and tab return. Traced a high latency crowd regression."
     }
   ],
   "playtest": {
