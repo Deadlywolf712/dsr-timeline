@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T01:56:48Z",
+  "updated": "2026-12-20T02:30:42Z",
   "now": {
     "at": "2026-12-20T01:56:48Z",
     "text": "Build 90 is live. Build 93 passed both tab return checks and the isolated launch. Full integration testing continues. A later branch corrects a missed Frozen field in Escape Run."
@@ -3400,9 +3400,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The latest private comparison passed 116,978 scenarios in 40 groups and 1,214 tests across 99 files. In the 7,490 new cone cases, all 3,217 hits matched the original contact point, depth and armor face where applicable.",
+      "state": "The December review has 37 of 115 entries left. The latest private run passed 130,183 comparisons in 41 groups, including 100,863 original-engine answers. It also passed 1,220 tests in 100 files.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "87,658 comparisons use original engine results. The same effect can generate many test cases. The latest cone work is in a separate branch for the next release after 93. The fixed December review tracks 50 remaining physics questions."
+      "detail": "Since the 50-entry update, six functions gained comparison coverage and seven were identified as engine paths outside the current collision setup. The other 37 cover 16 contact and query functions, 13 sleep and wake functions and eight solver functions. Multiple functions can affect a single rule."
     },
     {
       "id": "effects-finish-line",
@@ -4372,9 +4372,20 @@
       "since": "2026-12-20",
       "size": "large",
       "title": "Check the correct hull at a nebula boundary",
-      "state": "The old calculation missed a Consul entering a Frozen field during a saved Escape Run. The original engine measured a gap of 9.988804 with a limit of 10. Changing just that one decision back restored all 4,800 recorded updates.",
+      "state": "Three missed field contacts explain all changed checks in two saved matches. One was a Frozen effect during Escape Run. Two were Fiery effects on Cross. All three were inside the ten-unit limit in the original engine.",
       "why": "A tiny difference at the edge can refresh a status for an extra update. This encounter changed the timer first.",
-      "detail": "A private solver matched 35,880 contour cases and two 13,440-case sets on tilted and level shapes. A separate checker replayed 13,205 selected cases against the supplied engine. On a laptop the exhaustive version cost 3.19 ms for 24 ships near a cloak edge. The latest bounded version took 0.038 ms. The older approximate check took 0.019 ms. These are costs for this grouping only. Checking replay and performance before release."
+      "detail": "The old simulation failed the three recorded positions and passed 12 nearby controls. The new build passed all 15. Restoring the old decisions alone recovered all previous recorded checks through 25,800 updates. Two test machines agreed on the new 46,410-entry simulation fingerprint and the four replay input streams."
+    },
+    {
+      "id": "tools-review-freeplay",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Explain two changed Freeplay recordings",
+      "state": "At update 10, one pilot's movement changed by a single step of 32-bit precision. Reverting just the avoidance sweep reproduced the old fingerprints for both seeds over 1,800 updates each.",
+      "why": "Updating an expected result needs evidence that the intended gameplay change accounts for the difference.",
+      "detail": "The wreck direction test keeps its tolerance and checks both its synthetic input and the corresponding game position. The Xeon passed all 109 selected tests including the check against the supplied mine models. The laptop passed 108 and skipped that one asset check."
     }
   ],
   "log": [
@@ -10773,6 +10784,10 @@
     {
       "at": "2026-12-20T01:56:48Z",
       "what": "Now: Build 90 is live. Build 93 passed both tab return checks and the isolated launch. Full integration testing continues. A later branch corrects a missed Frozen field in Escape Run."
+    },
+    {
+      "at": "2026-12-20T02:30:42Z",
+      "what": "Imported 3 items from tl-1220-0230.json (1 added, 2 updated): Traced all three recorded field changes and narrowed the December physics review to 37 open functions"
     }
   ],
   "playtest": {
