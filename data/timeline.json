@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T20:56:05Z",
+  "updated": "2026-12-20T21:35:13Z",
   "now": {
     "at": "2026-12-20T20:56:05Z",
     "text": "Build 94 is live. Build 100 is in private verification. The review list has 10 open entries. All six failures from Build 99 have passing focused checks."
@@ -4558,10 +4558,10 @@
       "area": "netcode",
       "since": "2026-12-20",
       "size": "medium",
-      "title": "Verify correction and contact changes against recorded matches",
-      "state": "Build 99 finished with 27,960 passes, six failures and 193 skips across 2,828 files. All six failures passed focused checks on the follow-up branch. Build 100 is in private verification. Build 94 remains live.",
-      "why": "When an inactive object returns, a replay must restore the same collision history as the running game.",
-      "detail": "The busy-worker Crown fight passed together with 82 other checks. The release comparison also passed 743 checks across 38 files. Both network size measurements stayed unchanged. Cross-browser comparisons and the complete new release run are pending."
+      "title": "Check multiplayer timing and replays under load",
+      "state": "Build 100 reached four predicting clients twice with 24 connections on a six-core test budget. Build 99 reached three in this test. Five one-minute runs held 59.99 to 60.01 Hz with no lost simulation time or hard corrections. The complete release run is pending. Build 94 remains live.",
+      "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
+      "detail": "A separate browser test with 23 peers matched 1,492 checks. All 166 input changes reached the next measured frame, with no lost or ambiguous inputs. The longest browser frame was 53.21 ms. These tests cover a local network."
     },
     {
       "id": "physics-registration-modes",
@@ -4727,6 +4727,17 @@
       "state": "Each test relay now waits for its own assigned port. An occupied port causes a clear failure before traffic starts. Eight concurrent relays delivered 1,464 packets and dropped the expected 136.",
       "why": "Picking a random port could send test traffic straight to the receiving socket. That would make a real network test report misleading results.",
       "detail": "Both child process startup checks and a deliberate port collision passed. The original loss sequence and jitter checks remain in place."
+    },
+    {
+      "id": "physics-asteroid-projectile",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Check where projectiles meet rotating asteroids",
+      "state": "A follow-up to Build 100 matched all 47,322 fields from 7,200 original queries. The cases include grazing shots and 413 impacts that started in contact.",
+      "why": "A projectile can hit the right asteroid and still explode in the wrong place. The impact point can change what happens to nearby ships.",
+      "detail": "During five recorded matches, all 9,898 original hit or miss decisions agreed with the previous code. Of the 6,175 selected hits, 63 had a distance error over 0.01 world units. Three recordings changed after the correction. Their inputs are unchanged. The new outcomes are under review."
     }
   ],
   "log": [
@@ -11309,6 +11320,10 @@
     {
       "at": "2026-12-20T20:56:05Z",
       "what": "Now: Build 94 is live. Build 100 is in private verification. The review list has 10 open entries. All six failures from Build 99 have passing focused checks."
+    },
+    {
+      "at": "2026-12-20T21:35:13Z",
+      "what": "Imported 2 items from tl-1220-2135.json (1 added, 1 updated): Measured four predicting clients with 24 connections. Added original projectile checks for rotating asteroids."
     }
   ],
   "playtest": {
