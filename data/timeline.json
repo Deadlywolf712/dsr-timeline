@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T21:35:19Z",
+  "updated": "2026-12-20T22:06:20Z",
   "now": {
     "at": "2026-12-20T21:35:19Z",
     "text": "Build 94 is live. Build 100 is in private verification. The rule and physics review has 10 open entries. A separate projectile correction is in replay testing."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The review list is down from 15 to 10. Two entries cover world queries, five cover finding and processing contacts and three cover the solver. The current candidate passed 285,292 comparisons across 45 groups, including 257,818 original answers, and 1,358 tests across 111 files.",
+      "state": "Ten review entries remain. The follow-up branch passed 292,492 comparisons across 46 groups, including 265,018 original answers. It also passed 1,359 tests in 111 files. A new player shield calculation is in independent testing.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "One entry closed after a 24-body comparison of 2,988 motion, row and impulse values. The review traced four others to optional engine paths with no use found in the shipped game. The checker now reports a new cacheless contact for review. All 541 original setup records retained both links to their contact cache."
+      "detail": "The old shield calculation had 633 misses and 118 extra hits in 7,200 deliberately difficult shots. The new calculation matched the original in all of them. During recorded matches the previous hit decisions already matched on all 7,723 queries. Only two selected hits had a distance difference over 0.01 units. The new shield tests are separate from the total above."
     },
     {
       "id": "effects-finish-line",
@@ -4559,9 +4559,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check multiplayer timing and replays under load",
-      "state": "Build 100 reached four predicting clients twice with 24 connections on a six-core test budget. Build 99 reached three in this test. Five one-minute runs held 59.99 to 60.01 Hz with no lost simulation time or hard corrections. The complete release run is pending. Build 94 remains live.",
+      "state": "Build 100 passed nine focused jobs. The complete regression run is underway. The multiplayer review matched 25,695 checks across 13 test windows with 24 connections. The server lost no simulation time. The tests recorded no hard corrections.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
-      "detail": "A separate browser test with 23 peers matched 1,492 checks. All 166 input changes reached the next measured frame, with no lost or ambiguous inputs. The longest browser frame was 53.21 ms. These tests cover a local network."
+      "detail": "An impaired player received 6.2 to 6.9 complete updates per second. The other 23 stayed above 58.7 in both impaired intervals. Recovery exceeded 58.6. Three observers each had one incomplete update. A separate one-minute browser run had one 34 ms frame and none over 50 ms."
     },
     {
       "id": "physics-registration-modes",
@@ -4735,9 +4735,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check where projectiles meet rotating asteroids",
-      "state": "A follow-up to Build 100 matched all 47,322 fields from 7,200 original queries. The cases include grazing shots and 413 impacts that started in contact.",
+      "state": "Both test machines agreed on 46,410 state checks and all five new recordings. The original engine matched 54,448 fields across 9,898 asteroid queries during the updated matches.",
       "why": "A projectile can hit the right asteroid and still explode in the wrong place. The impact point can change what happens to nearby ships.",
-      "detail": "During five recorded matches, all 9,898 original hit or miss decisions agreed with the previous code. Of the 6,175 selected hits, 63 had a distance error over 0.01 world units. Three recordings changed after the correction. Their inputs are unchanged. The new outcomes are under review."
+      "detail": "Restoring only the previous projectile calculation recovered every prior recording. In the three changed matches, the original contact point with the previous travel distance reproduced the updated result on the first differing tick. The first visible changes affect beam length and hit effects."
     }
   ],
   "log": [
@@ -11328,6 +11328,10 @@
     {
       "at": "2026-12-20T21:35:19Z",
       "what": "Now: Build 94 is live. Build 100 is in private verification. The rule and physics review has 10 open entries. A separate projectile correction is in replay testing."
+    },
+    {
+      "at": "2026-12-20T22:06:20Z",
+      "what": "Imported 3 items from tl-1220-2206.json (3 updated): Verified isolation for a slow connection. Located the first changed asteroid hits and checked shield impacts on all 15 playable ships."
     }
   ],
   "playtest": {
