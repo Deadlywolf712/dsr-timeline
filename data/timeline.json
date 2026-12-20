@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T02:30:46Z",
+  "updated": "2026-12-20T03:02:41Z",
   "now": {
     "at": "2026-12-20T02:30:46Z",
     "text": "Build 90 is live. The Build 93 checks are in progress. The next private rules branch has 37 open functions in the December review and 130,183 comparison cases."
@@ -2040,6 +2040,160 @@
           "state": "Both original sorting functions matched the simulator on 10,800 visits across 60 lists and all 136 links between simulation cells. Eight deliberate ordering errors failed the comparison.",
           "why": "When several objects push the same ship, solving the contacts in another order can change the result.",
           "detail": "A separate test found 39 cases where contacts for two different body pairs shared the same two shape keys. The recorder checks now reject swapping these references in either direction. Treatment of duplicate parent records and changes of cell remain open."
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T02:57:38Z",
+      "from": "a313d1136",
+      "to": "3c8bb7249",
+      "commits": 47,
+      "title": "Landing 70 · Resolve ship contacts, steering and contested pickup order",
+      "detail": "The Grappler slow checks armor and the rigid hull. AI avoidance uses the measured contact depth. Trader targeting keeps the direction of the beam. A departing pilot no longer changes which teammate gets contested ore. Held pictures preserve the previous instance buffers. The refresh estimator reuses its measurements.",
+      "proof": "27,811 tests in 2,815 files passed after checking and correcting six test failures. The Rust gateway passed 132 tests. All four replay engines agreed over 14,660 updates. The Windows startup test lost 277 ms of local server time before launch. In the six-core multiplayer lane the test stopped at three predicting peers under CPU load. The 12-core lane supported four.",
+      "completedItems": [
+        {
+          "id": "gpu-empty-outlines",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Skip empty outlines and idle effect transforms",
+          "state": "In one Cross flight, 1.46 million of 1.49 million outline checks found both batches empty. Under similar occupancy the revised CPU work for outlines fell from 16.9 to 9.6 microseconds per benchmark frame.",
+          "why": "A batch needs to be ready when an effect returns. Preparing every empty one also costs time in frames where it draws nothing.",
+          "detail": "The hardware comparison checked 4,065 frames with no differences in visible objects, transforms, counts or resource bindings and no missed draws. During the flight, 1.39 million empty transforms were skipped. The timing improvement is measured for these two operations alone."
+        },
+        {
+          "id": "gpu-light-buffer-transfer",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Compare lighting independently of the scene engine",
+          "state": "The new light buffer produced the same 4,608 bytes as before on 72 light records. Chrome WebGPU and native Rust wgpu evaluated 9,216 points on the same GPU. The maximum difference in any linear color channel was below one millionth.",
+          "why": "The light on a moving ship must follow its current pose and view, including while a network correction is fading. A replacement renderer needs those same inputs.",
+          "detail": "Both paths agreed on which light sets applied. Twenty points at a line light’s exact radius differed between zero and an amount below 0.000000011. A separate test moved a ship to another storage row and reused the first. Neither view inherited the other object’s offset. This checks one lighting function and gives no overall speed comparison."
+        },
+        {
+          "id": "physics-mine-reregister",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Recheck an initial mine overlap when collision is enabled again",
+          "state": "In a controlled mine test the original engine resumed contact after re-registration. Our earlier code still ignored it. Nine checks caught the discrepancy. The new code passed the contact, sleep, state transfer and full-update checks.",
+          "why": "If collision is registered again when an EMP ends, the old exception for objects that overlapped at creation should no longer apply.",
+          "detail": "The check used 96 controlled reference scenes with two or three spheres and four distances. The mine’s ordinary delayed arming has its own control case. The frequency of this unusual starting arrangement in a match is unknown."
+        },
+        {
+          "id": "tools-inherited-activity",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Check which settings a new object inherits from its parent",
+          "state": "The original engine delivered all 24,576 expected notifications for 4,096 combinations of activity, updating and visibility. Initializing the same children again produced no duplicate notifications.",
+          "why": "Hiding a ship can suppress its muzzle flash while a projectile it has already fired stays visible. The result depends on where the effect was created.",
+          "detail": "The content check covered 56,814 base objects in 3,194 packages. Of 329 links under a parent that can hide them, 327 were warp or visibility effects. Two came from a HUD mockup. The check covers the supplied content."
+        },
+        {
+          "id": "tools-mine-child-timing",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-19",
+          "size": "small",
+          "title": "Catch a Hunter Mine that shuts down one update early or late",
+          "state": "The last possible damage area can start 13 updates after fuse expiry. It stops on update 14 and disappears with the mine on update 20. A chase due on update 14 cannot create a fresh area.",
+          "why": "A client waiting for confirmation of a mine’s removal must never keep dealing damage through its child.",
+          "detail": "Both new tests passed in the server and prediction checks. Both detected a one-update shift in either direction in separate test builds. These were controlled boundary checks, with no gameplay timing change."
+        },
+        {
+          "id": "rules-trader-beam",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Let Defense Transfer reach the intended teammate",
+          "state": "A Trader could give bonuses to a Vindicator behind the beam instead of the teammate in front. The new targeting matches all 27,560 hit decisions from the original engine, including 10,169 hits.",
+          "why": "A beam that starts inside an ally and travels outward should be able to leave that ally. Reversing the beam should hit them immediately.",
+          "detail": "The initial repair passed 13,460 cases and missed 630 in the expanded set. Correcting the beam direction and the hull calculation resolved those decisions. The largest remaining difference in hit distance is 0.041 game units on the rotated set. These deliberately difficult examples do not measure how often this happens in a match."
+        },
+        {
+          "id": "rules-pickup-departure",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-19",
+          "size": "small",
+          "title": "Preserve contested ore order when a different pilot leaves",
+          "state": "Removing a pilot at another pickup could change who got ten ore and who got five. The fix passed 105 checks and both type checks, including a network update and a restored copy of the encounter.",
+          "why": "A pilot elsewhere in the match disconnecting should never change the order already established by a pickup.",
+          "detail": "Two of four controls failed before the repair. Tests cover equal and unequal starting positions, both orders of packet creation and more than one departure. The separate extra sound for an empty transfer remains open."
+        },
+        {
+          "id": "rules-grappler-slow",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Check the Grappler slow against armor and rigid contacts",
+          "state": "The previous build missed 339 slow contacts and added 240 in a 6,075-case boundary test. The current experiment agrees with all 6,075 expected decisions. Four gameplay tests failed on the old code and now pass.",
+          "why": "The slowing field can reach two different shapes while shields are down. A targeting error can wrongly slow a pilot or let the pilot escape an effect.",
+          "detail": "The reference combines separate original measurements of the rigid body and armor at the same poses. The game test runs the ordinary effect filter. A separate sample checked 25,920 placements across all 18 armor meshes. All decisions matched, along with the selected triangle, point and depth on 12,207 contacts. These cases target difficult boundaries and do not measure error rates in live matches."
+        },
+        {
+          "id": "rules-ai-approach",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Verify AI steering when a ship approaches a Vindicator",
+          "state": "An archived 24-player match changed on update 11. Only one pilot's steering inputs and velocity differed at that moment. Returning just the old AI code reproduced the previous state at every update through 1,200.",
+          "why": "Navigation uses the depth of an overlap. Two calculations can agree on a hit and still send the pilot in slightly different directions.",
+          "detail": "All 60 recorded approaches match the original endpoints, depth and steering calculation. The first three are permanent tests. Across five longer matches, restoring just the old AI and area queries reproduces the previous results. Both fighting workers still show 28 own hits with none withdrawn."
+        },
+        {
+          "id": "tools-refresh-estimator",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Measure allocation in the display refresh estimator",
+          "state": "Reusing the ordered refresh measurements preserved all 513,000 draw decisions. The later version passed the warm and cold allocation checks on the laptop and Xeon. The earlier release also passed a separate 150-test rerun on the 9900X.",
+          "why": "A pacing change needs to preserve which pictures are drawn as well as the reported display rate.",
+          "detail": "Across 160,000 timestamps on the laptop the median meter time went from 31.0 to 19.4 milliseconds. This measures the estimator alone. The first alternative was slower and was discarded. Compiler timing can still affect allocation measurements."
+        },
+        {
+          "id": "tools-steering-replay",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-19",
+          "size": "medium",
+          "title": "Explain the new steering and aiming results in five saved matches",
+          "state": "Two independent recordings agreed on all 22,140 updates. Four match recordings changed on the private branch. Duel remained identical. The first differences were steering and velocity.",
+          "why": "An updated reference should preserve evidence of why the previous match changed.",
+          "detail": "The original engine selected the same armor triangle, position and contact depth as the new code in the later Conquest event. Split-screen first changed state at update 10. Its scripted pilot first changed a saved command at update 1,065. The revised files passed playback and navigation checks. All four replay engines agreed over 14,660 updates."
+        },
+        {
+          "id": "tools-93-ready",
+          "lane": "building",
+          "area": "tools-and-tests",
+          "since": "2026-12-20",
+          "size": "large",
+          "title": "Exercise the new physics and steering build on real hardware",
+          "state": "All 22 normal launch scenes passed. The game served 3,240 requested files in this run. Split-screen controls passed four input changes and both score headers matched in six captures. Tab return passed on Windows and Linux, including a death during cover on Linux.",
+          "why": "An accurate simulation still needs smooth loading, uninterrupted controls, and consistent graphics across devices.",
+          "detail": "The isolated Windows check passed all 87 steps. The host lost 277 ms at startup, before launch. One of 628 frames took 59.5 ms in play. The 24-scene asset check and the normal launch run measure different things. The full integration suite flagged four shared values for review. Three are scalar constants. Alternating casts in two worlds left the geometry buffer unchanged. The audit and new test passed with 36 checks and both type checks. The full suite is still running."
+        },
+        {
+          "id": "tools-review-freeplay",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Explain two changed Freeplay recordings",
+          "state": "At update 10, one pilot's movement changed by a single step of 32-bit precision. Reverting just the avoidance sweep reproduced the old fingerprints for both seeds over 1,800 updates each.",
+          "why": "Updating an expected result needs evidence that the intended gameplay change accounts for the difference.",
+          "detail": "The wreck direction test keeps its tolerance and checks both its synthetic input and the corresponding game position. The Xeon passed all 109 selected tests including the check against the supplied mine models. The laptop passed 108 and skipped that one asset check."
         }
       ]
     }
@@ -4179,17 +4333,6 @@
       "detail": "The experiment remains outside the build. It did not show consistent frame-time savings. A box shared with a different mesh would also need clearer ownership before being rebuilt on demand."
     },
     {
-      "id": "gpu-empty-outlines",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Skip empty outlines and idle effect transforms",
-      "state": "In one Cross flight, 1.46 million of 1.49 million outline checks found both batches empty. Under similar occupancy the revised CPU work for outlines fell from 16.9 to 9.6 microseconds per benchmark frame.",
-      "why": "A batch needs to be ready when an effect returns. Preparing every empty one also costs time in frames where it draws nothing.",
-      "detail": "The hardware comparison checked 4,065 frames with no differences in visible objects, transforms, counts or resource bindings and no missed draws. During the flight, 1.39 million empty transforms were skipped. The timing improvement is measured for these two operations alone."
-    },
-    {
       "id": "gpu-crown-collection",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -4199,28 +4342,6 @@
       "state": "A repeat of the Crown browser flight reached 51.28 ms on its longest frame. Memory collection covered 46.17 ms of that interval. The worker took 3.72 ms to deliver its result.",
       "why": "A pilot can see a pause even when the server and simulation worker stay on time. A good average can hide that pause.",
       "detail": "The earlier 94.9 ms frame and this one show that cleanup costs can vary. The new trace caught a major collection that took about 44 ms and reduced the used JavaScript heap by about 21 MB. Its largest phases included relocating objects and following references between JavaScript and browser objects. The timing still needs work."
-    },
-    {
-      "id": "gpu-light-buffer-transfer",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Compare lighting independently of the scene engine",
-      "state": "The new light buffer produced the same 4,608 bytes as before on 72 light records. Chrome WebGPU and native Rust wgpu evaluated 9,216 points on the same GPU. The maximum difference in any linear color channel was below one millionth.",
-      "why": "The light on a moving ship must follow its current pose and view, including while a network correction is fading. A replacement renderer needs those same inputs.",
-      "detail": "Both paths agreed on which light sets applied. Twenty points at a line light’s exact radius differed between zero and an amount below 0.000000011. A separate test moved a ship to another storage row and reused the first. Neither view inherited the other object’s offset. This checks one lighting function and gives no overall speed comparison."
-    },
-    {
-      "id": "physics-mine-reregister",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Recheck an initial mine overlap when collision is enabled again",
-      "state": "In a controlled mine test the original engine resumed contact after re-registration. Our earlier code still ignored it. Nine checks caught the discrepancy. The new code passed the contact, sleep, state transfer and full-update checks.",
-      "why": "If collision is registered again when an EMP ends, the old exception for objects that overlapped at creation should no longer apply.",
-      "detail": "The check used 96 controlled reference scenes with two or three spheres and four distances. The mine’s ordinary delayed arming has its own control case. The frequency of this unusual starting arrangement in a match is unknown."
     },
     {
       "id": "tools-contact-boundaries",
@@ -4234,50 +4355,6 @@
       "detail": "No duplicate parent was found at the sampled stages before collision, after collision or after solving. The internal list immediately before sorting still needs separate evidence. Child shape keys are allowed to repeat across different parents."
     },
     {
-      "id": "tools-inherited-activity",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Check which settings a new object inherits from its parent",
-      "state": "The original engine delivered all 24,576 expected notifications for 4,096 combinations of activity, updating and visibility. Initializing the same children again produced no duplicate notifications.",
-      "why": "Hiding a ship can suppress its muzzle flash while a projectile it has already fired stays visible. The result depends on where the effect was created.",
-      "detail": "The content check covered 56,814 base objects in 3,194 packages. Of 329 links under a parent that can hide them, 327 were warp or visibility effects. Two came from a HUD mockup. The check covers the supplied content."
-    },
-    {
-      "id": "tools-mine-child-timing",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-19",
-      "size": "small",
-      "title": "Catch a Hunter Mine that shuts down one update early or late",
-      "state": "The last possible damage area can start 13 updates after fuse expiry. It stops on update 14 and disappears with the mine on update 20. A chase due on update 14 cannot create a fresh area.",
-      "why": "A client waiting for confirmation of a mine’s removal must never keep dealing damage through its child.",
-      "detail": "Both new tests passed in the server and prediction checks. Both detected a one-update shift in either direction in separate test builds. These were controlled boundary checks, with no gameplay timing change."
-    },
-    {
-      "id": "rules-trader-beam",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Let Defense Transfer reach the intended teammate",
-      "state": "A Trader could give bonuses to a Vindicator behind the beam instead of the teammate in front. The new targeting matches all 27,560 hit decisions from the original engine, including 10,169 hits.",
-      "why": "A beam that starts inside an ally and travels outward should be able to leave that ally. Reversing the beam should hit them immediately.",
-      "detail": "The initial repair passed 13,460 cases and missed 630 in the expanded set. Correcting the beam direction and the hull calculation resolved those decisions. The largest remaining difference in hit distance is 0.041 game units on the rotated set. These deliberately difficult examples do not measure how often this happens in a match."
-    },
-    {
-      "id": "rules-pickup-departure",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-19",
-      "size": "small",
-      "title": "Preserve contested ore order when a different pilot leaves",
-      "state": "Removing a pilot at another pickup could change who got ten ore and who got five. The fix passed 105 checks and both type checks, including a network update and a restored copy of the encounter.",
-      "why": "A pilot elsewhere in the match disconnecting should never change the order already established by a pickup.",
-      "detail": "Two of four controls failed before the repair. Tests cover equal and unequal starting positions, both orders of packet creation and more than one departure. The separate extra sound for an empty transfer remains open."
-    },
-    {
       "id": "tools-cross-startup",
       "lane": "building",
       "area": "tools-and-tests",
@@ -4289,50 +4366,6 @@
       "detail": "The second run covered 3,602 frames. The two longest browser gaps, about 42 and 50 milliseconds, overlapped major memory cleanup. The first run lost no more host time during flight. The loading problem on the shared computer remains open."
     },
     {
-      "id": "rules-grappler-slow",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Check the Grappler slow against armor and rigid contacts",
-      "state": "The previous build missed 339 slow contacts and added 240 in a 6,075-case boundary test. The current experiment agrees with all 6,075 expected decisions. Four gameplay tests failed on the old code and now pass.",
-      "why": "The slowing field can reach two different shapes while shields are down. A targeting error can wrongly slow a pilot or let the pilot escape an effect.",
-      "detail": "The reference combines separate original measurements of the rigid body and armor at the same poses. The game test runs the ordinary effect filter. A separate sample checked 25,920 placements across all 18 armor meshes. All decisions matched, along with the selected triangle, point and depth on 12,207 contacts. These cases target difficult boundaries and do not measure error rates in live matches."
-    },
-    {
-      "id": "rules-ai-approach",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Verify AI steering when a ship approaches a Vindicator",
-      "state": "An archived 24-player match changed on update 11. Only one pilot's steering inputs and velocity differed at that moment. Returning just the old AI code reproduced the previous state at every update through 1,200.",
-      "why": "Navigation uses the depth of an overlap. Two calculations can agree on a hit and still send the pilot in slightly different directions.",
-      "detail": "All 60 recorded approaches match the original endpoints, depth and steering calculation. The first three are permanent tests. Across five longer matches, restoring just the old AI and area queries reproduces the previous results. Both fighting workers still show 28 own hits with none withdrawn."
-    },
-    {
-      "id": "tools-refresh-estimator",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Measure allocation in the display refresh estimator",
-      "state": "Reusing the ordered refresh measurements preserved all 513,000 draw decisions. The later version passed the warm and cold allocation checks on the laptop and Xeon. The earlier release also passed a separate 150-test rerun on the 9900X.",
-      "why": "A pacing change needs to preserve which pictures are drawn as well as the reported display rate.",
-      "detail": "Across 160,000 timestamps on the laptop the median meter time went from 31.0 to 19.4 milliseconds. This measures the estimator alone. The first alternative was slower and was discarded. Compiler timing can still affect allocation measurements."
-    },
-    {
-      "id": "tools-steering-replay",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-19",
-      "size": "medium",
-      "title": "Explain the new steering and aiming results in five saved matches",
-      "state": "Two independent recordings agreed on all 22,140 updates. Four match recordings changed on the private branch. Duel remained identical. The first differences were steering and velocity.",
-      "why": "An updated reference should preserve evidence of why the previous match changed.",
-      "detail": "The original engine selected the same armor triangle, position and contact depth as the new code in the later Conquest event. Split-screen first changed state at update 10. Its scripted pilot first changed a saved command at update 1,065. The revised files passed playback and navigation checks. All four replay engines agreed over 14,660 updates."
-    },
-    {
       "id": "rules-cone-surface",
       "lane": "building",
       "area": "rules",
@@ -4342,17 +4375,6 @@
       "state": "The prior code disagreed with the original on 902 of 47,800 cone placements. The new calculation matched every hit decision. Six gameplay tests caught the old errors, including an EMP outside its reach, a healing field that missed and a final Sabotage pulse that left a status behind.",
       "why": "The original engine trims the cone tip and its corners before rounding the surface. A small error there can disable a pilot just outside the intended area.",
       "detail": "The area test compared 71,232 placements across 46 cone effects with the original geometry results passed through the same game filters and falloff. The old calculation added 3,607 contacts and missed 28. The new one matched the comparison. These deliberately difficult placements do not estimate error frequency in ordinary matches."
-    },
-    {
-      "id": "tools-93-ready",
-      "lane": "building",
-      "area": "tools-and-tests",
-      "since": "2026-12-20",
-      "size": "large",
-      "title": "Exercise the new physics and steering build on real hardware",
-      "state": "All 22 normal launch scenes passed. The game served 3,240 requested files in this run. Split-screen controls passed four input changes and both score headers matched in six captures. Tab return passed on Windows and Linux, including a death during cover on Linux.",
-      "why": "An accurate simulation still needs smooth loading, uninterrupted controls, and consistent graphics across devices.",
-      "detail": "The isolated Windows check passed all 87 steps. The host lost 277 ms at startup, before launch. One of 628 frames took 59.5 ms in play. The 24-scene asset check and the normal launch run measure different things. The full integration suite flagged four shared values for review. Three are scalar constants. Alternating casts in two worlds left the geometry buffer unchanged. The audit and new test passed with 36 checks and both type checks. The full suite is still running."
     },
     {
       "id": "tools-browser-tasks",
@@ -4375,17 +4397,6 @@
       "state": "Three missed field contacts explain all changed checks in two saved matches. One was a Frozen effect during Escape Run. Two were Fiery effects on Cross. All three were inside the ten-unit limit in the original engine.",
       "why": "A tiny difference at the edge can refresh a status for an extra update. This encounter changed the timer first.",
       "detail": "The old simulation failed the three recorded positions and passed 12 nearby controls. The new build passed all 15. Restoring the old decisions alone recovered all previous recorded checks through 25,800 updates. Two test machines agreed on the new 46,410-entry simulation fingerprint and the four replay input streams."
-    },
-    {
-      "id": "tools-review-freeplay",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Explain two changed Freeplay recordings",
-      "state": "At update 10, one pilot's movement changed by a single step of 32-bit precision. Reverting just the avoidance sweep reproduced the old fingerprints for both seeds over 1,800 updates each.",
-      "why": "Updating an expected result needs evidence that the intended gameplay change accounts for the difference.",
-      "detail": "The wreck direction test keeps its tolerance and checks both its synthetic input and the corresponding game position. The Xeon passed all 109 selected tests including the check against the supplied mine models. The laptop passed 108 and skipped that one asset check."
     }
   ],
   "log": [
@@ -10792,6 +10803,10 @@
     {
       "at": "2026-12-20T02:30:46Z",
       "what": "Now: Build 90 is live. The Build 93 checks are in progress. The next private rules branch has 37 open functions in the December review and 130,183 comparison cases."
+    },
+    {
+      "at": "2026-12-20T03:02:41Z",
+      "what": "Landed a313d1136..3c8bb7249 (47 commits): Landing 70 · Resolve ship contacts, steering and contested pickup order [removed gpu-empty-outlines, gpu-light-buffer-transfer, physics-mine-reregister, tools-inherited-activity, tools-mine-child-timing, rules-trader-beam, rules-pickup-departure, rules-grappler-slow, rules-ai-approach, tools-refresh-estimator, tools-steering-replay, tools-93-ready, tools-review-freeplay]"
     }
   ],
   "playtest": {
