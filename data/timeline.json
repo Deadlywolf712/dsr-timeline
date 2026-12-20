@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T17:35:45Z",
+  "updated": "2026-12-20T18:37:34Z",
   "now": {
     "at": "2026-12-20T17:35:45Z",
     "text": "Build 94 is live. Build 99 matched across four engines on 14,660 updates. The follow-up branch has 15 review entries left and fixes six missed asteroid contacts."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The working review has resolved 100 of 115 entries. The remaining 15 involve spatial queries and contacts (7) and solver details (8). Build 99 has 16 open. The timer decision is on the following branch.",
+      "state": "The working list has 15 open entries. Seven cover spatial queries and contacts and eight cover the solver. The start timer uses the documented fixed phase. The next review checks blast impulses and the order of collision work.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The latest branch passed 285,292 comparisons in 45 groups, with 257,818 original answers. Another 1,352 checks passed in 111 files. Adding 2,860 checks of height to the asteroid answers expanded the data checked in each case. It did not increase the number of cases."
+      "detail": "The follow-up branch passed 285,292 comparisons, including 257,818 original answers, plus 1,352 checks across 111 files. The new area test also caught where a rock can pass a surface check yet fail a range check."
     },
     {
       "id": "effects-finish-line",
@@ -4515,9 +4515,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "In Build 99, four predicting clients ran among 24 connected peers on Crown at 60 Hz. In a separate 24-player browser run, the longest frame took 65.16 ms. About 59 ms overlapped browser memory cleanup.",
+      "state": "On a busy host, four intervals lost 2.34 seconds and the client corrected its clock. A quieter run held 59.96 FPS for 644 frames with no interval over 50 ms and no clock correction.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "An earlier build showed 53.22 ms of collection in a 59.83 ms frame. Two runs point to the same browser work. A separate Circle test lost 253 ms of host time under heavy load. We are checking the causes separately."
+      "detail": "The server had a burst of background compilation near launch. That run recovered without losing further server time in flight. On Crown the browser spent about 59 ms in memory cleanup during a 65 ms frame. A separate Circle test delivered 3,600 frames in 60 seconds."
     },
     {
       "id": "physics-reused-contact-history",
@@ -4559,9 +4559,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Verify correction and contact changes against recorded matches",
-      "state": "Two machines generated identical recordings of four matches for Build 99. Node, Chromium, Firefox and WebKit agreed on all 14,660 updates, including raw values. All 241 earlier-state checks and every input matched.",
+      "state": "Build 99 passed all 14,660 replay updates across four engines. The full test run is still underway. It flagged a home-ring test that fed recorded velocities to one solver and required the other to calculate them.",
       "why": "When an inactive object returns, a replay must restore the same collision history as the running game.",
-      "detail": "The release version passed 876 focused checks with four optional measurement modes excluded. The package has 16,245 verified files. The full suite and hardware checks are still in progress. Build 94 remains live."
+      "detail": "The archived approach remains intact. A second test runs the original drag calculation between solver steps. Both approaches retained all 64 contacts across 16 consecutive updates. The original engine verified 72 home-ring trajectories. The corrected tests and both type checks passed."
     },
     {
       "id": "physics-registration-modes",
@@ -4614,9 +4614,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Use the rotating asteroid’s actual surface for area hits",
-      "state": "Six grazing capsules missed in the old damage path. The new path hits all six and rejects six nearby misses. In 864 spherical samples the earlier path gave 246 different strengths. All 864 now agree.",
+      "state": "In a focused set of 64 queries and a broader sample of 3,303, both the hit decisions and the measured surface values agreed with the original engine. The damage path now uses the rotated height. The separate push path is being checked.",
       "why": "An asteroid’s bounds can sit above or below the play plane as the body turns. That height changes the strength of an explosion even when the contact decision stays the same.",
-      "detail": "The same contacts were previously checked for steering. The original engine supplied the hit and bounds values. A separate calculation applies the radial formula to those results. A through-body shot now uses a measured surface point in place of a test that used the old approximation as its own reference. This work follows Build 99."
+      "detail": "One molten field reached a rock’s surface, but the centre was 0.0036 units outside its range. A cloak field had a similar case. The old recorded matches return when only the old area behavior is restored. Four trajectories change with the repair, including two with changes confined to event positions."
     },
     {
       "id": "net-single-peer-drop",
@@ -4625,9 +4625,31 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Measure the other 23 players while one connection stalls",
-      "state": "In two Build 98 trials one player received about seven complete updates per second. Every other player received over 59.5 and the host stayed at 60 Hz. The affected player recovered above 58.",
+      "state": "In Build 99, one degraded connection received 6.69 and 6.85 complete updates per second in the two impaired intervals. Each of the other 23 clients stayed above 58.8. The recovering player returned above 59.",
       "why": "A poor connection can receive fewer updates without making everyone wait. Measuring each recipient distinguishes an isolated slowdown from a server hitch.",
-      "detail": "Each run used 24 clients. The degraded intervals lasted 13 seconds. Across all 13 multiplayer windows, Build 98 passed 25,687 consistency checks with no hard corrections. Build 99 is repeating these tests."
+      "detail": "The combined run passed 23,939 checks over 12 windows with 24 connected clients. The host stayed near 60 Hz. The six-CPU trial stopped at three predicting peers. The twelve-CPU trial reached four. Eight partial messages were recorded. No abrupt player correction occurred."
+    },
+    {
+      "id": "graphics-packaged-99",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Verify the packaged scenes and both split-screen views",
+      "state": "Build 99 supplied all 4,298 requested files across 24 scenes. In the hardware pipeline test, all 4,172 requests were ready and listed. Both split-screen headers matched through six checks.",
+      "why": "Every scene needs its own assets and render setup. A missing effect may be invisible until its first appearance.",
+      "detail": "The fast asset sweep produced 34 loading warnings before use. The ordinary loading path has a separate check. In split screen, all 5,529,600 compared pixels matched. A forced device loss restored successfully."
+    },
+    {
+      "id": "net-tab-reload-99",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Confirm steering after tab return, death and reload",
+      "state": "The first browser completed the short absence, 30-second cover, relaunch and reload. A second test passed cover and relaunch but timed out waiting for the server to confirm steering after reload.",
+      "why": "A locally responsive ship can mask an input that the server has not received or applied yet.",
+      "detail": "The failed test recorded 56 server updates in three seconds. The input reached the page promptly. A fresh test keeps the original timeout and measures the server throughout the match."
     }
   ],
   "log": [
@@ -11170,6 +11192,10 @@
     {
       "at": "2026-12-20T17:35:45Z",
       "what": "Now: Build 94 is live. Build 99 matched across four engines on 14,660 updates. The follow-up branch has 15 review entries left and fixes six missed asteroid contacts."
+    },
+    {
+      "at": "2026-12-20T18:37:34Z",
+      "what": "Imported 7 items from tl-1220-1837.json (2 added, 5 updated): Verified multiplayer isolation and packaged scenes, separated the two home-ring checks and tracked a reload timeout"
     }
   ],
   "playtest": {
