@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T05:30:03Z",
+  "updated": "2026-12-20T06:45:38Z",
   "now": {
     "at": "2026-12-20T05:30:03Z",
     "text": "Build 93 is live. Build 94 is in final testing. A separate private branch matched 29,090 directed sphere checks across five recorded games. The December review has 34 entries left."
@@ -3554,9 +3554,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "A private simulation branch after Build 94 passed 233,863 cases in 42 groups. Of these, 206,389 use original-engine answers. It passed 1,231 tests across 100 files.",
+      "state": "The private build following Build 94 passed 233,863 cases in 42 groups, including 206,389 with answers from the original engine. It also passed 1,236 tests across 101 files.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The increase includes 103,680 additional armor trajectories. The 326 exposed hull contacts and 1,520 barrier contacts already counted now use recorded points and normals instead of idealized estimates. The December review has 34 entries open."
+      "detail": "The two Freeplay matches kept the same 1,596 successful hit targets in order. Using the previous contact calculations restored all 3,600 earlier updates. Replaying the new geometry confirmed 914 armor queries and 122 hemisphere queries. The 34 entries in the December review remain open pending checks of the other callers."
     },
     {
       "id": "effects-finish-line",
@@ -4407,7 +4407,18 @@
       "title": "Check weapon impact points on moving hulls",
       "state": "A private change matched 29,090 directed sphere checks on the same five recorded histories. The original and new calculations agreed on every decision and all 18,673 contact points, normals and distances.",
       "why": "A small difference at the surface can change beam length or how a pilot steers to avoid an incoming shot.",
-      "detail": "A Raider hit and a blocked frigate launch had been missed. All 5,376 launch decisions now match, including a path that changes with a 0.001-unit sideways shift. A separate ray ended exactly at a tilted hull. The original and new tests both exclude it. Full recordings and independent replay checks are in progress."
+      "detail": "A Raider hit and a blocked frigate launch had been missed. All 5,376 launch decisions now match. Two machines recorded identical inputs. Four replay engines agreed through 14,660 updates. The 167 changed input records carry revised checksums of earlier states. The player commands stayed the same."
+    },
+    {
+      "id": "rules-path-visibility",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Check how bots steer past wrecks and asteroids",
+      "state": "In five private match replays the original engine confirmed 27 obstacle contacts missed in Escape Run. All 30,086 scenery queries agreed, including the selected surface, direction and depth at 3,796 contacts.",
+      "why": "A small difference at a corner can tell a Scout to drop its route through a maze.",
+      "detail": "The full comparison covered 27,886 directions between waypoints on 380 graphs. It matched every visibility result and selected triangle. An older test had predicted a clear route where the original registered a hit. Seven neighboring positions now check when the Scout keeps or releases its route. CPU timing and integration are in progress."
     }
   ],
   "log": [
@@ -10850,6 +10861,10 @@
     {
       "at": "2026-12-20T05:30:03Z",
       "what": "Now: Build 93 is live. Build 94 is in final testing. A separate private branch matched 29,090 directed sphere checks across five recorded games. The December review has 34 entries left."
+    },
+    {
+      "at": "2026-12-20T06:45:38Z",
+      "what": "Imported 3 items from tl-1220-0645.json (1 added, 2 updated): Checked the Freeplay changes and located missed bot contacts on wrecks"
     }
   ],
   "playtest": {
