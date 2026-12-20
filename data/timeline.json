@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-19T23:59:18Z",
+  "updated": "2026-12-20T00:44:35Z",
   "now": {
     "at": "2026-12-19T23:59:18Z",
     "text": "Build 90 is live. Private testing passed 109,488 rule comparisons. The December review has 50 open physics questions."
@@ -3400,9 +3400,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The combined rules run passed 109,488 comparisons across 39 groups, including 80,168 cases measured in the original engine. The run also passed 1,205 tests in 98 files.",
+      "state": "The latest private comparison passed 116,978 scenarios in 40 groups and 1,214 tests across 99 files. In the 7,490 new cone cases, all 3,217 hits matched the original contact point, depth and armor face where applicable.",
       "why": "A rule can affect many test cases. Count related fixes together and keep them separate from the number of situations checked.",
-      "detail": "The latest checks exercise stationary spheres and capsules against both the rigid shape and the armor surface. A paired observation counts additional fields without increasing the scenario total. Four saved matches and a network replay changed under the new steering. Separate tests cover those recordings."
+      "detail": "87,658 comparisons use original engine results. The same effect can generate many test cases. The latest cone work is in a separate branch for the next release after 93. The fixed December review tracks 50 remaining physics questions."
     },
     {
       "id": "effects-finish-line",
@@ -4301,7 +4301,7 @@
     },
     {
       "id": "rules-ai-approach",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-19",
       "size": "medium",
@@ -4312,7 +4312,7 @@
     },
     {
       "id": "tools-refresh-estimator",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-19",
       "size": "medium",
@@ -4323,14 +4323,36 @@
     },
     {
       "id": "tools-steering-replay",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-19",
       "size": "medium",
       "title": "Explain the new steering and aiming results in five saved matches",
       "state": "Two independent recordings agreed on all 22,140 updates. Four match recordings changed on the private branch. Duel remained identical. The first differences were steering and velocity.",
       "why": "An updated reference should preserve evidence of why the previous match changed.",
-      "detail": "The later change in Conquest was a beam aiming point. The original engine selected the same armor triangle, position and contact depth as the new code. Split-screen first changed state at update 10 and the scripted pilot changed its first command at 1,065. Replay and navigation checks are running on the combined branch."
+      "detail": "The original engine selected the same armor triangle, position and contact depth as the new code in the later Conquest event. Split-screen first changed state at update 10. Its scripted pilot first changed a saved command at update 1,065. The revised files passed playback and navigation checks. All four replay engines agreed over 14,660 updates."
+    },
+    {
+      "id": "rules-cone-surface",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-20",
+      "size": "large",
+      "title": "Keep cone effects on the correct side of a ship surface",
+      "state": "The prior code disagreed with the original on 902 of 47,800 cone placements. The new calculation matched every hit decision. Six gameplay tests caught the old errors, including an EMP outside its reach, a healing field that missed and a final Sabotage pulse that left a status behind.",
+      "why": "The original engine trims the cone tip and its corners before rounding the surface. A small error there can disable a pilot just outside the intended area.",
+      "detail": "The area test compared 71,232 placements across 46 cone effects with the original geometry results passed through the same game filters and falloff. The old calculation added 3,607 contacts and missed 28. The new one matched the comparison. These deliberately difficult placements do not estimate error frequency in ordinary matches."
+    },
+    {
+      "id": "tools-93-ready",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-20",
+      "size": "large",
+      "title": "Exercise the new physics and steering build on real hardware",
+      "state": "The private package served all 4,298 requested files in 24 scenes. Recovery after simulated device loss retained all nine cockpit sections. The full integration run and the separate pipeline checks are still in progress.",
+      "why": "An accurate simulation still needs smooth loading, uninterrupted controls, and consistent graphics across devices.",
+      "detail": "A set of 12 test windows with 24 clients matched 23,515 state checks. The 12-core environment sustained four predicting clients at 60 updates per second. With a six-core allowance, the harness stopped at three predictors under CPU pressure. The simulation stayed at 60 while some outgoing updates were combined."
     }
   ],
   "log": [
@@ -10713,6 +10735,10 @@
     {
       "at": "2026-12-19T23:59:18Z",
       "what": "Now: Build 90 is live. Private testing passed 109,488 rule comparisons. The December review has 50 open physics questions."
+    },
+    {
+      "at": "2026-12-20T00:44:35Z",
+      "what": "Imported 6 items from tl-1220-0044.json (2 added, 1 updated, 3 moved): Replayed all cone profiles at their actual update times and checked the private package across 24 scenes"
     }
   ],
   "playtest": {
