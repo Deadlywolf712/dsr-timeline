@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T12:52:01Z",
+  "updated": "2026-12-20T14:08:10Z",
   "now": {
     "at": "2026-12-20T12:52:01Z",
     "text": "Build 94 is live. Build 96 is in private testing. The December review has 25 entries open. A separate physics fix matches all 5,120 original drag comparisons. We are checking its performance and replay effects."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The combined Build 96 candidate passed 285,292 comparisons in 45 groups, including 257,818 original engine answers. Another 1,324 focused checks passed in the rules suite.",
+      "state": "The December review now has 96 of its 115 entries resolved. The remaining 19 cover sleep and activation (4), spatial queries and contacts (7), and the solver (8).",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "A later branch fixes how objects slow down. Its measured results are tracked separately from the 25 open December items. The older list only tracks questions already known on December 18."
+      "detail": "The latest six results concern which bodies wake together and when old contacts leave the active list. An independent inventory reproduced the same 19 open entries. New questions can still emerge during play."
     },
     {
       "id": "effects-finish-line",
@@ -4460,9 +4460,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Reduce memory churn when sending station updates",
-      "state": "A byte comparison matched all 212,603 outgoing messages and the revised encoder passed the existing allocation limit. Twelve private test windows with 24 connected clients completed 23,790 checks.",
+      "state": "Twelve private sessions passed 23,926 checks with 24 connected clients and up to four running prediction. All used the same server file as the Build 96 package.",
       "why": "Repeating small allocations across players can interrupt a busy match when the runtime collects memory.",
-      "detail": "Some earlier performance trials inherited the test setting when compiling the server. Three replacements now require identical server files to the packaged build. Four fresh starts with one predicting client passed on that build. The 24-client checks are pending."
+      "detail": "When one connection degraded to about 6 to 7 complete updates per second, the other 23 each stayed above 57. On six logical processors, one observer saw a 247 ms gap during the four-pilot trial. That stopped the test from adding a fifth pilot. The twelve-processor trial met the four-pilot timing target."
     },
     {
       "id": "rules-asteroid-avoidance",
@@ -4482,9 +4482,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check when connected bodies go to sleep together",
-      "state": "At matching timer offsets, all 72 scenarios agreed across four original engine configurations. Each run checked 49,440 individual body updates and the membership of each sleeping group.",
+      "state": "Two original engine modes covered 480 combinations of sleep, movement and removal. The checks confirmed 2,639 active pairs and 920 retirements. A separate 96 trials checked how the queue chooses and combines groups.",
       "why": "Two bodies can be part of the same group before their surfaces touch. Moving a link just as the group goes to sleep can affect which neighbors wake up.",
-      "detail": "A three-tick shift on one cargo container changed an asteroid contact at 38.5 seconds, a ship contact at 43.6 seconds and later combat. A separate shift on 75 mines left every game event unchanged. Those are deliberate stress tests. We cannot infer the frequency of differences in real matches."
+      "detail": "The remaining questions include what happens to stored contact points when a sleeping object wakes. A three-tick shift on one cargo container changed an asteroid contact and later combat in a test match. That deliberate shift does not measure the frequency of discrepancies in play."
     },
     {
       "id": "graphics-entry-crystals",
@@ -4493,7 +4493,7 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Prepare the asteroid entrance crystals before they come into view",
-      "state": "All 1,509 requests in ten hardware tests used prepared pipelines. Each of five lighting setups ran with normal sampling and with four samples per pixel. The original Circle flight also passed with zero missing or late pipelines.",
+      "state": "The 24-scene hardware sweep covered 4,172 pipeline requests. All used prepared pipelines. The ten targeted lighting tests covered 1,509 requests, also with zero late or missing pipelines.",
       "why": "The background changes the number of lights and shadows on these crystals. A camera tour can miss the entire combination.",
       "detail": "The private package carries four additional programs and 20 more pipeline entries, including target changes. Every previous entry stayed intact. One 99 ms frame occurred with zero new pipelines, so the frame investigation continues."
     },
@@ -4506,7 +4506,7 @@
       "title": "Apply drag in the frame used by the original physics engine",
       "state": "The new calculation matched all 5,120 direct comparisons bit for bit. The earlier version showed nonzero differences in 3,937 of those controlled cases. Most changes were small.",
       "why": "A small change to the spin of a cargo container can change where a passing asteroid strikes it. The simulation and the network predictor need to agree on where the asteroid will go.",
-      "detail": "An independent replay checked 6,144 container updates across 96 launches. Motion and sleep timing matched. Two resting containers report a different sign on zero spin. This work is on a separate branch and has not reached the live game."
+      "detail": "The revised simulation and predictor use the same calculation. Node, Chromium, Firefox and WebKit matched on all 14,660 updates in a fresh replay. The private candidate is now in combined testing. These checks establish agreement across platforms for the recorded inputs."
     },
     {
       "id": "graphics-online-frame-pauses",
@@ -4517,7 +4517,7 @@
       "title": "Separate first-flight pauses from server startup and shader work",
       "state": "One 72 ms frame overlapped 64 ms of browser garbage collection. Another 45 ms interval had no collection. Both runs had continuous server updates after the opening ticks.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "A memory check now identifies which objects hold large buffers. A stereo music cache accounts for one group of them. We have no evidence yet that retaining those samples caused the long frame."
+      "detail": "On a second map, a 50.6 ms frame overlapped 45.5 ms of browser garbage collection. A memory diagnostic that previously missed known live buffers now detects them. We are checking which buffers the game still needs after loading."
     }
   ],
   "log": [
@@ -11020,6 +11020,10 @@
     {
       "at": "2026-12-20T12:52:01Z",
       "what": "Now: Build 94 is live. Build 96 is in private testing. The December review has 25 entries open. A separate physics fix matches all 5,120 original drag comparisons. We are checking its performance and replay effects."
+    },
+    {
+      "at": "2026-12-20T14:08:10Z",
+      "what": "Imported 6 items from tl-1220-1408.json (6 updated): Closed six wake and removal checks and compared a new physics recording on four engines"
     }
   ],
   "playtest": {
