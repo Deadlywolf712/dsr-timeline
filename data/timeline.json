@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T09:20:07Z",
+  "updated": "2026-12-20T10:06:50Z",
   "now": {
     "at": "2026-12-20T09:20:07Z",
     "text": "Build 94 is live. The revised Build 95 is in verification. The private physics review has 28 functions left out of 115. The newest checks cover turret steering, shields and power cores."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The revised Build 95 passed 233,863 cases across 42 groups, including 206,389 with original answers. Another 1,236 tests passed across 101 files.",
+      "state": "The newest private comparison passed 285,292 cases in 45 groups. Original engine results supply 257,818 answers. Another 1,249 tests passed across 104 files.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The next branch checks 27,886 directions between waypoints and 17,760 structure contacts and misses. One saved 1,200-update match caught a changed steering input in that branch. The previous result is still pinned while the complete history is compared."
+      "detail": "Three new groups added 51,429 comparisons. They check routes between waypoints, surface contacts on structures and the shapes of tumbling asteroids. The next 28 review entries cover physics. Several functions can affect one rule."
     },
     {
       "id": "effects-finish-line",
@@ -4460,9 +4460,20 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Reduce memory churn when sending station updates",
-      "state": "An allocation test caught extra temporary values as more station rows were encoded. The revised loop passed the same limit. Two independent comparisons each preserved all 212,603 messages in order.",
+      "state": "The revised encoder passed the original allocation limit in two focused checks and preserved all 212,603 messages in the recorded test. The replacement Build 95 passed 527 focused checks. The full release suite is still running.",
       "why": "Repeating small allocations across players can interrupt a busy match when the runtime collects memory.",
-      "detail": "New recordings from two machines matched byte for byte. All 14,660 updates agreed across four engines. The larger release suite and hardware checks are still in progress."
+      "detail": "The first 24-client run reached three predicting clients with 7,609 successful checks. The server maintained 60 simulation updates per second. Clients received about 54 to 59 updates per second. The CPU headroom check stopped the run before a fourth predictor."
+    },
+    {
+      "id": "rules-asteroid-avoidance",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Use the original collision hull when steering around an asteroid",
+      "state": "A captured Conquest match revealed six missed contacts in 3,191 queries. The corrected search reproduced all 871 hits. The regular comparison now includes 5,783 asteroid probes across three sizes and three scales.",
+      "why": "An escort can change course even when its initial target stays the same. Where it touches an obstacle determines which way it turns.",
+      "detail": "The old service drone test used the same simplified surface to calculate its expected turn. The new test checks three steering directions against an independent result and tests the exact size threshold. A separate replay covered 97,543 asteroid queries and 27,742 scenery queries with no differences against the original engine."
     }
   ],
   "log": [
@@ -10941,6 +10952,10 @@
     {
       "at": "2026-12-20T09:20:07Z",
       "what": "Now: Build 94 is live. The revised Build 95 is in verification. The private physics review has 28 functions left out of 115. The newest checks cover turret steering, shields and power cores."
+    },
+    {
+      "at": "2026-12-20T10:06:50Z",
+      "what": "Imported 3 items from tl-1220-1006.json (1 added, 2 updated): Checked asteroid avoidance and passed 285,292 gameplay comparisons"
     }
   ],
   "playtest": {
