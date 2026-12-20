@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T10:06:56Z",
+  "updated": "2026-12-20T11:26:43Z",
   "now": {
     "at": "2026-12-20T10:06:56Z",
     "text": "Build 94 is live. The revised Build 95 is in verification. The later branch passed 285,292 comparisons. The 28 open physics entries include sleep and activation, which are under review."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The newest private comparison passed 285,292 cases in 45 groups. Original engine results supply 257,818 answers. Another 1,249 tests passed across 104 files.",
+      "state": "The latest full private comparison passed 285,292 cases in 45 groups, including 257,818 answers from the original engine. Separate group tests now cover 72 simultaneous sleep and wake scenarios.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "Three new groups added 51,429 comparisons. They check routes between waypoints, surface contacts on structures and the shapes of tumbling asteroids. The next 28 review entries cover physics. Several functions can affect one rule."
+      "detail": "A different starting timer can change when a group rests. We are checking when that can matter during a match. The counts describe specific comparisons and open questions. Several functions can affect the same rule."
     },
     {
       "id": "effects-finish-line",
@@ -4328,9 +4328,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "87 of the 115 functions have been resolved in private testing. The latest one covers which triangle the collision search chooses and which surface point it returns. Both reports were regenerated and checked.",
-      "why": "Each entry represents a function to investigate. Several functions can affect the same behavior.",
-      "detail": "Of the 28 remaining functions, seven involve spatial queries and contacts, 13 cover sleep and activation, and eight concern constraints and the solver."
+      "state": "90 of the 115 functions have been resolved in private testing. New checks cover how worker results combine, when a group can sleep and the order of those decisions. Regenerating both reports a second time produced identical results.",
+      "why": "Several entries can describe one behavior. A new test can answer several questions or expose a new one.",
+      "detail": "Of the 25 remaining functions, seven concern spatial queries and contacts, ten cover sleep and activation, and eight concern constraints and the solver."
     },
     {
       "id": "perf-package-advancement",
@@ -4460,9 +4460,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Reduce memory churn when sending station updates",
-      "state": "The revised encoder passed the original allocation limit in two focused checks and preserved all 212,603 messages in the recorded test. The replacement Build 95 passed 527 focused checks. The full release suite is still running.",
+      "state": "A byte comparison matched all 212,603 outgoing messages and the revised encoder passed the existing allocation limit. Twelve private test windows with 24 connected clients completed 23,790 checks.",
       "why": "Repeating small allocations across players can interrupt a busy match when the runtime collects memory.",
-      "detail": "The first 24-client run reached three predicting clients with 7,609 successful checks. The server maintained 60 simulation updates per second. Clients received about 54 to 59 updates per second. The CPU headroom check stopped the run before a fourth predictor."
+      "detail": "A 12-processor test ran four predicting clients. A smaller shared host stopped at three to keep CPU headroom. One separate crowded desktop run lost simulation time. The release is still in testing."
     },
     {
       "id": "rules-asteroid-avoidance",
@@ -4474,6 +4474,28 @@
       "state": "A captured Conquest match revealed six missed contacts in 3,191 queries. The corrected search reproduced all 871 hits. The regular comparison now includes 5,783 asteroid probes across three sizes and three scales.",
       "why": "An escort can change course even when its initial target stays the same. Where it touches an obstacle determines which way it turns.",
       "detail": "The old service drone test used the same simplified surface to calculate its expected turn. The new test checks three steering directions against an independent result and tests the exact size threshold. A separate replay covered 97,543 asteroid queries and 27,742 scenery queries with no differences against the original engine."
+    },
+    {
+      "id": "physics-connected-group-sleep",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Check when connected bodies go to sleep together",
+      "state": "At matching timer offsets, all 72 scenarios agreed across four original engine configurations. Each run checked 49,440 individual body updates and the membership of each sleeping group.",
+      "why": "Two bodies can be part of the same group before their surfaces touch. Moving a link just as the group goes to sleep can affect which neighbors wake up.",
+      "detail": "Our fixed starting timer changed 478 awake flags. All 72 scenarios finished in the same state. In one forced move the difference lasted 20 ticks. Giving the original the same starting timer reproduced our result exactly. The practical impact remains open."
+    },
+    {
+      "id": "graphics-entry-crystals",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Prepare the asteroid entrance crystals before they come into view",
+      "state": "A flight exposed an unprepared shader 34 seconds after loading. Drawing the crystals under five lighting setups identified four missing programs. A private change adds all four and keeps every earlier pipeline.",
+      "why": "The background changes the number of lights and shadows on these crystals. A camera tour can miss the entire combination.",
+      "detail": "The shader appeared at a different time from a long frame. The frame pause remains a separate investigation. Testing continues with optional anti-aliasing and ordinary online play."
     }
   ],
   "log": [
@@ -10960,6 +10982,10 @@
     {
       "at": "2026-12-20T10:06:56Z",
       "what": "Now: Build 94 is live. The revised Build 95 is in verification. The later branch passed 285,292 comparisons. The 28 open physics entries include sleep and activation, which are under review."
+    },
+    {
+      "at": "2026-12-20T11:26:43Z",
+      "what": "Imported 5 items from tl-1220-1126.json (2 added, 3 updated): Verified simultaneous sleep and wake decisions and traced a late shader to asteroid crystals"
     }
   ],
   "playtest": {
