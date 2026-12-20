@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T15:05:12Z",
+  "updated": "2026-12-20T16:05:50Z",
   "now": {
     "at": "2026-12-20T15:05:12Z",
     "text": "Build 94 is live. The December review has 17 entries open. New tests cover sleeping contacts and recycled objects. A combined candidate is being checked after bandwidth, graphics and frame pacing findings."
@@ -3600,7 +3600,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "The December review has 98 of 115 entries resolved. The remaining 17 cover sleep and activation (2), spatial queries and contacts (7), and the solver (8).",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The newest physics branch passed 285,292 comparison cases, including 257,818 original engine results. It also passed 1,341 focused tests in 109 files. Those results apply to the checked situations. The remaining work includes the initial sleep timer phase and a friction path after a direct move."
+      "detail": "Build 98 passed 285,292 comparisons in 45 groups, including 257,818 answers from the original engine. It passed another 1,341 focused checks in 109 files. The newer mine tests are tracked separately until they join the candidate."
     },
     {
       "id": "effects-finish-line",
@@ -4493,9 +4493,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Prepare the asteroid entrance crystals before they come into view",
-      "state": "The 24-scene hardware sweep covered 4,172 pipeline requests. All used prepared pipelines. The ten targeted lighting tests covered 1,509 requests, also with zero late or missing pipelines.",
+      "state": "The entrance capture adds four lighting combinations and 20 pipeline states. A comparison using the actual shader text, layouts and render states preserved all 232 earlier programs and 976 states.",
       "why": "The background changes the number of lights and shadows on these crystals. A camera tour can miss the entire combination.",
-      "detail": "The private package carries four additional programs and 20 more pipeline entries, including target changes. Every previous entry stayed intact. One 99 ms frame occurred with zero new pipelines, so the frame investigation continues."
+      "detail": "The test for the old graphics baseline detected the new programs. A separate check now compares them to the recorded lighting combinations while retaining the old baseline. The original effects assets were available on a second machine, where all 232 tests in that effects suite passed. The updated menu count is being checked."
     },
     {
       "id": "physics-drag-impulse",
@@ -4515,9 +4515,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Separate first-flight pauses from server startup and shader work",
-      "state": "On the same build, the desktop reached almost 100 percent CPU use during the largest slowdowns. The game advanced only 46.5 updates per second while drawing at 59.5 FPS. In a quiet run it advanced 59.75 times per second and drew at 59.85 FPS.",
+      "state": "On Circle, Build 98 passed the 87 launch checks. A separate timing check flagged 253 ms of server time dropped after startup. Two frames took over 50 ms and the client made a clock correction.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "The quiet run passed 87 checks with no packet loss, extra server time dropped during play or late graphics pipelines. One of 630 frames still took 68 ms. This result separates display speed from simulation speed. Busy hardware remains a risk."
+      "detail": "The host cores were about 96 percent busy during the slowest second. The server reported no packet loss, and the renderer had no late or missing pipelines. We are tracing the server and browser on a shared clock."
     },
     {
       "id": "physics-reused-contact-history",
@@ -4551,6 +4551,39 @@
       "state": "A rarely updated counter made the JavaScript engine drop optimized code. Changing how that counter is maintained reduced the measured warm allocation from 28.6 bytes per refresh to 1.0 in the 144 Hz test.",
       "why": "A transition between display rates can cause temporary work even if the graphics scene stays the same.",
       "detail": "The original allocation limits stayed in place. With the highest optimization tier disabled, the same measurement fell from 53.1 to 25.5 bytes per refresh. The change passed 51 focused checks. This measures memory work, not a promised frame rate."
+    },
+    {
+      "id": "net-replay-resting-contacts",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Verify the new contact calculation in real match replays",
+      "state": "Two machines independently produced the same recordings for Build 98. Node, Chromium, Firefox and WebKit then agreed on all 14,660 updates, with zero differences in raw values.",
+      "why": "When an inactive object returns, a replay must restore the same collision history as the running game.",
+      "detail": "The 241 earlier-state checks and every gameplay input matched the previous recording. The package passed 871 focused tests on two machines. Four optional recording and measurement tasks were outside that run. The full suite remains open."
+    },
+    {
+      "id": "physics-registration-modes",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Check mine groups when collision and team flags change",
+      "state": "A new matrix covers 896 cases with five mines. The earlier code differed in 306 cases. The test branch now agrees with both original modes on active groups and distinct contacts.",
+      "why": "A mine can be present before it is armed. Switching a neighbor back on can put both into the same sleeping group without enabling a collision.",
+      "detail": "The original task path emitted 100 extra solver rows in 64 cases on the first step. The serial path and the remake use a single response per pair. The next step agreed in both original modes. These deliberately selected cases do not predict incident rates."
+    },
+    {
+      "id": "network-remote-detonation-gap",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Separate a missing detonation from an audible failure",
+      "state": "One earlier 6v6 test lost a remote detonation while 20 network updates were held back. Restoring the updates delivered the detonation at its exact location. The nearest listener was 5,121 units away and the sound reached 650.",
+      "why": "A predicted impact can be corrected when evidence reaches the client. A quiet test scene can hide whether nearby players would hear it.",
+      "detail": "The newer fight delivered all 55 impact sources and both audible synthetic impacts. Its changed trajectory no longer exercises this exact shot. The earlier disagreement remains recorded while the longer tests run in smaller groups."
     }
   ],
   "log": [
@@ -11069,6 +11102,10 @@
     {
       "at": "2026-12-20T15:05:12Z",
       "what": "Now: Build 94 is live. The December review has 17 entries open. New tests cover sleeping contacts and recycled objects. A combined candidate is being checked after bandwidth, graphics and frame pacing findings."
+    },
+    {
+      "at": "2026-12-20T16:05:50Z",
+      "what": "Imported 6 items from tl-1220-1606.json (3 added, 3 updated): Verified four replay engines, compared mine activation and separated server timing from display speed"
     }
   ],
   "playtest": {
