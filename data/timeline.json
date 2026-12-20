@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T00:44:40Z",
+  "updated": "2026-12-20T01:56:44Z",
   "now": {
     "at": "2026-12-20T00:44:40Z",
     "text": "Build 90 is live. Build 93 is in hardware and integration testing. The next cone fixes passed the expanded 116,978 comparisons."
@@ -4350,9 +4350,31 @@
       "since": "2026-12-20",
       "size": "large",
       "title": "Exercise the new physics and steering build on real hardware",
-      "state": "The private package served all 4,298 requested files in 24 scenes. Recovery after simulated device loss retained all nine cockpit sections. The full integration run and the separate pipeline checks are still in progress.",
+      "state": "All 22 normal launch scenes passed. The game served 3,240 requested files in this run. Split-screen controls passed four input changes and both score headers matched in six captures. Tab return passed on Windows and Linux, including a death during cover on Linux.",
       "why": "An accurate simulation still needs smooth loading, uninterrupted controls, and consistent graphics across devices.",
-      "detail": "A set of 12 test windows with 24 clients matched 23,515 state checks. The 12-core environment sustained four predicting clients at 60 updates per second. With a six-core allowance, the harness stopped at three predictors under CPU pressure. The simulation stayed at 60 while some outgoing updates were combined."
+      "detail": "The isolated Windows check passed all 87 steps. The host lost 277 ms at startup, before launch. One of 628 frames took 59.5 ms in play. The 24-scene asset check and the normal launch run measure different things. The full integration suite flagged four shared values for review. Three are scalar constants. Alternating casts in two worlds left the geometry buffer unchanged. The audit and new test passed with 36 checks and both type checks. The full suite is still running."
+    },
+    {
+      "id": "tools-browser-tasks",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Measure what happens between frames",
+      "state": "A new private hitch report separates delayed animation callbacks. An optional hardware trace lines up game frames, garbage collection, main-thread tasks, compositor work and GPU process activity.",
+      "why": "A long frame can contain very little rendering work. Matching timestamps helps focus the next test.",
+      "detail": "On Circle a 104 ms interval overlapped 91.7 ms of page-thread memory collection. Only 1.2 ms of collection overlapped a 43.9 ms interval. The earlier untraced control peaked at 45.1 ms. The local host lost time under load during the trace. Use these runs for diagnosis only. The tool passed 135 checks and both type checks."
+    },
+    {
+      "id": "rules-nebula-limits",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-20",
+      "size": "large",
+      "title": "Check the correct hull at a nebula boundary",
+      "state": "The old calculation missed a Consul entering a Frozen field during a saved Escape Run. The original engine measured a gap of 9.988804 with a limit of 10. Changing just that one decision back restored all 4,800 recorded updates.",
+      "why": "A tiny difference at the edge can refresh a status for an extra update. This encounter changed the timer first.",
+      "detail": "A private solver matched 35,880 contour cases and two 13,440-case sets on tilted and level shapes. A separate checker replayed 13,205 selected cases against the supplied engine. On a laptop the exhaustive version cost 3.19 ms for 24 ships near a cloak edge. The latest bounded version took 0.038 ms. The older approximate check took 0.019 ms. These are costs for this grouping only. Checking replay and performance before release."
     }
   ],
   "log": [
@@ -10743,6 +10765,10 @@
     {
       "at": "2026-12-20T00:44:40Z",
       "what": "Now: Build 90 is live. Build 93 is in hardware and integration testing. The next cone fixes passed the expanded 116,978 comparisons."
+    },
+    {
+      "at": "2026-12-20T01:56:44Z",
+      "what": "Imported 3 items from tl-1220-0156.json (2 added, 1 updated): Confirmed the Frozen field encounter and aligned slow game frames with browser tasks"
     }
   ],
   "playtest": {
