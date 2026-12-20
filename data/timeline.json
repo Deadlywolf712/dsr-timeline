@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T03:16:00Z",
+  "updated": "2026-12-20T04:12:21Z",
   "now": {
     "at": "2026-12-20T03:16:00Z",
     "text": "Build 93 is live. The next private build passed 130,183 rule comparisons. The December review has 35 physics entries left. Two slow frames in the live launch remain under investigation."
@@ -3910,9 +3910,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Find the pause several seconds after joining a fight",
-      "state": "Build 93 on live had two slow intervals in 633 frames. The longer interval took 108.4 ms. The game recorded 5.0 ms of page work and an animation timestamp 88.0 ms old. No pipeline miss or resync was recorded.",
+      "state": "Two private Build 94 browser tests caught gaps of 47.9 and 46.7 ms. Their traces show 40.6 and 31.2 ms of memory collection inside delayed callbacks. All 3,415 pipeline requests were ready before play in a separate 19-scene check.",
       "why": "The game can be late entering a frame even when drawing takes only a few milliseconds.",
-      "detail": "A separate 104 ms interval in a local trace overlapped 91.7 ms of memory collection. The live flight has no matching collection trace, so its cause is still open. On a separate host, ten screenshots each took 209 to 256 ms to return but none overlapped a frame above 25 ms. Keep those timings separate."
+      "detail": "One of six ten-second windows on Circle delivered 599 frames. The other five each delivered 600. The next check will separate allocation sources and scheduling. The 108.4 ms interval on live Build 93 did not have a matching collection trace. Its cause remains open."
     },
     {
       "id": "net-go-churn",
@@ -4251,9 +4251,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "In five private Build 76 matches, all 9,656 checked views agreed. The predicting clients logged 14 combined minutes with zero clock jumps. The largest ordinary position correction was 0.215 units or less. One hard correction needs a trace.",
+      "state": "Private Build 94 matched 25,935 state checks in 13 windows with 24 clients. Every client sent controls. Up to four also predicted. The tests recorded no hard snaps or clock jumps.",
       "why": "A long gap between server updates does not tell us how far a player’s own ship had to move after prediction.",
-      "detail": "One to four pilots predicted while all 24 sent controls over real local connections. The largest gap for a predicting client was 99 ms. The hard correction involved a different ship from the respawn identified in a separate simulated test. Its cause is still open."
+      "detail": "Over 23 combined minutes of prediction without intentional congestion, the largest local adjustment was 0.548 units or less. One deliberately impaired connection saw a 6.84-unit adjustment and a 371 ms gap. Healthy clients kept receiving over 59 full updates per second during both impaired intervals. The earlier Build 76 snap still needs a trace."
     },
     {
       "id": "tests-runtime-cost",
@@ -4397,6 +4397,17 @@
       "state": "Three missed field contacts explain all changed checks in two saved matches. One was a Frozen effect during Escape Run. Two were Fiery effects on Cross. All three were inside the ten-unit limit in the original engine.",
       "why": "A tiny difference at the edge can refresh a status for an extra update. This encounter changed the timer first.",
       "detail": "The old simulation failed the three recorded positions and passed 12 nearby controls. The new build passed all 15. Restoring the old decisions alone recovered all previous recorded checks through 25,800 updates. Two test machines agreed on the new 46,410-entry simulation fingerprint and the four replay input streams."
+    },
+    {
+      "id": "rules-armor-sweep-distance",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Check weapon impact points on moving hulls",
+      "state": "A separate experiment after Build 94 matched 127,872 armor sweeps and 27,560 rigid hull sweeps against the original. All 49,084 hits matched in distance, contact point and surface normal.",
+      "why": "A small difference at the surface can change beam length or how a pilot steers to avoid an incoming shot.",
+      "detail": "The first changes in five recorded matches involve beam contacts and avoidance. The original collector confirmed 326 exposed face contacts, including 163 where ideal geometry exceeded the old tolerance. Match behavior and processing cost are still under review."
     }
   ],
   "log": [
@@ -10823,6 +10834,10 @@
     {
       "at": "2026-12-20T03:16:00Z",
       "what": "Now: Build 93 is live. The next private build passed 130,183 rule comparisons. The December review has 35 physics entries left. Two slow frames in the live launch remain under investigation."
+    },
+    {
+      "at": "2026-12-20T04:12:21Z",
+      "what": "Imported 3 items from tl-1220-0412.json (1 added, 2 updated): Checked 24-client prediction, isolated two browser pauses and compared weapon contacts with the original"
     }
   ],
   "playtest": {
