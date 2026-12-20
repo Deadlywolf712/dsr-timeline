@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T20:37:04Z",
+  "updated": "2026-12-20T20:56:01Z",
   "now": {
     "at": "2026-12-20T20:37:04Z",
     "text": "Build 94 remains live. Build 99 reported six failures. Focused reruns passed after the repairs, including both Vindicator recordings. The combined successor still needs a full release run."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The follow-up branch passed 285,292 comparisons across 45 groups, including 257,818 original answers, and 1,356 tests across 111 files. The working list has 15 open entries. Seven concern collision and spatial queries and eight concern the solver.",
+      "state": "The review list is down from 15 to 10. Two entries cover world queries, five cover finding and processing contacts and three cover the solver. The current candidate passed 285,292 comparisons across 45 groups, including 257,818 original answers, and 1,358 tests across 111 files.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The latest solver check followed 11 bodies through three starting poses and four updates in two scheduling modes. The next comparison checks how the engine handles multiple bodies at once."
+      "detail": "One entry closed after a 24-body comparison of 2,988 motion, row and impulse values. The review traced four others to optional engine paths with no use found in the shipped game. The checker now reports a new cacheless contact for review. All 541 original setup records retained both links to their contact cache."
     },
     {
       "id": "effects-finish-line",
@@ -4559,9 +4559,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Verify correction and contact changes against recorded matches",
-      "state": "Build 99 completed 2,828 test files with 27,960 passes, six failures and 193 skips. The skips match the live release. All six failures have passing focused follow-ups. The successor needs its own full run before deployment.",
+      "state": "Build 99 finished with 27,960 passes, six failures and 193 skips across 2,828 files. All six failures passed focused checks on the follow-up branch. Build 100 is in private verification. Build 94 remains live.",
       "why": "When an inactive object returns, a replay must restore the same collision history as the running game.",
-      "detail": "The failures involved the home ring, a crowded fight at 200 ms, relay startup, the sector wall and two Vindicator checks. The separate gateway check passed. Build 94 remains live."
+      "detail": "The busy-worker Crown fight passed together with 82 other checks. The release comparison also passed 743 checks across 38 files. Both network size measurements stayed unchanged. Cross-browser comparisons and the complete new release run are pending."
     },
     {
       "id": "physics-registration-modes",
@@ -4693,7 +4693,7 @@
       "title": "Compare neighboring impacts in the original solve order",
       "state": "Chains of eight and sixteen constrained bodies matched 2,160 motion values and 448 contact history values. Reversing registration preserved the same results. A single-cell control in the original game mode produced 64 differences.",
       "why": "Two contacts sharing a body can affect each other. Two unrelated ships can have their plane constraints solved independently.",
-      "detail": "The test gives the solver the original cells and interacting pairs in deliberately scrambled order. It checks both the reconstructed order and the results. A separate test covered 24 bodies with 42 constraints through three updates."
+      "detail": "Both chains start with the original cells and pairs. Passing the pairs to the game in descending body order still produced the expected result. Feeding them directly to the solver in that order, bypassing scheduling, changed the answers in both chain sizes. The 24-body check also reversed registration."
     },
     {
       "id": "physics-pilot-approach",
@@ -11301,6 +11301,10 @@
     {
       "at": "2026-12-20T20:37:04Z",
       "what": "Now: Build 94 remains live. Build 99 reported six failures. Focused reruns passed after the repairs, including both Vindicator recordings. The combined successor still needs a full release run."
+    },
+    {
+      "at": "2026-12-20T20:56:01Z",
+      "what": "Imported 3 items from tl-1220-2056.json (3 updated): Checked 24 simultaneous bodies and classified four optional solver paths. Ten review entries remain."
     }
   ],
   "playtest": {
