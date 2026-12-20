@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T14:08:17Z",
+  "updated": "2026-12-20T15:05:07Z",
   "now": {
     "at": "2026-12-20T14:08:17Z",
     "text": "Build 94 is live. Build 96 is in release testing. The December review has 19 of 115 entries left. A newer physics candidate matched across four engines for 14,660 updates."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The December review now has 96 of its 115 entries resolved. The remaining 19 cover sleep and activation (4), spatial queries and contacts (7), and the solver (8).",
+      "state": "The December review has 98 of 115 entries resolved. The remaining 17 cover sleep and activation (2), spatial queries and contacts (7), and the solver (8).",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The latest six results concern which bodies wake together and when old contacts leave the active list. An independent inventory reproduced the same 19 open entries. New questions can still emerge during play."
+      "detail": "The newest physics branch passed 285,292 comparison cases, including 257,818 original engine results. It also passed 1,341 focused tests in 109 files. Those results apply to the checked situations. The remaining work includes the initial sleep timer phase and a friction path after a direct move."
     },
     {
       "id": "effects-finish-line",
@@ -4482,9 +4482,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check when connected bodies go to sleep together",
-      "state": "Two original engine modes covered 480 combinations of sleep, movement and removal. The checks confirmed 2,639 active pairs and 920 retirements. A separate 96 trials checked how the queue chooses and combines groups.",
+      "state": "Sleeping contact points keep their remaining travel allowance. The old implementation lost it. The fix passed immediate wakes, delayed wakes and network restores. Two original simulation modes checked 740 active and 256 sleeping steps.",
       "why": "Two bodies can be part of the same group before their surfaces touch. Moving a link just as the group goes to sleep can affect which neighbors wake up.",
-      "detail": "The remaining questions include what happens to stored contact points when a sleeping object wakes. A three-tick shift on one cargo container changed an asteroid contact and later combat in a test match. That deliberate shift does not measure the frequency of discrepancies in play."
+      "detail": "A separate experiment compared 240 pairs of test setups twice. Clearing the allowance changed motion within 22 updates in 101 of 120 cases against a fixed surface. No moving-pair case diverged in that window. These deliberately sensitive checks cannot estimate how often it happens in play."
     },
     {
       "id": "graphics-entry-crystals",
@@ -4515,9 +4515,42 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Separate first-flight pauses from server startup and shader work",
-      "state": "One 72 ms frame overlapped 64 ms of browser garbage collection. Another 45 ms interval had no collection. Both runs had continuous server updates after the opening ticks.",
+      "state": "On the same build, the desktop reached almost 100 percent CPU use during the largest slowdowns. The game advanced only 46.5 updates per second while drawing at 59.5 FPS. In a quiet run it advanced 59.75 times per second and drew at 59.85 FPS.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "On a second map, a 50.6 ms frame overlapped 45.5 ms of browser garbage collection. A memory diagnostic that previously missed known live buffers now detects them. We are checking which buffers the game still needs after loading."
+      "detail": "The quiet run passed 87 checks with no packet loss, extra server time dropped during play or late graphics pipelines. One of 630 frames still took 68 ms. This result separates display speed from simulation speed. Busy hardware remains a risk."
+    },
+    {
+      "id": "physics-reused-contact-history",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Start a replacement object with fresh contact history",
+      "state": "An original engine test found two collision responses for one update in 12 of 48 slot reuse cases. A fixed object had been replaced while its neighbor slept. Earlier activation avoided the duplicate.",
+      "why": "One extra collision response can push a ship or a floating object farther than intended.",
+      "detail": "The remake intentionally applies one response to the new object. A regression test destroys the first object, recycles the exact slot and checks the new contact. Another 96 removal cases verified the surviving pairs as inactive records were cleaned up."
+    },
+    {
+      "id": "net-snapshot-view-budget",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Account for network bytes when steering changes",
+      "state": "The 6v6 view grew 790 bytes across 108 updates. The 12v12 view shrank by 63. Returning the previous steering and obstacle calculations restored every earlier view packet.",
+      "why": "A moving ship can change which contacts and positions need to be sent, even with identical network code.",
+      "detail": "The revised test prints the cost of each table and tightens the 12v12 limit while accounting for the 6v6 change. Two machines reproduced both totals. The later drag change left all 216 view packets identical."
+    },
+    {
+      "id": "graphics-meter-jitter",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-20",
+      "size": "small",
+      "title": "Keep the refresh meter efficient when the display rate changes",
+      "state": "A rarely updated counter made the JavaScript engine drop optimized code. Changing how that counter is maintained reduced the measured warm allocation from 28.6 bytes per refresh to 1.0 in the 144 Hz test.",
+      "why": "A transition between display rates can cause temporary work even if the graphics scene stays the same.",
+      "detail": "The original allocation limits stayed in place. With the highest optimization tier disabled, the same measurement fell from 53.1 to 25.5 bytes per refresh. The change passed 51 focused checks. This measures memory work, not a promised frame rate."
     }
   ],
   "log": [
@@ -11028,6 +11061,10 @@
     {
       "at": "2026-12-20T14:08:17Z",
       "what": "Now: Build 94 is live. Build 96 is in release testing. The December review has 19 of 115 entries left. A newer physics candidate matched across four engines for 14,660 updates."
+    },
+    {
+      "at": "2026-12-20T15:05:07Z",
+      "what": "Imported 9 items from tl-1220-1505.json (3 added, 6 updated): Verified retained contact history, isolated a 6v6 bandwidth change and measured a display counter fix"
     }
   ],
   "playtest": {
