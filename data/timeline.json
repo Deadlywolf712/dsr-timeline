@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T22:06:27Z",
+  "updated": "2026-12-20T23:08:10Z",
   "now": {
     "at": "2026-12-20T22:06:27Z",
     "text": "Build 94 is live. Build 100 passed nine focused jobs. The full run is underway. The rule and physics review has 10 open entries."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Ten review entries remain. The follow-up branch passed 292,492 comparisons across 46 groups, including 265,018 original answers. It also passed 1,359 tests in 111 files. A new player shield calculation is in independent testing.",
+      "state": "The current review has 8 open entries. Two others are confirmed comparison paths. The combined projectile branch passed 299,692 comparisons in 47 groups, including 273,130 original answers. It also passed 1,362 tests across 111 files.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The old shield calculation had 633 misses and 118 extra hits in 7,200 deliberately difficult shots. The new calculation matched the original in all of them. During recorded matches the previous hit decisions already matched on all 7,723 queries. Only two selected hits had a distance difference over 0.01 units. The new shield tests are separate from the total above."
+      "detail": "The game starts the multithreaded solver even with only one worker available. The reader checked eight separate worlds and 288 body updates. The two single-threaded routines remain as controls. The remaining work covers spatial queries, contact processing and solving."
     },
     {
       "id": "effects-finish-line",
@@ -4559,7 +4559,7 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check multiplayer timing and replays under load",
-      "state": "Build 100 passed nine focused jobs. The complete regression run is underway. The multiplayer review matched 25,695 checks across 13 test windows with 24 connections. The server lost no simulation time. The tests recorded no hard corrections.",
+      "state": "Build 100 passed all nine focused jobs. The 15-group release check is still in progress. All 25,695 multiplayer checks matched. The network tests reported no hard corrections.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
       "detail": "An impaired player received 6.2 to 6.9 complete updates per second. The other 23 stayed above 58.7 in both impaired intervals. Recovery exceeded 58.6. Three observers each had one incomplete update. A separate one-minute browser run had one 34 ms frame and none over 50 ms."
     },
@@ -4690,10 +4690,10 @@
       "area": "physics",
       "since": "2026-12-20",
       "size": "medium",
-      "title": "Compare neighboring impacts in the original solve order",
-      "state": "Chains of eight and sixteen constrained bodies matched 2,160 motion values and 448 contact history values. Reversing registration preserved the same results. A single-cell control in the original game mode produced 64 differences.",
-      "why": "Two contacts sharing a body can affect each other. Two unrelated ships can have their plane constraints solved independently.",
-      "detail": "Both chains start with the original cells and pairs. Passing the pairs to the game in descending body order still produced the expected result. Feeding them directly to the solver in that order, bypassing scheduling, changed the answers in both chain sizes. The 24-body check also reversed registration."
+      "title": "Verify the order of collisions across cell changes",
+      "state": "The old order disagreed with 72 continuing-contact groups in 23 controlled scenes. The prototype matched all 1,132 continuing groups, including 609 transferred contacts. Restoring every intermediate snapshot gave the same results.",
+      "why": "A different first contact can change how a group of touching ships moves. Clients can have less information about distant objects.",
+      "detail": "Thirty of 130 groups containing new contacts still differ. In one original-engine scene adding distant bodies shifted an eight-body chain by 3.41 units after two seconds. A separate comparison is checking how much remote scene membership should influence local physics."
     },
     {
       "id": "physics-pilot-approach",
@@ -4735,9 +4735,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check where projectiles meet rotating asteroids",
-      "state": "Both test machines agreed on 46,410 state checks and all five new recordings. The original engine matched 54,448 fields across 9,898 asteroid queries during the updated matches.",
+      "state": "The corrected projectile branch matched 7,200 directed asteroid shots, 7,200 shield shots and 912 older shield cases checked again in the original engine. A ship and a probe at equal range now use the same contact precision.",
       "why": "A projectile can hit the right asteroid and still explode in the wrong place. The impact point can change what happens to nearby ships.",
-      "detail": "Restoring only the previous projectile calculation recovered every prior recording. In the three changed matches, the original contact point with the previous travel distance reproduced the updated result on the first differing tick. The first visible changes affect beam length and hit effects."
+      "detail": "The original engine confirmed all ten shield contacts at the first changed updates for players and units. In Freeplay events changed on 15 updates. The replicated state stayed identical on all 1,800 updates in the player-shield comparison. The 239 focused tests passed."
     }
   ],
   "log": [
@@ -11336,6 +11336,10 @@
     {
       "at": "2026-12-20T22:06:27Z",
       "what": "Now: Build 94 is live. Build 100 passed nine focused jobs. The full run is underway. The rule and physics review has 10 open entries."
+    },
+    {
+      "at": "2026-12-20T23:08:10Z",
+      "what": "Imported 4 items from tl-1220-2308.json (4 updated): Checked the active solver mode and verified the combined projectile branch. Eight review entries remain."
     }
   ],
   "playtest": {
