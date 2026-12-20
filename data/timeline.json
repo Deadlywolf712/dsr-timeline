@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T19:11:02Z",
+  "updated": "2026-12-20T19:42:08Z",
   "now": {
     "at": "2026-12-20T19:11:02Z",
     "text": "Build 94 is live. Build 99 passed the standard loading and tab return checks. A crowded fight at 200 ms still exceeded the correction limit. The rules and physics list has 15 open entries."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The working list has 15 open entries. Seven cover spatial queries and contacts and eight cover the solver. The current review follows how the original engine builds constraint rows and decides which contacts to reuse.",
+      "state": "The follow-up branch passed 285,292 comparisons across 45 groups, including 257,818 original answers, and 1,356 tests across 111 files. The working list has 15 open entries. Seven concern collision and spatial queries and eight concern the solver.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "In the latest focused solver check, 11 bodies ran through three poses and four updates in each of two scheduling modes. All 5,424 compared values agreed. The combined run also passed 148 tests across 17 files."
+      "detail": "The latest solver check followed 11 bodies through three starting poses and four updates in two scheduling modes. The next comparison checks how the engine handles multiple bodies at once."
     },
     {
       "id": "effects-finish-line",
@@ -4515,9 +4515,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "On a busy host, four intervals lost 2.34 seconds and the client corrected its clock. A quieter run held 59.96 FPS for 644 frames with no interval over 50 ms and no clock correction.",
+      "state": "A second crowded online scene confirmed a long browser collection during play. Near launch, the same test also found delays on the server. The next experiment measures whether sharing read-only data reduces the work of memory cleanup.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "The server had a burst of background compilation near launch. That run recovered without losing further server time in flight. On Crown the browser spent about 59 ms in memory cleanup during a 65 ms frame. A separate Circle test delivered 3,600 frames in 60 seconds."
+      "detail": "The latest test caught a 60.9 ms interval that included 53.2 ms of browser garbage collection and 0.84 ms of measured GPU work. The server advanced 61 ticks in the surrounding second with no lost time. A second 41.8 ms gap had no collection. These intervals need separate explanations."
     },
     {
       "id": "physics-reused-contact-history",
@@ -4614,9 +4614,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Use the rotating asteroid’s actual surface for area hits",
-      "state": "The candidate now uses the original surface contact for a blast’s push and spin. At the first changed push in each of three match recordings, both the point and direction matched the original engine exactly.",
+      "state": "The original engine verified the contact point and push direction at the first changed impulse in three recorded matches. It also agreed on three missile strikes in a separate Conquest test and two more in Crown.",
       "why": "An asteroid’s bounds can sit above or below the play plane as the body turns. That height changes the strength of an explosion even when the contact decision stays the same.",
-      "detail": "The surface check agreed on all 64 focused cases and a separate sample of 3,303. One molten field touched the surface but fell 0.0036 units short of the distance required to apply its effect. Repeating the recordings gave the same results. The recorded controls did not change."
+      "detail": "Four of five recordings change. Two independent machines each produced the same five files twice with the same recorded controls. On Crown the server first diverged at tick 304. The first sampled client change arrived on tick 863. All 164 old pictures returned when only the previous asteroid logic was restored."
     },
     {
       "id": "net-single-peer-drop",
@@ -4660,7 +4660,29 @@
       "title": "Reduce visible corrections in crowded fights at high latency",
       "state": "Two independent runs each saw 32 visible easing corrections across six of 22 bots in 20 seconds at 200 ms latency. The rate of 96 per minute exceeded the limit of 90. Neither run had an abrupt snap. At 100 ms there were no visible corrections.",
       "why": "After the last confirmed steering input, a scout can reverse direction while a distant viewer still expects full thrust. The error grows with the time left to predict.",
-      "detail": "Both runs measured the same 95th percentile position errors of 0.25 units at 100 ms and 2.451 at 200 ms. The current experiment keeps the six confirmed inputs, the bots’ decisions and the network budget unchanged."
+      "detail": "Averaging three steering inputs after confirmation ended cut visible episodes from 32 to 20, but made position estimates worse. A turning experiment also prolonged corrections in a second scene. Both tests kept the same six confirmed inputs. Further checks measure position error, sharp movement and duration together."
+    },
+    {
+      "id": "physics-shift-friction",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Verify contact reuse after Shift Drive",
+      "state": "Both Shift Drive hull sizes ran through 80 placements in both creation orders, covering spheres, capsules, a compound ship hull, three rock sizes and a wall. All 324 contacts had one point. None used the extra friction mode.",
+      "why": "A direct move can leave a flag on the pair. The same flag can affect a later contact if the engine reuses a previous solution.",
+      "detail": "The separate multi-point box control did exercise that mode after the first step. The next checks cover ordinary placement and other paths that can move a body directly."
+    },
+    {
+      "id": "graphics-component-residency",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Share repeated definitions in the browser and simulation worker",
+      "state": "An isolated build of three data tables went from 132,252 objects and arrays to 58,366 in each environment. Both copies kept every source value in its original order. The full browser test is pending.",
+      "why": "A collector must follow references in long-lived data. A compact file can still turn into many identical objects after loading.",
+      "detail": "The experiment preserves separate ships, waypoints, owners and slots. Only read-only component definitions are shared. Uncompressed code fell from 6.19 MB to 3.32 MB in this sample. Brotli transfer size rose about 3 KB. These figures do not measure frame time."
     }
   ],
   "log": [
@@ -11219,6 +11241,10 @@
     {
       "at": "2026-12-20T19:11:02Z",
       "what": "Now: Build 94 is live. Build 99 passed the standard loading and tab return checks. A crowded fight at 200 ms still exceeded the correction limit. The rules and physics list has 15 open entries."
+    },
+    {
+      "at": "2026-12-20T19:42:08Z",
+      "what": "Imported 6 items from tl-1220-1942.json (2 added, 4 updated): Verified the asteroid recordings and full rules comparison. Isolated a browser pause and tested sharing of static definitions."
     }
   ],
   "playtest": {
