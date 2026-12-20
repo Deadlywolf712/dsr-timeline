@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T16:05:55Z",
+  "updated": "2026-12-20T16:45:41Z",
   "now": {
     "at": "2026-12-20T16:05:55Z",
     "text": "Build 94 is live. Build 98 matched on four engines for 14,660 updates. A timing check caught a clock correction. The December review has 17 entries left, with a new mine fix in separate testing."
@@ -3598,9 +3598,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The December review has 98 of 115 entries resolved. The remaining 17 cover sleep and activation (2), spatial queries and contacts (7), and the solver (8).",
+      "state": "The December review has 99 of 115 entries resolved. The 16 remaining entries cover the initial sleep timer (1), spatial queries and contacts (7), and the solver (8).",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "Build 98 passed 285,292 comparisons in 45 groups, including 257,818 answers from the original engine. It passed another 1,341 focused checks in 109 files. The newer mine tests are tracked separately until they join the candidate."
+      "detail": "Build 99 passed 285,292 comparisons in 45 groups. Those include 257,818 answers from the original engine. Another 1,346 checks passed across 110 test files. The combined inventory matched both generated reports. A separate study is checking six grazing contacts with asteroids."
     },
     {
       "id": "effects-finish-line",
@@ -4514,10 +4514,10 @@
       "area": "graphics-and-speed",
       "since": "2026-12-20",
       "size": "medium",
-      "title": "Separate first-flight pauses from server startup and shader work",
-      "state": "On Circle, Build 98 passed the 87 launch checks. A separate timing check flagged 253 ms of server time dropped after startup. Two frames took over 50 ms and the client made a clock correction.",
+      "title": "Trace long frames to server timing or browser memory cleanup",
+      "state": "A 24-player test on Crown found a 59.83 ms frame. The worker finished in 4.27 ms. Chrome spent 53.22 ms on memory cleanup while the page was waiting. The host maintained 60 updates per second.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "The host cores were about 96 percent busy during the slowest second. The server reported no packet loss, and the renderer had no late or missing pipelines. We are tracing the server and browser on a shared clock."
+      "detail": "On Build 98, 99 percent of frame intervals were at or below 18.81 ms. The longest one included a major collection. A separate Circle run lost 253 ms of host time on a busy machine. Repeating Circle with tracing showed no lost time after startup, so the cause of the earlier host delay is still open."
     },
     {
       "id": "physics-reused-contact-history",
@@ -4558,10 +4558,10 @@
       "area": "netcode",
       "since": "2026-12-20",
       "size": "medium",
-      "title": "Verify the new contact calculation in real match replays",
-      "state": "Two machines independently produced the same recordings for Build 98. Node, Chromium, Firefox and WebKit then agreed on all 14,660 updates, with zero differences in raw values.",
+      "title": "Verify correction and contact changes against recorded matches",
+      "state": "The combined Build 99 simulation matched the expected checksum. Two new recordings of all five reference matches were identical. All 11 failed tests from the earlier full run now pass in smaller groups.",
       "why": "When an inactive object returns, a replay must restore the same collision history as the running game.",
-      "detail": "The 241 earlier-state checks and every gameplay input matched the previous recording. The package passed 871 focused tests on two machines. Four optional recording and measurement tasks were outside that run. The full suite remains open."
+      "detail": "The last confirmed cross-browser recording is Build 98. All four engines agreed on 14,660 updates. Build 99 is being checked independently before another full run. Build 94 remains live."
     },
     {
       "id": "physics-registration-modes",
@@ -4570,9 +4570,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check mine groups when collision and team flags change",
-      "state": "A new matrix covers 896 cases with five mines. The earlier code differed in 306 cases. The test branch now agrees with both original modes on active groups and distinct contacts.",
+      "state": "The mine registration fix is in Build 99. Both original modes agreed with it on active groups and the distinct pairs in 896 scenarios. The earlier implementation differed in 306 cases.",
       "why": "A mine can be present before it is armed. Switching a neighbor back on can put both into the same sleeping group without enabling a collision.",
-      "detail": "The original task path emitted 100 extra solver rows in 64 cases on the first step. The serial path and the remake use a single response per pair. The next step agreed in both original modes. These deliberately selected cases do not predict incident rates."
+      "detail": "The original threaded path emitted 100 extra solver rows in 64 cases for one step. We keep the serial behavior of one response per pair. Tests also cover changes of team and three device families. These cases exercise boundaries and do not estimate how often a player will see them."
     },
     {
       "id": "network-remote-detonation-gap",
@@ -4583,7 +4583,18 @@
       "title": "Separate a missing detonation from an audible failure",
       "state": "One earlier 6v6 test lost a remote detonation while 20 network updates were held back. Restoring the updates delivered the detonation at its exact location. The nearest listener was 5,121 units away and the sound reached 650.",
       "why": "A predicted impact can be corrected when evidence reaches the client. A quiet test scene can hide whether nearby players would hear it.",
-      "detail": "The newer fight delivered all 55 impact sources and both audible synthetic impacts. Its changed trajectory no longer exercises this exact shot. The earlier disagreement remains recorded while the longer tests run in smaller groups."
+      "detail": "All 11 long-gap sound checks passed across five smaller runs on Build 98. The newer fight delivered all 55 impact sources and both audible synthetic impacts. It follows a different trajectory, so the earlier remote shot remains recorded separately."
+    },
+    {
+      "id": "net-correction-stall-recovery",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Keep the latest server state in reach on a busy worker",
+      "state": "The slowest correction in the four-tick stress case improved from 11 worker frames to 10. The six-tick and eight-tick cases stayed within five and three frames. All 35 targeted tests passed.",
+      "why": "A new update sometimes arrives just after a correction has replayed one more tick. Starting again from better information can shorten the wait if no events are pending.",
+      "detail": "Six additional pairs of stall tests kept identical player input and server results. The client may start a correction over once before it must finish. The four-tick worker remains visibly behind during severe stalls."
     }
   ],
   "log": [
@@ -11110,6 +11121,10 @@
     {
       "at": "2026-12-20T16:05:55Z",
       "what": "Now: Build 94 is live. Build 98 matched on four engines for 14,660 updates. A timing check caught a clock correction. The December review has 17 entries left, with a new mine fix in separate testing."
+    },
+    {
+      "at": "2026-12-20T16:45:41Z",
+      "what": "Imported 6 items from tl-1220-1645.json (1 added, 5 updated): Integrated the mine repair, traced a browser pause and checked busy worker recovery"
     }
   ],
   "playtest": {
