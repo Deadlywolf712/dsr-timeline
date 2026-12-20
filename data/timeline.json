@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T06:57:23Z",
+  "updated": "2026-12-20T08:03:53Z",
   "now": {
     "at": "2026-12-20T06:57:23Z",
     "text": "Build 94 is live with cone and nebula corrections. The next build is testing weapon hits and launch clearance. A separate bot steering change recovered 27 missed contacts in Escape Run."
@@ -3600,7 +3600,7 @@
       "title": "Verify the remaining rules and physics differences",
       "state": "The private build following Build 94 passed 233,863 cases in 42 groups, including 206,389 with answers from the original engine. It also passed 1,236 tests across 101 files.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The two Freeplay matches kept the same 1,596 successful hit targets in order. Using the previous contact calculations restored all 3,600 earlier updates. Replaying the new geometry confirmed 914 armor queries and 122 hemisphere queries. The 34 entries in the December review remain open pending checks of the other callers."
+      "detail": "The December review is down to 29 functions. A later branch now checks every direction between waypoints on 380 graphs. That adds 27,886 cases outside the Build 95 count. The graph verifier reproduced all results from the original files."
     },
     {
       "id": "effects-finish-line",
@@ -4328,9 +4328,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "81 entries have been resolved. The latest is the external mesh search used for weapon hits and launch clearance. Regenerating the two reports produced no further changes.",
+      "state": "86 of 115 functions have been resolved on the private branch. Three of the latest five cover active collision searches. The other two are optional cache helpers bypassed by the game. Regenerating both reports produced no further changes.",
       "why": "Each entry represents a function to investigate. Several functions can affect the same behavior.",
-      "detail": "Of the 34 remaining functions, 13 involve contacts and spatial queries, 13 cover sleep and activation, and eight concern constraints and the solver. Separate questions can still emerge while following the callers."
+      "detail": "Of the 29 remaining functions, eight involve spatial queries and contacts, 13 cover sleep and activation, and eight concern constraints and the solver. The current check covers structure collisions at the edges of shields, turrets and power cores."
     },
     {
       "id": "perf-package-advancement",
@@ -4427,9 +4427,31 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check how bots steer past wrecks and asteroids",
-      "state": "In five private match replays the original engine confirmed 27 obstacle contacts missed in Escape Run. All 30,086 scenery queries agreed, including the selected surface, direction and depth at 3,796 contacts.",
+      "state": "All 27,886 ordered waypoint checks matched the original, with 12,114 blocked and 15,772 clear. Restoring the earlier calculation exposed 27 missed obstacle contacts on an identical Escape Run trajectory.",
       "why": "A small difference at a corner can tell a Scout to drop its route through a maze.",
-      "detail": "The full comparison covered 27,886 directions between waypoints on 380 graphs. It matched every visibility result and selected triangle. An older test had predicted a clear route where the original registered a hit. Seven neighboring positions now check when the Scout keeps or releases its route. CPU timing and integration are in progress."
+      "detail": "A rejection test for distant triangles retained the same output across 30,086 recorded queries. On the laptop that reduced the added CPU cost from about 0.13 to 0.07 ms per simulation update in the sampled workload. A turret turn also exposed a difference between an approximate surface point and the original rounded capsule."
+    },
+    {
+      "id": "rules-turret-clearance",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Steer from the contacted surface of a turret",
+      "state": "On two Freeplay recordings, a simpler check found the same 266 contacts but placed 242 impact points differently. Those differences changed 124 computed steering vectors. A private fix matched the original geometry on all 266.",
+      "why": "Where a bot touches an obstacle helps it choose how to turn around it.",
+      "detail": "A control exposed a small distinction between the body and the collision mount. Using the actual mount height also reproduced the first complete steering result in both recordings. Other structure shapes and combined replays are under review."
+    },
+    {
+      "id": "net-bandwidth-cost",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Compare update cost and server traffic after the collision changes",
+      "state": "In regular 24-client tests, the median server output per player was 678 kbps for Build 94 and 676 kbps for private Build 95. These samples exclude initial downloads.",
+      "why": "Extra CPU cost can delay updates even with no increase in packet size.",
+      "detail": "Build 95 matched 21,809 checks across 11 windows. Four predicting clients held 60 updates per second on twelve shared cores. The six-core test stopped at two during overlapping runs. In a separate alternating comparison the laptop used about 1.5 percent more simulation CPU on Cross."
     }
   ],
   "log": [
@@ -10892,6 +10914,10 @@
     {
       "at": "2026-12-20T06:57:23Z",
       "what": "Now: Build 94 is live with cone and nebula corrections. The next build is testing weapon hits and launch clearance. A separate bot steering change recovered 27 missed contacts in Escape Run."
+    },
+    {
+      "at": "2026-12-20T08:03:53Z",
+      "what": "Imported 5 items from tl-1220-0803.json (2 added, 3 updated): Resolved five collision review entries and checked per-player traffic"
     }
   ],
   "playtest": {
