@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-20T19:42:12Z",
+  "updated": "2026-12-20T20:36:54Z",
   "now": {
     "at": "2026-12-20T19:42:12Z",
     "text": "Build 94 is live. The next physics branch passed 285,292 comparisons and 1,356 tests. The high latency crowd check, browser measurements and full release run remain open."
@@ -4559,9 +4559,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Verify correction and contact changes against recorded matches",
-      "state": "Build 99 passed all 14,660 replay updates across four engines. The full run flagged two issues so far. The home-ring comparison now checks both recorded and calculated approaches. A high-latency crowd test still exceeds its limit.",
+      "state": "Build 99 completed 2,828 test files with 27,960 passes, six failures and 193 skips. The skips match the live release. All six failures have passing focused follow-ups. The successor needs its own full run before deployment.",
       "why": "When an inactive object returns, a replay must restore the same collision history as the running game.",
-      "detail": "The archived approach remains intact. A second test runs the original drag calculation between solver steps. Both approaches retained all 64 contacts across 16 consecutive updates. The original engine verified 72 home-ring trajectories. The corrected tests and both type checks passed."
+      "detail": "The failures involved the home ring, a crowded fight at 200 ms, relay startup, the sector wall and two Vindicator checks. The separate gateway check passed. Build 94 remains live."
     },
     {
       "id": "physics-registration-modes",
@@ -4658,9 +4658,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Reduce visible corrections in crowded fights at high latency",
-      "state": "Two independent runs each saw 32 visible easing corrections across six of 22 bots in 20 seconds at 200 ms latency. The rate of 96 per minute exceeded the limit of 90. Neither run had an abrupt snap. At 100 ms there were no visible corrections.",
+      "state": "At 200 ms in three fights, visible correction episodes changed from 32 to 27, 33 to 33 and 18 to 13 per 20 seconds. The original test passed at 81 per minute. The second fight still exceeds that scene’s 90-per-minute limit.",
       "why": "After the last confirmed steering input, a scout can reverse direction while a distant viewer still expects full thrust. The error grows with the time left to predict.",
-      "detail": "Averaging three steering inputs after confirmation ended cut visible episodes from 32 to 20, but made position estimates worse. A turning experiment also prolonged corrections in a second scene. Both tests kept the same six confirmed inputs. Further checks measure position error, sharp movement and duration together."
+      "detail": "Affected frames fell from 57 to 49, 70 to 64 and 26 to 19. The 95th percentile of position error improved in every fight. Mean error rose by 0.002 to 0.011 units. The first test kept all six confirmed moves and the same bandwidth. A steady boost remains uninterrupted."
     },
     {
       "id": "physics-shift-friction",
@@ -4680,9 +4680,53 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Share repeated definitions in the browser and simulation worker",
-      "state": "An isolated build of three data tables went from 132,252 objects and arrays to 58,366 in each environment. Both copies kept every source value in its original order. The full browser test is pending.",
+      "state": "Bundling the page and worker separately reduced each set of three tables from 132,252 objects and arrays to 58,366, including the outer list. All 118 checks passed with sharing forced on, including 22,140 match updates.",
       "why": "A collector must follow references in long-lived data. A compact file can still turn into many identical objects after loading.",
-      "detail": "The experiment preserves separate ships, waypoints, owners and slots. Only read-only component definitions are shared. Uncompressed code fell from 6.19 MB to 3.32 MB in this sample. Brotli transfer size rose about 3 KB. These figures do not measure frame time."
+      "detail": "Every owner and slot keeps its identity. The build verifies the complete source values and order before emitting data. Uncompressed size fell from 6.19 MB to 3.32 MB. The Brotli sample rose about 3 KB. In-browser collection time is the next measurement."
+    },
+    {
+      "id": "physics-contact-order",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Compare neighboring impacts in the original solve order",
+      "state": "Chains of eight and sixteen constrained bodies matched 2,160 motion values and 448 contact history values. Reversing registration preserved the same results. A single-cell control in the original game mode produced 64 differences.",
+      "why": "Two contacts sharing a body can affect each other. Two unrelated ships can have their plane constraints solved independently.",
+      "detail": "The test gives the solver the original cells and interacting pairs in deliberately scrambled order. It checks both the reconstructed order and the results. A separate test covered 24 bodies with 42 constraints through three updates."
+    },
+    {
+      "id": "physics-pilot-approach",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Verify the Vindicator collision with the asteroid already asleep",
+      "state": "After 477 original updates from rest, the asteroid slept on tick 248 and woke on 483. The impact followed on 486. The current run matched all 700 measured motion values. The older recording with both bodies active also matched all 700 of its values.",
+      "why": "An awake rock accumulates small movements while a sleeping one stays put. Both recordings can be correct under different initial conditions.",
+      "detail": "Changing the starting phase caused 249 mismatches. Omitting drag after wake caused 64. Skipping the ship’s vertical velocity reset caused nine. The first-response energy check stays in place."
+    },
+    {
+      "id": "physics-sector-comet",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Keep the archived wall approach and check the current one",
+      "state": "The asteroid reached the checkpoint 0.00049 units from the archived point. Restoring only the old drag reproduced the old path. Both recordings now agree with the original solver on 105 updates and 97 ordered contacts each.",
+      "why": "Checking the start position alone can stop a test before it reaches the wall it is meant to verify.",
+      "detail": "The current full match computes drag between updates. The historical control supplies its archived velocities. Both reach the same sector wall on tick 795 and last contact occurs on 825."
+    },
+    {
+      "id": "net-test-port-collision",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-20",
+      "size": "medium",
+      "title": "Keep test traffic on its assigned relay",
+      "state": "Each test relay now waits for its own assigned port. An occupied port causes a clear failure before traffic starts. Eight concurrent relays delivered 1,464 packets and dropped the expected 136.",
+      "why": "Picking a random port could send test traffic straight to the receiving socket. That would make a real network test report misleading results.",
+      "detail": "Both child process startup checks and a deliberate port collision passed. The original loss sequence and jitter checks remain in place."
     }
   ],
   "log": [
@@ -11249,6 +11293,10 @@
     {
       "at": "2026-12-20T19:42:12Z",
       "what": "Now: Build 94 is live. The next physics branch passed 285,292 comparisons and 1,356 tests. The high latency crowd check, browser measurements and full release run remain open."
+    },
+    {
+      "at": "2026-12-20T20:36:54Z",
+      "what": "Imported 7 items from tl-1220-2037.json (4 added, 3 updated): Completed the full candidate run, verified six focused repairs and tested the high-latency steering changes."
     }
   ],
   "playtest": {
