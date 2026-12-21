@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T05:17:16Z",
+  "updated": "2026-12-21T05:36:29Z",
   "now": {
     "at": "2026-12-21T05:17:16Z",
     "text": "Build 100 is live. Checking explosions on cargo grenades and cones on spinning rocks in the final December entry. The wider review follows."
@@ -3807,9 +3807,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "One entry remains. The latest combined check passed 336,576 comparisons and 1,398 tests in 119 files. It includes 310,014 original results.",
+      "state": "One review entry remains. The latest combined check passed 341,536 comparisons and 1,400 tests in 119 files. It includes 314,974 original outcomes.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "Explosion, beam and cone checks now cover round targets at different heights and angles. The remaining entry includes moving objects such as thrown cargo grenades. A broader rules and physics sweep still follows."
+      "detail": "The nearest-contact review now covers 2,560 grenade placements and 2,400 cone placements on asteroids. A separate Conquest regression checks the recorded miss and controls on both sides. Reviewing how each effect uses its contact before the wider sweep."
     },
     {
       "id": "effects-finish-line",
@@ -4881,6 +4881,28 @@
       "state": "All 7,040 sphere and capsule cases and 5,500 cone cases matched the original engine in the development build.",
       "why": "A beam clipping the tip of a tilted target can hit even if the target center looks out of reach. Secondary shots also need a reliable point to aim at.",
       "detail": "The cone cases cover 25 shapes and 55 target placements. A test for a blast centered on a mining station expected the center of its shield. Replaying that placement in the original showed a surface hit 37 units lower. Eight checks now cover both sides of that shield and exact contact at the outer edge."
+    },
+    {
+      "id": "physics-cargo-grenade",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Let off-center explosions turn a cargo grenade",
+      "state": "All 2,560 placements matched the original hit and miss results. The comparison also checks 23,040 values for velocity and spin, including stationary misses.",
+      "why": "An explosion can catch the rounded tip of a thrown grenade. That can change the direction it moves and how it turns before the next physics step.",
+      "detail": "The earlier calculation missed 505 contacts in a sample concentrated at difficult edges. The corrected calculation also matched five changed grenade contacts in a split-screen replay. The sample is not a rate for typical play."
+    },
+    {
+      "id": "physics-cone-asteroid",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Check spinning rocks against the actual field shape",
+      "state": "All 2,400 original cone results matched across 24 asteroid poses. A 24-player Conquest replay supplied an additional field-edge case.",
+      "why": "A frigate field could register a rock just beyond its edge. The resulting extra contact changed which objects were created next.",
+      "detail": "The first change in the replay was at update 8,318. The original missed there and hit when the source moved 0.05 units left. Both positions and the opposite offset passed through the gameplay system."
     }
   ],
   "log": [
@@ -11563,6 +11585,10 @@
     {
       "at": "2026-12-21T05:17:16Z",
       "what": "Now: Build 100 is live. Checking explosions on cargo grenades and cones on spinning rocks in the final December entry. The wider review follows."
+    },
+    {
+      "at": "2026-12-21T05:36:29Z",
+      "what": "Imported 3 items from tl-1221-0536.json (2 added, 1 updated): Verified the response to explosions on cargo grenades and the first changed asteroid contact in Conquest. Checking how blasts push other targets."
     }
   ],
   "playtest": {
