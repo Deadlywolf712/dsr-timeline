@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T15:43:44Z",
+  "updated": "2026-12-21T16:32:41Z",
   "now": {
     "at": "2026-12-21T15:43:44Z",
     "text": "Build 101 is live. Retesting Build 102 with the corrected menu recording and crew timing. Tracing the return to a private sector after a successful visit."
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "Release tests caught an outdated recording behind the menu device check. The replacement restored correctly and matched all 97 checkpoints of the 24-seat fight. All 173 targeted checks passed.",
+      "state": "The corrected package passed all 16,246 file checks. Independent recordings matched on 14,660 updates and all four JavaScript engines agreed, including raw values. The 97 menu replay checkpoints also matched.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "The first package passed a four-engine replay comparison before the menu problem surfaced. The revised candidate also incorporates the signed crew and input timing fixes. Recording it independently on two machines before repeating release checks. Build 101 stays live."
+      "detail": "All 46,410 simulation checks matched and all five scenario recordings passed after the protocol update. The revised candidate passed 347,680 rule comparisons. The full game suite, graphics tests and extended connection checks are still in progress."
     },
     {
       "id": "crew-door-hold102",
@@ -5186,9 +5186,9 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Give signed-in players the positions their party reserved",
-      "state": "The signed host now honors a reservation when another household screen already occupies seats. A regression test seats two visitors together on the same network as both home pilots.",
+      "state": "Two signed home players and an arriving two-player screen on the same network now get all four ships. A live connection swap and a full disconnect preserved both signed crew members' ranks with bots on or off.",
       "why": "Several people in one household can play on different screens or share one split screen.",
-      "detail": "The host and service tests include a split screen with one account and one local guest. The guest gets a ship and no extra account credit. The clock and protocol group passed 145 checks. Two long direct-host checks are queued again after laptop timeouts."
+      "detail": "A separate test caught a returning pilot taking a second ship while the first was still completing accepted controls. The old code could also let an anonymous guest block another pilot. The fix passed 68 focused tests. The integrated reconnect and recovery changes passed 328 checks on a second host."
     },
     {
       "id": "network-stage-multi-102",
@@ -5219,9 +5219,31 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Trace the return from a crew visit to a private sector",
-      "state": "Chrome recovered a refresh before the first queue reply, launched on team three and finished the second jump. The next host accepted the crew but was still waiting for its Loaded message when the check timed out.",
+      "state": "Chrome recovered the forced refresh, completed the visit and returned to the private host. The page and server continued exchanging updates while ship art and effects were waiting to load.",
       "why": "A crew can reach the correct server and still be looking at a loading screen.",
-      "detail": "The local rehearsal used two signed-in test opponents and accelerated warp timers. Added progress samples for network snapshots, loading tasks and graphics pipeline preparation. Visits remain off in production."
+      "detail": "The rehearsal server responded to grouped audio and effect requests with the menu HTML and a success code. Individual files matched. Added a check of the actual batch payloads from the release service. Testing how this affects load time before drawing conclusions about live play."
+    },
+    {
+      "id": "crew-store-wait102",
+      "lane": "building",
+      "area": "hosting",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Bound recovery writes on a host with two active rounds",
+      "state": "When a test write stalled, 32 changes produced 33 visiting crew saves. The fix keeps a maximum of two writes for that round in this test and publishes each final result separately.",
+      "why": "A storage delay should not force the server to replay a backlog of obsolete saves before it can finish a match.",
+      "detail": "Tested a write failure in each round separately. The other round saved in both cases, admissions stopped and both results reported the problem. The combined recovery group passed 216 tests."
+    },
+    {
+      "id": "net-cost-saves102",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Reduce the cost of capturing player history for recovery",
+      "state": "In a paired laptop test the median for preparing and copying a recovery save with 24 active seats fell from 0.67 to 0.31 ms. At 96 past seat changes it fell from 2.25 to 0.82 ms.",
+      "why": "The score history grows whenever a seat changes hands. The match and recovery data contain the same history.",
+      "detail": "Five history sizes produced identical data. The extreme case with 1,024 changes fell from 18.16 to 6.00 ms. The test isolates capture and copying. It excludes signing, storage and network time."
     }
   ],
   "log": [
@@ -12028,6 +12050,10 @@
     {
       "at": "2026-12-21T15:43:44Z",
       "what": "Now: Build 101 is live. Retesting Build 102 with the corrected menu recording and crew timing. Tracing the return to a private sector after a successful visit."
+    },
+    {
+      "at": "2026-12-21T16:32:41Z",
+      "what": "Imported 7 items from tl-1221-1632.json (2 added, 5 updated): Verified the corrected package and recordings, tested two crew reconnect failures and reduced recovery save costs in controlled comparisons."
     }
   ],
   "playtest": {
