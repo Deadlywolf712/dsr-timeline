@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T14:11:04Z",
+  "updated": "2026-12-21T15:13:01Z",
   "now": {
     "at": "2026-12-21T14:11:04Z",
     "text": "Build 101 is live. All 30 readers completed the visit and only the congested pilot lost updates. Checking the last browser transitions and replay baselines."
@@ -5109,9 +5109,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Measure the host clock during an invasion",
-      "state": "Placing warp-in wreckage wrote to the shared world. In one local test the engine marked 726 optimized functions for replacement in a burst. Keeping the change inside the spatial grid eliminated that burst.",
+      "state": "Keeping mutable wreckage data inside the rock grid removed a large burst of server recompilation. A separate timing error starts arriving crews up to a second ahead when their wait for ships is counted as network delay.",
       "why": "A real connection problem and a busy host can produce the same symptom for a pilot.",
-      "detail": "With the same CPU assignment, discarded host time in the first 10.5 seconds fell from 295 ms to zero, and updates arriving at the browser rose from 19.6 to 32.6 per second. A 276 ms host interval and a warning remain. This pair used local diagnostics. Separate timing runs are checking each part of the arrival."
+      "detail": "Six earlier browser arrivals began 60 to 70 ticks ahead. In an isolated fix, tests of both client paths improved from 60 to 8 at zero simulated latency and from 60 to 16 at 222 ms. Checking long holds and real browser behavior. The new timing field remains experimental."
     },
     {
       "id": "escape-tab-reload",
@@ -5167,6 +5167,50 @@
       "state": "Running just the host with matching acknowledgements reproduced the 30 readers’ message streams. Its median active visit tick took 7.78 ms, with four ticks over 16.7 ms in 485 updates. Three were consecutive when the capital ship’s parts appeared.",
       "why": "Running every client and the server in one process can inflate the measured time for a single host update.",
       "detail": "The first full fight shared a process and had 18 over-budget host ticks in the same phase. Checking repeated runs and the separate loading and handoff windows."
+    },
+    {
+      "id": "host-replay-102-stage",
+      "lane": "building",
+      "area": "hosting",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Validate Build 102 across hosts and browser engines",
+      "state": "All 16,246 files verified. Node, Chromium, Firefox and WebKit agreed on all 14,660 updates in the four recorded matches. The Rust gateway passed 132 tests and another 24 integration checks.",
+      "why": "The client, match host, replay checks and gateway have to agree on the published version.",
+      "detail": "The full 15-group release run is underway. Two groups identified the same missing test fixture import. After the fix 56 checks passed with no game code change. The local server rehearsal and remaining groups must finish before deployment. Live visits are disabled."
+    },
+    {
+      "id": "crew-door-hold102",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Give signed-in players the positions their party reserved",
+      "state": "A shared-network test reproduced a crew stuck after approval. A late check intended for direct joins ran again after the account service had reserved the seats.",
+      "why": "Several people in one household can play on different screens or share one split screen.",
+      "detail": "The fix is separate from Build 102. Checking that signed reservations seat correctly and the regular direct-host limits stay intact. The guest test passed for one account with a second local pilot and a separate absent pilot's saved ranks."
+    },
+    {
+      "id": "network-stage-multi-102",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Compare sustained 24-connection matches on Build 102",
+      "state": "Seven one-minute WebTransport windows held about 60 simulation ticks per second. All 13,582 state comparisons matched. No clock jumps, forced position resets or simulation time lost.",
+      "why": "The host tick rate, the rate it sends views and the rate a browser displays frames are separate measurements.",
+      "detail": "The first four windows sent about 54 to 58 updates per second and included four partial updates. Three further windows sent nearly 60. These tests use a mix of predicting clients and observers in a constrained environment. Deliberate loss and recovery are still in the queue."
+    },
+    {
+      "id": "graphics-mat-retire",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Release effect materials when a scene closes",
+      "state": "A small test retained four materials after effects were closed. Another caught a pending load turning a disposed instance back on. The separate fix passed 49 tests and both type checks.",
+      "why": "A retired effects owner must release its own resources and stop receiving render callbacks while the scene remains active.",
+      "detail": "The checks protect caller-owned replacements and shared textures. Evidence covers teardown only. No mid-match speed improvement is claimed."
     }
   ],
   "log": [
@@ -11957,6 +12001,10 @@
     {
       "at": "2026-12-21T14:11:04Z",
       "what": "Now: Build 101 is live. All 30 readers completed the visit and only the congested pilot lost updates. Checking the last browser transitions and replay baselines."
+    },
+    {
+      "at": "2026-12-21T15:13:01Z",
+      "what": "Imported 5 items from tl-1221-1513.json (4 added, 1 updated): Verified the Build 102 package and replay engines, tested sustained 24-connection sessions and found separate timing and ownership issues during crew handoff."
     }
   ],
   "playtest": {
