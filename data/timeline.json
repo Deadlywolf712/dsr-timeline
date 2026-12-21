@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T10:32:23Z",
+  "updated": "2026-12-21T11:18:04Z",
   "now": {
     "at": "2026-12-21T10:32:23Z",
     "text": "Build 101 is live. The December review closed all 115 entries. A wider rules sweep, automatic Escape Run travel and browser pauses remain in progress."
@@ -3272,9 +3272,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Human Escape Run crews visiting another live human Conquest match [H01]",
-      "state": "A two-pilot crew saved Discovery on a private host, joined two pilots already in an active Conquest battle and saved jump three back on the farm. All eight local checks passed. Live visits remain disabled.",
+      "state": "Two scripted pilots completed all six jumps from one search in a local test. They joined a battle on jump two, used a private farm when no second battle was available, and left both home pilots in play. Live visits remain disabled.",
       "why": "Lets human Escape Run crews invade another live human Conquest match on jumps 2, 4, and 6 instead of only fighting local Crisis sectors.",
-      "detail": "Four scripted accounts used the real account and party service. Two local hosts shared a process. The Conquest match met its two-minute eligibility rule, kept its original pilots and resumed tickets. Warp timers were shortened. This test used leave and resume between jumps. Automatic travel and interrupted transfers still need work."
+      "detail": "The four-account rehearsal passed 11 checks in 455 seconds. It used the real account service, separate host identities and shorter warp timers. The private fallback kept the same connections for jump five. Testing browser transitions and ownership failures continues."
     },
     {
       "id": "triage-h02",
@@ -5035,6 +5035,39 @@
       "state": "All 22 local browser checks passed with the packaged client, development host, local service and temporary database.",
       "why": "A successful simulation alone cannot verify that an interrupted account rejoins the correct jump or that the next crew can play.",
       "detail": "The test streams the game in two clean browser profiles and uses the player controls. It shortens the warp timer to five seconds. Separate full-length simulations cover normal jump timing. This test does not transfer a crew between simultaneous matches."
+    },
+    {
+      "id": "escape-crew-transfer",
+      "lane": "built",
+      "area": "hosting",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Move a signed crew after its previous seats are released",
+      "state": "The local service waits for all old placements to clear. A delayed result from the first host cannot destroy a ship on its next attempt. A changed crew can resume through the lobby.",
+      "why": "Two hosts acting for the same crew can conflict over the next jump, or leave a pilot behind.",
+      "detail": "145 service tests and 337 client and host checks passed in separate runs. A new test caught an end-of-round departure opening a bot seat on the wrong team. Another checks a member boarding after the leader is already in play. This runs against an isolated database."
+    },
+    {
+      "id": "net-flight-counters",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-21",
+      "size": "small",
+      "title": "Read frame counts without sorting every flight sample",
+      "state": "A light status read produced the same frame totals and slow-frame counters as the full report. The implementation passed 332 checks and both TypeScript checks.",
+      "why": "Polling the whole performance report during a test created extra garbage on the game thread.",
+      "detail": "In two comparable 39-second flights the allocation sampler attributed about 189 MB to the old status reads and 0.4 MB to the lighter ones. The second run still had a 50 ms major collection. This improves the test. The effect on normal player hitches has not been established."
+    },
+    {
+      "id": "physics-controller-height",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Start horizontal obstacle checks at the actual pilot height",
+      "state": "A new controller check reproduced a raised ship dodging a mine below it or missing a sphere in front of it. The development branch matched all 288 hit decisions and all 102 sets of contact values in the sphere sample.",
+      "why": "The original game flattens the direction of the movement probe while keeping the full starting position.",
+      "detail": "The original engine answered each placement twice. Tests cover both the steering path and the velocity sweep. Other receivers and replay effects remain under review."
     }
   ],
   "log": [
@@ -11785,6 +11818,10 @@
     {
       "at": "2026-12-21T10:32:23Z",
       "what": "Now: Build 101 is live. The December review closed all 115 entries. A wider rules sweep, automatic Escape Run travel and browser pauses remain in progress."
+    },
+    {
+      "at": "2026-12-21T11:18:04Z",
+      "what": "Imported 4 items from tl-1221-1118.json (3 added, 1 updated): Completed six automatic jumps in a local rehearsal, separated test overhead from an actual browser pause and found a controller height difference during the wider sweep."
     }
   ],
   "playtest": {
