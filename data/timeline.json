@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T09:58:10Z",
+  "updated": "2026-12-21T10:21:28Z",
   "now": {
     "at": "2026-12-21T09:58:10Z",
     "text": "Build 100 is live. Build 101 is in release testing. Checking prediction, startup delays and Escape crew travel between two local hosts."
@@ -2986,9 +2986,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Human Escape Run crews visiting another live human Conquest match [H01]",
-      "state": "An opt-in development host accepted two visiting pilots into a full two-sided match. It preserved the original seats and ended the visit independently. Live transfers are still disabled.",
+      "state": "A two-pilot crew saved Discovery on a private host, joined two pilots already in an active Conquest battle and saved jump three back on the farm. All eight local checks passed. Live visits remain disabled.",
       "why": "Lets human Escape Run crews invade another live human Conquest match on jumps 2, 4, and 6 instead of only fighting local Crisis sectors.",
-      "detail": "The service passed checks for an occupied battle, stale reservations, a competing crew and ordinary seat capacity. Six slots worked in the simulation and replay. A separate signed host check used a simulated account service. The next test connects two independent game hosts to a temporary account service."
+      "detail": "Four scripted accounts used the real account and party service. Two local hosts shared a process. The Conquest match met its two-minute eligibility rule, kept its original pilots and resumed tickets. Warp timers were shortened. This test used leave and resume between jumps. Automatic travel and interrupted transfers still need work."
     },
     {
       "id": "triage-h02",
@@ -4994,14 +4994,14 @@
     },
     {
       "id": "release-101-component-controls",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-21",
       "size": "medium",
       "title": "Check contact timing and snapshot loss against the right evidence",
-      "state": "The original engine confirmed a ship push, an elevated aim point and two asteroid field boundaries. The mine contact test now observes the impulse before rotation clears it.",
+      "state": "Build 101 now accounts for 28,035 passing tests and the same 193 skips across 2,838 files. The seven affected files passed 450 tests together. Both TypeScript checks passed.",
       "why": "A failing check can indicate either a gameplay regression or an older expectation that used a different point in the update.",
-      "detail": "The full run found eight failed assertions and a separate file setup failure. Focused runs have covered the menu, historical replay dependencies and contact behavior. The worker test must still prove it exercised incomplete snapshots."
+      "detail": "The original run had eight failed assertions and one file that could not start. The follow-up changed only tests and a fixture. A controlled burst now proves the worker delivered an incomplete snapshot before recovering. The original engine confirmed the ship push, elevated aim point and two asteroid field boundaries."
     },
     {
       "id": "release-101-display",
@@ -5010,9 +5010,20 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Check the packaged game on hardware graphics",
-      "state": "The local browser passed 87 checks and the package served all 4,298 files requested across 24 scenarios. The normal-loading run covered 22 scenes and all 3,240 requests.",
+      "state": "All 24 hardware graphics scenes passed. The renderer served 4,172 pipeline requests with none missing or created after loading. The packaged Chrome test passed 87 checks.",
       "why": "A valid build can still hesitate while a ship launches or a scene changes.",
-      "detail": "In one flight, a 43.2 ms frame spent 38.1 ms on scene updates. A 60.5 ms interval had only 5.7 ms of page work. The gallery reported compilation still in progress at one second. The timing investigation continues."
+      "detail": "One minute on Circle produced 3,601 measured frames. The slowest was 38.2 ms and overlapped a 32.5 ms major garbage collection. A separate Windows profile saw a 68.5 ms interval with repeated garbage collection samples before the callback. Allocation sources still need checking."
+    },
+    {
+      "id": "release-101-multiplayer",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Verify how one rough connection affects a full room",
+      "state": "In two impairment windows the affected client fell to 6.5–7.1 complete snapshots per second. Each healthy peer stayed above 58.6. The affected client recovered above 58.5 in both runs.",
+      "why": "A bad connection should affect the pilot on that link while the server keeps running the battle for everyone.",
+      "detail": "Twelve 24-client windows covered 737 seconds and 23,789 comparisons with no mismatches or dropped server ticks. Tests mixed observers and predictors. One local position snap occurred on the deliberately impaired client. A browser with 23 peers measured 166 inputs. The 90th percentile took one frame and the slowest took two."
     }
   ],
   "log": [
@@ -11743,6 +11754,10 @@
     {
       "at": "2026-12-21T09:58:10Z",
       "what": "Now: Build 100 is live. Build 101 is in release testing. Checking prediction, startup delays and Escape crew travel between two local hosts."
+    },
+    {
+      "at": "2026-12-21T10:21:28Z",
+      "what": "Imported 4 items from tl-1221-1021.json (1 added, 2 updated, 1 moved): Verified a two-pilot visit between local hosts, reconciled the release tests and measured a slow connection in full rooms."
     }
   ],
   "playtest": {
