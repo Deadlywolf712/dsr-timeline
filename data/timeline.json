@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T03:50:54Z",
+  "updated": "2026-12-21T04:34:05Z",
   "now": {
     "at": "2026-12-21T03:50:54Z",
     "text": "Build 100 is live. Verified launch decisions on 32 maze posts. Checking target selection in the update that creates a missile or wall."
@@ -3807,9 +3807,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Two world queries remain open. The last complete run passed 323,436 comparisons including 296,874 direct original results. It covered 52 groups and 1,384 checks across 117 files.",
+      "state": "One entry remains in the current review. The moving shot and launch work passed 323,460 comparisons and 1,395 tests in 119 files. Of those comparisons, 296,898 use direct original results.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The development branch checks which surface wins an impact, whether a launch is clear and when a new object becomes eligible to be hit. The cross-system sweep follows the two world queries."
+      "detail": "The final entry is the nearest-surface query. A fresh sweep of rules and physics still follows. The counts refer to specific tests. They do not estimate the percentage of all possible play covered."
     },
     {
       "id": "effects-finish-line",
@@ -4537,9 +4537,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "113 of the 115 entries have been resolved. Both generated reports agree on the last two.",
+      "state": "114 of 115 entries resolved. Both generated reports reproduce the same remaining nearest-surface entry.",
       "why": "Several entries can describe one behavior. A new test can answer several questions or expose a new one.",
-      "detail": "The index covers 55,016 functions. The 115 entries are the issues under review on December 18. Finding another difference remains possible even after this list is clear."
+      "detail": "The 55,016 indexed functions describe the reference code. The December 18 list identified 115 open entries. The follow-up sweep will recheck prior decisions and search for missed interactions."
     },
     {
       "id": "perf-package-advancement",
@@ -4845,9 +4845,31 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Let later shots see objects spawned during an update",
-      "state": "A candidate fixed eight missed targets. All nine controls now match immediately, after copying the active world, and after the scheduled target refresh.",
+      "state": "New missiles, mines, walls, returning ships and grenades can now be hit by a later query in the same update. All nine controls agreed after copying and rebuilding the world.",
       "why": "During a busy fight, a shot can be fired after a missile, mine or defensive wall appears but before the next physics update.",
-      "detail": "Reviewing target choice, the impact on match recordings and the cost of publishing the new targets."
+      "detail": "Six initial effect contacts from Conquest, Escape Run, Duel and Split-screen passed the original filter and geometry checks. A separate run covered the original answers both before and after pending registrations were processed."
+    },
+    {
+      "id": "physics-breakup-blast",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Keep a blast from hitting the same ship twice",
+      "state": "The first development revision failed 15 of 18 breakup comparisons. The corrected revision passed all 18 breakups and 18 intact controls. Build 100 also passed this comparison.",
+      "why": "Splitting a rock can add pieces while a blast is in progress. A changing target list could push one ship twice and skip another.",
+      "detail": "Each blast now keeps its own list for the duration of its damage callbacks. The next query can still see the new fragments. Damage, speed and engine checks also cover a nested second mine."
+    },
+    {
+      "id": "rules-battery-surface",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Respect the actual shield shape of a capital power core",
+      "state": "The shielded core gained 79 extra contacts in 576 edge cases, with 69 changing its shield level. A development fix matched all 576 on four battery variants.",
+      "why": "These cores use the same triangles for shield and armor. A large bounding sphere alone let a missile affect an apparently clear side.",
+      "detail": "The comparison uses missile explosions, rail beams and EMP cones. The selected shield still receives damage. The sample concentrates on edge cases."
     }
   ],
   "log": [
@@ -11514,6 +11536,10 @@
     {
       "at": "2026-12-21T03:50:54Z",
       "what": "Now: Build 100 is live. Verified launch decisions on 32 maze posts. Checking target selection in the update that creates a missile or wall."
+    },
+    {
+      "at": "2026-12-21T04:34:05Z",
+      "what": "Imported 5 items from tl-1221-0434.json (2 added, 3 updated): Both reports now show 114 of 115 entries resolved. Testing nearby effects before the broader rules and physics sweep."
     }
   ],
   "playtest": {
