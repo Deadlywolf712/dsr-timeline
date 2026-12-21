@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T13:28:34Z",
+  "updated": "2026-12-21T14:10:58Z",
   "now": {
     "at": "2026-12-21T13:28:34Z",
     "text": "Build 101 is live. A warp-in server stall is reduced in testing. Verifying crew recovery, replay compatibility and the remaining pauses."
@@ -5120,9 +5120,9 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Resume a crew if the page refreshes between hosts",
-      "state": "A new test caught the tab resuming the completed sector. The fix follows the prior reservation with the same local players and guest count. Refresh keeps the first deadline.",
+      "state": "The browser was refreshed before the first queue reply. It kept the deadline, joined the third team, completed the visit and returned to the private host. A later check flagged the transition into the third lobby.",
       "why": "The wrong resume target can strand a pilot or release a different seat.",
-      "detail": "The browser code passed 87 tests. The account service passed 105 focused cases. Returning to the menu can decline an unclaimed offer, and a stale request cannot revoke an issued ticket. An end-to-end browser refresh is next."
+      "detail": "Both lost-contact cases were reproduced first. After the fix 89 client tests passed. A cut-off response can be retried. Only the same original search can reclaim its queue entry. The six-jump refresh rehearsal is still open."
     },
     {
       "id": "net-visit-archive",
@@ -5133,18 +5133,40 @@
       "title": "Prove an invasion is replayable between simulation steps",
       "state": "The replay captures the arriving ship and a cancelled arrival. A test cancels one crew and replaces it before the next tick. The host can read its settlement once without changing replay state.",
       "why": "A replay must reproduce the public events of a visit without carrying private account details.",
-      "detail": "The revised replay audit and surrounding tests passed all 47 checks. The network compatibility tests passed 159 cases. Two separate machines produced byte-identical recordings across 14,660 updates. Checking playback across browser engines remains separate."
+      "detail": "The Xeon reproduced every one of 46,410 simulation checks and all five recordings from the 9900X. The 1,932 outgoing messages in the rewind comparison matched the controller-only revision outside the build and protocol fields of the opening message."
     },
     {
       "id": "escape-rehearse-queue",
-      "lane": "building",
+      "lane": "built",
       "area": "hosting",
       "since": "2026-12-21",
       "size": "medium",
       "title": "Rehearse the database change for a travelling crew",
       "state": "The release check now covers the previous 41 database migrations plus the new queue column. It checks the previous rows, a repeat migration, the transfer constraint and the two new feature switches.",
       "why": "A host could acknowledge a crew on a version of the service that cannot carry its queue entry to the next jump.",
-      "detail": "A full local run found two outdated rollout checks and a missing 255-pilot fixture in the test setup. The affected suites now pass all 83 local cases. Two platform-specific cases are excluded. The live service has not changed."
+      "detail": "The full rerun passed all 1,302 tests enabled on the local platform after both checks and the missing replay fixture were fixed. Seven platform-specific tests are excluded. No live database changes."
+    },
+    {
+      "id": "escape-readers-30",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Isolate a congested visitor in a full match",
+      "state": "All 30 readers decoded every update during a 485-tick visit. When one visitor reported a backlog, that screen received 30 of 270 updates and then all 135 after recovery. The other 29 received all 270.",
+      "why": "A slow visitor should affect only their own incoming rate. Both home teams should be able to keep playing.",
+      "detail": "Across 124,002 messages to those 29 pilots only the delayed visitor's five shared ping values changed. All other compared bytes, order and ticks matched. These are in-memory tests with three active mirrors and 27 decoders. They do not measure physical network capacity."
+    },
+    {
+      "id": "escape-host-budget-30",
+      "lane": "building",
+      "area": "hosting",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Separate host cost from 30 client decoders",
+      "state": "Running just the host with matching acknowledgements reproduced the 30 readers’ message streams. Its median active visit tick took 7.78 ms, with four ticks over 16.7 ms in 485 updates. Three were consecutive when the capital ship’s parts appeared.",
+      "why": "Running every client and the server in one process can inflate the measured time for a single host update.",
+      "detail": "The first full fight shared a process and had 18 over-budget host ticks in the same phase. Checking repeated runs and the separate loading and handoff windows."
     }
   ],
   "log": [
@@ -11927,6 +11949,10 @@
     {
       "at": "2026-12-21T13:28:34Z",
       "what": "Now: Build 101 is live. A warp-in server stall is reduced in testing. Verifying crew recovery, replay compatibility and the remaining pauses."
+    },
+    {
+      "at": "2026-12-21T14:10:58Z",
+      "what": "Imported 6 items from tl-1221-1411.json (2 added, 3 updated, 1 moved): Verified the backend migration checks and single-visitor congestion behavior. Isolated the cost of a full three-team match and reproduced the refresh through a signed invasion."
     }
   ],
   "playtest": {
