@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T19:51:04Z",
+  "updated": "2026-12-21T20:18:44Z",
   "now": {
     "at": "2026-12-21T19:51:04Z",
     "text": "Build 101 is live. Build 102 is in final testing. Checking full-length Escape Run recordings and server capacity during crew visits."
@@ -3272,9 +3272,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Human Escape Run crews visiting another live human Conquest match [H01]",
-      "state": "One signed-in Chrome pilot completed all six jumps. The crew invaded an active match on jump two with two signed-in scripted home pilots, then returned to private sectors. Both home pilots stayed connected.",
+      "state": "A browser crew completed all six jumps on local linked hosts, joined both home teams as a third team on jump two, returned to farming and reached results. The 21-step rehearsal included a page refresh during travel and used shorter warp timers.",
       "why": "Lets human Escape Run crews invade another live human Conquest match on jumps 2, 4, and 6 instead of only fighting local Crisis sectors.",
-      "detail": "All 20 checks passed on two local hosts with shortened warp timers. The run ended successfully and the test services shut down. The final build still needs a compatibility check and a repeat. Live visits remain disabled."
+      "detail": "Separate full-duration farm and invasion recordings replayed successfully. Remaining public work includes checking capacity with 24 home pilots and six visitors, a linked environment rollout, interrupted transfers and reward handling. Public crew visits remain off."
     },
     {
       "id": "triage-h02",
@@ -3377,14 +3377,14 @@
     },
     {
       "id": "triage-i10",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-11-28",
       "size": "small",
       "title": "Choose a farming map when an Escape visit has no destination [I10]",
-      "state": "Linked development hosts now select Exploration for a visit without a destination. Standalone previews retain Crisis.",
+      "state": "A linked crew visits on jumps two, four and six when a suitable match exists. With no destination the linked crew goes to private Exploration. The standalone demo still uses Crisis.",
       "why": "A crew should be able to continue when the match directory has no suitable host.",
-      "detail": "The owner recalled an ore run as the fallback. The old server policy is unavailable. The test compares the route announced before each transition with the actual map and a fresh host resuming the same jump. The six-jump bot comparison also ran with normal timers."
+      "detail": "The farm choice is a project decision based on player recollection. The original placement of Crisis remains unknown. The six-jump browser test followed the fallback through to the results screen."
     },
     {
       "id": "triage-i11",
@@ -3571,7 +3571,7 @@
     },
     {
       "id": "rules-escape-battery-and-far-launch-check",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-05",
       "title": "Escape Run: capital battery level timing and crew launch points",
@@ -3691,7 +3691,7 @@
     },
     {
       "id": "rules-november-escape-timing-tbc",
-      "lane": "follow-up",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-05",
       "size": "small",
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "Eleven of fifteen broad test groups have passed. The current candidate matched 347,680 rule comparisons. Four engines produced the same results on all 14,660 recorded updates. The package contains 16,246 verified files.",
+      "state": "Thirteen of fifteen test groups have finished. Twelve passed outright. One startup test polled for a fixed number of event-loop turns. A slow import reproduced that failure. The revised test waits for the request and verifies its exact two-second deadline.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "The dedicated gateway passed 132 tests plus 24 integration checks. Five local account service checks passed. The remaining broad groups are running or queued. Live visits remain disabled."
+      "detail": "The revised check passed with a deliberately delayed import. It rejected a missing request and failures one millisecond early or late. All 171 related tests passed on a second machine. The remaining groups and a repeat on the original host are pending. The client and server files have not changed."
     },
     {
       "id": "crew-door-hold102",
@@ -5346,14 +5346,25 @@
     },
     {
       "id": "farm-recording-102",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-21",
       "size": "large",
       "title": "Replay a farm sector and an invasion without the original host",
-      "state": "A private sector starts its own simulation. A visit adds a third team to an active home match. The recording carries the visiting ship, crew size, ore, station assignments and progression, including the point at which the crew can start.",
+      "state": "A full Exploration farm on jump five used the normal five-minute countdown, saved jump six and replayed all 19,382 updates offline. A separate three-pilot invasion replayed 30,384 updates of the home match, including the arrival and departure.",
       "why": "A replay must use the recorded destination and inputs even if no match is available to a new crew.",
-      "detail": "The linked route uses Discovery first, Exploration on jumps three and five, and tries a live visit on two, four and six. A missing destination leads to Exploration. Original Crisis placement and reward amounts remain unknown. The six-seat limit is an intentional change from five."
+      "detail": "All 393 sampled farm states and 524 sampled invasion states agreed. The invasion result and final home state matched. The farm used the real network client with a test account service. The visitor run used signed test seats with one home pilot per side. These are replay checks on local test hosts."
+    },
+    {
+      "id": "crew-panel-after102",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Keep the crew readout clear of the interaction prompt",
+      "state": "The wide panel places station status and specialists on opposite sides of the ship diagram. Testing used 112 layouts per version, two font sets, long names and both crew and opponent views.",
+      "why": "A full list of battery details covered the control prompt during an invasion.",
+      "detail": "The 32 regular-view overlaps with the measured prompt area dropped to zero. The compact layout is unchanged. All 124 related tests passed. Full-match graphics checks are pending for the next build."
     }
   ],
   "log": [
@@ -12208,6 +12219,10 @@
     {
       "at": "2026-12-21T19:51:04Z",
       "what": "Now: Build 101 is live. Build 102 is in final testing. Checking full-length Escape Run recordings and server capacity during crew visits."
+    },
+    {
+      "at": "2026-12-21T20:18:44Z",
+      "what": "Imported 7 items from tl-1221-2018.json (1 added, 2 updated, 4 moved): Closed the private farm and invasion replay checks, documented what remains before public crew visits and tracked the release test repair."
     }
   ],
   "playtest": {
