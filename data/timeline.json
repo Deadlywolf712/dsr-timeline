@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T10:21:33Z",
+  "updated": "2026-12-21T10:32:21Z",
   "now": {
     "at": "2026-12-21T10:21:33Z",
     "text": "Build 100 is live. Build 101 passed combined regression checks. Checking crew handoffs, disconnects and garbage collection during flight."
@@ -2449,6 +2449,292 @@
           "detail": "Both child process startup checks and a deliberate port collision passed. The original loss sequence and jitter checks remain in place."
         }
       ]
+    },
+    {
+      "at": "2026-12-21T10:27:47Z",
+      "from": "c14e83fb2",
+      "to": "38b5b881e",
+      "commits": 118,
+      "title": "Landing 73 · Resolve the last recorded collision and weapon differences",
+      "detail": "Projectiles now test the actual hull and rotating asteroid surfaces. Launch checks use the original post corners. Blasts push at the point of impact and can turn cargo grenades. Sleeping contacts return in order. All 115 entries from the December review are resolved. The wider rules sweep continues. Human crew visits are still in development.",
+      "proof": "The release passed 347,680 comparisons and 132 Rust gateway tests. Four replay engines agreed for 14,660 updates. After seven files were rerun, 28,035 tests passed and the same 193 were skipped. The final commits after the package changed only tests and one fixture. Twelve runs with 24 connections produced 23,789 matching checks. The client on one deliberately impaired link needed a position correction.",
+      "completedItems": [
+        {
+          "id": "tools-december-review",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-18",
+          "size": "large",
+          "title": "Resolve the 115 review entries open on December 18",
+          "state": "115 of 115 resolved. An independent rebuild reproduced both reports exactly. No open entry remained at any impact level.",
+          "why": "Several entries can describe one behavior. A new test can answer several questions or expose a new one.",
+          "detail": "The inventory covers 55,016 indexed functions in 2,979 units. The 115 open entries were the December 18 review list. It included multiple entries for some behaviors. A separate sweep now checks for problems outside that list."
+        },
+        {
+          "id": "tools-contact-boundaries",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-19",
+          "size": "small",
+          "title": "Check contact streams before the recorder removes duplicates",
+          "state": "The old recorder keeps only the first copy of a parent pair. A separate reader checked 44,379 parent records directly in 16,200 observations across 72 controlled scenes.",
+          "why": "A recording that drops repeated keys cannot establish whether the engine wrote any in the first place.",
+          "detail": "No duplicate parent was found at the sampled stages before collision, after collision or after solving. The internal list immediately before sorting still needs separate evidence. Child shape keys are allowed to repeat across different parents."
+        },
+        {
+          "id": "physics-shift-friction",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Verify contact reuse after Shift Drive",
+          "state": "Both Shift Drive ships matched 18 direct translation setups, including eight with corrected velocity. The previous implementation missed 12 expected contacts when the bodies were still inside their initial overlap allowance.",
+          "why": "A direct move can leave a flag on the pair. The same flag can affect a later contact if the engine reuses a previous solution.",
+          "detail": "A blocked command still asks the engine to reconsider existing overlaps. Ordinary positioning has a different effect. At a wall a short move left an old search region in 80 test cases, though immediate contact counts matched. Rebuilding that region in place matched all 2,400 checked values across 400 updates."
+        },
+        {
+          "id": "physics-contact-order",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Keep collision order stable across movement and wake-up",
+          "state": "The previous order missed 72 continuing groups in 23 test scenes. The revised schedule matched all 1,511 continuing groups in an expanded 35-scene test, including 741 transferred contacts. Every one of the 15,372 raw parent records had a unique pair within its step.",
+          "why": "A different first contact can change how a group of touching ships moves. Clients can have less information about distant objects.",
+          "detail": "In 34 of 190 groups containing new contacts, local order deliberately differs at scene creation. The original can reorder a nearby chain when a distant object joins. The revised order uses local endpoints. Recorded membership and destinations still match. This work is on the development branch."
+        },
+        {
+          "id": "physics-asteroid-projectile",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Check where projectiles meet rotating asteroids",
+          "state": "The corrected projectile branch matched 7,200 directed asteroid shots, 7,200 shield shots and 912 older shield cases checked again in the original engine. A ship and a probe at equal range now use the same contact precision.",
+          "why": "A projectile can hit the right asteroid and still explode in the wrong place. The impact point can change what happens to nearby ships.",
+          "detail": "The original engine confirmed all ten shield contacts at the first changed updates for players and units. In Freeplay events changed on 15 updates. The replicated state stayed identical on all 1,800 updates in the player-shield comparison. The 239 focused tests passed."
+        },
+        {
+          "id": "physics-inactive-order",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Restore sleeping contacts exactly once",
+          "state": "The original-game check covers 27 wake-up scenes and 54 visits. Large groups of 99, 100, 101 and 110 bodies restored all 1,404 neighboring pairs across the storage boundary.",
+          "why": "A contact waking after a skipped update enters the next solve in a different order. Reusing a deleted body’s slot can also revive an obsolete contact.",
+          "detail": "The game keeps each contact with its current owner. A separate original-engine test produced a duplicate collision for one update in 12 of 48 immediate slot reuse cases. The development branch keeps one fresh collision for the replacement. Restoring an intermediate network snapshot preserved the tested wake order."
+        },
+        {
+          "id": "physics-active-solver",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Check the bodies and order used by the contact solver",
+          "state": "All 136 moving cell pairs in the original schedule match. All 9,439 recorded contacts selected the expected bodies. The solver matched all 58,304 checked motion, impulse and status values in its four stored contact groups.",
+          "why": "A correct force applied to the wrong ship can still move an entire group. Some tasks share a body and must run in order.",
+          "detail": "Eleven of fifteen groups in the original schedule reuse a cell. The engine orders the dependent tasks. The remake uses direct body indices and preserves the order on each moving body. Separate fault tests change the ordering and arithmetic to establish that the checks detect errors."
+        },
+        {
+          "id": "physics-turn-contacts",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Restore contact when a mine starts turning",
+          "state": "The development branch matched all nine collision impulses and 420 motion values from a 14-update mine encounter. A separate 300-update trial cut the largest velocity error from 0.748 to 0.000149 units per second.",
+          "why": "An enemy entering range can trigger a new collision even when the mine barely moves. This can change which way a nearby asteroid moves.",
+          "detail": "During a Conquest replay a mine pushed an asteroid with an impulse of 64.84. The original engine gave 21.66 with the turn command and 64.84 when the command was omitted. Refreshing the contacts in place restored the original result."
+        },
+        {
+          "id": "physics-contact-tests",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Check contact reuse from the two incoming bodies",
+          "state": "The new test matches 59 reuses and 52 rebuilds in both original simulation modes. Deliberately changing the rotation, travel, direct movement or friction decision breaks the comparison.",
+          "why": "A test that derives the initial travel allowance from the answer can miss an incorrect starting value.",
+          "detail": "A separate scaled asteroid check compares 3,520 faces at eight scales, including directions near a tie between neighboring surfaces. All 98,560 comparisons matched."
+        },
+        {
+          "id": "physics-base-casts",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Check grazing shots at mining colonies",
+          "state": "The previous branch missed 348 hits and counted 28 extra in a difficult sample. The new calculation matched all 1,920 original results at eight sites, including impact position, direction and distance.",
+          "why": "The exposed base stops projectiles while the drill is down. A missed hit could let a shot keep going.",
+          "detail": "The sample deliberately concentrates on tangents, overlapping shots and the end of weapon range. The counts measure those tests. They do not estimate how often players see a problem."
+        },
+        {
+          "id": "physics-grenade-casts",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Trace shots against tumbling cargo grenades",
+          "state": "Across 16 orientations the previous calculation missed 78 hits and added 61. The new one matched all 2,560 original results, including 434 starts in contact.",
+          "why": "Ship weapons can hit a grenade as it tumbles out of a broken cargo container. The point of impact affects where the shot stops.",
+          "detail": "The original game resolved the direction of impact even when a rising shot started exactly at the center. This corrected an older test that expected a zero direction. The same shape calculation now handles hits along the sides, at the tips and from inside."
+        },
+        {
+          "id": "rules-launch-posts",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Check launch clearance at maze gates and ore pods",
+          "state": "All 5,184 launch decisions now match the original engine. The previous calculation allowed 229 blocked launches and blocked 26 clear ones in the boundary sample.",
+          "why": "A narrow gap can determine whether a player is allowed to launch as a scout, raider or frigate.",
+          "detail": "The checks cover all 32 gate posts, four fixed spheres and 576 controls for leaving a launch point without hitting its own collider. Both the launch and contact calculations now use the original box corners."
+        },
+        {
+          "id": "physics-which-surface",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "large",
+          "title": "Compare several eligible surfaces on the same shot",
+          "state": "7,040 isolated shots matched the original across 308 registered components. A second set of 7,040 shots matched against simultaneous surfaces, including active ships beside a separate barrier.",
+          "why": "A turret or node can expose armor that extends outside its shield. Checking the shield first and stopping could give the wrong point of impact.",
+          "detail": "Two old beam lengths now use the measured Swarm Pod surface. All four first differences in the match replays also matched a separate run in the original engine. Replay updates are still under review."
+        },
+        {
+          "id": "physics-insert-query",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Let later shots see objects spawned during an update",
+          "state": "New missiles, mines, walls, returning ships and grenades can now be hit by a later query in the same update. All nine controls agreed after copying and rebuilding the world.",
+          "why": "During a busy fight, a shot can be fired after a missile, mine or defensive wall appears but before the next physics update.",
+          "detail": "Six initial effect contacts from Conquest, Escape Run, Duel and Split-screen passed the original filter and geometry checks. A separate run covered the original answers both before and after pending registrations were processed."
+        },
+        {
+          "id": "physics-breakup-blast",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Keep a blast from hitting the same ship twice",
+          "state": "The first development revision failed 15 of 18 breakup comparisons. The corrected revision passed all 18 breakups and 18 intact controls. Build 100 also passed this comparison.",
+          "why": "Splitting a rock can add pieces while a blast is in progress. A changing target list could push one ship twice and skip another.",
+          "detail": "Each blast now keeps its own list for the duration of its damage callbacks. The next query can still see the new fragments. Damage, speed and engine checks also cover a nested second mine."
+        },
+        {
+          "id": "rules-battery-surface",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Respect the actual shield shape of a capital power core",
+          "state": "The shielded core gained 79 extra contacts in 576 edge cases, with 69 changing its shield level. A development fix matched all 576 on four battery variants.",
+          "why": "These cores use the same triangles for shield and armor. A large bounding sphere alone let a missile affect an apparently clear side.",
+          "detail": "The comparison uses missile explosions, rail beams and EMP cones. The selected shield still receives damage. The sample concentrates on edge cases."
+        },
+        {
+          "id": "physics-area-contact",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Use the surface a beam or an explosion actually hit",
+          "state": "All 7,040 sphere and capsule cases and 5,500 cone cases matched the original engine in the development build.",
+          "why": "A beam clipping the tip of a tilted target can hit even if the target center looks out of reach. Secondary shots also need a reliable point to aim at.",
+          "detail": "The cone cases cover 25 shapes and 55 target placements. A test for a blast centered on a mining station expected the center of its shield. Replaying that placement in the original showed a surface hit 37 units lower. Eight checks now cover both sides of that shield and exact contact at the outer edge."
+        },
+        {
+          "id": "physics-cargo-grenade",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Let off-center explosions turn a cargo grenade",
+          "state": "All 2,560 placements matched the original hit and miss results. The comparison also checks 23,040 values for velocity and spin, including stationary misses.",
+          "why": "An explosion can catch the rounded tip of a thrown grenade. That can change the direction it moves and how it turns before the next physics step.",
+          "detail": "The earlier calculation missed 505 contacts in a sample concentrated at difficult edges. The corrected calculation also matched five changed grenade contacts in a split-screen replay. The sample is not a rate for typical play."
+        },
+        {
+          "id": "physics-cone-asteroid",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Check spinning rocks against the actual field shape",
+          "state": "All 2,400 original cone results matched across 24 asteroid poses. A 24-player Conquest replay supplied an additional field-edge case.",
+          "why": "A frigate field could register a rock just beyond its edge. The resulting extra contact changed which objects were created next.",
+          "detail": "The first change in the replay was at update 8,318. The original missed there and hit when the source moved 0.05 units left. Both positions and the opposite offset passed through the gameplay system."
+        },
+        {
+          "id": "physics-surface-forces",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "large",
+          "title": "Apply the push where a blast struck the surface",
+          "state": "All 14 contacts in a controlled 24-player Conquest match now match the original point and direction. The previous calculation matched three exactly.",
+          "why": "Sliding a force to the shield centre can change the way a ship turns. Rebuilding the surface later can give a different direction.",
+          "detail": "The first change was a scout at update 480. Using the previous push calculation restored every one of the 1,201 archive and checkpoint pairs. Independently confirmed the first changed push in five recordings and a tilted shield after network replication."
+        },
+        {
+          "id": "physics-barrier-frames",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Use the actual wall position and height for nearby effects",
+          "state": "All 6,144 original barrier queries matched across 192 placements. The sample covers 89 walls in two orientations, eight home ring shapes, four spherical barriers and two battery wrecks.",
+          "why": "An effect may touch a wall corner and still be too far away to apply. Its position, thickness and height matter.",
+          "detail": "The earlier sphere test missed 16 contacts and added 27. In a separate check, the old range decisions differed on 281 of 2,304 placements. These inputs emphasize boundaries."
+        },
+        {
+          "id": "release-101-replay",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Check the next release across four replay engines",
+          "state": "Node, Chromium, Firefox and WebKit agreed on all 14,660 updates. All 241 authority check positions and every player command were preserved.",
+          "why": "A correction in the physics engine has to reach the same result in different browsers.",
+          "detail": "The 24-ship test keeps the fighting group near the camera. Two independent recordings matched byte for byte. Every one of the 92,160 placement decisions was checked on each release. See the release checks for deployment status."
+        },
+        {
+          "id": "release-101-component-controls",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Check contact timing and snapshot loss against the right evidence",
+          "state": "Build 101 now accounts for 28,035 passing tests and the same 193 skips across 2,838 files. The seven affected files passed 450 tests together. Both TypeScript checks passed.",
+          "why": "A failing check can indicate either a gameplay regression or an older expectation that used a different point in the update.",
+          "detail": "The original run had eight failed assertions and one file that could not start. The follow-up changed only tests and a fixture. A controlled burst now proves the worker delivered an incomplete snapshot before recovering. The original engine confirmed the ship push, elevated aim point and two asteroid field boundaries."
+        },
+        {
+          "id": "release-101-multiplayer",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Verify how one rough connection affects a full room",
+          "state": "In two impairment windows the affected client fell to 6.5–7.1 complete snapshots per second. Each healthy peer stayed above 58.6. The affected client recovered above 58.5 in both runs.",
+          "why": "A bad connection should affect the pilot on that link while the server keeps running the battle for everyone.",
+          "detail": "Twelve 24-client windows covered 737 seconds and 23,789 comparisons with no mismatches or dropped server ticks. Tests mixed observers and predictors. One local position snap occurred on the deliberately impaired client. A browser with 23 peers measured 166 inputs. The 90th percentile took one frame and the slowest took two."
+        },
+        {
+          "id": "release-101-display",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Check the packaged game on hardware graphics",
+          "state": "All 24 hardware graphics scenes passed. The renderer served 4,172 pipeline requests with none missing or created after loading. The packaged Chrome test passed 87 checks.",
+          "why": "A valid build can still hesitate while a ship launches or a scene changes.",
+          "detail": "One minute on Circle produced 3,601 measured frames. The slowest was 38.2 ms and overlapped a 32.5 ms major garbage collection. A separate Windows profile saw a 68.5 ms interval with repeated garbage collection samples before the callback. Allocation sources still need checking."
+        }
+      ]
     }
   ],
   "items": [
@@ -4531,17 +4817,6 @@
       "detail": "A stricter limit changed four of 18 event streams and could hold one picture for seven requests. A separate 20-session stall experiment varied the order of incoming state and local input. Processing two state batches showed the turn one request earlier, but changed prediction work from 102 steps to 71 with no delay and to 127 with 40 ms of simulated delay. Server controls were unchanged. Both experiments remain outside the game."
     },
     {
-      "id": "tools-december-review",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-18",
-      "size": "large",
-      "title": "Resolve the 115 review entries open on December 18",
-      "state": "115 of 115 resolved. An independent rebuild reproduced both reports exactly. No open entry remained at any impact level.",
-      "why": "Several entries can describe one behavior. A new test can answer several questions or expose a new one.",
-      "detail": "The inventory covers 55,016 indexed functions in 2,979 units. The 115 open entries were the December 18 review list. It included multiple entries for some behaviors. A separate sweep now checks for problems outside that list."
-    },
-    {
       "id": "perf-package-advancement",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -4595,17 +4870,6 @@
       "state": "A repeat of the Crown browser flight reached 51.28 ms on its longest frame. Memory collection covered 46.17 ms of that interval. The worker took 3.72 ms to deliver its result.",
       "why": "A pilot can see a pause even when the server and simulation worker stay on time. A good average can hide that pause.",
       "detail": "The earlier 94.9 ms frame and this one show that cleanup costs can vary. The new trace caught a major collection that took about 44 ms and reduced the used JavaScript heap by about 21 MB. Its largest phases included relocating objects and following references between JavaScript and browser objects. The timing still needs work."
-    },
-    {
-      "id": "tools-contact-boundaries",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-19",
-      "size": "small",
-      "title": "Check contact streams before the recorder removes duplicates",
-      "state": "The old recorder keeps only the first copy of a parent pair. A separate reader checked 44,379 parent records directly in 16,200 observations across 72 controlled scenes.",
-      "why": "A recording that drops repeated keys cannot establish whether the engine wrote any in the first place.",
-      "detail": "No duplicate parent was found at the sampled stages before collision, after collision or after solving. The internal list immediately before sorting still needs separate evidence. Child shape keys are allowed to repeat across different parents."
     },
     {
       "id": "tools-cross-startup",
@@ -4707,17 +4971,6 @@
       "detail": "Affected frames fell from 57 to 49, 70 to 64 and 26 to 19. The 95th percentile of position error improved in every fight. Mean error rose by 0.002 to 0.011 units. The first test kept all six confirmed moves and the same bandwidth. A steady boost remains uninterrupted."
     },
     {
-      "id": "physics-shift-friction",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Verify contact reuse after Shift Drive",
-      "state": "Both Shift Drive ships matched 18 direct translation setups, including eight with corrected velocity. The previous implementation missed 12 expected contacts when the bodies were still inside their initial overlap allowance.",
-      "why": "A direct move can leave a flag on the pair. The same flag can affect a later contact if the engine reuses a previous solution.",
-      "detail": "A blocked command still asks the engine to reconsider existing overlaps. Ordinary positioning has a different effect. At a wall a short move left an old search region in 80 test cases, though immediate contact counts matched. Rebuilding that region in place matched all 2,400 checked values across 400 updates."
-    },
-    {
       "id": "graphics-component-residency",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -4727,204 +4980,6 @@
       "state": "Bundling the page and worker separately reduced each set of three tables from 132,252 objects and arrays to 58,366, including the outer list. All 118 checks passed with sharing forced on, including 22,140 match updates.",
       "why": "A collector must follow references in long-lived data. A compact file can still turn into many identical objects after loading.",
       "detail": "The new package retained 66,413 fewer JavaScript objects than the previous candidate in the comparison. A 61 ms frame still overlapped 52 ms of browser memory cleanup on a separate run. The shorter live check on Wedge had no frames over 50 ms."
-    },
-    {
-      "id": "physics-contact-order",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Keep collision order stable across movement and wake-up",
-      "state": "The previous order missed 72 continuing groups in 23 test scenes. The revised schedule matched all 1,511 continuing groups in an expanded 35-scene test, including 741 transferred contacts. Every one of the 15,372 raw parent records had a unique pair within its step.",
-      "why": "A different first contact can change how a group of touching ships moves. Clients can have less information about distant objects.",
-      "detail": "In 34 of 190 groups containing new contacts, local order deliberately differs at scene creation. The original can reorder a nearby chain when a distant object joins. The revised order uses local endpoints. Recorded membership and destinations still match. This work is on the development branch."
-    },
-    {
-      "id": "physics-asteroid-projectile",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Check where projectiles meet rotating asteroids",
-      "state": "The corrected projectile branch matched 7,200 directed asteroid shots, 7,200 shield shots and 912 older shield cases checked again in the original engine. A ship and a probe at equal range now use the same contact precision.",
-      "why": "A projectile can hit the right asteroid and still explode in the wrong place. The impact point can change what happens to nearby ships.",
-      "detail": "The original engine confirmed all ten shield contacts at the first changed updates for players and units. In Freeplay events changed on 15 updates. The replicated state stayed identical on all 1,800 updates in the player-shield comparison. The 239 focused tests passed."
-    },
-    {
-      "id": "physics-inactive-order",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Restore sleeping contacts exactly once",
-      "state": "The original-game check covers 27 wake-up scenes and 54 visits. Large groups of 99, 100, 101 and 110 bodies restored all 1,404 neighboring pairs across the storage boundary.",
-      "why": "A contact waking after a skipped update enters the next solve in a different order. Reusing a deleted body’s slot can also revive an obsolete contact.",
-      "detail": "The game keeps each contact with its current owner. A separate original-engine test produced a duplicate collision for one update in 12 of 48 immediate slot reuse cases. The development branch keeps one fresh collision for the replacement. Restoring an intermediate network snapshot preserved the tested wake order."
-    },
-    {
-      "id": "physics-active-solver",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Check the bodies and order used by the contact solver",
-      "state": "All 136 moving cell pairs in the original schedule match. All 9,439 recorded contacts selected the expected bodies. The solver matched all 58,304 checked motion, impulse and status values in its four stored contact groups.",
-      "why": "A correct force applied to the wrong ship can still move an entire group. Some tasks share a body and must run in order.",
-      "detail": "Eleven of fifteen groups in the original schedule reuse a cell. The engine orders the dependent tasks. The remake uses direct body indices and preserves the order on each moving body. Separate fault tests change the ordering and arithmetic to establish that the checks detect errors."
-    },
-    {
-      "id": "physics-turn-contacts",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Restore contact when a mine starts turning",
-      "state": "The development branch matched all nine collision impulses and 420 motion values from a 14-update mine encounter. A separate 300-update trial cut the largest velocity error from 0.748 to 0.000149 units per second.",
-      "why": "An enemy entering range can trigger a new collision even when the mine barely moves. This can change which way a nearby asteroid moves.",
-      "detail": "During a Conquest replay a mine pushed an asteroid with an impulse of 64.84. The original engine gave 21.66 with the turn command and 64.84 when the command was omitted. Refreshing the contacts in place restored the original result."
-    },
-    {
-      "id": "physics-contact-tests",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Check contact reuse from the two incoming bodies",
-      "state": "The new test matches 59 reuses and 52 rebuilds in both original simulation modes. Deliberately changing the rotation, travel, direct movement or friction decision breaks the comparison.",
-      "why": "A test that derives the initial travel allowance from the answer can miss an incorrect starting value.",
-      "detail": "A separate scaled asteroid check compares 3,520 faces at eight scales, including directions near a tie between neighboring surfaces. All 98,560 comparisons matched."
-    },
-    {
-      "id": "physics-base-casts",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Check grazing shots at mining colonies",
-      "state": "The previous branch missed 348 hits and counted 28 extra in a difficult sample. The new calculation matched all 1,920 original results at eight sites, including impact position, direction and distance.",
-      "why": "The exposed base stops projectiles while the drill is down. A missed hit could let a shot keep going.",
-      "detail": "The sample deliberately concentrates on tangents, overlapping shots and the end of weapon range. The counts measure those tests. They do not estimate how often players see a problem."
-    },
-    {
-      "id": "physics-grenade-casts",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Trace shots against tumbling cargo grenades",
-      "state": "Across 16 orientations the previous calculation missed 78 hits and added 61. The new one matched all 2,560 original results, including 434 starts in contact.",
-      "why": "Ship weapons can hit a grenade as it tumbles out of a broken cargo container. The point of impact affects where the shot stops.",
-      "detail": "The original game resolved the direction of impact even when a rising shot started exactly at the center. This corrected an older test that expected a zero direction. The same shape calculation now handles hits along the sides, at the tips and from inside."
-    },
-    {
-      "id": "rules-launch-posts",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Check launch clearance at maze gates and ore pods",
-      "state": "All 5,184 launch decisions now match the original engine. The previous calculation allowed 229 blocked launches and blocked 26 clear ones in the boundary sample.",
-      "why": "A narrow gap can determine whether a player is allowed to launch as a scout, raider or frigate.",
-      "detail": "The checks cover all 32 gate posts, four fixed spheres and 576 controls for leaving a launch point without hitting its own collider. Both the launch and contact calculations now use the original box corners."
-    },
-    {
-      "id": "physics-which-surface",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "large",
-      "title": "Compare several eligible surfaces on the same shot",
-      "state": "7,040 isolated shots matched the original across 308 registered components. A second set of 7,040 shots matched against simultaneous surfaces, including active ships beside a separate barrier.",
-      "why": "A turret or node can expose armor that extends outside its shield. Checking the shield first and stopping could give the wrong point of impact.",
-      "detail": "Two old beam lengths now use the measured Swarm Pod surface. All four first differences in the match replays also matched a separate run in the original engine. Replay updates are still under review."
-    },
-    {
-      "id": "physics-insert-query",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Let later shots see objects spawned during an update",
-      "state": "New missiles, mines, walls, returning ships and grenades can now be hit by a later query in the same update. All nine controls agreed after copying and rebuilding the world.",
-      "why": "During a busy fight, a shot can be fired after a missile, mine or defensive wall appears but before the next physics update.",
-      "detail": "Six initial effect contacts from Conquest, Escape Run, Duel and Split-screen passed the original filter and geometry checks. A separate run covered the original answers both before and after pending registrations were processed."
-    },
-    {
-      "id": "physics-breakup-blast",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Keep a blast from hitting the same ship twice",
-      "state": "The first development revision failed 15 of 18 breakup comparisons. The corrected revision passed all 18 breakups and 18 intact controls. Build 100 also passed this comparison.",
-      "why": "Splitting a rock can add pieces while a blast is in progress. A changing target list could push one ship twice and skip another.",
-      "detail": "Each blast now keeps its own list for the duration of its damage callbacks. The next query can still see the new fragments. Damage, speed and engine checks also cover a nested second mine."
-    },
-    {
-      "id": "rules-battery-surface",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Respect the actual shield shape of a capital power core",
-      "state": "The shielded core gained 79 extra contacts in 576 edge cases, with 69 changing its shield level. A development fix matched all 576 on four battery variants.",
-      "why": "These cores use the same triangles for shield and armor. A large bounding sphere alone let a missile affect an apparently clear side.",
-      "detail": "The comparison uses missile explosions, rail beams and EMP cones. The selected shield still receives damage. The sample concentrates on edge cases."
-    },
-    {
-      "id": "physics-area-contact",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Use the surface a beam or an explosion actually hit",
-      "state": "All 7,040 sphere and capsule cases and 5,500 cone cases matched the original engine in the development build.",
-      "why": "A beam clipping the tip of a tilted target can hit even if the target center looks out of reach. Secondary shots also need a reliable point to aim at.",
-      "detail": "The cone cases cover 25 shapes and 55 target placements. A test for a blast centered on a mining station expected the center of its shield. Replaying that placement in the original showed a surface hit 37 units lower. Eight checks now cover both sides of that shield and exact contact at the outer edge."
-    },
-    {
-      "id": "physics-cargo-grenade",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Let off-center explosions turn a cargo grenade",
-      "state": "All 2,560 placements matched the original hit and miss results. The comparison also checks 23,040 values for velocity and spin, including stationary misses.",
-      "why": "An explosion can catch the rounded tip of a thrown grenade. That can change the direction it moves and how it turns before the next physics step.",
-      "detail": "The earlier calculation missed 505 contacts in a sample concentrated at difficult edges. The corrected calculation also matched five changed grenade contacts in a split-screen replay. The sample is not a rate for typical play."
-    },
-    {
-      "id": "physics-cone-asteroid",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Check spinning rocks against the actual field shape",
-      "state": "All 2,400 original cone results matched across 24 asteroid poses. A 24-player Conquest replay supplied an additional field-edge case.",
-      "why": "A frigate field could register a rock just beyond its edge. The resulting extra contact changed which objects were created next.",
-      "detail": "The first change in the replay was at update 8,318. The original missed there and hit when the source moved 0.05 units left. Both positions and the opposite offset passed through the gameplay system."
-    },
-    {
-      "id": "physics-surface-forces",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "large",
-      "title": "Apply the push where a blast struck the surface",
-      "state": "All 14 contacts in a controlled 24-player Conquest match now match the original point and direction. The previous calculation matched three exactly.",
-      "why": "Sliding a force to the shield centre can change the way a ship turns. Rebuilding the surface later can give a different direction.",
-      "detail": "The first change was a scout at update 480. Using the previous push calculation restored every one of the 1,201 archive and checkpoint pairs. Independently confirmed the first changed push in five recordings and a tilted shield after network replication."
-    },
-    {
-      "id": "physics-barrier-frames",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Use the actual wall position and height for nearby effects",
-      "state": "All 6,144 original barrier queries matched across 192 placements. The sample covers 89 walls in two orientations, eight home ring shapes, four spherical barriers and two battery wrecks.",
-      "why": "An effect may touch a wall corner and still be too far away to apply. Its position, thickness and height matter.",
-      "detail": "The earlier sphere test missed 16 contacts and added 27. In a separate check, the old range decisions differed on 281 of 2,304 placements. These inputs emphasize boundaries."
     },
     {
       "id": "rules-sweep-december",
@@ -4947,17 +5002,6 @@
       "state": "All 1,438 comparable local positions four ticks ahead matched. Other ships were within one unit in 2,554 of 2,568 samples. The test was also discarding a large buffer every frame.",
       "why": "Even a small visible correction may require the client to simulate several earlier updates.",
       "detail": "In 1,980 warmed intervals, worker time exceeded 16.67 ms 277 and 328 times with discarded buffers, 5 with shared buffers and 11 with recycled transfers. All 2,280 snapshots and 125 displayed local hits agreed. One client in 24 seats, 33 ms each way, no jitter or graphics. Frame rate needs a browser test."
-    },
-    {
-      "id": "release-101-replay",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Check the next release across four replay engines",
-      "state": "Node, Chromium, Firefox and WebKit agreed on all 14,660 updates. All 241 authority check positions and every player command were preserved.",
-      "why": "A correction in the physics engine has to reach the same result in different browsers.",
-      "detail": "The 24-ship test keeps the fighting group near the camera. Two independent recordings matched byte for byte. Every one of the 92,160 placement decisions was checked on each release. See the release checks for deployment status."
     },
     {
       "id": "escape-crew-records",
@@ -4991,39 +5035,6 @@
       "state": "All 22 local browser checks passed with the packaged client, development host, local service and temporary database.",
       "why": "A successful simulation alone cannot verify that an interrupted account rejoins the correct jump or that the next crew can play.",
       "detail": "The test streams the game in two clean browser profiles and uses the player controls. It shortens the warp timer to five seconds. Separate full-length simulations cover normal jump timing. This test does not transfer a crew between simultaneous matches."
-    },
-    {
-      "id": "release-101-component-controls",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Check contact timing and snapshot loss against the right evidence",
-      "state": "Build 101 now accounts for 28,035 passing tests and the same 193 skips across 2,838 files. The seven affected files passed 450 tests together. Both TypeScript checks passed.",
-      "why": "A failing check can indicate either a gameplay regression or an older expectation that used a different point in the update.",
-      "detail": "The original run had eight failed assertions and one file that could not start. The follow-up changed only tests and a fixture. A controlled burst now proves the worker delivered an incomplete snapshot before recovering. The original engine confirmed the ship push, elevated aim point and two asteroid field boundaries."
-    },
-    {
-      "id": "release-101-display",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Check the packaged game on hardware graphics",
-      "state": "All 24 hardware graphics scenes passed. The renderer served 4,172 pipeline requests with none missing or created after loading. The packaged Chrome test passed 87 checks.",
-      "why": "A valid build can still hesitate while a ship launches or a scene changes.",
-      "detail": "One minute on Circle produced 3,601 measured frames. The slowest was 38.2 ms and overlapped a 32.5 ms major garbage collection. A separate Windows profile saw a 68.5 ms interval with repeated garbage collection samples before the callback. Allocation sources still need checking."
-    },
-    {
-      "id": "release-101-multiplayer",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Verify how one rough connection affects a full room",
-      "state": "In two impairment windows the affected client fell to 6.5–7.1 complete snapshots per second. Each healthy peer stayed above 58.6. The affected client recovered above 58.5 in both runs.",
-      "why": "A bad connection should affect the pilot on that link while the server keeps running the battle for everyone.",
-      "detail": "Twelve 24-client windows covered 737 seconds and 23,789 comparisons with no mismatches or dropped server ticks. Tests mixed observers and predictors. One local position snap occurred on the deliberately impaired client. A browser with 23 peers measured 166 inputs. The 90th percentile took one frame and the slowest took two."
     }
   ],
   "log": [
@@ -11762,6 +11773,10 @@
     {
       "at": "2026-12-21T10:21:33Z",
       "what": "Now: Build 100 is live. Build 101 passed combined regression checks. Checking crew handoffs, disconnects and garbage collection during flight."
+    },
+    {
+      "at": "2026-12-21T10:32:21Z",
+      "what": "Landed c14e83fb2..38b5b881e (118 commits): Landing 73 · Resolve the last recorded collision and weapon differences [removed tools-december-review, tools-contact-boundaries, physics-shift-friction, physics-contact-order, physics-asteroid-projectile, physics-inactive-order, physics-active-solver, physics-turn-contacts, physics-contact-tests, physics-base-casts, physics-grenade-casts, rules-launch-posts, physics-which-surface, physics-insert-query, physics-breakup-blast, rules-battery-surface, physics-area-contact, physics-cargo-grenade, physics-cone-asteroid, physics-surface-forces, physics-barrier-frames, release-101-replay, release-101-component-controls, release-101-multiplayer, release-101-display]"
     }
   ],
   "playtest": {
