@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T00:42:44Z",
+  "updated": "2026-12-21T00:45:02Z",
   "now": {
     "at": "2026-12-21T00:42:44Z",
     "text": "Build 100 is live. The next branch corrects projectile contact points and the order of collisions across cell changes. The remaining physics review comes before a broader sweep."
@@ -3807,9 +3807,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Four review entries remain out of 115. The latest branch passed 299,692 comparisons across 47 groups, including 273,130 original answers, and 1,367 tests across 113 files.",
+      "state": "Three entries remain in the current review. The latest development branch passed 299,692 comparisons across 47 groups, including 273,130 original answers. Another 1,368 tests passed in 113 files.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "Two world queries, the main contact loop and the contact solver remain under review. Two machines agreed on 46,410 simulation records and all 22,140 updates in five replay scenarios. The new recordings still need review against the changed gameplay. A broad cross-system sweep follows the current list."
+      "detail": "The open questions concern two world queries and the main collision loop. The stored contact solver now matches 58,304 checked motion, impulse and status values. The broad sweep across gameplay, replay, client prediction and loading follows this review."
     },
     {
       "id": "effects-finish-line",
@@ -4537,9 +4537,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "90 of the 115 functions have been resolved in private testing. New checks cover how worker results combine, when a group can sleep and the order of those decisions. Regenerating both reports a second time produced identical results.",
+      "state": "112 of the 115 functions have been reviewed and resolved. Both generated reports agree on the remaining three. The development branch includes work beyond the live release.",
       "why": "Several entries can describe one behavior. A new test can answer several questions or expose a new one.",
-      "detail": "Of the 25 remaining functions, seven concern spatial queries and contacts, ten cover sleep and activation, and eight concern constraints and the solver."
+      "detail": "Two entries cover world queries. The third covers the decision to keep or rebuild a previous contact and the subsequent collision work. A separate sweep will look for missed cases and open questions in older notes."
     },
     {
       "id": "perf-package-advancement",
@@ -4668,10 +4668,10 @@
       "area": "netcode",
       "since": "2026-12-20",
       "size": "medium",
-      "title": "Check multiplayer timing and replays under load",
-      "state": "Build 100 has passed 13 of 15 release groups so far and all nine focused jobs. All 25,695 multiplayer checks matched. The network tests reported no hard corrections.",
+      "title": "Check how contact changes affect multiplayer replays",
+      "state": "Build 100 is live. It passed all 15 release groups, all nine focused jobs and 25,695 multiplayer state checks. The following physics branch passed 743 tests across 38 network files.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
-      "detail": "An impaired player received 6.2 to 6.9 complete updates per second. The other 23 stayed above 58.7 in both impaired intervals. Recovery exceeded 58.6. Three observers each had one incomplete update. A separate one-minute browser run had one 34 ms frame and none over 50 ms."
+      "detail": "When one connection received 6.2 to 6.9 full updates per second, the other 23 stayed above 58.7. In a separate development test the new contact information added 23 bytes across 108 updates in 6v6. The 12v12 total stayed the same."
     },
     {
       "id": "network-remote-detonation-gap",
@@ -4715,7 +4715,7 @@
       "title": "Verify contact reuse after Shift Drive",
       "state": "Both Shift Drive hull sizes ran through 80 placements in both creation orders, covering spheres, capsules, a compound ship hull, three rock sizes and a wall. All 324 contacts had one point. None used the extra friction mode.",
       "why": "A direct move can leave a flag on the pair. The same flag can affect a later contact if the engine reuses a previous solution.",
-      "detail": "The separate multi-point box control did exercise that mode after the first step. The next checks cover ordinary placement and other paths that can move a body directly."
+      "detail": "A translated box exercised the alternate friction rule. Testing both registration orders and two world modes gave 3,400 matching replay values and 2,200 matching solver outputs. Using the wrong friction rule lost 1,256 matches. Which ordinary moves can select it is still under review."
     },
     {
       "id": "graphics-component-residency",
@@ -4726,7 +4726,7 @@
       "title": "Share repeated definitions in the browser and simulation worker",
       "state": "Bundling the page and worker separately reduced each set of three tables from 132,252 objects and arrays to 58,366, including the outer list. All 118 checks passed with sharing forced on, including 22,140 match updates.",
       "why": "A collector must follow references in long-lived data. A compact file can still turn into many identical objects after loading.",
-      "detail": "Every owner and slot keeps its identity. The build verifies the complete source values and order before emitting data. Uncompressed size fell from 6.19 MB to 3.32 MB. The Brotli sample rose about 3 KB. In-browser collection time is the next measurement."
+      "detail": "The new package retained 66,413 fewer JavaScript objects than the previous candidate in the comparison. A 61 ms frame still overlapped 52 ms of browser memory cleanup on a separate run. The shorter live check on Wedge had no frames over 50 ms."
     },
     {
       "id": "physics-contact-order",
@@ -4760,6 +4760,17 @@
       "state": "The original-game check covers 27 wake-up scenes and 54 visits. Large groups of 99, 100, 101 and 110 bodies restored all 1,404 neighboring pairs across the storage boundary.",
       "why": "A contact waking after a skipped update enters the next solve in a different order. Reusing a deleted body’s slot can also revive an obsolete contact.",
       "detail": "The game keeps each contact with its current owner. A separate original-engine test produced a duplicate collision for one update in 12 of 48 immediate slot reuse cases. The development branch keeps one fresh collision for the replacement. Restoring an intermediate network snapshot preserved the tested wake order."
+    },
+    {
+      "id": "physics-active-solver",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Check the bodies and order used by the contact solver",
+      "state": "All 136 moving cell pairs in the original schedule match. All 9,439 recorded contacts selected the expected bodies. The solver matched all 58,304 checked motion, impulse and status values in its four stored contact groups.",
+      "why": "A correct force applied to the wrong ship can still move an entire group. Some tasks share a body and must run in order.",
+      "detail": "Eleven of fifteen groups in the original schedule reuse a cell. The engine orders the dependent tasks. The remake uses direct body indices and preserves the order on each moving body. Separate fault tests change the ordering and arithmetic to establish that the checks detect errors."
     }
   ],
   "log": [
@@ -11386,6 +11397,10 @@
     {
       "at": "2026-12-21T00:42:44Z",
       "what": "Now: Build 100 is live. The next branch corrects projectile contact points and the order of collisions across cell changes. The remaining physics review comes before a broader sweep."
+    },
+    {
+      "at": "2026-12-21T00:45:02Z",
+      "what": "Imported 6 items from tl-1221-0045.json (1 added, 5 updated): Build 100 is live. The active solver review passed on the following branch. Three physics entries remain."
     }
   ],
   "playtest": {
