@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T11:18:09Z",
+  "updated": "2026-12-21T12:16:02Z",
   "now": {
     "at": "2026-12-21T11:18:09Z",
     "text": "Build 101 is live. A local crew completed six jumps from one search. Checking the browser route, controller height and memory pauses."
@@ -3272,9 +3272,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Human Escape Run crews visiting another live human Conquest match [H01]",
-      "state": "Two scripted pilots completed all six jumps from one search in a local test. They joined a battle on jump two, used a private farm when no second battle was available, and left both home pilots in play. Live visits remain disabled.",
+      "state": "Chrome joined two signed-in Conquest pilots over WebTransport, launched a third-team ship and returned to a private farm. Both home pilots stayed connected. Live visits remain disabled.",
       "why": "Lets human Escape Run crews invade another live human Conquest match on jumps 2, 4, and 6 instead of only fighting local Crisis sectors.",
-      "detail": "The four-account rehearsal passed 11 checks in 455 seconds. It used the real account service, separate host identities and shorter warp timers. The private fallback kept the same connections for jump five. Testing browser transitions and ownership failures continues."
+      "detail": "The first full browser test completed all six private jumps with 17 checks. The two-host run reached jump five before a Windows file lock stopped the test service. A controlled test reproduced the lock and verified the retry. A new run is checking the complete route and a high-ping warning."
     },
     {
       "id": "triage-h02",
@@ -5065,9 +5065,53 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Start horizontal obstacle checks at the actual pilot height",
-      "state": "A new controller check reproduced a raised ship dodging a mine below it or missing a sphere in front of it. The development branch matched all 288 hit decisions and all 102 sets of contact values in the sphere sample.",
+      "state": "All 374 focused tests passed. The new code matched the original position, normal and gap bytes across 288 sphere probes. All 62 changed contacts at the first different updates in four recorded matches matched the original engine.",
       "why": "The original game flattens the direction of the movement probe while keeping the full starting position.",
-      "detail": "The original engine answered each placement twice. Tests cover both the steering path and the velocity sweep. Other receivers and replay effects remain under review."
+      "detail": "The two split-screen pilots use scripts that aim at moving targets. After a cargo encounter, one target moved about eight units and the script turned one extra step at tick 2,617. All 6,000 old commands replayed twice with identical outcomes. Further checks cover the clearance around tilted ships and the gates."
+    },
+    {
+      "id": "escape-full-home-crew",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Keep 24 home seats during a six-pilot visit",
+      "state": "The host assigned all 30 player numbers, restored the six visiting ranks in reverse arrival order and released only the visiting crew after warp.",
+      "why": "Visiting players use a separate team. Their ship records, ranks and departure must stay separate from ordinary team capacity and ratings.",
+      "detail": "A signed host test used simulated connections and a test account service. All 21 cases passed on this revision. Load testing with 30 complete network clients remains separate."
+    },
+    {
+      "id": "escape-cancel-owner",
+      "lane": "built",
+      "area": "hosting",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Protect a moving crew from a stale menu tab",
+      "state": "Search cancellation now identifies the initiating queue entry. Returning to the menu names the reservation that tab played. A second tab cannot turn a failed search into cancellation of the crew.",
+      "why": "A delayed reply can arrive after a player has joined another sector or another search.",
+      "detail": "The service passed 245 focused cases. The browser-side logic passed 165 tests and both type checks, including cancellation during a refused request, a stale reservation and a transfer already consumed."
+    },
+    {
+      "id": "graphics-pause-breakdown",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Trace browser pauses through memory cleanup",
+      "state": "A 67.5 ms gap on Circle contained a 62.2 ms major collection. About 31.8 ms went to finding live objects and 10.2 ms to moving data and updating pointers.",
+      "why": "A long interval between pictures can have very little drawing time or network activity.",
+      "detail": "This hardware trace used the light progress reader. In a separate sample taken after flight, the page used about 163 MB of JavaScript heap after collection. Investigating which retained objects can be reduced safely. No improvement in normal gameplay is claimed from the lighter test alone."
+    },
+    {
+      "id": "net-visit-timing",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Measure the host clock during an invasion",
+      "state": "A local browser showed a high-ping warning soon after entering Conquest. The host lost 265 ms in one catch-up period. The warning followed a large gap between the predicted and received simulation clocks.",
+      "why": "A real connection problem and a busy host can produce the same symptom for a pilot.",
+      "detail": "The rehearsal shared one process between two game hosts, two scripted clients and the local web server. A second test gives Conquest its own process to separate those costs. The warning and prediction logic are unchanged."
     }
   ],
   "log": [
@@ -11826,6 +11870,10 @@
     {
       "at": "2026-12-21T11:18:09Z",
       "what": "Now: Build 101 is live. A local crew completed six jumps from one search. Checking the browser route, controller height and memory pauses."
+    },
+    {
+      "at": "2026-12-21T12:16:02Z",
+      "what": "Imported 6 items from tl-1221-1216.json (4 added, 2 updated): Checked thirty host seats, closed a cancellation race, traced the earliest contact changes to original game measurements and isolated a major browser pause."
     }
   ],
   "playtest": {
