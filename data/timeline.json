@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T02:06:25Z",
+  "updated": "2026-12-21T02:38:06Z",
   "now": {
     "at": "2026-12-21T02:06:25Z",
     "text": "Build 100 is live. The next branch corrects mine alerts and Shift Drive contacts. Three physics entries remain under review before the final sweep."
@@ -3807,9 +3807,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Three entries remain. The mine and Shift Drive branch passed 299,692 comparisons and 1,375 checks in 115 test files. The latest wall correction has its own focused run.",
+      "state": "Two entries remain. The development branch passed 299,692 comparisons and 1,379 checks in 117 files. Of those comparisons, 273,130 use results from the original game.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The current work checks reuse of contact information after a move, a mine alert or a collision change. Two world queries and the final cross-system review follow. The comparison count includes 273,130 direct original answers."
+      "detail": "The contact review now covers the choice to keep a collision, rebuild it or release it. The last two entries cover moving shapes and nearest surfaces. The full review across systems still follows."
     },
     {
       "id": "effects-finish-line",
@@ -4537,9 +4537,9 @@
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "112 of the 115 functions have been reviewed and resolved. Both generated reports agree on the remaining three. The development branch includes work beyond the live release.",
+      "state": "113 of the 115 entries have been resolved. Both generated reports agree on the last two.",
       "why": "Several entries can describe one behavior. A new test can answer several questions or expose a new one.",
-      "detail": "Two entries cover world queries. The third covers the decision to keep or rebuild a previous contact and the subsequent collision work. A separate sweep will look for missed cases and open questions in older notes."
+      "detail": "The index covers 55,016 functions. The 115 entries are the issues under review on December 18. Finding another difference remains possible even after this list is clear."
     },
     {
       "id": "perf-package-advancement",
@@ -4779,9 +4779,9 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Restore contact when a mine starts turning",
-      "state": "A turning mine could miss both nearby contacts or retain a previous push. The development branch matched the original contact and registration outcomes on all 300 measured updates. The largest velocity error fell from 0.748 to 0.000149 units per second.",
+      "state": "The development branch matched all nine collision impulses and 420 motion values from a 14-update mine encounter. A separate 300-update trial cut the largest velocity error from 0.748 to 0.000149 units per second.",
       "why": "An enemy entering range can trigger a new collision even when the mine barely moves. This can change which way a nearby asteroid moves.",
-      "detail": "A 12v12 recording showed a mine hitting an asteroid. The original with the turn command reproduced the corrected impulse of 21.66. Leaving out the command reproduced the old 64.84. The isolated comparison fed in the measured velocities and let the original retain its contact history for 14 updates."
+      "detail": "During a Conquest replay a mine pushed an asteroid with an impulse of 64.84. The original engine gave 21.66 with the turn command and 64.84 when the command was omitted. Refreshing the contacts in place restored the original result."
     },
     {
       "id": "physics-contact-tests",
@@ -4793,6 +4793,17 @@
       "state": "The new test matches 59 reuses and 52 rebuilds in both original simulation modes. Deliberately changing the rotation, travel, direct movement or friction decision breaks the comparison.",
       "why": "A test that derives the initial travel allowance from the answer can miss an incorrect starting value.",
       "detail": "A separate scaled asteroid check compares 3,520 faces at eight scales, including directions near a tie between neighboring surfaces. All 98,560 comparisons matched."
+    },
+    {
+      "id": "physics-base-casts",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Check grazing shots at mining colonies",
+      "state": "At eight sites, the previous test build missed 348 hits and counted 28 extra. Sharing the shield collision calculation matched the original hit decision, point, normal and distance on all 1,920 sample shots.",
+      "why": "The exposed base stops projectiles while the drill is down. A missed hit could let a shot keep going.",
+      "detail": "The sample deliberately concentrates on tangents, overlapping shots and the end of weapon range. The counts measure those tests. They do not estimate how often players see a problem."
     }
   ],
   "log": [
@@ -11435,6 +11446,10 @@
     {
       "at": "2026-12-21T02:06:25Z",
       "what": "Now: Build 100 is live. The next branch corrects mine alerts and Shift Drive contacts. Three physics entries remain under review before the final sweep."
+    },
+    {
+      "at": "2026-12-21T02:38:06Z",
+      "what": "Imported 4 items from tl-1221-0238.json (1 added, 3 updated): Resolved the contact review and matched 1,920 shots around mining colony bases in development. Two world queries and the broad review remain."
     }
   ],
   "playtest": {
