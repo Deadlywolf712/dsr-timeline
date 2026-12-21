@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T06:26:17Z",
+  "updated": "2026-12-21T07:18:12Z",
   "now": {
     "at": "2026-12-21T06:26:17Z",
     "text": "All 115 December review entries resolved. Checking interactions across modes and preparing the next release. Build 100 is live."
@@ -2981,14 +2981,14 @@
     },
     {
       "id": "triage-h01",
-      "lane": "to-do",
+      "lane": "building",
       "area": "hosting",
       "since": "2026-11-28",
+      "size": "large",
       "title": "Human Escape Run crews visiting another live human Conquest match [H01]",
-      "state": "Not started (human Escape Run crews still route through local Crisis sectors; bot visits stay off by default).",
+      "state": "Reviewing the transfer between an Escape Run host and an eligible Conquest match. Live invasions with a human crew are still unavailable.",
       "why": "Lets human Escape Run crews invade another live human Conquest match on jumps 2, 4, and 6 instead of only fighting local Crisis sectors.",
-      "detail": "11-28 rules audit missing feature #1 (covers finding 47). Needs a match directory, team-2 reservation, crew/loadout/rank handoff, outcome receipt, and safe return.",
-      "size": "large"
+      "detail": "The current hosts support real crew contracts and separate bot visits. Tests are checking admission, reconnect, result ownership and what happens to the next jump if either session closes during transfer."
     },
     {
       "id": "triage-h02",
@@ -3091,14 +3091,14 @@
     },
     {
       "id": "triage-i10",
-      "lane": "to-do",
+      "lane": "follow-up",
       "area": "rules",
       "since": "2026-11-28",
       "size": "small",
       "title": "How the 2016 servers chose Crisis or a human visit in Escape Run",
-      "state": "Cannot be read from the game files: the 2016 servers' records are lost. Ours uses Crisis for that leg; this stays unknown unless old records turn up.",
-      "why": "Kept on the list so it is not forgotten.",
-      "detail": "11-28 rules audit question #10 (covers finding 48)."
+      "state": "The current route substitutes Crisis on the three visit jumps. Testing a mining region when no eligible match is available. The original server selection policy remains unverified.",
+      "why": "A crew should be able to continue when the match directory has no suitable host.",
+      "detail": "From the same Discovery save, the current route ended in destruction on jump 4. The alternative farming route completed six jumps with 3,245 ore deposited. These were unaccelerated bot simulations. This comparison does not establish which policy the original servers used."
     },
     {
       "id": "triage-i11",
@@ -4933,9 +4933,31 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Check for interactions the first inventory missed",
-      "state": "Reviewing how navigation uses collision results, starting with probe height and the selected obstacle. Also checking rule exceptions and interactions across modes.",
+      "state": "The wider review has started. Two Escape Run routes, all five seeded recordings and the multiplayer replay set have been checked. Navigation, exceptions and cross-mode interactions remain under review.",
       "why": "A correct collision result can still be used incorrectly. A second calculation in a caller can change which object the game chooses.",
       "detail": "The review includes mode transitions, capital encounters, physics, replay, and network correction. Track newly demonstrated problems separately so the scope of the completed inventory remains clear."
+    },
+    {
+      "id": "net-stable-cost",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Measure correction cost and position accuracy on a steady connection",
+      "state": "In a 35-second headless 24-seat test, the local pilot matched all 1,438 comparable live positions four ticks ahead. Other playable ships were within one unit in 1,959 of 1,967 samples. All 125 displayed hits stood.",
+      "why": "Even a small visible correction may require the client to simulate several earlier updates.",
+      "detail": "One predicting client on a controlled connection. No added loss, jitter or worker stalls. The test waited for background work between frames. It measures simulated positions before smoothing. It cannot establish rendered frame rate or a population-wide prediction percentage."
+    },
+    {
+      "id": "release-101-replay",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Check the next release across four replay engines",
+      "state": "Node, Chromium, Firefox and WebKit agreed on all 14,660 updates. All 241 authority check positions and every player command were preserved.",
+      "why": "A correction in the physics engine has to reach the same result in different browsers.",
+      "detail": "The 24-ship test keeps the fighting group near the camera. Two independent recordings matched byte for byte. Every one of the 92,160 placement decisions was checked on each release. See the release checks for deployment status."
     }
   ],
   "log": [
@@ -11634,6 +11656,10 @@
     {
       "at": "2026-12-21T06:26:17Z",
       "what": "Now: All 115 December review entries resolved. Checking interactions across modes and preparing the next release. Build 100 is live."
+    },
+    {
+      "at": "2026-12-21T07:18:12Z",
+      "what": "Imported 5 items from tl-1221-0718.json (2 added, 1 updated, 2 moved): Wider checks are underway for Escape Run ownership and prediction cost. Four replay engines agree on the development build."
     }
   ],
   "playtest": {
