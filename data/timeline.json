@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T15:13:07Z",
+  "updated": "2026-12-21T15:43:39Z",
   "now": {
     "at": "2026-12-21T15:13:07Z",
     "text": "Build 101 is live. Build 102 is packaged and in release testing. Checking arrival timing and shared-network crew reservations on a separate branch."
@@ -5109,9 +5109,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Measure the host clock during an invasion",
-      "state": "Keeping mutable wreckage data inside the rock grid removed a large burst of server recompilation. A separate timing error starts arriving crews up to a second ahead when their wait for ships is counted as network delay.",
+      "state": "An arriving crew counted the wait for ships as network delay. Subtracting the measured wait on both input paths brought the initial lead down from 60 to 8 ticks at zero simulated latency, or 16 at a 222 ms round trip.",
       "why": "A real connection problem and a busy host can produce the same symptom for a pilot.",
-      "detail": "Six earlier browser arrivals began 60 to 70 ticks ahead. In an isolated fix, tests of both client paths improved from 60 to 8 at zero simulated latency and from 60 to 16 at 222 ms. Checking long holds and real browser behavior. The new timing field remains experimental."
+      "detail": "A 66-second hold exposed a limit in the first fix. The longer timer passed the same test. In a 30-reader replay the new timing data added five bytes once for each of six visitors. Every other compared byte matched. Measuring the lead in a browser next."
     },
     {
       "id": "escape-tab-reload",
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "All 16,246 files verified. Node, Chromium, Firefox and WebKit agreed on all 14,660 updates in the four recorded matches. The Rust gateway passed 132 tests and another 24 integration checks.",
+      "state": "Release tests caught an outdated recording behind the menu device check. The replacement restored correctly and matched all 97 checkpoints of the 24-seat fight. All 173 targeted checks passed.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "The full 15-group release run is underway. Two groups identified the same missing test fixture import. After the fix 56 checks passed with no game code change. The local server rehearsal and remaining groups must finish before deployment. Live visits are disabled."
+      "detail": "The first package passed a four-engine replay comparison before the menu problem surfaced. The revised candidate also incorporates the signed crew and input timing fixes. Recording it independently on two machines before repeating release checks. Build 101 stays live."
     },
     {
       "id": "crew-door-hold102",
@@ -5186,9 +5186,9 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Give signed-in players the positions their party reserved",
-      "state": "A shared-network test reproduced a crew stuck after approval. A late check intended for direct joins ran again after the account service had reserved the seats.",
+      "state": "The signed host now honors a reservation when another household screen already occupies seats. A regression test seats two visitors together on the same network as both home pilots.",
       "why": "Several people in one household can play on different screens or share one split screen.",
-      "detail": "The fix is separate from Build 102. Checking that signed reservations seat correctly and the regular direct-host limits stay intact. The guest test passed for one account with a second local pilot and a separate absent pilot's saved ranks."
+      "detail": "The host and service tests include a split screen with one account and one local guest. The guest gets a ship and no extra account credit. The clock and protocol group passed 145 checks. Two long direct-host checks are queued again after laptop timeouts."
     },
     {
       "id": "network-stage-multi-102",
@@ -5199,7 +5199,7 @@
       "title": "Compare sustained 24-connection matches on Build 102",
       "state": "Seven one-minute WebTransport windows held about 60 simulation ticks per second. All 13,582 state comparisons matched. No clock jumps, forced position resets or simulation time lost.",
       "why": "The host tick rate, the rate it sends views and the rate a browser displays frames are separate measurements.",
-      "detail": "The first four windows sent about 54 to 58 updates per second and included four partial updates. Three further windows sent nearly 60. These tests use a mix of predicting clients and observers in a constrained environment. Deliberate loss and recovery are still in the queue."
+      "detail": "On the earlier candidate, four windows sent about 54 to 58 updates per second and included four partial updates. Three sent nearly 60. These controlled tests mix predicting clients and observers. The revised candidate needs fresh measurements."
     },
     {
       "id": "graphics-mat-retire",
@@ -5211,6 +5211,17 @@
       "state": "A small test retained four materials after effects were closed. Another caught a pending load turning a disposed instance back on. The separate fix passed 49 tests and both type checks.",
       "why": "A retired effects owner must release its own resources and stop receiving render callbacks while the scene remains active.",
       "detail": "The checks protect caller-owned replacements and shared textures. Evidence covers teardown only. No mid-match speed improvement is claimed."
+    },
+    {
+      "id": "load-farm-return102",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Trace the return from a crew visit to a private sector",
+      "state": "Chrome recovered a refresh before the first queue reply, launched on team three and finished the second jump. The next host accepted the crew but was still waiting for its Loaded message when the check timed out.",
+      "why": "A crew can reach the correct server and still be looking at a loading screen.",
+      "detail": "The local rehearsal used two signed-in test opponents and accelerated warp timers. Added progress samples for network snapshots, loading tasks and graphics pipeline preparation. Visits remain off in production."
     }
   ],
   "log": [
@@ -12009,6 +12020,10 @@
     {
       "at": "2026-12-21T15:13:07Z",
       "what": "Now: Build 101 is live. Build 102 is packaged and in release testing. Checking arrival timing and shared-network crew reservations on a separate branch."
+    },
+    {
+      "at": "2026-12-21T15:43:39Z",
+      "what": "Imported 5 items from tl-1221-1543.json (1 added, 4 updated): Caught a stale device-check recording, verified the replacement, tested crew timing through a long wait and isolated an unfinished browser transfer."
     }
   ],
   "playtest": {
