@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T18:22:52Z",
+  "updated": "2026-12-21T18:50:31Z",
   "now": {
     "at": "2026-12-21T18:22:52Z",
     "text": "Build 101 is live. Build 102 is in testing. Comparing first predictions against future server ticks and measuring busy 30-player sessions."
@@ -5252,9 +5252,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Separate simulation and network cost during a six-pilot visit",
-      "state": "With 30 loopback connections in a warmed test, a faster host delivered 59.89 to 59.99 fresh views per second in the last ten seconds. A laptop delivered 21.48 to 21.58 and an older server 7.5 to 7.6. Each ran six client processes on the same machine.",
+      "state": "In a controlled 30-connection transfer test, the fast host delivered 59.89 to 59.99 fresh views per second at the end. The laptop delivered 21.48 to 21.58 and an older server about 7.5. Those sessions used standalone packet settings and shared each host with the clients.",
       "why": "The host can keep its 60 Hz clock and still send fewer fresh views.",
-      "detail": "The larger setup used two predictors. With both disabled on the older server the clock recovered and the rate rose to about 12 views a second. The match thread still used 99 percent of a core. A separate in-memory replay averaged 19.84 ms a tick against a 16.67 ms budget."
+      "detail": "With all clients decoding and none predicting, the older server returned to 60 Hz but only delivered about 12 fresh views per second. The main match thread used 99 percent of a core. Testing the dedicated server settings including the compression pool separately."
     },
     {
       "id": "signals-controller102",
@@ -5298,7 +5298,7 @@
       "title": "Select each pilot’s visible objects one table at a time",
       "state": "Two machines each matched 49,992 views. After warmup, a paired whole-server test found a 1.33 and 0.58 percent reduction in the time to prepare updates. The full tick improved by 0.55 and 0.31 percent respectively.",
       "why": "Each client needs its own view, including the right private columns.",
-      "detail": "Each of two replays swapped the implementations on complementary ticks. Every packet comparison matched. The change passed 70 focused tests and both TypeScript checks. Saved separately for a future release."
+      "detail": "The combined visibility and asteroid changes passed 101 tests and both TypeScript checks. The benchmark alternated implementations on the same ticks in two separate replays. Saved separately from Build 102."
     },
     {
       "id": "net-future-own-102",
@@ -5307,20 +5307,20 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Compare the first prediction with what the server later simulated",
-      "state": "In 100 seconds of 12v12 Crown, two scripted pilots played with 22 bots. Of 11,375 live positions predicted ahead of the server, 11,030 matched exactly and 11,372 were within one game unit. The three larger misses occurred together on ticks 26 to 28.",
+      "state": "The controlled Crown test used the standalone server with zero bot lead. Among 11,375 positions while both ships were alive, 11,030 matched exactly and 11,372 were within one unit. These results describe that setup only.",
       "why": "A small correction can hide a larger error in the first prediction.",
-      "detail": "This is a simulated stable connection. The typical forecast led the host by four ticks. One death matched on its exact tick. Reversing twelve server inputs in a separate diagnostic created sixteen detectable misses. More maps and delays are under test."
+      "detail": "The dedicated server normally plans bot controls six ticks ahead. A second test found a shot the zero-lead client could only confirm on replay. The checker now measures the first prediction, frame endpoint and display offset separately. Repeating with the online bot and packet settings."
     },
     {
       "id": "flight-cost-102",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-21",
       "size": "medium",
       "title": "Avoid building intermediate asteroid bounds",
-      "state": "A trial builds collision bounds at the end of a prediction and whenever a moving rock goes to sleep. On one host this saved 13 to 16 percent for gaps of eight to sixteen steps.",
+      "state": "Building bounds only on sleep entry or the final active tick saved 9 to 16 percent on ordinary asteroid forecasts across eight to sixteen steps, depending on the machine. A separate change to mass calculation made single-step work slower. Kept only the bounds change.",
       "why": "A delayed update can require several physics steps to predict one asteroid.",
-      "detail": "All 50,688 predictions matched the old code bit for bit. Checking scale changes, sleep and switching between rocks, alongside a change that prepares mass once per gap. These measurements apply to asteroid prediction alone."
+      "detail": "Both hosts matched the previous calculation exactly across 50,688 cases each. The combined candidate matched 51,402 messages including 17,748 snapshots in a controlled replay with gaps of one to eight ticks. Admission tokens and refusals were excluded."
     },
     {
       "id": "release-browser-102",
@@ -12170,6 +12170,10 @@
     {
       "at": "2026-12-21T18:22:52Z",
       "what": "Now: Build 101 is live. Build 102 is in testing. Comparing first predictions against future server ticks and measuring busy 30-player sessions."
+    },
+    {
+      "at": "2026-12-21T18:50:31Z",
+      "what": "Imported 4 items from tl-1221-1850.json (3 updated, 1 moved): Distinguished standalone measurements from dedicated server settings, checked the effects of scheduling and verified exact messages through a six-pilot transfer."
     }
   ],
   "playtest": {
