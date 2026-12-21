@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T12:39:29Z",
+  "updated": "2026-12-21T13:28:29Z",
   "now": {
     "at": "2026-12-21T12:39:29Z",
     "text": "Build 101 is live. A browser crew finished six jumps including a Conquest invasion in local testing. Investigating the slowdown on arrival."
@@ -5060,14 +5060,14 @@
     },
     {
       "id": "physics-controller-height",
-      "lane": "building",
+      "lane": "built",
       "area": "physics",
       "since": "2026-12-21",
       "size": "medium",
       "title": "Start horizontal obstacle checks at the actual pilot height",
-      "state": "All 377 focused tests passed. The new code matched the original across 288 sphere probes and at all 62 changed contacts at the first different updates of four recorded matches.",
+      "state": "The new height checks matched all 288 sphere probes and all 62 contacts investigated at the first changed ticks. The expanded bounds retained all 123 real contacts across 1,248 rolled-ship placements.",
       "why": "The original game flattens the direction of the movement probe while keeping the full starting position.",
-      "detail": "In a separate stress test of a heavily rolled ship, the old range check rejected 50 of 123 real contacts. The revised bounds retained all 123 across 1,248 placements with no extra hits. This test deliberately magnifies the issue. It gives no estimate of how often players would see it."
+      "detail": "A deliberately tilted case exposed 50 missed contacts. The revised range check added no false hits. Across the five archived scenarios every older column matched the physics-only build over all 22,140 updates after the crew schema was added."
     },
     {
       "id": "escape-full-home-crew",
@@ -5109,9 +5109,42 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Measure the host clock during an invasion",
-      "state": "The high-ping warning still appeared after boarding on a local connection, even with separate CPU time for the match. During the following steady 16 seconds the host held 59.96 Hz with 58.37 updates per second reaching the browser and no further warning.",
+      "state": "Placing warp-in wreckage wrote to the shared world. In one local test the engine marked 726 optimized functions for replacement in a burst. Keeping the change inside the spatial grid eliminated that burst.",
       "why": "A real connection problem and a busy host can produce the same symptom for a pilot.",
-      "detail": "The first 10.5 seconds included a 262 ms host stall and 866 ms of discarded catch-up time. Measuring what the server was doing in those intervals. This rehearsal uses one computer, a browser and two scripted pilots."
+      "detail": "With the same CPU assignment, discarded host time in the first 10.5 seconds fell from 295 ms to zero, and updates arriving at the browser rose from 19.6 to 32.6 per second. A 276 ms host interval and a warning remain. This pair used local diagnostics. Separate timing runs are checking each part of the arrival."
+    },
+    {
+      "id": "escape-tab-reload",
+      "lane": "building",
+      "area": "hosting",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Resume a crew if the page refreshes between hosts",
+      "state": "A new test caught the tab resuming the completed sector. The fix follows the prior reservation with the same local players and guest count. Refresh keeps the first deadline.",
+      "why": "The wrong resume target can strand a pilot or release a different seat.",
+      "detail": "The browser code passed 87 tests. The account service passed 105 focused cases. Returning to the menu can decline an unclaimed offer, and a stale request cannot revoke an issued ticket. An end-to-end browser refresh is next."
+    },
+    {
+      "id": "net-visit-archive",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Prove an invasion is replayable between simulation steps",
+      "state": "The replay captures the arriving ship and a cancelled arrival. A test cancels one crew and replaces it before the next tick. The host can read its settlement once without changing replay state.",
+      "why": "A replay must reproduce the public events of a visit without carrying private account details.",
+      "detail": "The revised replay audit and surrounding tests passed all 47 checks. The network compatibility tests passed 159 cases. Two separate machines produced byte-identical recordings across 14,660 updates. Checking playback across browser engines remains separate."
+    },
+    {
+      "id": "escape-rehearse-queue",
+      "lane": "building",
+      "area": "hosting",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Rehearse the database change for a travelling crew",
+      "state": "The release check now covers the previous 41 database migrations plus the new queue column. It checks the previous rows, a repeat migration, the transfer constraint and the two new feature switches.",
+      "why": "A host could acknowledge a crew on a version of the service that cannot carry its queue entry to the next jump.",
+      "detail": "A full local run found two outdated rollout checks and a missing 255-pilot fixture in the test setup. The affected suites now pass all 83 local cases. Two platform-specific cases are excluded. The live service has not changed."
     }
   ],
   "log": [
@@ -11886,6 +11919,10 @@
     {
       "at": "2026-12-21T12:39:29Z",
       "what": "Now: Build 101 is live. A browser crew finished six jumps including a Conquest invasion in local testing. Investigating the slowdown on arrival."
+    },
+    {
+      "at": "2026-12-21T13:28:29Z",
+      "what": "Imported 6 items from tl-1221-1328.json (3 added, 2 updated, 1 moved): Traced a large host pause to the wreckage grid, verified replay ownership across two arrivals and added guards for a mid-transfer refresh and the database change."
     }
   ],
   "playtest": {
