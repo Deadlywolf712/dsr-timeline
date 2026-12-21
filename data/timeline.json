@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T04:34:11Z",
+  "updated": "2026-12-21T05:17:12Z",
   "now": {
     "at": "2026-12-21T04:34:11Z",
     "text": "Build 100 is live. One December review entry remains. Checking nearby effects and capital power cores before the wider rules and physics sweep."
@@ -3807,9 +3807,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "One entry remains in the current review. The moving shot and launch work passed 323,460 comparisons and 1,395 tests in 119 files. Of those comparisons, 296,898 use direct original results.",
+      "state": "One entry remains. The latest combined check passed 336,576 comparisons and 1,398 tests in 119 files. It includes 310,014 original results.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The final entry is the nearest-surface query. A fresh sweep of rules and physics still follows. The counts refer to specific tests. They do not estimate the percentage of all possible play covered."
+      "detail": "Explosion, beam and cone checks now cover round targets at different heights and angles. The remaining entry includes moving objects such as thrown cargo grenades. A broader rules and physics sweep still follows."
     },
     {
       "id": "effects-finish-line",
@@ -4870,6 +4870,17 @@
       "state": "The shielded core gained 79 extra contacts in 576 edge cases, with 69 changing its shield level. A development fix matched all 576 on four battery variants.",
       "why": "These cores use the same triangles for shield and armor. A large bounding sphere alone let a missile affect an apparently clear side.",
       "detail": "The comparison uses missile explosions, rail beams and EMP cones. The selected shield still receives damage. The sample concentrates on edge cases."
+    },
+    {
+      "id": "physics-area-contact",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Use the surface a beam or an explosion actually hit",
+      "state": "All 7,040 sphere and capsule cases and 5,500 cone cases matched the original engine in the development build.",
+      "why": "A beam clipping the tip of a tilted target can hit even if the target center looks out of reach. Secondary shots also need a reliable point to aim at.",
+      "detail": "The cone cases cover 25 shapes and 55 target placements. A test for a blast centered on a mining station expected the center of its shield. Replaying that placement in the original showed a surface hit 37 units lower. Eight checks now cover both sides of that shield and exact contact at the outer edge."
     }
   ],
   "log": [
@@ -11544,6 +11555,10 @@
     {
       "at": "2026-12-21T04:34:11Z",
       "what": "Now: Build 100 is live. One December review entry remains. Checking nearby effects and capital power cores before the wider rules and physics sweep."
+    },
+    {
+      "at": "2026-12-21T05:17:12Z",
+      "what": "Imported 2 items from tl-1221-0517.json (1 added, 1 updated): Checked 12,540 nearby effects on round targets. One entry remains in the December review. Build 100 remains live."
     }
   ],
   "playtest": {
