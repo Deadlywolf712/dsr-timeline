@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T08:50:27Z",
+  "updated": "2026-12-21T09:58:05Z",
   "now": {
     "at": "2026-12-21T08:50:27Z",
     "text": "Build 100 is live. Build 101 is in release testing. Six linked Escape jumps and a second crew passed locally. Human invasions remain open."
@@ -2986,9 +2986,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Human Escape Run crews visiting another live human Conquest match [H01]",
-      "state": "The linked six-jump browser check passed. Human crew transfers from a private region to an existing player match are the next separate case.",
+      "state": "An opt-in development host accepted two visiting pilots into a full two-sided match. It preserved the original seats and ended the visit independently. Live transfers are still disabled.",
       "why": "Lets human Escape Run crews invade another live human Conquest match on jumps 2, 4, and 6 instead of only fighting local Crisis sectors.",
-      "detail": "Two local browser accounts shared one host in sequence. The mining crew left after jump 2, resumed at jump 3 and completed the contract. The second crew waited during jump 6 and joined 22.6 seconds after the result. Shortened warp timers. No live invasion in this test."
+      "detail": "The service passed checks for an occupied battle, stale reservations, a competing crew and ordinary seat capacity. Six slots worked in the simulation and replay. A separate signed host check used a simulated account service. The next test connects two independent game hosts to a temporary account service."
     },
     {
       "id": "triage-h02",
@@ -4977,9 +4977,9 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Deliver each crew’s jump results in order",
-      "state": "Development checks reproduced and fixed an out-of-order result after a retry or rejection. All 100 tests in the group passed.",
+      "state": "103 tests passed with the new sender, including three named cases for interrupted delivery across restarts.",
       "why": "A later jump could be acknowledged before the previous one was saved. That could leave the contract a jump behind.",
-      "detail": "Restarting the host preserves delivery order. Other crews and Conquest results continue to move while the affected run waits for recovery."
+      "detail": "The initial count of 100 covered the existing suite. After combining the new checks and sender on one revision, all 103 passed. A waiting crew cannot hold up an unrelated match."
     },
     {
       "id": "escape-contract-browser",
@@ -4991,6 +4991,28 @@
       "state": "All 22 local browser checks passed with the packaged client, development host, local service and temporary database.",
       "why": "A successful simulation alone cannot verify that an interrupted account rejoins the correct jump or that the next crew can play.",
       "detail": "The test streams the game in two clean browser profiles and uses the player controls. It shortens the warp timer to five seconds. Separate full-length simulations cover normal jump timing. This test does not transfer a crew between simultaneous matches."
+    },
+    {
+      "id": "release-101-component-controls",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Check contact timing and snapshot loss against the right evidence",
+      "state": "The original engine confirmed a ship push, an elevated aim point and two asteroid field boundaries. The mine contact test now observes the impulse before rotation clears it.",
+      "why": "A failing check can indicate either a gameplay regression or an older expectation that used a different point in the update.",
+      "detail": "The full run found eight failed assertions and a separate file setup failure. Focused runs have covered the menu, historical replay dependencies and contact behavior. The worker test must still prove it exercised incomplete snapshots."
+    },
+    {
+      "id": "release-101-display",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Check the packaged game on hardware graphics",
+      "state": "The local browser passed 87 checks and the package served all 4,298 files requested across 24 scenarios. The normal-loading run covered 22 scenes and all 3,240 requests.",
+      "why": "A valid build can still hesitate while a ship launches or a scene changes.",
+      "detail": "In one flight, a 43.2 ms frame spent 38.1 ms on scene updates. A 60.5 ms interval had only 5.7 ms of page work. The gallery reported compilation still in progress at one second. The timing investigation continues."
     }
   ],
   "log": [
@@ -11713,6 +11735,10 @@
     {
       "at": "2026-12-21T08:50:27Z",
       "what": "Now: Build 100 is live. Build 101 is in release testing. Six linked Escape jumps and a second crew passed locally. Human invasions remain open."
+    },
+    {
+      "at": "2026-12-21T09:58:05Z",
+      "what": "Imported 4 items from tl-1221-0958.json (2 added, 2 updated): Checked 24 packaged scenarios, compared physics tests with the original engine, and isolated a visiting crew from the host match in development."
     }
   ],
   "playtest": {
