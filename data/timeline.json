@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T18:50:37Z",
+  "updated": "2026-12-21T19:50:59Z",
   "now": {
     "at": "2026-12-21T18:50:37Z",
     "text": "Build 101 is live. Build 102 remains in testing. Measuring predictions with the online bot lead and server packet settings."
@@ -4988,9 +4988,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Check for interactions the first inventory missed",
-      "state": "The wider review has started. Two Escape Run routes, all five seeded recordings and the multiplayer replay set have been checked. Navigation, exceptions and cross-mode interactions remain under review.",
-      "why": "A correct collision result can still be used incorrectly. A second calculation in a caller can change which object the game chooses.",
-      "detail": "The review includes mode transitions, capital encounters, physics, replay, and network correction. Track newly demonstrated problems separately so the scope of the completed inventory remains clear."
+      "state": "All 115 decisions in the December inventory have a recorded outcome. The follow-up found controller queries losing height and overlooking tilted shapes. The current candidate includes the corrected obstacle checks and three-dimensional cargo and gate bounds.",
+      "why": "An individual shape can be correct while a movement controller uses the wrong height or checks only a flat outline.",
+      "detail": "The repeat comparison includes 321,118 cases with recorded original outputs. Other checks cover derived rules, traces and intentional differences. Continuing with Escape Run transfers, cancellation and full-duration replays."
     },
     {
       "id": "net-stable-cost",
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "The revised Build 102 package contains 16,246 checked files. Two independent recordings matched and four engines agreed on all 14,660 updates. The gateway passed 132 tests plus 24 integration checks.",
+      "state": "Eleven of fifteen broad test groups have passed. The current candidate matched 347,680 rule comparisons. Four engines produced the same results on all 14,660 recorded updates. The package contains 16,246 verified files.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "All 46,410 simulation checks, the five scenarios and 347,680 measured rule cases matched. The earlier candidate had 11 failures across six files. The current package includes fixes and updated test measurements. The broad release run still has to finish."
+      "detail": "The dedicated gateway passed 132 tests plus 24 integration checks. Five local account service checks passed. The remaining broad groups are running or queued. Live visits remain disabled."
     },
     {
       "id": "crew-door-hold102",
@@ -5252,9 +5252,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Separate simulation and network cost during a six-pilot visit",
-      "state": "In a controlled 30-connection transfer test, the fast host delivered 59.89 to 59.99 fresh views per second at the end. The laptop delivered 21.48 to 21.58 and an older server about 7.5. Those sessions used standalone packet settings and shared each host with the clients.",
+      "state": "An older six-thread test allocation still struggled under the dedicated packet settings with four compression workers. Near the end it advanced at 55.79 Hz with two predictors. Without either predicting it advanced at 60.12 Hz and delivered about 11 fresh views a second.",
       "why": "The host can keep its 60 Hz clock and still send fewer fresh views.",
-      "detail": "With all clients decoding and none predicting, the older server returned to 60 Hz but only delivered about 12 fresh views per second. The main match thread used 99 percent of a core. Testing the dedicated server settings including the compression pool separately."
+      "detail": "The host and thirty clients shared the machine. The main match thread occupied about 99 percent of a core in both final windows. All clients remained connected. A faster machine is queued for the same test. The earlier rates were measured with standalone packet settings."
     },
     {
       "id": "signals-controller102",
@@ -5307,9 +5307,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Compare the first prediction with what the server later simulated",
-      "state": "The controlled Crown test used the standalone server with zero bot lead. Among 11,375 positions while both ships were alive, 11,030 matched exactly and 11,372 were within one unit. These results describe that setup only.",
+      "state": "The dedicated bot and packet defaults produced 19,504 exact first forecasts in 19,536 live positions across Crown and Circle. All were within 0.38 game units. Five observed death ticks agreed. That sample is too small to claim a reliable death prediction rate.",
       "why": "A small correction can hide a larger error in the first prediction.",
-      "detail": "The dedicated server normally plans bot controls six ticks ahead. A second test found a shot the zero-lead client could only confirm on replay. The checker now measures the first prediction, frame endpoint and display offset separately. Repeating with the online bot and packet settings."
+      "detail": "Each 12v12 run used two scripted pilots and 22 bots. Both schedules replayed the same controls. The link was simulated and compression was synchronous. The first forecast covered all live ticks. The frame endpoint covered 19,534. Earlier zero-lead trials remain separate."
     },
     {
       "id": "flight-cost-102",
@@ -5329,9 +5329,31 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Check tab return and graphics recovery in Build 102",
-      "state": "On a short tab switch the bot stayed out. On the long switch the bot covered 125 ticks after the 30-second wait. The ship died while hidden. Steering worked after relaunch and after another join.",
+      "state": "All 87 Windows smoke checks passed. The 24-scene scan served 4,298 requests. Normal loading completed the selected 22 scenes with 3,240 requests. The gallery reported its previous one-second compilation warning and displayed all fifteen ships.",
       "why": "A pilot can die while away or lose graphics resources and still need the same controls and HUD.",
-      "detail": "A separate graphics-device loss test restored the same HUD pixels before and after launch. The real local account service also passed five integration checks. Five of fifteen groups of the broad suite have finished so far."
+      "detail": "After a short tab switch there was no bot time. After a longer one the bot covered 122 ticks, stopped on return and the player regained control. The four split-screen inputs worked. Replaying the HUD commands matched all 5,529,600 pixels across six captures."
+    },
+    {
+      "id": "net-rewind-cross",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Separate correction work from errors a pilot might see",
+      "state": "In a 70-second Cross test, complete updates arrived two or three ticks after transmission. Allowing three work slices instead of sixteen left work pending on 7,506 of 8,400 pilot frames. All 7,858 living forecasts stayed within 0.12 units.",
+      "why": "Pending work alone cannot tell us how far the first prediction was from the server or how much the screen moved.",
+      "detail": "The checker records the first forecast, end-of-frame state, display offset and life state at each reset. It matches pilots to the server by connection and reports missing samples. This measures simulated delivery and positions. Browser frame times are tested separately."
+    },
+    {
+      "id": "farm-recording-102",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Replay a farm sector and an invasion without the original host",
+      "state": "A private sector starts its own simulation. A visit adds a third team to an active home match. The recording carries the visiting ship, crew size, ore, station assignments and progression, including the point at which the crew can start.",
+      "why": "A replay must use the recorded destination and inputs even if no match is available to a new crew.",
+      "detail": "The linked route uses Discovery first, Exploration on jumps three and five, and tries a live visit on two, four and six. A missing destination leads to Exploration. Original Crisis placement and reward amounts remain unknown. The six-seat limit is an intentional change from five."
     }
   ],
   "log": [
@@ -12178,6 +12200,10 @@
     {
       "at": "2026-12-21T18:50:37Z",
       "what": "Now: Build 101 is live. Build 102 remains in testing. Measuring predictions with the online bot lead and server packet settings."
+    },
+    {
+      "at": "2026-12-21T19:50:59Z",
+      "what": "Imported 7 items from tl-1221-1951.json (2 added, 5 updated): Checked the dedicated prediction settings, varied delivery age, confirmed Windows loading and split controls, and separated Escape Run simulations from backend policy."
     }
   ],
   "playtest": {
