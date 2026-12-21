@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T07:18:19Z",
+  "updated": "2026-12-21T08:13:46Z",
   "now": {
     "at": "2026-12-21T07:18:19Z",
     "text": "Build 100 is live. Build 101 is in release testing. Reviewing Escape Run transfers and the cost of prediction on steady connections."
@@ -2986,9 +2986,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Human Escape Run crews visiting another live human Conquest match [H01]",
-      "state": "Reviewing the transfer between an Escape Run host and an eligible Conquest match. Live invasions with a human crew are still unavailable.",
+      "state": "Testing crew ownership, reconnects and jump results on linked development hosts. Real crew transfers into another human match remain open.",
       "why": "Lets human Escape Run crews invade another live human Conquest match on jumps 2, 4, and 6 instead of only fighting local Crisis sectors.",
-      "detail": "The current hosts support real crew contracts and separate bot visits. Tests are checking admission, reconnect, result ownership and what happens to the next jump if either session closes during transfer."
+      "detail": "A packaged browser joined an Escape host, completed two jumps and left through the menu. The account service kept both jumps and released the host. The local check shortens the warp timer. No live player matches were involved."
     },
     {
       "id": "triage-h02",
@@ -3091,14 +3091,14 @@
     },
     {
       "id": "triage-i10",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "rules",
       "since": "2026-11-28",
       "size": "small",
-      "title": "How the 2016 servers chose Crisis or a human visit in Escape Run",
-      "state": "The current route substitutes Crisis on the three visit jumps. Testing a mining region when no eligible match is available. The original server selection policy remains unverified.",
+      "title": "Choose a farming map when an Escape visit has no destination [I10]",
+      "state": "Linked development hosts now select Exploration for a visit without a destination. Standalone previews retain Crisis.",
       "why": "A crew should be able to continue when the match directory has no suitable host.",
-      "detail": "From the same Discovery save, the current route ended in destruction on jump 4. The alternative farming route completed six jumps with 3,245 ore deposited. These were unaccelerated bot simulations. This comparison does not establish which policy the original servers used."
+      "detail": "The owner recalled an ore run as the fallback. The old server policy is unavailable. The test compares the route announced before each transition with the actual map and a fresh host resuming the same jump. The six-jump bot comparison also ran with normal timers."
     },
     {
       "id": "triage-i11",
@@ -4958,6 +4958,28 @@
       "state": "Node, Chromium, Firefox and WebKit agreed on all 14,660 updates. All 241 authority check positions and every player command were preserved.",
       "why": "A correction in the physics engine has to reach the same result in different browsers.",
       "detail": "The 24-ship test keeps the fighting group near the camera. Two independent recordings matched byte for byte. Every one of the 92,160 placement decisions was checked on each release. See the release checks for deployment status."
+    },
+    {
+      "id": "escape-crew-records",
+      "lane": "building",
+      "area": "hosting",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Keep a returning crew member’s upgrades with the right pilot",
+      "state": "Host checks passed for arrival order, a lost connection, and a pilot returning in the second local seat on another host.",
+      "why": "A ship can change hands during a jump. The original pilot should keep their purchases without inheriting another pilot’s changes.",
+      "detail": "The contract owner regains control when present. A connected pilot can act while that owner is away. Private progress stays outside the replay. A separate check exercises the five-minute reconnect deadline."
+    },
+    {
+      "id": "escape-ordered-retries",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Deliver each crew’s jump results in order",
+      "state": "Development checks reproduced and fixed an out-of-order result after a retry or rejection. All 100 tests in the group passed.",
+      "why": "A later jump could be acknowledged before the previous one was saved. That could leave the contract a jump behind.",
+      "detail": "Restarting the host preserves delivery order. Other crews and Conquest results continue to move while the affected run waits for recovery."
     }
   ],
   "log": [
@@ -11664,6 +11686,10 @@
     {
       "at": "2026-12-21T07:18:19Z",
       "what": "Now: Build 100 is live. Build 101 is in release testing. Reviewing Escape Run transfers and the cost of prediction on steady connections."
+    },
+    {
+      "at": "2026-12-21T08:13:46Z",
+      "what": "Imported 4 items from tl-1221-0813.json (2 added, 1 updated, 1 moved): Checked Escape contract ownership, saved progress, delayed results and the fallback route. Live human invasions remain open."
     }
   ],
   "playtest": {
