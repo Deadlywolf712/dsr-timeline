@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T16:32:47Z",
+  "updated": "2026-12-21T17:34:23Z",
   "now": {
     "at": "2026-12-21T16:32:47Z",
     "text": "Build 101 is live. Build 102 passed replay and rule comparisons. Checking crew returns, server recovery, graphics and real network traffic before deployment."
@@ -5109,9 +5109,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Measure the host clock during an invasion",
-      "state": "An arriving crew counted the wait for ships as network delay. Subtracting the measured wait on both input paths brought the initial lead down from 60 to 8 ticks at zero simulated latency, or 16 at a 222 ms round trip.",
+      "state": "A real Chrome arrival using the revised input clock started nine ticks ahead. Six earlier arrivals started 60 to 70 ticks ahead when the host counted the wait for ships as network delay.",
       "why": "A real connection problem and a busy host can produce the same symptom for a pilot.",
-      "detail": "A 66-second hold exposed a limit in the first fix. The longer timer passed the same test. In a 30-reader replay the new timing data added five bytes once for each of six visitors. Every other compared byte matched. Measuring the lead in a browser next."
+      "detail": "In the warmed test with separate client processes, all six visitors began eight ticks ahead. During a colder run they started nine to fourteen ticks ahead. Checking the host cost of simultaneous arrivals separately."
     },
     {
       "id": "escape-tab-reload",
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "The corrected package passed all 16,246 file checks. Independent recordings matched on 14,660 updates and all four JavaScript engines agreed, including raw values. The 97 menu replay checkpoints also matched.",
+      "state": "The revised Build 102 package contains 16,246 checked files. Two independent recordings matched and four engines agreed on all 14,660 updates. The gateway passed 132 tests plus 24 integration checks.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "All 46,410 simulation checks matched and all five scenario recordings passed after the protocol update. The revised candidate passed 347,680 rule comparisons. The full game suite, graphics tests and extended connection checks are still in progress."
+      "detail": "All 46,410 simulation checks, the five scenarios and 347,680 measured rule cases matched. The earlier candidate had 11 failures across six files. The current package includes fixes and updated test measurements. The broad release run still has to finish."
     },
     {
       "id": "crew-door-hold102",
@@ -5197,9 +5197,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Compare sustained 24-connection matches on Build 102",
-      "state": "Seven one-minute WebTransport windows held about 60 simulation ticks per second. All 13,582 state comparisons matched. No clock jumps, forced position resets or simulation time lost.",
+      "state": "Eight one-minute runs with 24 WebTransport connections passed 15,502 state checks. The host held 60 Hz with one to four predicting pilots, no clock jumps, no forced local resets and no lost simulation time.",
       "why": "The host tick rate, the rate it sends views and the rate a browser displays frames are separate measurements.",
-      "detail": "On the earlier candidate, four windows sent about 54 to 58 updates per second and included four partial updates. Three sent nearly 60. These controlled tests mix predicting clients and observers. The revised candidate needs fresh measurements."
+      "detail": "Five windows sent 55.85 to 58.76 updates per second. Three more on Crown sent 59.99 to 60.00. In the run with a 239 ms gap on one observer, the four predicting clients had worst gaps of 85 to 94 ms. Other clients were decoding observers, so these results exclude 24 simultaneous rendered players."
     },
     {
       "id": "graphics-mat-retire",
@@ -5219,9 +5219,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Trace the return from a crew visit to a private sector",
-      "state": "Chrome recovered the forced refresh, completed the visit and returned to the private host. The page and server continued exchanging updates while ship art and effects were waiting to load.",
+      "state": "The local rehearsal now uses the packaged asset service and checks its actual payloads. A slow load could end the lobby before a scripted Ready click. The revised check verifies seats before clicking and notices the automatic start.",
       "why": "A crew can reach the correct server and still be looking at a loading screen.",
-      "detail": "The rehearsal server responded to grouped audio and effect requests with the menu HTML and a success code. Individual files matched. Added a check of the actual batch payloads from the release service. Testing how this affects load time before drawing conclusions about live play."
+      "detail": "The browser recovered a manual refresh, visited the opposing teams, returned to private play and completed jump five without changing connections between four and five. The last jump and the full results screen remain under test. No live crew visits are enabled."
     },
     {
       "id": "crew-store-wait102",
@@ -5244,6 +5244,28 @@
       "state": "In a paired laptop test the median for preparing and copying a recovery save with 24 active seats fell from 0.67 to 0.31 ms. At 96 past seat changes it fell from 2.25 to 0.82 ms.",
       "why": "The score history grows whenever a seat changes hands. The match and recovery data contain the same history.",
       "detail": "Five history sizes produced identical data. The extreme case with 1,024 changes fell from 18.16 to 6.00 ms. The test isolates capture and copying. It excludes signing, storage and network time."
+    },
+    {
+      "id": "crew-host-cpu102",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Separate simulation and network cost during a six-pilot visit",
+      "state": "Two machines sent identical data in the same 30-seat host replay. One averaged 19.84 ms per update and exceeded the 16.67 ms budget on 445 of 485 updates. The other averaged 14.57 ms and exceeded it on 63.",
+      "why": "A pilot can receive fewer updates when the server combines updates to catch up, even when that pilot has a healthy connection.",
+      "detail": "Preparing snapshots took 7.86 ms and 6.59 ms per update on average. The replay uses in-memory connections. In a separate 30-connection Rust gateway run with two predicting clients, the warmed laptop maintained 60 simulation ticks per second at the end but sent only about 22 fresh updates per second."
+    },
+    {
+      "id": "signals-controller102",
+      "lane": "built",
+      "area": "tools-and-tests",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Check drone glows and distant sounds after controller changes",
+      "state": "Changing only the pilot obstacle checks reproduced the same 33 updated drone measurements and the same long-gap audio event stream as the combined candidate. All 417 visual checks passed with the existing tolerances.",
+      "why": "A drone taking another path can fire at a different time even when its effect and audio files are unchanged.",
+      "detail": "One additional replayed impact was 5,010 units away and had a reach of 650. Each distant cue now has a minimum distance in the test. All 57 sources and 22 fresh impacts in the measured fight were delivered. The separate audible checks are unchanged."
     }
   ],
   "log": [
@@ -12058,6 +12080,10 @@
     {
       "at": "2026-12-21T16:32:47Z",
       "what": "Now: Build 101 is live. Build 102 passed replay and rule comparisons. Checking crew returns, server recovery, graphics and real network traffic before deployment."
+    },
+    {
+      "at": "2026-12-21T17:34:23Z",
+      "what": "Imported 9 items from tl-1221-1734.json (2 added, 7 updated): Compared standard 24-connection runs and six-visitor pressure, verified corrected drone measurements and followed the browser transfer through the fifth sector."
     }
   ],
   "playtest": {
