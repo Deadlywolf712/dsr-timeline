@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T00:26:01Z",
+  "updated": "2026-12-21T00:42:42Z",
   "now": {
     "at": "2026-12-21T00:26:01Z",
     "text": "Build 94 is live. Build 100 is in release testing. Four entries remain in the rules and physics review before the broad sweep."
@@ -2240,6 +2240,215 @@
           "detail": "The diagnostics passed 135 tests and both type checks. On a dedicated host, two untraced and two traced 15-second windows held the simulation and outgoing publication near 60 per second. The two traced windows covered 1,803 frames with a maximum interval of 21.0 ms. The same diagnostic on a busy shared Windows computer coincided with lost host time."
         }
       ]
+    },
+    {
+      "at": "2026-12-21T00:36:47Z",
+      "from": "e7298018f",
+      "to": "c14e83fb2",
+      "commits": 161,
+      "title": "Landing 72 · Correct impacts, steering and sleeping contacts",
+      "detail": "Weapon sweeps and launch checks use the registered collision surfaces. Bots steer around wrecks, turrets and rocks using the original contact points. Area hits push rotating asteroids from the measured surface. The server and predictor share the same drag calculation. Mine groups respond to collision changes and a replacement object gets fresh contact history.",
+      "proof": "All 15 groups passed with 27,987 tests across 2,830 files and 193 existing skips. The release passed 285,292 gameplay comparisons and 132 Rust gateway tests. Four replay engines agreed across 14,660 updates. A 24-connection test passed 25,695 state checks with up to four clients predicting. When one connection degraded, the other 23 stayed above 58.7 complete updates per second.",
+      "completedItems": [
+        {
+          "id": "rules-armor-sweep-distance",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Check weapon impact points on moving hulls",
+          "state": "A private change matched 29,090 directed sphere checks on the same five recorded histories. The original and new calculations agreed on every decision and all 18,673 contact points, normals and distances.",
+          "why": "A small difference at the surface can change beam length or how a pilot steers to avoid an incoming shot.",
+          "detail": "A Raider hit and a blocked frigate launch had been missed. All 5,376 launch decisions now match. Two machines recorded identical inputs. Four replay engines agreed through 14,660 updates. The 167 changed input records carry revised checksums of earlier states. The player commands stayed the same."
+        },
+        {
+          "id": "rules-path-visibility",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Check how bots steer past wrecks and asteroids",
+          "state": "All 27,886 ordered waypoint checks matched the original, with 12,114 blocked and 15,772 clear. Restoring the earlier calculation exposed 27 missed obstacle contacts on an identical Escape Run trajectory.",
+          "why": "A small difference at a corner can tell a Scout to drop its route through a maze.",
+          "detail": "A rejection test for distant triangles retained the same output across 30,086 recorded queries. On the laptop that reduced the added CPU cost from about 0.13 to 0.07 ms per simulation update in the sampled workload. A turret turn also exposed a difference between an approximate surface point and the original rounded capsule."
+        },
+        {
+          "id": "rules-turret-clearance",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Steer from the contacted surface of a turret",
+          "state": "A new comparison checks 4,800 distinct placements through 74 collider roles on 44 structures. All 170,836 fields now match the original. Earlier tests could agree that a hit happened while disagreeing on where to steer.",
+          "why": "Where a bot touches an obstacle helps it choose how to turn around it.",
+          "detail": "Two Freeplay patrols take a revised turn on update three. Restoring the previous steering reproduces both earlier 1,800-update histories. The old obstacle check would have missed 31 contacts on the new Escape Run route. All 31,768 queries along that route matched the original."
+        },
+        {
+          "id": "rules-asteroid-avoidance",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Use the original collision hull when steering around an asteroid",
+          "state": "A captured Conquest match revealed six missed contacts in 3,191 queries. The corrected search reproduced all 871 hits. The regular comparison now includes 5,783 asteroid probes across three sizes and three scales.",
+          "why": "An escort can change course even when its initial target stays the same. Where it touches an obstacle determines which way it turns.",
+          "detail": "The old service drone test used the same simplified surface to calculate its expected turn. The new test checks three steering directions against an independent result and tests the exact size threshold. A separate replay covered 97,543 asteroid queries and 27,742 scenery queries with no differences against the original engine."
+        },
+        {
+          "id": "physics-connected-group-sleep",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Check when connected bodies go to sleep together",
+          "state": "Sleeping contact points keep their remaining travel allowance. The old implementation lost it. The fix passed immediate wakes, delayed wakes and network restores. Two original simulation modes checked 740 active and 256 sleeping steps.",
+          "why": "Two bodies can be part of the same group before their surfaces touch. Moving a link just as the group goes to sleep can affect which neighbors wake up.",
+          "detail": "A separate experiment compared 240 pairs of test setups twice. Clearing the allowance changed motion within 22 updates in 101 of 120 cases against a fixed surface. No moving-pair case diverged in that window. These deliberately sensitive checks cannot estimate how often it happens in play."
+        },
+        {
+          "id": "physics-drag-impulse",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "large",
+          "title": "Apply drag in the frame used by the original physics engine",
+          "state": "The new calculation matched all 5,120 direct comparisons bit for bit. The earlier version showed nonzero differences in 3,937 of those controlled cases. Most changes were small.",
+          "why": "A small change to the spin of a cargo container can change where a passing asteroid strikes it. The simulation and the network predictor need to agree on where the asteroid will go.",
+          "detail": "The revised simulation and predictor use the same calculation. Node, Chromium, Firefox and WebKit matched on all 14,660 updates in a fresh replay. The private candidate is now in combined testing. These checks establish agreement across platforms for the recorded inputs."
+        },
+        {
+          "id": "physics-reused-contact-history",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Start a replacement object with fresh contact history",
+          "state": "An original engine test found two collision responses for one update in 12 of 48 slot reuse cases. A fixed object had been replaced while its neighbor slept. Earlier activation avoided the duplicate.",
+          "why": "One extra collision response can push a ship or a floating object farther than intended.",
+          "detail": "The remake intentionally applies one response to the new object. A regression test destroys the first object, recycles the exact slot and checks the new contact. Another 96 removal cases verified the surviving pairs as inactive records were cleaned up."
+        },
+        {
+          "id": "net-snapshot-view-budget",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Account for network bytes when steering changes",
+          "state": "The 6v6 view grew 790 bytes across 108 updates. The 12v12 view shrank by 63. Returning the previous steering and obstacle calculations restored every earlier view packet.",
+          "why": "A moving ship can change which contacts and positions need to be sent, even with identical network code.",
+          "detail": "The revised test prints the cost of each table and tightens the 12v12 limit while accounting for the 6v6 change. Two machines reproduced both totals. The later drag change left all 216 view packets identical."
+        },
+        {
+          "id": "graphics-meter-jitter",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-20",
+          "size": "small",
+          "title": "Keep the refresh meter efficient when the display rate changes",
+          "state": "A rarely updated counter made the JavaScript engine drop optimized code. Changing how that counter is maintained reduced the measured warm allocation from 28.6 bytes per refresh to 1.0 in the 144 Hz test.",
+          "why": "A transition between display rates can cause temporary work even if the graphics scene stays the same.",
+          "detail": "The original allocation limits stayed in place. With the highest optimization tier disabled, the same measurement fell from 53.1 to 25.5 bytes per refresh. The change passed 51 focused checks. This measures memory work, not a promised frame rate."
+        },
+        {
+          "id": "physics-registration-modes",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Check mine groups when collision and team flags change",
+          "state": "The mine registration fix is in Build 99. Both original modes agreed with it on active groups and the distinct pairs in 896 scenarios. The earlier implementation differed in 306 cases.",
+          "why": "A mine can be present before it is armed. Switching a neighbor back on can put both into the same sleeping group without enabling a collision.",
+          "detail": "The original threaded path emitted 100 extra solver rows in 64 cases for one step. We keep the serial behavior of one response per pair. Tests also cover changes of team and three device families. These cases exercise boundaries and do not estimate how often a player will see them."
+        },
+        {
+          "id": "physics-cargo-start-phase",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Verify which update puts a slowly spinning container to sleep",
+          "state": "The original put one free container to sleep on step 21 or 92 depending on its assigned body index. With each starting phase supplied, the simulation matched all 19,324 motion observations across 128 launches.",
+          "why": "A difference in sleep timing can change the rotation of an obstacle and a later collision. A four-step check can have effects much longer than four steps.",
+          "detail": "New objects keep the existing zero starting phase for deterministic matches. The original allocator history is unavailable. In a 12v12 recording, trying two alternative starting rules on cargo changed five captures to four or six. Those are sensitivity tests, with no claim that one of those results is the original match."
+        },
+        {
+          "id": "physics-rock-area-strength",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Use the rotating asteroid’s actual surface for area hits",
+          "state": "The original engine verified the contact point and push direction at the first changed impulse in three recorded matches. It also agreed on three missile strikes in a separate Conquest test and two more in Crown.",
+          "why": "An asteroid’s bounds can sit above or below the play plane as the body turns. That height changes the strength of an explosion even when the contact decision stays the same.",
+          "detail": "Four of five recordings change. Two independent machines each produced the same five files twice with the same recorded controls. On Crown the server first diverged at tick 304. The first sampled client change arrived on tick 863. All 164 old pictures returned when only the previous asteroid logic was restored."
+        },
+        {
+          "id": "net-single-peer-drop",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Measure the other 23 players while one connection stalls",
+          "state": "In Build 99, one degraded connection received 6.69 and 6.85 complete updates per second in the two impaired intervals. Each of the other 23 clients stayed above 58.8. The recovering player returned above 59.",
+          "why": "A poor connection can receive fewer updates without making everyone wait. Measuring each recipient distinguishes an isolated slowdown from a server hitch.",
+          "detail": "The combined run passed 23,939 checks over 12 windows with 24 connected clients. The host stayed near 60 Hz. The six-CPU trial stopped at three predicting peers. The twelve-CPU trial reached four. Eight partial messages were recorded. No abrupt player correction occurred."
+        },
+        {
+          "id": "graphics-packaged-99",
+          "lane": "building",
+          "area": "graphics-and-speed",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Verify the packaged scenes and both split-screen views",
+          "state": "The standard loading run served all 3,240 files across 22 scenes. Its only pipeline warning came from the ship gallery, which opens without a loading screen. There were no missing files or message display errors.",
+          "why": "Every scene needs its own assets and render setup. A missing effect may be invisible until its first appearance.",
+          "detail": "The accelerated run served 4,298 files in 24 scenes. All 4,172 hardware pipeline requests were ready. Across six split-screen checks all 5,529,600 compared pixels matched. A forced device loss restored successfully."
+        },
+        {
+          "id": "net-tab-reload-99",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Confirm steering after tab return, death and reload",
+          "state": "On the repeat run, the host stayed near 60 Hz. After a death and 132 updates of bot cover, the original seat returned. The server confirmed steering in 100 ms and 97 ms on the two checks. After reload the confirmation took 572 ms.",
+          "why": "A locally responsive ship can mask an input that the server has not received or applied yet.",
+          "detail": "The first run timed out after three seconds in which the server advanced only 56 updates. The repeat kept the same timeout. A separate experiment tests when a slow client can safely restart a correction without delaying a pending hit."
+        },
+        {
+          "id": "physics-pilot-approach",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Verify the Vindicator collision with the asteroid already asleep",
+          "state": "After 477 original updates from rest, the asteroid slept on tick 248 and woke on 483. The impact followed on 486. The current run matched all 700 measured motion values. The older recording with both bodies active also matched all 700 of its values.",
+          "why": "An awake rock accumulates small movements while a sleeping one stays put. Both recordings can be correct under different initial conditions.",
+          "detail": "Changing the starting phase caused 249 mismatches. Omitting drag after wake caused 64. Skipping the ship’s vertical velocity reset caused nine. The first-response energy check stays in place."
+        },
+        {
+          "id": "physics-sector-comet",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Keep the archived wall approach and check the current one",
+          "state": "The asteroid reached the checkpoint 0.00049 units from the archived point. Restoring only the old drag reproduced the old path. Both recordings now agree with the original solver on 105 updates and 97 ordered contacts each.",
+          "why": "Checking the start position alone can stop a test before it reaches the wall it is meant to verify.",
+          "detail": "The current full match computes drag between updates. The historical control supplies its archived velocities. Both reach the same sector wall on tick 795 and last contact occurs on 825."
+        },
+        {
+          "id": "net-test-port-collision",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-20",
+          "size": "medium",
+          "title": "Keep test traffic on its assigned relay",
+          "state": "Each test relay now waits for its own assigned port. An occupied port causes a clear failure before traffic starts. Eight concurrent relays delivered 1,464 packets and dropped the expected 136.",
+          "why": "Picking a random port could send test traffic straight to the receiving socket. That would make a real network test report misleading results.",
+          "detail": "Both child process startup checks and a deliberate port collision passed. The original loss sequence and jitter checks remain in place."
+        }
+      ]
     }
   ],
   "items": [
@@ -4410,39 +4619,6 @@
       "detail": "The second run covered 3,602 frames. The two longest browser gaps, about 42 and 50 milliseconds, overlapped major memory cleanup. The first run lost no more host time during flight. The loading problem on the shared computer remains open."
     },
     {
-      "id": "rules-armor-sweep-distance",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Check weapon impact points on moving hulls",
-      "state": "A private change matched 29,090 directed sphere checks on the same five recorded histories. The original and new calculations agreed on every decision and all 18,673 contact points, normals and distances.",
-      "why": "A small difference at the surface can change beam length or how a pilot steers to avoid an incoming shot.",
-      "detail": "A Raider hit and a blocked frigate launch had been missed. All 5,376 launch decisions now match. Two machines recorded identical inputs. Four replay engines agreed through 14,660 updates. The 167 changed input records carry revised checksums of earlier states. The player commands stayed the same."
-    },
-    {
-      "id": "rules-path-visibility",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Check how bots steer past wrecks and asteroids",
-      "state": "All 27,886 ordered waypoint checks matched the original, with 12,114 blocked and 15,772 clear. Restoring the earlier calculation exposed 27 missed obstacle contacts on an identical Escape Run trajectory.",
-      "why": "A small difference at a corner can tell a Scout to drop its route through a maze.",
-      "detail": "A rejection test for distant triangles retained the same output across 30,086 recorded queries. On the laptop that reduced the added CPU cost from about 0.13 to 0.07 ms per simulation update in the sampled workload. A turret turn also exposed a difference between an approximate surface point and the original rounded capsule."
-    },
-    {
-      "id": "rules-turret-clearance",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Steer from the contacted surface of a turret",
-      "state": "A new comparison checks 4,800 distinct placements through 74 collider roles on 44 structures. All 170,836 fields now match the original. Earlier tests could agree that a hit happened while disagreeing on where to steer.",
-      "why": "Where a bot touches an obstacle helps it choose how to turn around it.",
-      "detail": "Two Freeplay patrols take a revised turn on update three. Restoring the previous steering reproduces both earlier 1,800-update histories. The old obstacle check would have missed 31 contacts on the new Escape Run route. All 31,768 queries along that route matched the original."
-    },
-    {
       "id": "net-bandwidth-cost",
       "lane": "building",
       "area": "netcode",
@@ -4465,28 +4641,6 @@
       "detail": "When one connection degraded to about 6 to 7 complete updates per second, the other 23 each stayed above 57. On six logical processors, one observer saw a 247 ms gap during the four-pilot trial. That stopped the test from adding a fifth pilot. The twelve-processor trial met the four-pilot timing target."
     },
     {
-      "id": "rules-asteroid-avoidance",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Use the original collision hull when steering around an asteroid",
-      "state": "A captured Conquest match revealed six missed contacts in 3,191 queries. The corrected search reproduced all 871 hits. The regular comparison now includes 5,783 asteroid probes across three sizes and three scales.",
-      "why": "An escort can change course even when its initial target stays the same. Where it touches an obstacle determines which way it turns.",
-      "detail": "The old service drone test used the same simplified surface to calculate its expected turn. The new test checks three steering directions against an independent result and tests the exact size threshold. A separate replay covered 97,543 asteroid queries and 27,742 scenery queries with no differences against the original engine."
-    },
-    {
-      "id": "physics-connected-group-sleep",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Check when connected bodies go to sleep together",
-      "state": "Sleeping contact points keep their remaining travel allowance. The old implementation lost it. The fix passed immediate wakes, delayed wakes and network restores. Two original simulation modes checked 740 active and 256 sleeping steps.",
-      "why": "Two bodies can be part of the same group before their surfaces touch. Moving a link just as the group goes to sleep can affect which neighbors wake up.",
-      "detail": "A separate experiment compared 240 pairs of test setups twice. Clearing the allowance changed motion within 22 updates in 101 of 120 cases against a fixed surface. No moving-pair case diverged in that window. These deliberately sensitive checks cannot estimate how often it happens in play."
-    },
-    {
       "id": "graphics-entry-crystals",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -4496,17 +4650,6 @@
       "state": "The entrance capture adds four lighting combinations and 20 pipeline states. A comparison using the actual shader text, layouts and render states preserved all 232 earlier programs and 976 states.",
       "why": "The background changes the number of lights and shadows on these crystals. A camera tour can miss the entire combination.",
       "detail": "The test for the old graphics baseline detected the new programs. A separate check now compares them to the recorded lighting combinations while retaining the old baseline. The original effects assets were available on a second machine, where all 232 tests in that effects suite passed. The updated menu count is being checked."
-    },
-    {
-      "id": "physics-drag-impulse",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "large",
-      "title": "Apply drag in the frame used by the original physics engine",
-      "state": "The new calculation matched all 5,120 direct comparisons bit for bit. The earlier version showed nonzero differences in 3,937 of those controlled cases. Most changes were small.",
-      "why": "A small change to the spin of a cargo container can change where a passing asteroid strikes it. The simulation and the network predictor need to agree on where the asteroid will go.",
-      "detail": "The revised simulation and predictor use the same calculation. Node, Chromium, Firefox and WebKit matched on all 14,660 updates in a fresh replay. The private candidate is now in combined testing. These checks establish agreement across platforms for the recorded inputs."
     },
     {
       "id": "graphics-online-frame-pauses",
@@ -4520,39 +4663,6 @@
       "detail": "The latest test caught a 60.9 ms interval that included 53.2 ms of browser garbage collection and 0.84 ms of measured GPU work. The server advanced 61 ticks in the surrounding second with no lost time. A second 41.8 ms gap had no collection. These intervals need separate explanations."
     },
     {
-      "id": "physics-reused-contact-history",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Start a replacement object with fresh contact history",
-      "state": "An original engine test found two collision responses for one update in 12 of 48 slot reuse cases. A fixed object had been replaced while its neighbor slept. Earlier activation avoided the duplicate.",
-      "why": "One extra collision response can push a ship or a floating object farther than intended.",
-      "detail": "The remake intentionally applies one response to the new object. A regression test destroys the first object, recycles the exact slot and checks the new contact. Another 96 removal cases verified the surviving pairs as inactive records were cleaned up."
-    },
-    {
-      "id": "net-snapshot-view-budget",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Account for network bytes when steering changes",
-      "state": "The 6v6 view grew 790 bytes across 108 updates. The 12v12 view shrank by 63. Returning the previous steering and obstacle calculations restored every earlier view packet.",
-      "why": "A moving ship can change which contacts and positions need to be sent, even with identical network code.",
-      "detail": "The revised test prints the cost of each table and tightens the 12v12 limit while accounting for the 6v6 change. Two machines reproduced both totals. The later drag change left all 216 view packets identical."
-    },
-    {
-      "id": "graphics-meter-jitter",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-20",
-      "size": "small",
-      "title": "Keep the refresh meter efficient when the display rate changes",
-      "state": "A rarely updated counter made the JavaScript engine drop optimized code. Changing how that counter is maintained reduced the measured warm allocation from 28.6 bytes per refresh to 1.0 in the 144 Hz test.",
-      "why": "A transition between display rates can cause temporary work even if the graphics scene stays the same.",
-      "detail": "The original allocation limits stayed in place. With the highest optimization tier disabled, the same measurement fell from 53.1 to 25.5 bytes per refresh. The change passed 51 focused checks. This measures memory work, not a promised frame rate."
-    },
-    {
       "id": "net-replay-resting-contacts",
       "lane": "building",
       "area": "netcode",
@@ -4562,17 +4672,6 @@
       "state": "Build 100 has passed 13 of 15 release groups so far and all nine focused jobs. All 25,695 multiplayer checks matched. The network tests reported no hard corrections.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
       "detail": "An impaired player received 6.2 to 6.9 complete updates per second. The other 23 stayed above 58.7 in both impaired intervals. Recovery exceeded 58.6. Three observers each had one incomplete update. A separate one-minute browser run had one 34 ms frame and none over 50 ms."
-    },
-    {
-      "id": "physics-registration-modes",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Check mine groups when collision and team flags change",
-      "state": "The mine registration fix is in Build 99. Both original modes agreed with it on active groups and the distinct pairs in 896 scenarios. The earlier implementation differed in 306 cases.",
-      "why": "A mine can be present before it is armed. Switching a neighbor back on can put both into the same sleeping group without enabling a collision.",
-      "detail": "The original threaded path emitted 100 extra solver rows in 64 cases for one step. We keep the serial behavior of one response per pair. Tests also cover changes of team and three device families. These cases exercise boundaries and do not estimate how often a player will see them."
     },
     {
       "id": "network-remote-detonation-gap",
@@ -4595,61 +4694,6 @@
       "state": "The slowest correction in the four-tick stress case improved from 11 worker frames to 10. The six-tick and eight-tick cases stayed within five and three frames. All 35 targeted tests passed.",
       "why": "A new update sometimes arrives just after a correction has replayed one more tick. Starting again from better information can shorten the wait if no events are pending.",
       "detail": "Six additional pairs of stall tests kept identical player input and server results. The client may start a correction over once before it must finish. The four-tick worker remains visibly behind during severe stalls."
-    },
-    {
-      "id": "physics-cargo-start-phase",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Verify which update puts a slowly spinning container to sleep",
-      "state": "The original put one free container to sleep on step 21 or 92 depending on its assigned body index. With each starting phase supplied, the simulation matched all 19,324 motion observations across 128 launches.",
-      "why": "A difference in sleep timing can change the rotation of an obstacle and a later collision. A four-step check can have effects much longer than four steps.",
-      "detail": "New objects keep the existing zero starting phase for deterministic matches. The original allocator history is unavailable. In a 12v12 recording, trying two alternative starting rules on cargo changed five captures to four or six. Those are sensitivity tests, with no claim that one of those results is the original match."
-    },
-    {
-      "id": "physics-rock-area-strength",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Use the rotating asteroid’s actual surface for area hits",
-      "state": "The original engine verified the contact point and push direction at the first changed impulse in three recorded matches. It also agreed on three missile strikes in a separate Conquest test and two more in Crown.",
-      "why": "An asteroid’s bounds can sit above or below the play plane as the body turns. That height changes the strength of an explosion even when the contact decision stays the same.",
-      "detail": "Four of five recordings change. Two independent machines each produced the same five files twice with the same recorded controls. On Crown the server first diverged at tick 304. The first sampled client change arrived on tick 863. All 164 old pictures returned when only the previous asteroid logic was restored."
-    },
-    {
-      "id": "net-single-peer-drop",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Measure the other 23 players while one connection stalls",
-      "state": "In Build 99, one degraded connection received 6.69 and 6.85 complete updates per second in the two impaired intervals. Each of the other 23 clients stayed above 58.8. The recovering player returned above 59.",
-      "why": "A poor connection can receive fewer updates without making everyone wait. Measuring each recipient distinguishes an isolated slowdown from a server hitch.",
-      "detail": "The combined run passed 23,939 checks over 12 windows with 24 connected clients. The host stayed near 60 Hz. The six-CPU trial stopped at three predicting peers. The twelve-CPU trial reached four. Eight partial messages were recorded. No abrupt player correction occurred."
-    },
-    {
-      "id": "graphics-packaged-99",
-      "lane": "building",
-      "area": "graphics-and-speed",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Verify the packaged scenes and both split-screen views",
-      "state": "The standard loading run served all 3,240 files across 22 scenes. Its only pipeline warning came from the ship gallery, which opens without a loading screen. There were no missing files or message display errors.",
-      "why": "Every scene needs its own assets and render setup. A missing effect may be invisible until its first appearance.",
-      "detail": "The accelerated run served 4,298 files in 24 scenes. All 4,172 hardware pipeline requests were ready. Across six split-screen checks all 5,529,600 compared pixels matched. A forced device loss restored successfully."
-    },
-    {
-      "id": "net-tab-reload-99",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Confirm steering after tab return, death and reload",
-      "state": "On the repeat run, the host stayed near 60 Hz. After a death and 132 updates of bot cover, the original seat returned. The server confirmed steering in 100 ms and 97 ms on the two checks. After reload the confirmation took 572 ms.",
-      "why": "A locally responsive ship can mask an input that the server has not received or applied yet.",
-      "detail": "The first run timed out after three seconds in which the server advanced only 56 updates. The repeat kept the same timeout. A separate experiment tests when a slow client can safely restart a correction without delaying a pending hit."
     },
     {
       "id": "net-crowd-steering",
@@ -4694,39 +4738,6 @@
       "state": "The previous order missed 72 continuing groups in 23 test scenes. The revised schedule matched all 1,511 continuing groups in an expanded 35-scene test, including 741 transferred contacts. Every one of the 15,372 raw parent records had a unique pair within its step.",
       "why": "A different first contact can change how a group of touching ships moves. Clients can have less information about distant objects.",
       "detail": "In 34 of 190 groups containing new contacts, local order deliberately differs at scene creation. The original can reorder a nearby chain when a distant object joins. The revised order uses local endpoints. Recorded membership and destinations still match. This work is on the development branch."
-    },
-    {
-      "id": "physics-pilot-approach",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Verify the Vindicator collision with the asteroid already asleep",
-      "state": "After 477 original updates from rest, the asteroid slept on tick 248 and woke on 483. The impact followed on 486. The current run matched all 700 measured motion values. The older recording with both bodies active also matched all 700 of its values.",
-      "why": "An awake rock accumulates small movements while a sleeping one stays put. Both recordings can be correct under different initial conditions.",
-      "detail": "Changing the starting phase caused 249 mismatches. Omitting drag after wake caused 64. Skipping the ship’s vertical velocity reset caused nine. The first-response energy check stays in place."
-    },
-    {
-      "id": "physics-sector-comet",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Keep the archived wall approach and check the current one",
-      "state": "The asteroid reached the checkpoint 0.00049 units from the archived point. Restoring only the old drag reproduced the old path. Both recordings now agree with the original solver on 105 updates and 97 ordered contacts each.",
-      "why": "Checking the start position alone can stop a test before it reaches the wall it is meant to verify.",
-      "detail": "The current full match computes drag between updates. The historical control supplies its archived velocities. Both reach the same sector wall on tick 795 and last contact occurs on 825."
-    },
-    {
-      "id": "net-test-port-collision",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-20",
-      "size": "medium",
-      "title": "Keep test traffic on its assigned relay",
-      "state": "Each test relay now waits for its own assigned port. An occupied port causes a clear failure before traffic starts. Eight concurrent relays delivered 1,464 packets and dropped the expected 136.",
-      "why": "Picking a random port could send test traffic straight to the receiving socket. That would make a real network test report misleading results.",
-      "detail": "Both child process startup checks and a deliberate port collision passed. The original loss sequence and jitter checks remain in place."
     },
     {
       "id": "physics-asteroid-projectile",
@@ -11363,6 +11374,10 @@
     {
       "at": "2026-12-21T00:26:01Z",
       "what": "Now: Build 94 is live. Build 100 is in release testing. Four entries remain in the rules and physics review before the broad sweep."
+    },
+    {
+      "at": "2026-12-21T00:42:42Z",
+      "what": "Landed e7298018f..c14e83fb2 (161 commits): Landing 72 · Correct impacts, steering and sleeping contacts [removed rules-armor-sweep-distance, rules-path-visibility, rules-turret-clearance, rules-asteroid-avoidance, physics-connected-group-sleep, physics-drag-impulse, physics-reused-contact-history, net-snapshot-view-budget, graphics-meter-jitter, physics-registration-modes, physics-cargo-start-phase, physics-rock-area-strength, net-single-peer-drop, graphics-packaged-99, net-tab-reload-99, physics-pilot-approach, physics-sector-comet, net-test-port-collision]"
     }
   ],
   "playtest": {
