@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T00:45:07Z",
+  "updated": "2026-12-21T02:06:19Z",
   "now": {
     "at": "2026-12-21T00:45:07Z",
     "text": "Build 100 is live. Three physics entries remain from the December review. Work is focused on when a collision can reuse a previous contact. The broad sweep follows."
@@ -3807,9 +3807,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Three entries remain in the current review. The latest development branch passed 299,692 comparisons across 47 groups, including 273,130 original answers. Another 1,368 tests passed in 113 files.",
+      "state": "Three entries remain. The mine and Shift Drive branch passed 299,692 comparisons and 1,375 checks in 115 test files. The latest wall correction has its own focused run.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The open questions concern two world queries and the main collision loop. The stored contact solver now matches 58,304 checked motion, impulse and status values. The broad sweep across gameplay, replay, client prediction and loading follows this review."
+      "detail": "The current work checks reuse of contact information after a move, a mine alert or a collision change. Two world queries and the final cross-system review follow. The comparison count includes 273,130 direct original answers."
     },
     {
       "id": "effects-finish-line",
@@ -4669,9 +4669,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check how contact changes affect multiplayer replays",
-      "state": "Build 100 is live. It passed all 15 release groups, all nine focused jobs and 25,695 multiplayer state checks. The following physics branch passed 743 tests across 38 network files.",
+      "state": "Build 100 is live. All 15 release groups passed, with 27,987 tests. The development branch passed 33 stress checks after separating ship placement from a Shift Drive command.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
-      "detail": "When one connection received 6.2 to 6.9 full updates per second, the other 23 stayed above 58.7. In a separate development test the new contact information added 23 bytes across 108 updates in 6v6. The 12v12 total stayed the same."
+      "detail": "A new test follows the same contact key across a turn and network restore. Recreating every contact instead would have reassigned IDs on 108 of 300 updates. Resetting the records in place preserved the IDs in that experiment."
     },
     {
       "id": "network-remote-detonation-gap",
@@ -4713,9 +4713,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Verify contact reuse after Shift Drive",
-      "state": "Both Shift Drive hull sizes ran through 80 placements in both creation orders, covering spheres, capsules, a compound ship hull, three rock sizes and a wall. All 324 contacts had one point. None used the extra friction mode.",
+      "state": "Both Shift Drive ships matched 18 direct translation setups, including eight with corrected velocity. The previous implementation missed 12 expected contacts when the bodies were still inside their initial overlap allowance.",
       "why": "A direct move can leave a flag on the pair. The same flag can affect a later contact if the engine reuses a previous solution.",
-      "detail": "A translated box exercised the alternate friction rule. Testing both registration orders and two world modes gave 3,400 matching replay values and 2,200 matching solver outputs. Using the wrong friction rule lost 1,256 matches. Which ordinary moves can select it is still under review."
+      "detail": "A blocked command still asks the engine to reconsider existing overlaps. Ordinary positioning has a different effect. At a wall a short move left an old search region in 80 test cases, though immediate contact counts matched. Rebuilding that region in place matched all 2,400 checked values across 400 updates."
     },
     {
       "id": "graphics-component-residency",
@@ -4771,6 +4771,28 @@
       "state": "All 136 moving cell pairs in the original schedule match. All 9,439 recorded contacts selected the expected bodies. The solver matched all 58,304 checked motion, impulse and status values in its four stored contact groups.",
       "why": "A correct force applied to the wrong ship can still move an entire group. Some tasks share a body and must run in order.",
       "detail": "Eleven of fifteen groups in the original schedule reuse a cell. The engine orders the dependent tasks. The remake uses direct body indices and preserves the order on each moving body. Separate fault tests change the ordering and arithmetic to establish that the checks detect errors."
+    },
+    {
+      "id": "physics-turn-contacts",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Restore contact when a mine starts turning",
+      "state": "A turning mine could miss both nearby contacts or retain a previous push. The development branch matched the original contact and registration outcomes on all 300 measured updates. The largest velocity error fell from 0.748 to 0.000149 units per second.",
+      "why": "An enemy entering range can trigger a new collision even when the mine barely moves. This can change which way a nearby asteroid moves.",
+      "detail": "A 12v12 recording showed a mine hitting an asteroid. The original with the turn command reproduced the corrected impulse of 21.66. Leaving out the command reproduced the old 64.84. The isolated comparison fed in the measured velocities and let the original retain its contact history for 14 updates."
+    },
+    {
+      "id": "physics-contact-tests",
+      "lane": "built",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Check contact reuse from the two incoming bodies",
+      "state": "The new test matches 59 reuses and 52 rebuilds in both original simulation modes. Deliberately changing the rotation, travel, direct movement or friction decision breaks the comparison.",
+      "why": "A test that derives the initial travel allowance from the answer can miss an incorrect starting value.",
+      "detail": "A separate scaled asteroid check compares 3,520 faces at eight scales, including directions near a tie between neighboring surfaces. All 98,560 comparisons matched."
     }
   ],
   "log": [
@@ -11405,6 +11427,10 @@
     {
       "at": "2026-12-21T00:45:07Z",
       "what": "Now: Build 100 is live. Three physics entries remain from the December review. Work is focused on when a collision can reuse a previous contact. The broad sweep follows."
+    },
+    {
+      "at": "2026-12-21T02:06:19Z",
+      "what": "Imported 5 items from tl-1221-0206.json (2 added, 3 updated): Traced an incorrect mine impulse in Conquest to a missed collision reset. The correction is in development."
     }
   ],
   "playtest": {
