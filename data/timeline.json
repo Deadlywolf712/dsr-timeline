@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T02:38:11Z",
+  "updated": "2026-12-21T03:00:44Z",
   "now": {
     "at": "2026-12-21T02:38:11Z",
     "text": "Build 100 is live. The December review has two entries left. Testing grazing shots and surface queries before the broader sweep."
@@ -3807,9 +3807,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Two entries remain. The development branch passed 299,692 comparisons and 1,379 checks in 117 files. Of those comparisons, 273,130 use results from the original game.",
+      "state": "Two entries remain. The branch with the station and grenade corrections passed 304,172 comparisons and 1,381 tests in 117 files. The comparisons include 277,610 direct original answers.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The contact review now covers the choice to keep a collision, rebuild it or release it. The last two entries cover moving shapes and nearest surfaces. The full review across systems still follows."
+      "detail": "One remaining entry asks what a moving shape hits. The other asks which target surfaces are close enough for an effect. The full review across systems follows both."
     },
     {
       "id": "effects-finish-line",
@@ -4801,9 +4801,20 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Check grazing shots at mining colonies",
-      "state": "At eight sites, the previous test build missed 348 hits and counted 28 extra. Sharing the shield collision calculation matched the original hit decision, point, normal and distance on all 1,920 sample shots.",
+      "state": "The previous branch missed 348 hits and counted 28 extra in a difficult sample. The new calculation matched all 1,920 original results at eight sites, including impact position, direction and distance.",
       "why": "The exposed base stops projectiles while the drill is down. A missed hit could let a shot keep going.",
       "detail": "The sample deliberately concentrates on tangents, overlapping shots and the end of weapon range. The counts measure those tests. They do not estimate how often players see a problem."
+    },
+    {
+      "id": "physics-grenade-casts",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Trace shots against tumbling cargo grenades",
+      "state": "Across 16 orientations the previous calculation missed 78 hits and added 61. The new one matched all 2,560 original results, including 434 starts in contact.",
+      "why": "Ship weapons can hit a grenade as it tumbles out of a broken cargo container. The point of impact affects where the shot stops.",
+      "detail": "The original game resolved the direction of impact even when a rising shot started exactly at the center. This corrected an older test that expected a zero direction. The same shape calculation now handles hits along the sides, at the tips and from inside."
     }
   ],
   "log": [
@@ -11454,6 +11465,10 @@
     {
       "at": "2026-12-21T02:38:11Z",
       "what": "Now: Build 100 is live. The December review has two entries left. Testing grazing shots and surface queries before the broader sweep."
+    },
+    {
+      "at": "2026-12-21T03:00:44Z",
+      "what": "Imported 3 items from tl-1221-0301.json (1 added, 2 updated): Corrected grenade contact, retired a special case and verified all 49 comparison groups on the development branch."
     }
   ],
   "playtest": {
