@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T17:53:59Z",
+  "updated": "2026-12-21T18:22:48Z",
   "now": {
     "at": "2026-12-21T17:53:59Z",
     "text": "Build 101 is live. Build 102 is in release testing. Checking 30 connections and the cost of preparing each player view."
@@ -4790,9 +4790,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "Private Build 94 matched 25,935 state checks in 13 windows with 24 clients. Every client sent controls. Up to four also predicted. The tests recorded no hard snaps or clock jumps.",
-      "why": "A long gap between server updates does not tell us how far a player’s own ship had to move after prediction.",
-      "detail": "Over 23 combined minutes of prediction without intentional congestion, the largest local adjustment was 0.548 units or less. One deliberately impaired connection saw a 6.84-unit adjustment and a 371 ms gap. Healthy clients kept receiving over 59 full updates per second during both impaired intervals. The earlier Build 76 snap still needs a trace."
+      "state": "The eight regular 24-connection runs on the Build 102 candidate kept the 99th percentile for every predicting pilot below 0.10 units. The largest correction was 1.72. An additional steady control in the delayed-client test reached 7.89.",
+      "why": "Corrections after replays and the first position a pilot predicted are two different measurements.",
+      "detail": "Across thirteen 24-connection trials, all 25,670 state checks matched. The twelve scripted trials recorded no hard local resets or clock jumps. Three incomplete updates belonged to observers. Looking at the occasional larger correction separately."
     },
     {
       "id": "tests-runtime-cost",
@@ -5252,9 +5252,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Separate simulation and network cost during a six-pilot visit",
-      "state": "Two machines sent identical data in the same 30-seat host replay. One averaged 19.84 ms per update and exceeded the 16.67 ms budget on 445 of 485 updates. The other averaged 14.57 ms and exceeded it on 63.",
-      "why": "A pilot can receive fewer updates when the server combines updates to catch up, even when that pilot has a healthy connection.",
-      "detail": "Preparing snapshots took 7.86 ms and 6.59 ms per update on average. The replay uses in-memory connections. In a separate 30-connection Rust gateway run with two predicting clients, the warmed laptop maintained 60 simulation ticks per second at the end but sent only about 22 fresh updates per second."
+      "state": "With 30 loopback connections in a warmed test, a faster host delivered 59.89 to 59.99 fresh views per second in the last ten seconds. A laptop delivered 21.48 to 21.58 and an older server 7.5 to 7.6. Each ran six client processes on the same machine.",
+      "why": "The host can keep its 60 Hz clock and still send fewer fresh views.",
+      "detail": "The larger setup used two predictors. With both disabled on the older server the clock recovered and the rate rose to about 12 views a second. The match thread still used 99 percent of a core. A separate in-memory replay averaged 19.84 ms a tick against a 16.67 ms budget."
     },
     {
       "id": "signals-controller102",
@@ -5291,14 +5291,47 @@
     },
     {
       "id": "view-selection102",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Select each pilot’s visible objects one table at a time",
+      "state": "Two machines each matched 49,992 views. After warmup, a paired whole-server test found a 1.33 and 0.58 percent reduction in the time to prepare updates. The full tick improved by 0.55 and 0.31 percent respectively.",
+      "why": "Each client needs its own view, including the right private columns.",
+      "detail": "Each of two replays swapped the implementations on complementary ticks. Every packet comparison matched. The change passed 70 focused tests and both TypeScript checks. Saved separately for a future release."
+    },
+    {
+      "id": "net-future-own-102",
       "lane": "building",
       "area": "netcode",
       "since": "2026-12-21",
       "size": "large",
-      "title": "Select each pilot's visible objects one table at a time",
-      "state": "Two machines each compared 49,992 old and new views. The new path used about 6 and 9 percent less time for the selection step after warmup, with identical views.",
-      "why": "Even when the simulation advances only once, the host selects data separately for each player.",
-      "detail": "This experiment changes one step of preparing an update. It is separate from Build 102. Timing the full host and checking private data and retained views before deciding whether to keep it."
+      "title": "Compare the first prediction with what the server later simulated",
+      "state": "In 100 seconds of 12v12 Crown, two scripted pilots played with 22 bots. Of 11,375 live positions predicted ahead of the server, 11,030 matched exactly and 11,372 were within one game unit. The three larger misses occurred together on ticks 26 to 28.",
+      "why": "A small correction can hide a larger error in the first prediction.",
+      "detail": "This is a simulated stable connection. The typical forecast led the host by four ticks. One death matched on its exact tick. Reversing twelve server inputs in a separate diagnostic created sixteen detectable misses. More maps and delays are under test."
+    },
+    {
+      "id": "flight-cost-102",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Avoid building intermediate asteroid bounds",
+      "state": "A trial builds collision bounds at the end of a prediction and whenever a moving rock goes to sleep. On one host this saved 13 to 16 percent for gaps of eight to sixteen steps.",
+      "why": "A delayed update can require several physics steps to predict one asteroid.",
+      "detail": "All 50,688 predictions matched the old code bit for bit. Checking scale changes, sleep and switching between rocks, alongside a change that prepares mass once per gap. These measurements apply to asteroid prediction alone."
+    },
+    {
+      "id": "release-browser-102",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Check tab return and graphics recovery in Build 102",
+      "state": "On a short tab switch the bot stayed out. On the long switch the bot covered 125 ticks after the 30-second wait. The ship died while hidden. Steering worked after relaunch and after another join.",
+      "why": "A pilot can die while away or lose graphics resources and still need the same controls and HUD.",
+      "detail": "A separate graphics-device loss test restored the same HUD pixels before and after launch. The real local account service also passed five integration checks. Five of fifteen groups of the broad suite have finished so far."
     }
   ],
   "log": [
@@ -12129,6 +12162,10 @@
     {
       "at": "2026-12-21T17:53:59Z",
       "what": "Now: Build 101 is live. Build 102 is in release testing. Checking 30 connections and the cost of preparing each player view."
+    },
+    {
+      "at": "2026-12-21T18:22:48Z",
+      "what": "Imported 6 items from tl-1221-1823.json (3 added, 2 updated, 1 moved): Checked initial predictions against later server positions, compared 30 connections on three hosts and measured two possible savings in server update time."
     }
   ],
   "playtest": {
