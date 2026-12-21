@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T03:00:49Z",
+  "updated": "2026-12-21T03:50:50Z",
   "now": {
     "at": "2026-12-21T03:00:49Z",
     "text": "Build 100 is live. The station and grenade changes passed 304,172 comparisons in development. Checking which surface a shot meets first."
@@ -3807,9 +3807,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "Two entries remain. The branch with the station and grenade corrections passed 304,172 comparisons and 1,381 tests in 117 files. The comparisons include 277,610 direct original answers.",
+      "state": "Two world queries remain open. The last complete run passed 323,436 comparisons including 296,874 direct original results. It covered 52 groups and 1,384 checks across 117 files.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "One remaining entry asks what a moving shape hits. The other asks which target surfaces are close enough for an effect. The full review across systems follows both."
+      "detail": "The development branch checks which surface wins an impact, whether a launch is clear and when a new object becomes eligible to be hit. The cross-system sweep follows the two world queries."
     },
     {
       "id": "effects-finish-line",
@@ -4815,6 +4815,39 @@
       "state": "Across 16 orientations the previous calculation missed 78 hits and added 61. The new one matched all 2,560 original results, including 434 starts in contact.",
       "why": "Ship weapons can hit a grenade as it tumbles out of a broken cargo container. The point of impact affects where the shot stops.",
       "detail": "The original game resolved the direction of impact even when a rising shot started exactly at the center. This corrected an older test that expected a zero direction. The same shape calculation now handles hits along the sides, at the tips and from inside."
+    },
+    {
+      "id": "rules-launch-posts",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Check launch clearance at maze gates and ore pods",
+      "state": "All 5,184 launch decisions now match the original engine. The previous calculation allowed 229 blocked launches and blocked 26 clear ones in the boundary sample.",
+      "why": "A narrow gap can determine whether a player is allowed to launch as a scout, raider or frigate.",
+      "detail": "The checks cover all 32 gate posts, four fixed spheres and 576 controls for leaving a launch point without hitting its own collider. Both the launch and contact calculations now use the original box corners."
+    },
+    {
+      "id": "physics-which-surface",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Compare several eligible surfaces on the same shot",
+      "state": "7,040 isolated shots matched the original across 308 registered components. A second set of 7,040 shots matched against simultaneous surfaces, including active ships beside a separate barrier.",
+      "why": "A turret or node can expose armor that extends outside its shield. Checking the shield first and stopping could give the wrong point of impact.",
+      "detail": "Two old beam lengths now use the measured Swarm Pod surface. All four first differences in the match replays also matched a separate run in the original engine. Replay updates are still under review."
+    },
+    {
+      "id": "physics-insert-query",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Let later shots see objects spawned during an update",
+      "state": "A candidate fixed eight missed targets. All nine controls now match immediately, after copying the active world, and after the scheduled target refresh.",
+      "why": "During a busy fight, a shot can be fired after a missile, mine or defensive wall appears but before the next physics update.",
+      "detail": "Reviewing target choice, the impact on match recordings and the cost of publishing the new targets."
     }
   ],
   "log": [
@@ -11473,6 +11506,10 @@
     {
       "at": "2026-12-21T03:00:49Z",
       "what": "Now: Build 100 is live. The station and grenade changes passed 304,172 comparisons in development. Checking which surface a shot meets first."
+    },
+    {
+      "at": "2026-12-21T03:50:50Z",
+      "what": "Imported 4 items from tl-1221-0351.json (3 added, 1 updated): Verified launch clearance and overlapping target surfaces. Checking when new objects become visible to later shots."
     }
   ],
   "playtest": {
