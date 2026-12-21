@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T05:36:34Z",
+  "updated": "2026-12-21T06:26:13Z",
   "now": {
     "at": "2026-12-21T05:36:34Z",
     "text": "Build 100 is live. One review entry remains. Checking blast contacts on ships and cargo before the wider sweep."
@@ -3807,9 +3807,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "One review entry remains. The latest combined check passed 341,536 comparisons and 1,400 tests in 119 files. It includes 314,974 original outcomes.",
+      "state": "The December review is complete. All 347,680 comparisons passed, including 321,118 from original results. The full run passed 1,405 tests in 120 files.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The nearest-contact review now covers 2,560 grenade placements and 2,400 cone placements on asteroids. A separate Conquest regression checks the recorded miss and controls on both sides. Reviewing how each effect uses its contact before the wider sweep."
+      "detail": "The final review entry concerned closest points. Its 24,220 new cases cover power cores, round receivers, spinning rocks, cargo grenades and barriers. The wider review checks the systems that use these answers and revisits deliberate differences."
     },
     {
       "id": "effects-finish-line",
@@ -4532,14 +4532,14 @@
     },
     {
       "id": "tools-december-review",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-18",
       "size": "large",
       "title": "Resolve the 115 review entries open on December 18",
-      "state": "114 of 115 entries resolved. Both generated reports reproduce the same remaining nearest-surface entry.",
+      "state": "115 of 115 resolved. An independent rebuild reproduced both reports exactly. No open entry remained at any impact level.",
       "why": "Several entries can describe one behavior. A new test can answer several questions or expose a new one.",
-      "detail": "The 55,016 indexed functions describe the reference code. The December 18 list identified 115 open entries. The follow-up sweep will recheck prior decisions and search for missed interactions."
+      "detail": "The inventory covers 55,016 indexed functions in 2,979 units. The 115 open entries were the December 18 review list. It included multiple entries for some behaviors. A separate sweep now checks for problems outside that list."
     },
     {
       "id": "perf-package-advancement",
@@ -4903,6 +4903,39 @@
       "state": "All 2,400 original cone results matched across 24 asteroid poses. A 24-player Conquest replay supplied an additional field-edge case.",
       "why": "A frigate field could register a rock just beyond its edge. The resulting extra contact changed which objects were created next.",
       "detail": "The first change in the replay was at update 8,318. The original missed there and hit when the source moved 0.05 units left. Both positions and the opposite offset passed through the gameplay system."
+    },
+    {
+      "id": "physics-surface-forces",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Apply the push where a blast struck the surface",
+      "state": "All 14 contacts in a controlled 24-player Conquest match now match the original point and direction. The previous calculation matched three exactly.",
+      "why": "Sliding a force to the shield centre can change the way a ship turns. Rebuilding the surface later can give a different direction.",
+      "detail": "The first change was a scout at update 480. Using the previous push calculation restored every one of the 1,201 archive and checkpoint pairs. Independently confirmed the first changed push in five recordings and a tilted shield after network replication."
+    },
+    {
+      "id": "physics-barrier-frames",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-21",
+      "size": "medium",
+      "title": "Use the actual wall position and height for nearby effects",
+      "state": "All 6,144 original barrier queries matched across 192 placements. The sample covers 89 walls in two orientations, eight home ring shapes, four spherical barriers and two battery wrecks.",
+      "why": "An effect may touch a wall corner and still be too far away to apply. Its position, thickness and height matter.",
+      "detail": "The earlier sphere test missed 16 contacts and added 27. In a separate check, the old range decisions differed on 281 of 2,304 placements. These inputs emphasize boundaries."
+    },
+    {
+      "id": "rules-sweep-december",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Check for interactions the first inventory missed",
+      "state": "Reviewing how navigation uses collision results, starting with probe height and the selected obstacle. Also checking rule exceptions and interactions across modes.",
+      "why": "A correct collision result can still be used incorrectly. A second calculation in a caller can change which object the game chooses.",
+      "detail": "The review includes mode transitions, capital encounters, physics, replay, and network correction. Track newly demonstrated problems separately so the scope of the completed inventory remains clear."
     }
   ],
   "log": [
@@ -11593,6 +11626,10 @@
     {
       "at": "2026-12-21T05:36:34Z",
       "what": "Now: Build 100 is live. One review entry remains. Checking blast contacts on ships and cargo before the wider sweep."
+    },
+    {
+      "at": "2026-12-21T06:26:13Z",
+      "what": "Imported 5 items from tl-1221-0626.json (3 added, 1 updated, 1 moved): All 115 December review entries resolved. Both generated reports reproduced with zero open entries. Wider gameplay checks and release verification are underway."
     }
   ],
   "playtest": {
