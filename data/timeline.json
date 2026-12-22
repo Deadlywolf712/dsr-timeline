@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-21T20:18:49Z",
+  "updated": "2026-12-22T07:00:28Z",
   "now": {
     "at": "2026-12-21T20:18:49Z",
     "text": "Build 101 is live. Finish Build 102 verification, then check full crew capacity and recovery before opening Escape Run visits."
@@ -5365,6 +5365,28 @@
       "state": "The wide panel places station status and specialists on opposite sides of the ship diagram. Testing used 112 layouts per version, two font sets, long names and both crew and opponent views.",
       "why": "A full list of battery details covered the control prompt during an invasion.",
       "detail": "The 32 regular-view overlaps with the measured prompt area dropped to zero. The compact layout is unchanged. All 124 related tests passed. Full-match graphics checks are pending for the next build."
+    },
+    {
+      "id": "escape-crew-return102",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-21",
+      "size": "large",
+      "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
+      "state": "A pilot who drops, reloads or comes back late around a jump keeps their place and their own upgrades, or is told where the crew went. A rehearsal with the real account service and real waiting times passed all 12 checks. The same rehearsal in a real browser is still to come.",
+      "why": "One short connection loss at the wrong moment could cost a pilot their seat, or cost the crew a finished jump.",
+      "detail": "200 random crew histories with drops, returns, reloads and jumps settled every jump exactly once. A jump's result now always reaches the account service before the crew's departure, also after an outage. A crew that loses a pilot at the warp still returns to the lobby and does not travel on by itself. Not in a public build."
+    },
+    {
+      "id": "art-polish-ships-outposts",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-22",
+      "size": "large",
+      "title": "Polish the 15 ship models and the outposts",
+      "state": "The soft, melted shading is fixed on copies of all 15 ships. The outposts, symmetry and a before and after comparison in the game come next.",
+      "why": "Between 16 and 44 percent of each ship's surface was shaded in the wrong direction, which blurred its edges.",
+      "detail": "Shape, triangle count, textures, hit sizes and shield sizes stay the same. Nothing changes in the game until the pictures look better."
     }
   ],
   "log": [
@@ -12227,6 +12249,10 @@
     {
       "at": "2026-12-21T20:18:49Z",
       "what": "Now: Build 101 is live. Finish Build 102 verification, then check full crew capacity and recovery before opening Escape Run visits."
+    },
+    {
+      "at": "2026-12-22T07:00:28Z",
+      "what": "Imported 2 items from tl-draft.json (2 added): Fixed how Escape Run crews come back after a lost connection, and started polishing the ship and outpost models."
     }
   ],
   "playtest": {
