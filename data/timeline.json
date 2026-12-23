@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T09:47:45Z",
+  "updated": "2026-12-23T10:12:44Z",
   "now": {
     "at": "2026-12-23T09:47:45Z",
     "text": "Landing 74 testing. Both processors agree on 14,660 inputs. Checking browser replays, leaderboard credit and service outages. Build 101 stays live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Landing 74 is in combined testing. The host, page, service, HUD and gameplay corrections are together. The latest public playtest is Build 101.",
+      "state": "Landing 74 passed the four-engine replay check. Build 101 remains the public playtest. Checking crew recovery and the four-pilot leaderboard with the account service.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Both test servers agree on the new recordings. Checking three browser engines, a scripted leaderboard match and the recovery of a crew whose service refuses a result. Ship and outpost previews remain separate."
+      "detail": "The next checks combine the host changes and the verified recordings, including the fix for repeat invitations. Ship and outpost work is still in separate review."
     },
     {
       "id": "net-recovery-contact",
@@ -4790,9 +4790,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "Six matched network trials compared 12,639 predicted client states across old and new simulation code. The tests checked 10,152 complete updates and found no view mismatches or resyncs.",
+      "state": "A local server test with 24 home and six visiting connections held about 60 simulation updates per second. Two clients ran prediction and 28 decoded the updates. No simulation time was dropped.",
       "why": "An optimization can agree on the server but change a client that sees only part of the world.",
-      "detail": "The trials used fixed inputs, different delivery rates, split-screen, packet loss and delayed corrections. Three trials also compared 18,940 outgoing gameplay messages byte for byte. The other three used live randomized ping checks. Matching the previous version is one test. Distance to the authoritative player position and visible correction size are measured separately."
+      "detail": "In a repeat with the same CPU allocation, the newer server had 14 steps longer than 25 ms, down from 32. Its slowest step still took 46 ms. Neither run disconnected a pilot or forced a resync. Test clients compete for CPU on this rig. A separate network and human players will put different pressure on it."
     },
     {
       "id": "tests-runtime-cost",
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "The 9900X and Xeon produced identical recordings for four matches, including a 24-player fight. All 14,660 player input frames stayed the same. Node matched every replayed step.",
+      "state": "Node, Chromium, Firefox and WebKit agreed on every step of all four matches. Each engine played 14,660 updates, including a 24-player fight. Raw and normalized state both matched.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "The revised gameplay changes the world those inputs produce. In the input stream only the state checks changed, at 237 of 241 checkpoints. Chromium, Firefox and WebKit are replaying the same four matches. The menu benchmark still plays its original fixed recording through all 97 checkpoints."
+      "detail": "Two different processors produced the same four input recordings. All 14,660 frames retained their controls, and 237 of the previous 241 state checks changed with the revised rules. The four engines then matched on all 49 tables at every update and at each match start. This checks deterministic replay across engines."
     },
     {
       "id": "crew-door-hold102",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The visiting crew now keeps its own objectives without the two home teams’ ticket header, warning banners or warning chimes. A split screen with a home pilot still plays the warning once.",
+      "state": "A Conquest round can accept only one visiting crew. The host used to advertise a second invitation if the first crew never finished loading. The account service already refused the second visit.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The old code failed both targeted display and audio tests. The fix passed 120 checks, including the GPU score header and both teams’ views, plus both TypeScript checks. The rest of the 1,080 recorded observations still need comparison."
+      "detail": "An old host test explicitly expected another visit. Two corrected checks failed against the previous code. The host now honors an exact renewal, remembers a spent invitation until the round changes and leaves rejected requests free to retry. All 99 focused tests and both TypeScript checks passed."
     },
     {
       "id": "ui-second-computer",
@@ -12458,6 +12458,10 @@
     {
       "at": "2026-12-23T09:47:45Z",
       "what": "Now: Landing 74 testing. Both processors agree on 14,660 inputs. Checking browser replays, leaderboard credit and service outages. Build 101 stays live."
+    },
+    {
+      "at": "2026-12-23T10:12:44Z",
+      "what": "Imported 4 items from tl-1223-engines.json (4 updated): Four match recordings agreed on all four engines. Fixed a second invitation after a crew stalled while boarding. The 30-connection test held the simulation rate with some slow steps."
     }
   ],
   "playtest": {
