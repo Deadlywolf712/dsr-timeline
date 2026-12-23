@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T12:40:23Z",
+  "updated": "2026-12-23T13:03:20Z",
   "now": {
     "at": "2026-12-23T12:40:23Z",
     "text": "Tracing 18 hit reversals in six fights before the next public build."
@@ -3008,9 +3008,9 @@
       "since": "2026-11-23",
       "size": "small",
       "title": "Verify November backend and deploy hardening before next deploy",
-      "state": "The retained upload and release checks from November passed 184 local tests with the current tools. The other changes still need individual review.",
+      "state": "Verified all 16,246 file hashes in a production-sized local package. The previous package covered 6,356. All 184 focused checks passed on the revised release tools.",
       "why": "Covers social limiter overflow, Discord sign-in flow cap, migration warnings, 31 backend fixes, and release rollback and verification checks.",
-      "detail": "The previous package had hashes for 6,356 of 16,246 files. The revised tools include ordinary files in the checks when an upload resumes. Next is verifying the complete production-sized package. The service and the public game have separate deployment steps."
+      "detail": "The local layout reused 12,716 unchanged files from the previous build. A separate check read every file and compared it with the release manifest. This package predates the latest hit-marker work. Other November changes still need individual review."
     },
     {
       "id": "tools-fx-frame-garbage-sampler",
@@ -4180,14 +4180,14 @@
     },
     {
       "id": "net-rewind-memory-repeat",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-12-13",
       "size": "small",
       "title": "Remove temporary allocations during position corrections",
-      "state": "The corrections now reuse their offset records. A different issue in the snapshot reader caused occasional allocations during replay. Writing complete and partial table records the same way removed two observed changes of execution path.",
+      "state": "Two tests picked up temporary memory again when the client corrected positions. The larger sample estimated 410,000 bytes across 795 swaps. A smaller one estimated 24,608 bytes over 31 catch-ups.",
       "why": "Creating objects at that point can add garbage collection work while a frame is waiting to be drawn.",
-      "detail": "After a first position snap, the original path allocated 2,190,416 sampled bytes in 4,000 corrections. The candidate measured zero over that interval. The Xeon and laptop each ran the standard and more sensitive samplers. Both observed zero bytes in the seven measured paths, including 804 swaps and 1,302 event passes. Setup, ordinary simulation and rare partial display work are separate costs."
+      "detail": "The earlier single-snap and snapshot-reader checks passed after their repairs. A changed battle now exercises an additional path in the correction loop. Tracing the first point where the runtime stops using optimized code. Neither sample measures a visible pause by itself."
     },
     {
       "id": "gpu-frustum-work",
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The release candidate has been packaged locally. A 100 ms hit-marker check missed the 5% limit and is holding up release. Build 101 remains public.",
+      "state": "Build 101 is live. The hit-marker prototype beat the 5% target in the 100 ms trial. The next release still needs the longer network checks, both memory tests and a fresh package.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The current package includes the original assets already in use. The separate ship and outpost variants still need review. The complete game tests are running, with 248 focused checks and both TypeScript checks already passed on the revised code."
+      "detail": "The complete game test run is finishing on the earlier candidate. The changes to hit feedback must also pass on the combined game. Ship and outpost art variants are still separate."
     },
     {
       "id": "net-recovery-contact",
@@ -5549,9 +5549,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Avoid taking back hits from a pilot whose ship has already died",
-      "state": "The new candidate missed the target in six 12-on-12 fights. It retracted 18 of 346 hit markers (5.2%). I reproduced every one and found the same shooter state in 17 cases.",
+      "state": "In six 12-on-12 matches at 100 ms the prototype cut hit reversals from 18 of 346 (5.2%) to 1 of 329 (0.3%). All 328 lasting markers kept their frame, target and damage.",
       "why": "A pilot can see damage numbers for a shot that the server never fired. The release goal is fewer than 5% of shown hits retracted on a clean 100 ms connection.",
-      "detail": "In those 17 the client still had its own ship at one armor while the server had recorded its death. Two other hits reached their targets legitimately after the shooter died. Tracing when those projectiles left the ship so confirmed hits and shots already flying stay on time."
+      "detail": "Two shots hit after their pilot died but had already left the gun. Those stayed instant. Only shots launched after the client predicted a lethal blow wait for confirmation under the new rule. Four new cases failed on the old code. All seven passed on the revised code, including split screen, same-tick launches and a recycled projectile number. Repeating the matches on that revision at 100, 150 and 200 ms."
     }
   ],
   "log": [
@@ -12550,6 +12550,10 @@
     {
       "at": "2026-12-23T12:40:23Z",
       "what": "Now: Tracing 18 hit reversals in six fights before the next public build."
+    },
+    {
+      "at": "2026-12-23T13:03:20Z",
+      "what": "Imported 4 items from tl-1223-launch.json (3 updated, 1 moved): Six fights kept all 328 lasting hit markers on their original frames. The prototype avoided 17 of 18 reversals. The local package passed every file check. Two memory checks remain open."
     }
   ],
   "playtest": {
