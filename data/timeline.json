@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T21:24:16Z",
+  "updated": "2026-12-23T22:54:37Z",
   "now": {
     "at": "2026-12-23T21:24:16Z",
     "text": "All 24 graphics scenes and 22 ordinary loads passed on the candidate. Build 101 is still live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The package passed 46 browser scenarios across graphics coverage and ordinary loading. Current work is on the first visible frames, old match state and checks of prediction and crew handoff.",
+      "state": "The new startup code prevented both 50 ms stalls in two slow starts. Both slow controls reproduced the pair. A fifth control with a quick GPU response stayed smooth.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Build 101 remains live. The December 21 date in Main refers to the last merge. The Change log shows newer work between merges. Testing continues before the next release."
+      "detail": "The comparison played through a vote and the first minute of a second match on the same page. All 662 focused tests in 42 files passed. A separate browser memory pause later in the match still needs work. Build 101 remains live."
     },
     {
       "id": "net-recovery-contact",
@@ -4922,9 +4922,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "Across five second-match trials, browser memory cleanup took 22.8 to 32.3 ms about eight seconds after a collection during loading. The previous match also remained in memory in both trials where the test stopped holding it.",
+      "state": "The pause menu, map and upgrade sheet kept the previous match alive. A repeat found two more references in the renderer. Fixes for both groups are on the development branch.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "Testing how long the earlier match stays reachable, how often pauses recur in a longer game, and whether screens keep the wrong match alive. A link between the two symptoms still needs evidence."
+      "detail": "The retained match held roughly 3 MB of objects and 36 MB of typed arrays in one sample. A browser rerun must still confirm that the last two references are gone. The separate browser cleanup pause persisted in four of five windows at about seven seconds."
     },
     {
       "id": "net-replay-resting-contacts",
@@ -5574,6 +5574,17 @@
       "state": "The predicting client and server agreed on all 131,072 controlled hits including 49,856 lethal outcomes. Two independent runs of the numeric reference also agreed.",
       "why": "The client can flag a likely death early but must leave the ship alive until the server confirms it.",
       "detail": "Tests covered shield breaks, timed hits, damage modifiers, immunity and values just above or below the death threshold. Both sides received identical inputs. This comparison measures the damage decision, not the chance of landing a shot against a moving opponent."
+    },
+    {
+      "id": "net-pickup-notices-1223",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-23",
+      "size": "small",
+      "title": "Restore online pickup sounds and rings for a solo pilot",
+      "state": "A lone pilot could pick up ore, crystals and artifacts without seeing the ring or hearing the sound. The server now sends the missing pickup events.",
+      "why": "Pilots need to know which nearby items have been collected.",
+      "detail": "Eight regression cases failed before the fix. The updated pickup and renderer changes passed 279 tests across 24 files together. The change is on the development branch."
     }
   ],
   "log": [
@@ -12708,6 +12719,10 @@
     {
       "at": "2026-12-23T21:24:16Z",
       "what": "Now: All 24 graphics scenes and 22 ordinary loads passed on the candidate. Build 101 is still live."
+    },
+    {
+      "at": "2026-12-23T22:54:37Z",
+      "what": "Imported 3 items from tl-1223-startup-1062.json (1 added, 2 updated): A real match transition confirmed the startup improvement. The pickup fix restores missing feedback online. The previous match still needs a final memory check in the browser."
     }
   ],
   "playtest": {
