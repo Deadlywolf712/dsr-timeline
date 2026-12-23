@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T17:05:11Z",
+  "updated": "2026-12-23T17:37:44Z",
   "now": {
     "at": "2026-12-23T17:05:11Z",
     "text": "The release retest and scanner checks passed. Testing a browser through two matches."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Build 101 is live. After the full suite and focused retest, 28,381 checks passed and 192 were skipped. The server graphics check passed all seven scenes. The packaged client still needs a successful browser run.",
+      "state": "All five browser runs finished a match, voted in the lobby, and played another minute in the next match. All four Windows-only release path checks passed. Build 101 remains live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Nine failures came from older HTTP test sites, one from a new prediction hook and one from compression timing. All 11 passed on retest. Six clients received all 6,024 pieces with no fallback. Only tests and notes changed between runs. Both TypeScript checks passed. The desktop is still busy."
+      "detail": "Three runs used the candidate and two used the memory experiment. All five showed 16.67 ms at the 99th percentile. One experiment run had two 50 ms gaps in the first 140 ms after the next match opened. The tests used an isolated server with hardware WebGPU. Checking the packaged game on Windows remains open."
     },
     {
       "id": "net-recovery-contact",
@@ -5406,9 +5406,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "The three changes that saved about one fifth of temporary prediction memory matched all 46,410 simulation hash rows. Each of five reference matches produced identical data on two recordings.",
+      "state": "The prediction measurements now count each path through the objective check. All 88,749 measured prediction queries in the two replays ended at the distance test. Close hulls need a separate workload.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "This includes duel, 12 versus 12 Conquest, Escape Run, a capital visit and split screen. Median CPU cost was within normal variation in three side-by-side tests. The next test follows one browser from its first game through voting and loading a second game."
+      "detail": "The earlier allocation guard pauses JavaScript optimization. Its warm-up had no objective queries. Running with the optimizer active reduced the cost attributed to this check from 14.0 MB to 0.89 MB in one sample. I am repeating normal runs and checking a separate close-contact case before deciding what to keep."
     },
     {
       "id": "rules-independent-recheck",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The 473 named Needle default settings in the local rules ledger agree with the values read from the supplied game module. Also checked how the simulator uses several scoring settings.",
+      "state": "The three-ship rule for returning pilots now passes on both the standalone and signed-in Escape Run paths. Leaving a ship out for a jump frees its upgrade points without lowering the pilot’s level.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "All 720,900 kill awards, 8,010 capture awards, 4,002 XP totals and 48,668 time bonuses in the comparison matched. Altering the level multiplier, the critical battery award and the medal rounding made all three tests fail. This covers the default values and those formulas. The events that trigger awards have separate checks."
+      "detail": "Previously a ship could regain an old purchase after sitting out a jump. Five of nine checks failed on the old code and all nine passed after the fix. The optional Any Ship setting, reordered slots and a mid-jump return are covered. The broader server run passed 328 checks and both type checks. A pilot still away when the jump ends needs a separate check."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The scanner change passed 96 checks. All 73 Escape Run sector marks now use the right team at the sampled point. None of the terrain markers showed a wrong team in that repeat.",
+      "state": "Six new scanner tests caught incorrect team colors on the earlier build. All eight now pass, including the normal home bases and the two team spawn lists. The related run passed 141 tests.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "This covers all 18 layouts, including the five Discovery starts and 50 Hunter sectors. The scanner marks were compared with the authored owners and the default owner decoded from the original game. This is a data and simulation check. Visual review in a browser is separate."
+      "detail": "Checked all 73 sector markers across 18 Escape layouts, sampled the terrain colors and followed the home indicator through warp-in. The original sector loader assigns the crew team when an Escape slot omits its owner. These checks examine what the scanner sends for drawing."
     },
     {
       "id": "ui-second-computer",
@@ -12641,6 +12641,10 @@
     {
       "at": "2026-12-23T17:05:11Z",
       "what": "Now: The release retest and scanner checks passed. Testing a browser through two matches."
+    },
+    {
+      "at": "2026-12-23T17:37:44Z",
+      "what": "Imported 4 items from tl-1223-lobby-1035.json (4 updated): The signed-in upgrade fix and team colors passed their regression tests. Five hosted browser runs reached the second match. Two slow opening frames are under investigation."
     }
   ],
   "playtest": {
