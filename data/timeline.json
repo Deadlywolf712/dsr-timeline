@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T13:03:21Z",
+  "updated": "2026-12-23T13:30:19Z",
   "now": {
     "at": "2026-12-23T13:03:21Z",
     "text": "One hit reversal instead of 18 in six fights. Checking higher latency and correction memory."
@@ -4185,9 +4185,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Remove temporary allocations during position corrections",
-      "state": "Two tests picked up temporary memory again when the client corrected positions. The larger sample estimated 410,000 bytes across 795 swaps. A smaller one estimated 24,608 bytes over 31 catch-ups.",
+      "state": "Found a repeatable allocation spike the first time a correction crosses the boundary between +180 and -180 degrees. One change made both ship and projectile corrections measure zero in this test.",
       "why": "Creating objects at that point can add garbage collection work while a frame is waiting to be drawn.",
-      "detail": "The earlier single-snap and snapshot-reader checks passed after their repairs. A changed battle now exercises an additional path in the correction loop. Tracing the first point where the runtime stops using optimized code. Neither sample measures a visible pause by itself."
+      "detail": "Over 4,000 corrections each, the prior loops sampled 2,340,704 bytes for ships and 1,455,072 for projectiles. The revised loops gave the same angles in 1,000,232 comparisons. Both the original axis and snap cases passed. The larger fight tests are still running."
     },
     {
       "id": "gpu-frustum-work",
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Build 101 is live. The hit-marker prototype beat the 5% target in the 100 ms trial. The next release still needs the longer network checks, both memory tests and a fresh package.",
+      "state": "Build 101 remains live. The full run on the earlier candidate finished with 28,280 passing and 27 failing checks. The failures spanned 11 files. Six files passed after repairs.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The complete game test run is finishing on the earlier candidate. The changes to hit feedback must also pass on the combined game. Ship and outpost art variants are still separate."
+      "detail": "The five longer checks cover hit reversals, two correction memory paths, snapshot size and an extra remote firing sound. The updated code needs a fresh full run after the targeted repairs. The previous stage also repeated the 46,410-line simulation check and two independently recorded match histories."
     },
     {
       "id": "net-recovery-contact",
@@ -4884,14 +4884,14 @@
     },
     {
       "id": "net-bandwidth-cost",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-12-20",
       "size": "medium",
       "title": "Compare update cost and server traffic after the collision changes",
-      "state": "In regular 24-client tests, the median server output per player was 678 kbps for Build 94 and 676 kbps for private Build 95. These samples exclude initial downloads.",
+      "state": "A 6-on-6 test used about 12 more bytes per update than its guard allowed. The 12-on-12 sample was also slightly larger. Tracing the changed packet contents.",
       "why": "Extra CPU cost can delay updates even with no increase in packet size.",
-      "detail": "Build 95 matched 21,809 checks across 11 windows. Four predicting clients held 60 updates per second on twelve shared cores. The six-core test stopped at two during overlapping runs. In a separate alternating comparison the laptop used about 1.5 percent more simulation CPU on Cross."
+      "detail": "Over 108 changes to a single view, the totals rose from 74,874 to 76,211 bytes and from 78,482 to 78,700 bytes. The free-flight field stayed at 95,964 bytes. Comparing the same battles with individual AI changes switched on and off. These are specific views, separate from actual network usage in a full game."
     },
     {
       "id": "net-station-memory",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "An unaccelerated private run and a Conquest visit both matched the reference clock. The ship arrived 181 updates after the sector opened. It warped out exactly 18,300 updates after arrival.",
+      "state": "16 additional visit checks passed. All 11 Conquest layouts preserved their 35 arrival choices, including repeated sites and the layout with none. Checked all four hull sensors.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The two matches ran for 44,288 simulation updates including the home battle before the visit. Both drove the real countdown for all 18,002 updates, including the first subtraction when the delayed start arrived. The display stepped down one second at a time. Crew and opponents agreed on all ten sampled times. The home match continued after the ship left. These are simulation checks, separate from online travel."
+      "detail": "For each of the four ship classes a six-seat crew went through interrupted loading, ticket suspension, arrival and drive recharge. Both home teams and the crew saw the expected banner and clock. The ship appeared 181 updates after opening and began charging 299 updates later. These checks use the simulation and HUD model. The broader rule and art review continues."
     },
     {
       "id": "ui-second-computer",
@@ -5549,9 +5549,20 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Avoid taking back hits from a pilot whose ship has already died",
-      "state": "In six 12-on-12 matches at 100 ms the prototype cut hit reversals from 18 of 346 (5.2%) to 1 of 329 (0.3%). All 328 lasting markers kept their frame, target and damage.",
+      "state": "The revised code repeated the prototype result in all six 100 ms fights. It retracted 1 of 329 hit markers (0.3%). The earlier code retracted 18 of 346 (5.2%).",
       "why": "A pilot can see damage numbers for a shot that the server never fired. The release goal is fewer than 5% of shown hits retracted on a clean 100 ms connection.",
-      "detail": "Two shots hit after their pilot died but had already left the gun. Those stayed instant. Only shots launched after the client predicted a lethal blow wait for confirmation under the new rule. Four new cases failed on the old code. All seven passed on the revised code, including split screen, same-tick launches and a recycled projectile number. Repeating the matches on that revision at 100, 150 and 200 ms."
+      "detail": "All 328 lasting markers kept their exact frame, position, target, projectile and damage. The server counted 336 shots landing in both runs. That figure includes hits the local prediction did not show. Now checking 150 and 200 ms separately."
+    },
+    {
+      "id": "net-remote-cue-1223",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-23",
+      "size": "medium",
+      "title": "Prevent a second gun sound when part of a snapshot is missing",
+      "state": "In one close fight, the client heard a weapon twice for a single server shot. I traced the second cue to a missing network packet.",
+      "why": "A player can hear an extra shot in a crowded fight. Genuine rapid shots from the same gun still need separate cues.",
+      "detail": "The shot fired on update 299. An incomplete update 300 reused the gun from update 298, then played the shot again on 301. Testing a change that accounts for the age of that particular weapon. The original test also heard all 36 real shots and 108 impacts."
     }
   ],
   "log": [
@@ -12558,6 +12569,10 @@
     {
       "at": "2026-12-23T13:03:21Z",
       "what": "Now: One hit reversal instead of 18 in six fights. Checking higher latency and correction memory."
+    },
+    {
+      "at": "2026-12-23T13:30:19Z",
+      "what": "Imported 6 items from tl-1223-visit-and-fire.json (1 added, 4 updated, 1 moved): Verified six clean fights and 16 new capital-ship checks. Traced one repeated weapon cue to an older weapon record in a partial update. Testing a correction memory fix and packet size changes."
     }
   ],
   "playtest": {
