@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T19:53:45Z",
+  "updated": "2026-12-23T21:24:12Z",
   "now": {
     "at": "2026-12-23T19:53:45Z",
     "text": "Both HUD fixes passed together. Checking match transitions and the release package. Build 101 is live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The latest experiment caught up under the loading screen. The first seven visible pictures in each of two trials advanced exactly one tick apiece. One of three controls stalled there.",
+      "state": "The package passed 46 browser scenarios across graphics coverage and ordinary loading. Current work is on the first visible frames, old match state and checks of prediction and crew handoff.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Each trial finished a match, voted and played a minute in the next match. This tests the opening seconds. Browser cleanup later in play still caused delayed callbacks. The change is being checked for slow devices, lost connections and cancellation. Build 101 remains live."
+      "detail": "Build 101 remains live. The December 21 date in Main refers to the last merge. The Change log shows newer work between merges. Testing continues before the next release."
     },
     {
       "id": "net-recovery-contact",
@@ -4922,9 +4922,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "A previous match remained available 57 seconds into the next match in both trials with the test tool’s strong reference removed. Browser cleanup ran during both. Checking what else still uses the old match.",
+      "state": "Across five second-match trials, browser memory cleanup took 22.8 to 32.3 ms about eight seconds after a collection during loading. The previous match also remained in memory in both trials where the test stopped holding it.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "A separate five-window trace found eight slow callbacks in the 0.5 to 10.5 second opening interval. All eight overlapped a major browser garbage collection. The benchmark now compares world identity without holding the old state. All 24 benchmark checks passed. A retained world by itself does not establish a leak."
+      "detail": "Testing how long the earlier match stays reachable, how often pauses recur in a longer game, and whether screens keep the wrong match alive. A link between the two symptoms still needs evidence."
     },
     {
       "id": "net-replay-resting-contacts",
@@ -5329,9 +5329,9 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Check tab return and graphics recovery in Build 102",
-      "state": "The current candidate passed the Cross map and the menu on hardware WebGPU. The first two ordinary loads, Cross and Discovery, also passed. All 12,713 uncompressed browser files matched the package.",
+      "state": "All 24 graphics scenes and 22 ordinary loads passed on the current release candidate with hardware WebGPU. They requested 4,298 and 3,240 distinct paths respectively. Every path was served.",
       "why": "A pilot can die while away or lose graphics resources and still need the same controls and HUD.",
-      "detail": "One test-server copy of the ship descriptions was old. The isolated test now reads the exact release copy, which passed eight checks on Windows. The earlier 87 Windows smoke checks, 24 scenes, 22 ordinary loads, split controls and tab return were on a previous candidate. The latest full browser checks are still in progress."
+      "detail": "The checker verified all 12,713 uncompressed files from the package. The browser reported warnings, with no missing files or failed scenes. The current Windows transport, tab return and split control checks remain open. Earlier Windows results came from a previous candidate."
     },
     {
       "id": "net-rewind-cross",
@@ -12700,6 +12700,10 @@
     {
       "at": "2026-12-23T19:53:45Z",
       "what": "Now: Both HUD fixes passed together. Checking match transitions and the release package. Build 101 is live."
+    },
+    {
+      "at": "2026-12-23T21:24:12Z",
+      "what": "Imported 3 items from tl-1223-scenes-1061.json (3 updated): Build 102 candidate passed all 24 graphics scenes and all 22 ordinary loads on hardware WebGPU. Work continues on browser memory and the transition between matches."
     }
   ],
   "playtest": {
