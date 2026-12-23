@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T10:39:37Z",
+  "updated": "2026-12-23T11:11:18Z",
   "now": {
     "at": "2026-12-23T10:39:37Z",
     "text": "Verified four-pilot scoring, replay history and crew recovery. Checking earlier server work."
@@ -3008,9 +3008,9 @@
       "since": "2026-11-23",
       "size": "small",
       "title": "Verify November backend and deploy hardening before next deploy",
-      "state": "Four November branches still have separate histories. Their account-service and release changes were not merged into the game checkout under test.",
+      "state": "The retained upload and release checks from November passed 184 local tests with the current tools. The other changes still need individual review.",
       "why": "Covers social limiter overflow, Discord sign-in flow cap, migration warnings, 31 backend fixes, and release rollback and verification checks.",
-      "detail": "The two deployment branches overlap. Some earlier changes were reversed on their own branches. Checking which parts still fit, starting with resumed uploads, release checks and ship credit. This is a review of the project files. It makes no claim about a separately installed account service."
+      "detail": "The previous package had hashes for 6,356 of 16,246 files. The revised tools include ordinary files in the checks when an upload resumes. Next is verifying the complete production-sized package. The service and the public game have separate deployment steps."
     },
     {
       "id": "tools-fx-frame-garbage-sampler",
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Landing 74 passed the four-pilot stats and crew interruption tests. Build 101 remains live. The next checks cover the older recordings and release tooling.",
+      "state": "The complete game suite is running in 20 groups. Two early groups found failures in a math rule, a HUD test and an asteroid benchmark. Targeted fixes passed. Build 101 remains live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The new crew tests use two local hosts and a local account service. Home pilots kept their connections during the refusals and the restart. Checking the remaining timing cases before treating this as release-ready."
+      "detail": "Before the large run, 174 focused checks passed with both TypeScript checks. The Rust transport passed 132 internal tests. The Go suite and 24 more gateway and linked-connection checks passed. A repeat run on the updated candidate is still needed."
     },
     {
       "id": "net-recovery-contact",
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "Node, Chromium, Firefox and WebKit agreed on every step of all four matches. Each engine played 14,660 updates, including a 24-player fight. Raw and normalized state both matched.",
+      "state": "The first four-engine run matched. The five exact drag constants now use a different expression, which gives the simulation a new build number. Recording again on both processors.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "Two different processors produced the same four input recordings. All 14,660 frames retained their controls, and 237 of the previous 241 state checks changed with the revised rules. The four engines then matched on all 49 tables at every update and at each match start. This checks deterministic replay across engines."
+      "detail": "The earlier run matched on Node, Chromium, Firefox and WebKit for all 14,660 updates. The new build must repeat that result before release."
     },
     {
       "id": "crew-door-hold102",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "All four changed recordings first diverged when the AI used the new spacing radius around fixed defenses. Turning off only the four rule changes restored all 46,410 previous simulation checks and all five old recordings.",
+      "state": "A fixed defense has no moving controller radius. This change alone reproduced every changed state and event batch in two solo Freeplay matches and one stock Conquest match.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Two independent pairs of recordings repeat the new results across 22,140 updates. The duel was unchanged. The first changed split-screen input was at update 2,548, after the scripted pilot began reacting to changed positions. The independent search for missed rules continues."
+      "detail": "The first changes came at ticks 28 and 24 in Freeplay and 125 in Conquest. The random number sequences stayed identical. Restoring the old gameplay restored all three earlier fingerprints. An independent processor produced the new histories with all four rule changes in place."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5450,9 +5450,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The physics tests passed on a second processor, including the recorded contacts, friction rebuilds and motion checks. The new 1,536 collision cases still match on all 70,656 values.",
+      "state": "A test for repeatable math found five powers of two in the drag calculation. Multiplication now gives the same five bit patterns without using the exponent operator.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The run passed 74 tests and both TypeScript checks. It tested the solver independently of the later turret and spacing changes. The scheduler solves moving pairs before fixed contacts. A deliberately reversed order failed in the second case. Whole-match and saved-state comparisons continue separately."
+      "detail": "All 108 targeted checks for drag, effects and the startup HUD passed. The repaired asteroid benchmark compared immediate and deferred collision bounds over 24 steps. The test ran the old and new paths and got the same state and events as the server. A separate older optional query checker still needs work to load the versions it was designed to compare."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5508,6 +5508,17 @@
       "state": "Four pilots on two split screens finished a scripted match. Chrome showed the correct 135 values across five leaderboards, the Scout filter and the Fame-per-minute sort.",
       "why": "The leaderboard test needs to prove the service credited the right pilot and ship, including both players on each split screen.",
       "detail": "The test now uses the views each player received and checks the four accounts separately. The first run also exposed a zero-width map column and a clipped time in replay history. A new browser check failed on both. The revised page displays Cross and the complete UTC timestamp, with all ten screens checked. This covers the result shown in history. No replay file was available to download in this fixture."
+    },
+    {
+      "id": "hull-credit-1223",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-23",
+      "size": "small",
+      "title": "Stop inconsistent ship statistics from inflating the ship leaderboard",
+      "state": "Four new tests failed on the previous account service. The proposed correction passed 61 tests including rejoining, split credit and Escape contracts.",
+      "why": "A ship should never claim more kills or ore than the whole flight. A bad ship breakdown should leave valid pilot scores and other flights intact.",
+      "detail": "Checking the rounding of time alive, Fame after match bonuses, and the host’s ship-type limits before integration."
     }
   ],
   "log": [
@@ -12474,6 +12485,10 @@
     {
       "at": "2026-12-23T10:39:37Z",
       "what": "Now: Verified four-pilot scoring, replay history and crew recovery. Checking earlier server work."
+    },
+    {
+      "at": "2026-12-23T11:11:18Z",
+      "what": "Imported 6 items from tl-1223-verification.json (1 added, 5 updated): The full run found outdated checks and five drag constants to rewrite. Verified the Freeplay changes and the transport suites. Checking ship credit and previous release tools."
     }
   ],
   "playtest": {
