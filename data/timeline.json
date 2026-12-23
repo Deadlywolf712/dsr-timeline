@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T18:56:36Z",
+  "updated": "2026-12-23T19:20:56Z",
   "now": {
     "at": "2026-12-23T18:56:36Z",
     "text": "Crew transfer checks passed. Testing opening motion and the release package. Build 101 is live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Three out of three control runs each had two 50 ms gaps in the opening frames. Pausing hidden frame submissions removed both gaps in two trials. The first two pictures still advanced five or seven ticks apart.",
+      "state": "The latest experiment caught up under the loading screen. The first seven visible pictures in each of two trials advanced exactly one tick apiece. One of three controls stalled there.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Each trial played through a full match, a vote and the first minute of a second game. The two long intervals in the experiment started under the loading screen. The first frame came within 13 ms of the screen lifting. Testing how to keep the simulation view current as the GPU catches up. Build 101 remains live."
+      "detail": "Each trial finished a match, voted and played a minute in the next match. This tests the opening seconds. Browser cleanup later in play still caused delayed callbacks. The change is being checked for slow devices, lost connections and cancellation. Build 101 remains live."
     },
     {
       "id": "net-recovery-contact",
@@ -4917,14 +4917,14 @@
     },
     {
       "id": "graphics-online-frame-pauses",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "graphics-and-speed",
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "A second crowded online scene confirmed a long browser collection during play. Near launch, the same test also found delays on the server. The next experiment measures whether sharing read-only data reduces the work of memory cleanup.",
+      "state": "In five trials all eight intervals of 25 ms or longer between 0.5 and 10.5 seconds after entering play overlapped a major browser garbage collection.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "The latest test caught a 60.9 ms interval that included 53.2 ms of browser garbage collection and 0.84 ms of measured GPU work. The server advanced 61 ticks in the surrounding second with no lost time. A second 41.8 ms gap had no collection. These intervals need separate explanations."
+      "detail": "The first collection in that interval started 7.2 to 7.6 seconds after the loading screen closed. Each took 22 to 30 ms. A separate issue is that the test observer keeps a reference to the first match. Measuring that effect with the game held constant."
     },
     {
       "id": "net-replay-resting-contacts",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "All 128 capital ship gun mounts in the eight supplied packages matched. A first runtime test also found the expected 16 active guns on each of the four ship classes.",
+      "state": "All four ship classes entered Exploration, Discovery and six-seat invasions with the expected 16 guns. Discovery cleared the mounts before the second update after arrival. All 187 combined tests and both type checks passed.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The original package checks cover the turret file, location, heading, count and individual timer. All 640 deliberately altered fields were detected. The runtime test follows the capital ship into an Exploration sector. Discovery and invasion still need their own runtime checks."
+      "detail": "The checks cover each weapon, slot, position and facing on the sampled maps, plus a firing and tracking case. Separately a protected power core with one shield point left began recovering on the 300th health update. With a depleted shield, continued hits delayed recovery. The package comparison covered 128 mounts and detected all 640 altered fields."
     },
     {
       "id": "ui-second-computer",
@@ -5563,6 +5563,17 @@
       "state": "Fixed the extra weapon cue. The repeat fight heard all 36 remote shots and 108 impacts once, with one correct death cue and zero false sounds.",
       "why": "A player can hear an extra shot in a crowded fight. Genuine rapid shots from the same gun still need separate cues.",
       "detail": "An incomplete update borrowed a gun from two updates earlier. The client now checks the age of that particular weapon when matching its shot. The added tests preserve genuine quick shots, each seat, replacement ships and complete updates. The audio choices and network messages are unchanged."
+    },
+    {
+      "id": "hit-outcomes-1223",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-23",
+      "size": "medium",
+      "title": "Compare lethal hit decisions at the armor threshold",
+      "state": "The predicting client and server agreed on all 131,072 controlled hits including 49,856 lethal outcomes. Two independent runs of the numeric reference also agreed.",
+      "why": "The client can flag a likely death early but must leave the ship alive until the server confirms it.",
+      "detail": "Tests covered shield breaks, timed hits, damage modifiers, immunity and values just above or below the death threshold. Both sides received identical inputs. This comparison measures the damage decision, not the chance of landing a shot against a moving opponent."
     }
   ],
   "log": [
@@ -12673,6 +12684,10 @@
     {
       "at": "2026-12-23T18:56:36Z",
       "what": "Now: Crew transfer checks passed. Testing opening motion and the release package. Build 101 is live."
+    },
+    {
+      "at": "2026-12-23T19:20:56Z",
+      "what": "Imported 4 items from tl-1223-pictures-1052.json (1 added, 2 updated, 1 moved): The two opening trials advanced cleanly. A separate delay came from browser cleanup. The combined crew and battery checks passed, as did the independent damage boundary study."
     }
   ],
   "playtest": {
