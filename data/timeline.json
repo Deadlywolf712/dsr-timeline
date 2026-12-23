@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T15:26:43Z",
+  "updated": "2026-12-23T15:51:15Z",
   "now": {
     "at": "2026-12-23T15:26:43Z",
     "text": "Both local gateways passed. Checking browser coverage and a compression timing case."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Build 101 is live. All 16,246 files in the candidate passed their hash checks, and both local gateways passed. The full suite and browser checks are still in progress.",
+      "state": "Build 101 remains live. The candidate passed the file and gateway checks. The first browser scene reached the loading deadline. Its retry stopped as available memory ran low.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "While the gateway tests have a verified fix, one compression worker ran late or was unavailable for a single piece. All six clients still received byte-identical messages. A second machine matched all 6,024 pieces with no fallback. An uninstrumented repeat is queued on the first server."
+      "detail": "Full server testing continues. Seven graphics scenarios are queued on the test server. The packaged game still needs a successful browser run on the desktop. The single compression fallback is being checked again under isolated load."
     },
     {
       "id": "net-recovery-contact",
@@ -5406,9 +5406,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "The new shield logic passed the focused checks for health ordering and timing. The next investigation concerns the cost of deciding whether a player is inside an objective.",
+      "state": "A new test caught about 81 MB of temporary allocations after the first capsule entered an objective. Separating the distant checks reduced that estimate to 8 KB over 4,000 updates with 96 ships.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "In a controlled 96-ship test the shield change reduced temporary allocations from 60.4 MB to 0.44 MB across 4,000 updates. In a complete replay sample, the prediction step fell from 308 MB to 263 MB. These are memory estimates, separate from visible frame times."
+      "detail": "The full prediction replay still used about 257 MB over 11,073 updates. A larger rewrite of the rounding code passed 83 checks and both type checks but showed no clear replay benefit. The next measurement will show which callers account for the remaining cost."
     },
     {
       "id": "rules-independent-recheck",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The targeting-beacon checks now pass across the whole scan cycle. A deliberately broken cooldown failed both new tests. A separate review is checking enemy groups in Escape Run.",
+      "state": "Reproduced an Escape Run upgrade bug with three consecutive loadouts. A ship that sat out the middle jump came back with its previous purchase still applied.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The earlier skipped test mixed the wait to detect a new enemy with lock time. The gun can begin a fresh lock immediately after a release with no target. Once selected, the target needs 15 updates to lock. The enemy-group review covers ship counts, route points, positions and timing."
+      "detail": "The pilot should keep the level and get that point back to spend. The second ship remained in all three lineups and correctly retained its purchase. The original awards all three ships the same XP by default, but rebuilds the record from the current three ships after each jump."
     },
     {
       "id": "capital-ship-blind-check",
@@ -12609,6 +12609,10 @@
     {
       "at": "2026-12-23T15:26:43Z",
       "what": "Now: Both local gateways passed. Checking browser coverage and a compression timing case."
+    },
+    {
+      "at": "2026-12-23T15:51:15Z",
+      "what": "Imported 3 items from tl-1223-crew-ranks-1017.json (3 updated): Three jumps exposed a stale upgrade on a returning ship. A smaller objective check helped the stress test but did not improve the full replay. The browser release check remains open."
     }
   ],
   "playtest": {
