@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T07:33:05Z",
+  "updated": "2026-12-23T07:56:57Z",
   "now": {
     "at": "2026-12-23T07:33:05Z",
     "text": "Landing 74 testing. The lost jump now survives the restart check. Verifying the full account service, ship shading and rotating guns. Build 101 remains live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Landing 73 is in main. Build 101 is the last verified public playtest. Build 102 is still a candidate. First priority is making sure a crew keeps a completed jump when the host goes down.",
+      "state": "Landing 73 is in main and Build 101 is live. The proposed Build 102 kept all six jumps through a simulated connection failure. A separate test is using the actual game page in Chrome.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Next checks cover crew recovery, prediction and frame pacing under load, the independent rules and physics reviews, and the ship and station previews. The three separate changes for visibility and flight, the crew panel and prediction measurement are preserved for integration. Simulation and renderer migrations need their own comparisons."
+      "detail": "The host restart fixes still need to run with the updated page and service together. Other checks cover prediction under load, frame pacing, independent rules and physics checks, the full capital ship sequence and visual review of new models."
     },
     {
       "id": "net-recovery-contact",
@@ -5373,9 +5373,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "The host passed 12 interrupted crew sequences, including the case that lost a completed jump. Disabling only the new restart check brought back the same six failures. The repaired page also passed all 16 sign-in and recovery checks.",
+      "state": "All 12 recovery checks passed in a 14-minute run using the real local account service. Six jumps each counted once. Pilots kept their ships and levels. The two home teams kept playing through the interruption.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
-      "detail": "The service passed 165 focused checks after two fixes for late departures and long outages. The browser still needs to complete the reload through the third jump on the combined code. The live playtest is unchanged."
+      "detail": "An absent crew could return to its next jump. A crew that stayed away released its place after 372 seconds. The match server restart fix passed a separate test. The real browser case includes a dropped connection and then a full page reload."
     },
     {
       "id": "art-polish-ships-outposts",
@@ -5395,9 +5395,9 @@
       "since": "2026-12-22",
       "size": "medium",
       "title": "Real gun models for seven ships",
-      "state": "All seven hulls used by the eight new guns have the expected texture maps and lighting masks. Checking clearance against the updated geometry and verifying how the guns look while moving.",
+      "state": "The clearance measurements now use the updated hulls and the new turning guns together. The actual models passed 119 checks on the desktop.",
       "why": "They were the most unfinished part of these ships.",
-      "detail": "The gun and hull branches both changed the clearance table. A new table must be measured from the same models that will be delivered. This work remains outside the live build."
+      "detail": "Rebuilt the table for 120 gun objects. One tutorial gun had no reference object to measure. A separate run without the assets passed 188 tests with one skipped, plus both TypeScript checks. Visual review in motion and rendering cost are still open."
     },
     {
       "id": "cheaper-step-identical",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "261 judgments recorded and 13 possible differences flagged. These include shield avoidance, ability cues and the ticket display during an invasion. Each still needs a second check.",
+      "state": "Two gameplay differences now have fixes. Suppressors and Phalanxes react when a shot is headed for their shield. Service Drones resume guarding the instant their pilot cancels a target.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The previous list of 115 review entries is closed. These are new samples taken outside that list. Several observations can concern one behavior. The separate checks of events and text have yet to start."
+      "detail": "Five new tests failed on the previous code. All six new tests now pass, including a check that an independent barrier leaves its remote owner alone. A separate check found both Shredder turret shields four units too high. Further checks include AI spacing, ability cues and the invasion display. The 13 initial observations overlap."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5445,14 +5445,14 @@
     },
     {
       "id": "physics-independent-1223",
-      "lane": "to-do",
+      "lane": "building",
       "area": "physics",
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The earlier comparison covered known cases. A separate sample for overlooked physics behavior is next.",
+      "state": "Preparing fresh collisions to compare the solver with the separate physics reference. The earlier speed comparison already checked 25,546 simulation steps against the previous code.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "Use fresh input cases, separate differences in contact order from changes a pilot would see, and check what happens after saving and restoring a match. Retest approved differences against the reason for keeping them."
+      "detail": "The reference uses a separate implementation of the documented equations. Recorded original contacts are a second source. The review separates contact ordering, accumulated motion, and the effects of restoring an interrupted match."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5461,9 +5461,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "A late departure could evict a pilot who had already joined again. During a long outage the service could also mark a flying pilot as absent. Both failures were reproduced against the previous service.",
+      "state": "The account service passed 1,307 tests with seven excluded on Windows. Two earlier failures involved a late departure removing a pilot who had already rejoined and a long outage removing a pilot who was still flying.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "The candidate checks which admission the departure belongs to, and lets the returning host report admissions before it gives up unused tickets. Both individual and split-screen reservations are covered. Testing uses a temporary local database."
+      "detail": "The service checks the admission that a departure belongs to. The host reports admissions before unused tickets expire on its return. The tests used a disposable local database. Live accounts are unchanged."
     }
   ],
   "log": [
@@ -12374,6 +12374,10 @@
     {
       "at": "2026-12-23T07:33:05Z",
       "what": "Now: Landing 74 testing. The lost jump now survives the restart check. Verifying the full account service, ship shading and rotating guns. Build 101 remains live."
+    },
+    {
+      "at": "2026-12-23T07:56:57Z",
+      "what": "Imported 6 items from tl-1223-six-jumps.json (5 updated, 1 moved): A crew kept all six jumps through the local recovery test. Reviewed additional AI and shield cases and rebuilt gun clearance from the latest hulls."
     }
   ],
   "playtest": {
