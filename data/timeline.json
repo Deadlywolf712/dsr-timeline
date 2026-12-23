@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T11:11:19Z",
+  "updated": "2026-12-23T11:37:41Z",
   "now": {
     "at": "2026-12-23T11:11:19Z",
     "text": "Running the full game suite. Verifying revised drag constants, crew scoring and release files."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The complete game suite is running in 20 groups. Two early groups found failures in a math rule, a HUD test and an asteroid benchmark. Targeted fixes passed. Build 101 remains live.",
+      "state": "The full suite continues. The failed math, HUD warm-up and asteroid benchmark checks all passed focused reruns. Build 101 is still public.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Before the large run, 174 focused checks passed with both TypeScript checks. The Rust transport passed 132 internal tests. The Go suite and 24 more gateway and linked-connection checks passed. A repeat run on the updated candidate is still needed."
+      "detail": "The current candidate also includes the ship-credit correction and checks for resumed uploads. It must still pass combined verification and a packaged playtest before release."
     },
     {
       "id": "net-recovery-contact",
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "The first four-engine run matched. The five exact drag constants now use a different expression, which gives the simulation a new build number. Recording again on both processors.",
+      "state": "Both test servers produced identical input recordings for the new build number. Every control and state hash matched the previous candidate across 14,660 updates. The four-engine comparison is running.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "The earlier run matched on Node, Chromium, Firefox and WebKit for all 14,660 updates. The new build must repeat that result before release."
+      "detail": "The new drag constants have the same binary values. Only the build number changed in the recorded input streams. All 241 state markers stayed intact."
     },
     {
       "id": "crew-door-hold102",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The host and service now agree on one visiting crew per home battle. A crew that leaves while loading cannot open a second invitation.",
+      "state": "An unaccelerated private run and a Conquest visit both matched the reference clock. The ship arrived 181 updates after the sector opened. It warped out exactly 18,300 updates after arrival.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The signed test issued a ticket, closed the loading screen before admission and repeated the old offer. The second crew waited. The same host could accept that crew when the round changed. All 43 contract tests passed locally, alongside 99 host checks."
+      "detail": "The two matches ran for 44,288 simulation updates including the home battle before the visit. Both drove the real countdown for all 18,002 updates, including the first subtraction when the delayed start arrived. The display stepped down one second at a time. Crew and opponents agreed on all ten sampled times. The home match continued after the ship left. These are simulation checks, separate from online travel."
     },
     {
       "id": "ui-second-computer",
@@ -5516,9 +5516,20 @@
       "since": "2026-12-23",
       "size": "small",
       "title": "Stop inconsistent ship statistics from inflating the ship leaderboard",
-      "state": "Four new tests failed on the previous account service. The proposed correction passed 61 tests including rejoining, split credit and Escape contracts.",
+      "state": "The service passed 1,315 tests with seven machine-specific exclusions. The game host passed 209 checks after correcting a ship number that could wrap into an unrelated hull.",
       "why": "A ship should never claim more kills or ore than the whole flight. A bad ship breakdown should leave valid pilot scores and other flights intact.",
-      "detail": "Checking the rounding of time alive, Fame after match bonuses, and the host’s ship-type limits before integration."
+      "detail": "The original bit mask treated an out-of-range type as a different ship. Three new checks caught it on the old host. Separate service tests caught extra credit at the highest balance, fractional time and inconsistent Fame. Valid pilot totals and rejoin rating inputs still count. These changes are staged."
+    },
+    {
+      "id": "graphics-pipeline-check-1223",
+      "lane": "built",
+      "area": "graphics-and-speed",
+      "since": "2026-12-23",
+      "size": "medium",
+      "title": "Check the graphics pipelines that each map and quality setting actually uses",
+      "state": "All 24 browser scenes passed. The renderer requested 4,172 pipelines. All were prepared, and none were created after the loading screen lifted.",
+      "why": "Building a missing graphics pipeline during play can interrupt the picture.",
+      "detail": "Includes split screens, HUD, MSAA, lower settings and mid-match quality drops on the test server. The median wait for shaders at the loading screen was 61 ms, with a maximum of 234 ms. This is one source of pauses. The result does not measure browser cleanup or network corrections."
     }
   ],
   "log": [
@@ -12493,6 +12504,10 @@
     {
       "at": "2026-12-23T11:11:19Z",
       "what": "Now: Running the full game suite. Verifying revised drag constants, crew scoring and release files."
+    },
+    {
+      "at": "2026-12-23T11:37:41Z",
+      "what": "Imported 5 items from tl-1223-warp-gpu.json (1 added, 4 updated): The two full capital ship clocks match. All 24 GPU scenes passed. Fixed an out-of-range ship credit error and verified the revised scoring service."
     }
   ],
   "playtest": {
