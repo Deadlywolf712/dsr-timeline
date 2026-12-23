@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T19:20:57Z",
+  "updated": "2026-12-23T19:53:44Z",
   "now": {
     "at": "2026-12-23T19:20:57Z",
     "text": "Crew checks passed. Testing startup and browser memory separately. Build 101 remains live."
@@ -3190,14 +3190,14 @@
     },
     {
       "id": "hud-outpost-alert-read",
-      "lane": "to-do",
+      "lane": "building",
       "area": "interface",
       "since": "2026-12-04",
+      "size": "small",
       "title": "Verify LOST OUTPOST and UPGRADED HUD banner triggers [HUD-01]",
-      "state": "Planned read, not started; neutral-outpost trace suggests LOST OUTPOST may already match.",
+      "state": "Both teams reproduced an alert sent to the wrong owner when a level change, loss and capture arrived together. The correction passed 88 focused tests. It also passed 161 tests together with the capital warning fix and both TypeScript checks.",
       "why": "Confirms whether LOST OUTPOST should appear on neutralisation and UPGRADED only on level rises, then fixes or closes.",
-      "detail": "",
-      "size": "small"
+      "detail": "Checked 120 alert routes in 20 supplied packages. The independent checker caught all 280 altered examples. Normal capture, loss and upgrade messages use the owner at the event. A special level-two relay means the original could also signal during other changes. Verifying that separately."
     },
     {
       "id": "rules-walls-orbit-angle",
@@ -4922,9 +4922,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "In five trials all eight intervals of 25 ms or longer between 0.5 and 10.5 seconds after entering play overlapped a major browser garbage collection.",
+      "state": "A previous match remained available 57 seconds into the next match in both trials with the test tool’s strong reference removed. Browser cleanup ran during both. Checking what else still uses the old match.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "The first collection in that interval started 7.2 to 7.6 seconds after the loading screen closed. Each took 22 to 30 ms. A separate issue is that the test observer keeps a reference to the first match. Measuring that effect with the game held constant."
+      "detail": "A separate five-window trace found eight slow callbacks in the 0.5 to 10.5 second opening interval. All eight overlapped a major browser garbage collection. The benchmark now compares world identity without holding the old state. All 24 benchmark checks passed. A retained world by itself does not establish a leak."
     },
     {
       "id": "net-replay-resting-contacts",
@@ -5324,14 +5324,14 @@
     },
     {
       "id": "release-browser-102",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "tools-and-tests",
       "since": "2026-12-21",
       "size": "medium",
       "title": "Check tab return and graphics recovery in Build 102",
-      "state": "All 87 Windows smoke checks passed. The 24-scene scan served 4,298 requests. Normal loading completed the selected 22 scenes with 3,240 requests. The gallery reported its previous one-second compilation warning and displayed all fifteen ships.",
+      "state": "The current candidate passed the Cross map and the menu on hardware WebGPU. The first two ordinary loads, Cross and Discovery, also passed. All 12,713 uncompressed browser files matched the package.",
       "why": "A pilot can die while away or lose graphics resources and still need the same controls and HUD.",
-      "detail": "After a short tab switch there was no bot time. After a longer one the bot covered 122 ticks, stopped on return and the player regained control. The four split-screen inputs worked. Replaying the HUD commands matched all 5,529,600 pixels across six captures."
+      "detail": "One test-server copy of the ship descriptions was old. The isolated test now reads the exact release copy, which passed eight checks on Windows. The earlier 87 Windows smoke checks, 24 scenes, 22 ordinary loads, split controls and tab return were on a previous candidate. The latest full browser checks are still in progress."
     },
     {
       "id": "net-rewind-cross",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "All four ship classes entered Exploration, Discovery and six-seat invasions with the expected 16 guns. Discovery cleared the mounts before the second update after arrival. All 187 combined tests and both type checks passed.",
+      "state": "Capital ship warnings now use the time damage happened. Late events no longer restart the three-second warning and a protected or destroyed core stops flashing red. Two new tests failed before the fix.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The checks cover each weapon, slot, position and facing on the sampled maps, plus a firing and tracking case. Separately a protected power core with one shield point left began recovering on the 300th health update. With a depleted shield, continued hits delayed recovery. The package comparison covered 128 mounts and detected all 640 altered fields."
+      "detail": "The combined HUD checks passed 161 cases. Earlier tests verified all four classes and 16 gun mounts per ship in Exploration, Discovery and six-seat invasions. The first recovery update on a protected power core was also verified. Build 101 is still live."
     },
     {
       "id": "ui-second-computer",
@@ -12692,6 +12692,10 @@
     {
       "at": "2026-12-23T19:20:57Z",
       "what": "Now: Crew checks passed. Testing startup and browser memory separately. Build 101 remains live."
+    },
+    {
+      "at": "2026-12-23T19:53:44Z",
+      "what": "Imported 4 items from tl-1223-alerts-1060.json (2 updated, 2 moved): Verified both outpost alerts and the capital ship warning fix together. Cross and Discovery passed through ordinary loading with matching release files. The full scan continues."
     }
   ],
   "playtest": {
