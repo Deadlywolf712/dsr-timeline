@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T08:21:26Z",
+  "updated": "2026-12-23T08:51:58Z",
   "now": {
     "at": "2026-12-23T08:21:26Z",
     "text": "Landing 74 testing. Chrome recovered through jump three. Four gameplay fixes passed together. Checking the invasion HUD and host restarts. Build 101 is live."
@@ -5373,9 +5373,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "Chrome reconnected without a reload after jump one and recovered after a full reload following jump two. The service counted all three jumps once. The crew could return to the menu and leave its contract ready at jump three.",
+      "state": "Chrome repeated the disconnect and full reload successfully. The account service counted each of the first three jumps once, saved the contract at jump three and released the farm.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
-      "detail": "The test used a local account service and real game page with accelerated warp timers. One HTTP conflict appeared on return to the menu. The next run will record which request produced it. The separate server test passed all 12 checks across six jumps. Restart fixes still need testing with this page."
+      "detail": "The browser conflict was a second leave check for a possible transfer. The service reported that the named placement had changed. This is an expected reply that protects a different seat. A six-jump browser trip between hosts is now being checked. Host restart tests remain separate."
     },
     {
       "id": "art-polish-ships-outposts",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The comparison has started with the visiting crew display. The original enables the ticket panel only for the two home teams. The current crew test expects it to be visible.",
+      "state": "The visiting crew now keeps its own objectives without the two home teams’ ticket header, warning banners or warning chimes. A split screen with a home pilot still plays the warning once.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The evidence spans 1,080 observations across seven areas. The current recordings cover six scenarios. Checking the scoreboard, warning banners and shared audio separately so crew changes preserve the home teams’ information."
+      "detail": "The old code failed both targeted display and audio tests. The fix passed 120 checks, including the GPU score header and both teams’ views, plus both TypeScript checks. The rest of the 1,080 recorded observations still need comparison."
     },
     {
       "id": "ui-second-computer",
@@ -5450,9 +5450,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "All 70,656 motion and contact values matched the separate reference in 1,536 new scenes. Deliberately reversing the order of fixed and moving contacts failed on the second scene.",
+      "state": "The physics tests passed on a second processor, including the recorded contacts, friction rebuilds and motion checks. The new 1,536 collision cases still match on all 70,656 values.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The cases vary impact angle, speed, point count, earlier contact data, fixed objects, friction, bounce and rotation locks. The first comparison fed the reference contacts in arrival order. Checking the original scheduler established that moving pairs come first. The test now applies that rule independently. Recorded contacts and restored matches remain separate checks."
+      "detail": "The run passed 74 tests and both TypeScript checks. It tested the solver independently of the later turret and spacing changes. The scheduler solves moving pairs before fixed contacts. A deliberately reversed order failed in the second case. Whole-match and saved-state comparisons continue separately."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5475,6 +5475,28 @@
       "state": "The previous test passed with every worker deliberately idle. The new check detected that the match thread had taken all 3,625 pieces itself. Real workers passed with matching data.",
       "why": "A byte comparison alone could pass while the match thread was doing all the compression.",
       "detail": "The test counts pieces returned to the server and compares that number with local claims and fallbacks. The existing checks of the bytes sent to each player and the fallback limit still run. These checks passed alongside the new simulation cases and both TypeScript checks."
+    },
+    {
+      "id": "slot-cues-1223",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-23",
+      "size": "medium",
+      "title": "Show reload progress, drone lifetime and blocked launches",
+      "state": "All 18 new gameplay display tests failed on the previous tray and passed after the changes. A separate check caught the placement preview borrowing temporary memory from the simulation.",
+      "why": "A pilot needs to know when an ability is ready and whether a mine or probe will fit before pressing the button.",
+      "detail": "The tray now reads the actual remaining fraction, including partial reloads, EMP interruptions and the time between volleys. Service Drones fill their meter while active. The preview has a separate buffer under test. The smaller test machine ran out of time compiling the first version, so the new checks use a larger memory allowance."
+    },
+    {
+      "id": "pod-effects-1223",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-23",
+      "size": "small",
+      "title": "Restore missing blasts when capital ship cargo breaks apart",
+      "state": "All nine pod types have a small explosion that plays immediately as well as at each fragment’s end. The effect importer omitted the initial burst because it saw the later triggers.",
+      "why": "The destruction of a pod should produce the right effects once at the pod and again when the fragments expire.",
+      "detail": "An isolated rebuild restored the first flash and sound across the nine types. Checking for duplicate playback and verifying the later sounds separately. The ship and lighting tables stayed unchanged in this version."
     }
   ],
   "log": [
@@ -12401,6 +12423,10 @@
     {
       "at": "2026-12-23T08:21:26Z",
       "what": "Now: Landing 74 testing. Chrome recovered through jump three. Four gameplay fixes passed together. Checking the invasion HUD and host restarts. Build 101 is live."
+    },
+    {
+      "at": "2026-12-23T08:51:58Z",
+      "what": "Imported 5 items from tl-1223-hud.json (2 added, 3 updated): The second Chrome run identified the leave response. Both crew HUD failures now have passing tests and the new collision cases passed on a second machine."
     }
   ],
   "playtest": {
