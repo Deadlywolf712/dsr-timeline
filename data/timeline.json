@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T16:16:12Z",
+  "updated": "2026-12-23T16:40:40Z",
   "now": {
     "at": "2026-12-23T16:16:12Z",
     "text": "Checking sector ownership after 216 storm sequences passed. Build 101 remains live."
@@ -5406,9 +5406,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "Two targeted changes cut estimated prediction allocations by 14.8% and 15.4% in two replay scenarios. The obstacle check avoids temporary iterators and the sector lookup reuses storage after a rewind.",
+      "state": "Reusing each barrier's existing corner radius brought the estimated prediction memory savings to 20.4% and 19.9% with the steering and sector lookup changes.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "The combined experiment passed 206 checks. The longer replay used 221 MB down from 259 MB across 11,073 updates. The second used 116 MB down from 137 MB across 5,848 updates. Both kept their update and correction counts. These are memory estimates. Playback and frame time still need validation."
+      "detail": "The 11,073-update replay dropped from 259.4 to 206.5 MB and the 5,848-update replay from 136.8 to 109.6 MB. Calls agreed at all 24 measured points. All 108 related tests passed. Separate simulation and recording comparisons are running without the extra profiler. The player frame rate has not been measured."
     },
     {
       "id": "rules-independent-recheck",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Checked every original layout file for Escape Run, Conquest and Freeplay. All 84 master entries, 177 sector placements and 2,043 eligible template choices matched the build data.",
+      "state": "The 473 named Needle default settings in the local rules ledger agree with the values read from the supplied game module. Also checked how the simulator uses several scoring settings.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "All 18 Escape Run, 11 Conquest and one Freeplay layouts were read independently. The checker caught all 1,446 altered fields. The live map builder treats some sector ownership values differently. The review now follows these through the scanner and game rules."
+      "detail": "All 720,900 kill awards, 8,010 capture awards, 4,002 XP totals and 48,668 time bonuses in the comparison matched. Altering the level multiplier, the critical battery award and the medal rounding made all three tests fail. This covers the default values and those formulas. The events that trigger awards have separate checks."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The second storm map passed all 216 possible sequences of three switch draws. Six produced no enemy groups, 102 produced one, 102 produced two and six produced three.",
+      "state": "The Escape Run maps contain the correct owners, but the scanner showed the wrong team on all 73 sectors at the tested point before the capital ship takes over its sector.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "Each of the six switches counts, even the three that send no ships. The test follows real game updates, forcing only the timer expiries and draw inputs. The links of all 30 switches across the six Crisis ship sectors were also checked against the original packages. The first storm map has comets without enemy waves."
+      "detail": "Across 18 layouts, 50 Hunter sectors and 18 ship sectors appeared neutral. Five Discovery starts appeared as the Drifters. The original uses the sector owner where there are no capture points. The repair needs to preserve ordinary spawn placement and the later home indicator."
     },
     {
       "id": "ui-second-computer",
@@ -12625,6 +12625,10 @@
     {
       "at": "2026-12-23T16:16:12Z",
       "what": "Now: Checking sector ownership after 216 storm sequences passed. Build 101 remains live."
+    },
+    {
+      "at": "2026-12-23T16:40:40Z",
+      "what": "Imported 3 items from tl-1223-rewards-1027.json (3 updated): The scanner lost the team information already present in the map data. The scoring formulas matched the tested outcomes. Three changes cut temporary prediction memory by about a fifth in two replays."
     }
   ],
   "playtest": {
