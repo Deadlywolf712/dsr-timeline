@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T06:35:22Z",
+  "updated": "2026-12-23T06:48:26Z",
   "now": {
     "at": "2026-12-23T06:35:22Z",
     "text": "Build 101 is the last verified playtest. Preparing Landing 74. Reproducing lost crew progress after a host restart and checking how players return after a reload."
@@ -5405,10 +5405,10 @@
       "area": "graphics-and-speed",
       "since": "2026-12-22",
       "size": "large",
-      "title": "Make each simulation step cheaper with exactly the same results",
-      "state": "Five isolated changes matched 46,410 sampled hashes apiece. The last test group for the preparation change finished with 1,875 passes. The changes still need a combined replay and timing check.",
-      "why": "A cheaper step leaves more time for drawing on a modest laptop and more room on the match server.",
-      "detail": "The individual 12 versus 12 trials spent roughly 4 to 12 percent less time per simulation step. The effects overlap. Only a measured result for the combined version can establish what a player or server gains."
+      "title": "Measure all five simulation changes together",
+      "state": "The combined version matched all 46,410 sampled hashes and reproduced five recorded matches twice. All 71 focused checks and both TypeScript checks passed. In the 12 versus 12 benchmark the median step fell from 3.02 to 1.93 ms.",
+      "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
+      "detail": "Across 16 paired rounds per scenario the CPU reduction was 37.3 percent in Conquest and 12.8 and 14.4 percent in two other tests. In Conquest the 99th percentile dropped from 9.53 to 8.35 ms. It rose slightly in the other two. These measurements cover the simulation alone. Live prediction and frame pacing still need verification."
     },
     {
       "id": "rules-independent-recheck",
@@ -12339,6 +12339,10 @@
     {
       "at": "2026-12-23T06:35:22Z",
       "what": "Now: Build 101 is the last verified playtest. Preparing Landing 74. Reproducing lost crew progress after a host restart and checking how players return after a reload."
+    },
+    {
+      "at": "2026-12-23T06:48:26Z",
+      "what": "Imported 1 items from tl-1223-step.json (1 updated): The five simulation changes now run together in a test build. All replay samples matched. The first 12 versus 12 benchmark used 37 percent less CPU per step. Playable client tests still follow."
     }
   ],
   "playtest": {
