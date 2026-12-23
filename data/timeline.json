@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T09:20:47Z",
+  "updated": "2026-12-23T09:47:44Z",
   "now": {
     "at": "2026-12-23T09:20:47Z",
     "text": "Landing 74 testing. All six jumps finished in Chrome. Testing the combined service and checking replays on two processors. Build 101 remains live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "A six-jump Escape Run finished in Chrome, including a live transfer between two local test hosts. Four gameplay fixes account for the changed match recordings. The integrated build is in verification.",
+      "state": "Landing 74 is in combined testing. The host, page, service, HUD and gameplay corrections are together. The latest public playtest is Build 101.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The original hosts, sign-in and asset service are still on Build 101. Landing 74 needs the combined service checks, independent replays, browser comparisons and release verification. Ship and outpost artwork is being checked separately."
+      "detail": "Both test servers agree on the new recordings. Checking three browser engines, a scripted leaderboard match and the recovery of a crew whose service refuses a result. Ship and outpost previews remain separate."
     },
     {
       "id": "net-recovery-contact",
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "The earlier candidate has been superseded. Recording the current simulation for comparison in Node, Chromium, Firefox and WebKit. Build 101 remains the live playtest.",
+      "state": "The 9900X and Xeon produced identical recordings for four matches, including a 24-player fight. All 14,660 player input frames stayed the same. Node matched every replayed step.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "The same four gameplay changes explain all changed recordings. The revised rules repeat exactly. The full suite and four-engine comparison still have to pass on the new candidate."
+      "detail": "The revised gameplay changes the world those inputs produce. In the input stream only the state checks changed, at 237 of 241 checkpoints. Chromium, Firefox and WebKit are replaying the same four matches. The menu benchmark still plays its original fixed recording through all 97 checkpoints."
     },
     {
       "id": "crew-door-hold102",
@@ -5461,9 +5461,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "The new test caught another race. A pilot who boarded while the host reported another arrival could be missing from the next poll. The revised channel sends both arrivals first. All 125 related tests passed.",
+      "state": "The integrated server and client passed 1,012 tests in 68 files, both TypeScript checks, and five separate tests against the real local account service.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "The account service passed 1,307 checks with seven excluded on Windows. The host passed 1,000 additional simulated crew sequences. The next checks use the combined host, page and account service."
+      "detail": "The earlier server tests missed a pilot boarding during a slow reply. The old code polled after the first pilot and before the second. The current code reported both pilots before the poll. The live service still runs the previous release."
     },
     {
       "id": "net-compression-proof-1223",
@@ -5497,6 +5497,17 @@
       "state": "Nine cargo variants now create the initial flash and sound. The fragments use their own end positions for the later blasts. The combined effects and audio run passed 248 tests and both TypeScript checks.",
       "why": "The destruction of a pod should produce the right effects once at the pod and again when the fragments expire.",
       "detail": "The old particle and sound checks both reproduced the missing burst. The revised checks cover duplicate playback, shared worker messages, a change of match and stale cues. The ship effects and lighting tables were rebuilt separately and remained unchanged. The artist’s sound choices are untouched."
+    },
+    {
+      "id": "stats-script-1223",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-23",
+      "size": "small",
+      "title": "Verify credit and rankings through a real four-pilot match",
+      "state": "Two flaws in the test stopped it before scoring. It acknowledged tick zero long after the match began. Once the controls worked, an enemy scout killed the pilot who was supposed to capture the station.",
+      "why": "The leaderboard test needs to prove the service credited the right pilot and ship, including both players on each split screen.",
+      "detail": "The test clients now acknowledge views they actually decoded. A trial with the four idle pilots closer to their home defenses completed the match without changing combat rules. Checking individual statistics, capture credit and the leaderboard page next."
     }
   ],
   "log": [
@@ -12439,6 +12450,10 @@
     {
       "at": "2026-12-23T09:20:47Z",
       "what": "Now: Landing 74 testing. All six jumps finished in Chrome. Testing the combined service and checking replays on two processors. Build 101 remains live."
+    },
+    {
+      "at": "2026-12-23T09:47:44Z",
+      "what": "Imported 4 items from tl-1223-boards.json (1 added, 3 updated): Both processors produced identical four-match recordings. The integrated host and account checks passed. Repairing the leaderboard test and running the browser comparisons."
     }
   ],
   "playtest": {
