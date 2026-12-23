@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T16:40:41Z",
+  "updated": "2026-12-23T17:05:10Z",
   "now": {
     "at": "2026-12-23T16:40:41Z",
     "text": "Checking the scanner and crew saves. Scoring checks passed. Build 101 remains live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Build 101 was healthy on the live server. The release candidate passed both gateway rehearsals. Full server tests continue and the browser check is waiting for a quiet desktop.",
+      "state": "Build 101 is live. After the full suite and focused retest, 28,381 checks passed and 192 were skipped. The server graphics check passed all seven scenes. The packaged client still needs a successful browser run.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The game, login and background services responded, the certificate was trusted and transport responded as expected. The browser test now checks available memory before and during play. It can stop on low memory and suppress another launch. The game package and its loading deadline are unchanged."
+      "detail": "Nine failures came from older HTTP test sites, one from a new prediction hook and one from compression timing. All 11 passed on retest. Six clients received all 6,024 pieces with no fallback. Only tests and notes changed between runs. Both TypeScript checks passed. The desktop is still busy."
     },
     {
       "id": "net-recovery-contact",
@@ -5406,9 +5406,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "Reusing each barrier's existing corner radius brought the estimated prediction memory savings to 20.4% and 19.9% with the steering and sector lookup changes.",
+      "state": "The three changes that saved about one fifth of temporary prediction memory matched all 46,410 simulation hash rows. Each of five reference matches produced identical data on two recordings.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "The 11,073-update replay dropped from 259.4 to 206.5 MB and the 5,848-update replay from 136.8 to 109.6 MB. Calls agreed at all 24 measured points. All 108 related tests passed. Separate simulation and recording comparisons are running without the extra profiler. The player frame rate has not been measured."
+      "detail": "This includes duel, 12 versus 12 Conquest, Escape Run, a capital visit and split screen. Median CPU cost was within normal variation in three side-by-side tests. The next test follows one browser from its first game through voting and loading a second game."
     },
     {
       "id": "rules-independent-recheck",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The Escape Run maps contain the correct owners, but the scanner showed the wrong team on all 73 sectors at the tested point before the capital ship takes over its sector.",
+      "state": "The scanner change passed 96 checks. All 73 Escape Run sector marks now use the right team at the sampled point. None of the terrain markers showed a wrong team in that repeat.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "Across 18 layouts, 50 Hunter sectors and 18 ship sectors appeared neutral. Five Discovery starts appeared as the Drifters. The original uses the sector owner where there are no capture points. The repair needs to preserve ordinary spawn placement and the later home indicator."
+      "detail": "This covers all 18 layouts, including the five Discovery starts and 50 Hunter sectors. The scanner marks were compared with the authored owners and the default owner decoded from the original game. This is a data and simulation check. Visual review in a browser is separate."
     },
     {
       "id": "ui-second-computer",
@@ -5551,7 +5551,7 @@
       "title": "Avoid taking back hits from a pilot whose ship has already died",
       "state": "In six additional fights the client took back 3 of 659 hit markers at 100 ms and 4 of 683 at 150 ms. Both were under 1%. The earlier six fights at 200 ms reversed 23 of 523 (4.4%).",
       "why": "A pilot can see damage numbers for a shot that the server never fired. The release goal is fewer than 5% of shown hits retracted on a clean 100 ms connection.",
-      "detail": "The original 100 ms trial went from 18 of 346 to 1 of 329. The original 150 ms trial went from 25 of 805 to 15 of 795. These are one pilot’s own shot markers in scripted matches. A fight with no shown shots contributed no markers to the new 100 ms figure."
+      "detail": "The first 100 ms trial improved from 18 of 346 to 1 of 329. At 150 ms it went from 25 of 805 to 15 of 795. These count one pilot’s own markers in scripted matches. The new observer test held only the later shot and preserved all event columns and the full state hash. An injected event flag failed the test."
     },
     {
       "id": "net-remote-cue-1223",
@@ -12633,6 +12633,10 @@
     {
       "at": "2026-12-23T16:40:41Z",
       "what": "Now: Checking the scanner and crew saves. Scoring checks passed. Build 101 remains live."
+    },
+    {
+      "at": "2026-12-23T17:05:10Z",
+      "what": "Imported 4 items from tl-1223-guard-1031.json (4 updated): All 11 failed cases passed after targeted checks. The scanner team fix passed its first 96 tests. Five recorded scenarios and the full simulation hash stayed unchanged in the prediction memory experiment."
     }
   ],
   "playtest": {
