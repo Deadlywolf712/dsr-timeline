@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T13:30:21Z",
+  "updated": "2026-12-23T13:54:56Z",
   "now": {
     "at": "2026-12-23T13:30:21Z",
     "text": "16 more capital ship checks passed. Tracing a repeated sound and checking memory in full fights."
@@ -4185,9 +4185,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Remove temporary allocations during position corrections",
-      "state": "Found a repeatable allocation spike the first time a correction crosses the boundary between +180 and -180 degrees. One change made both ship and projectile corrections measure zero in this test.",
+      "state": "The two heading tests and the 795-swap match measured zero correction bytes after the fixes. A second test exposed occasional setup work the first time the engine remaps object numbers.",
       "why": "Creating objects at that point can add garbage collection work while a frame is waiting to be drawn.",
-      "detail": "Over 4,000 corrections each, the prior loops sampled 2,340,704 bytes for ships and 1,455,072 for projectiles. The revised loops gave the same angles in 1,000,232 comparisons. Both the original axis and snap cases passed. The larger fight tests are still running."
+      "detail": "A single late rename could make the next 4,000 muzzle offset calculations allocate about 3 MB in a controlled test. Keeping the same lookup on empty and populated tables eliminated that spike. Isolating the smaller, one-time cost of preparing the runtime itself."
     },
     {
       "id": "gpu-frustum-work",
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Build 101 remains live. The full run on the earlier candidate finished with 28,280 passing and 27 failing checks. The failures spanned 11 files. Six files passed after repairs.",
+      "state": "All 107 checks in the focused run and both TypeScript checks passed. The longer hit-marker checks also met their target in separate match trials. Build 101 remains live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The five longer checks cover hit reversals, two correction memory paths, snapshot size and an extra remote firing sound. The updated code needs a fresh full run after the targeted repairs. The previous stage also repeated the 46,410-line simulation check and two independently recorded match histories."
+      "detail": "The candidate still needs the complete suite, recordings on four engines, package coverage and deployment verification. A separate experiment is reducing temporary memory during shield recharge."
     },
     {
       "id": "net-recovery-contact",
@@ -4884,14 +4884,14 @@
     },
     {
       "id": "net-bandwidth-cost",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-20",
       "size": "medium",
       "title": "Compare update cost and server traffic after the collision changes",
-      "state": "A 6-on-6 test used about 12 more bytes per update than its guard allowed. The 12-on-12 sample was also slightly larger. Tracing the changed packet contents.",
+      "state": "Traced the entire increase in the two sampled views to the new movement rule near fixed defenses. All 216 packets matched Build 101 when that rule alone was switched off.",
       "why": "Extra CPU cost can delay updates even with no increase in packet size.",
-      "detail": "Over 108 changes to a single view, the totals rose from 74,874 to 76,211 bytes and from 78,482 to 78,700 bytes. The free-flight field stayed at 95,964 bytes. Comparing the same battles with individual AI changes switched on and off. These are specific views, separate from actual network usage in a full game."
+      "detail": "Compared with Build 101, 108 updates added 1,314 bytes for six per team and 218 bytes for twelve per team. The latter is about two bytes per update. The camera path and free-flight sample were unchanged. The tests use the newly measured totals with the same small margin as before."
     },
     {
       "id": "net-station-memory",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "16 additional visit checks passed. All 11 Conquest layouts preserved their 35 arrival choices, including repeated sites and the layout with none. Checked all four hull sensors.",
+      "state": "Reviewed 53 observations about visiting a Conquest battle. 29 have scenario evidence and three more have code evidence. Six are partial, 11 use a different service or rule, three fall outside current play and one needs unavailable production settings.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "For each of the four ship classes a six-seat crew went through interrupted loading, ticket suspension, arrival and drive recharge. Both home teams and the crew saw the expected banner and clock. The ship appeared 181 updates after opening and began charging 299 updates later. These checks use the simulation and HUD model. The broader rule and art review continues."
+      "detail": "This is the visit group of seven. All 11 layouts retained 35 choices. The four classes passed the six-seat arrival scenario. The current service checks original crew membership and avoids sending ships to a map with no arrival site. Its reservation defaults also differ. The order and look of arrival effects need separate visual checks."
     },
     {
       "id": "ui-second-computer",
@@ -5450,9 +5450,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "A test for repeatable math found five powers of two in the drag calculation. Multiplication now gives the same five bit patterns without using the exponent operator.",
+      "state": "The historical collision query checker runs again. Across 15 archived matches and 79,140 updates it compared 58,730,113 query results with zero differences. The independent archive replay also passed.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "All 108 targeted checks for drag, effects and the startup HUD passed. The repaired asteroid benchmark compared immediate and deferred collision bounds over 24 steps. The test ran the old and new paths and got the same state and events as the server. A separate older optional query checker still needs work to load the versions it was designed to compare."
+      "detail": "The recordings use their original simulator revisions and matching test drivers. The checker caught the inserted errors in a tied collision and a surface direction. This validates the historical transition. The modern solver needs its own checks, and the historical runs cannot prove original-game parity."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5544,25 +5544,25 @@
     },
     {
       "id": "net-after-death-1223",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-23",
       "size": "large",
       "title": "Avoid taking back hits from a pilot whose ship has already died",
-      "state": "The revised code repeated the prototype result in all six 100 ms fights. It retracted 1 of 329 hit markers (0.3%). The earlier code retracted 18 of 346 (5.2%).",
+      "state": "The six clean 100 ms fights improved from 18 reversals in 346 markers to 1 in 329. At 150 ms the same six fights improved from 25 in 805 to 15 in 795. Both are below the 5% goal.",
       "why": "A pilot can see damage numbers for a shot that the server never fired. The release goal is fewer than 5% of shown hits retracted on a clean 100 ms connection.",
-      "detail": "All 328 lasting markers kept their exact frame, position, target, projectile and damage. The server counted 336 shots landing in both runs. That figure includes hits the local prediction did not show. Now checking 150 and 200 ms separately."
+      "detail": "The 100 ms comparison preserved the exact frame, position, target, projectile and damage of all 328 lasting markers. The 150 ms counts left 780 lasting markers both times. These samples measure a pilot’s own shot feedback. They do not measure the entire prediction system."
     },
     {
       "id": "net-remote-cue-1223",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-23",
       "size": "medium",
       "title": "Prevent a second gun sound when part of a snapshot is missing",
-      "state": "In one close fight, the client heard a weapon twice for a single server shot. I traced the second cue to a missing network packet.",
+      "state": "Fixed the extra weapon cue. The repeat fight heard all 36 remote shots and 108 impacts once, with one correct death cue and zero false sounds.",
       "why": "A player can hear an extra shot in a crowded fight. Genuine rapid shots from the same gun still need separate cues.",
-      "detail": "The shot fired on update 299. An incomplete update 300 reused the gun from update 298, then played the shot again on 301. Testing a change that accounts for the age of that particular weapon. The original test also heard all 36 real shots and 108 impacts."
+      "detail": "An incomplete update borrowed a gun from two updates earlier. The client now checks the age of that particular weapon when matching its shot. The added tests preserve genuine quick shots, each seat, replacement ships and complete updates. The audio choices and network messages are unchanged."
     }
   ],
   "log": [
@@ -12577,6 +12577,10 @@
     {
       "at": "2026-12-23T13:30:21Z",
       "what": "Now: 16 more capital ship checks passed. Tracing a repeated sound and checking memory in full fights."
+    },
+    {
+      "at": "2026-12-23T13:54:56Z",
+      "what": "Imported 7 items from tl-1223-cues-and-history.json (4 updated, 3 moved): All 107 focused checks passed. Fixed a repeated weapon cue and traced the changes in bandwidth to the new steering rule. The historical query comparison is working again."
     }
   ],
   "playtest": {
