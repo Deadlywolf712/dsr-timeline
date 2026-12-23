@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T17:37:46Z",
+  "updated": "2026-12-23T18:07:34Z",
   "now": {
     "at": "2026-12-23T17:37:46Z",
     "text": "Escape upgrades and scanner tests passed. Tracing two slow frames at match start."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "All five browser runs finished a match, voted in the lobby, and played another minute in the next match. All four Windows-only release path checks passed. Build 101 remains live.",
+      "state": "A trace reproduced the short hitch just after the second match appeared. Four of five runs showed it. The browser kept calling the page on time while the game deferred frames waiting for earlier GPU work.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Three runs used the candidate and two used the memory experiment. All five showed 16.67 ms at the 99th percentile. One experiment run had two 50 ms gaps in the first 140 ms after the next match opened. The tests used an isolated server with hardware WebGPU. Checking the packaged game on Windows remains open."
+      "detail": "In each affected run the queue recorded two deferred refreshes and a timeout. The page had around four milliseconds of work at that point and the simulation worker was on time. Testing a limit on extra frames drawn while the loading screen still covers a seated player. Build 101 stays live."
     },
     {
       "id": "net-recovery-contact",
@@ -5406,9 +5406,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "The prediction measurements now count each path through the objective check. All 88,749 measured prediction queries in the two replays ended at the distance test. Close hulls need a separate workload.",
+      "state": "With JavaScript optimization active, three repeats per version showed 23.3% and 23.0% less temporary prediction memory. The steering and storage changes passed 397 checks and both type checks.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "The earlier allocation guard pauses JavaScript optimization. Its warm-up had no objective queries. Running with the optimizer active reduced the cost attributed to this check from 14.0 MB to 0.89 MB in one sample. I am repeating normal runs and checking a separate close-contact case before deciding what to keep."
+      "detail": "The longer replay fell from a median 145.6 to 111.7 MB and the shorter from 79.6 to 61.3 MB. All update and correction counts agreed. Separating distant objective checks from close contacts also helped in a focused stress case. The extra rounding changes remain outside the game."
     },
     {
       "id": "rules-independent-recheck",
@@ -5450,9 +5450,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The historical collision query checker runs again. Across 15 archived matches and 79,140 updates it compared 58,730,113 query results with zero differences. The independent archive replay also passed.",
+      "state": "Four test environments agreed on all 7,372,800 translated sector edge checks and 241 timer settings. The game also returned the expected answers with the warp sector enabled and with it disabled.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The recordings use their original simulator revisions and matching test drivers. The checker caught the inserted errors in a tied collision and a surface direction. This validates the historical transition. The modern solver needs its own checks, and the historical runs cannot prove original-game parity."
+      "detail": "Two independent implementations in C and Python produced the same ordered answers as the game on both test servers. The cases move a point by fractions of the spacing between adjacent floating-point values around each side. This checks the geometry and timer arithmetic. The historical replay check remains separate."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -12649,6 +12649,10 @@
     {
       "at": "2026-12-23T17:37:46Z",
       "what": "Now: Escape upgrades and scanner tests passed. Tracing two slow frames at match start."
+    },
+    {
+      "at": "2026-12-23T18:07:34Z",
+      "what": "Imported 3 items from tl-1223-frames-1039.json (3 updated): Traced the two opening frame gaps to the queue for unfinished GPU work. Four machines agreed on the sector boundaries. The prediction memory savings held with JavaScript optimization active."
     }
   ],
   "playtest": {
