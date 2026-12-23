@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-22T07:02:07Z",
+  "updated": "2026-12-23T04:56:42Z",
   "now": {
     "at": "2026-12-22T07:02:07Z",
     "text": "Finishing the checks for Escape Run crews who lose their connection, and polishing the ship and outpost models."
@@ -5373,9 +5373,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "A pilot who drops, reloads or comes back late around a jump keeps their place and their own upgrades, or is told where the crew went. A rehearsal with the real account service and real waiting times passed all 12 checks. The same rehearsal in a real browser is still to come.",
+      "state": "In a real browser the line failed between two jumps, the page came back by itself and played the next jump. Two independent reviews then looked for gaps. The fixes from the first are done and tested. The fixes from the second are being written. The reload case in the browser is still open.",
       "why": "One short connection loss at the wrong moment could cost a pilot their seat, or cost the crew a finished jump.",
-      "detail": "200 random crew histories with drops, returns, reloads and jumps settled every jump exactly once. A jump's result now always reaches the account service before the crew's departure, also after an outage. A crew that loses a pilot at the warp still returns to the lobby and does not travel on by itself. Not in a public build."
+      "detail": "The second review confirmed that about four seconds without the service while joining the next sector could give a place away, that the menu could stay signed out until a reload, and that in a very rare order of events a restarted host could lose a finished jump. The account service passed its 1,310 tests twice with the change it needs. Not in a public build."
     },
     {
       "id": "art-polish-ships-outposts",
@@ -5384,9 +5384,64 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Polish the 15 ship models and the outposts",
-      "state": "The soft, melted shading is fixed on copies of all 15 ships. The outposts, symmetry and a before and after comparison in the game come next.",
-      "why": "Between 16 and 44 percent of each ship's surface was shaded in the wrong direction, which blurred its edges.",
-      "detail": "Shape, triangle count, textures, hit sizes and shield sizes stay the same. Nothing changes in the game until the pictures look better."
+      "state": "The soft, melted shading is fixed on copies of all 15 ships, of the home base and of the medium outpost. The other structures stay as they are because the change brought nothing visible there. The last checks in the game are running.",
+      "why": "Between 6 and 16 percent of each ship's surface was shaded in the wrong direction, which blurred its edges.",
+      "detail": "Correction: an earlier version of this entry said 16 to 44 percent. That was a counting mistake. Shape, textures, hit sizes and shield sizes stay the same. Nothing changes in the game until the pictures look better."
+    },
+    {
+      "id": "ship-guns-seven",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-22",
+      "size": "medium",
+      "title": "Real gun models for seven ships",
+      "state": "Eight turning guns on seven ships were drawn as plain grey stand-ins. Each has a small model of our own now, in its ship's own material. One review round is done and its findings are fixed. A last look in the game is running.",
+      "why": "They were the most unfinished part of these ships.",
+      "detail": "At most 700 triangles a gun. Where a gun turns and where its shots start stay the same. Not in the game yet."
+    },
+    {
+      "id": "cheaper-step-identical",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-22",
+      "size": "large",
+      "title": "Make each simulation step cheaper with exactly the same results",
+      "state": "Five separate improvements each match the old results on all 46,410 sampled hashes. In a 12 v 12 match each takes between 4 and 11 percent off the time of a step on the test server. They are not joined yet, so the combined gain is not known.",
+      "why": "A cheaper step leaves more time for drawing on a modest laptop and more room on the match server.",
+      "detail": "Median time per step against the old code: 0.89, 0.89 to 0.91, 0.90 to 0.91, 0.93 and 0.95 to 0.96. The same code measured against itself stayed within 1 percent of 1.00. Next: join the five, attack the result with matching pairs of matches, measure again."
+    },
+    {
+      "id": "rules-independent-recheck",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-22",
+      "size": "large",
+      "title": "Test the claim that no original rule is missing",
+      "state": "A random sample of the original's code and rule files is being compared again with our game by readers who did not write either list. After about 230 single checks nearly all hold. Nine small differences were found so far. A second reader still has to confirm each one.",
+      "why": "The lists of covered rules were written by the same people who built the rules.",
+      "detail": "Finds so far: two kinds of AI ship do not dodge bullets that are about to hit their shield, some lights on the ability slots are missing (a slot turns red while it reloads or where a probe cannot be placed), a small ore pod breaks without its own blast sound, and the mining station's core lacks one outline. Physics gets the same check next."
+    },
+    {
+      "id": "capital-ship-blind-check",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-22",
+      "size": "large",
+      "title": "Compare the capital ship's whole sequence with the original, event by event",
+      "state": "Seven readers write down what the original does without looking at our version. A recorder for our own jumps is nearly finished. The comparison itself has not started.",
+      "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
+      "detail": "Deliberate differences are listed separately. A second reader attacks every difference and a random part of the matches, and the same events are then looked for in the real game."
+    },
+    {
+      "id": "ui-second-computer",
+      "lane": "to-do",
+      "area": "interface",
+      "since": "2026-12-22",
+      "size": "large",
+      "title": "Replace the placeholder look of the remaining screens",
+      "state": "About 14 of 41 screens and HUD pieces still have a placeholder look. A separate job with its own copy of the project is prepared. It starts with the upgrade screen picked on 4 November.",
+      "why": "It can run beside the work on rules, physics and the network without touching the same files.",
+      "detail": "Each screen gets two or three looks to pick from. What a screen shows, and when, stays the same."
     }
   ],
   "log": [
@@ -12257,6 +12312,10 @@
     {
       "at": "2026-12-22T07:02:07Z",
       "what": "Now: Finishing the checks for Escape Run crews who lose their connection, and polishing the ship and outpost models."
+    },
+    {
+      "at": "2026-12-23T04:56:42Z",
+      "what": "Imported 7 items from tl-1223-0445.json (5 added, 2 updated): Crews coming back after a lost connection: played in a real browser, second review under repair. New: a cheaper simulation step, an independent re-check of the rules and of the capital ship, guns for seven ships. Corrected a wrong figure about the ship models."
     }
   ],
   "playtest": {
