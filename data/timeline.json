@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T07:11:56Z",
+  "updated": "2026-12-23T07:33:03Z",
   "now": {
     "at": "2026-12-23T07:11:56Z",
     "text": "Build 101 is live. The Landing 74 candidate matched 25,546 simulation steps and 12,639 predicted states. Verifying crew recovery after outages."
@@ -5373,31 +5373,31 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "In 16 controlled connection scenarios the previous page failed 12. The revised page passed all 16. It retries short outages, signs the affected local player back in and protects the seat when another tab takes over.",
+      "state": "The host passed 12 interrupted crew sequences, including the case that lost a completed jump. Disabling only the new restart check brought back the same six failures. The repaired page also passed all 16 sign-in and recovery checks.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
-      "detail": "The three previously failing sign-in and simulation-boundary checks passed. A real browser previously reached jump two after disconnecting, then timed out on reload. Full browser recovery and service-side replay of a completed jump remain open. Nothing from this batch is live."
+      "detail": "The service passed 165 focused checks after two fixes for late departures and long outages. The browser still needs to complete the reload through the third jump on the combined code. The live playtest is unchanged."
     },
     {
       "id": "art-polish-ships-outposts",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "graphics-and-speed",
       "since": "2026-12-22",
       "size": "large",
       "title": "Polish the 15 ship models and the outposts",
-      "state": "All 15 ship shading previews and two outpost types have been prepared. Five ship previews also explore mirrored geometry. Fleet packaging, final visual comparisons and performance checks remain open.",
-      "why": "Between 6 and 16 percent of each ship's surface was shaded in the wrong direction, which blurred its edges.",
-      "detail": "An earlier estimate of 16 to 44 percent was a counting error. The measured range was 6 to 16 percent. Check team lighting, texture detail, hit sizes, shields and rendering cost before changing the playable models."
+      "state": "All 15 ship previews match the new fleet list. Their three embedded texture maps are unchanged. Five have revised geometry. The combined fleet has 87,479 triangles, up from 85,199. Vertex count went from 70,409 to 108,109.",
+      "why": "Incorrect shading affected 6 to 16 percent of the measured surface. Sharper edges can require extra vertices even when the triangle count stays close.",
+      "detail": "The corrected models still need the rendering and gameplay checks together. Home base and medium outpost are in review. Original hit and shield sizes must stay fixed."
     },
     {
       "id": "ship-guns-seven",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "graphics-and-speed",
       "since": "2026-12-22",
       "size": "medium",
       "title": "Real gun models for seven ships",
-      "state": "Eight replacement guns on seven ships have passed one review. The moving-match inspection was interrupted. It still needs to be completed on the chosen hulls.",
+      "state": "All seven hulls used by the eight new guns have the expected texture maps and lighting masks. Checking clearance against the updated geometry and verifying how the guns look while moving.",
       "why": "They were the most unfinished part of these ships.",
-      "detail": "Refresh the gun clearance data against the final models, then verify tracking and shot origins. The public build still has the earlier models."
+      "detail": "The gun and hull branches both changed the clearance table. A new table must be measured from the same models that will be delivered. This work remains outside the live build."
     },
     {
       "id": "cheaper-step-identical",
@@ -5453,6 +5453,17 @@
       "state": "The earlier comparison covered known cases. A separate sample for overlooked physics behavior is next.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
       "detail": "Use fresh input cases, separate differences in contact order from changes a pilot would see, and check what happens after saving and restoring a match. Retest approved differences against the reason for keeping them."
+    },
+    {
+      "id": "crew-seat-transfers-1223",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-23",
+      "size": "medium",
+      "title": "Keep an active seat through a delayed departure or service outage",
+      "state": "A late departure could evict a pilot who had already joined again. During a long outage the service could also mark a flying pilot as absent. Both failures were reproduced against the previous service.",
+      "why": "A short network failure or slow response must not take a ship away from its current pilot.",
+      "detail": "The candidate checks which admission the departure belongs to, and lets the returning host report admissions before it gives up unused tickets. Both individual and split-screen reservations are covered. Testing uses a temporary local database."
     }
   ],
   "log": [
@@ -12355,6 +12366,10 @@
     {
       "at": "2026-12-23T07:11:56Z",
       "what": "Now: Build 101 is live. The Landing 74 candidate matched 25,546 simulation steps and 12,639 predicted states. Verifying crew recovery after outages."
+    },
+    {
+      "at": "2026-12-23T07:33:03Z",
+      "what": "Imported 4 items from tl-1223-crew.json (1 added, 1 updated, 2 moved): Replayed the previously lost jump and confirmed all six affected sequences fail again without the restart fix. Checked the new fleet files separately from the live game."
     }
   ],
   "playtest": {
