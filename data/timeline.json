@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T14:58:28Z",
+  "updated": "2026-12-23T15:26:42Z",
   "now": {
     "at": "2026-12-23T14:58:28Z",
     "text": "Four engines agreed on every replay update. Package and gateway checks are running."
@@ -3008,9 +3008,9 @@
       "since": "2026-11-23",
       "size": "small",
       "title": "Verify November backend and deploy hardening before next deploy",
-      "state": "The game now requires a secure origin for credentialed release checks. An older test site still used plain HTTP, so it stopped before it could verify which gateway was running.",
+      "state": "The HTTPS test site restored gateway and certificate verification. The combined fix passed 225 checks on Linux and 35 on Windows. Both the Rust and Go gateways passed all 96 local service checks.",
       "why": "Covers social limiter overflow, Discord sign-in flow cap, migration warnings, 31 backend fixes, and release rollback and verification checks.",
-      "detail": "I switched the local test site to HTTPS with a temporary certificate trusted only by its test process. The four checks are queued again. The Rust gateway passed 132 tests. The Go suite and 24 linked checks passed."
+      "detail": "Three tests now share one disposable HTTPS site. Only the test process trusts its certificate. The checks require the expected test cookie on the exact origin. Production settings are unchanged."
     },
     {
       "id": "tools-fx-frame-garbage-sampler",
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The new build is packaged locally. All four engines agreed across 14,660 updates. The larger test run found four failures in one gateway test. Build 101 remains live.",
+      "state": "Build 101 is live. All 16,246 files in the candidate passed their hash checks, and both local gateways passed. The full suite and browser checks are still in progress.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The 9900X and Xeon produced identical recordings. The package lists 16,246 files and no missing assets. The browser coverage run still needs to check what each scene actually requests. The full suite spans 19 test groups."
+      "detail": "While the gateway tests have a verified fix, one compression worker ran late or was unavailable for a single piece. All six clients still received byte-identical messages. A second machine matched all 6,024 pieces with no fallback. An uninstrumented repeat is queued on the first server."
     },
     {
       "id": "net-recovery-contact",
@@ -4891,7 +4891,7 @@
       "title": "Compare update cost and server traffic after the collision changes",
       "state": "Traced the entire increase in the two sampled views to the new movement rule near fixed defenses. All 216 packets matched Build 101 when that rule alone was switched off.",
       "why": "Extra CPU cost can delay updates even with no increase in packet size.",
-      "detail": "Compared with Build 101, 108 updates added 1,314 bytes for six per team and 218 bytes for twelve per team. The latter is about two bytes per update. The camera path and free-flight sample were unchanged. The tests use the newly measured totals with the same small margin as before."
+      "detail": "The new 12-on-12 view used 218 extra bytes across 108 updates, about two bytes per update. Six per side added 1,314 bytes in that window. An independent check with the old steering restored all 216 earlier packets. The separate compression check compares each client’s complete message stream."
     },
     {
       "id": "net-station-memory",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Reviewed 53 observations about visiting a Conquest battle. 29 have scenario evidence and three more have code evidence. Six are partial, 11 use a different service or rule, three fall outside current play and one needs unavailable production settings.",
+      "state": "The encounter review now checks 79 enemy group spawners directly against 17 original sector packages. All 469 count and time settings and 476 ordered ship links agreed.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "This is the visit group of seven. All 11 layouts retained 35 choices. The four classes passed the six-seat arrival scenario. The current service checks original crew membership and avoids sending ships to a map with no arrival site. Its reservation defaults also differ. The order and look of arrival effects need separate visual checks."
+      "detail": "Two groups on the second Discovery resource nebula map have counts and timers but no linked ships. The original packages have the same empty lists. The checker detected deliberate errors in count, timer, order and an extra link. These are data checks. The sequence of live enemy movement is a separate question."
     },
     {
       "id": "ui-second-computer",
@@ -12601,6 +12601,10 @@
     {
       "at": "2026-12-23T14:58:28Z",
       "what": "Now: Four engines agreed on every replay update. Package and gateway checks are running."
+    },
+    {
+      "at": "2026-12-23T15:26:42Z",
+      "what": "Imported 4 items from tl-1223-spawners-and-package.json (4 updated): Both gateway builds passed their isolated service checks. The encounter review checked 79 spawners against the original packages and confirmed two unusually empty groups."
     }
   ],
   "playtest": {
