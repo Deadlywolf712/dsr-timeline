@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T14:30:43Z",
+  "updated": "2026-12-23T14:58:27Z",
   "now": {
     "at": "2026-12-23T14:30:43Z",
     "text": "The 30-seat test held 60 updates per second. Checking replay results in four engines."
@@ -3008,9 +3008,9 @@
       "since": "2026-11-23",
       "size": "small",
       "title": "Verify November backend and deploy hardening before next deploy",
-      "state": "Verified all 16,246 file hashes in a production-sized local package. The previous package covered 6,356. All 184 focused checks passed on the revised release tools.",
+      "state": "The game now requires a secure origin for credentialed release checks. An older test site still used plain HTTP, so it stopped before it could verify which gateway was running.",
       "why": "Covers social limiter overflow, Discord sign-in flow cap, migration warnings, 31 backend fixes, and release rollback and verification checks.",
-      "detail": "The local layout reused 12,716 unchanged files from the previous build. A separate check read every file and compared it with the release manifest. This package predates the latest hit-marker work. Other November changes still need individual review."
+      "detail": "I switched the local test site to HTTPS with a temporary certificate trusted only by its test process. The four checks are queued again. The Rust gateway passed 132 tests. The Go suite and 24 linked checks passed."
     },
     {
       "id": "tools-fx-frame-garbage-sampler",
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The two server recordings agreed over all 14,660 simulation updates. Node, Firefox and Chromium repeated the results. WebKit is running. Build 101 remains live.",
+      "state": "The new build is packaged locally. All four engines agreed across 14,660 updates. The larger test run found four failures in one gateway test. Build 101 remains live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "One 92-second connected test held 60 updates per second with all 30 seats and zero lost simulation time. Three host updates exceeded 50 ms, so the average alone does not establish smoothness. The next build still needs the complete suite and package checks."
+      "detail": "The 9900X and Xeon produced identical recordings. The package lists 16,246 files and no missing assets. The browser coverage run still needs to check what each scene actually requests. The full suite spans 19 test groups."
     },
     {
       "id": "net-recovery-contact",
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "All four engines matched again after the drag change. Each replay kept the same initial state and every recorded field across 14,660 updates.",
+      "state": "Matched all four replays on Node, Chromium, Firefox and WebKit after the feedback, position and shield changes.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "Node, Firefox, Chromium and WebKit matched every step of four recorded battles with 49 tables, including raw values. The recording used the same controls, with only the build number updated. Both processors had generated identical recordings."
+      "detail": "The two server recordings matched each other byte for byte. Against the prior recordings, only the build number changed in each setup. All 241 periodic checks and 14,660 state hashes matched. Each engine reproduced the initial states and every subsequent row, including the raw results."
     },
     {
       "id": "crew-door-hold102",
@@ -5406,9 +5406,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "Separating shield recharge from ordinary health updates reduced temporary allocations across 11,073 predicted steps from 308 MB to 258 MB in paired tests. A later combined run measured 263 MB.",
+      "state": "The new shield logic passed the focused checks for health ordering and timing. The next investigation concerns the cost of deciding whether a player is inside an objective.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "When one empty shield started recharging among 96 ships, the focused memory test dropped from 60.4 MB to 0.44 MB over 4,000 updates. This measures temporary allocations with runtime compilation paused. The earlier combined simulation changes reduced median step time from 3.02 ms to 1.93 ms on one test machine."
+      "detail": "In a controlled 96-ship test the shield change reduced temporary allocations from 60.4 MB to 0.44 MB across 4,000 updates. In a complete replay sample, the prediction step fell from 308 MB to 263 MB. These are memory estimates, separate from visible frame times."
     },
     {
       "id": "rules-independent-recheck",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Reopened a skipped targeting-beacon test. Releasing without a lock already returned to idle. The test accidentally counted the time until a newly spawned enemy appeared on radar.",
+      "state": "The targeting-beacon checks now pass across the whole scan cycle. A deliberately broken cooldown failed both new tests. A separate review is checking enemy groups in Escape Run.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The replacement checks an already known enemy and all 17 phases of the scanner. The device starts locking on the next press and takes 15 updates after selecting its target. Verified the original release branch and scan timer. All 45 related checks passed, with no game behavior change."
+      "detail": "The earlier skipped test mixed the wait to detect a new enemy with lock time. The gun can begin a fresh lock immediately after a release with no target. Once selected, the target needs 15 updates to lock. The enemy-group review covers ship counts, route points, positions and timing."
     },
     {
       "id": "capital-ship-blind-check",
@@ -12593,6 +12593,10 @@
     {
       "at": "2026-12-23T14:30:43Z",
       "what": "Now: The 30-seat test held 60 updates per second. Checking replay results in four engines."
+    },
+    {
+      "at": "2026-12-23T14:58:27Z",
+      "what": "Imported 5 items from tl-1223-package-and-gateway.json (5 updated): All four engines reproduced the latest recordings. Both gateways passed. Correcting a test that still used HTTP and checking each part of the local release."
     }
   ],
   "playtest": {
