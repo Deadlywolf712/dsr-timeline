@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T11:37:42Z",
+  "updated": "2026-12-23T12:07:41Z",
   "now": {
     "at": "2026-12-23T11:37:42Z",
     "text": "Full-length capital ship clocks and 24 graphics scenes passed. Checking the combined build."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The full suite continues. The failed math, HUD warm-up and asteroid benchmark checks all passed focused reruns. Build 101 is still public.",
+      "state": "Four-engine replay and the two delayed boarding orders passed. The full game suite is still running. Build 101 remains live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The current candidate also includes the ship-credit correction and checks for resumed uploads. It must still pass combined verification and a packaged playtest before release."
+      "detail": "After the steering change an AI raider started an effect three updates earlier. The research station blast then drew four more quads. The tests now check that blast separately from its explosion and the rest of the picture. A prediction recording also changed and needs a comparison."
     },
     {
       "id": "net-recovery-contact",
@@ -5170,14 +5170,14 @@
     },
     {
       "id": "host-replay-102-stage",
-      "lane": "building",
+      "lane": "built",
       "area": "hosting",
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "Both test servers produced identical input recordings for the new build number. Every control and state hash matched the previous candidate across 14,660 updates. The four-engine comparison is running.",
+      "state": "All four engines matched again after the drag change. Each replay kept the same initial state and every recorded field across 14,660 updates.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "The new drag constants have the same binary values. Only the build number changed in the recorded input streams. All 241 state markers stayed intact."
+      "detail": "Node, Firefox, Chromium and WebKit matched every step of four recorded battles with 49 tables, including raw values. The recording used the same controls, with only the build number updated. Both processors had generated identical recordings."
     },
     {
       "id": "crew-door-hold102",
@@ -5511,14 +5511,14 @@
     },
     {
       "id": "hull-credit-1223",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-23",
       "size": "small",
       "title": "Stop inconsistent ship statistics from inflating the ship leaderboard",
-      "state": "The service passed 1,315 tests with seven machine-specific exclusions. The game host passed 209 checks after correcting a ship number that could wrap into an unrelated hull.",
+      "state": "The host checks passed. The account service passed 1,324 tests on Linux including all seven platform-specific checks omitted on Windows. Its one Windows-only test passed on Windows.",
       "why": "A ship should never claim more kills or ore than the whole flight. A bad ship breakdown should leave valid pilot scores and other flights intact.",
-      "detail": "The original bit mask treated an out-of-range type as a different ship. Three new checks caught it on the old host. Separate service tests caught extra credit at the highest balance, fractional time and inconsistent Fame. Valid pilot totals and rejoin rating inputs still count. These changes are staged."
+      "detail": "Three extra tests found limits in the proposed fix. The revised service handles a whole point at the maximum score, fractional flight times and an inconsistent category of Fame. All 36,288,001 possible whole tick counts through seven days rounded as expected. No stored player stats were edited."
     },
     {
       "id": "graphics-pipeline-check-1223",
@@ -5530,6 +5530,17 @@
       "state": "All 24 browser scenes passed. The renderer requested 4,172 pipelines. All were prepared, and none were created after the loading screen lifted.",
       "why": "Building a missing graphics pipeline during play can interrupt the picture.",
       "detail": "Includes split screens, HUD, MSAA, lower settings and mid-match quality drops on the test server. The median wait for shaders at the loading screen was 61 ms, with a maximum of 234 ms. This is one source of pauses. The result does not measure browser cleanup or network corrections."
+    },
+    {
+      "id": "party-joining-1223",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-23",
+      "size": "medium",
+      "title": "Let a Conquest squad mate board after the first pilot enters",
+      "state": "A slow menu poll could leave a pilot waiting until the seat expired. Fixed it for a follower arriving after the leader and a leader arriving after a follower.",
+      "why": "Matching the squad should reserve a place for every member. One player boarding should never make another look as if they were already playing.",
+      "detail": "Two real local squads tested opposite arrival orders. The old service told both waiting screens the match had already been joined. The updated service and menu code seated all four on the correct teams. After a full disconnect the old connection was refused, and the test pilot chose Rejoin party match for a fresh place on the original side. That option was enabled only in the local rehearsal."
     }
   ],
   "log": [
@@ -12512,6 +12523,10 @@
     {
       "at": "2026-12-23T11:37:42Z",
       "what": "Now: Full-length capital ship clocks and 24 graphics scenes passed. Checking the combined build."
+    },
+    {
+      "at": "2026-12-23T12:07:41Z",
+      "what": "Imported 4 items from tl-1223-boarding.json (1 added, 1 updated, 2 moved): Delayed squad members can now enter in either order on the test service. Four-engine replay passed again and the Linux service tests covered the platform checks."
     }
   ],
   "playtest": {
