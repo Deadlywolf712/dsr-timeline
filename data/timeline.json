@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T07:56:59Z",
+  "updated": "2026-12-23T08:21:24Z",
   "now": {
     "at": "2026-12-23T07:56:59Z",
     "text": "Landing 74 testing. All six jumps counted once during recovery. Checking a full page reload in Chrome, AI responses and shield height. Build 101 is live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Landing 73 is in main and Build 101 is live. The proposed Build 102 kept all six jumps through a simulated connection failure. A separate test is using the actual game page in Chrome.",
+      "state": "Chrome completed the reload through jump three. Four additional gameplay fixes passed together. Landing 73 is in main. Build 101 remains live while the next release is tested.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The host restart fixes still need to run with the updated page and service together. Other checks cover prediction under load, frame pacing, independent rules and physics checks, the full capital ship sequence and visual review of new models."
+      "detail": "Before release the combined build must protect crews through host restarts, preserve play across browsers, and pass the network and performance checks. Reviews of the capital ship sequence, rules, physics and visuals are continuing."
     },
     {
       "id": "net-recovery-contact",
@@ -5373,9 +5373,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "All 12 recovery checks passed in a 14-minute run using the real local account service. Six jumps each counted once. Pilots kept their ships and levels. The two home teams kept playing through the interruption.",
+      "state": "Chrome reconnected without a reload after jump one and recovered after a full reload following jump two. The service counted all three jumps once. The crew could return to the menu and leave its contract ready at jump three.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
-      "detail": "An absent crew could return to its next jump. A crew that stayed away released its place after 372 seconds. The match server restart fix passed a separate test. The real browser case includes a dropped connection and then a full page reload."
+      "detail": "The test used a local account service and real game page with accelerated warp timers. One HTTP conflict appeared on return to the menu. The next run will record which request produced it. The separate server test passed all 12 checks across six jumps. Restart fixes still need testing with this page."
     },
     {
       "id": "art-polish-ships-outposts",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Two gameplay differences now have fixes. Suppressors and Phalanxes react when a shot is headed for their shield. Service Drones resume guarding the instant their pilot cancels a target.",
+      "state": "Four gameplay fixes passed together. AI ships respond to bullets approaching carried shields, Service Drones stop chasing on the correct update, Shredder shields follow their turret height, and AI spacing accounts for each active turret or core collider.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Five new tests failed on the previous code. All six new tests now pass, including a check that an independent barrier leaves its remote owner alone. A separate check found both Shredder turret shields four units too high. Further checks include AI spacing, ability cues and the invasion display. The 13 initial observations overlap."
+      "detail": "The old code failed 14 of the 15 new cases. The remaining case guards against a false warning at a remote barrier. The corrected tests exercise both shields as the turret turns and distinguish a shield hit from a hit on the turret. The wider review continues through the invasion display, ability cues, effects and other samples."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Seven independent reading groups recorded 1,080 original behavior observations. Six runs of the current simulation have been recorded. The comparison is still open.",
+      "state": "The comparison has started with the visiting crew display. The original enables the ticket panel only for the two home teams. The current crew test expects it to be visible.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "Compare farming, invasion, movement, crew, region and presentation events in the same units. Confirm each proposed discrepancy and sample the apparent matches. Check the important cases in play and keep the proven outcomes as regression tests."
+      "detail": "The evidence spans 1,080 observations across seven areas. The current recordings cover six scenarios. Checking the scoreboard, warning banners and shared audio separately so crew changes preserve the home teams’ information."
     },
     {
       "id": "ui-second-computer",
@@ -5450,9 +5450,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Preparing fresh collisions to compare the solver with the separate physics reference. The earlier speed comparison already checked 25,546 simulation steps against the previous code.",
+      "state": "All 70,656 motion and contact values matched the separate reference in 1,536 new scenes. Deliberately reversing the order of fixed and moving contacts failed on the second scene.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The reference uses a separate implementation of the documented equations. Recorded original contacts are a second source. The review separates contact ordering, accumulated motion, and the effects of restoring an interrupted match."
+      "detail": "The cases vary impact angle, speed, point count, earlier contact data, fixed objects, friction, bounce and rotation locks. The first comparison fed the reference contacts in arrival order. Checking the original scheduler established that moving pairs come first. The test now applies that rule independently. Recorded contacts and restored matches remain separate checks."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5464,6 +5464,17 @@
       "state": "The account service passed 1,307 tests with seven excluded on Windows. Two earlier failures involved a late departure removing a pilot who had already rejoined and a long outage removing a pilot who was still flying.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
       "detail": "The service checks the admission that a departure belongs to. The host reports admissions before unused tickets expire on its return. The tests used a disposable local database. Live accounts are unchanged."
+    },
+    {
+      "id": "net-compression-proof-1223",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-23",
+      "size": "small",
+      "title": "Verify that network compression workers actually contribute",
+      "state": "The previous test passed with every worker deliberately idle. The new check detected that the match thread had taken all 3,625 pieces itself. Real workers passed with matching data.",
+      "why": "A byte comparison alone could pass while the match thread was doing all the compression.",
+      "detail": "The test counts pieces returned to the server and compares that number with local claims and fallbacks. The existing checks of the bytes sent to each player and the fallback limit still run. These checks passed alongside the new simulation cases and both TypeScript checks."
     }
   ],
   "log": [
@@ -12382,6 +12393,10 @@
     {
       "at": "2026-12-23T07:56:59Z",
       "what": "Now: Landing 74 testing. All six jumps counted once during recovery. Checking a full page reload in Chrome, AI responses and shield height. Build 101 is live."
+    },
+    {
+      "at": "2026-12-23T08:21:24Z",
+      "what": "Imported 6 items from tl-1223-pilot.json (1 added, 5 updated): Chrome completed the three-jump reload check. Four gameplay fixes passed together. New physics and compression tests caught the errors deliberately introduced to check them."
     }
   ],
   "playtest": {
