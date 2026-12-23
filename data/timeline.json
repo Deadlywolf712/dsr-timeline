@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T10:12:46Z",
+  "updated": "2026-12-23T10:39:36Z",
   "now": {
     "at": "2026-12-23T10:12:46Z",
     "text": "Four engines agreed on every step. Testing crew recovery and four-pilot rankings."
@@ -3003,14 +3003,14 @@
     },
     {
       "id": "hosting-backend-deploy-harden",
-      "lane": "to-do",
+      "lane": "building",
       "area": "hosting",
       "since": "2026-11-23",
+      "size": "small",
       "title": "Verify November backend and deploy hardening before next deploy",
-      "state": "To be confirmed: built and reviewed in November, but whether the fixes landed in the separate backend repository is unknown.",
+      "state": "Four November branches still have separate histories. Their account-service and release changes were not merged into the game checkout under test.",
       "why": "Covers social limiter overflow, Discord sign-in flow cap, migration warnings, 31 backend fixes, and release rollback and verification checks.",
-      "detail": "",
-      "size": "small"
+      "detail": "The two deployment branches overlap. Some earlier changes were reversed on their own branches. Checking which parts still fit, starting with resumed uploads, release checks and ship credit. This is a review of the project files. It makes no claim about a separately installed account service."
     },
     {
       "id": "tools-fx-frame-garbage-sampler",
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Landing 74 passed the four-engine replay check. Build 101 remains the public playtest. Checking crew recovery and the four-pilot leaderboard with the account service.",
+      "state": "Landing 74 passed the four-pilot stats and crew interruption tests. Build 101 remains live. The next checks cover the older recordings and release tooling.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The next checks combine the host changes and the verified recordings, including the fix for repeat invitations. Ship and outpost work is still in separate review."
+      "detail": "The new crew tests use two local hosts and a local account service. Home pilots kept their connections during the refusals and the restart. Checking the remaining timing cases before treating this as release-ready."
     },
     {
       "id": "net-recovery-contact",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "A Conquest round can accept only one visiting crew. The host used to advertise a second invitation if the first crew never finished loading. The account service already refused the second visit.",
+      "state": "The host and service now agree on one visiting crew per home battle. A crew that leaves while loading cannot open a second invitation.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "An old host test explicitly expected another visit. Two corrected checks failed against the previous code. The host now honors an exact renewal, remembers a spent invitation until the round changes and leaves rejected requests free to retry. All 99 focused tests and both TypeScript checks passed."
+      "detail": "The signed test issued a ticket, closed the loading screen before admission and repeated the old offer. The second crew waited. The same host could accept that crew when the round changed. All 43 contract tests passed locally, alongside 99 host checks."
     },
     {
       "id": "ui-second-computer",
@@ -5461,9 +5461,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "The integrated server and client passed 1,012 tests in 68 files, both TypeScript checks, and five separate tests against the real local account service.",
+      "state": "With a jump result held back, a pilot left by the menu and a second pilot had unused tickets. The service held both places until the host delivered the result. It counted one jump and freed both places.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "The earlier server tests missed a pilot boarding during a slow reply. The old code polled after the first pilot and before the second. The current code reported both pilots before the poll. The live service still runs the previous release."
+      "detail": "All seven checks passed with the real local service. Sending the same signed result a second time changed nothing. In a separate test the farm host restarted mid-jump. The replacement recovered the interruption from disk, refused the old tickets and connection, and credited no jump. The two home players kept their match in both cases. This restart used a replacement host in the same test process."
     },
     {
       "id": "net-compression-proof-1223",
@@ -5500,14 +5500,14 @@
     },
     {
       "id": "stats-script-1223",
-      "lane": "building",
+      "lane": "built",
       "area": "netcode",
       "since": "2026-12-23",
       "size": "small",
       "title": "Verify credit and rankings through a real four-pilot match",
-      "state": "Two flaws in the test stopped it before scoring. It acknowledged tick zero long after the match began. Once the controls worked, an enemy scout killed the pilot who was supposed to capture the station.",
+      "state": "Four pilots on two split screens finished a scripted match. Chrome showed the correct 135 values across five leaderboards, the Scout filter and the Fame-per-minute sort.",
       "why": "The leaderboard test needs to prove the service credited the right pilot and ship, including both players on each split screen.",
-      "detail": "The test clients now acknowledge views they actually decoded. A trial with the four idle pilots closer to their home defenses completed the match without changing combat rules. Checking individual statistics, capture credit and the leaderboard page next."
+      "detail": "The test now uses the views each player received and checks the four accounts separately. The first run also exposed a zero-width map column and a clipped time in replay history. A new browser check failed on both. The revised page displays Cross and the complete UTC timestamp, with all ten screens checked. This covers the result shown in history. No replay file was available to download in this fixture."
     }
   ],
   "log": [
@@ -12466,6 +12466,10 @@
     {
       "at": "2026-12-23T10:12:46Z",
       "what": "Now: Four engines agreed on every step. Testing crew recovery and four-pilot rankings."
+    },
+    {
+      "at": "2026-12-23T10:39:36Z",
+      "what": "Imported 5 items from tl-1223-crew-stats.json (3 updated, 2 moved): A four-pilot match verified 135 visible leaderboard values. Fixed clipped replay history. Crew departure and restart rehearsals each passed seven checks. Four older maintenance branches need separate review."
     }
   ],
   "playtest": {
