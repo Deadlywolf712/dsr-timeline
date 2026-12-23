@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T15:51:17Z",
+  "updated": "2026-12-23T16:16:11Z",
   "now": {
     "at": "2026-12-23T15:51:17Z",
     "text": "Checking saved upgrades across three jumps and tracing prediction memory. Build 101 is live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Build 101 remains live. The candidate passed the file and gateway checks. The first browser scene reached the loading deadline. Its retry stopped as available memory ran low.",
+      "state": "Build 101 was healthy on the live server. The release candidate passed both gateway rehearsals. Full server tests continue and the browser check is waiting for a quiet desktop.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Full server testing continues. Seven graphics scenarios are queued on the test server. The packaged game still needs a successful browser run on the desktop. The single compression fallback is being checked again under isolated load."
+      "detail": "The game, login and background services responded, the certificate was trusted and transport responded as expected. The browser test now checks available memory before and during play. It can stop on low memory and suppress another launch. The game package and its loading deadline are unchanged."
     },
     {
       "id": "net-recovery-contact",
@@ -5406,9 +5406,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "A new test caught about 81 MB of temporary allocations after the first capsule entered an objective. Separating the distant checks reduced that estimate to 8 KB over 4,000 updates with 96 ships.",
+      "state": "Two targeted changes cut estimated prediction allocations by 14.8% and 15.4% in two replay scenarios. The obstacle check avoids temporary iterators and the sector lookup reuses storage after a rewind.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "The full prediction replay still used about 257 MB over 11,073 updates. A larger rewrite of the rounding code passed 83 checks and both type checks but showed no clear replay benefit. The next measurement will show which callers account for the remaining cost."
+      "detail": "The combined experiment passed 206 checks. The longer replay used 221 MB down from 259 MB across 11,073 updates. The second used 116 MB down from 137 MB across 5,848 updates. Both kept their update and correction counts. These are memory estimates. Playback and frame time still need validation."
     },
     {
       "id": "rules-independent-recheck",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Reproduced an Escape Run upgrade bug with three consecutive loadouts. A ship that sat out the middle jump came back with its previous purchase still applied.",
+      "state": "Checked every original layout file for Escape Run, Conquest and Freeplay. All 84 master entries, 177 sector placements and 2,043 eligible template choices matched the build data.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The pilot should keep the level and get that point back to spend. The second ship remained in all three lineups and correctly retained its purchase. The original awards all three ships the same XP by default, but rebuilds the record from the current three ships after each jump."
+      "detail": "All 18 Escape Run, 11 Conquest and one Freeplay layouts were read independently. The checker caught all 1,446 altered fields. The live map builder treats some sector ownership values differently. The review now follows these through the scanner and game rules."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The encounter review now checks 79 enemy group spawners directly against 17 original sector packages. All 469 count and time settings and 476 ordered ship links agreed.",
+      "state": "The second storm map passed all 216 possible sequences of three switch draws. Six produced no enemy groups, 102 produced one, 102 produced two and six produced three.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "Two groups on the second Discovery resource nebula map have counts and timers but no linked ships. The original packages have the same empty lists. The checker detected deliberate errors in count, timer, order and an extra link. These are data checks. The sequence of live enemy movement is a separate question."
+      "detail": "Each of the six switches counts, even the three that send no ships. The test follows real game updates, forcing only the timer expiries and draw inputs. The links of all 30 switches across the six Crisis ship sectors were also checked against the original packages. The first storm map has comets without enemy waves."
     },
     {
       "id": "ui-second-computer",
@@ -12617,6 +12617,10 @@
     {
       "at": "2026-12-23T15:51:17Z",
       "what": "Now: Checking saved upgrades across three jumps and tracing prediction memory. Build 101 is live."
+    },
+    {
+      "at": "2026-12-23T16:16:11Z",
+      "what": "Imported 4 items from tl-1223-216-storm-1023.json (4 updated): The storm switch test covers every possible three-draw sequence. All 30 map layouts agree with the supplied files. Two performance experiments together reduced measured prediction allocations by about 15%."
     }
   ],
   "playtest": {
