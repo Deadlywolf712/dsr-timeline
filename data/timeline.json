@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T06:48:27Z",
+  "updated": "2026-12-23T07:11:55Z",
   "now": {
     "at": "2026-12-23T06:48:27Z",
     "text": "Landing 74 is in development. The first combined 12v12 test used 37 percent less simulation CPU. Checking rare stalls, crew recovery and prediction. Build 101 is live."
@@ -4785,14 +4785,14 @@
     },
     {
       "id": "net-prediction-distances",
-      "lane": "follow-up",
+      "lane": "building",
       "area": "netcode",
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "The eight regular 24-connection runs on the Build 102 candidate kept the 99th percentile for every predicting pilot below 0.10 units. The largest correction was 1.72. An additional steady control in the delayed-client test reached 7.89.",
-      "why": "Corrections after replays and the first position a pilot predicted are two different measurements.",
-      "detail": "Across thirteen 24-connection trials, all 25,670 state checks matched. The twelve scripted trials recorded no hard local resets or clock jumps. Three incomplete updates belonged to observers. Looking at the occasional larger correction separately."
+      "state": "Six matched network trials compared 12,639 predicted client states across old and new simulation code. The tests checked 10,152 complete updates and found no view mismatches or resyncs.",
+      "why": "An optimization can agree on the server but change a client that sees only part of the world.",
+      "detail": "The trials used fixed inputs, different delivery rates, split-screen, packet loss and delayed corrections. Three trials also compared 18,940 outgoing gameplay messages byte for byte. The other three used live randomized ping checks. Matching the previous version is one test. Distance to the authoritative player position and visible correction size are measured separately."
     },
     {
       "id": "tests-runtime-cost",
@@ -5373,9 +5373,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "A browser reconnected and played jump two. The same run timed out after a reload. A separate review found six failures in 497 deliberately interrupted runs. One lost a completed jump after a host restart.",
+      "state": "In 16 controlled connection scenarios the previous page failed 12. The revised page passed all 16. It retries short outages, signs the affected local player back in and protects the seat when another tab takes over.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
-      "detail": "The account-service rehearsal passed 12 checks. Host and page repairs remain separate and unmerged. Three tests failed in the second review, covering sign-in and which code may change the simulation. The reload through jump three and the second review fixes still need proof."
+      "detail": "The three previously failing sign-in and simulation-boundary checks passed. A real browser previously reached jump two after disconnecting, then timed out on reload. Full browser recovery and service-side replay of a completed jump remain open. Nothing from this batch is live."
     },
     {
       "id": "art-polish-ships-outposts",
@@ -5406,9 +5406,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "The combined version matched all 46,410 sampled hashes and reproduced five recorded matches twice. All 71 focused checks and both TypeScript checks passed. In the 12 versus 12 benchmark the median step fell from 3.02 to 1.93 ms.",
+      "state": "The combined changes cut the median 12 versus 12 step from 3.02 to 1.93 ms on one test server. With the network and HUD work folded in, 25,546 simulation updates matched the previous code exactly, including 70,020 events.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "Across 16 paired rounds per scenario the CPU reduction was 37.3 percent in Conquest and 12.8 and 14.4 percent in two other tests. In Conquest the 99th percentile dropped from 9.53 to 8.35 ms. It rose slightly in the other two. These measurements cover the simulation alone. Live prediction and frame pacing still need verification."
+      "detail": "A deliberately altered random state failed the comparison. The sample used nine Conquest layouts, 18 Escape layouts and a stress arena. In three paired benchmarks, median CPU work fell by 37.3, 12.8 and 14.4 percent. The 99th percentile improved in Conquest and rose slightly in the two other tests. Browser frame time is a separate check."
     },
     {
       "id": "rules-independent-recheck",
@@ -12347,6 +12347,10 @@
     {
       "at": "2026-12-23T06:48:27Z",
       "what": "Now: Landing 74 is in development. The first combined 12v12 test used 37 percent less simulation CPU. Checking rare stalls, crew recovery and prediction. Build 101 is live."
+    },
+    {
+      "at": "2026-12-23T07:11:55Z",
+      "what": "Imported 3 items from tl-1223-pairs.json (2 updated, 1 moved): The first direct comparison of the combined build passed across 28 setups. Fixed 12 page recovery cases in controlled tests. Full browser and account checks still follow."
     }
   ],
   "playtest": {
