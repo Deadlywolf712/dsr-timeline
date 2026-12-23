@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T12:07:42Z",
+  "updated": "2026-12-23T12:40:22Z",
   "now": {
     "at": "2026-12-23T12:07:42Z",
     "text": "Both squad boarding orders and the new four-engine comparison passed. Reviewing prediction tests."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Four-engine replay and the two delayed boarding orders passed. The full game suite is still running. Build 101 remains live.",
+      "state": "The release candidate has been packaged locally. A 100 ms hit-marker check missed the 5% limit and is holding up release. Build 101 remains public.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "After the steering change an AI raider started an effect three updates earlier. The research station blast then drew four more quads. The tests now check that blast separately from its explosion and the rest of the picture. A prediction recording also changed and needs a comparison."
+      "detail": "The current package includes the original assets already in use. The separate ship and outpost variants still need review. The complete game tests are running, with 248 focused checks and both TypeScript checks already passed on the revised code."
     },
     {
       "id": "net-recovery-contact",
@@ -4790,9 +4790,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "A local server test with 24 home and six visiting connections held about 60 simulation updates per second. Two clients ran prediction and 28 decoded the updates. No simulation time was dropped.",
+      "state": "The revised correction replay reproduced all 164 expected samples. The client sent the same commands and target ticks on 1,929 input packets. The AI change accounts for every changed picture.",
       "why": "An optimization can agree on the server but change a client that sees only part of the world.",
-      "detail": "In a repeat with the same CPU allocation, the newer server had 14 steps longer than 25 ms, down from 32. Its slowest step still took 46 ms. Neither run disconnected a pilot or forced a resync. Test clients compete for CPU on this rig. A separate network and human players will put different pressure on it."
+      "detail": "Five acknowledgements and the timing paired with them changed. Loss feedback changed in 94 input packets. The separate busy-worker test showed 29 hits and took back zero in its scripted fight. That is a different scene from the six clean 100 ms fights, where the threshold failed."
     },
     {
       "id": "tests-runtime-cost",
@@ -5541,6 +5541,17 @@
       "state": "A slow menu poll could leave a pilot waiting until the seat expired. Fixed it for a follower arriving after the leader and a leader arriving after a follower.",
       "why": "Matching the squad should reserve a place for every member. One player boarding should never make another look as if they were already playing.",
       "detail": "Two real local squads tested opposite arrival orders. The old service told both waiting screens the match had already been joined. The updated service and menu code seated all four on the correct teams. After a full disconnect the old connection was refused, and the test pilot chose Rejoin party match for a fresh place on the original side. That option was enabled only in the local rehearsal."
+    },
+    {
+      "id": "net-after-death-1223",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-23",
+      "size": "large",
+      "title": "Avoid taking back hits from a pilot whose ship has already died",
+      "state": "The new candidate missed the target in six 12-on-12 fights. It retracted 18 of 346 hit markers (5.2%). I reproduced every one and found the same shooter state in 17 cases.",
+      "why": "A pilot can see damage numbers for a shot that the server never fired. The release goal is fewer than 5% of shown hits retracted on a clean 100 ms connection.",
+      "detail": "In those 17 the client still had its own ship at one armor while the server had recorded its death. Two other hits reached their targets legitimately after the shooter died. Tracing when those projectiles left the ship so confirmed hits and shots already flying stay on time."
     }
   ],
   "log": [
@@ -12531,6 +12542,10 @@
     {
       "at": "2026-12-23T12:07:42Z",
       "what": "Now: Both squad boarding orders and the new four-engine comparison passed. Reviewing prediction tests."
+    },
+    {
+      "at": "2026-12-23T12:40:22Z",
+      "what": "Imported 3 items from tl-1223-hit-marker.json (1 added, 2 updated): The packaged build is being held for hit accuracy. Reproduced all 18 reversals in six fights, with 17 occurring after the server had recorded the shooter’s death."
     }
   ],
   "playtest": {
