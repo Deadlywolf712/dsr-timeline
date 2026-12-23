@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T18:07:36Z",
+  "updated": "2026-12-23T18:34:07Z",
   "now": {
     "at": "2026-12-23T18:07:36Z",
     "text": "Testing a limit on hidden frames before match start. Sector checks agreed on all four machines."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "A trace reproduced the short hitch just after the second match appeared. Four of five runs showed it. The browser kept calling the page on time while the game deferred frames waiting for earlier GPU work.",
+      "state": "The first attempt to limit hidden frames still left a 50 ms gap in one run. Skipping hidden scene draws instead took 68 to 69 ms of rendering on the first visible frame in both trials. Neither experiment has shipped.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "In each affected run the queue recorded two deferred refreshes and a timeout. The page had around four milliseconds of work at that point and the simulation worker was on time. Testing a limit on extra frames drawn while the loading screen still covers a seated player. Build 101 stays live."
+      "detail": "The browser delivered callbacks on time during the original gaps. The queue waited for earlier GPU work. Now checking whether the engine can preserve its prepared scene during the final GPU wait. Build 101 is still live."
     },
     {
       "id": "net-recovery-contact",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The three-ship rule for returning pilots now passes on both the standalone and signed-in Escape Run paths. Leaving a ship out for a jump frees its upgrade points without lowering the pilot’s level.",
+      "state": "A pilot who missed the end of a successful jump could retain a purchase for a ship they left out. The updated save passed the two new cases and 19 related checks.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Previously a ship could regain an old purchase after sitting out a jump. Five of nine checks failed on the old code and all nine passed after the fix. The optional Any Ship setting, reordered slots and a mid-jump return are covered. The broader server run passed 328 checks and both type checks. A pilot still away when the jump ends needs a separate check."
+      "detail": "A player who comes back during the jump keeps all purchases. After success they keep their level and the ranks on the ships they brought. The Any Ship setting retains every ship’s ranks. Testing a transfer to a new host and stale seat reuse before integration."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Six new scanner tests caught incorrect team colors on the earlier build. All eight now pass, including the normal home bases and the two team spawn lists. The related run passed 141 tests.",
+      "state": "All 128 capital ship gun mounts in the eight supplied packages matched. A first runtime test also found the expected 16 active guns on each of the four ship classes.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "Checked all 73 sector markers across 18 Escape layouts, sampled the terrain colors and followed the home indicator through warp-in. The original sector loader assigns the crew team when an Escape slot omits its owner. These checks examine what the scanner sends for drawing."
+      "detail": "The original package checks cover the turret file, location, heading, count and individual timer. All 640 deliberately altered fields were detected. The runtime test follows the capital ship into an Exploration sector. Discovery and invasion still need their own runtime checks."
     },
     {
       "id": "ui-second-computer",
@@ -5450,9 +5450,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Four test environments agreed on all 7,372,800 translated sector edge checks and 241 timer settings. The game also returned the expected answers with the warp sector enabled and with it disabled.",
+      "state": "All four test environments agreed on 147,456 reciprocal square root samples and 1,048,576 sphere contact distances. Both game servers also matched the 7,372,800 sector checks and 241 timer settings.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "Two independent implementations in C and Python produced the same ordered answers as the game on both test servers. The cases move a point by fractions of the spacing between adjacent floating-point values around each side. This checks the geometry and timer arithmetic. The historical replay check remains separate."
+      "detail": "The desktop-class Intel and cloud CPUs used native vector instructions. The TypeScript simulator on both game test servers returned the same ordered results. The check covers a contact distance calculation. Full collision sequences use additional rules."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -12657,6 +12657,10 @@
     {
       "at": "2026-12-23T18:07:36Z",
       "what": "Now: Testing a limit on hidden frames before match start. Sector checks agreed on all four machines."
+    },
+    {
+      "at": "2026-12-23T18:34:07Z",
+      "what": "Imported 4 items from tl-1223-contact-1042.json (4 updated): All four machines matched the sphere results. Checked the capital ship gun mounts against eight packages. Rejected a loading experiment that slowed the first visible render."
     }
   ],
   "playtest": {
