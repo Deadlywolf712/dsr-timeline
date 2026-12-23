@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T13:54:57Z",
+  "updated": "2026-12-23T14:30:42Z",
   "now": {
     "at": "2026-12-23T13:54:57Z",
     "text": "The extra gun sound is gone in the test fight. Checking memory when shields recharge."
@@ -4185,9 +4185,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Remove temporary allocations during position corrections",
-      "state": "The two heading tests and the 795-swap match measured zero correction bytes after the fixes. A second test exposed occasional setup work the first time the engine remaps object numbers.",
+      "state": "The latest combined run passed 259 checks. No temporary bytes were sampled across 795 replay swaps or 31 catch-ups, and the first change in object numbering now uses tables prepared at match load.",
       "why": "Creating objects at that point can add garbage collection work while a frame is waiting to be drawn.",
-      "detail": "A single late rename could make the next 4,000 muzzle offset calculations allocate about 3 MB in a controlled test. Keeping the same lookup on empty and populated tables eliminated that spike. Isolating the smaller, one-time cost of preparing the runtime itself."
+      "detail": "The smaller remap check fell from 6,432 sampled bytes to zero. With a deliberate allocation added the sampler caught it. These measurements cover the correction logic. Running the simulation again still costs CPU and memory."
     },
     {
       "id": "gpu-frustum-work",
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "All 107 checks in the focused run and both TypeScript checks passed. The longer hit-marker checks also met their target in separate match trials. Build 101 remains live.",
+      "state": "The two server recordings agreed over all 14,660 simulation updates. Node, Firefox and Chromium repeated the results. WebKit is running. Build 101 remains live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The candidate still needs the complete suite, recordings on four engines, package coverage and deployment verification. A separate experiment is reducing temporary memory during shield recharge."
+      "detail": "One 92-second connected test held 60 updates per second with all 30 seats and zero lost simulation time. Three host updates exceeded 50 ms, so the average alone does not establish smoothness. The next build still needs the complete suite and package checks."
     },
     {
       "id": "net-recovery-contact",
@@ -4636,9 +4636,9 @@
       "since": "2026-12-16",
       "size": "medium",
       "title": "Skip building updates a slow connection cannot use",
-      "state": "In a 24-client test on the Xeon, the server built 4,358 views instead of 13,934. The bytes sent matched in four runs. It kept 203 views on average, down from 585.",
+      "state": "30 connections shared a real transport test. I delayed one visiting pilot’s incoming game data by 260 ms for 40 seconds. The server paced only that pilot and kept all 30 seats.",
       "why": "Building a separate picture of the game for a connection that must wait costs other players time and memory.",
-      "detail": "The server still forwarded roster changes and events. Average CPU time fell from 16.94 to 15.69 ms per update in one simulation. The slowest 1% did not improve. A second test saved 4,296 of 17,253 views. The outgoing bytes also matched in six more paired tests covering other connection types, compression and recovery settings."
+      "detail": "All 29 peers had zero updates held by the pacing system and zero resyncs. The delayed pilot’s queue cleared after normal delivery resumed. No simulation time was dropped. This local test used two predicting clients and 28 receiving updates, with the game host, gateway and clients running on the same test machine."
     },
     {
       "id": "net-early-takeover-contact",
@@ -5406,9 +5406,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "The combined changes cut the median 12 versus 12 step from 3.02 to 1.93 ms on one test server. With the network and HUD work folded in, 25,546 simulation updates matched the previous code exactly, including 70,020 events.",
+      "state": "Separating shield recharge from ordinary health updates reduced temporary allocations across 11,073 predicted steps from 308 MB to 258 MB in paired tests. A later combined run measured 263 MB.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "A deliberately altered random state failed the comparison. The sample used nine Conquest layouts, 18 Escape layouts and a stress arena. In three paired benchmarks, median CPU work fell by 37.3, 12.8 and 14.4 percent. The 99th percentile improved in Conquest and rose slightly in the two other tests. Browser frame time is a separate check."
+      "detail": "When one empty shield started recharging among 96 ships, the focused memory test dropped from 60.4 MB to 0.44 MB over 4,000 updates. This measures temporary allocations with runtime compilation paused. The earlier combined simulation changes reduced median step time from 3.02 ms to 1.93 ms on one test machine."
     },
     {
       "id": "rules-independent-recheck",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "A fixed defense has no moving controller radius. This change alone reproduced every changed state and event batch in two solo Freeplay matches and one stock Conquest match.",
+      "state": "Reopened a skipped targeting-beacon test. Releasing without a lock already returned to idle. The test accidentally counted the time until a newly spawned enemy appeared on radar.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The first changes came at ticks 28 and 24 in Freeplay and 125 in Conquest. The random number sequences stayed identical. Restoring the old gameplay restored all three earlier fingerprints. An independent processor produced the new histories with all four rule changes in place."
+      "detail": "The replacement checks an already known enemy and all 17 phases of the scanner. The device starts locking on the next press and takes 15 updates after selecting its target. Verified the original release branch and scan timer. All 45 related checks passed, with no game behavior change."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5549,9 +5549,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Avoid taking back hits from a pilot whose ship has already died",
-      "state": "The six clean 100 ms fights improved from 18 reversals in 346 markers to 1 in 329. At 150 ms the same six fights improved from 25 in 805 to 15 in 795. Both are below the 5% goal.",
+      "state": "In six additional fights the client took back 3 of 659 hit markers at 100 ms and 4 of 683 at 150 ms. Both were under 1%. The earlier six fights at 200 ms reversed 23 of 523 (4.4%).",
       "why": "A pilot can see damage numbers for a shot that the server never fired. The release goal is fewer than 5% of shown hits retracted on a clean 100 ms connection.",
-      "detail": "The 100 ms comparison preserved the exact frame, position, target, projectile and damage of all 328 lasting markers. The 150 ms counts left 780 lasting markers both times. These samples measure a pilot’s own shot feedback. They do not measure the entire prediction system."
+      "detail": "The original 100 ms trial went from 18 of 346 to 1 of 329. The original 150 ms trial went from 25 of 805 to 15 of 795. These are one pilot’s own shot markers in scripted matches. A fight with no shown shots contributed no markers to the new 100 ms figure."
     },
     {
       "id": "net-remote-cue-1223",
@@ -12585,6 +12585,10 @@
     {
       "at": "2026-12-23T13:54:57Z",
       "what": "Now: The extra gun sound is gone in the test fight. Checking memory when shields recharge."
+    },
+    {
+      "at": "2026-12-23T14:30:42Z",
+      "what": "Imported 6 items from tl-1223-shield-and-visitors.json (6 updated): Another 12 network fights passed the feedback goal. A delayed visitor did not cause pacing on the other 29 pilots. The skipped beacon check is back, and the recharge change cut memory use in replay."
     }
   ],
   "playtest": {
