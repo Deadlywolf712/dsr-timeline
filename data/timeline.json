@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T08:51:59Z",
+  "updated": "2026-12-23T09:20:46Z",
   "now": {
     "at": "2026-12-23T08:51:59Z",
     "text": "Landing 74 testing. Chrome repeated the reload. Testing an invasion across hosts, ability timers and missing cargo effects. Build 101 stays live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Chrome completed the reload through jump three. Four additional gameplay fixes passed together. Landing 73 is in main. Build 101 remains live while the next release is tested.",
+      "state": "A six-jump Escape Run finished in Chrome, including a live transfer between two local test hosts. Four gameplay fixes account for the changed match recordings. The integrated build is in verification.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Before release the combined build must protect crews through host restarts, preserve play across browsers, and pass the network and performance checks. Reviews of the capital ship sequence, rules, physics and visuals are continuing."
+      "detail": "The original hosts, sign-in and asset service are still on Build 101. Landing 74 needs the combined service checks, independent replays, browser comparisons and release verification. Ship and outpost artwork is being checked separately."
     },
     {
       "id": "net-recovery-contact",
@@ -5175,9 +5175,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Validate Build 102 across hosts and browser engines",
-      "state": "All 15 Build 102d test groups finished. One startup test failed. Its replacement and 170 related tests passed, including a delayed import. An additional check rejected both an early abort and a late one.",
+      "state": "The earlier candidate has been superseded. Recording the current simulation for comparison in Node, Chromium, Firefox and WebKit. Build 101 remains the live playtest.",
       "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "The later crew branch passed 28,170 tests with 193 skipped. Four replay checks rejected the old reference before play began. A changed message is part of its source fingerprint. The final combined code still needs a fresh recording and a full run."
+      "detail": "The same four gameplay changes explain all changed recordings. The revised rules repeat exactly. The full suite and four-engine comparison still have to pass on the new candidate."
     },
     {
       "id": "crew-door-hold102",
@@ -5373,9 +5373,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "Chrome repeated the disconnect and full reload successfully. The account service counted each of the first three jumps once, saved the contract at jump three and released the farm.",
+      "state": "All 20 Chrome checks passed. The page refreshed during transfer before the first queue reply, joined the second host as team three, completed six signed jumps and returned to the menu. Both home pilots stayed in their match.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
-      "detail": "The browser conflict was a second leave check for a possible transfer. The service reported that the named placement had changed. This is an expected reply that protects a different seat. A six-jump browser trip between hosts is now being checked. Host restart tests remain separate."
+      "detail": "This used two local test hosts, an actual browser pilot, two scripted signed-in home pilots, a local account service and accelerated warp timers. There were zero browser errors. The host restart changes are being checked separately on the combined build."
     },
     {
       "id": "art-polish-ships-outposts",
@@ -5417,9 +5417,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Four gameplay fixes passed together. AI ships respond to bullets approaching carried shields, Service Drones stop chasing on the correct update, Shredder shields follow their turret height, and AI spacing accounts for each active turret or core collider.",
+      "state": "All four changed recordings first diverged when the AI used the new spacing radius around fixed defenses. Turning off only the four rule changes restored all 46,410 previous simulation checks and all five old recordings.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The old code failed 14 of the 15 new cases. The remaining case guards against a false warning at a remote barrier. The corrected tests exercise both shields as the turret turns and distinguish a shield hit from a hit on the turret. The wider review continues through the invasion display, ability cues, effects and other samples."
+      "detail": "Two independent pairs of recordings repeat the new results across 22,140 updates. The duel was unchanged. The first changed split-screen input was at update 2,548, after the scripted pilot began reacting to changed positions. The independent search for missed rules continues."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5461,9 +5461,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "The account service passed 1,307 tests with seven excluded on Windows. Two earlier failures involved a late departure removing a pilot who had already rejoined and a long outage removing a pilot who was still flying.",
+      "state": "The new test caught another race. A pilot who boarded while the host reported another arrival could be missing from the next poll. The revised channel sends both arrivals first. All 125 related tests passed.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "The service checks the admission that a departure belongs to. The host reports admissions before unused tickets expire on its return. The tests used a disposable local database. Live accounts are unchanged."
+      "detail": "The account service passed 1,307 checks with seven excluded on Windows. The host passed 1,000 additional simulated crew sequences. The next checks use the combined host, page and account service."
     },
     {
       "id": "net-compression-proof-1223",
@@ -5478,25 +5478,25 @@
     },
     {
       "id": "slot-cues-1223",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-23",
       "size": "medium",
       "title": "Show reload progress, drone lifetime and blocked launches",
-      "state": "All 18 new gameplay display tests failed on the previous tray and passed after the changes. A separate check caught the placement preview borrowing temporary memory from the simulation.",
+      "state": "The tray now previews blocked drops, shows the actual reload fraction through EMP and displays the Service Drones’ lifetime. All 216 checks and both TypeScript checks passed together.",
       "why": "A pilot needs to know when an ability is ready and whether a mine or probe will fit before pressing the button.",
-      "detail": "The tray now reads the actual remaining fraction, including partial reloads, EMP interruptions and the time between volleys. Service Drones fill their meter while active. The preview has a separate buffer under test. The smaller test machine ran out of time compiling the first version, so the new checks use a larger memory allowance."
+      "detail": "All 18 new tray cases failed before the changes. The first preview borrowed the simulation’s temporary memory three times. The corrected version uses its own buffer, leaves the match unchanged and passes a guard against accessing those temporary values. Visual review in the game is still due."
     },
     {
       "id": "pod-effects-1223",
-      "lane": "building",
+      "lane": "built",
       "area": "graphics-and-speed",
       "since": "2026-12-23",
       "size": "small",
       "title": "Restore missing blasts when capital ship cargo breaks apart",
-      "state": "All nine pod types have a small explosion that plays immediately as well as at each fragment’s end. The effect importer omitted the initial burst because it saw the later triggers.",
+      "state": "Nine cargo variants now create the initial flash and sound. The fragments use their own end positions for the later blasts. The combined effects and audio run passed 248 tests and both TypeScript checks.",
       "why": "The destruction of a pod should produce the right effects once at the pod and again when the fragments expire.",
-      "detail": "An isolated rebuild restored the first flash and sound across the nine types. Checking for duplicate playback and verifying the later sounds separately. The ship and lighting tables stayed unchanged in this version."
+      "detail": "The old particle and sound checks both reproduced the missing burst. The revised checks cover duplicate playback, shared worker messages, a change of match and stale cues. The ship effects and lighting tables were rebuilt separately and remained unchanged. The artist’s sound choices are untouched."
     }
   ],
   "log": [
@@ -12431,6 +12431,10 @@
     {
       "at": "2026-12-23T08:51:59Z",
       "what": "Now: Landing 74 testing. Chrome repeated the reload. Testing an invasion across hosts, ability timers and missing cargo effects. Build 101 stays live."
+    },
+    {
+      "at": "2026-12-23T09:20:46Z",
+      "what": "Imported 7 items from tl-1223-visit.json (5 updated, 2 moved): Chrome completed an invasion and all six jumps. The HUD and pod corrections passed. A controlled replay recovered the entire earlier simulation result when the four new rules were switched off."
     }
   ],
   "playtest": {
