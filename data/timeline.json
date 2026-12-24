@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T06:41:39Z",
+  "updated": "2026-12-24T08:11:32Z",
   "now": {
     "at": "2026-12-24T06:41:39Z",
     "text": "New search after a lost Conquest seat and squad lock feedback are in development. Build 101 remains live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "A lost Conquest seat now offers a new search with the same loadout. A crew that still holds an Escape Run place retains Rejoin. The changes are committed in development.",
+      "state": "The off-screen prediction correction and the group departure change are committed in development. The latest focused HUD run passed 286 tests in 18 files.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Four failures in the wider matchmaking and audio run were followed up. The three affected files and two related files passed all 228 tests. A subsequent run including split-screen loadouts passed all 238 tests. A complete replay comparison remains open."
+      "detail": "Current work covers distant units, the scoreboard, returning to an Escape Run and replay checks. Build 101 remains live. A separate service rollout is required for the new party behavior."
     },
     {
       "id": "net-recovery-contact",
@@ -5618,6 +5618,28 @@
       "state": "When the squad has a target, the leader now hears its lock tone. The cue stops when the lock ends, the target or pilot dies, or the pilot is no longer local.",
       "why": "The marker appeared on the enemy but the pilot had no matching audio cue.",
       "detail": "A separate check covering off-screen squads, deployed probes and capital ship events passed 37 tests. Those changes are still under verification in development."
+    },
+    {
+      "id": "net-partial-world-1224",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-24",
+      "size": "large",
+      "title": "Keep distant ships and defenders alive in prediction",
+      "state": "Corrected 13 places where an object outside the current view could be mistaken for a destroyed one. In a recorded Conquest flight the number of fields with lasting differences fell from 25 to 11.",
+      "why": "A pilot could see a guarded station as open or a wave restart because the page received only nearby objects.",
+      "detail": "The focused run passed 1,333 tests and skipped one. The simulation hash and five reference recordings stayed the same. The observed reduction covers one seed. It does not establish a prediction accuracy percentage."
+    },
+    {
+      "id": "party-release-1224",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-24",
+      "size": "medium",
+      "title": "Let a released pilot leave a party while friends keep playing",
+      "state": "The service change passed six checks in a local five-pilot rehearsal. The departing pilot could search alone. The players who stayed kept their connections, ships and player numbers.",
+      "why": "A pilot whose match place was already released could be locked out of a new search until the whole group finished.",
+      "detail": "The old service refused the same departure. The new code also passed leadership to another member when the released leader left. Active places and Escape Run crews remain protected. The live service has not changed."
     }
   ],
   "log": [
@@ -12800,6 +12822,10 @@
     {
       "at": "2026-12-24T06:41:39Z",
       "what": "Now: New search after a lost Conquest seat and squad lock feedback are in development. Build 101 remains live."
+    },
+    {
+      "at": "2026-12-24T08:11:32Z",
+      "what": "Imported 3 items from tl-1224-view-1070.json (2 added, 1 updated): Corrected 13 cases involving distant objects. Verified party departure on a local service while the other pilots continued playing."
     }
   ],
   "playtest": {
