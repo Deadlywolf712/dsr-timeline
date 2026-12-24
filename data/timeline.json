@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T21:57:12Z",
+  "updated": "2026-12-24T23:29:25Z",
   "now": {
     "at": "2026-12-24T21:57:12Z",
     "text": "Escape menu recovery passed targeted checks. Final release verification is moving to an isolated test machine."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The 24-pilot simulation target is verified for this candidate. Live release still requires a complete browser rehearsal and final review.",
+      "state": "The release review found no overlap between the current game candidate and local owner changes. The candidate is cleared to proceed once the final checks pass and no player would be interrupted.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The slowest individual updates and the separate memory cleanup pause remain tracked. A local test configuration limited the host and browser together to two CPU threads. The limit was removed for the next checks. Build 101 is still live."
+      "detail": "The live status check still showed Build 101. The candidate is the game-only release. The separate online Escape Run service stays disabled pending its own recovery tests."
     },
     {
       "id": "net-recovery-contact",
@@ -5450,9 +5450,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The remaining projectile drift comes from converting spin between local and world axes. A test correction matched all 207 rigid-body paths from the reference.",
+      "state": "A deliberately constructed missile graze changed a hit. On the present build the shot missed by a tiny margin. The corrected path registered the reference hit for 50 armor.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The largest path difference before correction was 0.0242 game units. Across 4,822 sampled scenes, 17,169 hit events and 720 deaths, the comparison found no changed event tick or damage. Grazing impacts need separate boundary tests. Keep the existing strict check for the next simulation revision."
+      "detail": "One of 30 carefully placed rock tests changed at an offset of 0.0003 game units. The earlier 4,822 scenes did not include this exact boundary. The repair is isolated for the next simulation revision and passed all five strict projectile comparisons. It is outside the current candidate."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5670,9 +5670,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Prepare the final browser rehearsal on an isolated test machine. The desktop remains under sustained load and the earlier browser check timed out.",
+      "state": "The exact candidate passed four browser rehearsals with 120 checks each and all 24 graphics scenes. Final input, rollout and occupancy checks remain before a switch.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The candidate package remains unchanged. The standard suite, replay comparisons and 14 rollback checks passed. Verify the transport connection, launch, refusal of unsupported transport and package identity before deployment."
+      "detail": "Chromium used hardware WebGPU with the packaged Rust and Go gateways. The package contained every one of the 4,298 requested paths. Rollback rehearsal passed. Confirm remaining controls and package identity, preserve the current players and verify the live build after any change."
     },
     {
       "id": "escape-menu-recovery-1224",
@@ -12970,6 +12970,10 @@
     {
       "at": "2026-12-24T21:57:12Z",
       "what": "Now: Escape menu recovery passed targeted checks. Final release verification is moving to an isolated test machine."
+    },
+    {
+      "at": "2026-12-24T23:29:25Z",
+      "what": "Imported 3 items from tl-1224-review-1090.json (3 updated): Verified four full browser rehearsals and all 24 scenes on the packaged build. A precise edge test reproduced a projectile graze and the correction is separate from this candidate."
     }
   ],
   "playtest": {
