@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T18:57:32Z",
+  "updated": "2026-12-24T20:28:02Z",
   "now": {
     "at": "2026-12-24T18:57:32Z",
     "text": "24-pilot server target confirmed. Checking the local browser and Escape Run return before release."
@@ -5450,9 +5450,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "All four test environments agreed on 147,456 reciprocal square root samples and 1,048,576 sphere contact distances. Both game servers also matched the 7,372,800 sector checks and 241 timer settings.",
+      "state": "The remaining projectile drift comes from converting spin between local and world axes. A test correction matched all 207 rigid-body paths from the reference.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The desktop-class Intel and cloud CPUs used native vector instructions. The TypeScript simulator on both game test servers returned the same ordered results. The check covers a contact distance calculation. Full collision sequences use additional rules."
+      "detail": "The largest path difference before correction was 0.0242 game units. Across 4,822 sampled scenes, 17,169 hit events and 720 deaths, the comparison found no changed event tick or damage. Grazing impacts need separate boundary tests. Keep the existing strict check for the next simulation revision."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5648,9 +5648,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Rules and human crews",
-      "state": "Complete a real browser return to an Escape Run. The latest test reached a server running at 59.9 updates per second but the page offered Launch again.",
+      "state": "A launch prompt can reappear after a severe delay. Testing a complete return from a fresh tab with the page and server observed together.",
       "why": "A crew must keep its seats and upgrades across hosts. Nobody should be stranded when the host match ends.",
-      "detail": "A separate menu issue can leave a run or a Start button missing after one failed request. The service for online Escape Runs is disabled on the live server. Keep the end-to-end check separate from the game-only release."
+      "detail": "In 195 controlled cases, seven launch attempts were lost, all after outbound stalls of 420 to 1,000 ms. A separate change retries missing menu responses so a contract or Start button cannot silently disappear after one failed request. That service is still off live."
     },
     {
       "id": "release-goal-playback",
@@ -5670,9 +5670,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The rollback rehearsal passed all 14 checks. A local browser rehearsal still failed its connection and launch checks. Repeat on the corrected desktop test configuration.",
+      "state": "The rollout rehearsal passed 14 checks. The last full browser check is waiting for enough CPU and memory, with an isolated test server available for investigation.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The full suite passed 28,704 tests with 196 skipped. All four replay engines agreed. The latest browser attempts shared a two-thread limit with the test server. Verify a complete connection, launch, refusal of unsupported transport and package identity before switching."
+      "detail": "The standard suite and replay checks passed. An extra projectile comparison found a preexisting spin conversion difference. It changed no event timing or damage in 4,822 sampled scenes. The correction will be verified separately while the current package stays unchanged."
     }
   ],
   "log": [
@@ -12943,6 +12943,10 @@
     {
       "at": "2026-12-24T18:57:32Z",
       "what": "Now: 24-pilot server target confirmed. Checking the local browser and Escape Run return before release."
+    },
+    {
+      "at": "2026-12-24T20:28:02Z",
+      "what": "Imported 3 items from tl-1224-impact-1081.json (3 updated): Traced the projectile difference to spin conversion. The correction matched all reference paths in the experiment. Checking severe launch delays and finishing browser verification."
     }
   ],
   "playtest": {
