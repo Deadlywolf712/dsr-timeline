@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T03:25:49Z",
+  "updated": "2026-12-24T05:11:44Z",
   "now": {
     "at": "2026-12-24T03:25:49Z",
     "text": "All 16 test groups finished. Checking five failures and the newer HUD changes. Build 101 remains live."
@@ -4185,9 +4185,9 @@
       "since": "2026-12-13",
       "size": "small",
       "title": "Remove temporary allocations during position corrections",
-      "state": "The latest combined run passed 259 checks. No temporary bytes were sampled across 795 replay swaps or 31 catch-ups, and the first change in object numbering now uses tables prepared at match load.",
+      "state": "The latest rewind test failure traced to 536 bytes allocated by the JavaScript engine while it prepared a function for profiling. The test setup now prepares that function before measurement.",
       "why": "Creating objects at that point can add garbage collection work while a frame is waiting to be drawn.",
-      "detail": "The smaller remap check fell from 6,432 sampled bytes to zero. With a deliberate allocation added the sampler caught it. These measurements cover the correction logic. Running the simulation again still costs CPU and memory."
+      "detail": "The allocation limit stayed the same. The follow-up passed 75 tests in 18 files. A previous combined run covered 795 replay swaps and 31 catch-ups without sampled temporary bytes."
     },
     {
       "id": "gpu-frustum-work",
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "All 16 test groups completed on the development branch. The 2,882 files reported 28,508 passes, five failures and 196 skipped tests. Build 101 remains live.",
+      "state": "The hosted kill banner now waits for the match record to include the kill. The two memory test files can run under the full test runner. The replay comparison is still open.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Five failures across four files need review. The affected checks cover cross-engine replay, the browser memory inspection tools and network rewind allocations. A separate check for the newer HUD and effects work also exposed two banner test failures. The development branch is being corrected before release."
+      "detail": "The recording was made with an earlier simulation. The new result needs a comparison of the same inputs and independent browser checks before it can be accepted. No new combined pass or release is claimed."
     },
     {
       "id": "net-recovery-contact",
@@ -5593,9 +5593,9 @@
       "since": "2026-12-24",
       "size": "medium",
       "title": "Keep steering and button presses when delay suddenly rises",
-      "state": "The new input handling and team assignments are together on the development branch. They went through the full test run, which finished with five failures. Release verification is still open.",
+      "state": "The delayed-input and team balancing changes are committed in development. Work now covers reconnect prompts and what happens when a player leaves a party that is still in a match.",
       "why": "A pilot could keep flying with old controls while the server waited for the input clock to catch up.",
-      "detail": "The flying-ship test responded in 9 instead of 39 updates when delay rose by 100 ms. The 200 ms case took 15 instead of 75. The separate late-input follow-up passed 22 tests. The full run included a failed rewind allocation check that still needs investigation."
+      "detail": "A lost reservation could offer a rejoin that was already impossible. The new page behavior and squad feedback passed a 221-test follow-up with type checks. Wider checks are running. The separate service behavior still needs a test."
     },
     {
       "id": "net-team-assignment-1224",
@@ -12773,6 +12773,10 @@
     {
       "at": "2026-12-24T03:25:49Z",
       "what": "Now: All 16 test groups finished. Checking five failures and the newer HUD changes. Build 101 remains live."
+    },
+    {
+      "at": "2026-12-24T05:11:44Z",
+      "what": "Imported 3 items from tl-1224-audit-1068.json (3 updated): Corrected hosted kill counts and the rewind memory test. Replay comparison, reconnect prompts and group departures are still in verification."
     }
   ],
   "playtest": {
