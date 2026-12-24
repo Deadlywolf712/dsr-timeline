@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-23T22:54:38Z",
+  "updated": "2026-12-24T00:24:48Z",
   "now": {
     "at": "2026-12-23T22:54:38Z",
     "text": "Slow starts improved in a controlled comparison. Online pickups fixed in development. Build 101 is live."
@@ -4922,9 +4922,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "The pause menu, map and upgrade sheet kept the previous match alive. A repeat found two more references in the renderer. Fixes for both groups are on the development branch.",
+      "state": "All five browser trials released the first match’s world after the transition. The separate pause from browser memory cleanup persisted. Holding extra memory did not fix it and was excluded from the release branch.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "The retained match held roughly 3 MB of objects and 36 MB of typed arrays in one sample. A browser rerun must still confirm that the last two references are gone. The separate browser cleanup pause persisted in four of five windows at about seven seconds."
+      "detail": "The retained state came from menu, map, upgrade and renderer references. The next experiments measure the memory used while a match loads and what can be removed. The earlier startup improvement concerns the first visible pictures."
     },
     {
       "id": "net-replay-resting-contacts",
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Capital ship warnings now use the time damage happened. Late events no longer restart the three-second warning and a protected or destroyed core stops flashing red. Two new tests failed before the fix.",
+      "state": "Crew members far from the capital ship can now receive its destruction, battery loss and warp events. Eleven of 13 regression cases failed before the change. The updated code passed 227 checks in 12 files.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The combined HUD checks passed 161 cases. Earlier tests verified all four classes and 16 gun mounts per ship in Exploration, Discovery and six-seat invasions. The first recovery update on a protected power core was also verified. Build 101 is still live."
+      "detail": "A separate fix preserves the active state of a probe that has moved out of view. All three cases failed before the change. The updated probe code passed 146 tests in 14 files. Both changes are on the development branch. Wider validation is still underway."
     },
     {
       "id": "ui-second-computer",
@@ -5585,6 +5585,17 @@
       "state": "A lone pilot could pick up ore, crystals and artifacts without seeing the ring or hearing the sound. The server now sends the missing pickup events.",
       "why": "Pilots need to know which nearby items have been collected.",
       "detail": "Eight regression cases failed before the fix. The updated pickup and renderer changes passed 279 tests across 24 files together. The change is on the development branch."
+    },
+    {
+      "id": "net-delay-steps-1224",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-24",
+      "size": "medium",
+      "title": "Keep steering and button presses when delay suddenly rises",
+      "state": "With 50, 100 and 200 ms of extra delay, a steering change took 24, 42 and 78 updates to reach play. An experimental fix reduced those to 6, 9 and 15 and preserved the button press.",
+      "why": "A pilot could keep flying with old controls while the server waited for the input clock to catch up.",
+      "detail": "The focused test passed. A wider run found nine failures and further checks are in progress. These measurements cover a controlled change in delay."
     }
   ],
   "log": [
@@ -12727,6 +12738,10 @@
     {
       "at": "2026-12-23T22:54:38Z",
       "what": "Now: Slow starts improved in a controlled comparison. Online pickups fixed in development. Build 101 is live."
+    },
+    {
+      "at": "2026-12-24T00:24:48Z",
+      "what": "Imported 3 items from tl-1224-crew-1064.json (1 added, 2 updated): Five browser trials released the previous match. Distant crew events and off-screen probes have focused fixes. A change for steering after a delay spike is still in testing."
     }
   ],
   "playtest": {
