@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T15:56:25Z",
+  "updated": "2026-12-24T17:27:38Z",
   "now": {
     "at": "2026-12-24T15:56:25Z",
     "text": "Release checks have resumed. Reviewing the combined test run and fresh-tab crew recovery. Build 101 is live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "Release verification has resumed on the saved candidate. The package manifest and both pending test files match the restart checkpoint.",
+      "state": "The full standard suite passed on the packaged candidate. Optional physics comparisons, fresh-tab crew recovery and the final release rehearsal still need verification.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Collect the outstanding suite and diagnostic results, then finish the fresh-tab Escape Run rehearsal. The previous run joined the crew and accepted the first jump result before the browser timed out. Build 101 remains live."
+      "detail": "The current test package remains local. Build 101 is still live. Passing the standard suite does not establish a live release."
     },
     {
       "id": "net-recovery-contact",
@@ -5648,9 +5648,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Rules and human crews",
-      "state": "The new-tab return path is being exercised in a browser with a local account service. It reached the first jump result, then the test timed out while trying to click a control.",
+      "state": "The browser reached jump two in one recovery test, then the host-state check failed. Verify the seat, connection and final result in the new tab before calling this complete.",
       "why": "A crew must keep its seats and upgrades across hosts. Nobody should be stranded when the host match ends.",
-      "detail": "The partial run does not verify full recovery. Check where the menu stopped, complete the six-jump route and confirm the fallback, ending, reward and reconnection cases. Earlier host-level rehearsals passed 37 checks."
+      "detail": "The first rehearsal suffered severe local load contention. Further work is separating the local test arrangement from actual crew behavior. Previously all 37 host and service checks passed."
     },
     {
       "id": "release-goal-playback",
@@ -5659,9 +5659,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Smooth online play",
-      "state": "Five browser trials showed about 150 MiB less buffer memory on average as the second match opened. A long frame about seven seconds later remains visible in the measurements.",
+      "state": "Eleven 24-pilot windows averaged 59.97 to 60.03 server updates per second with no dropped updates. The slowest individual update took 55.4 ms.",
       "why": "A healthy player needs responsive controls even as another player falls behind. A slow connection may receive fewer updates.",
-      "detail": "Releasing the previous match’s unused music buffers earlier reduced the overlap during loading. Check full 24-pilot play, simulation speed at 60 Hz, picture timing, prediction and slow-player isolation on the candidate."
+      "detail": "Averages met the 60 Hz target. In the busiest mixed-ship tests, 300 to 565 updates per minute took longer than 16.7 ms. Continue checking frame timing, the separate browser cleanup pause and behavior on slower connections."
     },
     {
       "id": "release-goal-proof",
@@ -5670,9 +5670,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Node, Chromium, Firefox and WebKit agreed at the initial state and on every one of 14,660 updates. A second Firefox run on an independent machine matched all five recorded values at every step.",
+      "state": "The third combined run passed with 28,704 tests, zero failures and 196 skips across 2,891 files. The optional projectile comparison and final browser checks remain open.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The replay retest passed 21 cases, covering the last four failures from the second suite. All 16,246 package files matched their digests. The new full suite, browser checks, rollback rehearsal and live verification are still open."
+      "detail": "The four replay engines and a second computer running Firefox agreed on 14,660 updates. All 16,246 package digests matched. Outside the standard suite, two weapons differed from the independent projectile model. Check whether the differences affect actual hits."
     }
   ],
   "log": [
@@ -12927,6 +12927,10 @@
     {
       "at": "2026-12-24T15:56:25Z",
       "what": "Now: Release checks have resumed. Reviewing the combined test run and fresh-tab crew recovery. Build 101 is live."
+    },
+    {
+      "at": "2026-12-24T17:27:38Z",
+      "what": "Imported 4 items from tl-1224-suite3-1079.json (4 updated): Verified all 16 standard test groups with 28,704 passes and no failures. Eleven 24-pilot measurements held the target rate on average. Individual slow updates and two additional projectile checks need follow-up."
     }
   ],
   "playtest": {
