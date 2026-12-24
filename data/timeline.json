@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T08:32:09Z",
+  "updated": "2026-12-24T09:41:18Z",
   "now": {
     "at": "2026-12-24T08:32:09Z",
     "text": "Checking crew transfers, the HUD and match stability. The three release goals below track what remains."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The off-screen prediction correction and the group departure change are committed in development. The latest focused HUD run passed 286 tests in 18 files.",
+      "state": "The server now keeps a respawn choice that reaches it just before its own menu opens. Standalone Escape crews keep their ship upgrades across jumps. Both changes are in development.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Current work covers distant units, the scoreboard, returning to an Escape Run and replay checks. Build 101 remains live. A separate service rollout is required for the new party behavior."
+      "detail": "The focused respawn checks passed 14 cases. The HUD also keeps a pilot’s deployed count when mines, bombs and probes move out of view. The second combined suite is running. Build 101 remains live."
     },
     {
       "id": "net-recovery-contact",
@@ -5648,9 +5648,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Rules and human crews",
-      "state": "Finish a six-jump Escape Run with real crew seats. Verify an invasion, a fallback farm, reconnects and correct rewards.",
+      "state": "Crew positions now survive jump changes on standalone hosts. Verify the remaining account-linked return, invasion ending and fallback paths in a full six-jump run.",
       "why": "A crew must keep its seats and upgrades across hosts. Nobody should be stranded when the host match ends.",
-      "detail": "The 115-item December review is closed. Seat order, joining again from a new tab and the end of a visit still need final checks. Recheck remaining rule differences against recorded behavior or document the intended change."
+      "detail": "A pilot leaving or rejoining could give the next pilot the wrong upgrades at the next jump. All three new seat-order tests reproduced it before the fix. The revised host passed 182 tests in 12 files. The 115-item December review is closed. Verify remaining gameplay differences or document the intended change."
     },
     {
       "id": "release-goal-playback",
@@ -5670,9 +5670,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Match the same replay in four engines, clear outstanding test failures and verify the exact build before deployment.",
+      "state": "The combined suite is running on the revised build. Resolve any failures, match the same replay in four engines and verify the exact package before deployment.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "Run the combined suite and explain any skips. Verify loading, transport, tab return and split controls on the final package. Check the live version after the switch."
+      "detail": "Include transport, loading, split controls and returning from a hidden tab. Earlier hardware coverage passed on a previous package. The new combined build needs its own evidence and a rollback plan."
     }
   ],
   "log": [
@@ -12871,6 +12871,10 @@
     {
       "at": "2026-12-24T08:32:09Z",
       "what": "Now: Checking crew transfers, the HUD and match stability. The three release goals below track what remains."
+    },
+    {
+      "at": "2026-12-24T09:41:18Z",
+      "what": "Imported 3 items from tl-1224-seats-1072.json (3 updated): Fixed swapped upgrades across standalone Escape jumps and early respawn choices. A new combined test run is in progress."
     }
   ],
   "playtest": {
