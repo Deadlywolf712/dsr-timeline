@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T09:41:19Z",
+  "updated": "2026-12-24T11:11:48Z",
   "now": {
     "at": "2026-12-24T09:41:19Z",
     "text": "Crew seat order and early respawn choices fixed in development. The combined suite is running."
@@ -5626,9 +5626,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Keep distant ships and defenders alive in prediction",
-      "state": "Corrected 13 places where an object outside the current view could be mistaken for a destroyed one. In a recorded Conquest flight the number of fields with lasting differences fell from 25 to 11.",
+      "state": "Two distant sensor stations now agree with the server across 164 sampled pictures. The previous client showed both stations as open even while their shields were up.",
       "why": "A pilot could see a guarded station as open or a wave restart because the page received only nearby objects.",
-      "detail": "The focused run passed 1,333 tests and skipped one. The simulation hash and five reference recordings stayed the same. The observed reduction covers one seed. It does not establish a prediction accuracy percentage."
+      "detail": "The server and the revised client both showed protection in every sampled picture. The corrected expectation is in development and still needs a combined rerun. Earlier focused checks covering 13 related cases passed 1,333 tests with one skipped."
     },
     {
       "id": "party-release-1224",
@@ -5648,9 +5648,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Rules and human crews",
-      "state": "Crew positions now survive jump changes on standalone hosts. Verify the remaining account-linked return, invasion ending and fallback paths in a full six-jump run.",
+      "state": "Standalone crews keep their seats across jumps. The next check covers which launch points a visiting pilot can actually use after dying near the capital ship.",
       "why": "A crew must keep its seats and upgrades across hosts. Nobody should be stranded when the host match ends.",
-      "detail": "A pilot leaving or rejoining could give the next pilot the wrong upgrades at the next jump. All three new seat-order tests reproduced it before the fix. The revised host passed 182 tests in 12 files. The 115-item December review is closed. Verify remaining gameplay differences or document the intended change."
+      "detail": "The new visitor test reproduced the problem in 12 cases before the fix. Confirm valid launch choices, returning from a new tab, adverse endings, fallback farming and rewards for a full six-jump crew."
     },
     {
       "id": "release-goal-playback",
@@ -5670,9 +5670,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The combined suite is running on the revised build. Resolve any failures, match the same replay in four engines and verify the exact package before deployment.",
+      "state": "The second combined run finished with 28,642 passes, 10 failures and 192 skips in 2,889 files. Resolve the failures and confirm replay agreement before release.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "Include transport, loading, split controls and returning from a hidden tab. Earlier hardware coverage passed on a previous package. The new combined build needs its own evidence and a rollback plan."
+      "detail": "Failures were in four files covering an online simulation stop, late refusal during recovery, the replay reference and sliced rewind. A sensor station expectation was corrected after this run. The combined result is still open. The final package also needs browser, transport and rollback checks."
     }
   ],
   "log": [
@@ -12879,6 +12879,10 @@
     {
       "at": "2026-12-24T09:41:19Z",
       "what": "Now: Crew seat order and early respawn choices fixed in development. The combined suite is running."
+    },
+    {
+      "at": "2026-12-24T11:11:48Z",
+      "what": "Imported 3 items from tl-1224-visiting-1073.json (3 updated): The second combined suite has ten failures in four files. Checked the sensor station comparison and reproduced incorrect visitor launch choices."
     }
   ],
   "playtest": {
