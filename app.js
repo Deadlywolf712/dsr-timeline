@@ -5,7 +5,7 @@
   // An open tab re-reads the data file this often, and the "Right now" age is redrawn as often.
   var REFRESH_MS = 60 * 1000;
   // The "Right now" line is shown as stale once it is older than this.
-  var NOW_STALE_MINUTES = 45;
+  var NOW_STALE_MINUTES = 90;
   var MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   // Rough sizes at our pace: the same three words as the tool.
@@ -306,11 +306,20 @@
       return match ? match[0] : entry.to;
     }
     var main = changes[0];
+    function datedLabel(text, at) {
+      var value = el(doc, "strong", "", text);
+      var day = el(doc, "time", "", formatUtc(at).slice(0, 10) + " UTC");
+      day.setAttribute("datetime", at);
+      day.setAttribute("title", formatLocal(at));
+      value.appendChild(day);
+      return value;
+    }
+    var build = /^Build\s+\d+\b/i.exec(check.proof);
     var summary = el(doc, "summary");
-    summary.appendChild(el(doc, "span", "versions-live", "Private server"));
-    summary.appendChild(el(doc, "strong", "", label(live)));
+    summary.appendChild(el(doc, "span", "versions-live", "Live server"));
+    summary.appendChild(datedLabel(build ? build[0] : label(live), check.at));
     summary.appendChild(el(doc, "span", "versions-main", "Main"));
-    summary.appendChild(el(doc, "strong", "", label(main)));
+    summary.appendChild(datedLabel(label(main), main.at));
     summary.appendChild(el(doc, "span", "versions-more", "Verification"));
     var proof = el(doc, "p", "", check.proof);
     var stamp = el(doc, "time", "", "Checked " + formatUtc(check.at));
@@ -368,6 +377,58 @@
       banner.appendChild(ageP);
     }
     banner.removeAttribute("hidden");
+  }
+
+  // These three records are maintained by tools/log.mjs, so their text and evidence
+  // have the same history as the work cards. A missing record never counts as a pass.
+  var releaseGoals = [
+    ["release-goal-play", "Rules and human crews"],
+    ["release-goal-playback", "Smooth online play"],
+    ["release-goal-proof", "Replay and release checks"]
+  ];
+
+  function renderReleasePlan(doc, data) {
+    var box = doc.getElementById("release-checklist");
+    if (!box) return;
+    var rows = releaseGoals.map(function (spec) {
+      var card = data && data.items.find(function (item) { return item.id === spec[0]; });
+      return { id: spec[0], title: spec[1], card: card, done: !!card && card.lane === "built" };
+    });
+    var expanded = {};
+    box.querySelectorAll("details[open]").forEach(function (row) { expanded[row.id] = true; });
+    clearNode(box);
+    if (!rows.some(function (row) { return row.card; })) {
+      box.setAttribute("hidden", "");
+      return;
+    }
+    box.removeAttribute("hidden");
+    var head = el(doc, "div", "plan-heading");
+    head.appendChild(el(doc, "h2", "", "Release checklist"));
+    var count = rows.filter(function (row) { return !row.done; }).length;
+    head.appendChild(el(doc, "span", "plan-count", count ? count + " open" : "Checks complete"));
+    box.appendChild(head);
+
+    rows.forEach(function (row) {
+      var item = row.card;
+      var details = el(doc, "details", "plan-row" + (row.done ? " verified" : ""));
+      details.id = row.id;
+      details.open = !!expanded[row.id];
+      var summary = el(doc, "summary");
+      var badge = el(doc, "span", "plan-state", row.done ? "Verified" : item ? "Open" : "Unreported");
+      summary.appendChild(badge);
+      var copy = el(doc, "span");
+      copy.appendChild(el(doc, "strong", "", item ? item.title : row.title));
+      copy.appendChild(el(doc, "span", "plan-task", item ? item.state : "Awaiting an update."));
+      summary.appendChild(copy);
+      details.appendChild(summary);
+      if (item && item.detail) details.appendChild(el(doc, "p", "", item.detail));
+      if (item && item.why) details.appendChild(el(doc, "p", "", item.why));
+      box.appendChild(details);
+    });
+    var later = el(doc, "div", "plan-later");
+    later.appendChild(el(doc, "strong", "", "Longer-term work"));
+    later.appendChild(el(doc, "span", "", "Finish the models, visual effects, interface and sound selections. Use verified replays to check the Rust simulation and matched scenes to check the wgpu renderer."));
+    box.appendChild(later);
   }
 
   function getProgressStrip(doc) {
@@ -1007,7 +1068,7 @@
     var updatedEl = doc.getElementById("updated-line");
     if (updatedEl) {
       clearNode(updatedEl);
-      updatedEl.appendChild(el(doc, "strong", "", "Last updated: "));
+      updatedEl.appendChild(el(doc, "strong", "", "Progress updated "));
       if (data.updated) {
         updatedEl.appendChild(
           doc.createTextNode(formatUtc(data.updated) + " \u00b7 " + formatLocal(data.updated))
@@ -1018,6 +1079,7 @@
     }
 
     renderVersions(doc, data);
+    renderReleasePlan(doc, data);
     renderNowBanner(doc, data, Date.now());
     renderProgressStrip(doc, data, Date.now());
 
@@ -1155,9 +1217,10 @@
 
   function renderError(doc, reason) {
     renderVersions(doc, null);
+    renderReleasePlan(doc, null);
     var updatedEl = doc.getElementById("updated-line");
     if (updatedEl) {
-      updatedEl.textContent = "Last updated: unavailable";
+      updatedEl.textContent = "Progress update unavailable";
     }
     var totalsEl = doc.getElementById("totals-line");
     if (totalsEl) totalsEl.textContent = "";
@@ -1283,6 +1346,7 @@
     formatTotalsLine: formatTotalsLine,
     sortLandedNewestFirst: sortLandedNewestFirst,
     renderVersions: renderVersions,
+    renderReleasePlan: renderReleasePlan,
     describeNow: describeNow,
     renderNowBanner: renderNowBanner,
     computeProgress: computeProgress,

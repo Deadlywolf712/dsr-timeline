@@ -44,7 +44,7 @@ const INT_RE = /^\d+$/;
 const LOCAL_GIT_TIMEOUT_MS = 15_000;
 const NETWORK_GIT_TIMEOUT_MS = 30_000;
 // The page dims the "Right now" line, and `check` warns, once it is older than this.
-const NOW_STALE_MINUTES = 45;
+const NOW_STALE_MINUTES = 90;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

@@ -135,6 +135,63 @@ body {
   .versions-more { grid-column: 1 / -1; margin-top: 0.3rem; }
 }
 
+
+.release-checklist {
+  margin: 1rem 0 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  --state-rail: 5.9rem;
+}
+.plan-heading, .plan-row summary, .plan-later { padding: 0.85rem 1rem; }
+.plan-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+.plan-heading h2 {
+  font-size: 1.2rem;
+  margin: 0;
+  color: var(--text);
+}
+.plan-count { color: var(--text-secondary); font-size: 0.95rem; }
+.plan-row, .plan-later { border-top: 1px solid var(--border); }
+.plan-row summary {
+  display: grid;
+  grid-template-columns: var(--state-rail) minmax(0, 1fr) 1rem;
+  cursor: pointer;
+  align-items: baseline;
+  list-style: none;
+}
+.plan-row summary::-webkit-details-marker { display: none; }
+.plan-row summary::after { content: "+"; color: var(--accent-way); text-align: right; font-weight: bold; }
+.plan-row[open] summary::after { content: "−"; }
+.plan-row summary:hover { background: var(--surface-raised); }
+.plan-row summary:focus-visible { outline: 2px solid var(--accent-way); outline-offset: -2px; }
+.plan-state { color: var(--owner-accent); font-weight: 600; font-size: 0.93rem; }
+.plan-row.verified .plan-state { color: var(--accent-main); }
+.plan-task, .plan-later span {
+  display: block;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+  line-height: 1.4;
+}
+.plan-row p {
+  margin: 0 2rem 0.85rem calc(1rem + var(--state-rail));
+  color: var(--text-secondary);
+}
+.plan-later { font-size: 0.95rem; background: var(--bg); border-radius: 0 0 0.65rem 0.65rem; }
+.plan-later strong { color: var(--accent-way); }
+.versions summary time { display: block; margin: 0; color: var(--text-muted); font-weight: normal; font-size: 0.9rem; }
+@media (max-width: 580px) {
+  .plan-row summary { grid-template-columns: minmax(0, 1fr) 1rem; }
+  .plan-state { grid-column: 1; font-size: 0.88rem; margin-bottom: 0.2rem; }
+  .plan-row summary > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+  .plan-row summary::after { grid-row: 1; grid-column: 2; }
+  .plan-row p { margin-inline: 1rem; }
+}
+
 /* "Right now" banner: the newest status line; its age is redrawn every minute */
 .now-banner {
   margin: 0.15rem 0 0.9rem;
@@ -720,6 +777,8 @@ a.progress-key:focus-visible {
 }
 
 .landed-commits-group {
+  min-width: 0;
+  max-width: 100%;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -736,6 +795,8 @@ a.progress-key:focus-visible {
 }
 
 .commit-range {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--text-secondary);
@@ -1163,19 +1224,24 @@ a.progress-key:focus-visible {
 /* The tracker buttons at the top: Timeline, Sound, Effects, UI. */
 .tracker-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem;
   margin: 0 0 1.1rem;
 }
 
+@media (min-width: 46rem) {
+  .tracker-links { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
 .tracker-link {
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0.55rem 0.75rem;
+  min-height: 44px;
+  padding: 0.5rem 0.2rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 0.5rem;
   background: var(--surface-raised);
   color: var(--text);
   font-weight: 700;

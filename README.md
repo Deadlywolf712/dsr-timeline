@@ -6,6 +6,10 @@ One static progress page (`index.html`, `style.css`, `app.js`), one data file (`
 
 **Never edit `data/timeline.json` by hand.** Always use `tools/log.mjs` so every update is validated, written atomically, recorded in the append-only change log, committed, and pushed.
 
+## Release checklist
+
+The overview uses three ordinary work items, `release-goal-play`, `release-goal-playback` and `release-goal-proof`. Use `set-item` or `import` to keep the next open check in each state and supporting evidence in its detail. Move one to `built` when its whole check has passed on the candidate. A missing item stays unreported. The live build and latest merge come from the separate playtest and landing records.
+
 ## Lanes and Areas
 
 Items in `data/timeline.json` belong to one of six lanes:
@@ -121,7 +125,7 @@ The server entry stays on that landing as Main moves forward. After a rollback, 
 node tools/log.mjs now --text "Rules batch 5 is on chunk 14 of 16 of its test run."
 ```
 
-Replaces the single "Right now" line shown at the top of the page (stored as `now: { at, text }`, with `at` set to the current UTC time) and adds a `Now: ...` entry to the change log. The page shows how old the line is, redraws that every minute, and dims the line once it is older than 45 minutes; `check` then prints a WARN line (without failing). An open page re-reads the data file every minute, so nobody needs to reload.
+Replaces the single "Right now" line shown at the top of the page (stored as `now: { at, text }`, with `at` set to the current UTC time) and adds a `Now: ...` entry to the change log. The page shows how old the line is, redraws that every minute, and dims the line once it is older than 90 minutes. At that point `check` prints a WARN line without failing. An open page re-reads the data file every minute, so nobody needs to reload.
 
 ### Validate the data file (`check`)
 
