@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T08:11:34Z",
+  "updated": "2026-12-24T08:32:05Z",
   "now": {
     "at": "2026-12-24T08:11:34Z",
     "text": "Distant defenders and party departures fixed in development. Checking the HUD and Escape Run. Build 101 is live."
@@ -5640,6 +5640,39 @@
       "state": "The service change passed six checks in a local five-pilot rehearsal. The departing pilot could search alone. The players who stayed kept their connections, ships and player numbers.",
       "why": "A pilot whose match place was already released could be locked out of a new search until the whole group finished.",
       "detail": "The old service refused the same departure. The new code also passed leadership to another member when the released leader left. Active places and Escape Run crews remain protected. The live service has not changed."
+    },
+    {
+      "id": "release-goal-play",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-24",
+      "size": "large",
+      "title": "Rules and human crews",
+      "state": "Finish a six-jump Escape Run with real crew seats. Verify an invasion, a fallback farm, reconnects and correct rewards.",
+      "why": "A crew must keep its seats and upgrades across hosts. Nobody should be stranded when the host match ends.",
+      "detail": "The 115-item December review is closed. Seat order, joining again from a new tab and the end of a visit still need final checks. Recheck remaining rule differences against recorded behavior or document the intended change."
+    },
+    {
+      "id": "release-goal-playback",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-24",
+      "size": "large",
+      "title": "Smooth online play",
+      "state": "Sustain 60 simulation updates per second with 24 pilots. Check repeated matches and isolate players with slow connections.",
+      "why": "A healthy player needs responsive controls even as another player falls behind. A slow connection may receive fewer updates.",
+      "detail": "Check prediction errors and frame times as well as server speed. The first-control stalls improved. The separate pause during browser memory cleanup is still open."
+    },
+    {
+      "id": "release-goal-proof",
+      "lane": "building",
+      "area": "tools-and-tests",
+      "since": "2026-12-24",
+      "size": "large",
+      "title": "Replay and release checks",
+      "state": "Match the same replay in four engines, clear outstanding test failures and verify the exact build before deployment.",
+      "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
+      "detail": "Run the combined suite and explain any skips. Verify loading, transport, tab return and split controls on the final package. Check the live version after the switch."
     }
   ],
   "log": [
@@ -12830,6 +12863,10 @@
     {
       "at": "2026-12-24T08:11:34Z",
       "what": "Now: Distant defenders and party departures fixed in development. Checking the HUD and Escape Run. Build 101 is live."
+    },
+    {
+      "at": "2026-12-24T08:32:05Z",
+      "what": "Imported 3 items from tl-1224-plan-1071.json (3 added): Added the release checklist. It separates gameplay and crew checks, 24-player stability and final build verification from longer-term engine and visual work."
     }
   ],
   "playtest": {
