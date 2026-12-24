@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T00:24:49Z",
+  "updated": "2026-12-24T01:54:44Z",
   "now": {
     "at": "2026-12-24T00:24:49Z",
     "text": "Previous match released in five browser trials. Testing delayed controls, crew events and team assignment."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The new startup code prevented both 50 ms stalls in two slow starts. Both slow controls reproduced the pair. A fifth control with a quick GPU response stayed smooth.",
+      "state": "Delayed controls and late team assignment have fixes on the development branch. The 16-group suite is still in progress and at least one group needs follow-up.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The comparison played through a vote and the first minute of a second match on the same page. All 662 focused tests in 42 files passed. A separate browser memory pause later in the match still needs work. Build 101 remains live."
+      "detail": "The release package passed the graphics coverage and ordinary loading checks. Current work includes online effects and the HUD. Build 101 remains live until a newer candidate passes the release checks."
     },
     {
       "id": "net-recovery-contact",
@@ -5593,9 +5593,20 @@
       "since": "2026-12-24",
       "size": "medium",
       "title": "Keep steering and button presses when delay suddenly rises",
-      "state": "With 50, 100 and 200 ms of extra delay, a steering change took 24, 42 and 78 updates to reach play. An experimental fix reduced those to 6, 9 and 15 and preserved the button press.",
+      "state": "The delayed input fix is committed to the development branch. In a flying ship test with an extra 100 ms of delay, steering responded in 9 updates instead of 39. With 200 ms added, it responded in 15 instead of 75.",
       "why": "A pilot could keep flying with old controls while the server waited for the input clock to catch up.",
-      "detail": "The focused test passed. A wider run found nine failures and further checks are in progress. These measurements cover a controlled change in delay."
+      "detail": "The pilot and server positions differed by 5 rather than 17 game units in the 100 ms case and 15 rather than 44 in the 200 ms case. A follow-up run passed 22 tests. Earlier measurements used a different test setup. Broader validation is still running."
+    },
+    {
+      "id": "net-team-assignment-1224",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-24",
+      "size": "medium",
+      "title": "Use the current teams when a pilot joins mid-match",
+      "state": "The host could send a late joiner to the larger team after a lobby rebalance, turning a 1v2 into a 1v3. It now checks the live team counts and accounts for other reserved places.",
+      "why": "Matchmaking and the actual match can disagree after players change teams or leave.",
+      "detail": "A group joining together stays together, including split-screen guests. All 161 tests in the six-file follow-up passed. The wider suite is running."
     }
   ],
   "log": [
@@ -12746,6 +12757,10 @@
     {
       "at": "2026-12-24T00:24:49Z",
       "what": "Now: Previous match released in five browser trials. Testing delayed controls, crew events and team assignment."
+    },
+    {
+      "at": "2026-12-24T01:54:44Z",
+      "what": "Imported 3 items from tl-1224-controls-1065.json (1 added, 2 updated): Two network changes are committed in development. The host responds sooner to a rise in input delay and uses current teams for late arrivals. Wider tests continue."
     }
   ],
   "playtest": {
