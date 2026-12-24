@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T11:11:49Z",
+  "updated": "2026-12-24T12:43:09Z",
   "now": {
     "at": "2026-12-24T11:11:49Z",
     "text": "Reviewing the combined test failures and which launch points a visiting crew can use. Build 101 is live."
@@ -5428,9 +5428,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Crew members far from the capital ship can now receive its destruction, battery loss and warp events. Eleven of 13 regression cases failed before the change. The updated code passed 227 checks in 12 files.",
+      "state": "The visiting crew launch list now agrees with the host. All 12 new cases reproduced the problem before the fix, as did a client connected to a test host.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "A separate fix preserves the active state of a probe that has moved out of view. All three cases failed before the change. The updated probe code passed 146 tests in 14 files. Both changes are on the development branch. Wider validation is still underway."
+      "detail": "Afterward, 114 tests in the two targeted files and 751 related tests passed. Crew members can select their capital ship, eligible outposts and other valid points. The HUD no longer offers a battery as a launch point."
     },
     {
       "id": "ui-second-computer",
@@ -5648,9 +5648,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Rules and human crews",
-      "state": "Standalone crews keep their seats across jumps. The next check covers which launch points a visiting pilot can actually use after dying near the capital ship.",
+      "state": "Visiting pilots can respawn again. Four crew rehearsals with a real local account service passed 37 checks covering visits, lost connections, delayed results and a host restart.",
       "why": "A crew must keep its seats and upgrades across hosts. Nobody should be stranded when the host match ends.",
-      "detail": "The new visitor test reproduced the problem in 12 cases before the fix. Confirm valid launch choices, returning from a new tab, adverse endings, fallback farming and rewards for a full six-jump crew."
+      "detail": "The old page offered battery positions that the server rejected. It now lists the capital ship and valid launch points. Verify the full end-to-end route on the release candidate, including new-tab return, fallback farming, adverse endings and rewards."
     },
     {
       "id": "release-goal-playback",
@@ -5670,9 +5670,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The second combined run finished with 28,642 passes, 10 failures and 192 skips in 2,889 files. Resolve the failures and confirm replay agreement before release.",
+      "state": "Targeted checks now cover six of the ten failures in the last combined run. Four replay comparisons are still open. A fresh combined run and exact-package verification must follow.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "Failures were in four files covering an online simulation stop, late refusal during recovery, the replay reference and sliced rewind. A sensor station expectation was corrected after this run. The combined result is still open. The final package also needs browser, transport and rollback checks."
+      "detail": "Five failures came from outdated test fixtures for the page and passed on retest. A sensor station check now expects the protected state verified against the server in 164 samples. Four older simulation references must be compared to the new four-engine run before acceptance."
     }
   ],
   "log": [
@@ -12887,6 +12887,10 @@
     {
       "at": "2026-12-24T11:11:49Z",
       "what": "Now: Reviewing the combined test failures and which launch points a visiting crew can use. Build 101 is live."
+    },
+    {
+      "at": "2026-12-24T12:43:09Z",
+      "what": "Imported 3 items from tl-1224-respawn-1074.json (3 updated): Visiting pilots can respawn at valid locations. All four local crew rehearsals passed. Targeted retests now account for six of the ten combined suite failures."
     }
   ],
   "playtest": {
