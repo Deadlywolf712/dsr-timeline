@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T20:28:05Z",
+  "updated": "2026-12-24T21:57:10Z",
   "now": {
     "at": "2026-12-24T20:28:05Z",
     "text": "Projectile discrepancy traced. Final browser and crew return checks remain open. Build 101 is live."
@@ -5670,9 +5670,20 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The rollout rehearsal passed 14 checks. The last full browser check is waiting for enough CPU and memory, with an isolated test server available for investigation.",
+      "state": "Prepare the final browser rehearsal on an isolated test machine. The desktop remains under sustained load and the earlier browser check timed out.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The standard suite and replay checks passed. An extra projectile comparison found a preexisting spin conversion difference. It changed no event timing or damage in 4,822 sampled scenes. The correction will be verified separately while the current package stays unchanged."
+      "detail": "The candidate package remains unchanged. The standard suite, replay comparisons and 14 rollback checks passed. Verify the transport connection, launch, refusal of unsupported transport and package identity before deployment."
+    },
+    {
+      "id": "escape-menu-recovery-1224",
+      "lane": "built",
+      "area": "interface",
+      "since": "2026-12-24",
+      "size": "medium",
+      "title": "Recover missing Escape Run cards and buttons after a lost reply",
+      "state": "The menu now keeps known contracts and retries after a missing reply. A lost answer could hide the option to return or leave the Start button unresponsive.",
+      "why": "A temporary service interruption should not strand a crew in the menu.",
+      "detail": "Fourteen cases failed on the earlier version. The change passed 1,198 tests in 54 files and type checks. It is separate from the current release package. Online Escape Run remains disabled on the live service."
     }
   ],
   "log": [
@@ -12951,6 +12962,10 @@
     {
       "at": "2026-12-24T20:28:05Z",
       "what": "Now: Projectile discrepancy traced. Final browser and crew return checks remain open. Build 101 is live."
+    },
+    {
+      "at": "2026-12-24T21:57:10Z",
+      "what": "Imported 2 items from tl-1224-menus-1089.json (1 added, 1 updated): Verified 1,198 tests on a separate menu recovery change. Preparing an isolated browser rehearsal while the desktop is busy."
     }
   ],
   "playtest": {
