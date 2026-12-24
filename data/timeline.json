@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-24T05:11:45Z",
+  "updated": "2026-12-24T06:41:38Z",
   "now": {
     "at": "2026-12-24T05:11:45Z",
     "text": "Hosted kill count corrected. Checking replays, rejoining and party departures. Build 101 remains live."
@@ -4416,9 +4416,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Landing 74 and the next playable build",
-      "state": "The hosted kill banner now waits for the match record to include the kill. The two memory test files can run under the full test runner. The replay comparison is still open.",
+      "state": "A lost Conquest seat now offers a new search with the same loadout. A crew that still holds an Escape Run place retains Rejoin. The changes are committed in development.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The recording was made with an earlier simulation. The new result needs a comparison of the same inputs and independent browser checks before it can be accepted. No new combined pass or release is claimed."
+      "detail": "Four failures in the wider matchmaking and audio run were followed up. The three affected files and two related files passed all 228 tests. A subsequent run including split-screen loadouts passed all 238 tests. A complete replay comparison remains open."
     },
     {
       "id": "net-recovery-contact",
@@ -5593,9 +5593,9 @@
       "since": "2026-12-24",
       "size": "medium",
       "title": "Keep steering and button presses when delay suddenly rises",
-      "state": "The delayed-input and team balancing changes are committed in development. Work now covers reconnect prompts and what happens when a player leaves a party that is still in a match.",
+      "state": "If the server has released a Conquest seat, the page stops offering a rejoin that cannot work. A pilot whose group is still playing now sees why the next search must wait.",
       "why": "A pilot could keep flying with old controls while the server waited for the input clock to catch up.",
-      "detail": "A lost reservation could offer a rejoin that was already impossible. The new page behavior and squad feedback passed a 221-test follow-up with type checks. Wider checks are running. The separate service behavior still needs a test."
+      "detail": "The new search waits for sign-in, group information and release of the previous place. Changes to when a pilot may leave a busy group are being tested separately in the service. No service rollout has taken place."
     },
     {
       "id": "net-team-assignment-1224",
@@ -5607,6 +5607,17 @@
       "state": "The host could send a late joiner to the larger team after a lobby rebalance, turning a 1v2 into a 1v3. It now checks the live team counts and accounts for other reserved places.",
       "why": "Matchmaking and the actual match can disagree after players change teams or leave.",
       "detail": "A group joining together stays together, including split-screen guests. All 161 tests in the six-file follow-up passed. The wider suite is running."
+    },
+    {
+      "id": "net-squad-lock-1224",
+      "lane": "built",
+      "area": "netcode",
+      "since": "2026-12-24",
+      "size": "small",
+      "title": "Restore the target lock cue for a commandeered squad",
+      "state": "When the squad has a target, the leader now hears its lock tone. The cue stops when the lock ends, the target or pilot dies, or the pilot is no longer local.",
+      "why": "The marker appeared on the enemy but the pilot had no matching audio cue.",
+      "detail": "A separate check covering off-screen squads, deployed probes and capital ship events passed 37 tests. Those changes are still under verification in development."
     }
   ],
   "log": [
@@ -12781,6 +12792,10 @@
     {
       "at": "2026-12-24T05:11:45Z",
       "what": "Now: Hosted kill count corrected. Checking replays, rejoining and party departures. Build 101 remains live."
+    },
+    {
+      "at": "2026-12-24T06:41:38Z",
+      "what": "Imported 3 items from tl-1224-rejoin-1069.json (1 added, 2 updated): A lost Conquest place now offers a fresh search with the same ships. The squad leader’s lock cue is restored in development. The next checks cover parties and objects that move out of view."
     }
   ],
   "playtest": {
