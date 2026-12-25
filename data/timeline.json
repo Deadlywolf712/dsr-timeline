@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-25T04:01:42Z",
+  "updated": "2026-12-25T04:02:19Z",
   "now": {
     "at": "2026-12-25T02:29:44Z",
     "text": "All 22 ordinary loads passed. Checking split-screen controls and score headers before release."
@@ -4789,10 +4789,10 @@
       "area": "decisions",
       "since": "2026-12-14",
       "size": "large",
-      "title": "Landing 74 and the next playable build",
-      "state": "A recovery point has been prepared. The exact package passed its ordinary loading checks. Split-screen controls and the final live checks remain open.",
+      "title": "Build 102 live verification and remaining work",
+      "state": "Landing 74 reached Main and the private server. The live game was healthy with no players connected at the switch. The account service and online Escape Run settings stayed unchanged.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Build 101 remains on the server. Review the split-screen test result, verify local work and player count again, and confirm the release after any change."
+      "detail": "The game-only release includes improved steering under delay, distant defenders, better transitions and corrected crew, HUD and pickup events. The separate projectile repair and new menu retry code are outside this package."
     },
     {
       "id": "net-recovery-contact",
@@ -5527,9 +5527,9 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Check tab return and graphics recovery in Build 102",
-      "state": "All 24 graphics scenes and all 22 ordinary loads passed on the current candidate using hardware WebGPU. The site served 4,298 and 3,240 distinct paths respectively.",
+      "state": "All three split-screen windows passed on the exact package. All 20 saved frames agreed on both headers. Two pilots continued playing after the device recovered.",
       "why": "A pilot can die while away or lose graphics resources and still need the same controls and HUD.",
-      "detail": "The remaining split-screen test returned a page evaluation error in three cases. That leaves the controls and headers unverified. The prior package results do not replace this check."
+      "detail": "All 24 coverage scenes and the 22 normal loads passed before release. Live checks confirmed one complete flight with a full download. A streaming join still needs confirmation on a machine with spare capacity."
     },
     {
       "id": "net-rewind-cross",
@@ -5643,14 +5643,14 @@
     },
     {
       "id": "net-delay-steps-1224",
-      "lane": "building",
+      "lane": "follow-up",
       "area": "netcode",
       "since": "2026-12-24",
       "size": "medium",
       "title": "Keep steering and button presses when delay suddenly rises",
-      "state": "If the server has released a Conquest seat, the page stops offering a rejoin that cannot work. A pilot whose group is still playing now sees why the next search must wait.",
+      "state": "Build 102 contains the delayed-input fix. Earlier steering tests went from 39 to 9 updates at 100 ms of added delay and from 75 to 15 at 200 ms.",
       "why": "A pilot could keep flying with old controls while the server waited for the input clock to catch up.",
-      "detail": "The new search waits for sign-in, group information and release of the previous place. Changes to when a pilot may leave a busy group are being tested separately in the service. No service rollout has taken place."
+      "detail": "Button presses that have already ended expire at 15 ticks. A separate check is examining the cutoff and repeated delivery."
     },
     {
       "id": "release-goal-play",
@@ -5681,9 +5681,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "All 22 normal loading scenes passed on the exact package. The split-screen test stopped in its page inspection code before it could verify both score headers.",
+      "state": "Build 102 is live. Verify a first visit that streams files and a page left open during the update. A full download, join, launch and flight worked.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "Verified the correct build, at least 60 more simulation updates after visible launch and 3,240 distinct requested paths. Every scene passed on the first attempt. Three split checks require a diagnosis and a clean rerun."
+      "detail": "The live site passed 94 HTTP checks and skipped one. Chrome passed 114 browser checks and failed two when one file needed a retry. A separate stream-first check remained on the loading screen after 246 seconds on a busy PC. The previous build remains available for rollback."
     },
     {
       "id": "escape-menu-recovery-1224",
@@ -13013,6 +13013,10 @@
     {
       "at": "2026-12-25T04:01:42Z",
       "what": "Verified private server 583680e4f at 2026-12-25T03:27:00Z · Build 102 was activated with zero players connected. The hosted site passed 94 HTTP checks with one skipped. Chrome confirmed the exact build, downloaded all 4,182 files, joined over WebTransport, launched and flew. Two browser checks failed after one download retried. A streaming join on a busy PC remained incomplete. The separate account service was unchanged."
+    },
+    {
+      "at": "2026-12-25T04:02:19Z",
+      "what": "Imported 4 items from tl-1225-live-1095.json (3 updated, 1 moved): Landing 74 is in Main and Build 102 is live. No players were displaced. The full-download path worked. Follow-up checks are open for streaming and a page that was already open."
     }
   ],
   "playtest": {
