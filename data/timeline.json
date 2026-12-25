@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-25T05:31:50Z",
+  "updated": "2026-12-25T23:40:52Z",
   "now": {
     "at": "2026-12-25T05:31:50Z",
     "text": "Build 102 stays live. Streaming launch confirmed. Continuing crew and simulation checks."
@@ -4789,10 +4789,10 @@
       "area": "decisions",
       "since": "2026-12-14",
       "size": "large",
-      "title": "Build 102 release follow-up",
-      "state": "The live site accepts downloads and streaming joins. No rollback is indicated by the side-by-side checks. Work continues on crew return and the next simulation revision.",
+      "title": "Verify the next simulation revision",
+      "state": "Build 102 remains live. The combined candidate passed 334 tests and both TypeScript checks. The next checks cover simulation rules, collision boundaries and replay agreement.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The live game is on Landing 74. Online Escape Run remains disabled. The exact release package and four-engine replays passed before the switch."
+      "detail": "The candidate brings together the missile grazing fix, late launch and cancel handling, and recovery after a lost crew service reply. The first two changes have fresh recordings. The combined revision still needs the wider suite. Online Escape Run remains disabled on the live server."
     },
     {
       "id": "net-recovery-contact",
@@ -5593,9 +5593,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "A crew member who left before a successful jump now gets the right upgrades on the next host. The new test caught the bug before the fix. All 115 cases and both TypeScript checks passed with the fix.",
+      "state": "A delayed launch or cancel could fall outside the server memory window. The candidate tracks the start of each seat countdown. The real server agreed with the rule across 414 sequences and 68,382 updates.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The owner left after choosing three hulls. The partner finished the jump. They rejoined in reversed seats on another host. The returning pilot kept level and upgrades for the chosen hulls. Any Ship kept every upgrade. Reconnecting within the same jump also kept every upgrade. This is a candidate change."
+      "detail": "A deliberately broken version that forgot the start failed the independent check. The corrected rule also handled simulated delays of up to 3.3 seconds. The next check is the combined simulation suite. This change is still off the live server."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5626,9 +5626,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "A deliberately constructed missile graze changed a hit. On the present build the shot missed by a tiny margin. The corrected path registered the reference hit for 50 armor.",
+      "state": "The corrected missile trajectory is in the combined candidate. A grazing shot that previously missed now deals 50 armor damage at the recorded boundary.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "One of 30 carefully placed rock tests changed at an offset of 0.0003 game units. The earlier 4,822 scenes did not include this exact boundary. The repair is isolated for the next simulation revision and passed all five strict projectile comparisons. It is outside the current candidate."
+      "detail": "The test moves the rock in steps as small as 0.0003 game units. The isolated repair passed five strict projectile comparisons. The new recordings agree across Node, Chromium, Firefox and WebKit for 14,660 updates. Broader checks continue before release."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5676,14 +5676,14 @@
     },
     {
       "id": "release-goal-proof",
-      "lane": "building",
+      "lane": "built",
       "area": "tools-and-tests",
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 102 streamed successfully on the live site. The pilot launched after 55 seconds of loading. Finish the longer live browser observation when the desktop has room.",
+      "state": "Build 102 passed all 116 checks in a fresh live browser run on December 25. The pilot streamed the game, launched over WebTransport and completed the full observation.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The short flight was ended after about five seconds to protect available memory. Two independent rehearsals carried an open menu from Build 101 to 102, reloaded once, launched and stayed in flight for 20 seconds. Both builds disconnected under an intentionally stalled network process."
+      "detail": "The first visit ended early because the desktop was low on memory. The repeat finished with no unexplained request failures. The server refused the unsupported WebSocket join, which never entered play. The live package and the rollback remain available."
     },
     {
       "id": "escape-menu-recovery-1224",
@@ -13029,6 +13029,10 @@
     {
       "at": "2026-12-25T05:31:50Z",
       "what": "Now: Build 102 stays live. Streaming launch confirmed. Continuing crew and simulation checks."
+    },
+    {
+      "at": "2026-12-25T23:40:52Z",
+      "what": "Imported 4 items from tl-1225-resumed-1099.json (3 updated, 1 moved): Completed the longer live Build 102 browser check. Reconciled the next simulation changes and confirmed the separate launch and projectile checks."
     }
   ],
   "playtest": {
