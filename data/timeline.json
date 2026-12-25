@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-25T02:29:44Z",
+  "updated": "2026-12-25T04:01:40Z",
   "now": {
     "at": "2026-12-25T02:29:44Z",
     "text": "All 22 ordinary loads passed. Checking split-screen controls and score headers before release."
@@ -2735,6 +2735,380 @@
           "detail": "One minute on Circle produced 3,601 measured frames. The slowest was 38.2 ms and overlapped a 32.5 ms major garbage collection. A separate Windows profile saw a 68.5 ms interval with repeated garbage collection samples before the callback. Allocation sources still need checking."
         }
       ]
+    },
+    {
+      "at": "2026-12-25T03:18:26Z",
+      "from": "38b5b881e",
+      "to": "583680e4f",
+      "commits": 268,
+      "title": "Landing 74 · Improve online controls, crew recovery and match transitions",
+      "detail": "Steering catches up sooner after a delay change. The client keeps distant defenders alive and counts deployed devices. The first controls are less likely to stall. The HUD tracks the right owner and the right kill. Visiting crews get valid launch points and keep their upgrades across jumps. Main includes account and crew service changes that remain disabled on the private server.",
+      "proof": "The combined suite passed 28,704 tests with 196 skips. Four engines agreed on 14,660 replay updates. A second machine running Firefox independently matched all five observations. The packaged game passed four browser rehearsals, 24 graphics scenes, 22 ordinary loads and three split-screen trials. A rare projectile graze has a separate follow-up fix.",
+      "completedItems": [
+        {
+          "id": "escape-ordered-retries",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Deliver each crew’s jump results in order",
+          "state": "103 tests passed with the new sender, including three named cases for interrupted delivery across restarts.",
+          "why": "A later jump could be acknowledged before the previous one was saved. That could leave the contract a jump behind.",
+          "detail": "The initial count of 100 covered the existing suite. After combining the new checks and sender on one revision, all 103 passed. A waiting crew cannot hold up an unrelated match."
+        },
+        {
+          "id": "escape-contract-browser",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Follow two online contracts through a real menu and one shared host",
+          "state": "All 22 local browser checks passed with the packaged client, development host, local service and temporary database.",
+          "why": "A successful simulation alone cannot verify that an interrupted account rejoins the correct jump or that the next crew can play.",
+          "detail": "The test streams the game in two clean browser profiles and uses the player controls. It shortens the warp timer to five seconds. Separate full-length simulations cover normal jump timing. This test does not transfer a crew between simultaneous matches."
+        },
+        {
+          "id": "escape-crew-transfer",
+          "lane": "built",
+          "area": "hosting",
+          "since": "2026-12-21",
+          "size": "large",
+          "title": "Move a signed crew after its previous seats are released",
+          "state": "The local service waits for all old placements to clear. A delayed result from the first host cannot destroy a ship on its next attempt. A changed crew can resume through the lobby.",
+          "why": "Two hosts acting for the same crew can conflict over the next jump, or leave a pilot behind.",
+          "detail": "145 service tests and 337 client and host checks passed in separate runs. A new test caught an end-of-round departure opening a bot seat on the wrong team. Another checks a member boarding after the leader is already in play. This runs against an isolated database."
+        },
+        {
+          "id": "net-flight-counters",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-21",
+          "size": "small",
+          "title": "Read frame counts without sorting every flight sample",
+          "state": "A light status read produced the same frame totals and slow-frame counters as the full report. The implementation passed 332 checks and both TypeScript checks.",
+          "why": "Polling the whole performance report during a test created extra garbage on the game thread.",
+          "detail": "In two comparable 39-second flights the allocation sampler attributed about 189 MB to the old status reads and 0.4 MB to the lighter ones. The second run still had a 50 ms major collection. This improves the test. The effect on normal player hitches has not been established."
+        },
+        {
+          "id": "physics-controller-height",
+          "lane": "built",
+          "area": "physics",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Start horizontal obstacle checks at the actual pilot height",
+          "state": "The new height checks matched all 288 sphere probes and all 62 contacts investigated at the first changed ticks. The expanded bounds retained all 123 real contacts across 1,248 rolled-ship placements.",
+          "why": "The original game flattens the direction of the movement probe while keeping the full starting position.",
+          "detail": "A deliberately tilted case exposed 50 missed contacts. The revised range check added no false hits. Across the five archived scenarios every older column matched the physics-only build over all 22,140 updates after the crew schema was added."
+        },
+        {
+          "id": "escape-full-home-crew",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Keep 24 home seats during a six-pilot visit",
+          "state": "The host assigned all 30 player numbers, restored the six visiting ranks in reverse arrival order and released only the visiting crew after warp.",
+          "why": "Visiting players use a separate team. Their ship records, ranks and departure must stay separate from ordinary team capacity and ratings.",
+          "detail": "A signed host test used simulated connections and a test account service. All 21 cases passed on this revision. Load testing with 30 complete network clients remains separate."
+        },
+        {
+          "id": "escape-cancel-owner",
+          "lane": "built",
+          "area": "hosting",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Protect a moving crew from a stale menu tab",
+          "state": "Search cancellation now identifies the initiating queue entry. Returning to the menu names the reservation that tab played. A second tab cannot turn a failed search into cancellation of the crew.",
+          "why": "A delayed reply can arrive after a player has joined another sector or another search.",
+          "detail": "The service passed 245 focused cases. The browser-side logic passed 165 tests and both type checks, including cancellation during a refused request, a stale reservation and a transfer already consumed."
+        },
+        {
+          "id": "net-visit-archive",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Prove an invasion is replayable between simulation steps",
+          "state": "The replay captures the arriving ship and a cancelled arrival. A test cancels one crew and replaces it before the next tick. The host can read its settlement once without changing replay state.",
+          "why": "A replay must reproduce the public events of a visit without carrying private account details.",
+          "detail": "The Xeon reproduced every one of 46,410 simulation checks and all five recordings from the 9900X. The 1,932 outgoing messages in the rewind comparison matched the controller-only revision outside the build and protocol fields of the opening message."
+        },
+        {
+          "id": "escape-rehearse-queue",
+          "lane": "built",
+          "area": "hosting",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Rehearse the database change for a travelling crew",
+          "state": "The release check now covers the previous 41 database migrations plus the new queue column. It checks the previous rows, a repeat migration, the transfer constraint and the two new feature switches.",
+          "why": "A host could acknowledge a crew on a version of the service that cannot carry its queue entry to the next jump.",
+          "detail": "The full rerun passed all 1,302 tests enabled on the local platform after both checks and the missing replay fixture were fixed. Seven platform-specific tests are excluded. No live database changes."
+        },
+        {
+          "id": "escape-readers-30",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-21",
+          "size": "large",
+          "title": "Isolate a congested visitor in a full match",
+          "state": "All 30 readers decoded every update during a 485-tick visit. When one visitor reported a backlog, that screen received 30 of 270 updates and then all 135 after recovery. The other 29 received all 270.",
+          "why": "A slow visitor should affect only their own incoming rate. Both home teams should be able to keep playing.",
+          "detail": "Across 124,002 messages to those 29 pilots only the delayed visitor's five shared ping values changed. All other compared bytes, order and ticks matched. These are in-memory tests with three active mirrors and 27 decoders. They do not measure physical network capacity."
+        },
+        {
+          "id": "host-replay-102-stage",
+          "lane": "built",
+          "area": "hosting",
+          "since": "2026-12-21",
+          "size": "large",
+          "title": "Validate Build 102 across hosts and browser engines",
+          "state": "Matched all four replays on Node, Chromium, Firefox and WebKit after the feedback, position and shield changes.",
+          "why": "The client, match host, replay checks and gateway have to agree on the published version.",
+          "detail": "The two server recordings matched each other byte for byte. Against the prior recordings, only the build number changed in each setup. All 241 periodic checks and 14,660 state hashes matched. Each engine reproduced the initial states and every subsequent row, including the raw results."
+        },
+        {
+          "id": "signals-controller102",
+          "lane": "built",
+          "area": "tools-and-tests",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Check drone glows and distant sounds after controller changes",
+          "state": "Changing only the pilot obstacle checks reproduced the same 33 updated drone measurements and the same long-gap audio event stream as the combined candidate. All 417 visual checks passed with the existing tolerances.",
+          "why": "A drone taking another path can fire at a different time even when its effect and audio files are unchanged.",
+          "detail": "One additional replayed impact was 5,010 units away and had a reach of 650. Each distant cue now has a minimum distance in the test. All 57 sources and 22 fresh impacts in the measured fight were delivered. The separate audible checks are unchanged."
+        },
+        {
+          "id": "network-isolation102",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-21",
+          "size": "large",
+          "title": "Measure the effect of one delayed player on the other 23",
+          "state": "In two deliberately delayed intervals a pilot received 6.54 and 6.46 updates per second. The other 23 received 58.62 to 59.54. After the delay the pilot recovered to 58.04 and 58.30.",
+          "why": "An impaired connection can skip updates without slowing the whole match.",
+          "detail": "Four 24-connection trials including two controls passed 8,721 state comparisons. The host ran at 59.98 to 60.02 Hz with no clock jumps or discarded simulation time. One incomplete update was recorded."
+        },
+        {
+          "id": "view-selection102",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-21",
+          "size": "large",
+          "title": "Select each pilot’s visible objects one table at a time",
+          "state": "Two machines each matched 49,992 views. After warmup, a paired whole-server test found a 1.33 and 0.58 percent reduction in the time to prepare updates. The full tick improved by 0.55 and 0.31 percent respectively.",
+          "why": "Each client needs its own view, including the right private columns.",
+          "detail": "The combined visibility and asteroid changes passed 101 tests and both TypeScript checks. The benchmark alternated implementations on the same ticks in two separate replays. Saved separately from Build 102."
+        },
+        {
+          "id": "net-future-own-102",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-21",
+          "size": "large",
+          "title": "Compare the first prediction with what the server later simulated",
+          "state": "The dedicated bot and packet defaults produced 19,504 exact first forecasts in 19,536 live positions across Crown and Circle. All were within 0.38 game units. Five observed death ticks agreed. That sample is too small to claim a reliable death prediction rate.",
+          "why": "A small correction can hide a larger error in the first prediction.",
+          "detail": "Each 12v12 run used two scripted pilots and 22 bots. Both schedules replayed the same controls. The link was simulated and compression was synchronous. The first forecast covered all live ticks. The frame endpoint covered 19,534. Earlier zero-lead trials remain separate."
+        },
+        {
+          "id": "flight-cost-102",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Avoid building intermediate asteroid bounds",
+          "state": "Building bounds only on sleep entry or the final active tick saved 9 to 16 percent on ordinary asteroid forecasts across eight to sixteen steps, depending on the machine. A separate change to mass calculation made single-step work slower. Kept only the bounds change.",
+          "why": "A delayed update can require several physics steps to predict one asteroid.",
+          "detail": "Both hosts matched the previous calculation exactly across 50,688 cases each. The combined candidate matched 51,402 messages including 17,748 snapshots in a controlled replay with gaps of one to eight ticks. Admission tokens and refusals were excluded."
+        },
+        {
+          "id": "farm-recording-102",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-21",
+          "size": "large",
+          "title": "Replay a farm sector and an invasion without the original host",
+          "state": "A full Exploration farm on jump five used the normal five-minute countdown, saved jump six and replayed all 19,382 updates offline. A separate three-pilot invasion replayed 30,384 updates of the home match, including the arrival and departure.",
+          "why": "A replay must use the recorded destination and inputs even if no match is available to a new crew.",
+          "detail": "All 393 sampled farm states and 524 sampled invasion states agreed. The invasion result and final home state matched. The farm used the real network client with a test account service. The visitor run used signed test seats with one home pilot per side. These are replay checks on local test hosts."
+        },
+        {
+          "id": "crew-panel-after102",
+          "lane": "built",
+          "area": "interface",
+          "since": "2026-12-21",
+          "size": "medium",
+          "title": "Keep the crew readout clear of the interaction prompt",
+          "state": "The wide panel places station status and specialists on opposite sides of the ship diagram. Testing used 112 layouts per version, two font sets, long names and both crew and opponent views.",
+          "why": "A full list of battery details covered the control prompt during an invasion.",
+          "detail": "The 32 regular-view overlaps with the measured prompt area dropped to zero. The compact layout is unchanged. All 124 related tests passed. Full-match graphics checks are pending for the next build."
+        },
+        {
+          "id": "net-compression-proof-1223",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-23",
+          "size": "small",
+          "title": "Verify that network compression workers actually contribute",
+          "state": "The previous test passed with every worker deliberately idle. The new check detected that the match thread had taken all 3,625 pieces itself. Real workers passed with matching data.",
+          "why": "A byte comparison alone could pass while the match thread was doing all the compression.",
+          "detail": "The test counts pieces returned to the server and compares that number with local claims and fallbacks. The existing checks of the bytes sent to each player and the fallback limit still run. These checks passed alongside the new simulation cases and both TypeScript checks."
+        },
+        {
+          "id": "slot-cues-1223",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-23",
+          "size": "medium",
+          "title": "Show reload progress, drone lifetime and blocked launches",
+          "state": "The tray now previews blocked drops, shows the actual reload fraction through EMP and displays the Service Drones’ lifetime. All 216 checks and both TypeScript checks passed together.",
+          "why": "A pilot needs to know when an ability is ready and whether a mine or probe will fit before pressing the button.",
+          "detail": "All 18 new tray cases failed before the changes. The first preview borrowed the simulation’s temporary memory three times. The corrected version uses its own buffer, leaves the match unchanged and passes a guard against accessing those temporary values. Visual review in the game is still due."
+        },
+        {
+          "id": "pod-effects-1223",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-23",
+          "size": "small",
+          "title": "Restore missing blasts when capital ship cargo breaks apart",
+          "state": "Nine cargo variants now create the initial flash and sound. The fragments use their own end positions for the later blasts. The combined effects and audio run passed 248 tests and both TypeScript checks.",
+          "why": "The destruction of a pod should produce the right effects once at the pod and again when the fragments expire.",
+          "detail": "The old particle and sound checks both reproduced the missing burst. The revised checks cover duplicate playback, shared worker messages, a change of match and stale cues. The ship effects and lighting tables were rebuilt separately and remained unchanged. The artist’s sound choices are untouched."
+        },
+        {
+          "id": "stats-script-1223",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-23",
+          "size": "small",
+          "title": "Verify credit and rankings through a real four-pilot match",
+          "state": "Four pilots on two split screens finished a scripted match. Chrome showed the correct 135 values across five leaderboards, the Scout filter and the Fame-per-minute sort.",
+          "why": "The leaderboard test needs to prove the service credited the right pilot and ship, including both players on each split screen.",
+          "detail": "The test now uses the views each player received and checks the four accounts separately. The first run also exposed a zero-width map column and a clipped time in replay history. A new browser check failed on both. The revised page displays Cross and the complete UTC timestamp, with all ten screens checked. This covers the result shown in history. No replay file was available to download in this fixture."
+        },
+        {
+          "id": "hull-credit-1223",
+          "lane": "built",
+          "area": "rules",
+          "since": "2026-12-23",
+          "size": "small",
+          "title": "Stop inconsistent ship statistics from inflating the ship leaderboard",
+          "state": "The host checks passed. The account service passed 1,324 tests on Linux including all seven platform-specific checks omitted on Windows. Its one Windows-only test passed on Windows.",
+          "why": "A ship should never claim more kills or ore than the whole flight. A bad ship breakdown should leave valid pilot scores and other flights intact.",
+          "detail": "Three extra tests found limits in the proposed fix. The revised service handles a whole point at the maximum score, fractional flight times and an inconsistent category of Fame. All 36,288,001 possible whole tick counts through seven days rounded as expected. No stored player stats were edited."
+        },
+        {
+          "id": "graphics-pipeline-check-1223",
+          "lane": "built",
+          "area": "graphics-and-speed",
+          "since": "2026-12-23",
+          "size": "medium",
+          "title": "Check the graphics pipelines that each map and quality setting actually uses",
+          "state": "All 24 browser scenes passed. The renderer requested 4,172 pipelines. All were prepared, and none were created after the loading screen lifted.",
+          "why": "Building a missing graphics pipeline during play can interrupt the picture.",
+          "detail": "Includes split screens, HUD, MSAA, lower settings and mid-match quality drops on the test server. The median wait for shaders at the loading screen was 61 ms, with a maximum of 234 ms. This is one source of pauses. The result does not measure browser cleanup or network corrections."
+        },
+        {
+          "id": "party-joining-1223",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-23",
+          "size": "medium",
+          "title": "Let a Conquest squad mate board after the first pilot enters",
+          "state": "A slow menu poll could leave a pilot waiting until the seat expired. Fixed it for a follower arriving after the leader and a leader arriving after a follower.",
+          "why": "Matching the squad should reserve a place for every member. One player boarding should never make another look as if they were already playing.",
+          "detail": "Two real local squads tested opposite arrival orders. The old service told both waiting screens the match had already been joined. The updated service and menu code seated all four on the correct teams. After a full disconnect the old connection was refused, and the test pilot chose Rejoin party match for a fresh place on the original side. That option was enabled only in the local rehearsal."
+        },
+        {
+          "id": "net-after-death-1223",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-23",
+          "size": "large",
+          "title": "Avoid taking back hits from a pilot whose ship has already died",
+          "state": "In six additional fights the client took back 3 of 659 hit markers at 100 ms and 4 of 683 at 150 ms. Both were under 1%. The earlier six fights at 200 ms reversed 23 of 523 (4.4%).",
+          "why": "A pilot can see damage numbers for a shot that the server never fired. The release goal is fewer than 5% of shown hits retracted on a clean 100 ms connection.",
+          "detail": "The first 100 ms trial improved from 18 of 346 to 1 of 329. At 150 ms it went from 25 of 805 to 15 of 795. These count one pilot’s own markers in scripted matches. The new observer test held only the later shot and preserved all event columns and the full state hash. An injected event flag failed the test."
+        },
+        {
+          "id": "net-remote-cue-1223",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-23",
+          "size": "medium",
+          "title": "Prevent a second gun sound when part of a snapshot is missing",
+          "state": "Fixed the extra weapon cue. The repeat fight heard all 36 remote shots and 108 impacts once, with one correct death cue and zero false sounds.",
+          "why": "A player can hear an extra shot in a crowded fight. Genuine rapid shots from the same gun still need separate cues.",
+          "detail": "An incomplete update borrowed a gun from two updates earlier. The client now checks the age of that particular weapon when matching its shot. The added tests preserve genuine quick shots, each seat, replacement ships and complete updates. The audio choices and network messages are unchanged."
+        },
+        {
+          "id": "hit-outcomes-1223",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-23",
+          "size": "medium",
+          "title": "Compare lethal hit decisions at the armor threshold",
+          "state": "The predicting client and server agreed on all 131,072 controlled hits including 49,856 lethal outcomes. Two independent runs of the numeric reference also agreed.",
+          "why": "The client can flag a likely death early but must leave the ship alive until the server confirms it.",
+          "detail": "Tests covered shield breaks, timed hits, damage modifiers, immunity and values just above or below the death threshold. Both sides received identical inputs. This comparison measures the damage decision, not the chance of landing a shot against a moving opponent."
+        },
+        {
+          "id": "net-pickup-notices-1223",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-23",
+          "size": "small",
+          "title": "Restore online pickup sounds and rings for a solo pilot",
+          "state": "A lone pilot could pick up ore, crystals and artifacts without seeing the ring or hearing the sound. The server now sends the missing pickup events.",
+          "why": "Pilots need to know which nearby items have been collected.",
+          "detail": "Eight regression cases failed before the fix. The updated pickup and renderer changes passed 279 tests across 24 files together. The change is on the development branch."
+        },
+        {
+          "id": "net-team-assignment-1224",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-24",
+          "size": "medium",
+          "title": "Use the current teams when a pilot joins mid-match",
+          "state": "The host could send a late joiner to the larger team after a lobby rebalance, turning a 1v2 into a 1v3. It now checks the live team counts and accounts for other reserved places.",
+          "why": "Matchmaking and the actual match can disagree after players change teams or leave.",
+          "detail": "A group joining together stays together, including split-screen guests. All 161 tests in the six-file follow-up passed. The wider suite is running."
+        },
+        {
+          "id": "net-squad-lock-1224",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-24",
+          "size": "small",
+          "title": "Restore the target lock cue for a commandeered squad",
+          "state": "When the squad has a target, the leader now hears its lock tone. The cue stops when the lock ends, the target or pilot dies, or the pilot is no longer local.",
+          "why": "The marker appeared on the enemy but the pilot had no matching audio cue.",
+          "detail": "A separate check covering off-screen squads, deployed probes and capital ship events passed 37 tests. Those changes are still under verification in development."
+        },
+        {
+          "id": "net-partial-world-1224",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-24",
+          "size": "large",
+          "title": "Keep distant ships and defenders alive in prediction",
+          "state": "Two distant sensor stations now agree with the server across 164 sampled pictures. The previous client showed both stations as open even while their shields were up.",
+          "why": "A pilot could see a guarded station as open or a wave restart because the page received only nearby objects.",
+          "detail": "The server and the revised client both showed protection in every sampled picture. The corrected expectation is in development and still needs a combined rerun. Earlier focused checks covering 13 related cases passed 1,333 tests with one skipped."
+        },
+        {
+          "id": "party-release-1224",
+          "lane": "built",
+          "area": "netcode",
+          "since": "2026-12-24",
+          "size": "medium",
+          "title": "Let a released pilot leave a party while friends keep playing",
+          "state": "The service change passed six checks in a local five-pilot rehearsal. The departing pilot could search alone. The players who stayed kept their connections, ships and player numbers.",
+          "why": "A pilot whose match place was already released could be locked out of a new search until the whole group finished.",
+          "detail": "The old service refused the same departure. The new code also passed leadership to another member when the released leader left. Active places and Escape Run crews remain protected. The live service has not changed."
+        }
+      ]
     }
   ],
   "items": [
@@ -5015,83 +5389,6 @@
       "detail": "The signed account controls the countdown when present. A returning pilot can recover their ship upgrades on another host. The latest browser test passed its 22 checks, including admission, one record per jump, a new attempt and host reuse. No production matchmaking changes yet."
     },
     {
-      "id": "escape-ordered-retries",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Deliver each crew’s jump results in order",
-      "state": "103 tests passed with the new sender, including three named cases for interrupted delivery across restarts.",
-      "why": "A later jump could be acknowledged before the previous one was saved. That could leave the contract a jump behind.",
-      "detail": "The initial count of 100 covered the existing suite. After combining the new checks and sender on one revision, all 103 passed. A waiting crew cannot hold up an unrelated match."
-    },
-    {
-      "id": "escape-contract-browser",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Follow two online contracts through a real menu and one shared host",
-      "state": "All 22 local browser checks passed with the packaged client, development host, local service and temporary database.",
-      "why": "A successful simulation alone cannot verify that an interrupted account rejoins the correct jump or that the next crew can play.",
-      "detail": "The test streams the game in two clean browser profiles and uses the player controls. It shortens the warp timer to five seconds. Separate full-length simulations cover normal jump timing. This test does not transfer a crew between simultaneous matches."
-    },
-    {
-      "id": "escape-crew-transfer",
-      "lane": "built",
-      "area": "hosting",
-      "since": "2026-12-21",
-      "size": "large",
-      "title": "Move a signed crew after its previous seats are released",
-      "state": "The local service waits for all old placements to clear. A delayed result from the first host cannot destroy a ship on its next attempt. A changed crew can resume through the lobby.",
-      "why": "Two hosts acting for the same crew can conflict over the next jump, or leave a pilot behind.",
-      "detail": "145 service tests and 337 client and host checks passed in separate runs. A new test caught an end-of-round departure opening a bot seat on the wrong team. Another checks a member boarding after the leader is already in play. This runs against an isolated database."
-    },
-    {
-      "id": "net-flight-counters",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-21",
-      "size": "small",
-      "title": "Read frame counts without sorting every flight sample",
-      "state": "A light status read produced the same frame totals and slow-frame counters as the full report. The implementation passed 332 checks and both TypeScript checks.",
-      "why": "Polling the whole performance report during a test created extra garbage on the game thread.",
-      "detail": "In two comparable 39-second flights the allocation sampler attributed about 189 MB to the old status reads and 0.4 MB to the lighter ones. The second run still had a 50 ms major collection. This improves the test. The effect on normal player hitches has not been established."
-    },
-    {
-      "id": "physics-controller-height",
-      "lane": "built",
-      "area": "physics",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Start horizontal obstacle checks at the actual pilot height",
-      "state": "The new height checks matched all 288 sphere probes and all 62 contacts investigated at the first changed ticks. The expanded bounds retained all 123 real contacts across 1,248 rolled-ship placements.",
-      "why": "The original game flattens the direction of the movement probe while keeping the full starting position.",
-      "detail": "A deliberately tilted case exposed 50 missed contacts. The revised range check added no false hits. Across the five archived scenarios every older column matched the physics-only build over all 22,140 updates after the crew schema was added."
-    },
-    {
-      "id": "escape-full-home-crew",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Keep 24 home seats during a six-pilot visit",
-      "state": "The host assigned all 30 player numbers, restored the six visiting ranks in reverse arrival order and released only the visiting crew after warp.",
-      "why": "Visiting players use a separate team. Their ship records, ranks and departure must stay separate from ordinary team capacity and ratings.",
-      "detail": "A signed host test used simulated connections and a test account service. All 21 cases passed on this revision. Load testing with 30 complete network clients remains separate."
-    },
-    {
-      "id": "escape-cancel-owner",
-      "lane": "built",
-      "area": "hosting",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Protect a moving crew from a stale menu tab",
-      "state": "Search cancellation now identifies the initiating queue entry. Returning to the menu names the reservation that tab played. A second tab cannot turn a failed search into cancellation of the crew.",
-      "why": "A delayed reply can arrive after a player has joined another sector or another search.",
-      "detail": "The service passed 245 focused cases. The browser-side logic passed 165 tests and both type checks, including cancellation during a refused request, a stale reservation and a transfer already consumed."
-    },
-    {
       "id": "graphics-pause-breakdown",
       "lane": "follow-up",
       "area": "graphics-and-speed",
@@ -5125,39 +5422,6 @@
       "detail": "Both lost-contact cases were reproduced first. After the fix 89 client tests passed. A cut-off response can be retried. Only the same original search can reclaim its queue entry. The six-jump refresh rehearsal is still open."
     },
     {
-      "id": "net-visit-archive",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Prove an invasion is replayable between simulation steps",
-      "state": "The replay captures the arriving ship and a cancelled arrival. A test cancels one crew and replaces it before the next tick. The host can read its settlement once without changing replay state.",
-      "why": "A replay must reproduce the public events of a visit without carrying private account details.",
-      "detail": "The Xeon reproduced every one of 46,410 simulation checks and all five recordings from the 9900X. The 1,932 outgoing messages in the rewind comparison matched the controller-only revision outside the build and protocol fields of the opening message."
-    },
-    {
-      "id": "escape-rehearse-queue",
-      "lane": "built",
-      "area": "hosting",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Rehearse the database change for a travelling crew",
-      "state": "The release check now covers the previous 41 database migrations plus the new queue column. It checks the previous rows, a repeat migration, the transfer constraint and the two new feature switches.",
-      "why": "A host could acknowledge a crew on a version of the service that cannot carry its queue entry to the next jump.",
-      "detail": "The full rerun passed all 1,302 tests enabled on the local platform after both checks and the missing replay fixture were fixed. Seven platform-specific tests are excluded. No live database changes."
-    },
-    {
-      "id": "escape-readers-30",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-21",
-      "size": "large",
-      "title": "Isolate a congested visitor in a full match",
-      "state": "All 30 readers decoded every update during a 485-tick visit. When one visitor reported a backlog, that screen received 30 of 270 updates and then all 135 after recovery. The other 29 received all 270.",
-      "why": "A slow visitor should affect only their own incoming rate. Both home teams should be able to keep playing.",
-      "detail": "Across 124,002 messages to those 29 pilots only the delayed visitor's five shared ping values changed. All other compared bytes, order and ticks matched. These are in-memory tests with three active mirrors and 27 decoders. They do not measure physical network capacity."
-    },
-    {
       "id": "escape-host-budget-30",
       "lane": "follow-up",
       "area": "hosting",
@@ -5167,17 +5431,6 @@
       "state": "Running just the host with matching acknowledgements reproduced the 30 readers’ message streams. Its median active visit tick took 7.78 ms, with four ticks over 16.7 ms in 485 updates. Three were consecutive when the capital ship’s parts appeared.",
       "why": "Running every client and the server in one process can inflate the measured time for a single host update.",
       "detail": "The first full fight shared a process and had 18 over-budget host ticks in the same phase. Checking repeated runs and the separate loading and handoff windows."
-    },
-    {
-      "id": "host-replay-102-stage",
-      "lane": "built",
-      "area": "hosting",
-      "since": "2026-12-21",
-      "size": "large",
-      "title": "Validate Build 102 across hosts and browser engines",
-      "state": "Matched all four replays on Node, Chromium, Firefox and WebKit after the feedback, position and shield changes.",
-      "why": "The client, match host, replay checks and gateway have to agree on the published version.",
-      "detail": "The two server recordings matched each other byte for byte. Against the prior recordings, only the build number changed in each setup. All 241 periodic checks and 14,660 state hashes matched. Each engine reproduced the initial states and every subsequent row, including the raw results."
     },
     {
       "id": "crew-door-hold102",
@@ -5257,28 +5510,6 @@
       "detail": "The slower machine struggled when it shared CPU time with the clients. The combined changes need the same test with simulation time measured separately from delivery and client prediction."
     },
     {
-      "id": "signals-controller102",
-      "lane": "built",
-      "area": "tools-and-tests",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Check drone glows and distant sounds after controller changes",
-      "state": "Changing only the pilot obstacle checks reproduced the same 33 updated drone measurements and the same long-gap audio event stream as the combined candidate. All 417 visual checks passed with the existing tolerances.",
-      "why": "A drone taking another path can fire at a different time even when its effect and audio files are unchanged.",
-      "detail": "One additional replayed impact was 5,010 units away and had a reach of 650. Each distant cue now has a minimum distance in the test. All 57 sources and 22 fresh impacts in the measured fight were delivered. The separate audible checks are unchanged."
-    },
-    {
-      "id": "network-isolation102",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-21",
-      "size": "large",
-      "title": "Measure the effect of one delayed player on the other 23",
-      "state": "In two deliberately delayed intervals a pilot received 6.54 and 6.46 updates per second. The other 23 received 58.62 to 59.54. After the delay the pilot recovered to 58.04 and 58.30.",
-      "why": "An impaired connection can skip updates without slowing the whole match.",
-      "detail": "Four 24-connection trials including two controls passed 8,721 state comparisons. The host ran at 59.98 to 60.02 Hz with no clock jumps or discarded simulation time. One incomplete update was recorded."
-    },
-    {
       "id": "join-frame-102",
       "lane": "follow-up",
       "area": "netcode",
@@ -5288,39 +5519,6 @@
       "state": "On Circle, one frame out of 3,601 took over 33 ms. A 35.89 ms frame coincided with 32 ms of browser memory cleanup. Five of six ten-second windows came in under the 17.2 ms p99 target. The first reached 17.77 ms.",
       "why": "A healthy network can still feel uneven when the browser pauses.",
       "detail": "In a separate 24-connection Crown session the 55.60 ms interval overlapped a 48.45 ms memory cleanup. All 167 input samples were visible within two frames. Investigating the repeated cleanup near the start of flight."
-    },
-    {
-      "id": "view-selection102",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-21",
-      "size": "large",
-      "title": "Select each pilot’s visible objects one table at a time",
-      "state": "Two machines each matched 49,992 views. After warmup, a paired whole-server test found a 1.33 and 0.58 percent reduction in the time to prepare updates. The full tick improved by 0.55 and 0.31 percent respectively.",
-      "why": "Each client needs its own view, including the right private columns.",
-      "detail": "The combined visibility and asteroid changes passed 101 tests and both TypeScript checks. The benchmark alternated implementations on the same ticks in two separate replays. Saved separately from Build 102."
-    },
-    {
-      "id": "net-future-own-102",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-21",
-      "size": "large",
-      "title": "Compare the first prediction with what the server later simulated",
-      "state": "The dedicated bot and packet defaults produced 19,504 exact first forecasts in 19,536 live positions across Crown and Circle. All were within 0.38 game units. Five observed death ticks agreed. That sample is too small to claim a reliable death prediction rate.",
-      "why": "A small correction can hide a larger error in the first prediction.",
-      "detail": "Each 12v12 run used two scripted pilots and 22 bots. Both schedules replayed the same controls. The link was simulated and compression was synchronous. The first forecast covered all live ticks. The frame endpoint covered 19,534. Earlier zero-lead trials remain separate."
-    },
-    {
-      "id": "flight-cost-102",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Avoid building intermediate asteroid bounds",
-      "state": "Building bounds only on sleep entry or the final active tick saved 9 to 16 percent on ordinary asteroid forecasts across eight to sixteen steps, depending on the machine. A separate change to mass calculation made single-step work slower. Kept only the bounds change.",
-      "why": "A delayed update can require several physics steps to predict one asteroid.",
-      "detail": "Both hosts matched the previous calculation exactly across 50,688 cases each. The combined candidate matched 51,402 messages including 17,748 snapshots in a controlled replay with gaps of one to eight ticks. Admission tokens and refusals were excluded."
     },
     {
       "id": "release-browser-102",
@@ -5343,28 +5541,6 @@
       "state": "In a 70-second Cross test, complete updates arrived two or three ticks after transmission. Allowing three work slices instead of sixteen left work pending on 7,506 of 8,400 pilot frames. All 7,858 living forecasts stayed within 0.12 units.",
       "why": "Pending work alone cannot tell us how far the first prediction was from the server or how much the screen moved.",
       "detail": "The checker records the first forecast, end-of-frame state, display offset and life state at each reset. It matches pilots to the server by connection and reports missing samples. This measures simulated delivery and positions. Browser frame times are tested separately."
-    },
-    {
-      "id": "farm-recording-102",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-21",
-      "size": "large",
-      "title": "Replay a farm sector and an invasion without the original host",
-      "state": "A full Exploration farm on jump five used the normal five-minute countdown, saved jump six and replayed all 19,382 updates offline. A separate three-pilot invasion replayed 30,384 updates of the home match, including the arrival and departure.",
-      "why": "A replay must use the recorded destination and inputs even if no match is available to a new crew.",
-      "detail": "All 393 sampled farm states and 524 sampled invasion states agreed. The invasion result and final home state matched. The farm used the real network client with a test account service. The visitor run used signed test seats with one home pilot per side. These are replay checks on local test hosts."
-    },
-    {
-      "id": "crew-panel-after102",
-      "lane": "built",
-      "area": "interface",
-      "since": "2026-12-21",
-      "size": "medium",
-      "title": "Keep the crew readout clear of the interaction prompt",
-      "state": "The wide panel places station status and specialists on opposite sides of the ship diagram. Testing used 112 layouts per version, two font sets, long names and both crew and opponent views.",
-      "why": "A full list of battery details covered the control prompt during an invasion.",
-      "detail": "The 32 regular-view overlaps with the measured prompt area dropped to zero. The compact layout is unchanged. All 124 related tests passed. Full-match graphics checks are pending for the next build."
     },
     {
       "id": "escape-crew-return102",
@@ -5466,127 +5642,6 @@
       "detail": "All seven checks passed with the real local service. Sending the same signed result a second time changed nothing. In a separate test the farm host restarted mid-jump. The replacement recovered the interruption from disk, refused the old tickets and connection, and credited no jump. The two home players kept their match in both cases. This restart used a replacement host in the same test process."
     },
     {
-      "id": "net-compression-proof-1223",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-23",
-      "size": "small",
-      "title": "Verify that network compression workers actually contribute",
-      "state": "The previous test passed with every worker deliberately idle. The new check detected that the match thread had taken all 3,625 pieces itself. Real workers passed with matching data.",
-      "why": "A byte comparison alone could pass while the match thread was doing all the compression.",
-      "detail": "The test counts pieces returned to the server and compares that number with local claims and fallbacks. The existing checks of the bytes sent to each player and the fallback limit still run. These checks passed alongside the new simulation cases and both TypeScript checks."
-    },
-    {
-      "id": "slot-cues-1223",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-23",
-      "size": "medium",
-      "title": "Show reload progress, drone lifetime and blocked launches",
-      "state": "The tray now previews blocked drops, shows the actual reload fraction through EMP and displays the Service Drones’ lifetime. All 216 checks and both TypeScript checks passed together.",
-      "why": "A pilot needs to know when an ability is ready and whether a mine or probe will fit before pressing the button.",
-      "detail": "All 18 new tray cases failed before the changes. The first preview borrowed the simulation’s temporary memory three times. The corrected version uses its own buffer, leaves the match unchanged and passes a guard against accessing those temporary values. Visual review in the game is still due."
-    },
-    {
-      "id": "pod-effects-1223",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-23",
-      "size": "small",
-      "title": "Restore missing blasts when capital ship cargo breaks apart",
-      "state": "Nine cargo variants now create the initial flash and sound. The fragments use their own end positions for the later blasts. The combined effects and audio run passed 248 tests and both TypeScript checks.",
-      "why": "The destruction of a pod should produce the right effects once at the pod and again when the fragments expire.",
-      "detail": "The old particle and sound checks both reproduced the missing burst. The revised checks cover duplicate playback, shared worker messages, a change of match and stale cues. The ship effects and lighting tables were rebuilt separately and remained unchanged. The artist’s sound choices are untouched."
-    },
-    {
-      "id": "stats-script-1223",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-23",
-      "size": "small",
-      "title": "Verify credit and rankings through a real four-pilot match",
-      "state": "Four pilots on two split screens finished a scripted match. Chrome showed the correct 135 values across five leaderboards, the Scout filter and the Fame-per-minute sort.",
-      "why": "The leaderboard test needs to prove the service credited the right pilot and ship, including both players on each split screen.",
-      "detail": "The test now uses the views each player received and checks the four accounts separately. The first run also exposed a zero-width map column and a clipped time in replay history. A new browser check failed on both. The revised page displays Cross and the complete UTC timestamp, with all ten screens checked. This covers the result shown in history. No replay file was available to download in this fixture."
-    },
-    {
-      "id": "hull-credit-1223",
-      "lane": "built",
-      "area": "rules",
-      "since": "2026-12-23",
-      "size": "small",
-      "title": "Stop inconsistent ship statistics from inflating the ship leaderboard",
-      "state": "The host checks passed. The account service passed 1,324 tests on Linux including all seven platform-specific checks omitted on Windows. Its one Windows-only test passed on Windows.",
-      "why": "A ship should never claim more kills or ore than the whole flight. A bad ship breakdown should leave valid pilot scores and other flights intact.",
-      "detail": "Three extra tests found limits in the proposed fix. The revised service handles a whole point at the maximum score, fractional flight times and an inconsistent category of Fame. All 36,288,001 possible whole tick counts through seven days rounded as expected. No stored player stats were edited."
-    },
-    {
-      "id": "graphics-pipeline-check-1223",
-      "lane": "built",
-      "area": "graphics-and-speed",
-      "since": "2026-12-23",
-      "size": "medium",
-      "title": "Check the graphics pipelines that each map and quality setting actually uses",
-      "state": "All 24 browser scenes passed. The renderer requested 4,172 pipelines. All were prepared, and none were created after the loading screen lifted.",
-      "why": "Building a missing graphics pipeline during play can interrupt the picture.",
-      "detail": "Includes split screens, HUD, MSAA, lower settings and mid-match quality drops on the test server. The median wait for shaders at the loading screen was 61 ms, with a maximum of 234 ms. This is one source of pauses. The result does not measure browser cleanup or network corrections."
-    },
-    {
-      "id": "party-joining-1223",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-23",
-      "size": "medium",
-      "title": "Let a Conquest squad mate board after the first pilot enters",
-      "state": "A slow menu poll could leave a pilot waiting until the seat expired. Fixed it for a follower arriving after the leader and a leader arriving after a follower.",
-      "why": "Matching the squad should reserve a place for every member. One player boarding should never make another look as if they were already playing.",
-      "detail": "Two real local squads tested opposite arrival orders. The old service told both waiting screens the match had already been joined. The updated service and menu code seated all four on the correct teams. After a full disconnect the old connection was refused, and the test pilot chose Rejoin party match for a fresh place on the original side. That option was enabled only in the local rehearsal."
-    },
-    {
-      "id": "net-after-death-1223",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-23",
-      "size": "large",
-      "title": "Avoid taking back hits from a pilot whose ship has already died",
-      "state": "In six additional fights the client took back 3 of 659 hit markers at 100 ms and 4 of 683 at 150 ms. Both were under 1%. The earlier six fights at 200 ms reversed 23 of 523 (4.4%).",
-      "why": "A pilot can see damage numbers for a shot that the server never fired. The release goal is fewer than 5% of shown hits retracted on a clean 100 ms connection.",
-      "detail": "The first 100 ms trial improved from 18 of 346 to 1 of 329. At 150 ms it went from 25 of 805 to 15 of 795. These count one pilot’s own markers in scripted matches. The new observer test held only the later shot and preserved all event columns and the full state hash. An injected event flag failed the test."
-    },
-    {
-      "id": "net-remote-cue-1223",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-23",
-      "size": "medium",
-      "title": "Prevent a second gun sound when part of a snapshot is missing",
-      "state": "Fixed the extra weapon cue. The repeat fight heard all 36 remote shots and 108 impacts once, with one correct death cue and zero false sounds.",
-      "why": "A player can hear an extra shot in a crowded fight. Genuine rapid shots from the same gun still need separate cues.",
-      "detail": "An incomplete update borrowed a gun from two updates earlier. The client now checks the age of that particular weapon when matching its shot. The added tests preserve genuine quick shots, each seat, replacement ships and complete updates. The audio choices and network messages are unchanged."
-    },
-    {
-      "id": "hit-outcomes-1223",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-23",
-      "size": "medium",
-      "title": "Compare lethal hit decisions at the armor threshold",
-      "state": "The predicting client and server agreed on all 131,072 controlled hits including 49,856 lethal outcomes. Two independent runs of the numeric reference also agreed.",
-      "why": "The client can flag a likely death early but must leave the ship alive until the server confirms it.",
-      "detail": "Tests covered shield breaks, timed hits, damage modifiers, immunity and values just above or below the death threshold. Both sides received identical inputs. This comparison measures the damage decision, not the chance of landing a shot against a moving opponent."
-    },
-    {
-      "id": "net-pickup-notices-1223",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-23",
-      "size": "small",
-      "title": "Restore online pickup sounds and rings for a solo pilot",
-      "state": "A lone pilot could pick up ore, crystals and artifacts without seeing the ring or hearing the sound. The server now sends the missing pickup events.",
-      "why": "Pilots need to know which nearby items have been collected.",
-      "detail": "Eight regression cases failed before the fix. The updated pickup and renderer changes passed 279 tests across 24 files together. The change is on the development branch."
-    },
-    {
       "id": "net-delay-steps-1224",
       "lane": "building",
       "area": "netcode",
@@ -5596,50 +5651,6 @@
       "state": "If the server has released a Conquest seat, the page stops offering a rejoin that cannot work. A pilot whose group is still playing now sees why the next search must wait.",
       "why": "A pilot could keep flying with old controls while the server waited for the input clock to catch up.",
       "detail": "The new search waits for sign-in, group information and release of the previous place. Changes to when a pilot may leave a busy group are being tested separately in the service. No service rollout has taken place."
-    },
-    {
-      "id": "net-team-assignment-1224",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-24",
-      "size": "medium",
-      "title": "Use the current teams when a pilot joins mid-match",
-      "state": "The host could send a late joiner to the larger team after a lobby rebalance, turning a 1v2 into a 1v3. It now checks the live team counts and accounts for other reserved places.",
-      "why": "Matchmaking and the actual match can disagree after players change teams or leave.",
-      "detail": "A group joining together stays together, including split-screen guests. All 161 tests in the six-file follow-up passed. The wider suite is running."
-    },
-    {
-      "id": "net-squad-lock-1224",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-24",
-      "size": "small",
-      "title": "Restore the target lock cue for a commandeered squad",
-      "state": "When the squad has a target, the leader now hears its lock tone. The cue stops when the lock ends, the target or pilot dies, or the pilot is no longer local.",
-      "why": "The marker appeared on the enemy but the pilot had no matching audio cue.",
-      "detail": "A separate check covering off-screen squads, deployed probes and capital ship events passed 37 tests. Those changes are still under verification in development."
-    },
-    {
-      "id": "net-partial-world-1224",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-24",
-      "size": "large",
-      "title": "Keep distant ships and defenders alive in prediction",
-      "state": "Two distant sensor stations now agree with the server across 164 sampled pictures. The previous client showed both stations as open even while their shields were up.",
-      "why": "A pilot could see a guarded station as open or a wave restart because the page received only nearby objects.",
-      "detail": "The server and the revised client both showed protection in every sampled picture. The corrected expectation is in development and still needs a combined rerun. Earlier focused checks covering 13 related cases passed 1,333 tests with one skipped."
-    },
-    {
-      "id": "party-release-1224",
-      "lane": "built",
-      "area": "netcode",
-      "since": "2026-12-24",
-      "size": "medium",
-      "title": "Let a released pilot leave a party while friends keep playing",
-      "state": "The service change passed six checks in a local five-pilot rehearsal. The departing pilot could search alone. The players who stayed kept their connections, ships and player numbers.",
-      "why": "A pilot whose match place was already released could be locked out of a new search until the whole group finished.",
-      "detail": "The old service refused the same departure. The new code also passed leadership to another member when the released leader left. Active places and Escape Run crews remain protected. The live service has not changed."
     },
     {
       "id": "release-goal-play",
@@ -12994,6 +13005,10 @@
     {
       "at": "2026-12-25T02:29:44Z",
       "what": "Now: All 22 ordinary loads passed. Checking split-screen controls and score headers before release."
+    },
+    {
+      "at": "2026-12-25T04:01:40Z",
+      "what": "Landed 38b5b881e..583680e4f (268 commits): Landing 74 · Improve online controls, crew recovery and match transitions [removed escape-ordered-retries, escape-contract-browser, escape-crew-transfer, net-flight-counters, physics-controller-height, escape-full-home-crew, escape-cancel-owner, net-visit-archive, escape-rehearse-queue, escape-readers-30, host-replay-102-stage, signals-controller102, network-isolation102, view-selection102, net-future-own-102, flight-cost-102, farm-recording-102, crew-panel-after102, net-compression-proof-1223, slot-cues-1223, pod-effects-1223, stats-script-1223, hull-credit-1223, graphics-pipeline-check-1223, party-joining-1223, net-after-death-1223, net-remote-cue-1223, hit-outcomes-1223, net-pickup-notices-1223, net-team-assignment-1224, net-squad-lock-1224, net-partial-world-1224, party-release-1224]"
     }
   ],
   "playtest": {
