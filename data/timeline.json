@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T01:20:00Z",
+  "updated": "2026-12-26T01:52:57Z",
   "now": {
     "at": "2026-12-26T01:20:00Z",
     "text": "The crew completed all 19 local checks. Comparing the repaired simulation across browsers and tracing first-contact spin."
@@ -4790,9 +4790,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Build 102 stays live. The candidate passed the fresh-tab crew rehearsal. Checking the replay recordings across browsers and finishing the combined test suite.",
+      "state": "Build 102 is live. The first combined simulation passed all four replay engines. Verifying the additional first-contact and cargo fixes before release.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Ran two versions of the same five scenarios over 22,140 updates. The Swarm Pod bounds were the first change in four scenarios. Inputs, gameplay events, armor, shield and score columns agreed. In separate crystal edge cases the repair moved the hit to the correct update."
+      "detail": "The preceding recordings agreed across 14,660 updates in Node, Chromium, Firefox and WebKit. A change in the simulation requires fresh evidence. The local Escape Run exercises passed, and the live service stays off."
     },
     {
       "id": "net-recovery-contact",
@@ -5593,9 +5593,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "All 347,680 cases in the recorded rule comparison passed on the combined candidate. A separate fitted-hull check found the 48 approved Engineer regeneration differences and no surprises.",
+      "state": "A cargo manager could check for blockers at the wrong height. Two tests reproduced a crate being pushed seven units by a box above it or left inside a solid at its own height.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The checker ran 1,405 tests in 120 files. 321,118 of the primary cases have direct original results. These counts cover sampled situations, including overlaps and timing edges. They do not mean that every possible interaction is settled. The separate rotating projectile check is newer than this run."
+      "detail": "All 644 spawn entries were checked in the original sector files. 80 entries across four Exploration templates sit below the plane. The repair uses the actual start height and keeps the full exit position. The targeted setup uses a real point with controlled blockers. Thirty ordinary elevated placements in an eight-seed sample showed no change."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5604,9 +5604,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Verified all eight original capital packages. The four arrival boxes and the destruction field agree. Discovery uses the probe for the first launch. Its ship location starts disabled.",
+      "state": "Verified the common hull, destruction field, gate and launch rules in eight original packages. Then the browser crew completed the six-jump route with a mid-match invasion and a forced page refresh.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The arrival check keeps the doors closed while one power core survives. An exploration jump without any cores opened the doors at update 59 after arrival and started the field at 118. The recorded event names match even where the original files use different table numbers."
+      "detail": "All 21 checks passed. Both opposing home pilots stayed in their match. The visiting crew launched on team three in jump two. After the sixth signed result the contract succeeded and the page returned to the menu. This local rehearsal confirms the integration. The original matchmaking service is unavailable for comparison."
     },
     {
       "id": "ui-second-computer",
@@ -5626,9 +5626,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Two diagonal approaches to a crystal exposed a real effect. A cargo worm hit and a Swarm Pod burst one update late. The corrected simulation matches all 24 recorded contact times and positions.",
+      "state": "Two diagonal crystal contacts now land on the right update. A separate first-bounce test also caught a small rotation difference after contact.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "At the boundary the worm now deals 7.5 damage on update two. The pod also opens on update two, at the correct location. The game reached the same answers after copying a world and joining from a fresh network snapshot. The underlying boxes match all 16,384 original poses. The related suite passed 1,619 tests in 125 files, with one optional measurement skipped."
+      "detail": "An upright shot could fall back to different rounding on the first impact. The new rotation matches 96 of 96 recorded angular steps, up from 25 of 96, and 14 controlled first-contact cases. Both new regression tests failed before the repair. All 119 focused tests then passed. None of the five standard replays happened to exercise this edge."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5654,14 +5654,14 @@
     },
     {
       "id": "release-goal-play",
-      "lane": "building",
+      "lane": "built",
       "area": "rules",
       "since": "2026-12-24",
       "size": "large",
       "title": "Rules and human crews",
-      "state": "The fresh-tab crew test passed, including rejoining after another page took over. The new collision and input rules remain under release verification.",
+      "state": "The local crew returned from a closed tab, changed the controlling tab twice, left once and resumed at the correct jump. A second run completed all six jumps, including a visit to a running match on a second local host.",
       "why": "A crew must keep its seats and upgrades across hosts. Nobody should be stranded when the host match ends.",
-      "detail": "The first two local tests exposed missing launches and an inaccurate ticket message. A third caught the test waiting on a button after the host had advanced. The repeat verified actual flight before ending the jump. Online Escape Run is still disabled on the live site."
+      "detail": "The second rehearsal refreshed the page during transfer, entered a Conquest match on team three with both home pilots still connected, and settled all six jumps. It passed 21 checks with no browser errors. The crew pilot used a browser. The two home players were scripted clients and the warp timer was shortened. These tests do not enable the live service."
     },
     {
       "id": "release-goal-playback",
@@ -5676,14 +5676,14 @@
     },
     {
       "id": "release-goal-proof",
-      "lane": "built",
+      "lane": "building",
       "area": "tools-and-tests",
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 102 passed all 116 checks in a fresh live browser run on December 25. The pilot streamed the game, launched over WebTransport and completed the full observation.",
+      "state": "Build 102 passed the full live browser check. The next release still needs final recordings, combined verification and an exact package check.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The first visit ended early because the desktop was low on memory. The repeat finished with no unexplained request failures. The server refused the unsupported WebSocket join, which never entered play. The live package and the rollback remain available."
+      "detail": "All four engines agreed on the rotating capsule revision. The latest build includes the later upright bounce and cargo placement changes. New measurements are under way. Build 102 and its rollback are preserved."
     },
     {
       "id": "escape-menu-recovery-1224",
@@ -13061,6 +13061,10 @@
     {
       "at": "2026-12-26T01:20:00Z",
       "what": "Now: The crew completed all 19 local checks. Comparing the repaired simulation across browsers and tracing first-contact spin."
+    },
+    {
+      "at": "2026-12-26T01:52:57Z",
+      "what": "Imported 6 items from tl-1226-visit-1138.json (4 updated, 2 moved): Completed the local crew checks through jump six and verified a first-bounce correction. Found and repaired a separate height error in cargo placement."
     }
   ],
   "playtest": {
