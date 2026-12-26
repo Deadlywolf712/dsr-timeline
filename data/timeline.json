@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T15:15:10Z",
+  "updated": "2026-12-26T16:01:57Z",
   "now": {
     "at": "2026-12-26T15:15:10Z",
     "text": "Landing 84 is on main. Checking the next simulation in full Crown matches, late joins and original collision tests."
@@ -5410,9 +5410,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check how contact changes affect multiplayer replays",
-      "state": "All 49 simulation tables and the event stream matched across 54,600 updates after 910 restores in seven scenarios.",
+      "state": "Both simulations reached the same result in the full 24-seat Crown replay on Firefox. The Windows replays from the start and from 30 seconds in matched through the win.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
-      "detail": "On Landing 84 a full Crown match with 24 bots ended at update 43,776 in Windows and Firefox with the same winning team. On the MacBook, 25 restored sections covered every update once. The longer Windows test replays each join through the finish."
+      "detail": "The recording and the candidate both ended at update 43,776. The MacBook compared 25 successive restored sections with each of their original simulations. The Windows version replays compressed joins separately through the finish. Both Windows joins so far total 85,752 updates. The separate 910-restore check passed on seven shorter scenarios."
     },
     {
       "id": "network-remote-detonation-gap",
@@ -5696,9 +5696,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Confirmed an order-dependent missile damage error. A nearby ship lost either 23.5 or 47 health depending on which projectile was created first. The new listener tests cover three lethal pairs and a missile that survives the incoming damage.",
+      "state": "A growing Electric Ball touching a power core shield could take 31 points one update early. A new test catches it and confirms the damage when the field expands.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The impact and destruction effects are independently wired. Keep the contact on the selected surface under OB-36 and generate the destruction effect at the solved position. Changing which projectile is older can still move the impact across the edge of a target. The combined candidate passed 397 tests, both type checks, 46,410 simulation comparisons and five complete recordings."
+      "detail": "The original game accepted 667 point contacts at 1,705 deliberately difficult positions. Its radial effect applied at 660. The experimental fix matches both decisions throughout. Five zero signs in the contact normals and the cause of a recording change at update 4,934 still need verification. The candidate is outside main."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5707,9 +5707,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The twelve arrival tests passed for Combat, Mining, Research and Production. A coreless Exploration arrival opened its doors at update 59 after warp-in, started the field at 118 and exposed the core at 135. A surviving battery blocked that sequence.",
+      "state": "The restore check now follows six pilots into a running Conquest match. Its first 7,921 updates passed, including admission, loading and seat assignment. Full routes are running.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The tests compare all eight packages. Discovery has its own early vulnerability behind the doors. The linked fallback was exercised across all six jumps. The previous four simulated campaigns completed 24 jumps and 12 visits to an active Conquest world. A full six-person online session remains a separate acceptance test."
+      "detail": "The early test uses a Combat farm and a Research visit. It checked all 49 simulation tables, inputs and events through 18 restores. The previous four simulated campaigns covered 24 jumps, including 12 visits. A full six-person online run is still outstanding."
     },
     {
       "id": "ui-second-computer",
@@ -5729,9 +5729,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The new capture calculation matched the original on both sides of 1,500 deliberately difficult boundaries. The previous version missed 146 of the first 600 boundaries and 258 of the next 900.",
+      "state": "The current solver matched 7,176 original values from 184 vertical contact steps. Replacing a moving body with a fixed body cleared its contact margin in all 16 tests.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "Capture uses the actual contact distance. The artifact check uses a box. Four hulls have a sphere two units aft, three use capsules and the Vindicator has a compound hull. In a tested tilted approach the old code paid 150 XP where the correct team award was 75. The separate AI recruitment check matched 960 original boundaries."
+      "detail": "Changing the speed used for the bounce to include gravity too early produced 49 wrong values over 35 steps. The current code uses the incoming speed. The outpost candidate also matched all 1,500 selected boundaries. These checks cover specific interactions."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13393,6 +13393,10 @@
     {
       "at": "2026-12-26T15:15:10Z",
       "what": "Now: Landing 84 is on main. Checking the next simulation in full Crown matches, late joins and original collision tests."
+    },
+    {
+      "at": "2026-12-26T16:01:57Z",
+      "what": "Imported 4 items from tl-crew-1252.json (4 updated): Recorded the incoming velocity check and the first point contact finding. Separated the new experiments from the version on main."
     }
   ],
   "playtest": {
