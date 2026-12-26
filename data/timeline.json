@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T18:03:51Z",
+  "updated": "2026-12-26T18:45:49Z",
   "now": {
     "at": "2026-12-26T18:03:51Z",
     "text": "All four capital ship classes completed both routes. Comparing the corrected Mining result across machines and checking late joins through the win."
@@ -5410,9 +5410,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check how contact changes affect multiplayer replays",
-      "state": "Both simulations reached the same result in the full 24-seat Crown replay on Firefox. The Windows replays from the start and from 30 seconds in matched through the win.",
+      "state": "All 25 compressed joins on Crown reached the original victory with no divergence across 554,400 replayed updates.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
-      "detail": "The recording and the candidate both ended at update 43,776. The MacBook compared 25 successive restored sections with each of their original simulations. The Windows version replays compressed joins separately through the finish. Both Windows joins so far total 85,752 updates. The separate 910-restore check passed on seven shorter scenarios."
+      "detail": "Using the point collision correction, the 9900X replayed from the start and then every 30 seconds through the win at update 43,776. All 12 jobs reproduced the same ticket checkpoints. Five Windows joins on Landing 84 have also matched through the win. These measure restored state. Prediction and visible correction timing need separate tests."
     },
     {
       "id": "network-remote-detonation-gap",
@@ -5696,9 +5696,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "A protected battery could die to the second of two simultaneous hits. Its protection now lasts through the collision pass. An Exploration core also releases before the following impact.",
+      "state": "A second hit on an outpost turret could disappear when the core died first. Both impact orders now pass in a candidate. Testing the same timing on the crew and warp core.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "All 32 original battery links were checked. Both directions of the Discovery hit, a restored copy, the next hit and both tests during a visit passed. On the home base, the candidate keeps the last aim decision and suppresses the extra missile. The combined turret checks passed 377 tests on the Xeon."
+      "detail": "The outpost change passed 349 checks across 21 suites. Destruction messages now wait until the collisions and last aim decisions finish. The same review found a separate case in Discovery where a pilot could vanish before a simultaneous hit counted. All eight capital ship packages use the same sequence of messages."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5740,9 +5740,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "The new playthrough command reproduced all four six-jump journeys from Discovery to the last visit. All 20 transfers, the 12 visits and the final results matched.",
+      "state": "Six visiting pilots kept their individual levels when they joined in reverse order. The returning pilot reclaimed the right ship. A different crew lost during loading caused exactly one cancellation.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "The MacBook played 553,347 updates from fixed starting seeds. Six simulated pilots boarded each time. The comparisons include pilot ranks, ore, specialists, ticket pauses, launches and departures. The normal first-jump command also passed independently. Account and reconnect tests remain separate."
+      "detail": "The match host kept both home pilots while the visitors boarded, then continued Conquest after cancellation. These tests used simulated connections on the server. The four ship classes also completed six jumps each with invasions and six each with farm fallbacks. Real crews have yet to play through the full route together."
     },
     {
       "id": "net-delay-steps-1224",
@@ -13425,6 +13425,10 @@
     {
       "at": "2026-12-26T18:03:51Z",
       "what": "Now: All four capital ship classes completed both routes. Comparing the corrected Mining result across machines and checking late joins through the win."
+    },
+    {
+      "at": "2026-12-26T18:45:49Z",
+      "what": "Imported 3 items from tl-crown-host-1277.json (3 updated): Verified a full match from 25 separate joins, checked six visiting seats and reproduced two lost hits."
     }
   ],
   "playtest": {
