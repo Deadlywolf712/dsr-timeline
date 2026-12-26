@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T19:01:09Z",
+  "updated": "2026-12-26T19:44:24Z",
   "now": {
     "at": "2026-12-26T19:01:09Z",
     "text": "Landing 85 is ready for the Rust importer. Replaying the four ship classes after the warp and outpost timing fixes."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 85 is on main. Build 102 is live. The next simulation changes cover the first instant of growing fields and simultaneous hits on structures and crew.",
+      "state": "Landing 85 is on main. Build 102 remains live. The full server test run for Landing 85 is queued. The next browser replay will run when the desktop has enough capacity.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Repeated all 25 late joins through the Crown result. Comparing a new revision on four engines and replaying the six jumps after the latest changes. Check the full suite and verify main again before treating that revision as ready for the importer."
+      "detail": "The combined timing candidate passed 662 tests and both type checks. All 25 late joins on a full Crown match also matched through the final result on a related revision. New tests cover lost blast credit, late crew returns and outpost shutdown."
     },
     {
       "id": "net-recovery-contact",
@@ -5276,9 +5276,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "Both fresh network recordings had identical player controls and initial state. The Warden correction changed one authority sample on 5 Cross. All 14,660 updated observations matched on Node.",
+      "state": "A comparison on Seven Cross found one update where the Trader healed after the outpost was neutralised. The original damage call returns the stolen health before the shutdown. The revised event order passed its direct test.",
       "why": "An optimization can agree on the server but change a client that sees only part of the world.",
-      "detail": "Replay update 2,781 moved the hit on a medium asteroid slightly. Its target and damage stayed the same. The recorded surface matches the original game exactly. The browser proof and a measurement of visible corrections under load are separate checks."
+      "detail": "The earlier recording and the new test keep the same control inputs, repair amount and network stream. Only the order of two events changed at update 1,763. This is a replay check. Live prediction accuracy and the size of visible corrections need separate measurements."
     },
     {
       "id": "tests-runtime-cost",
@@ -5474,9 +5474,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Check for interactions the first inventory missed",
-      "state": "All 115 decisions in the December inventory have a recorded outcome. The wider check found new timing issues when two impacts hit in one update. The cases now include the visiting crew and private Discovery jump.",
+      "state": "One missile could lose credit for a destroyed gun. The same issue affected a Justicar beam and the Engineer mine. The latest change passed 486 checks across 37 suites.",
       "why": "An individual shape can be correct while a movement controller uses the wrong height or checks only a flat outline.",
-      "detail": "The repeat comparison includes 322,823 cases with original measurements. Other checks cover derived rules, traces, regressions and intentional decisions. The test for warp loss now reads all eight ship packages and the four warp core variants."
+      "detail": "One scout blast now awards the core and gun separately when it destroys both. Two separate blasts in the same update give credit only for targets that were still alive. The original package check covers all four outpost types, four home types and five weapon families."
     },
     {
       "id": "net-stable-cost",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The same collision could go missing when a warp core died. Four checks failed before the timing fix. Both Discovery and a visit to Conquest now pass in both hit orders.",
+      "state": "The Mining route changed at update 16,041. Its last forward turret fell and the old code held protection for one extra step. Reverting that single release reproduced the old record for the entire jump.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "All 69 tests in the direct comparison passed. The visit ended once while Conquest continued. The package tests also check 128 links from battery spawners to level resets. The later run with both Freeplay orders passed 71 checks in the same suite."
+      "detail": "The battery carried 35 ore instead of 55 after jump two. Both versions ended the visit at update 26,776. The test caught the old record mismatch. With the revised crew carried forward, jumps three through six finished and each in-game restore matched the authority."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5716,9 +5716,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "All four classes completed six jumps with invasions and six jumps with no eligible match. All 12 fallback attempts on jumps 2, 4 and 6 led to Exploration farms.",
+      "state": "Combat, Mining, Research and Production all finished six jumps with the new release timing. All 12 invasions produced exactly one result. The four routes covered 553,347 updates and 744 restores.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The latest invasion run covered 548,792 updates and 739 restores. A Conquest match ended during Mining jump 4. The six pilots continued to jump 5 with the correct record. The private route covered 465,236 updates and all 120 movements between seats. These are simulations with bot inputs. A real six-player online session remains open."
+      "detail": "The independently restored simulations matched 1,229,339 events. A separate earlier check completed all four routes when every invasion fell back to exploration. These are simulated crews. A full online run with people is still outstanding."
     },
     {
       "id": "ui-second-computer",
@@ -13466,6 +13466,10 @@
     {
       "at": "2026-12-26T19:01:09Z",
       "what": "Now: Landing 85 is ready for the Rust importer. Replaying the four ship classes after the warp and outpost timing fixes."
+    },
+    {
+      "at": "2026-12-26T19:44:24Z",
+      "what": "Imported 5 items from tl-jump-status-1286.json (5 updated): Replayed all four six-jump campaigns with corrected protection and isolated the lost credit in three weapon paths."
     }
   ],
   "playtest": {
