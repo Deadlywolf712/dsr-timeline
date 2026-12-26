@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T21:59:35Z",
+  "updated": "2026-12-26T22:32:00Z",
   "now": {
     "at": "2026-12-26T21:59:35Z",
     "text": "Test mine contact timing and check the cost of station shields."
@@ -5419,9 +5419,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check how contact changes affect multiplayer replays",
-      "state": "A client receiving only part of a Mining Colony could replace damaged walls with new ones at 5,000 shield. The revised client retained 10 shield just like the server. All four failing cases now pass.",
+      "state": "A full Crown match with 24 simulated pilots finished after 37,439 updates. Including the Research Station shield cut the number of replacement shields created by clients from 110 to zero across 118 sampled restores.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
-      "detail": "Tested zero, one, two and three walls in the received view. Hiding, rising, an immediate upgrade and a paid upgrade keep received identities. A genuine level change across the threshold and recapturing a dead core still create the right wall set. Levels two through four refer to the same three switches in the original file."
+      "detail": "The 1,246 paired packet samples averaged 1.66 extra compressed bytes, a 0.081% increase. Two rotating seats were sampled per second, with acknowledgments four updates behind. Separately, the Mining Colony checks retained 10 shield on a partially visible wall that previously reset to 5,000."
     },
     {
       "id": "network-remote-detonation-gap",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The Mining wall and Research Station fixes passed the checks for a real loss and recapture, new ownership and partial views. The combined rules and physics revision passed 505 tests across 46 suites.",
+      "state": "Checked 840 original mine turn messages. A turn can refresh a contact after the visible rotation has stopped. The new minefield test restarts the two affected contacts and leaves the neighboring two alone.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The separate 73-suite run passed 861 tests, including restoring the missile in flight and keeping the public station shield. The Research Station fix passed a short 24-seat measurement. Its whole-match bandwidth comparison is still queued."
+      "detail": "Across four input recordings, two mines carried a new flag for 49 and 121 updates. Comparing a copy without that one flag explained all 170 differences. The separate acceleration fix is still under review. The whole server suite had the same 192 skips as Landing 82. One optional historical checker mixed files from two revisions and needs repair."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "An EMP can turn a mine by five degrees immediately. The previous test waited for its next update. The minefield seekers also need to refresh contacts while they are already awake.",
+      "state": "All three mine families now match 804 original chase and drag results in testing. The old code differed in 52 Hunter cases and 182 minefield cases. The Engineer already matched all 268.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "Checked 840 original turn messages in 24 packages. The new tests reproduced 11 disagreements before the change. The earlier contact checks still match all 878 reloads across 31 scenes. Verification of the separate mine fix is in progress."
+      "detail": "Of 234 mismatches, 230 were small rounding differences. Four near-coincident targets drew an extra push. The shared fix passed 422 tests and both type checks. One recorded match and the longer simulation comparison changed, so the first changes are under review before merging."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13506,6 +13506,10 @@
     {
       "at": "2026-12-26T21:59:35Z",
       "what": "Now: Test mine contact timing and check the cost of station shields."
+    },
+    {
+      "at": "2026-12-26T22:32:00Z",
+      "what": "Imported 3 items from tl-thrust-1299.json (3 updated): Verified mine velocities against the original game and measured the Research Station change through a full Crown match."
     }
   ],
   "playtest": {
