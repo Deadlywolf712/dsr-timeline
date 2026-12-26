@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T00:46:07Z",
+  "updated": "2026-12-26T01:19:58Z",
   "now": {
     "at": "2026-12-26T00:46:07Z",
     "text": "Launch controls now survive the jump in the local test. Verifying two tabs sharing a crew place and checking more capital ship rules."
@@ -4790,9 +4790,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Build 102 is live. Local candidates now include the collision fix and a correction for controls lost across matches. The broad release checks are still running.",
+      "state": "Build 102 stays live. The candidate passed the fresh-tab crew rehearsal. Checking the replay recordings across browsers and finishing the combined test suite.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Checking physical boundaries, launch rules and crew seats. The combined game changes are under test and the release still needs a successful browser run."
+      "detail": "Ran two versions of the same five scenarios over 22,140 updates. The Swarm Pod bounds were the first change in four scenarios. Inputs, gameplay events, armor, shield and score columns agreed. In separate crystal edge cases the repair moved the hit to the correct update."
     },
     {
       "id": "net-recovery-contact",
@@ -5549,9 +5549,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "Controls now start fresh when the host begins a new match on the same connection. A previous jump could otherwise leave every new input stamped with a future update.",
+      "state": "All 19 steps passed in a local browser rehearsal. The pilot launched, closed a flying tab, returned from a fresh tab, transferred control twice and then left the crew.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
-      "detail": "The failed rehearsal traced 1,120 rejected messages to the previous jump. Three new tests failed before the fix. Afterward, 353 tests across 19 files and both TypeScript checks passed, with two skips. This preserves the host checks against stale inputs. The earlier test of six transfers between separate hosts also remains on record."
+      "detail": "All four launches on the second jump worked on the first press. The host kept one pilot. Both next-jump buttons were clicked. One leave ended the attempt, the lobby reported no remaining placement, and the saved contract resumed at jump three. This used a linked local service, one browser pilot and accelerated timers."
     },
     {
       "id": "art-polish-ships-outposts",
@@ -5604,9 +5604,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The visiting crew launch list now agrees with the host. All 12 new cases reproduced the problem before the fix, as did a client connected to a test host.",
+      "state": "Verified all eight original capital packages. The four arrival boxes and the destruction field agree. Discovery uses the probe for the first launch. Its ship location starts disabled.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "Afterward, 114 tests in the two targeted files and 751 related tests passed. Crew members can select their capital ship, eligible outposts and other valid points. The HUD no longer offers a battery as a launch point."
+      "detail": "The arrival check keeps the doors closed while one power core survives. An exploration jump without any cores opened the doors at update 59 after arrival and started the field at 118. The recorded event names match even where the original files use different table numbers."
     },
     {
       "id": "ui-second-computer",
@@ -5659,9 +5659,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Rules and human crews",
-      "state": "In two local Build 102 rehearsals, the page predicted a launch on jump two but the host never accepted it. With the fix the first press worked. Closing the tab in flight and returning from a new one also worked.",
+      "state": "The fresh-tab crew test passed, including rejoining after another page took over. The new collision and input rules remain under release verification.",
       "why": "A crew must keep its seats and upgrades across hosts. Nobody should be stranded when the host match ends.",
-      "detail": "When a second tab tried to take control, the previous page reported a used ticket. The next rehearsal must check the message and that the host has one player in the seat. The service and online Escape Run stay disabled on the live server."
+      "detail": "The first two local tests exposed missing launches and an inaccurate ticket message. A third caught the test waiting on a button after the host had advanced. The repeat verified actual flight before ending the jump. Online Escape Run is still disabled on the live site."
     },
     {
       "id": "release-goal-playback",
@@ -13053,6 +13053,10 @@
     {
       "at": "2026-12-26T00:46:07Z",
       "what": "Now: Launch controls now survive the jump in the local test. Verifying two tabs sharing a crew place and checking more capital ship rules."
+    },
+    {
+      "at": "2026-12-26T01:19:58Z",
+      "what": "Imported 4 items from tl-1226-recordings-1131.json (4 updated): The crew rehearsal completed all 19 steps. Eight capital ship packages and the five saved simulation histories were checked separately."
     }
   ],
   "playtest": {
