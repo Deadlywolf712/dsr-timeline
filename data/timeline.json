@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T11:37:51Z",
+  "updated": "2026-12-26T11:54:26Z",
   "now": {
     "at": "2026-12-26T11:37:51Z",
     "text": "Testing fresh network checkpoints once a second across seven matches. The mixed Escape Run command reproduced 24 jumps. Build 102 is live."
@@ -3185,6 +3185,15 @@
       "title": "Landing 81 · Keep a crew result with the match that earned it",
       "detail": "Two simulated histories can finish a visit on the same update with different pilot ranks. A rewind or network restore could replace the pilot with the correct level 3 record and still hand back the earlier level 7 result. Restoring a world now discards its pending output and preserves the recorded outcome. The deciding host can collect its result once. No live account error has been observed.",
       "proof": "Both restore cases failed on the previous code and passed after the fix. The host and crew checks passed 195 tests. The merged revision passed 177 tests in 18 files, both TypeScript checks and 40 more checks across the 15 extended comparison files. All 46,410 simulation comparisons stayed equal. All five game recordings repeated exactly. Four engines and the MacBook agreed over 14,660 replay updates. The rule run passed 1,542 tests across 140 suites."
+    },
+    {
+      "at": "2026-12-26T11:53:45Z",
+      "from": "e7aaceeac",
+      "to": "2e70a80f2",
+      "commits": 8,
+      "title": "Landing 82 · Piloting arrivals, scaled asteroid contacts and six-jump crew replays",
+      "detail": "A pilot who reaches the second sector early now gets removed while the arrival area is active, with no counted death or dropped cargo. The pilot can relaunch. Scaled asteroids now use the original rounded shape bounds for their motion radius. The new playthrough command repeats visits with six bot-driven pilots in a running Conquest match. It recorded all four classes across 24 jumps and 553,347 updates.",
+      "proof": "The corrected radius matched 75 initial and 72 subsequent original samples. The sphere checks matched 570 recorded words. Three of the four new Piloting checks failed before the fix. All passed after it. The rule sweep passed 1,554 tests in 143 suites. The merged revision passed 182 focused tests, 40 extended checks and both TypeScript checks. Four engines and the MacBook matched all 14,660 updates. The 46,410 simulation comparisons and five full recordings were unchanged. The full suite is queued."
     }
   ],
   "items": [
@@ -13302,6 +13311,10 @@
     {
       "at": "2026-12-26T11:37:51Z",
       "what": "Now: Testing fresh network checkpoints once a second across seven matches. The mixed Escape Run command reproduced 24 jumps. Build 102 is live."
+    },
+    {
+      "at": "2026-12-26T11:54:26Z",
+      "what": "Landed e7aaceeac..2e70a80f2 (8 commits): Landing 82 · Piloting arrivals, scaled asteroid contacts and six-jump crew replays"
     }
   ],
   "playtest": {
