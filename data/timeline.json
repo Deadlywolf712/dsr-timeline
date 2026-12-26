@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T03:09:22Z",
+  "updated": "2026-12-26T03:21:24Z",
   "now": {
     "at": "2026-12-26T03:09:22Z",
     "text": "Landing 77 is in main. Testing Build 103 and checking angled projectile contacts against the original. Build 102 remains live."
@@ -4830,9 +4830,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 76 is in main. The latest bounce and cargo corrections agreed across all four replay engines. Build 103 is in local release testing. Build 102 remains live.",
+      "state": "Landing 77 is in main. Build 103 is in release testing. Build 102 is still live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The expanded rules check passed and the 24-pilot host exercise finished. Combined tests are running. The local Escape Run tests use a separate service. The public test still has that service switched off."
+      "detail": "Verified that the 325 simulation and 107 networking files on the main branch match the tested sources. The server still runs the previous simulation. The online account and crew services remain off."
     },
     {
       "id": "net-recovery-contact",
@@ -5666,9 +5666,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Two diagonal crystal contacts now land on the right update. A separate first-bounce test also caught a small rotation difference after contact.",
+      "state": "Testing the first bounce of seven spherical projectile variants against crystals. The candidate matched all 96 recorded results over both object orders and three sets of headings.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "An upright shot could fall back to different rounding on the first impact. The new rotation matches 96 of 96 recorded angular steps, up from 25 of 96, and 14 controlled first-contact cases. Both new regression tests failed before the repair. All 119 focused tests then passed. None of the five standard replays happened to exercise this edge."
+      "detail": "With the starting motion held equal, correcting the order alone matched 48 results. Using the original collision axes alone also matched 48. Applying both matched the starting state, end state and spin in all 96. The earlier upright rotation fix is in Landing 77. The separate angled repair still needs wider checks, including shots that barely touch a crystal."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5721,9 +5721,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Verified all 16,246 local package files. The hardware browser joined the match and flew. A WebGPU startup error during the menu transition blocks release.",
+      "state": "The rebuilt package passed 120 checks on the NVIDIA card. The browser ran at 59.82 frames per second with one frame over 50 ms in a 10.65 second sample. Full verification continues.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "Investigating what happens when a player joins while the menu is still starting its renderer. The package must pass a fresh browser check with no errors. Build 102 and its rollback are preserved."
+      "detail": "A quick join could tear down the menu canvas before its graphics device arrived. The repaired client released a deliberately late device without the error. That first delayed run fell below the speed check. A fresh ordinary run passed. The next step is to repeat under load and with the other gateway."
     }
   ],
   "log": [
@@ -13130,6 +13130,10 @@
     {
       "at": "2026-12-26T03:09:22Z",
       "what": "Now: Landing 77 is in main. Testing Build 103 and checking angled projectile contacts against the original. Build 102 remains live."
+    },
+    {
+      "at": "2026-12-26T03:21:24Z",
+      "what": "Imported 3 items from tl-verified-1155.json (3 updated): Landing 77 reached main. The rebuilt local package passed a full browser check. Angled first contacts are a separate test."
     }
   ],
   "playtest": {
