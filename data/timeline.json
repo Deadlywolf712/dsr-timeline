@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T21:36:15Z",
+  "updated": "2026-12-26T21:59:27Z",
   "now": {
     "at": "2026-12-26T21:36:15Z",
     "text": "Check crew upgrades and account order across six destinations."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 85 is on main and Build 102 is live. The main suite passed its first 17 groups of 21. A desktop memory check stopped the next replay, so the combined changes still need verification in all four engines.",
+      "state": "Landing 85 on main passed all 21 parts of the server suite. Across 2,908 test files, 28,926 tests passed, none failed and 192 were skipped. Build 102 is live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The simulation, station shields and contact checks passed both type checks, 46,410 comparisons and five recorded games. The new crew checks cover separate host transfers and a missing pilot. The release still needs a fresh package and a live service check."
+      "detail": "Both TypeScript checks passed. The 46,410 simulation checks matched and five reference games recorded identically twice. The later changes to station shields, crew transfers and contact checks passed 217 tests together. Their four-engine replay remains open."
     },
     {
       "id": "net-recovery-contact",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Both physics checks now calculate the starting allowance for a stored contact from original body measurements. All 878 cases using those inputs matched across 31 scenes.",
+      "state": "An EMP can turn a mine by five degrees immediately. The previous test waited for its next update. The minefield seekers also need to refresh contacts while they are already awake.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The replay grid checked 2,168 decisions. The game reused 410 contacts and rebuilt 1,758. Adding or subtracting one unit from the starting limit made the test catch 79 changed results. Setting it to the maximum retained 359 contacts that should have been discarded. The solver arithmetic stayed unchanged."
+      "detail": "Checked 840 original turn messages in 24 packages. The new tests reproduced 11 disagreements before the change. The earlier contact checks still match all 878 reloads across 31 scenes. Verification of the separate mine fix is in progress."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13498,6 +13498,10 @@
     {
       "at": "2026-12-26T21:36:15Z",
       "what": "Now: Check crew upgrades and account order across six destinations."
+    },
+    {
+      "at": "2026-12-26T21:59:27Z",
+      "what": "Imported 2 items from tl-wide-1296.json (2 updated): Finished the full server run for Landing 85 and separated mine rotation from collision refresh in new tests."
     }
   ],
   "playtest": {
