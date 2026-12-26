@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T14:40:47Z",
+  "updated": "2026-12-26T15:15:08Z",
   "now": {
     "at": "2026-12-26T14:40:47Z",
     "text": "Landing 84 is on main. Checking outpost rewards, missile collision order, Piloting and full 12v12 matches through the winning update."
@@ -4794,9 +4794,9 @@
       "since": "2026-12-14",
       "size": "medium",
       "title": "Check gateway memory after repeated joins and exits",
-      "state": "In two follow-up trials of 12,000 sessions, all sessions completed. The original build gained 1.55 MiB over the last 4,000 sessions. The test build gained 3.37 MiB. The live byte and allocation counts stayed flat.",
+      "state": "Both gateways completed all 3,000 sessions in a repeat of the failed memory check. The Go fallback also completed a separate 3,000 sessions with six open handles.",
       "why": "A server should stay responsive through many matches without accumulating resources from old connections.",
-      "detail": "The original failure measured 7.58 MiB against a 6 MiB limit. On the instrumented run all six readings from 2,000 to 12,000 sessions showed 3,270,585 live bytes, 297 allocations, ten handles and two tasks. No change to the 6 MiB limit. Checking the combined release."
+      "detail": "The Go process grew from 16.3 to 21.5 MiB in the earlier run. Its resident memory fell on both repeats. Both previous 12,000-session checks passed. The existing limits are unchanged. Watch for recurrence in the full suite."
     },
     {
       "id": "net-startup-pilot-corrections",
@@ -4893,9 +4893,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 81 is on main. The next candidate passed all four engines over the same 14,660 replay updates. The remaining release checks are running.",
+      "state": "Landing 84 is on main. The next candidate passed 1,711 tests in 154 suites and 40 more checks using the original files.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Build 102 is live. The inactive Build 103 package covers Landing 77. It served all 4,298 files requested in 24 browser scenes. The nine tests that bypassed the loading screen reported preparation warnings. Two local crew rehearsals still need a quiet desktop."
+      "detail": "A tilted ship outside an outpost ring was getting 150 XP. It should receive the team award of 75 XP. The candidate also fixes a case where one missile could silence the other on contact. Checking full matches and replay stability before merging."
     },
     {
       "id": "net-recovery-contact",
@@ -5410,9 +5410,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check how contact changes affect multiplayer replays",
-      "state": "The Build 100 comparison finished before the current playtest. A repeat on the next candidate is needed to check contact order after a network restore.",
+      "state": "All 49 simulation tables and the event stream matched across 54,600 updates after 910 restores in seven scenarios.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
-      "detail": "A new test follows the same contact key across a turn and network restore. Recreating every contact instead would have reassigned IDs on 108 of 300 updates. Resetting the records in place preserved the IDs in that experiment."
+      "detail": "On Landing 84 a full Crown match with 24 bots ended at update 43,776 in Windows and Firefox with the same winning team. On the MacBook, 25 restored sections covered every update once. The longer Windows test replays each join through the finish."
     },
     {
       "id": "network-remote-detonation-gap",
@@ -5784,9 +5784,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 103 is staged at Landing 77. The packaged client passed 24 scenes, served all 4,298 requested assets and passed the linked tab test. The remaining visit and transfer check needs a quiet desktop.",
+      "state": "Build 102 is live. Build 103 is staged at Landing 77. Landing 84 is the current simulation on main.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "Build 102 is still live. Landing 82 is the source revision on main. The next simulation revision matched 14,660 updates in Node, Chromium, Firefox, WebKit and an independent Firefox run on the MacBook. Both 12,000-session gateway checks passed. The later online switch still requires a player and service check."
+      "detail": "The staged package passed 24 scenes, served all 4,298 requested assets and passed the linked tab test. The visit and transfer check still needs a quiet desktop. Check connected players and services before any live switch."
     }
   ],
   "log": [
@@ -13385,6 +13385,10 @@
     {
       "at": "2026-12-26T14:40:47Z",
       "what": "Now: Landing 84 is on main. Checking outpost rewards, missile collision order, Piloting and full 12v12 matches through the winning update."
+    },
+    {
+      "at": "2026-12-26T15:15:08Z",
+      "what": "Imported 4 items from tl-jump-1241.json (4 updated): Separated main, the staged package and the live build. Recorded the outpost scoring case and the first full Crown replay."
     }
   ],
   "playtest": {
