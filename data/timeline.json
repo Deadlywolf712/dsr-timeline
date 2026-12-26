@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T22:32:01Z",
+  "updated": "2026-12-26T23:08:06Z",
   "now": {
     "at": "2026-12-26T22:32:01Z",
     "text": "Trace the first changed chase before accepting new match recordings."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 85 on main passed all 21 parts of the server suite. Across 2,908 test files, 28,926 tests passed, none failed and 192 were skipped. Build 102 is live.",
+      "state": "Landing 85 is on main and Build 102 is live. The mine fixes passed 937 tests together. The new contact ordering fix passed 266 focused tests, including both cases that failed before.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Both TypeScript checks passed. The 46,410 simulation checks matched and five reference games recorded identically twice. The later changes to station shields, crew transfers and contact checks passed 217 tests together. Their four-engine replay remains open."
+      "detail": "The Ryzen and Xeon produced the same input recordings and identical results for five reference games before the ordering fix. Rechecking the final source includes a full crew route, replays across four engines and the server suite. The current desktop remains busy."
     },
     {
       "id": "net-recovery-contact",
@@ -5716,9 +5716,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Combat, Mining, Research and Production all finished six jumps with the new release timing. All 12 invasions produced exactly one result. The four routes covered 553,347 updates and 744 restores.",
+      "state": "The new mine tests exposed a replay difference in Combat jump two. At update 23,665 two surviving collision records switched places after restoring a checkpoint. All 79 records had the same values and all events agreed.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The independently restored simulations matched 1,229,339 events. A separate earlier check completed all four routes when every invasion fell back to exploration. These are simulated crews. A full online run with people is still outstanding."
+      "detail": "Two mesh contacts on a turning mine were removed in opposite orders. Two small tests reproduced that with ordinary and mesh contacts. Removal now follows the same key order after a restore. Both tests and 264 other checks passed. All four six-jump campaigns are being checked again."
     },
     {
       "id": "ui-second-computer",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "All three mine families now match 804 original chase and drag results in testing. The old code differed in 52 Hunter cases and 182 minefield cases. The Engineer already matched all 268.",
+      "state": "Every one of 1,176 Hunter Mine chase updates sampled from three recorded matches matched the original game before and after damping. The separate 804 cases cover three mine families, including near-zero offsets.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "Of 234 mismatches, 230 were small rounding differences. Four near-coincident targets drew an extra push. The shared fix passed 422 tests and both type checks. One recorded match and the longer simulation comparison changed, so the first changes are under review before merging."
+      "detail": "The native checks used the actual displacement and starting velocity of every chase. The old rounding affected future collisions and events in long games. Restoring only that formula reproduced all 46,410 prior comparisons and the five earlier reference matches."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13514,6 +13514,10 @@
     {
       "at": "2026-12-26T22:32:01Z",
       "what": "Now: Trace the first changed chase before accepting new match recordings."
+    },
+    {
+      "at": "2026-12-26T23:08:06Z",
+      "what": "Imported 3 items from tl-crew-contact-1301.json (3 updated): Traced a restore difference to contact removal order and verified every Hunter Mine chase in the replay set against the original routines."
     }
   ],
   "playtest": {
