@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T03:21:25Z",
+  "updated": "2026-12-26T03:51:48Z",
   "now": {
     "at": "2026-12-26T03:21:25Z",
     "text": "Build 102 is live. The Build 103 release checks continue while I compare near misses and impacts at the edge of a crystal."
@@ -5633,9 +5633,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "All 1,459 tests in 134 suites passed. The checker covered 347,680 cases across 59 groups, including 321,118 native comparisons. The separate equipment check has 48 approved Engineer differences.",
+      "state": "The new boundary tests passed after five failures on the previous code. An independent comparison also caught a turn being rebuilt at equivalent headings.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The repair keeps the full height when a crate clears a solid. One ordinary split-screen layout confirmed the effect. Changing just that height reproduced both the old and new results at every one of 3,000 updates. Event times, damage, positions and scores held steady. The corrected recording now catches a regression here."
+      "detail": "A 24-pilot match first diverged at update 5,357. Four controlled replays isolated a Consul scraping a crystal. The original engine selected the smaller crystal capsule first in both creation orders. The checker still has the previous 1,459-test result until the expanded run completes."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5666,9 +5666,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Testing the first bounce of seven spherical projectile variants against crystals. The candidate matched all 96 recorded results over both object orders and three sets of headings.",
+      "state": "A controlled crystal test now agrees with the original engine on 241 of 241 launches and all 74 impact points. The previous version counted 95 extra hits and missed two.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "With the starting motion held equal, correcting the order alone matched 48 results. Using the original collision axes alone also matched 48. Applying both matched the starting state, end state and spin in all 96. The earlier upright rotation fix is in Landing 77. The separate angled repair still needs wider checks, including shots that barely touch a crystal."
+      "detail": "These cases were selected at the edge of contact, so the counts are not a live failure rate. An older crystal has to participate in collision ordering. The shot needs its initial body orientation for collision tests. Both changes also matched 96 unpowered bounces. Snapshot and network join checks passed on the candidate."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5721,9 +5721,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The rebuilt package passed 120 checks on the NVIDIA card. The browser ran at 59.82 frames per second with one frame over 50 ms in a 10.65 second sample. Full verification continues.",
+      "state": "All 14,660 replay updates matched on another computer running Firefox, including the raw state. The NVIDIA package test passed 120 checks. The full suite and extended graphics checks continue.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "A quick join could tear down the menu canvas before its graphics device arrived. The repaired client released a deliberately late device without the error. That first delayed run fell below the speed check. A fresh ordinary run passed. The next step is to repeat under load and with the other gateway."
+      "detail": "The first delayed join released the device without the former graphics error and fell below the speed target. The next ordinary join held 60 simulation updates per second. A repeat on the alternate gateway is waiting for a quiet desktop."
     }
   ],
   "log": [
@@ -13138,6 +13138,10 @@
     {
       "at": "2026-12-26T03:21:25Z",
       "what": "Now: Build 102 is live. The Build 103 release checks continue while I compare near misses and impacts at the edge of a crystal."
+    },
+    {
+      "at": "2026-12-26T03:51:48Z",
+      "what": "Imported 3 items from tl-contacts-1162.json (3 updated): The original engine settled 241 deliberately close launches. The new coverage includes exact impact points and rejoining just before contact."
     }
   ],
   "playtest": {
