@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T02:43:47Z",
+  "updated": "2026-12-26T03:09:21Z",
   "now": {
     "at": "2026-12-26T02:43:47Z",
     "text": "Verifying the new simulation and tracing a WebGPU startup error on the way into a match. Build 102 stays live."
@@ -3140,6 +3140,15 @@
       "title": "Landing 76 · Restore controls across matches and correct rotating hit bounds",
       "detail": "Starting another match on the same connection clears the old input acknowledgements. A pilot can launch on the first press again. Worms and Swarm Pods now turn their collision boxes with their bodies. A second tab can take and return the crew seat, with a warning on the displaced tab. The separate Escape service stays off on the live server.",
       "proof": "The original physics library agreed in 16,384 poses and 24 contact checks. Four replay engines agreed over 14,660 updates. The final 69 replay and regression checks passed. A local crew completed the 19-step recovery check and a 21-step six-jump run including a visit to another match."
+    },
+    {
+      "at": "2026-12-26T03:08:42Z",
+      "from": "4352f8d39",
+      "to": "af3ee21f9",
+      "commits": 13,
+      "title": "Landing 77 · First bounces, cargo height and fast joins",
+      "detail": "The simulation keeps the original precision on the first upright bounce. Cargo uses the real height of a spawn point when testing a blocker and keeps the height at which it clears the wall. A fast join can now leave the menu before its graphics device arrives. Retired crew tickets explain how to leave. The new recording covers the sloped exit in split screen.",
+      "proof": "All 1,459 rules tests passed in 134 suites. Four engines agreed on the updated recordings. The graphics repair passed 201 Linux checks, both TypeScript checks and 124 Windows checks. The local release passed 120 checks on the NVIDIA card. The full suite continues. An angled projectile test found a separate sensitivity to creation order."
     }
   ],
   "items": [
@@ -13113,6 +13122,10 @@
     {
       "at": "2026-12-26T02:43:47Z",
       "what": "Now: Verifying the new simulation and tracing a WebGPU startup error on the way into a match. Build 102 stays live."
+    },
+    {
+      "at": "2026-12-26T03:09:21Z",
+      "what": "Landed 4352f8d39..af3ee21f9 (13 commits): Landing 77 · First bounces, cargo height and fast joins"
     }
   ],
   "playtest": {
