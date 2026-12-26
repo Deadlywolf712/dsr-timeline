@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T12:14:14Z",
+  "updated": "2026-12-26T12:39:42Z",
   "now": {
     "at": "2026-12-26T12:14:14Z",
     "text": "Landing 82 is on main. The stricter checkpoint checks matched all 54600 updates. Checking pilot lifetime scoring and verifying the next batch."
@@ -4568,14 +4568,14 @@
     },
     {
       "id": "sim-rust-port",
-      "lane": "to-do",
+      "lane": "building",
       "area": "physics",
       "since": "2026-12-12",
       "size": "large",
-      "title": "Move the simulation to Rust after behavioral verification",
-      "state": "Major project goal. First settle rules, collision behavior, deterministic replay and network prediction. Keep the TypeScript simulation as an independent comparison during the port.",
+      "title": "Compare the Rust simulation port with the playable game",
+      "state": "The Rust port is underway separately. Landing 82 on local main is the verified input for its importer. All 325 simulation files and 107 networking files matched that revision.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
-      "detail": "Native Rust and WebAssembly matched all 491,520 recorded outputs of one calculation. Its fast loop took about one fifth of the current JavaScript time in the Conquest sample. In whole-match tests that single change made updates about 2% faster on one machine and 2% slower on another. Keep it experimental and test larger pieces when the rules are stable."
+      "detail": "Keep the TypeScript game available as a reference. The original experiment matched 491,520 outputs in native Rust and WebAssembly. Its faster inner loop had little effect on whole games. The next comparison needs to cover complete matches, including checkpoint restores, contact decisions and scoring."
     },
     {
       "id": "net-playtest-24",
@@ -5634,9 +5634,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "All 19 steps passed in a local browser rehearsal. The pilot launched, closed a flying tab, returned from a fresh tab, transferred control twice and then left the crew.",
+      "state": "The staged Build 103 client passed all 20 steps of the linked local tab recovery test. The pilot closed a flying tab, returned, changed control twice, left the run and resumed at jump three.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
-      "detail": "All four launches on the second jump worked on the first press. The host kept one pilot. Both next-jump buttons were clicked. One leave ended the attempt, the lobby reported no remaining placement, and the saved contract resumed at jump three. This used a linked local service, one browser pilot and accelerated timers."
+      "detail": "All four launch attempts worked on the first press. The previous tab lost control as expected. The single missing lobby response followed a successful leave. The host served 232 new and 429 cached batches with zero failures. This used a local test service and accelerated timers."
     },
     {
       "id": "art-polish-ships-outposts",
@@ -5766,9 +5766,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Both 12,000-session gateway checks passed. No sessions failed. The test build retained zero additional live bytes and zero additional allocations over its final 10,000 sessions.",
+      "state": "Build 103 is staged at Landing 77. The packaged client passed 24 scenes, served all 4,298 requested assets and passed the linked tab test. The remaining visit and transfer check needs a quiet desktop.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The separate release-mode process grew 2.14 MiB over its final 4,000 sessions and retained ten handles. A prior run grew 7.92 MiB, beyond the unchanged 6 MiB guard. The measured tests use the same source in the test environment. The deployed package is built separately. Build 103 remains staged while the remaining browser checks await desktop capacity."
+      "detail": "Build 102 is still live. Landing 82 is the source revision on main. The next simulation revision matched 14,660 updates in Node, Chromium, Firefox, WebKit and an independent Firefox run on the MacBook. Both 12,000-session gateway checks passed. The later online switch still requires a player and service check."
     }
   ],
   "log": [
@@ -13327,6 +13327,10 @@
     {
       "at": "2026-12-26T12:14:14Z",
       "what": "Now: Landing 82 is on main. The stricter checkpoint checks matched all 54600 updates. Checking pilot lifetime scoring and verifying the next batch."
+    },
+    {
+      "at": "2026-12-26T12:39:42Z",
+      "what": "Imported 3 items from tl-replay-1215.json (2 updated, 1 moved): Recorded the active Rust port, the simulation import source and the staged Escape Run browser checks."
     }
   ],
   "playtest": {
