@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T11:54:28Z",
+  "updated": "2026-12-26T12:14:13Z",
   "now": {
     "at": "2026-12-26T11:54:28Z",
     "text": "Landing 82 is in main. Checking every field after repeated network restores and verifying the collision test helper. Build 102 remains live."
@@ -4930,9 +4930,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "A deliberate test moved a spin value from one axis to another. The historical report missed that change because it skips all-zero motion fields. The new restore check compares each named field.",
+      "state": "Seven replays restored from 910 fresh network checkpoints. The stricter check matched all 54,600 updates, including 235,164 hits and 939 deaths. No events were lost.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The reference file format is unchanged. The new checker caught a swapped axis and distinguished positive from negative zero. A run with the old comparison restored 910 times over 54,600 updates. It counted 235,164 hit events and 939 death events. Repeating that run with the stricter check."
+      "detail": "The old recording format skips zero motion fields. Moving the same spin to a different axis could pass its comparison. The new check caught the swap and distinguished positive and negative zero. This tests recovery with known inputs. Prediction of future inputs is a separate question."
     },
     {
       "id": "net-received-clock",
@@ -5678,9 +5678,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The Piloting and radius candidate passed all 1,554 checks across 143 suites. The 59 original groups still cover 347,680 primary cases, including 321,118 based on original results.",
+      "state": "The expanded check passed 1,581 tests in 146 suites. The 59 groups cover 347,680 primary cases, including 321,118 based on original results. The 48 separately recorded differences remain approved.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "All 48 differences in the separate archive were previously approved. Full worker copies matched across seven scenarios. A current network checkpoint taken three times in each scenario reproduced the next 60 updates exactly. Longer checks now compare every update, including hit and death events."
+      "detail": "Added the original Commandeer search box to the sweep. When several squad members qualify, our game chooses the nearest and breaks ties consistently. The original used the first result from a query whose ordering we cannot reproduce. Checking pilot lifetime scoring next."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5711,9 +5711,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The live simulation calculation matched 120 original contact margins across all 15 ships. A test helper got 48 wrong by measuring rotation from the centre of mass. Its correction matched all 120.",
+      "state": "For 15 playable ships, the game matched 120 original hull margins and 120 shield margins. A test helper got 48 hull measurements wrong. The corrected helper matched all 120.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The independent frame sets used four spin rates and two starting poses. Eight ship types exposed the helper error. The earlier sphere comparison matched 570 recorded words across 19 contacts. The new rock radius calculation matched the first 75 measurements and 72 more on separate rounding boundaries."
+      "detail": "A hull measures its spin from its own origin. Its shield follows the parent motion around the centre of mass. Eight ship types distinguish the two. Checked both starting poses and four spin rates. The earlier sphere contacts matched 570 original words and the scaled asteroid fix matched 147 measurements."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13319,6 +13319,10 @@
     {
       "at": "2026-12-26T11:54:28Z",
       "what": "Now: Landing 82 is in main. Checking every field after repeated network restores and verifying the collision test helper. Build 102 remains live."
+    },
+    {
+      "at": "2026-12-26T12:14:13Z",
+      "what": "Imported 3 items from tl-restore-shield-1209.json (3 updated): Checked every field after restoring seven replays. Compared each ship and its attached shield with the original physics engine."
     }
   ],
   "playtest": {
