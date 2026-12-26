@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T18:57:37Z",
+  "updated": "2026-12-26T19:01:07Z",
   "now": {
     "at": "2026-12-26T18:57:37Z",
     "text": "Landing 85 is on main. Checking growing fields, same-update damage and visiting crews before the next merge."
@@ -4579,9 +4579,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The candidate passed 349,385 comparisons in 60 groups. Of those, 322,823 used original measurements. The broader run passed 1,717 tests in 154 suites.",
+      "state": "The shutdown changes passed 1,842 tests in 162 suites and 349,385 comparisons in 60 groups. Of the comparisons, 322,823 used original measurements.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "Each rule can have many cases. The total includes 1,705 new placements for growing fields. The 48 approved differences in archived checks are tracked separately. The current sweep also caught a turret timing question that the older checklist still listed as unresolved."
+      "detail": "A group contains many test situations. These counts cannot measure every possible difference. The 48 approved differences in the archive are separate. The later check on both Freeplay impact orders also passed."
     },
     {
       "id": "effects-finish-line",
@@ -4600,7 +4600,7 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Compare the Rust simulation port with the playable game",
-      "state": "The separate Rust importer can read Landing 84 on main. All 326 simulation files and 107 networking files were verified. This includes the corrected artifact reward and the new box query.",
+      "state": "Landing 85 is ready for the separate Rust importer. All 326 simulation files and 107 networking files on main matched their committed versions. This adds the tilted outpost reward and the missile impact corrections.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
       "detail": "Keep the TypeScript game available as a reference. The original experiment matched 491,520 outputs in native Rust and WebAssembly. Its faster inner loop had little effect on whole games. The next comparison needs to cover complete matches, including checkpoint restores, contact decisions and scoring."
     },
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The browser checks still separate these tested changes from main. Landing 84 remains on main and Build 102 is live.",
+      "state": "Landing 85 is on main. Build 102 is live. The next simulation changes cover the first instant of growing fields and simultaneous hits on structures and crew.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The active work covers the changed Mining route, last turret timing and compressed late joins through the 12v12 result. The build will need cross-engine comparison, integration, the full suite and verification of the simulation files for the Rust importer."
+      "detail": "Repeated all 25 late joins through the Crown result. Comparing a new revision on four engines and replaying the six jumps after the latest changes. Check the full suite and verify main again before treating that revision as ready for the importer."
     },
     {
       "id": "net-recovery-contact",
@@ -5421,7 +5421,7 @@
       "title": "Check how contact changes affect multiplayer replays",
       "state": "All 25 compressed joins on Crown reached the original victory with no divergence across 554,400 replayed updates.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
-      "detail": "Using the point collision correction, the 9900X replayed from the start and then every 30 seconds through the win at update 43,776. All 12 jobs reproduced the same ticket checkpoints. Five Windows joins on Landing 84 have also matched through the win. These measure restored state. Prediction and visible correction timing need separate tests."
+      "detail": "All 12 server jobs reproduced the same ticket history through update 43,776. Six extra Windows joins on Landing 84 matched for 235,656 updates so far. Snapshot recovery and how smooth a visible correction feels are separate checks."
     },
     {
       "id": "network-remote-detonation-gap",
@@ -5474,9 +5474,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Check for interactions the first inventory missed",
-      "state": "All 115 decisions in the December inventory have a recorded outcome. The follow-up found controller queries losing height and overlooking tilted shapes. The current candidate includes the corrected obstacle checks and three-dimensional cargo and gate bounds.",
+      "state": "All 115 decisions in the December inventory have a recorded outcome. The wider check found new timing issues when two impacts hit in one update. The cases now include the visiting crew and private Discovery jump.",
       "why": "An individual shape can be correct while a movement controller uses the wrong height or checks only a flat outline.",
-      "detail": "The repeat comparison includes 321,118 cases with recorded original outputs. Other checks cover derived rules, traces and intentional differences. Continuing with Escape Run transfers, cancellation and full-duration replays."
+      "detail": "The repeat comparison includes 322,823 cases with original measurements. Other checks cover derived rules, traces, regressions and intentional decisions. The test for warp loss now reads all eight ship packages and the four warp core variants."
     },
     {
       "id": "net-stable-cost",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "A second hit on an outpost turret could disappear when the core died first. Both impact orders now pass in a candidate. Testing the same timing on the crew and warp core.",
+      "state": "The same collision could go missing when a warp core died. Four checks failed before the timing fix. Both Discovery and a visit to Conquest now pass in both hit orders.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The outpost change passed 349 checks across 21 suites. Destruction messages now wait until the collisions and last aim decisions finish. The same review found a separate case in Discovery where a pilot could vanish before a simultaneous hit counted. All eight capital ship packages use the same sequence of messages."
+      "detail": "All 69 tests in the direct comparison passed. The visit ended once while Conquest continued. The package tests also check 128 links from battery spawners to level resets. The later run with both Freeplay orders passed 71 checks in the same suite."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5749,9 +5749,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "All six visitors got the right levels in reverse boarding order. A returning visitor kept their upgrades, and the other five stayed in their ships. Losing a home team during loading canceled the invasion once.",
+      "state": "A missing visitor can return during loading. The clock waited when no visitors were ready, advanced while one was ready and ignored the old page after reconnection.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "The host test kept both local pilots during the successful visit. In the cancellation test, one of the two local pilots disconnected while the visitors were loading. The remaining pilot stayed in Conquest and all six visitors received the interruption. These were simulated clients. A full run with real players still needs testing."
+      "detail": "The real host and its test service passed 106 checks in two suites. Separate scenarios covered six accounts boarding in reverse order, a rejoin during play and loss of a defending team canceling just the visit. A full playthrough with real people is still outstanding."
     },
     {
       "id": "net-delay-steps-1224",
@@ -5793,7 +5793,7 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 102 is live. Build 103 is staged at Landing 77. Landing 84 is the current simulation on main.",
+      "state": "Build 102 is live. The staged Build 103 only covers Landing 77. The current simulation on main is Landing 85.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
       "detail": "The staged package passed 24 scenes, served all 4,298 requested assets and passed the linked tab test. The visit and transfer check still needs a quiet desktop. Check connected players and services before any live switch."
     }
@@ -13458,6 +13458,10 @@
     {
       "at": "2026-12-26T18:57:37Z",
       "what": "Now: Landing 85 is on main. Checking growing fields, same-update damage and visiting crews before the next merge."
+    },
+    {
+      "at": "2026-12-26T19:01:07Z",
+      "what": "Imported 8 items from tl-current85-1280.json (8 updated): Brought the simulation, Rust importer, host tests and release status up to date with Landing 85."
     }
   ],
   "playtest": {
