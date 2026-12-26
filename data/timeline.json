@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T08:58:26Z",
+  "updated": "2026-12-26T09:07:10Z",
   "now": {
     "at": "2026-12-26T08:58:26Z",
     "text": "Landing 80 is in main. Checking what happens to a crew joining a running Conquest match and which exact ties depend on the surrounding objects. Build 102 is live."
@@ -5660,9 +5660,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "1,532 tests passed in 139 suites. The checker still covers 347,680 primary cases. Additional escort tests are in progress.",
+      "state": "Landing 80 passed 1,536 tests in 139 suites. All 347,680 primary comparisons passed, including 321,118 based on original results. The separate archive has 48 previously approved differences.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The first attempt to add Quill tests changed a shared reference reader. The dependency check rejected it. That reader is restored unchanged and the paired tests now have their own verifier. All 42 large ore timers in the capital sector files were checked. Three in the warp-in ore sector have a fixed 30-second delay. The other 39 add up to 25 percent to 60 seconds."
+      "detail": "The original physics reader verified 95 paired and individual Quill casts across 19 arrangements. The shared reader remains unchanged. The capital ship checks now cover two escort groups on each of four batteries in all eight packages. Of 42 large ore timers, three use 30 seconds and 39 use 60 seconds plus up to 25 percent."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5671,9 +5671,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Combat, Mining, Research and Production reached the sixth jump. Three escaped. Production lost all four batteries and its warp core in Crisis.",
+      "state": "All four ship classes reached jump six on private routes. Three escaped. Production lost all four batteries and its warp core. Two further tests admitted a six-pilot crew to an ongoing Conquest simulation.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "Six bot pilots flew all 24 jumps over 458,689 updates. All 20 between-jump records matched. All 212 snapshot restores agreed across the following three updates. Combat and Mining used private Exploration for unavailable visits. Research and Production used the standalone Crisis route. These were simulation runs. Transfers into an already running Conquest match are a separate check."
+      "detail": "Six bot pilots flew 24 jumps over 458,689 updates. All 20 between-map records and 212 restores passed. Combat and Mining used Exploration when there was no suitable match. Research and Production used Crisis in the standalone mode. In new 6v6 and 9v9 tests the crew arrived after two minutes. Both machines agreed on all six launch times and the arriving ore and specialists. Departure testing is running. Public invasions remain off."
     },
     {
       "id": "ui-second-computer",
@@ -5693,9 +5693,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The MacBook matched 17,340 checks across two matches played on both sides of the probe change. A Hunter Mine and a Time Bomb were the first affected bodies.",
+      "state": "A Hunter Mine and a Time Bomb each matched the original contact with the probe. A travelling shot now chooses the original target when two missiles are equally close in the same branch of the collision tree.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The original engine agreed with all seven contact values in both extracted encounters. The bomb also touched a ship in that update, so the isolated test only judges the probe impact. All four launch and in-flight checks passed locally after the test began performing a real physics step. The updated rules check passed 1,514 tests. The additional contact and launch tests are being added to that run."
+      "detail": "All seven values of each probe contact matched. The bomb also hit a ship in that update. Its isolated test covers the probe. The new checks reached the main rules run. Four engines agreed on 14,660 updates. The MacBook also matched 46,410 sampled states through seven long scenarios. Ordering across separate branches of the original tree is still an open question."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13253,6 +13253,10 @@
     {
       "at": "2026-12-26T08:58:26Z",
       "what": "Now: Landing 80 is in main. Checking what happens to a crew joining a running Conquest match and which exact ties depend on the surrounding objects. Build 102 is live."
+    },
+    {
+      "at": "2026-12-26T09:07:10Z",
+      "what": "Imported 3 items from tl-sim-1191.json (3 updated): Landing 80 rules and original physics checks, plus the first six-seat mid-match arrivals. Production remains on Build 102."
     }
   ],
   "playtest": {
