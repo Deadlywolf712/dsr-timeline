@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T01:52:58Z",
+  "updated": "2026-12-26T01:59:36Z",
   "now": {
     "at": "2026-12-26T01:52:58Z",
     "text": "All six jumps completed on the local hosts. Verifying the latest simulation changes before the next release. Build 102 stays live."
@@ -3109,6 +3109,28 @@
           "detail": "The old service refused the same departure. The new code also passed leadership to another member when the released leader left. Active places and Escape Run crews remain protected. The live service has not changed."
         }
       ]
+    },
+    {
+      "at": "2026-12-26T01:58:09Z",
+      "from": "583680e4f",
+      "to": "41ac14eec",
+      "commits": 20,
+      "title": "Landing 75 · Correct missile steering and protect delayed launch commands",
+      "detail": "Missiles keep the right spin when changing physics steps. The server recognizes delayed launch and cancel presses within their countdown. The upgrade menu drops old selections at a new match. A search can recover a missing service reply without an older refusal cancelling its retry. Spectators can resume after a feed restart. The later collision and crew changes are still in testing.",
+      "proof": "All 15 test groups passed. 28,785 tests passed, 192 were skipped and none failed. Both TypeScript checks passed. All five saved scenarios reproduced twice. The full rule check covered 347,680 primary cases. The separate motion suite passed 40 tests in 15 files.",
+      "completedItems": [
+        {
+          "id": "escape-menu-recovery-1224",
+          "lane": "built",
+          "area": "interface",
+          "since": "2026-12-24",
+          "size": "medium",
+          "title": "Recover missing Escape Run cards and buttons after a lost reply",
+          "state": "The menu now keeps known contracts and retries after a missing reply. A lost answer could hide the option to return or leave the Start button unresponsive.",
+          "why": "A temporary service interruption should not strand a crew in the menu.",
+          "detail": "Fourteen cases failed on the earlier version. The change passed 1,198 tests in 54 files and type checks. It is separate from the current release package. Online Escape Run remains disabled on the live service."
+        }
+      ]
     }
   ],
   "items": [
@@ -5684,17 +5706,6 @@
       "state": "Build 102 passed the full live browser check. The next release still needs final recordings, combined verification and an exact package check.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
       "detail": "All four engines agreed on the rotating capsule revision. The latest build includes the later upright bounce and cargo placement changes. New measurements are under way. Build 102 and its rollback are preserved."
-    },
-    {
-      "id": "escape-menu-recovery-1224",
-      "lane": "built",
-      "area": "interface",
-      "since": "2026-12-24",
-      "size": "medium",
-      "title": "Recover missing Escape Run cards and buttons after a lost reply",
-      "state": "The menu now keeps known contracts and retries after a missing reply. A lost answer could hide the option to return or leave the Start button unresponsive.",
-      "why": "A temporary service interruption should not strand a crew in the menu.",
-      "detail": "Fourteen cases failed on the earlier version. The change passed 1,198 tests in 54 files and type checks. It is separate from the current release package. Online Escape Run remains disabled on the live service."
     }
   ],
   "log": [
@@ -13069,6 +13080,10 @@
     {
       "at": "2026-12-26T01:52:58Z",
       "what": "Now: All six jumps completed on the local hosts. Verifying the latest simulation changes before the next release. Build 102 stays live."
+    },
+    {
+      "at": "2026-12-26T01:59:36Z",
+      "what": "Landed 583680e4f..41ac14eec (20 commits): Landing 75 · Correct missile steering and protect delayed launch commands [removed escape-menu-recovery-1224]"
     }
   ],
   "playtest": {
