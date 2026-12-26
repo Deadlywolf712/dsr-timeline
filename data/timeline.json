@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T10:33:35Z",
+  "updated": "2026-12-26T11:00:59Z",
   "now": {
     "at": "2026-12-26T10:33:35Z",
     "text": "Landing 81 is in main. Testing the Piloting sector fix and off-centre collisions against original contacts. Build 102 remains live. The staged package passed all 24 scene checks."
@@ -3733,9 +3733,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Complete authored content for all three tutorial lessons [H02]",
-      "state": "The Piloting lesson loads the second sector and sends the original clearing command. A pilot who flew there early could survive because nothing handled that command.",
+      "state": "The second Piloting sector now clears early arrivals in the candidate. Three new tests failed on the previous implementation. All four passed with the correction.",
       "why": "Replaces the remaining substitute ships, structures, spawners, and graph stand-ins across all three tutorial lessons.",
-      "detail": "The original packages contain nine annihilation settings. Eight serve the capital ship classes and one belongs to this lesson. The new handler follows the sector's enable and disable messages. The failing early-entry example passed in a trial along with 22 other checks. Testing the exact cutoff, team filters, an active rewind and the ordinary lesson flow."
+      "detail": "The original area checks enemies in its own sector until the script disables it. The new tests cover the last active update, a rewind, friendly and enemy probes and a mine. The pilot can fly again after removal, with no death counted. The separate lesson batch passed all 148 checks."
     },
     {
       "id": "triage-i01",
@@ -4866,9 +4866,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 80 is on main. The simulation and networking source matches the commit for the Rust port. Build 102 is live. Build 103 is staged and inactive.",
+      "state": "Landing 81 is on main. Build 102 is live. Build 103 remains staged and has passed all 24 packaged scenes.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "A further fix for an old crew result passed 195 checks. Browser replay and full rule checks are next. The desktop has been busy, so release rehearsals are waiting for enough memory. The full suite still has one input delay allocation reading under review."
+      "detail": "The packaged browser requested 4,298 files and the release served them all. The checks recorded no content errors, missing assets or missing glyphs. The trial used nine scene URLs that bypass loading and reported pipeline preparation warnings. This proves content delivery, not frame pacing. Two local crew rehearsals remain."
     },
     {
       "id": "net-recovery-contact",
@@ -5669,9 +5669,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Landing 80 passed 1,536 tests in 139 suites. All 347,680 primary comparisons passed, including 321,118 based on original results. The separate archive has 48 previously approved differences.",
+      "state": "The current candidate passed 1,554 tests across 143 suites. All 347,680 primary cases passed. The 48 approved differences in the separate archive have not changed.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The original physics reader verified 95 paired and individual Quill casts across 19 arrangements. The shared reader remains unchanged. The capital ship checks now cover two escort groups on each of four batteries in all eight packages. Of 42 large ore timers, three use 30 seconds and 39 use 60 seconds plus up to 25 percent."
+      "detail": "The earlier 59 groups now include additional checks around the Piloting transition and crew restores. New collision controls exercise two offset spheres, nearly coincident centres and scaled asteroid bodies. The separate 15-file checks passed on Landing 81, including the AI encounters."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5702,9 +5702,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "A Hunter Mine and a Time Bomb each matched the original contact with the probe. A travelling shot now chooses the original target when two missiles are equally close in the same branch of the collision tree.",
+      "state": "19 offset sphere pairs matched the original collision data. A scaled rock crossed a stored radius boundary one input too soon. The corrected calculation matched all 75 initial and 72 additional cases.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "All seven values of each probe contact matched. The bomb also hit a ship in that update. Its isolated test covers the probe. The new checks reached the main rules run. Four engines agreed on 14,660 updates. The MacBook also matched 46,410 sampled states through seven long scenarios. Ordering across separate branches of the original tree is still an open question."
+      "detail": "The original scales the centre and half extents of a rock before expanding its box. Scaling two corners directly produced 13.25 instead of 13.1875 for one small rock. All 2,589 rock placements checked in 73 map templates use normal scale. The sphere check also exposed two negative zero differences in a calculated test field. The three coordinates the game uses were correct."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5713,9 +5713,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "All 72 pilot entries across the 12 visits kept their level and ranks. A separate forced rewind revealed an unclaimed result from an earlier branch.",
+      "state": "Landing 81 prevents a pending result from surviving a same-tick rewind or network restore. The deciding host still collects the original result once.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "When two branches ended on the same tick with the same jump and outcome, the restored pilot had level 3 but the old branch could still report level 7. The candidate clears that output on restore. The original two failures passed with 193 other checks, including 102 match host cases. No incorrect live credit has been established."
+      "detail": "A different history could leave a level 7 record behind for a pilot restored at level 3. Both failures passed after the correction. The full simulation routes preserved every pilot entry across 12 visits. The new repeatable command is being checked on the same four routes."
     },
     {
       "id": "net-delay-steps-1224",
@@ -13286,6 +13286,10 @@
     {
       "at": "2026-12-26T10:33:35Z",
       "what": "Now: Landing 81 is in main. Testing the Piloting sector fix and off-centre collisions against original contacts. Build 102 remains live. The staged package passed all 24 scene checks."
+    },
+    {
+      "at": "2026-12-26T11:00:59Z",
+      "what": "Imported 5 items from tl-physics-1204.json (5 updated): Landing 81 is on main. Added the independent radius comparison, the corrected Piloting transition and the complete package coverage result."
     }
   ],
   "playtest": {
