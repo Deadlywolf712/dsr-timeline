@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T07:08:50Z",
+  "updated": "2026-12-26T07:47:35Z",
   "now": {
     "at": "2026-12-26T07:08:50Z",
     "text": "Build 103 is staged and Build 102 is live. Verifying the prediction replay, projectile tests and Escape Run launch timers."
@@ -3158,6 +3158,15 @@
       "title": "Landing 78 · Projectile launches, crystal impacts and Discovery wrecks",
       "detail": "Preserve the initial rotation of a newly fired projectile when the same angle wraps across a half turn. Stationary sector objects use their original contact order and height. In Discovery the last battery can trigger the destruction field after the warp core has died. The crew still loses the jump. All 325 simulation files and 107 networking files match the local import source.",
       "proof": "All 241 crystal impact decisions and 74 impact points matched the original in the targeted boundary set. Two full joins passed around the late field. All 347,680 primary rule comparisons passed. Two independent recordings agreed on all five matches. Both longer samples first lost a single Swarm Pod damage tick at the edge of the original Raider hull. Four playback engines and a separate MacBook run agreed on all 14,660 updates. The complete test suite is still running."
+    },
+    {
+      "at": "2026-12-26T07:46:58Z",
+      "from": "f92e2564d",
+      "to": "8d818e831",
+      "commits": 13,
+      "title": "Landing 79 · Stationary probe contacts and Discovery launch timing",
+      "detail": "The contact solver now recognizes attachments to stationary bodies before packing the attachment flag. The original engine confirmed the first affected Hunter Mine and Time Bomb contacts and the fixed tutorial crate. Tests also show how the two Discovery launch clocks can put the first countdown on update 300 or 600 when crew readiness changes by one update.",
+      "proof": "The exact commit passed all 130 focused tests and both TypeScript checks. The 46,410 simulation checks repeated and the five match recordings matched twice. Four engines and the MacBook agreed on all 14,660 replay updates. The rule replay passed 1,520 tests across 139 suites. The separate clean network and linked crew runs passed 32 and 34 tests. All three previously failing checks passed on this candidate. The complete suite is queued."
     }
   ],
   "items": [
@@ -13203,6 +13212,10 @@
     {
       "at": "2026-12-26T07:08:50Z",
       "what": "Now: Build 103 is staged and Build 102 is live. Verifying the prediction replay, projectile tests and Escape Run launch timers."
+    },
+    {
+      "at": "2026-12-26T07:47:35Z",
+      "what": "Landed f92e2564d..8d818e831 (13 commits): Landing 79 · Stationary probe contacts and Discovery launch timing"
     }
   ],
   "playtest": {
