@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T18:46:20Z",
+  "updated": "2026-12-26T18:57:33Z",
   "now": {
     "at": "2026-12-26T18:46:20Z",
     "text": "All 25 Crown joins matched. Checking the capture and missile revision for main and the timing of a second hit during an Escape Run loss."
@@ -3212,6 +3212,15 @@
       "title": "Landing 84 · Restored artifact rewards and checked all four capital ships",
       "detail": "Fixed a turned Vindicator missing 75 XP and 75 Guardian scrap Fame. The shared reward and recruitment code now uses the original rounded query bounds. Replaced four incorrect expectations in two test files. The restored pickup pays exactly once. Added simultaneous kill credit tests, the full six-jump fallback checks and the capital field timings for Combat, Mining, Research and Production.",
       "proof": "The original physics engine confirmed 1,200 artifact decisions and 51 Vindicator checks. Another 900 boundaries agreed in both directions. The old code failed five new or corrected checks. The combined revision passed 512 tests, both TypeScript checks, the 46,410 simulation comparisons and five complete recordings. With the same game source, 40 extended tests passed. Four engines and the MacBook agreed on 14,660 updates. The rules sweep passed 1,607 tests in 149 suites. The separate Landing 82 suite found two memory test failures under investigation."
+    },
+    {
+      "at": "2026-12-26T18:56:53Z",
+      "from": "0e0dbe444",
+      "to": "510bc1736",
+      "commits": 10,
+      "title": "Landing 85 · Corrected outpost rewards and paired projectile hits",
+      "detail": "A tilted ship outside a capture zone could collect 150 XP instead of 75. The revised box query matched all 1,500 boundary cases. Missile damage and destruction now both run when a cargo hazard collides with the missile. All 72 central hit pairs agree in either order. Six of 130 edge pairs still differ under the existing impact placement choice. Fixed a Piloting test that placed its listener inside a destruction field. Build 102 is still live.",
+      "proof": "All 554 tests in 43 suites passed at the merged revision on the Xeon, along with both type checks, 46,410 simulation checks and five reference matches. Node, Chromium, Firefox and WebKit agreed on all 14,660 replay updates. A separate Linux replay on the 9900X confirmed all four matches. An earlier recovery sweep on the same simulation passed 910 restores. The active simulation and networking files were verified for the Rust importer."
     }
   ],
   "items": [
@@ -13441,6 +13450,10 @@
     {
       "at": "2026-12-26T18:46:20Z",
       "what": "Now: All 25 Crown joins matched. Checking the capture and missile revision for main and the timing of a second hit during an Escape Run loss."
+    },
+    {
+      "at": "2026-12-26T18:57:33Z",
+      "what": "Landed 0e0dbe444..510bc1736 (10 commits): Landing 85 · Corrected outpost rewards and paired projectile hits"
     }
   ],
   "playtest": {
