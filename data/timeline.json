@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T01:59:37Z",
+  "updated": "2026-12-26T02:05:59Z",
   "now": {
     "at": "2026-12-26T01:59:37Z",
     "text": "Landing 75 is in main. Build 102 stays live while collision and crew changes finish testing."
@@ -3131,6 +3131,15 @@
           "detail": "Fourteen cases failed on the earlier version. The change passed 1,198 tests in 54 files and type checks. It is separate from the current release package. Online Escape Run remains disabled on the live service."
         }
       ]
+    },
+    {
+      "at": "2026-12-26T02:05:24Z",
+      "from": "41ac14eec",
+      "to": "4352f8d39",
+      "commits": 14,
+      "title": "Landing 76 · Restore controls across matches and correct rotating hit bounds",
+      "detail": "Starting another match on the same connection clears the old input acknowledgements. A pilot can launch on the first press again. Worms and Swarm Pods now turn their collision boxes with their bodies. A second tab can take and return the crew seat, with a warning on the displaced tab. The separate Escape service stays off on the live server.",
+      "proof": "The original physics library agreed in 16,384 poses and 24 contact checks. Four replay engines agreed over 14,660 updates. The final 69 replay and regression checks passed. A local crew completed the 19-step recovery check and a 21-step six-jump run including a visit to another match."
     }
   ],
   "items": [
@@ -13088,6 +13097,10 @@
     {
       "at": "2026-12-26T01:59:37Z",
       "what": "Now: Landing 75 is in main. Build 102 stays live while collision and crew changes finish testing."
+    },
+    {
+      "at": "2026-12-26T02:05:59Z",
+      "what": "Landed 41ac14eec..4352f8d39 (14 commits): Landing 76 · Restore controls across matches and correct rotating hit bounds"
     }
   ],
   "playtest": {
