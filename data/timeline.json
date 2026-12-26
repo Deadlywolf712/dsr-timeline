@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T08:43:17Z",
+  "updated": "2026-12-26T08:58:25Z",
   "now": {
     "at": "2026-12-26T08:43:17Z",
     "text": "Four full capital runs reached jump six. Checking crew transfers into Conquest and the latest targeting correction. Build 102 is live."
@@ -3167,6 +3167,15 @@
       "title": "Landing 79 · Stationary probe contacts and Discovery launch timing",
       "detail": "The contact solver now recognizes attachments to stationary bodies before packing the attachment flag. The original engine confirmed the first affected Hunter Mine and Time Bomb contacts and the fixed tutorial crate. Tests also show how the two Discovery launch clocks can put the first countdown on update 300 or 600 when crew readiness changes by one update.",
       "proof": "The exact commit passed all 130 focused tests and both TypeScript checks. The 46,410 simulation checks repeated and the five match recordings matched twice. Four engines and the MacBook agreed on all 14,660 replay updates. The rule replay passed 1,520 tests across 139 suites. The separate clean network and linked crew runs passed 32 and 34 tests. All three previously failing checks passed on this candidate. The complete suite is queued."
+    },
+    {
+      "at": "2026-12-26T08:57:20Z",
+      "from": "8d818e831",
+      "to": "1194c318f",
+      "commits": 8,
+      "title": "Landing 80 · Equal-distance projectile hits and capital ship escorts",
+      "detail": "A travelling sphere can reach two missiles at the same time. The simulator now uses the opening positions to break that tie, as it already did when a shot started inside both targets. This corrects the paired Quill cases. Extra bodies can change the original engine's search order, so ties across separate branches of its collision tree remain open. New tests cover both escort groups, crew commands and restored capital ships.",
+      "proof": "The original physics reader verified 95 casts across 19 arrangements. The exact commit passed 241 focused tests and both TypeScript checks. All 46,410 simulation comparisons stayed equal, five match recordings repeated byte for byte and four engines agreed across 14,660 updates. The expanded rule checker passed 1,536 tests in 139 suites. The full suite is queued."
     }
   ],
   "items": [
@@ -13236,6 +13245,10 @@
     {
       "at": "2026-12-26T08:43:17Z",
       "what": "Now: Four full capital runs reached jump six. Checking crew transfers into Conquest and the latest targeting correction. Build 102 is live."
+    },
+    {
+      "at": "2026-12-26T08:58:25Z",
+      "what": "Landed 8d818e831..1194c318f (8 commits): Landing 80 · Equal-distance projectile hits and capital ship escorts"
     }
   ],
   "playtest": {
