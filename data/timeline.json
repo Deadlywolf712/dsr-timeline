@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T09:07:11Z",
+  "updated": "2026-12-26T09:45:12Z",
   "now": {
     "at": "2026-12-26T09:07:11Z",
     "text": "Testing six-seat crew transfers across active Conquest matches, including departure and resumed play. Landing 80 is in main. Build 102 is live."
@@ -3724,9 +3724,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Complete authored content for all three tutorial lessons [H02]",
-      "state": "The Piloting start turret correction, Conquest home escorts, mines, guided loadout choice and helper leadership are already in Build 65. The earlier status was out of date. The remaining work includes outpost parts, timing and lesson flow.",
+      "state": "The Piloting lesson loads the second sector and sends the original clearing command. A pilot who flew there early could survive because nothing handled that command.",
       "why": "Replaces the remaining substitute ships, structures, spawners, and graph stand-ins across all three tutorial lessons.",
-      "detail": "The 23 defender tests read the original packages and checked which objects are created. The wider 12-file review passed 149 checks. A second machine passed 62 checks on the Build 65 source, including the new helper tests. Forced loss and unaided capture have separate checks. Other tutorial scenarios remain under review."
+      "detail": "The original packages contain nine annihilation settings. Eight serve the capital ship classes and one belongs to this lesson. The new handler follows the sector's enable and disable messages. The failing early-entry example passed in a trial along with 22 other checks. Testing the exact cutoff, team filters, an active rewind and the ordinary lesson flow."
     },
     {
       "id": "triage-i01",
@@ -4857,9 +4857,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 79 is on main. The next simulation candidate is in verification. Build 102 is live and 103 is staged.",
+      "state": "Landing 80 is on main. The simulation and networking source matches the commit for the Rust port. Build 102 is live. Build 103 is staged and inactive.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The full suite flagged one allocation reading in input delay. Additional runs passed with compilation active and paused. Checking the samples before drawing conclusions. The timing and memory limits have not been changed."
+      "detail": "A further fix for an old crew result passed 195 checks. Browser replay and full rule checks are next. The desktop has been busy, so release rehearsals are waiting for enough memory. The full suite still has one input delay allocation reading under review."
     },
     {
       "id": "net-recovery-contact",
@@ -5671,9 +5671,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "All four ship classes reached jump six on private routes. Three escaped. Production lost all four batteries and its warp core. Two further tests admitted a six-pilot crew to an ongoing Conquest simulation.",
+      "state": "Combat, Mining, Research and Production all finished the mixed six-jump route. Every class entered a running Conquest simulation on jumps two, four and six, with private Exploration between visits.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "Six bot pilots flew 24 jumps over 458,689 updates. All 20 between-map records and 212 restores passed. Combat and Mining used Exploration when there was no suitable match. Research and Production used Crisis in the standalone mode. In new 6v6 and 9v9 tests the crew arrived after two minutes. Both machines agreed on all six launch times and the arriving ore and specialists. Departure testing is running. Public invasions remain off."
+      "detail": "After the saved Discovery jumps, Firefox simulated another 475,815 updates. All 20 transfers, 93 restores and 17,901 follow-up comparisons passed. Each of the 12 Conquest matches kept its tickets frozen through departure and resumed play. A second machine reproduced the four first visits. The earlier private routes separately produced three escapes and one loss in Crisis. These crew tests use bots. Public visits remain off."
     },
     {
       "id": "ui-second-computer",
@@ -5704,9 +5704,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "The full private runs retained the six seats and their earned ranks. An additional simulation is checking the same crews entering an existing Conquest match.",
+      "state": "All 72 pilot entries across the 12 visits kept their level and ranks. A separate forced rewind revealed an unclaimed result from an earlier branch.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "Four classes passed the player Commandeer action with three escorts on both sides of a network restore. All 64 recruitable groups in the eight packages have the leader flag. The second wing appears only at battery level four. The public crew service stays closed."
+      "detail": "When two branches ended on the same tick with the same jump and outcome, the restored pilot had level 3 but the old branch could still report level 7. The candidate clears that output on restore. The original two failures passed with 193 other checks, including 102 match host cases. No incorrect live credit has been established."
     },
     {
       "id": "net-delay-steps-1224",
@@ -13261,6 +13261,10 @@
     {
       "at": "2026-12-26T09:07:11Z",
       "what": "Now: Testing six-seat crew transfers across active Conquest matches, including departure and resumed play. Landing 80 is in main. Build 102 is live."
+    },
+    {
+      "at": "2026-12-26T09:45:12Z",
+      "what": "Imported 4 items from tl-visits-1195.json (4 updated): All four mixed Escape Run simulations completed. Separated player-account testing from simulation results. Added the pending-result and Piloting findings."
     }
   ],
   "playtest": {
