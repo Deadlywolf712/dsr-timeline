@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T13:10:13Z",
+  "updated": "2026-12-26T14:08:30Z",
   "now": {
     "at": "2026-12-26T13:10:13Z",
     "text": "Landing 83 is on main. The artifact fix matched 1500 original range boundaries. Verifying capital ship arrivals, captures and complete replays."
@@ -3203,6 +3203,15 @@
       "title": "Landing 83 · Network checkpoint checks and original hull and shield measurements",
       "detail": "Every checkpoint comparison now checks named fields, pilot inputs, random state and events. A deliberate spin-axis swap exposed a blind spot in the older report. The original hull measurements also exposed 48 wrong estimates in a physics test helper. The simulation had the right answer. Verified the different centres used for hull and shield motion across all 15 ships.",
       "proof": "Seven replays matched through 910 network restores and 54,600 updates, with 235,164 hits and 939 deaths. All 240 hull and shield margins matched the original. The expanded rules run passed 1,581 tests in 146 suites. This revision passed 262 focused tests, 40 extended checks and both TypeScript checks. The 46,410 simulation hash lines and all five complete recordings matched. Four engines and the MacBook agreed on all 14,660 updates. Landing 80 also finished its full suite with 28,866 passed, 193 skipped and no failures."
+    },
+    {
+      "at": "2026-12-26T14:08:05Z",
+      "from": "71575cf41",
+      "to": "0e0dbe444",
+      "commits": 9,
+      "title": "Landing 84 · Restored artifact rewards and checked all four capital ships",
+      "detail": "Fixed a turned Vindicator missing 75 XP and 75 Guardian scrap Fame. The shared reward and recruitment code now uses the original rounded query bounds. Replaced four incorrect expectations in two test files. The restored pickup pays exactly once. Added simultaneous kill credit tests, the full six-jump fallback checks and the capital field timings for Combat, Mining, Research and Production.",
+      "proof": "The original physics engine confirmed 1,200 artifact decisions and 51 Vindicator checks. Another 900 boundaries agreed in both directions. The old code failed five new or corrected checks. The combined revision passed 512 tests, both TypeScript checks, the 46,410 simulation comparisons and five complete recordings. With the same game source, 40 extended tests passed. Four engines and the MacBook agreed on 14,660 updates. The rules sweep passed 1,607 tests in 149 suites. The separate Landing 82 suite found two memory test failures under investigation."
     }
   ],
   "items": [
@@ -13360,6 +13369,10 @@
     {
       "at": "2026-12-26T13:10:13Z",
       "what": "Now: Landing 83 is on main. The artifact fix matched 1500 original range boundaries. Verifying capital ship arrivals, captures and complete replays."
+    },
+    {
+      "at": "2026-12-26T14:08:30Z",
+      "what": "Landed 71575cf41..0e0dbe444 (9 commits): Landing 84 · Restored artifact rewards and checked all four capital ships"
     }
   ],
   "playtest": {
