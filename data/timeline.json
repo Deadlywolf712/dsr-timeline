@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T14:08:31Z",
+  "updated": "2026-12-26T14:40:46Z",
   "now": {
     "at": "2026-12-26T14:08:31Z",
     "text": "Landing 84 is on main. Testing projectile collisions in both launch orders and checking the older memory failures. Build 102 is still live."
@@ -4591,7 +4591,7 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Compare the Rust simulation port with the playable game",
-      "state": "The Rust port is being built on a separate machine. The latest verified import source is Landing 83 on main. The 325 simulation files and 107 network files matched that revision.",
+      "state": "The separate Rust importer can read Landing 84 on main. All 326 simulation files and 107 networking files were verified. This includes the corrected artifact reward and the new box query.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
       "detail": "Keep the TypeScript game available as a reference. The original experiment matched 491,520 outputs in native Rust and WebAssembly. Its faster inner loop had little effect on whole games. The next comparison needs to cover complete matches, including checkpoint restores, contact decisions and scoring."
     },
@@ -5696,9 +5696,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Four earlier tests in two files required the wrong Vindicator result. Corrected them using original measurements. The old code failed five of the revised checks. The candidate passed 171 checks and both type checks.",
+      "state": "Confirmed an order-dependent missile damage error. A nearby ship lost either 23.5 or 47 health depending on which projectile was created first. The new listener tests cover three lethal pairs and a missile that survives the incoming damage.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The nearby friendly pilot receives 75 XP and 75 Guardian scrap Fame. Two checkpoint tests restored between entering the pickup and payment. The eligible teammate was paid once, the other got nothing, and subsequent state matched the uninterrupted game. Testing all four capital classes and the expanded rule set now."
+      "detail": "The impact and destruction effects are independently wired. Keep the contact on the selected surface under OB-36 and generate the destruction effect at the solved position. Changing which projectile is older can still move the impact across the edge of a target. The combined candidate passed 397 tests, both type checks, 46,410 simulation comparisons and five complete recordings."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5707,9 +5707,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Combat, Mining, Research and Production all finished the mixed six-jump route. Every class entered a running Conquest simulation on jumps two, four and six, with private Exploration between visits.",
+      "state": "The twelve arrival tests passed for Combat, Mining, Research and Production. A coreless Exploration arrival opened its doors at update 59 after warp-in, started the field at 118 and exposed the core at 135. A surviving battery blocked that sequence.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "After the saved Discovery jumps, Firefox simulated another 475,815 updates. All 20 transfers, 93 restores and 17,901 follow-up comparisons passed. Each of the 12 Conquest matches kept its tickets frozen through departure and resumed play. A second machine reproduced the four first visits. The earlier private routes separately produced three escapes and one loss in Crisis. These crew tests use bots. Public visits remain off."
+      "detail": "The tests compare all eight packages. Discovery has its own early vulnerability behind the doors. The linked fallback was exercised across all six jumps. The previous four simulated campaigns completed 24 jumps and 12 visits to an active Conquest world. A full six-person online session remains a separate acceptance test."
     },
     {
       "id": "ui-second-computer",
@@ -5729,9 +5729,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Found a missing artifact reward on a turned Vindicator. At 43 degrees our prior test expected zero at X 526.5. The original engine still admits that ship through 528 and rejects 528.5 in the same setup.",
+      "state": "The new capture calculation matched the original on both sides of 1,500 deliberately difficult boundaries. The previous version missed 146 of the first 600 boundaries and 258 of the next 900.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The candidate uses the original compound hull bounds and the same projection for rewards and recruitment. It matched 600 original boundaries plus another 900 at different positions and angles. Firefox on the MacBook agreed in both orders. The largest miss on a deliberately selected edge was about five units. These samples do not measure how often someone lost rewards in a match."
+      "detail": "Capture uses the actual contact distance. The artifact check uses a box. Four hulls have a sphere two units aft, three use capsules and the Vindicator has a compound hull. In a tested tilted approach the old code paid 150 XP where the correct team award was 75. The separate AI recruitment check matched 960 original boundaries."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13377,6 +13377,10 @@
     {
       "at": "2026-12-26T14:08:31Z",
       "what": "Now: Landing 84 is on main. Testing projectile collisions in both launch orders and checking the older memory failures. Build 102 is still live."
+    },
+    {
+      "at": "2026-12-26T14:40:46Z",
+      "what": "Imported 4 items from tl-contact-1236.json (4 updated): Compared pickup and outpost rewards, reviewed projectile dispatch ordering and updated the source revision for the separate Rust work."
     }
   ],
   "playtest": {
