@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T07:47:36Z",
+  "updated": "2026-12-26T07:58:37Z",
   "now": {
     "at": "2026-12-26T07:47:36Z",
     "text": "Landing 79 is on main for the Rust importer. Checking equal hits between Quills and Swarm Pods. Build 103 is staged and Build 102 is live."
@@ -3781,9 +3781,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
-      "state": "Build 78 picks between shots that overlap at the start of an update using the collision bounds before movement. Across four ties between Swarm Pods in three fights, nine configurations of a model of the original search agreed. The fix changed three selections and preserved one.",
+      "state": "Found a difference when a Quill reaches two Swarm Pods at the same distance after travel. The candidate fixed all 30 wrong choices among 51 deliberate ties.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "A separate private fix now includes a missile as soon as it launches. A third missile can change which of two other missiles gets hit. The previous version agreed on 34 of 96 detonations. The fix agreed on all 96. The order of shots spanning different parts of the search tree and other kinds of tied targets still need review."
+      "detail": "Original tests compared each target alone, then both together and with 24 other pods. The travel distance already matched. The choice of victim changed. All 46,410 comparisons across seven ordinary scenarios stayed identical. A larger spatial tree can visit a different branch first, which still needs separate treatment."
     },
     {
       "id": "triage-i07",
@@ -4848,9 +4848,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 78 is available to the Rust importer. The server has verified Build 103 and is still serving Build 102.",
+      "state": "Landing 79 is on local main. The Rust import source matches all 325 simulation and 107 networking files.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Landing 78 includes the Discovery and launch changes. Its full suite flagged two projectile checks and one predicted match replay. The new candidate covers both projectile phases and identifies the launch that changed the replay. The client package on the server ends at Landing 77."
+      "detail": "The prediction recording and both projectile checks that failed on Landing 78 passed the clean rerun. Its last group also flagged gateway resident memory. That is under separate review while the larger suite runs on Landing 79."
     },
     {
       "id": "net-recovery-contact",
@@ -5222,9 +5222,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "The changed Crown recording comes from a missile launch on tick 1,169. Reversing only that heading rule recovered all 164 previous picture samples and all 1,940 server checks.",
+      "state": "The clean seven-file run passed 32 tests and both type checks. On Crown no sampled position, velocity, health or input changed.",
       "why": "An optimization can agree on the server but change a client that sees only part of the world.",
-      "detail": "The six changed samples had the same frame times, simulation ticks and random state. All 1,932 client messages matched outside the build number in the first one. Both fighting workers showed 29 own hits and withdrew zero. A separate diagnostic run installed a hook only its recorder provided. Rechecking the standard guards without that hook."
+      "detail": "The server first changed on the missile step at tick 1,169. Original physics matched all 13 motion words before and after that step. Four changed pictures involve a temporary AI damage statistic. The server total was equal again from tick 1,900. The other changed fields in the six samples were entity IDs."
     },
     {
       "id": "tests-runtime-cost",
@@ -5651,9 +5651,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Landing 78 passed 1,499 tests in 137 rule suites. All 347,680 primary comparisons agreed, including 321,118 against native results.",
+      "state": "The expanded rules check passed 1,520 tests across 139 suites. All 347,680 primary comparisons matched.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "A separate equipment archive retains the 48 previously accepted differences. For Discovery both joins passed across the late battery loss. Checking the source of the battery settings and additional stationary contacts in the next revision."
+      "detail": "Added checks for stationary probe and crate impacts, real mine and bomb contacts and a projectile before and after its first step. Separate clean runs passed the type checks. The additional Quill discrepancy was found outside those existing examples."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5662,9 +5662,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The eight ship packages agree on their battery settings. Their left-side flag does not change the starting level, ore or saved damage on initialization.",
+      "state": "The 34 crew and capital ship checks passed, including both sides of a one-update change to Discovery launch timing.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The runtime reads those properties from the run record. The package supplies node locations and pod types. The local specification is being updated to reflect crew visits, the private Exploration fallback and separate wreck colliders. Checking how a delayed crew arrival affects the two launch timers."
+      "detail": "The probe and ship have independent five-second timers. A 54-update delay in the linked test starts the launch countdown on update 300. With 55 it starts on 600. All four Discovery probe files and all eight ship packages use the default period. The original service loading times are unknown."
     },
     {
       "id": "ui-second-computer",
@@ -5739,9 +5739,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 103 is staged. The server verified every file and stayed on Build 102 with zero restarts.",
+      "state": "Build 103 is staged. Build 102 is live. A 12,000-session gateway check exceeded its memory limit in the later simulation suite.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The upload sent 1,682 files, about 138 MB. The server checked all 16,246 by SHA-256. The client menu and Discovery passed the first two packaged scene checks. The remaining scenes and crew controls are pending. The account service and public Escape Run settings are unchanged."
+      "detail": "All sessions closed and handles stayed at ten. The resident memory sample rose 7.92 MiB over 4,000 sessions against a 6 MiB limit. The same gateway code rose 2.75 MiB in the earlier run. Both shorter live-heap tests reported zero growth after warming up. A longer comparison and remaining packaged scene checks are pending."
     }
   ],
   "log": [
@@ -13220,6 +13220,10 @@
     {
       "at": "2026-12-26T07:47:36Z",
       "what": "Now: Landing 79 is on main for the Rust importer. Checking equal hits between Quills and Swarm Pods. Build 103 is staged and Build 102 is live."
+    },
+    {
+      "at": "2026-12-26T07:58:37Z",
+      "what": "Imported 6 items from tl-tests-1185.json (6 updated): Record the clean launch and network results, the new targeting case and the open gateway measurement."
     }
   ],
   "playtest": {
