@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T20:26:21Z",
+  "updated": "2026-12-26T21:08:56Z",
   "now": {
     "at": "2026-12-26T20:26:21Z",
     "text": "Checking contact reuse against original inputs. The full server suite and the Research Station prediction checks are in progress."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 85 is on main and Build 102 is live. Nine of 21 groups in the full server suite passed so far. The four-engine replay for the next landing is waiting for desktop capacity.",
+      "state": "Landing 85 remains on main. Build 102 is live. The full suite passed its first 13 groups of 21. The next updates are held for browser comparison while the desktop is busy.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The server and replay checks are running independently. Both new server recordings on the mine correction agreed, including input and setup checks. The latest test also restores a live pilot missile before detonation."
+      "detail": "The new combined source passed both type checks, 46,410 simulation comparisons and five reference matches. The next check covers transferring one simulated crew through separate private hosts and Conquest battles."
     },
     {
       "id": "net-recovery-contact",
@@ -5419,9 +5419,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Check how contact changes affect multiplayer replays",
-      "state": "The current shield change stopped 180 replacements in 180 distant station updates in a controlled scene. In the first 29 seconds of a 24-seat Crown game, all four sampled prediction restores kept the right shield.",
+      "state": "A client receiving only part of a Mining Colony could replace damaged walls with new ones at 5,000 shield. The revised client retained 10 shield just like the server. All four failing cases now pass.",
       "why": "The server and predicting clients share the test budget. Other connections still receive the game. Raising the number of predictors requires spare CPU time.",
-      "detail": "The server kept one Research Station collider while a client dropped it and created a different local object. Keeping the collider with its public core added about 7 compressed bytes per update in the isolated distant view. The Crown pilot sample used 23 additional compressed bytes across 58 updates. The complete match measurement is queued."
+      "detail": "Tested zero, one, two and three walls in the received view. Hiding, rising, an immediate upgrade and a paid upgrade keep received identities. A genuine level change across the threshold and recapturing a dead core still create the right wall set. Levels two through four refer to the same three switches in the original file."
     },
     {
       "id": "network-remote-detonation-gap",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "A Marksman fired and detonated a missile with player controls after buying the ability. Restoring the game with that missile in flight preserved both kills, the 36 and 18 XP awards and all events.",
+      "state": "The Mining wall and Research Station fixes passed the checks for a real loss and recapture, new ownership and partial views. The combined rules and physics revision passed 505 tests across 46 suites.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The two awards are for this pilot after the first upgrade. A separate lower-level case earns 40 and 20 XP. Other controls distinguish a later blast and a bomb that takes another update to reach the turret. The player press and checkpoint group passed 25 checks."
+      "detail": "The separate 73-suite run passed 861 tests, including restoring the missile in flight and keeping the public station shield. The Research Station fix passed a short 24-seat measurement. Its whole-match bandwidth comparison is still queued."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Checking the starting movement limits used to decide when a stored contact is still valid. Later captures provide the body radius and quality for all seven shapes that need a new limit in the older comparison.",
+      "state": "Both physics checks now calculate the starting allowance for a stored contact from original body measurements. All 878 cases using those inputs matched across 31 scenes.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The old replay checks inferred the initial value from the final counter after a successful reuse. Testing both the simulation and the comparison tool using the actual input words. The separate 111-case direct measurement remains in place."
+      "detail": "The replay grid checked 2,168 decisions. The game reused 410 contacts and rebuilt 1,758. Adding or subtracting one unit from the starting limit made the test catch 79 changed results. Setting it to the maximum retained 359 contacts that should have been discarded. The solver arithmetic stayed unchanged."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13482,6 +13482,10 @@
     {
       "at": "2026-12-26T20:26:21Z",
       "what": "Now: Checking contact reuse against original inputs. The full server suite and the Research Station prediction checks are in progress."
+    },
+    {
+      "at": "2026-12-26T21:08:56Z",
+      "what": "Imported 4 items from tl-station-1293.json (4 updated): Checked stored contacts with measured inputs and kept damaged Mining Colony walls intact across partial views."
     }
   ],
   "playtest": {
