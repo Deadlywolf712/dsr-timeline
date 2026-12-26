@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T17:14:48Z",
+  "updated": "2026-12-26T18:03:49Z",
   "now": {
     "at": "2026-12-26T17:14:48Z",
     "text": "All four capital ship classes completed six simulated jumps. Checking farm fallback, turret shutdown and the browser replays before merging."
@@ -4893,9 +4893,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Next up are the browser replay, the verified merge, Escape Run fallback and the remaining shutdown checks. Landing 84 is on main.",
+      "state": "The browser checks still separate these tested changes from main. Landing 84 remains on main and Build 102 is live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The first fixes cover outpost XP, missile damage and the first hit of a growing field. Then verify the full suite, confirm the simulation source for the Rust importer and repeat the 24-player prediction and correction checks. The live build stays separate from these candidates."
+      "detail": "The active work covers the changed Mining route, last turret timing and compressed late joins through the 12v12 result. The build will need cross-engine comparison, integration, the full suite and verification of the simulation files for the Rust importer."
     },
     {
       "id": "net-recovery-contact",
@@ -5696,9 +5696,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The original supplied 54 more beam placements through Vindicator armor. All matched and both types of live beam stored the selected surface point. A home turret could lose its last aiming decision on a lethal core collision.",
+      "state": "A protected battery could die to the second of two simultaneous hits. Its protection now lasts through the collision pass. An Exploration core also releases before the following impact.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The candidate delivers the home relay between the controller input and the gun turn. The old code failed the new timing test. The updated test preserves the final aim while preventing an extra shot. Both home cores dying together also produced the same winner after a network restore in either shot order."
+      "detail": "All 32 original battery links were checked. Both directions of the Discovery hit, a restored copy, the next hit and both tests during a visit passed. On the home base, the candidate keeps the last aim decision and suppresses the extra missile. The combined turret checks passed 377 tests on the Xeon."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5707,9 +5707,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Combat, Production, Mining and Research each completed six jumps. All 744 restores matched across 553,347 updates, 12 simulated invasions and 1,210,259 events.",
+      "state": "All four classes completed six jumps with invasions and six jumps with no eligible match. All 12 fallback attempts on jumps 2, 4 and 6 led to Exploration farms.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The six pilots carried their progress and battery state through 20 handoffs. Research and Mining ran on the MacBook. Combat and Production ran on the 9900X. These runs span two simulation revisions. Repeating on one head and testing the no-destination route are next. A full human crew online is still unverified."
+      "detail": "The latest invasion run covered 548,792 updates and 739 restores. A Conquest match ended during Mining jump 4. The six pilots continued to jump 5 with the correct record. The private route covered 465,236 updates and all 120 movements between seats. These are simulations with bot inputs. A real six-player online session remains open."
     },
     {
       "id": "ui-second-computer",
@@ -5729,9 +5729,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "All 360 centred sphere checks matched after subtracting positions before rotating. The original solver also agreed on all 7,176 values in 184 vertical contact steps.",
+      "state": "A frozen asteroid field touched a Mining wreck six updates early. The original engine first admitted the growing sphere just over 19.28668 units. The corrected query agrees on both sides.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The previous transform gave the wrong sign for a zero component in 93 of the 360 checks. These signs matter for exact replay comparison. The active gravity calculation was already correct. All 16 native replacements of a moving body with a fixed one cleared the contact margin."
+      "detail": "Changing just this contact in the old simulation reproduced the new crew result. It affected later decisions in the match. The updated collision tests passed all 6,144 original barrier queries, nine directed wreck cases and 54 shots through the Vindicator hull. The ship aiming test retained all six measured surface points."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13417,6 +13417,10 @@
     {
       "at": "2026-12-26T17:14:48Z",
       "what": "Now: All four capital ship classes completed six simulated jumps. Checking farm fallback, turret shutdown and the browser replays before merging."
+    },
+    {
+      "at": "2026-12-26T18:03:49Z",
+      "what": "Imported 4 items from tl-farms-1271.json (4 updated): Separated the no-destination campaign from the invasion route and recorded the corrected Mining outcome. No release change."
     }
   ],
   "playtest": {
