@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T16:28:44Z",
+  "updated": "2026-12-26T17:14:46Z",
   "now": {
     "at": "2026-12-26T16:28:44Z",
     "text": "The simulation candidate passed 349,385 comparisons. Checking complete crew campaigns and one changed Warden hit in the network recording."
@@ -4570,9 +4570,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The combined candidate passed 349,385 comparisons in 60 groups. Of these, 322,823 used original measurements. The expanded run passed 1,717 tests in 154 suites.",
+      "state": "The candidate passed 349,385 comparisons in 60 groups. Of those, 322,823 used original measurements. The broader run passed 1,717 tests in 154 suites.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The extra 1,705 situations exercise the first update of a growing area. The 48 approved differences in archived checks are tracked separately. These are comparisons and deliberate tests, not a count of distinct rules. Landing 84 remains on main pending the browser replay work."
+      "detail": "Each rule can have many cases. The total includes 1,705 new placements for growing fields. The 48 approved differences in archived checks are tracked separately. The current sweep also caught a turret timing question that the older checklist still listed as unresolved."
     },
     {
       "id": "effects-finish-line",
@@ -4893,9 +4893,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 84 is on main. The next candidate passed 1,711 tests in 154 suites and 40 more checks using the original files.",
+      "state": "Next up are the browser replay, the verified merge, Escape Run fallback and the remaining shutdown checks. Landing 84 is on main.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "A tilted ship outside an outpost ring was getting 150 XP. It should receive the team award of 75 XP. The candidate also fixes a case where one missile could silence the other on contact. Checking full matches and replay stability before merging."
+      "detail": "The first fixes cover outpost XP, missile damage and the first hit of a growing field. Then verify the full suite, confirm the simulation source for the Rust importer and repeat the 24-player prediction and correction checks. The live build stays separate from these candidates."
     },
     {
       "id": "net-recovery-contact",
@@ -5267,9 +5267,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "The clean seven-file run passed 32 tests and both type checks. On Crown no sampled position, velocity, health or input changed.",
+      "state": "Both fresh network recordings had identical player controls and initial state. The Warden correction changed one authority sample on 5 Cross. All 14,660 updated observations matched on Node.",
       "why": "An optimization can agree on the server but change a client that sees only part of the world.",
-      "detail": "The server first changed on the missile step at tick 1,169. Original physics matched all 13 motion words before and after that step. Four changed pictures involve a temporary AI damage statistic. The server total was equal again from tick 1,900. The other changed fields in the six samples were entity IDs."
+      "detail": "Replay update 2,781 moved the hit on a medium asteroid slightly. Its target and damage stayed the same. The recorded surface matches the original game exactly. The browser proof and a measurement of visible corrections under load are separate checks."
     },
     {
       "id": "tests-runtime-cost",
@@ -5696,9 +5696,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "An Electric Ball at the boundary of a power core shield could deal 31 damage one update early. The corrected test holds until the field expands and checks that a launch just inside still hits immediately.",
+      "state": "The original supplied 54 more beam placements through Vindicator armor. All matched and both types of live beam stored the selected surface point. A home turret could lose its last aiming decision on a lethal core collision.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The corrected queries matched all 10,822 measured fields on 55 targets. The changed contact at update 4,934 was the only change in a 9,240-update 12v12 recording. The original game gave the new surface point. The other four scenario recordings were unchanged."
+      "detail": "The candidate delivers the home relay between the controller input and the gun turn. The old code failed the new timing test. The updated test preserves the final aim while preventing an extra shot. Both home cores dying together also produced the same winner after a network restore in either shot order."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5707,9 +5707,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The restore check now follows six pilots into a running Conquest match. Its first 7,921 updates passed, including admission, loading and seat assignment. Full routes are running.",
+      "state": "Combat, Production, Mining and Research each completed six jumps. All 744 restores matched across 553,347 updates, 12 simulated invasions and 1,210,259 events.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The early test uses a Combat farm and a Research visit. It checked all 49 simulation tables, inputs and events through 18 restores. The previous four simulated campaigns covered 24 jumps, including 12 visits. A full six-person online run is still outstanding."
+      "detail": "The six pilots carried their progress and battery state through 20 handoffs. Research and Mining ran on the MacBook. Combat and Production ran on the 9900X. These runs span two simulation revisions. Repeating on one head and testing the no-destination route are next. A full human crew online is still unverified."
     },
     {
       "id": "ui-second-computer",
@@ -13409,6 +13409,10 @@
     {
       "at": "2026-12-26T16:28:44Z",
       "what": "Now: The simulation candidate passed 349,385 comparisons. Checking complete crew campaigns and one changed Warden hit in the network recording."
+    },
+    {
+      "at": "2026-12-26T17:14:46Z",
+      "what": "Imported 5 items from tl-routes-1265.json (5 updated): Published the remaining test order, the four campaign results and the Warden replay finding. No new live release."
     }
   ],
   "playtest": {
