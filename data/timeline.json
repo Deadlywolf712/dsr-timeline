@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-25T23:40:54Z",
+  "updated": "2026-12-26T00:07:18Z",
   "now": {
     "at": "2026-12-25T23:40:54Z",
     "text": "Build 102 passed 116 live browser checks. Verifying the next simulation changes, starting with missile hits and delayed launch inputs."
@@ -4790,9 +4790,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Build 102 remains live. The combined candidate passed 334 tests and both TypeScript checks. The next checks cover simulation rules, collision boundaries and replay agreement.",
+      "state": "Build 102 remains live. The combined candidate passed the complete rules comparison and all 15 extended physics files. The wider release suite is running.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The candidate brings together the missile grazing fix, late launch and cancel handling, and recovery after a lost crew service reply. The first two changes have fresh recordings. The combined revision still needs the wider suite. Online Escape Run remains disabled on the live server."
+      "detail": "A separate physics branch fixes the rotating collision bounds of cargo worms and Swarm Pods. A crew recovery test also caught an old refusal cancelling the retry for a newer request. After the repair 119 related tests and both TypeScript checks passed. Online Escape Run remains disabled on the live server."
     },
     {
       "id": "net-recovery-contact",
@@ -5593,9 +5593,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "A delayed launch or cancel could fall outside the server memory window. The candidate tracks the start of each seat countdown. The real server agreed with the rule across 414 sequences and 68,382 updates.",
+      "state": "All 347,680 cases in the recorded rule comparison passed on the combined candidate. A separate fitted-hull check found the 48 approved Engineer regeneration differences and no surprises.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "A deliberately broken version that forgot the start failed the independent check. The corrected rule also handled simulated delays of up to 3.3 seconds. The next check is the combined simulation suite. This change is still off the live server."
+      "detail": "The checker ran 1,405 tests in 120 files. 321,118 of the primary cases have direct original results. These counts cover sampled situations, including overlaps and timing edges. They do not mean that every possible interaction is settled. The separate rotating projectile check is newer than this run."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5626,9 +5626,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The corrected missile trajectory is in the combined candidate. A grazing shot that previously missed now deals 50 armor damage at the recorded boundary.",
+      "state": "Found a second projectile difference. As a cargo worm or Swarm Pod turns, its outer collision box can enter a different grid cell. The repair matches all 16,384 poses measured in the original physics library.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The test moves the rock in steps as small as 0.0003 game units. The isolated repair passed five strict projectile comparisons. The new recordings agree across Node, Chromium, Firefox and WebKit for 14,660 updates. Broader checks continue before release."
+      "detail": "Across two grids the old code selected different collision cells in 677 poses. Both new tests reproduced the issue before the fix. A change of cell affects which objects are checked. It does not automatically mean a hit or lost damage. The earlier guided missile fix also passed all 15 extended physics files. Neither change is live."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13037,6 +13037,10 @@
     {
       "at": "2026-12-25T23:40:54Z",
       "what": "Now: Build 102 passed 116 live browser checks. Verifying the next simulation changes, starting with missile hits and delayed launch inputs."
+    },
+    {
+      "at": "2026-12-26T00:07:18Z",
+      "what": "Imported 3 items from tl-1226-physics-1109.json (3 updated): Verified the combined candidate with the full rules checker and 15 extended physics files. A new check against the original exposed incorrect bounds for rotating projectiles."
     }
   ],
   "playtest": {
