@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T23:08:07Z",
+  "updated": "2026-12-26T23:42:54Z",
   "now": {
     "at": "2026-12-26T23:08:07Z",
     "text": "Recheck all crew routes and replay the Combat contact order problem."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 85 is on main and Build 102 is live. The mine fixes passed 937 tests together. The new contact ordering fix passed 266 focused tests, including both cases that failed before.",
+      "state": "All 24 bot crew destinations passed the restore comparison. Both test servers reproduced the updated recordings. Landing 85 remains on main and Build 102 is live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The Ryzen and Xeon produced the same input recordings and identical results for five reference games before the ordering fix. Rechecking the final source includes a full crew route, replays across four engines and the server suite. The current desktop remains busy."
+      "detail": "All player controls and initial states are unchanged in the new recordings. The desktop is running the browser checks at low priority. Final verification still includes the fresh reference on another operating system and the server regression suite."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Checked 840 original mine turn messages. A turn can refresh a contact after the visible rotation has stopped. The new minefield test restarts the two affected contacts and leaves the neighboring two alone.",
+      "state": "The repaired query checker compared 18,989 calls against Landing 85. The separate historical check compared 19,736 calls between the original test revisions. Both caught an intentional tie-order error and a changed ray normal.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Across four input recordings, two mines carried a new flag for 49 and 121 updates. Comparing a copy without that one flag explained all 170 differences. The separate acceleration fix is still under review. The whole server suite had the same 192 skips as Landing 82. One optional historical checker mixed files from two revisions and needs repair."
+      "detail": "An old test referenced a map that no longer had the wall it needed. It also mixed source files from two revisions. The repaired tool runs the matching setup for each comparison. These checks measure regression coverage. Original game behavior is checked separately."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5716,9 +5716,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The new mine tests exposed a replay difference in Combat jump two. At update 23,665 two surviving collision records switched places after restoring a checkpoint. All 79 records had the same values and all events agreed.",
+      "state": "All four capital ship classes completed six jumps after the contact ordering fix. All 553,347 updates and 1,255,279 events agreed across 744 restores. All 12 invasions produced exactly one result apiece.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "Two mesh contacts on a turning mine were removed in opposite orders. Two small tests reproduced that with ordinary and mesh contacts. Removal now follows the same key order after a restore. Both tests and 264 other checks passed. All four six-jump campaigns are being checked again."
+      "detail": "The Combat failure at update 23,665 is resolved. The shorter test went from 48 mismatches to zero with three restore points and both contact orders. This covers simulated pilots. The no-match fallback is being rechecked. A complete run with real people is still open."
     },
     {
       "id": "ui-second-computer",
@@ -13522,6 +13522,10 @@
     {
       "at": "2026-12-26T23:08:07Z",
       "what": "Now: Recheck all crew routes and replay the Combat contact order problem."
+    },
+    {
+      "at": "2026-12-26T23:42:54Z",
+      "what": "Imported 3 items from tl-run-done-1303.json (3 updated): Completed all four crew routes and verified the 12 invasions after fixing the Combat replay failure."
     }
   ],
   "playtest": {
