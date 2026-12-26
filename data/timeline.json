@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T07:58:38Z",
+  "updated": "2026-12-26T08:43:15Z",
   "now": {
     "at": "2026-12-26T07:58:38Z",
     "text": "Landing 79 is on main. Verifying Quill target choices and gateway memory. Build 103 is staged and Build 102 is live."
@@ -3781,9 +3781,9 @@
       "since": "2026-11-28",
       "size": "large",
       "title": "Resolve equal target scores, hit times, repairs and patrol distances",
-      "state": "Found a difference when a Quill reaches two Swarm Pods at the same distance after travel. The candidate fixed all 30 wrong choices among 51 deliberate ties.",
+      "state": "The Quill correction also passed the exact firing distance from the failing two-pod example, before and after a step in the original engine.",
       "why": "Ties decide who gets targeted or healed first.",
-      "detail": "Original tests compared each target alone, then both together and with 24 other pods. The travel distance already matched. The choice of victim changed. All 46,410 comparisons across seven ordinary scenarios stayed identical. A larger spatial tree can visit a different branch first, which still needs separate treatment."
+      "detail": "With 24 additional distant bodies, both insertion orders chose the same victim in two world sizes. A second layout with 30 or 32 bodies selected the other pod. Larger trees can visit a different leaf first. The original tree history is not available to the replicas. Equal-distance ties across leaves stay open."
     },
     {
       "id": "triage-i07",
@@ -4848,9 +4848,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 79 is on local main. The Rust import source matches all 325 simulation and 107 networking files.",
+      "state": "Landing 79 is on main. The next simulation candidate is in verification. Build 102 is live and 103 is staged.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The prediction recording and both projectile checks that failed on Landing 78 passed the clean rerun. Its last group also flagged gateway resident memory. That is under separate review while the larger suite runs on Landing 79."
+      "detail": "The full suite flagged one allocation reading in input delay. Additional runs passed with compilation active and paused. Checking the samples before drawing conclusions. The timing and memory limits have not been changed."
     },
     {
       "id": "net-recovery-contact",
@@ -5651,9 +5651,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The expanded rules check passed 1,520 tests across 139 suites. All 347,680 primary comparisons matched.",
+      "state": "1,532 tests passed in 139 suites. The checker still covers 347,680 primary cases. Additional escort tests are in progress.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Added checks for stationary probe and crate impacts, real mine and bomb contacts and a projectile before and after its first step. Separate clean runs passed the type checks. The additional Quill discrepancy was found outside those existing examples."
+      "detail": "The first attempt to add Quill tests changed a shared reference reader. The dependency check rejected it. That reader is restored unchanged and the paired tests now have their own verifier. All 42 large ore timers in the capital sector files were checked. Three in the warp-in ore sector have a fixed 30-second delay. The other 39 add up to 25 percent to 60 seconds."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5662,9 +5662,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The 34 crew and capital ship checks passed, including both sides of a one-update change to Discovery launch timing.",
+      "state": "Combat, Mining, Research and Production reached the sixth jump. Three escaped. Production lost all four batteries and its warp core in Crisis.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The probe and ship have independent five-second timers. A 54-update delay in the linked test starts the launch countdown on update 300. With 55 it starts on 600. All four Discovery probe files and all eight ship packages use the default period. The original service loading times are unknown."
+      "detail": "Six bot pilots flew all 24 jumps over 458,689 updates. All 20 between-jump records matched. All 212 snapshot restores agreed across the following three updates. Combat and Mining used private Exploration for unavailable visits. Research and Production used the standalone Crisis route. These were simulation runs. Transfers into an already running Conquest match are a separate check."
     },
     {
       "id": "ui-second-computer",
@@ -5695,9 +5695,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "With a jump result held back, a pilot left by the menu and a second pilot had unused tickets. The service held both places until the host delivered the result. It counted one jump and freed both places.",
+      "state": "The full private runs retained the six seats and their earned ranks. An additional simulation is checking the same crews entering an existing Conquest match.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "All seven checks passed with the real local service. Sending the same signed result a second time changed nothing. In a separate test the farm host restarted mid-jump. The replacement recovered the interruption from disk, refused the old tickets and connection, and credited no jump. The two home players kept their match in both cases. This restart used a replacement host in the same test process."
+      "detail": "Four classes passed the player Commandeer action with three escorts on both sides of a network restore. All 64 recruitable groups in the eight packages have the leader flag. The second wing appears only at battery level four. The public crew service stays closed."
     },
     {
       "id": "net-delay-steps-1224",
@@ -5739,9 +5739,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 103 is staged. Build 102 is live. A 12,000-session gateway check exceeded its memory limit in the later simulation suite.",
+      "state": "Both 12,000-session gateway checks passed. No sessions failed. The test build retained zero additional live bytes and zero additional allocations over its final 10,000 sessions.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "All sessions closed and handles stayed at ten. The resident memory sample rose 7.92 MiB over 4,000 sessions against a 6 MiB limit. The same gateway code rose 2.75 MiB in the earlier run. Both shorter live-heap tests reported zero growth after warming up. A longer comparison and remaining packaged scene checks are pending."
+      "detail": "The separate release-mode process grew 2.14 MiB over its final 4,000 sessions and retained ten handles. A prior run grew 7.92 MiB, beyond the unchanged 6 MiB guard. The measured tests use the same source in the test environment. The deployed package is built separately. Build 103 remains staged while the remaining browser checks await desktop capacity."
     }
   ],
   "log": [
@@ -13228,6 +13228,10 @@
     {
       "at": "2026-12-26T07:58:38Z",
       "what": "Now: Landing 79 is on main. Verifying Quill target choices and gateway memory. Build 103 is staged and Build 102 is live."
+    },
+    {
+      "at": "2026-12-26T08:43:15Z",
+      "what": "Imported 6 items from tl-runs-1187.json (6 updated): Report the four full capital runs, the reference checks and the longer gateway comparison."
     }
   ],
   "playtest": {
