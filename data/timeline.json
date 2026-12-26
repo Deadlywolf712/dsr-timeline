@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T16:01:58Z",
+  "updated": "2026-12-26T16:28:38Z",
   "now": {
     "at": "2026-12-26T16:01:58Z",
     "text": "Landing 84 is on main. Checking crew restores during Escape Run and the first changed update of a 12v12 recording."
@@ -4570,9 +4570,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The December review is complete. All 347,680 comparisons passed, including 321,118 from original results. The full run passed 1,405 tests in 120 files.",
+      "state": "The combined candidate passed 349,385 comparisons in 60 groups. Of these, 322,823 used original measurements. The expanded run passed 1,717 tests in 154 suites.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The final review entry concerned closest points. Its 24,220 new cases cover power cores, round receivers, spinning rocks, cargo grenades and barriers. The wider review checks the systems that use these answers and revisits deliberate differences."
+      "detail": "The extra 1,705 situations exercise the first update of a growing area. The 48 approved differences in archived checks are tracked separately. These are comparisons and deliberate tests, not a count of distinct rules. Landing 84 remains on main pending the browser replay work."
     },
     {
       "id": "effects-finish-line",
@@ -4948,9 +4948,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "The scoring tests cover both pilot launch orders. A version that charged by ship visit order failed all eight trade tests. The current rule preserves equal time and both kills.",
+      "state": "The old code failed at 198 of the 1,705 targeted point placements. The new version matched both the contact decision and the separate radial effect check throughout.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "Added checks at the intervals where awarding one more update would change a match bonus or an Ace Pilot tie. Separately, a deliberate allocation on the disabled input path was caught at 144.6 bytes per call. The unchanged input code measured zero there in all five test conditions."
+      "detail": "The original accepted 667 contacts. Applying the extra bound in the area rule left 660 accepted effects. A separate replay with 910 restores matched all 49 tables and events through 54,600 updates. These checks use difficult placements and do not estimate a frequency in live matches."
     },
     {
       "id": "net-received-clock",
@@ -5696,9 +5696,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "A growing Electric Ball touching a power core shield could take 31 points one update early. A new test catches it and confirms the damage when the field expands.",
+      "state": "An Electric Ball at the boundary of a power core shield could deal 31 damage one update early. The corrected test holds until the field expands and checks that a launch just inside still hits immediately.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The original game accepted 667 point contacts at 1,705 deliberately difficult positions. Its radial effect applied at 660. The experimental fix matches both decisions throughout. Five zero signs in the contact normals and the cause of a recording change at update 4,934 still need verification. The candidate is outside main."
+      "detail": "The corrected queries matched all 10,822 measured fields on 55 targets. The changed contact at update 4,934 was the only change in a 9,240-update 12v12 recording. The original game gave the new surface point. The other four scenario recordings were unchanged."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5729,9 +5729,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The current solver matched 7,176 original values from 184 vertical contact steps. Replacing a moving body with a fixed body cleared its contact margin in all 16 tests.",
+      "state": "All 360 centred sphere checks matched after subtracting positions before rotating. The original solver also agreed on all 7,176 values in 184 vertical contact steps.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "Changing the speed used for the bounce to include gravity too early produced 49 wrong values over 35 steps. The current code uses the incoming speed. The outpost candidate also matched all 1,500 selected boundaries. These checks cover specific interactions."
+      "detail": "The previous transform gave the wrong sign for a zero component in 93 of the 360 checks. These signs matter for exact replay comparison. The active gravity calculation was already correct. All 16 native replacements of a moving body with a fixed one cleared the contact margin."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13401,6 +13401,10 @@
     {
       "at": "2026-12-26T16:01:58Z",
       "what": "Now: Landing 84 is on main. Checking crew restores during Escape Run and the first changed update of a 12v12 recording."
+    },
+    {
+      "at": "2026-12-26T16:28:38Z",
+      "what": "Imported 4 items from tl-survey-1257.json (4 updated): Added the original point comparisons and the replay evidence to the current candidate. The public build did not change."
     }
   ],
   "playtest": {
