@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T00:07:19Z",
+  "updated": "2026-12-26T00:46:06Z",
   "now": {
     "at": "2026-12-26T00:07:19Z",
     "text": "The combined build passed 347,680 recorded comparisons. Checking what a newly repaired collision boundary changes in actual play."
@@ -4790,9 +4790,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Build 102 remains live. The combined candidate passed the complete rules comparison and all 15 extended physics files. The wider release suite is running.",
+      "state": "Build 102 is live. Local candidates now include the collision fix and a correction for controls lost across matches. The broad release checks are still running.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "A separate physics branch fixes the rotating collision bounds of cargo worms and Swarm Pods. A crew recovery test also caught an old refusal cancelling the retry for a newer request. After the repair 119 related tests and both TypeScript checks passed. Online Escape Run remains disabled on the live server."
+      "detail": "Checking physical boundaries, launch rules and crew seats. The combined game changes are under test and the release still needs a successful browser run."
     },
     {
       "id": "net-recovery-contact",
@@ -5549,9 +5549,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "All 20 Chrome checks passed. The page refreshed during transfer before the first queue reply, joined the second host as team three, completed six signed jumps and returned to the menu. Both home pilots stayed in their match.",
+      "state": "Controls now start fresh when the host begins a new match on the same connection. A previous jump could otherwise leave every new input stamped with a future update.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
-      "detail": "This used two local test hosts, an actual browser pilot, two scripted signed-in home pilots, a local account service and accelerated warp timers. There were zero browser errors. The host restart changes are being checked separately on the combined build."
+      "detail": "The failed rehearsal traced 1,120 rejected messages to the previous jump. Three new tests failed before the fix. Afterward, 353 tests across 19 files and both TypeScript checks passed, with two skips. This preserves the host checks against stale inputs. The earlier test of six transfers between separate hosts also remains on record."
     },
     {
       "id": "art-polish-ships-outposts",
@@ -5626,9 +5626,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Found a second projectile difference. As a cargo worm or Swarm Pod turns, its outer collision box can enter a different grid cell. The repair matches all 16,384 poses measured in the original physics library.",
+      "state": "Two diagonal approaches to a crystal exposed a real effect. A cargo worm hit and a Swarm Pod burst one update late. The corrected simulation matches all 24 recorded contact times and positions.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "Across two grids the old code selected different collision cells in 677 poses. Both new tests reproduced the issue before the fix. A change of cell affects which objects are checked. It does not automatically mean a hit or lost damage. The earlier guided missile fix also passed all 15 extended physics files. Neither change is live."
+      "detail": "At the boundary the worm now deals 7.5 damage on update two. The pod also opens on update two, at the correct location. The game reached the same answers after copying a world and joining from a fresh network snapshot. The underlying boxes match all 16,384 original poses. The related suite passed 1,619 tests in 125 files, with one optional measurement skipped."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5659,9 +5659,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Rules and human crews",
-      "state": "The fresh-tab crew return remains open. The last scheduled browser attempt stopped before launch because there was too little memory available for a reliable run.",
+      "state": "In two local Build 102 rehearsals, the page predicted a launch on jump two but the host never accepted it. With the fix the first press worked. Closing the tab in flight and returning from a new one also worked.",
       "why": "A crew must keep its seats and upgrades across hosts. Nobody should be stranded when the host match ends.",
-      "detail": "Four earlier local crew rehearsals passed 37 checks. The next independent browser rehearsal needs to show that a returning pilot can launch and keep the correct seat. Online Escape Run stays disabled on the live server."
+      "detail": "When a second tab tried to take control, the previous page reported a used ticket. The next rehearsal must check the message and that the host has one player in the seat. The service and online Escape Run stay disabled on the live server."
     },
     {
       "id": "release-goal-playback",
@@ -13045,6 +13045,10 @@
     {
       "at": "2026-12-26T00:07:19Z",
       "what": "Now: The combined build passed 347,680 recorded comparisons. Checking what a newly repaired collision boundary changes in actual play."
+    },
+    {
+      "at": "2026-12-26T00:46:06Z",
+      "what": "Imported 4 items from tl-1226-crew-1118.json (4 updated): Fixed the missing launch between jumps. Confirmed the effect of the rotating projectile bounds on actual impacts and replayed the boundary through a network snapshot."
     }
   ],
   "playtest": {
