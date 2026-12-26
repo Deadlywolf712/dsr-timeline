@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T05:20:25Z",
+  "updated": "2026-12-26T05:51:45Z",
   "now": {
     "at": "2026-12-26T05:20:25Z",
     "text": "Reviewing the combat effects of the projectile correction and verifying the next build. Build 102 is live."
@@ -5644,9 +5644,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Verified the Discovery wreck field and resolved the Data Junkie team filter. Its cloak reveal affects both opposing teams and spares the crew.",
+      "state": "Discovery now counts the last battery loss after the warp core has gone. The crew still loses that jump.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The original area and effect both default to enemies. In Discovery, the first battery applied reveal strength five to the two opposing ships in range. The ally and the distant control stayed unaffected. After a late battery loss, the wreck field also passed a snapshot restore and the cutoff when the ship leaves play. Tests for two network joins are running through the queue."
+      "detail": "The wreck field starts and stops at the expected updates. Both full network joins passed, one before the field and one while it was active. The test also checked restoring a saved state. This covers the battle logic. The public crew service remains off."
     },
     {
       "id": "ui-second-computer",
@@ -5666,9 +5666,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Found the first change in all four affected match recordings. The original solver agreed with every measured post-step value at the four launches. The earlier build lost rotation precision.",
+      "state": "The original physics engine agreed with all four changed launches. Four independent engines and an additional MacBook playback matched all 14,660 updates in the current match set.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "Replayed 19,740 updates with identical seat inputs. Restoring just the previous launch rule reproduced every old fingerprint. Preserving the initial rotation reproduced the four new sequences. Two matches also showed later health differences. Checking their effects on combat before replacing the baselines."
+      "detail": "Changing only the initial projectile rotation restored every prior fingerprint across 19,740 updates. In the two longer recordings the first damage difference was one Swarm Pod tick against a Raider. Later, the ticket lead changed sides in the 24-player sample and ship deaths went from 21 to 17 in Escape Run. Both samples ended before the match result. The new test keeps the exact steering bits, including negative zero."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5721,9 +5721,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 103 is still a release candidate. The first 13 of 15 test groups passed. The separate physics and Discovery update also passed 302 focused tests and both TypeScript checks.",
+      "state": "Build 103 passed 28,806 tests in all 15 groups with 193 skipped. All 24 graphics scenes passed. Build 102 is live.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "Build 102 remains live. The local 103 release passed 120 browser checks and the MacBook replay agreed for all 14,660 updates. The release still needs the full test result, extended hardware checks and a safe activation. The newer gameplay changes will need their own release proof."
+      "detail": "All 4,172 graphics pipelines requested in that run came from the prepared list. None had to be built after loading. The packaged site still needs further local checks before activation. The newer gameplay candidate has its own test run in progress. Its extended rule replay passed 1,499 tests across 137 suites with all 347,680 primary comparisons and 48 documented exceptions in a separate equipment audit."
     }
   ],
   "log": [
@@ -13162,6 +13162,10 @@
     {
       "at": "2026-12-26T05:20:25Z",
       "what": "Now: Reviewing the combat effects of the projectile correction and verifying the next build. Build 102 is live."
+    },
+    {
+      "at": "2026-12-26T05:51:45Z",
+      "what": "Imported 3 items from tl-1172.json (3 updated): Record the completed Build 103 suite, the Discovery join checks and the first changed combat events."
     }
   ],
   "playtest": {
