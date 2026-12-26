@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T06:41:12Z",
+  "updated": "2026-12-26T07:08:49Z",
   "now": {
     "at": "2026-12-26T06:41:12Z",
     "text": "Checking three failed tests on Landing 78 and tracing probe contacts on two machines. Build 102 is live."
@@ -4839,9 +4839,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 78 is on local main. The Rust importer can read the new physics and Discovery changes. Build 102 is live.",
+      "state": "Landing 78 is available to the Rust importer. The server has verified Build 103 and is still serving Build 102.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The 325 simulation files and 107 networking files matched the tested source. The wider suite has since flagged two tests of the first projectile rotation and one recording of predicted match states. They are under review before this gameplay revision can ship."
+      "detail": "Landing 78 includes the Discovery and launch changes. Its full suite flagged two projectile checks and one predicted match replay. The new candidate covers both projectile phases and identifies the launch that changed the replay. The client package on the server ends at Landing 77."
     },
     {
       "id": "net-recovery-contact",
@@ -5213,9 +5213,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "The Landing 78 Crown replay repeated consistently but differed from the earlier stored prediction frames. Both fighting runs showed 29 own hits and withdrew none.",
+      "state": "The changed Crown recording comes from a missile launch on tick 1,169. Reversing only that heading rule recovered all 164 previous picture samples and all 1,940 server checks.",
       "why": "An optimization can agree on the server but change a client that sees only part of the world.",
-      "detail": "Comparing the recorded controls, host state and displayed simulation across revisions. The same probe contacts are being replayed on a second machine. The reference stays at the previous value until the first changed picture is explained."
+      "detail": "The six changed samples had the same frame times, simulation ticks and random state. All 1,932 client messages matched outside the build number in the first one. Both fighting workers showed 29 own hits and withdrew zero. A separate diagnostic run installed a hook only its recorder provided. Rechecking the standard guards without that hook."
     },
     {
       "id": "tests-runtime-cost",
@@ -5653,9 +5653,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "Discovery now counts the last battery loss after the warp core has gone. The crew still loses that jump.",
+      "state": "The eight ship packages agree on their battery settings. Their left-side flag does not change the starting level, ore or saved damage on initialization.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The wreck field starts and stops at the expected updates. Both full network joins passed, one before the field and one while it was active. The test also checked restoring a saved state. This covers the battle logic. The public crew service remains off."
+      "detail": "The runtime reads those properties from the run record. The package supplies node locations and pod types. The local specification is being updated to reflect crew visits, the private Exploration fallback and separate wreck colliders. Checking how a delayed crew arrival affects the two launch timers."
     },
     {
       "id": "ui-second-computer",
@@ -5675,9 +5675,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "A fixed probe born before a missile could change its motion after contact. The first correction matched 224 targeted contacts, including all 112 that previously differed.",
+      "state": "The MacBook matched 17,340 checks across two matches played on both sides of the probe change. A Hunter Mine and a Time Bomb were the first affected bodies.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The game knew whether a collider rode a moving or stationary body, then collapsed both into a single flag. The new candidate uses that information earlier. All eight original shots at the fixed tutorial crate also matched in the isolated check. The original tilted projectile test wrote a pose before the shot had completed its first step. Checking both stages explicitly."
+      "detail": "The original engine agreed with all seven contact values in both extracted encounters. The bomb also touched a ship in that update, so the isolated test only judges the probe impact. All four launch and in-flight checks passed locally after the test began performing a real physics step. The updated rules check passed 1,514 tests. The additional contact and launch tests are being added to that run."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5730,9 +5730,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The Build 103 package passed both gateway tests and the delayed graphics device case. The full package scene check is still pending.",
+      "state": "Build 103 is staged. The server verified every file and stayed on Build 102 with zero restarts.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "All 120 checks passed with each gateway. The delayed menu join recorded 59.9 frames and 56.7 world updates per second, with one frame over 50 ms in the observed period. The packaged menu and Discovery scenes passed. The rest wait for space on the test desktop. Only the earlier Landing 77 is included in this package."
+      "detail": "The upload sent 1,682 files, about 138 MB. The server checked all 16,246 by SHA-256. The client menu and Discovery passed the first two packaged scene checks. The remaining scenes and crew controls are pending. The account service and public Escape Run settings are unchanged."
     }
   ],
   "log": [
@@ -13195,6 +13195,10 @@
     {
       "at": "2026-12-26T06:41:12Z",
       "what": "Now: Checking three failed tests on Landing 78 and tracing probe contacts on two machines. Build 102 is live."
+    },
+    {
+      "at": "2026-12-26T07:08:49Z",
+      "what": "Imported 5 items from tl-staging-1182.json (5 updated): Record the original probe contact results, the Crown comparison and the inactive release upload."
     }
   ],
   "playtest": {
