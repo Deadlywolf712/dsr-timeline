@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T12:49:53Z",
+  "updated": "2026-12-26T13:10:11Z",
   "now": {
     "at": "2026-12-26T12:49:53Z",
     "text": "Landing 83 is on main. Testing a fix for missed artifact XP on a rotated Vindicator. Build 102 is still live."
@@ -4582,7 +4582,7 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Compare the Rust simulation port with the playable game",
-      "state": "The Rust port is underway separately. Landing 82 on local main is the verified input for its importer. All 325 simulation files and 107 networking files matched that revision.",
+      "state": "The Rust port is being built on a separate machine. The latest verified import source is Landing 83 on main. The 325 simulation files and 107 network files matched that revision.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
       "detail": "Keep the TypeScript game available as a reference. The original experiment matched 491,520 outputs in native Rust and WebAssembly. Its faster inner loop had little effect on whole games. The next comparison needs to cover complete matches, including checkpoint restores, contact decisions and scoring."
     },
@@ -4939,9 +4939,9 @@
       "since": "2026-12-15",
       "size": "medium",
       "title": "Catch omitted checks when replaying the original rules",
-      "state": "Seven replays restored from 910 fresh network checkpoints. The stricter check matched all 54,600 updates, including 235,164 hits and 939 deaths. No events were lost.",
+      "state": "The scoring tests cover both pilot launch orders. A version that charged by ship visit order failed all eight trade tests. The current rule preserves equal time and both kills.",
       "why": "A comparison can look complete even when a test has silently been skipped.",
-      "detail": "The old recording format skips zero motion fields. Moving the same spin to a different axis could pass its comparison. The new check caught the swap and distinguished positive and negative zero. This tests recovery with known inputs. Prediction of future inputs is a separate question."
+      "detail": "Added checks at the intervals where awarding one more update would change a match bonus or an Ace Pilot tie. Separately, a deliberate allocation on the disabled input path was caught at 144.6 bytes per call. The unchanged input code measured zero there in all five test conditions."
     },
     {
       "id": "net-received-clock",
@@ -5687,9 +5687,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The expanded check passed 1,581 tests in 146 suites. The 59 groups cover 347,680 primary cases, including 321,118 based on original results. The 48 separately recorded differences remain approved.",
+      "state": "Four earlier tests in two files required the wrong Vindicator result. Corrected them using original measurements. The old code failed five of the revised checks. The candidate passed 171 checks and both type checks.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Added the original Commandeer search box to the sweep. When several squad members qualify, our game chooses the nearest and breaks ties consistently. The original used the first result from a query whose ordering we cannot reproduce. Checking pilot lifetime scoring next."
+      "detail": "The nearby friendly pilot receives 75 XP and 75 Guardian scrap Fame. Two checkpoint tests restored between entering the pickup and payment. The eligible teammate was paid once, the other got nothing, and subsequent state matched the uninterrupted game. Testing all four capital classes and the expanded rule set now."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5720,9 +5720,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "For 15 playable ships, the game matched 120 original hull margins and 120 shield margins. A test helper got 48 hull measurements wrong. The corrected helper matched all 120.",
+      "state": "Found a missing artifact reward on a turned Vindicator. At 43 degrees our prior test expected zero at X 526.5. The original engine still admits that ship through 528 and rejects 528.5 in the same setup.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "A hull measures its spin from its own origin. Its shield follows the parent motion around the centre of mass. Eight ship types distinguish the two. Checked both starting poses and four spin rates. The earlier sphere contacts matched 570 original words and the scaled asteroid fix matched 147 measurements."
+      "detail": "The candidate uses the original compound hull bounds and the same projection for rewards and recruitment. It matched 600 original boundaries plus another 900 at different positions and angles. Firefox on the MacBook agreed in both orders. The largest miss on a deliberately selected edge was about five units. These samples do not measure how often someone lost rewards in a match."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13352,6 +13352,10 @@
     {
       "at": "2026-12-26T12:49:53Z",
       "what": "Now: Landing 83 is on main. Testing a fix for missed artifact XP on a rotated Vindicator. Build 102 is still live."
+    },
+    {
+      "at": "2026-12-26T13:10:11Z",
+      "what": "Imported 4 items from tl-range-1223.json (4 updated): Recorded the original artifact reward evidence, confirmed the checkpoint result and documented why simultaneous kills keep equal time credit."
     }
   ],
   "playtest": {
