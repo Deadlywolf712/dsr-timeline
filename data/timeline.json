@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T09:45:13Z",
+  "updated": "2026-12-26T10:33:34Z",
   "now": {
     "at": "2026-12-26T09:45:13Z",
     "text": "All four mixed crew runs finished. Checking the crew result fix and the Piloting sector transition. Landing 80 is in main. Build 102 is live."
@@ -3176,6 +3176,15 @@
       "title": "Landing 80 · Equal-distance projectile hits and capital ship escorts",
       "detail": "A travelling sphere can reach two missiles at the same time. The simulator now uses the opening positions to break that tie, as it already did when a shot started inside both targets. This corrects the paired Quill cases. Extra bodies can change the original engine's search order, so ties across separate branches of its collision tree remain open. New tests cover both escort groups, crew commands and restored capital ships.",
       "proof": "The original physics reader verified 95 casts across 19 arrangements. The exact commit passed 241 focused tests and both TypeScript checks. All 46,410 simulation comparisons stayed equal, five match recordings repeated byte for byte and four engines agreed across 14,660 updates. The expanded rule checker passed 1,536 tests in 139 suites. The full suite is queued."
+    },
+    {
+      "at": "2026-12-26T10:32:40Z",
+      "from": "1194c318f",
+      "to": "e7aaceeac",
+      "commits": 2,
+      "title": "Landing 81 · Keep a crew result with the match that earned it",
+      "detail": "Two simulated histories can finish a visit on the same update with different pilot ranks. A rewind or network restore could replace the pilot with the correct level 3 record and still hand back the earlier level 7 result. Restoring a world now discards its pending output and preserves the recorded outcome. The deciding host can collect its result once. No live account error has been observed.",
+      "proof": "Both restore cases failed on the previous code and passed after the fix. The host and crew checks passed 195 tests. The merged revision passed 177 tests in 18 files, both TypeScript checks and 40 more checks across the 15 extended comparison files. All 46,410 simulation comparisons stayed equal. All five game recordings repeated exactly. Four engines and the MacBook agreed over 14,660 replay updates. The rule run passed 1,542 tests across 140 suites."
     }
   ],
   "items": [
@@ -13269,6 +13278,10 @@
     {
       "at": "2026-12-26T09:45:13Z",
       "what": "Now: All four mixed crew runs finished. Checking the crew result fix and the Piloting sector transition. Landing 80 is in main. Build 102 is live."
+    },
+    {
+      "at": "2026-12-26T10:33:34Z",
+      "what": "Landed 1194c318f..e7aaceeac (2 commits): Landing 81 · Keep a crew result with the match that earned it"
     }
   ],
   "playtest": {
