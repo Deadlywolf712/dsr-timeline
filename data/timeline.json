@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T12:39:43Z",
+  "updated": "2026-12-26T12:49:52Z",
   "now": {
     "at": "2026-12-26T12:39:43Z",
     "text": "Comparing original artifact rewards and pilot scoring near a one-tick boundary. Landing 82 is on main and Build 102 remains live."
@@ -3194,6 +3194,15 @@
       "title": "Landing 82 · Piloting arrivals, scaled asteroid contacts and six-jump crew replays",
       "detail": "A pilot who reaches the second sector early now gets removed while the arrival area is active, with no counted death or dropped cargo. The pilot can relaunch. Scaled asteroids now use the original rounded shape bounds for their motion radius. The new playthrough command repeats visits with six bot-driven pilots in a running Conquest match. It recorded all four classes across 24 jumps and 553,347 updates.",
       "proof": "The corrected radius matched 75 initial and 72 subsequent original samples. The sphere checks matched 570 recorded words. Three of the four new Piloting checks failed before the fix. All passed after it. The rule sweep passed 1,554 tests in 143 suites. The merged revision passed 182 focused tests, 40 extended checks and both TypeScript checks. Four engines and the MacBook matched all 14,660 updates. The 46,410 simulation comparisons and five full recordings were unchanged. The full suite is queued."
+    },
+    {
+      "at": "2026-12-26T12:49:10Z",
+      "from": "2e70a80f2",
+      "to": "71575cf41",
+      "commits": 6,
+      "title": "Landing 83 · Network checkpoint checks and original hull and shield measurements",
+      "detail": "Every checkpoint comparison now checks named fields, pilot inputs, random state and events. A deliberate spin-axis swap exposed a blind spot in the older report. The original hull measurements also exposed 48 wrong estimates in a physics test helper. The simulation had the right answer. Verified the different centres used for hull and shield motion across all 15 ships.",
+      "proof": "Seven replays matched through 910 network restores and 54,600 updates, with 235,164 hits and 939 deaths. All 240 hull and shield margins matched the original. The expanded rules run passed 1,581 tests in 146 suites. This revision passed 262 focused tests, 40 extended checks and both TypeScript checks. The 46,410 simulation hash lines and all five complete recordings matched. Four engines and the MacBook agreed on all 14,660 updates. Landing 80 also finished its full suite with 28,866 passed, 193 skipped and no failures."
     }
   ],
   "items": [
@@ -13335,6 +13344,10 @@
     {
       "at": "2026-12-26T12:39:43Z",
       "what": "Now: Comparing original artifact rewards and pilot scoring near a one-tick boundary. Landing 82 is on main and Build 102 remains live."
+    },
+    {
+      "at": "2026-12-26T12:49:52Z",
+      "what": "Landed 2e70a80f2..71575cf41 (6 commits): Landing 83 · Network checkpoint checks and original hull and shield measurements"
     }
   ],
   "playtest": {
