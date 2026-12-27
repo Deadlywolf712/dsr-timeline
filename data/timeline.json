@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T02:09:05Z",
+  "updated": "2026-12-27T03:30:06Z",
   "now": {
     "at": "2026-12-27T02:09:05Z",
     "text": "Complete the four-engine replay when the desktop has sustained headroom. Verify the remaining release tests on Linux."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 85 remains on main. The combined candidate passed 1,580 tests in 111 files with no skips, both TypeScript checks, 46,410 simulation comparisons and five reference matches.",
+      "state": "The release candidate passed all four short engine checks. The full Windows replay is running with saved checkpoints. Landing 85 is still on main and Build 102 remains live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "All 25 Crown restores reached the same finish. The desktop paused browser testing again when memory ran low. Node and Chromium completed the new short probe. Full replays in all four engines, a second host check and packaged testing remain before a release. The new checker can resume after a completed match."
+      "detail": "The Linux check replayed all four matches in Node, Chromium and Firefox. All 249 checkpoints per engine agreed. The separate release pass checks every update, including WebKit. The frozen candidate has 1,580 targeted passes plus separate crew tests, both type checks, all 46,410 simulation comparisons and five reference matches."
     },
     {
       "id": "net-recovery-contact",
@@ -5485,9 +5485,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Measure correction cost and position accuracy on a steady connection",
-      "state": "All 1,438 comparable local positions four ticks ahead matched. Other ships were within one unit in 2,554 of 2,568 samples. The test was also discarding a large buffer every frame.",
+      "state": "Across four 60-second tests with 24 connections using the Rust gateway, the host averaged 60 simulation updates and 56.7 to 59.4 snapshots a second. All 7,738 checked views matched. No connection dropped.",
       "why": "Even a small visible correction may require the client to simulate several earlier updates.",
-      "detail": "In 1,980 warmed intervals, worker time exceeded 16.67 ms 277 and 328 times with discarded buffers, 5 with shared buffers and 11 with recycled transfers. All 2,280 snapshots and 125 displayed local hits agreed. One client in 24 seats, 33 ms each way, no jitter or graphics. Frame rate needs a browser test."
+      "detail": "One to three clients ran prediction. The others received and decoded updates. All clients shared a six-core test allocation with the host. With 24 lightweight stand-ins on a separate run, the slowest server update on Cross took 14.3 ms. This isolates the workload and leaves real internet conditions to a separate test."
     },
     {
       "id": "escape-crew-records",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The repaired comparison tool checked 18,989 calls against Landing 85. It detected both deliberately introduced faults, one in how ties were broken and one in a hit surface normal.",
+      "state": "The expanded checker passed 609 tests in quick mode and 1,939 in the full run. Ten more files now check mine motion, restored contacts, station shields and crew handoffs by default in the full run.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Both older test suites also passed all 15 matches each, covering 58,730,113 and 58,236,964 calls. Each uses the matching historical drivers. One isolated test needed its preceding warmup to reproduce the archived result. These are regression tests. Direct measurements of the original game are counted separately."
+      "detail": "The same 349,385 primary cases remain. We changed one velocity bit in a test copy. The file check rejected it, and the motion test found the wrong row among 268 inputs. The separate historical query tool reproduced both sets of 15 matches and caught both control errors."
     },
     {
       "id": "capital-ship-blind-check",
@@ -13562,6 +13562,10 @@
     {
       "at": "2026-12-27T02:09:05Z",
       "what": "Now: Complete the four-engine replay when the desktop has sustained headroom. Verify the remaining release tests on Linux."
+    },
+    {
+      "at": "2026-12-27T03:30:06Z",
+      "what": "Imported 3 items from tl-batch-1315.json (3 updated): Expanded the repeatable rule checks and confirmed player positions, late-join restores and server cadence. Kept the release fixed."
     }
   ],
   "playtest": {
