@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T09:01:24Z",
+  "updated": "2026-12-27T09:57:43Z",
   "now": {
     "at": "2026-12-27T09:01:24Z",
     "text": "Check combined simulation changes, restored prediction, scoring and crew transfers."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 85 remains on main and Build 102 is live. Independent work on armor hits, collision history, crew handoffs and scoring is being tested together. The Windows replay check is still waiting for desktop capacity.",
+      "state": "A local candidate now combines four workstreams. Of 4,284 tests across 327 files, 4,279 passed and five reported changes to older match recordings. Both TypeScript checks passed. Main remains on Landing 85 and public Build 102 stays live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The focused fixes are candidates. Their test counts overlap. The release needs complete replay agreement and the full test suite before it can replace the current build. Six full Windows replay observations remain safely recorded out of 16."
+      "detail": "The 9900X and Xeon agreed on all 46,410 simulation checks. Each produced the same five match recordings twice. Commands stayed identical throughout those matches. A separate Windows browser check for the earlier release is still waiting for capacity."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The tested fixes now distinguish a held Welding Beam from a new firing, reset status effects when a turret is rebuilt, and retain them on a surviving turret that changes level.",
+      "state": "Verified fixes for Sensor Relay vulnerability, the mining drill timer and Defense credit near a Shift. The integrated candidate also preserves contribution ordering and excludes expired controllers from damage calculations.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "A second firing used to take a kill from the middle pilot in a three-hit tie. The test now preserves the older valid contributor. Ten more cases check area entry, target limits, moving projectiles and retired emitters. Separate tests covered Shift defense credit and warp-out protection. Combined replay checks remain open."
+      "detail": "On the Sensor Relay the loss of the last node can open the core before another blast in the same update. A drill return already scheduled by the original package can still complete after its owner disappears. These controls include data read directly from the original station scripts."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "All 14,400 armor rays across 15 ships matched the original hit, distance, contact point and direction. The same checks passed on 1,796 match queries and 516 grazing variations.",
+      "state": "All 14,400 armor rays across 15 ships passed the Windows readback. The 648 additional checks on nested armor and shield spheres also matched the original on distance, position and surface direction.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "In 195 deliberately close shots, the old path missed 55 hits across three updates. The candidate recovered 27 immediately and 28 one update later. All 381 original queries agreed and no shot damaged a target twice. A physical contact fix is also under test. Main remains on Landing 85."
+      "detail": "A two-sided shot from the center of a Leviathan reaches armor at 18 units before reaching the shield at 24. Both registration orders confirmed the result. Separate Windows probes found a launch-direction issue when a player reverses the stick. That change still needs a Freeplay comparison."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5837,9 +5837,20 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "Two corrections at the same tick can no longer leave the first forecast active in the tested cases. A prediction also keeps the launch collision delay already recorded by the server.",
+      "state": "The tested correction changes preserve the active collision partner and remembered launch delay after a rewind. New tests also reproduced an input clock restart where the server moved a ship before its own client did.",
       "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "Repeated and withdrawn corrections passed in strict and relaxed modes. A separate group of 78 tests covered worker pages and replaced worlds. Both normal and sliced corrections now discard an offset from the previous life while preserving smooth movement within one life."
+      "detail": "The input fix passed 342 checks across 13 files including a lossless host comparison and a single volley on resume. A separate set of 138 checks covered changed worker pages and missing reset packets. The clock change is a separate candidate. Abrupt successive jumps are still being checked."
+    },
+    {
+      "id": "pilot-credit-1227",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-27",
+      "size": "medium",
+      "title": "Keep bot contributions separate when a human takes a seat",
+      "state": "A separate candidate passed 139 checks for reused numbers, two-stage handoffs, assist timers and an earlier burn that resolves after a new pilot joins.",
+      "why": "The live match can preserve a bot’s action or assist while a new player is loading. Its rewards must go to the correct participant.",
+      "detail": "Tests inspect both the live scoreboard and closed personal report. An actual new application earns personal credit. A pre-existing effect keeps its gameplay consequence. Further checks cover the exact medal decision and the last owner of a mine."
     }
   ],
   "log": [
@@ -13686,6 +13697,10 @@
     {
       "at": "2026-12-27T09:01:24Z",
       "what": "Now: Check combined simulation changes, restored prediction, scoring and crew transfers."
+    },
+    {
+      "at": "2026-12-27T09:57:43Z",
+      "what": "Imported 5 items from tl-validated-1328.json (1 added, 4 updated): Two processors reproduced all five matches independently. The 327-file run isolated five changed replay references. Input recovery and bot credit changes passed separate focused checks."
     }
   ],
   "playtest": {
