@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T04:28:24Z",
+  "updated": "2026-12-27T05:10:14Z",
   "now": {
     "at": "2026-12-27T04:28:24Z",
     "text": "Trace the first changed steering decisions in Escape Run and Comet. Verify the previous release separately."
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The expanded checker passed 609 tests in quick mode and 1,939 in the full run. Ten more files now check mine motion, restored contacts, station shields and crew handoffs by default in the full run.",
+      "state": "The full checker passed 1,948 tests across 175 files. The inventory is up to 364,233 cases, including 337,671 direct measurements from the original game.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The same 349,385 primary cases remain. We changed one velocity bit in a test copy. The file check rejected it, and the motion test found the wrong row among 268 inputs. The separate historical query tool reproduced both sets of 15 matches and caught both control errors."
+      "detail": "The two new groups cover shield rays and how AI ships turn away from a threat. A separate restoration test exposed a difference between ships and probes with shields at the same distance. Both now use the same calculation. The 48 historical decisions on Engineer armor regeneration remain the only accepted differences in the archive."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "All 14,400 ray checks on the 15 playable shields matched the original, including impact positions and directions. All 744 timing checks and 97 shots ending on a shield boundary also matched.",
+      "state": "All 14,400 playable shield checks, 744 damage thresholds and 97 shots ending at the shield surface agree with the original. The AI calculation matches all 448 controlled inputs and 15,425 decisions from four matches.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The six early or late hits now land on the correct update. The combined branch passed 1,071 tests in 68 files. Fresh AI decisions exposed a second difference. The drone controller now matches 448 original responses, up from 284. In 24 cases the old version chose the wrong direction or kept an earlier one. These are targeted tests. Full match and release verification are separate."
+      "detail": "The previous AI calculation would have changed 1,594 of the 2,645 turns that followed a warning. The other 12,780 events were expired directions. Node, Chromium and Firefox on Linux agreed at all 249 checkpoints per engine. Checking near ties between shields from separate targets before release."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13586,6 +13586,10 @@
     {
       "at": "2026-12-27T04:28:24Z",
       "what": "Now: Trace the first changed steering decisions in Escape Run and Comet. Verify the previous release separately."
+    },
+    {
+      "at": "2026-12-27T05:10:14Z",
+      "what": "Imported 2 items from tl-batch-1319.json (2 updated): Verified every recorded controller decision against the original. The larger rules sweep passed and Linux replay checks agreed across three engines."
     }
   ],
   "playtest": {
