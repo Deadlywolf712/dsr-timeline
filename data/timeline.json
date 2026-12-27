@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T03:30:11Z",
+  "updated": "2026-12-27T04:00:19Z",
   "now": {
     "at": "2026-12-27T03:30:11Z",
     "text": "Finish verifying the frozen build while checking ray impacts against original physics on a separate branch."
@@ -4902,7 +4902,7 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The release candidate passed all four short engine checks. The full Windows replay is running with saved checkpoints. Landing 85 is still on main and Build 102 remains live.",
+      "state": "The release passed all four warmups. Six of 16 full engine and match runs are saved. The rest are waiting for available desktop memory. Landing 85 is on main and Build 102 is live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
       "detail": "The Linux check replayed all four matches in Node, Chromium and Firefox. All 249 checkpoints per engine agreed. The separate release pass checks every update, including WebKit. The frozen candidate has 1,580 targeted passes plus separate crew tests, both type checks, all 46,410 simulation comparisons and five reference matches."
     },
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "In a 12v12 Crown game the new pursuit calculation changed the winning team. Reverting only the previous two mine calculations recovered the earlier winner and every one of the 25 ticket samples.",
+      "state": "A shot at the edge of a Marksman shield could land one update early or late. Six of 744 deliberately close calls disagreed with the original. A separate prototype matches all 744 distances and damage decisions.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The corrected match ended after 44,180 updates. The original game routines independently confirmed 804 controlled velocity pairs and 1,176 Hunter Mine pursuits from recordings. The winner is a result of this bot match. Original server match results are unavailable."
+      "detail": "In four recordings the shield intersection change moved impact coordinates and beam lengths on 1,012 of 14,660 updates. Health, movement and match outcomes stayed the same. The broader ray-distance change is still under review. Earlier mine checks covered 804 velocity pairs and 1,176 Hunter pursuits. Reverting both mine fixes recovered the prior bot winner and all 25 ticket samples in Crown."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13570,6 +13570,10 @@
     {
       "at": "2026-12-27T03:30:11Z",
       "what": "Now: Finish verifying the frozen build while checking ray impacts against original physics on a separate branch."
+    },
+    {
+      "at": "2026-12-27T04:00:19Z",
+      "what": "Imported 2 items from tl-batch-1317.json (2 updated): Isolated a one-update shield hit error, checked every changed field in four recordings and preserved six complete release replays through memory pressure."
     }
   ],
   "playtest": {
