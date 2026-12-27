@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T05:10:22Z",
+  "updated": "2026-12-27T06:01:42Z",
   "now": {
     "at": "2026-12-27T05:10:22Z",
     "text": "Verify which ship a shot reaches first in close calls and check the recordings on the second CPU."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The release passed all four warmups. Six of 16 full engine and match runs are saved. The rest are waiting for available desktop memory. Landing 85 is on main and Build 102 is live.",
+      "state": "Landing 85 is on main and Build 102 is live. Six of 16 complete Windows replay runs for the next release are saved. Desktop memory pressure has paused the remaining checks.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The Linux check replayed all four matches in Node, Chromium and Firefox. All 249 checkpoints per engine agreed. The separate release pass checks every update, including WebKit. The frozen candidate has 1,580 targeted passes plus separate crew tests, both type checks, all 46,410 simulation comparisons and five reference matches."
+      "detail": "The following shield and steering changes are being tested separately. Across seven scenarios the simulation restored 910 network checkpoints and matched the following 54,600 updates. The Linux results are in. WebKit on Windows remains part of the release check."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The full checker passed 1,948 tests across 175 files. The inventory is up to 364,233 cases, including 337,671 direct measurements from the original game.",
+      "state": "The full sweep passed 1,949 tests in 175 files. The 62 groups and the additional archive checks cover 364,233 cases, including 337,671 direct measurements in the original engine.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The two new groups cover shield rays and how AI ships turn away from a threat. A separate restoration test exposed a difference between ships and probes with shields at the same distance. Both now use the same calculation. The 48 historical decisions on Engineer armor regeneration remain the only accepted differences in the archive."
+      "detail": "Both test servers produced identical recordings. All 14,660 replayed pilot commands remained unchanged. The Xeon checked every update. Node, Chromium and Firefox on Linux agreed at all 249 sampled points per engine. The 48 deliberate Engineer armor differences stayed unchanged."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "All 14,400 playable shield checks, 744 damage thresholds and 97 shots ending at the shield surface agree with the original. The AI calculation matches all 448 controlled inputs and 15,425 decisions from four matches.",
+      "state": "The ship and probe now agree with the original in 160 close calls, including both registration orders. The earlier approach chose the wrong target in six. All 14,400 playable shield checks also match.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The previous AI calculation would have changed 1,594 of the 2,645 turns that followed a warning. The other 12,780 events were expired directions. Node, Chromium and Firefox on Linux agreed at all 249 checkpoints per engine. Checking near ties between shields from separate targets before release."
+      "detail": "A hit limits the next query before rounding. This matters when two impacts are separated by a few float steps. The controller still matches 448 original controls and 15,425 decisions from four recorded matches. Isolated checks exercise deliberately difficult cases, so the counts do not estimate a live error rate."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13594,6 +13594,10 @@
     {
       "at": "2026-12-27T05:10:22Z",
       "what": "Now: Verify which ship a shot reaches first in close calls and check the recordings on the second CPU."
+    },
+    {
+      "at": "2026-12-27T06:01:42Z",
+      "what": "Imported 3 items from tl-batch-1320.json (3 updated): Checked two independently generated recordings and resolved near ties between moving ships and fixed probes. Windows release checks still await capacity."
     }
   ],
   "playtest": {
