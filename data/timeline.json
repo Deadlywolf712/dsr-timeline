@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T10:35:04Z",
+  "updated": "2026-12-27T10:55:09Z",
   "now": {
     "at": "2026-12-27T10:35:04Z",
     "text": "Check the remaining Conquest reference and test spawn protection, impact direction and remote launches."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The five changed match recordings now pass their checks. All 22,140 updates were compared with the earlier recordings and the player inputs were the same throughout. Main is still at Landing 85. Public Build 102 remains live.",
+      "state": "The gameplay review branch now includes the five match recordings and the corrected unscripted Conquest reference. The 9900X and Xeon reproduced both the previous and the current results. Main remains on Landing 85 and public Build 102 is unchanged.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Node, Chromium and Firefox agreed at 249 checkpoints each on Linux. The Xeon matched all 14,660 recorded network updates from the 9900X. The Windows browser check for the earlier release still needs a quiet window."
+      "detail": "A second group passed 1,177 tests across 105 files and both TypeScript checks. Ship orientation at launch changed a later replay, so the new group is being compared separately before integration. The earlier release still needs its complete Windows browser check."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "All 380,945 cases in the expanded comparison passed. A separate 1,964-test sweep flagged one older Conquest match hash. The first state difference appears on update 549 when the game remembers a pilot’s position at death.",
+      "state": "The expanded run passed all 1,964 tests in 176 files. The checker covered 380,945 comparisons across 64 groups. Those are individual cases, and more than one case can check the same rule.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Using the previous position rule restored both versions of the hash at every one of the 1,201 samples. The random sequence stayed identical. Impact directions in the event log are being checked separately before changing the expected values."
+      "detail": "For the unscripted Conquest match the last pilot position explains every changed hash across 1,201 samples. The only other change was the recorded surface direction on 102 impacts across 94 updates. Neither changed the random sequence. Reversing those two differences in the comparison recovered the entire previous record."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "All 14,400 armor rays across 15 ships passed the Windows readback. The 648 additional checks on nested armor and shield spheres also matched the original on distance, position and surface direction.",
+      "state": "The old weapon path disagreed on 75 of 96 shots against walls and domes. The new path matched all 96 original reports, including distance, hit position and surface direction.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "A two-sided shot from the center of a Leviathan reaches armor at 18 units before reaching the shield at 24. Both registration orders confirmed the result. Separate Windows probes found a launch-direction issue when a player reverses the stick. That change still needs a Freeplay comparison."
+      "detail": "The cases include 74 hits and 22 misses. An impact right at the end of the frame can land an update earlier or later when the measured distance changes by one rounding step. Moving projectors, raised shields and grazing rounds have additional checks in progress."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5815,9 +5815,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Give a respawned ship a fresh collision history",
-      "state": "The respawn and same-ID tests now pass in both storage modes. We also reproduced a false collision after the worker replaced a contact partner without changing its record IDs.",
+      "state": "A friendly probe could start cloaking a replacement ship one update late. A hit from an earlier weapon could also be rejected before the new ship had activated protection. The launch candidate passed 314 checks in 18 files.",
       "why": "A ship can keep its gameplay identity when its rigid body is replaced. Its old position must not count as a movement by the new ship.",
-      "detail": "On the failed correction a resting pair picked up opposite velocities of 1.596 units per second each. Rebuilding the lookup restored zero velocity and the expected retained contact on the next solve. Separate contact tests checked the mine listeners over 360 original steps and 900 endpoint checks."
+      "detail": "Additional tests ran the full protection countdown in both tutorials, Freeplay and a crew that waited for its real launch wave. A separate test distinguishes a lethal burn in the first update from one just outside the lethal threshold. Station effects after the result are under review."
     },
     {
       "id": "visit-departure-1227",
@@ -5837,9 +5837,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "All 910 one-second reload checks passed across seven cases. The runs covered 54,600 simulated updates, 231,484 hit events and 932 deaths.",
+      "state": "The launch delay fix passed 401 tests in 29 files, including a reserved human seat and Auto. A separate client change passed 67 tests after a lost weapon update produced two shots instead of twelve.",
       "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "A separate pair of online tests caught the same ship launching twice on screen as the client changed input delay. One test uses a fixed setting and one uses Auto on a reserved human seat. A correction is under test."
+      "detail": "During a ship change the server could send the new hull and its primary gun in different packets. With only the hull, the client used the old weapon. The fix avoids borrowing a weapon across lives. Testing continues under repeated loss for both split-screen seats."
     },
     {
       "id": "pilot-credit-1227",
@@ -13713,6 +13713,10 @@
     {
       "at": "2026-12-27T10:35:04Z",
       "what": "Now: Check the remaining Conquest reference and test spawn protection, impact direction and remote launches."
+    },
+    {
+      "at": "2026-12-27T10:55:09Z",
+      "what": "Imported 5 items from tl-contacts-1331.json (5 updated): Verified the Conquest comparison on both hosts. Recorded 96 exact barrier checks. Added launch and equipment loss results to the public progress report."
     }
   ],
   "playtest": {
