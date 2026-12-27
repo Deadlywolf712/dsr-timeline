@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T00:21:20Z",
+  "updated": "2026-12-27T00:49:11Z",
   "now": {
     "at": "2026-12-27T00:21:20Z",
     "text": "Verify late joins, archived query controls and the first target of beam chains."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The combined mine and contact changes passed 960 tests in 45 files, both TypeScript checks, all 46,410 simulation comparisons and five reference games on the Xeon. Landing 85 remains on main. Build 102 is live.",
+      "state": "All 25 late-join trials in a 24-pilot Crown match matched the server through the finish. The 564,500 checks after joining found no divergence. Landing 85 is on main. Build 102 is live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The restored test clients are joining Crown at 30-second intervals and playing to the natural finish. The browser replay is running on one physical desktop core at low priority. We are also checking that the historical comparison tools work in both full and isolated runs."
+      "detail": "The full match ran for 44,180 updates. Each test client started at a different checkpoint, spaced 30 seconds apart, and replayed the same recorded server messages. Live latency and visible corrections need separate measurements."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The repaired query checker compared 18,989 calls against Landing 85. The separate historical check compared 19,736 calls between the original test revisions. Both caught an intentional tie-order error and a changed ray normal.",
+      "state": "The repaired comparison tool checked 18,989 calls against Landing 85. It detected both deliberately introduced faults, one in how ties were broken and one in a hit surface normal.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "An old test referenced a map that no longer had the wall it needed. It also mixed source files from two revisions. The repaired tool runs the matching setup for each comparison. These checks measure regression coverage. Original game behavior is checked separately."
+      "detail": "Both older test suites also passed all 15 matches each, covering 58,730,113 and 58,236,964 calls. Each uses the matching historical drivers. One isolated test needed its preceding warmup to reproduce the archived result. These are regression tests. Direct measurements of the original game are counted separately."
     },
     {
       "id": "capital-ship-blind-check",
@@ -13538,6 +13538,10 @@
     {
       "at": "2026-12-27T00:21:20Z",
       "what": "Now: Verify late joins, archived query controls and the first target of beam chains."
+    },
+    {
+      "at": "2026-12-27T00:49:11Z",
+      "what": "Imported 2 items from tl-joins-1306.json (2 updated): All 25 Crown checkpoint joins reached the same finish. Both historical query suites now reproduce their recorded results."
     }
   ],
   "playtest": {
