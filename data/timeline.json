@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T08:24:40Z",
+  "updated": "2026-12-27T09:01:21Z",
   "now": {
     "at": "2026-12-27T08:24:40Z",
     "text": "Verify crew departures, status credit and contact memory against the original rules."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 85 remains on main and Build 102 is live. The combined follow-up passed 3,743 tests across 239 files, both type checks and five recorded matches. The Windows replay check remains open.",
+      "state": "Landing 85 remains on main and Build 102 is live. Independent work on armor hits, collision history, crew handoffs and scoring is being tested together. The Windows replay check is still waiting for desktop capacity.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The Xeon matched all 14,660 updates. Node, Chromium and Firefox on Linux agreed at 249 checkpoints each. Seven scenarios restored 910 checkpoints and matched the next 54,600 updates. The earlier release still has six of 16 full Windows runs saved while desktop capacity is tight."
+      "detail": "The focused fixes are candidates. Their test counts overlap. The release needs complete replay agreement and the full test suite before it can replace the current build. Six full Windows replay observations remain safely recorded out of 16."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The first periodic dose now counts both eligible contributors when two pilots apply equally strong burns or corrosion after the status pass. Both original failures were reproduced before the fix.",
+      "state": "The tested fixes now distinguish a held Welding Beam from a new firing, reset status effects when a turret is rebuilt, and retain them on a surviving turret that changes level.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Five tests passed, including the first shared burn during a complete Conquest update. The Escape Run visitor presentation passed 47 tests in five files. The reviewers are checking repeated beam use and return after a disconnect. These changes are under test before integration."
+      "detail": "A second firing used to take a kill from the middle pilot in a three-hit tie. The test now preserves the older valid contributor. Ten more cases check area entry, target limits, moving projectiles and retired emitters. Separate tests covered Shift defense credit and warp-out protection. Combined replay checks remain open."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5815,9 +5815,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Give a respawned ship a fresh collision history",
-      "state": "The issue reproduced with both storage modes. The candidate now forgets the old position before respawn and keeps movement by a continuing ship.",
+      "state": "The respawn and same-ID tests now pass in both storage modes. We also reproduced a false collision after the worker replaced a contact partner without changing its record IDs.",
       "why": "A ship can keep its gameplay identity when its rigid body is replaced. Its old position must not count as a movement by the new ship.",
-      "detail": "Separate tests covered a restored copy, handle reuse, a surviving partner and a real position change. The optional native hull comparison also had stale support after a component reset. With both changes, 27 tests in four files and both type checks passed."
+      "detail": "On the failed correction a resting pair picked up opposite velocities of 1.596 units per second each. Rebuilding the lookup restored zero velocity and the expected retained contact on the next solve. Separate contact tests checked the mine listeners over 360 original steps and 900 endpoint checks."
     },
     {
       "id": "visit-departure-1227",
@@ -5826,9 +5826,20 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Show the departing crew its own result during a live invasion",
-      "state": "A separate visitor result now applies during the departure countdown. The regular match keeps its own winner and clock.",
+      "state": "A test crew moved from farm 3 into a real Conquest test match on jump 4 and on to farm 5. Its captain disconnected with a deposit and a warp still due. The new hosts received the right pilot progress and battery upgrade.",
       "why": "The crew can finish its jump while the two home teams continue playing. The camera, launch controls and result cues must follow the right team.",
-      "detail": "The focused checks covered jumps 2, 4 and 6, both home teams, spectators, loss of control, screen fade, sound cues, camera focus, network visibility and removal. The change is awaiting combined checks."
+      "detail": "Three test hosts used disk records and an isolated backend double. Reversing local seat order preserved account ownership. Returning private pilots waited for old inputs on hosts with and without bots. The tests also guarded against a second admission after settlement. All 126 checks in this group passed. A public crew run remains open."
+    },
+    {
+      "id": "correction-restored-state-1227",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-27",
+      "size": "medium",
+      "title": "Predict from the actual restored state when two updates share a tick",
+      "state": "Two corrections at the same tick can no longer leave the first forecast active in the tested cases. A prediction also keeps the launch collision delay already recorded by the server.",
+      "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
+      "detail": "Repeated and withdrawn corrections passed in strict and relaxed modes. A separate group of 78 tests covered worker pages and replaced worlds. Both normal and sliced corrections now discard an offset from the previous life while preserving smooth movement within one life."
     }
   ],
   "log": [
@@ -13667,6 +13678,10 @@
     {
       "at": "2026-12-27T08:24:40Z",
       "what": "Now: Verify crew departures, status credit and contact memory against the original rules."
+    },
+    {
+      "at": "2026-12-27T09:01:21Z",
+      "what": "Imported 5 items from tl-combine-1327.json (1 added, 4 updated): The test crew carried progress through farm, invasion and farm while reconnecting. Confirmed corrections for a false collision impulse and a kill credited to the wrong pilot."
     }
   ],
   "playtest": {
