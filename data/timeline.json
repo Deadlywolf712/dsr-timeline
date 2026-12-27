@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T09:57:46Z",
+  "updated": "2026-12-27T10:35:02Z",
   "now": {
     "at": "2026-12-27T09:57:46Z",
     "text": "Review the changed match recordings and verify launch, input clock and reward boundaries."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "A local candidate now combines four workstreams. Of 4,284 tests across 327 files, 4,279 passed and five reported changes to older match recordings. Both TypeScript checks passed. Main remains on Landing 85 and public Build 102 stays live.",
+      "state": "The five changed match recordings now pass their checks. All 22,140 updates were compared with the earlier recordings and the player inputs were the same throughout. Main is still at Landing 85. Public Build 102 remains live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The 9900X and Xeon agreed on all 46,410 simulation checks. Each produced the same five match recordings twice. Commands stayed identical throughout those matches. A separate Windows browser check for the earlier release is still waiting for capacity."
+      "detail": "Node, Chromium and Firefox agreed at 249 checkpoints each on Linux. The Xeon matched all 14,660 recorded network updates from the 9900X. The Windows browser check for the earlier release still needs a quiet window."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Verified fixes for Sensor Relay vulnerability, the mining drill timer and Defense credit near a Shift. The integrated candidate also preserves contribution ordering and excludes expired controllers from damage calculations.",
+      "state": "All 380,945 cases in the expanded comparison passed. A separate 1,964-test sweep flagged one older Conquest match hash. The first state difference appears on update 549 when the game remembers a pilot’s position at death.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "On the Sensor Relay the loss of the last node can open the core before another blast in the same update. A drill return already scheduled by the original package can still complete after its owner disappears. These controls include data read directly from the original station scripts."
+      "detail": "Using the previous position rule restored both versions of the hash at every one of the 1,201 samples. The random sequence stayed identical. Impact directions in the event log are being checked separately before changing the expected values."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5837,9 +5837,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "The tested correction changes preserve the active collision partner and remembered launch delay after a rewind. New tests also reproduced an input clock restart where the server moved a ship before its own client did.",
+      "state": "All 910 one-second reload checks passed across seven cases. The runs covered 54,600 simulated updates, 231,484 hit events and 932 deaths.",
       "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "The input fix passed 342 checks across 13 files including a lossless host comparison and a single volley on resume. A separate set of 138 checks covered changed worker pages and missing reset packets. The clock change is a separate candidate. Abrupt successive jumps are still being checked."
+      "detail": "A separate pair of online tests caught the same ship launching twice on screen as the client changed input delay. One test uses a fixed setting and one uses Auto on a reserved human seat. A correction is under test."
     },
     {
       "id": "pilot-credit-1227",
@@ -5848,9 +5848,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Keep bot contributions separate when a human takes a seat",
-      "state": "A separate candidate passed 139 checks for reused numbers, two-stage handoffs, assist timers and an earlier burn that resolves after a new pilot joins.",
+      "state": "The combined personal-credit checks passed 425 tests across 24 files. They cover a bot giving its seat to a player, delayed damage and an assist that lands after the original pilot leaves.",
       "why": "The live match can preserve a bot’s action or assist while a new player is loading. Its rewards must go to the correct participant.",
-      "detail": "Tests inspect both the live scoreboard and closed personal report. An actual new application earns personal credit. A pre-existing effect keeps its gameplay consequence. Further checks cover the exact medal decision and the last owner of a mine."
+      "detail": "The tests distinguish current scoreboard credit from what belongs in a pilot’s personal report. The combined simulation checks now include this change alongside timing and launch fixes."
     }
   ],
   "log": [
@@ -13705,6 +13705,10 @@
     {
       "at": "2026-12-27T09:57:46Z",
       "what": "Now: Review the changed match recordings and verify launch, input clock and reward boundaries."
+    },
+    {
+      "at": "2026-12-27T10:35:02Z",
+      "what": "Imported 4 items from tl-archive-1330.json (4 updated): Five replay checks passed after comparing the same inputs. Verified 910 one-second restores. Traced an old Conquest expectation to the position saved on death."
     }
   ],
   "playtest": {
