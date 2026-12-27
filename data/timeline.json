@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T00:49:14Z",
+  "updated": "2026-12-27T01:23:05Z",
   "now": {
     "at": "2026-12-27T00:49:14Z",
     "text": "Check all four replay engines before advancing main and the Rust reference."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "All 25 late-join trials in a 24-pilot Crown match matched the server through the finish. The 564,500 checks after joining found no divergence. Landing 85 is on main. Build 102 is live.",
+      "state": "All 25 Crown restores matched through the end of the match. The desktop stopped the browser replay under memory pressure after 13 of 16 comparisons. Landing 85 remains on main. Build 102 is live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The full match ran for 44,180 updates. Each test client started at a different checkpoint, spaced 30 seconds apart, and replayed the same recorded server messages. Live latency and visible corrections need separate measurements."
+      "detail": "The release still requires all four engines. The checker now saves complete matches, bound to source, inputs and engine version. A test removed one of four saved matches. Regenerating it, loading all four and running fresh produced identical files. Verification on the second host always runs fresh."
     },
     {
       "id": "net-recovery-contact",
@@ -5276,9 +5276,9 @@
       "since": "2026-12-17",
       "size": "small",
       "title": "Measure corrections on the local ship separately from delivery gaps",
-      "state": "A comparison on Seven Cross found one update where the Trader healed after the outpost was neutralised. The original damage call returns the stolen health before the shutdown. The revised event order passed its direct test.",
+      "state": "In four one-minute 12v12 tests, the controlled ship matched the server position exactly in 14,397 of 14,400 frames. The largest error was under 0.00026 world units. Both correction schedules gave the same positions.",
       "why": "An optimization can agree on the server but change a client that sees only part of the world.",
-      "detail": "The earlier recording and the new test keep the same control inputs, repair amount and network stream. Only the order of two events changed at update 1,763. This is a replay check. Live prediction accuracy and the size of visible corrections need separate measurements."
+      "detail": "One scripted pilot flew with 23 bots in Crown and Cross. The two workers used the normal snapshot settings, a simulated 40 or 100 ms round trip plus jitter, and no packet loss. Each published position was compared with the server at that same tick. In a separate test, a death took 10 frames to confirm. The client removed the ship when confirmation arrived. These measurements apply to that pilot and those matches."
     },
     {
       "id": "tests-runtime-cost",
@@ -13546,6 +13546,10 @@
     {
       "at": "2026-12-27T00:49:14Z",
       "what": "Now: Check all four replay engines before advancing main and the Rust reference."
+    },
+    {
+      "at": "2026-12-27T01:23:05Z",
+      "what": "Imported 2 items from tl-prediction-1309.json (2 updated): Checked the player ship at matching server ticks. Added recovery for interrupted replay tests and kept the release gate intact."
     }
   ],
   "playtest": {
