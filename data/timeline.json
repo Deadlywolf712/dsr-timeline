@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T01:23:08Z",
+  "updated": "2026-12-27T02:09:03Z",
   "now": {
     "at": "2026-12-27T01:23:08Z",
     "text": "Verify the fixed simulation release in all four engines and check the same recordings on Linux."
@@ -4579,9 +4579,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The expanded comparison passed 1,854 tests in 163 suites. All 349,385 comparisons in 60 groups matched their expected results, including 322,823 from original measurements.",
+      "state": "All 1,856 tests in the 163-file rules check passed on the frozen candidate. Its 60 groups and archive checks covered 349,385 cases, including 322,823 comparisons with recorded original behavior.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The 48 accepted differences in a separate archive still match the decisions. New direct checks use the original spawner commands, the weapon component order and paired tests of hits that should and should not earn credit. This is coverage of measured cases, not a percent complete."
+      "detail": "The comparison found no unexpected differences. All 48 accepted differences in the separate equipment archive matched the prior decisions. The release tests also check mine turns and contact order. These counts describe the cases we measured."
     },
     {
       "id": "effects-finish-line",
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "All 25 Crown restores matched through the end of the match. The desktop stopped the browser replay under memory pressure after 13 of 16 comparisons. Landing 85 remains on main. Build 102 is live.",
+      "state": "Landing 85 remains on main. The combined candidate passed 1,580 tests in 111 files with no skips, both TypeScript checks, 46,410 simulation comparisons and five reference matches.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The release still requires all four engines. The checker now saves complete matches, bound to source, inputs and engine version. A test removed one of four saved matches. Regenerating it, loading all four and running fresh produced identical files. Verification on the second host always runs fresh."
+      "detail": "All 25 Crown restores reached the same finish. The desktop paused browser testing again when memory ran low. Node and Chromium completed the new short probe. Full replays in all four engines, a second host check and packaged testing remain before a release. The new checker can resume after a completed match."
     },
     {
       "id": "net-recovery-contact",
@@ -5716,9 +5716,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "All four classes completed both routes. The 48 destinations covered 1,018,583 simulation updates and 1,368 restores, with every replayed event matching. A full public run with people remains open.",
+      "state": "All four classes completed both simulated routes. The 48 destinations covered 1,018,583 updates and 1,368 restores, with every replayed event matching. A public crew run remains open.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The invasion route produced 12 settlements. The no-match route used Exploration when no live battle accepted a crew. It carried the same six pilots through 20 handoffs, checking 120 changed seat assignments. The linked account data and match traffic in these tests are simulated."
+      "detail": "The host passed 40 fault scenarios, including dropped connections and restarts, and 72 result tests. A separate follow-up fixed an extra reward check mark on Ship Status when the crew loses jumps two through six. The contract record was already correct. All 162 follow-up tests passed. Inventory payouts remain separate."
     },
     {
       "id": "ui-second-computer",
@@ -5793,9 +5793,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 102 is live. The staged Build 103 only covers Landing 77. The current simulation on main is Landing 85.",
+      "state": "Build 102 is live. The new release candidate passed all 24 graphics scenes. The test made 4,172 requests for graphics pipelines and created none after the loading screen lifted. The Rust gateway passed 132 tests plus 24 transport and integration checks.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The staged package passed 24 scenes, served all 4,298 requested assets and passed the linked tab test. The visit and transfer check still needs a quiet desktop. Check connected players and services before any live switch."
+      "detail": "This was a development build of the candidate. The dev server did not serve the production preload list. The packaged release must include it. The older staged Build 103 package only covers Landing 77 and will stay inactive."
     }
   ],
   "log": [
@@ -13554,6 +13554,10 @@
     {
       "at": "2026-12-27T01:23:08Z",
       "what": "Now: Verify the fixed simulation release in all four engines and check the same recordings on Linux."
+    },
+    {
+      "at": "2026-12-27T02:09:03Z",
+      "what": "Imported 4 items from tl-frozen-1312.json (4 updated): Verified the combined simulation across the rules checker, late joins, gateway and graphics tests. Recorded the remaining browser and packaging work."
     }
   ],
   "playtest": {
