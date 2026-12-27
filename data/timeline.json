@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T07:25:42Z",
+  "updated": "2026-12-27T07:49:17Z",
   "now": {
     "at": "2026-12-27T07:25:42Z",
     "text": "Check armor impact directions at difficult angles while the Windows release tests wait for capacity."
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "One of 1,796 exposed armor queries from recorded play disagreed on a hit. It was a look-ahead check on Cross at update 647. Replaying that single result changed no damage, movement or messages.",
+      "state": "Exposed armor matched all 1,796 recorded queries, 516 grazing variations and 1,920 separate aim checks on two hulls. Nine apparent direction differences were signed zeros. Those also match now.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The experimental mesh calculation now matches every hit, distance, point and normal in the recorded queries and 516 variations around that grazing shot. A separate 960-case grid agrees on the hit and distance but has nine surface directions under review. This work is separate from the combined follow-up."
+      "detail": "One preview in a recorded match missed the edge but changed no damage in that replay. Moving the launch close enough to reach it in one update exposed 27 missed hits in 195 deliberately narrow trials. The candidate matched all 195 decisions from the original distances and all 76 impact positions and directions. The simulated bullets dealt four damage on each recovered hit."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5804,9 +5804,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Keep Service Drone impacts aligned through prediction corrections",
-      "state": "The corrected drone contacts passed the combined simulation checks. The engine and display agree in 3,361 boundary trials. Both test servers agree on every recorded beam change.",
+      "state": "A separate check of exposed hulls matched the original on 379 hits and 295 misses. The display retained every valid contact and dropped every miss in that set. Performance verification remains open.",
       "why": "A shield hit near maximum range can display exactly the same beam length as a miss. A correction could hide the impact or leave a flash on a target the drone missed.",
-      "detail": "Out of 14,660 updates, 338 changed only in the stored beam length and the X or Z coordinate of events. All inputs, damage and movement stayed the same. The original ray manager confirmed 12 endpoint cases. The display path still allocates zero bytes per call across 240 measured windows."
+      "detail": "A flat hull check dropped 143 of 357 simulated hits close to the end of the beam. The original checked the plane crossing before rounding and accepted 22 additional hits. The experimental query now agrees on all 674. The previous zero allocation result covers shields and the older hull check. The new mesh path needs a fresh measurement."
     }
   ],
   "log": [
@@ -13629,6 +13629,10 @@
     {
       "at": "2026-12-27T07:25:42Z",
       "what": "Now: Check armor impact directions at difficult angles while the Windows release tests wait for capacity."
+    },
+    {
+      "at": "2026-12-27T07:49:17Z",
+      "what": "Imported 2 items from tl-armor-1324.json (2 updated): Reproduced damage from a grazing shot and checked the original beam endpoint decisions. These changes are under test, separate from the Windows release candidate."
     }
   ],
   "playtest": {
