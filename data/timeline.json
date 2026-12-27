@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T06:01:45Z",
+  "updated": "2026-12-27T06:38:19Z",
   "now": {
     "at": "2026-12-27T06:01:45Z",
     "text": "Check armor hits seen in recorded games and keep the release separate until the Windows replays finish."
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The full sweep passed 1,949 tests in 175 files. The 62 groups and the additional archive checks cover 364,233 cases, including 337,671 direct measurements in the original engine.",
+      "state": "The expanded checker passed 1,949 tests across 175 files. A broader Freeplay test found a changed turn on update 806. Both servers reproduced the change and confirmed that restoring just the old direction calculation restores the earlier match.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Both test servers produced identical recordings. All 14,660 replayed pilot commands remained unchanged. The Xeon checked every update. Node, Chromium and Firefox on Linux agreed at all 249 sampled points per engine. The 48 deliberate Engineer armor differences stayed unchanged."
+      "detail": "There are 364,233 comparison cases, including 337,671 original measurements. The 48 deliberate Engineer armor differences remain unchanged. The default Freeplay settings and starting world match. Only seed 41 of the two Freeplay checks needed an updated reference."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5796,6 +5796,17 @@
       "state": "Build 102 is live. The new release candidate passed all 24 graphics scenes. The test made 4,172 requests for graphics pipelines and created none after the loading screen lifted. The Rust gateway passed 132 tests plus 24 transport and integration checks.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
       "detail": "This was a development build of the candidate. The dev server did not serve the production preload list. The packaged release must include it. The older staged Build 103 package only covers Landing 77 and will stay inactive."
+    },
+    {
+      "id": "drone-contact-replay-1227",
+      "lane": "building",
+      "area": "effects",
+      "since": "2026-12-27",
+      "size": "medium",
+      "title": "Keep Service Drone impacts aligned through prediction corrections",
+      "state": "The gun and the contact check agree in 3,361 boundary trials. The original ray manager confirmed a genuine full-range hit and a nearby miss. The updated checks measured zero temporary bytes per call in 240 allocation test windows.",
+      "why": "A shield hit near maximum range can display exactly the same beam length as a miss. A correction could hide the impact or leave a flash on a target the drone missed.",
+      "detail": "The earlier version dropped 30 real contacts in the boundary trials. Reusing the original shield calculation fixed the contact but allocated about 225 bytes each time. The revised version uses separate work space for display checks. Full replay verification is still in progress."
     }
   ],
   "log": [
@@ -13602,6 +13613,10 @@
     {
       "at": "2026-12-27T06:01:45Z",
       "what": "Now: Check armor hits seen in recorded games and keep the release separate until the Windows replays finish."
+    },
+    {
+      "at": "2026-12-27T06:38:19Z",
+      "what": "Imported 2 items from tl-batch-1321.json (1 added, 1 updated): Verified the cause of the Freeplay change and corrected disappearing or stale Service Drone contacts during replay."
     }
   ],
   "playtest": {
