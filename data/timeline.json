@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T10:55:11Z",
+  "updated": "2026-12-27T11:27:51Z",
   "now": {
     "at": "2026-12-27T10:55:11Z",
     "text": "Compare launch timing and station effects, check both split-screen seats under sustained loss and verify the combined simulation."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The gameplay review branch now includes the five match recordings and the corrected unscripted Conquest reference. The 9900X and Xeon reproduced both the previous and the current results. Main remains on Landing 85 and public Build 102 is unchanged.",
+      "state": "Six groups of simulation and network work passed 2,030 tests in 188 files together, with no skips and both TypeScript checks clean. The local review branch is backed up. Main remains on Landing 85 and Build 102 is live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "A second group passed 1,177 tests across 105 files and both TypeScript checks. Ship orientation at launch changed a later replay, so the new group is being compared separately before integration. The earlier release still needs its complete Windows browser check."
+      "detail": "Checked the 12 places where changes touched the same files. The integrated branch still needs the complete recording comparison and the Windows browser run. The build list below only counts completed landings."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The expanded run passed all 1,964 tests in 176 files. The checker covered 380,945 comparisons across 64 groups. Those are individual cases, and more than one case can check the same rule.",
+      "state": "Rechecked the 30 wreck ore sources and the 244 sector mine timers. Both the visible crystal and its original stationary generator now have controls. A separate Guardian test found that the interval for the next wave could use the wrong update.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "For the unscripted Conquest match the last pilot position explains every changed hash across 1,201 samples. The only other change was the recorded surface direction on 102 impacts across 94 updates. Neither changed the random sequence. Reversing those two differences in the comparison recovered the entire previous record."
+      "detail": "The tests place a collector just inside or outside reach and compare each spawned pickup. A sector mine destroyed in a physical contact starts its timer earlier than one destroyed after the timer ran. The 90-second home mine controls remain separate."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5716,9 +5716,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "All four classes completed both simulated routes. The 48 destinations covered 1,018,583 updates and 1,368 restores, with every replayed event matching. A public crew run remains open.",
+      "state": "A destroyed visiting battery left a wreck that a home defense effect could remove prematurely. The corrected checks preserve the wreck while a nearby valid target still dies. The client’s final warp decision has a separate timing issue under review.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The host passed 40 fault scenarios, including dropped connections and restarts, and 72 result tests. A separate follow-up fixed an extra reward check mark on Ship Status when the crew loses jumps two through six. The contract record was already correct. All 162 follow-up tests passed. Inventory payouts remain separate."
+      "detail": "The server destroyed the core on the same update that the client showed an escape. Tests distinguish a preceding death, a destruction on the final update and a death unrelated to the core. The surviving crew’s return to the next private farm is under test."
     },
     {
       "id": "ui-second-computer",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The old weapon path disagreed on 75 of 96 shots against walls and domes. The new path matched all 96 original reports, including distance, hit position and surface direction.",
+      "state": "The new moving shield order corrected four of eight timing cases. The carrier now moves its active bubble at its own update, so a pilot earlier in the order can still hit the previous position. The 96 wall and dome recordings are also in the automated comparison.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The cases include 74 hits and 22 misses. An impact right at the end of the frame can land an update earlier or later when the measured distance changes by one rounding step. Moving projectors, raised shields and grazing rounds have additional checks in progress."
+      "detail": "A near and a distant shooter still disagreed in the short client prediction path after the main simulation was fixed. Carrying the match start into that smaller simulation corrected both. The 216 checks also cover when a projected group has no shield or only a station."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5837,9 +5837,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "The launch delay fix passed 401 tests in 29 files, including a reserved human seat and Auto. A separate client change passed 67 tests after a lost weapon update produced two shots instead of twelve.",
+      "state": "With the client fix alone a lost weapon row delayed normal recovery from update 42 to update 60. The server change sends the pilot’s new loadout on 42. It passed all 83 client and peer checks.",
       "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "During a ship change the server could send the new hull and its primary gun in different packets. With only the hull, the client used the old weapon. The fix avoids borrowing a weapon across lives. Testing continues under repeated loss for both split-screen seats."
+      "detail": "For each split-screen pilot, repeated loss lasted 80 updates. A held first update and the dropped partials no longer stalled prediction at its lead limit. A separate healthy player received identical packets and supplied identical controls with or without the other connection’s backlog."
     },
     {
       "id": "pilot-credit-1227",
@@ -5848,9 +5848,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Keep bot contributions separate when a human takes a seat",
-      "state": "The combined personal-credit checks passed 425 tests across 24 files. They cover a bot giving its seat to a player, delayed damage and an assist that lands after the original pilot leaves.",
+      "state": "A repair pulse could log an extra 45 points against a field with no health. That case now keeps only the valid repair. Generated station and escort walls also use the correct owner when damage or repair is credited.",
       "why": "The live match can preserve a bot’s action or assist while a new player is loading. Its rewards must go to the correct participant.",
-      "detail": "The tests distinguish current scoreboard credit from what belongs in a pilot’s personal report. The combined simulation checks now include this change alongside timing and launch fixes."
+      "detail": "Tests check the visiting battery, Mining Colony, an outpost and Warden. Two actual Mining Colony walls now produce separate scanner marks. Both involved teams receive them and the third team does not. These records do not grant player kills or XP."
     }
   ],
   "log": [
@@ -13721,6 +13721,10 @@
     {
       "at": "2026-12-27T10:55:11Z",
       "what": "Now: Compare launch timing and station effects, check both split-screen seats under sustained loss and verify the combined simulation."
+    },
+    {
+      "at": "2026-12-27T11:27:51Z",
+      "what": "Imported 6 items from tl-prediction-1332.json (6 updated): Integrated 188 files of tests. Documented faster launch recovery, moving shields, repairs and the remaining warp decision."
     }
   ],
   "playtest": {
