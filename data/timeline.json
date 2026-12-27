@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-26T23:42:56Z",
+  "updated": "2026-12-27T00:20:55Z",
   "now": {
     "at": "2026-12-26T23:42:56Z",
     "text": "Check the linked fallback route while measuring browser agreement."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "All 24 bot crew destinations passed the restore comparison. Both test servers reproduced the updated recordings. Landing 85 remains on main and Build 102 is live.",
+      "state": "The combined mine and contact changes passed 960 tests in 45 files, both TypeScript checks, all 46,410 simulation comparisons and five reference games on the Xeon. Landing 85 remains on main. Build 102 is live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "All player controls and initial states are unchanged in the new recordings. The desktop is running the browser checks at low priority. Final verification still includes the fresh reference on another operating system and the server regression suite."
+      "detail": "The restored test clients are joining Crown at 30-second intervals and playing to the natural finish. The browser replay is running on one physical desktop core at low priority. We are also checking that the historical comparison tools work in both full and isolated runs."
     },
     {
       "id": "net-recovery-contact",
@@ -5716,9 +5716,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "All four capital ship classes completed six jumps after the contact ordering fix. All 553,347 updates and 1,255,279 events agreed across 744 restores. All 12 invasions produced exactly one result apiece.",
+      "state": "All four classes completed both routes. The 48 destinations covered 1,018,583 simulation updates and 1,368 restores, with every replayed event matching. A full public run with people remains open.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The Combat failure at update 23,665 is resolved. The shorter test went from 48 mismatches to zero with three restore points and both contact orders. This covers simulated pilots. The no-match fallback is being rechecked. A complete run with real people is still open."
+      "detail": "The invasion route produced 12 settlements. The no-match route used Exploration when no live battle accepted a crew. It carried the same six pilots through 20 handoffs, checking 120 changed seat assignments. The linked account data and match traffic in these tests are simulated."
     },
     {
       "id": "ui-second-computer",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Every one of 1,176 Hunter Mine chase updates sampled from three recorded matches matched the original game before and after damping. The separate 804 cases cover three mine families, including near-zero offsets.",
+      "state": "In a 12v12 Crown game the new pursuit calculation changed the winning team. Reverting only the previous two mine calculations recovered the earlier winner and every one of the 25 ticket samples.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The native checks used the actual displacement and starting velocity of every chase. The old rounding affected future collisions and events in long games. Restoring only that formula reproduced all 46,410 prior comparisons and the five earlier reference matches."
+      "detail": "The corrected match ended after 44,180 updates. The original game routines independently confirmed 804 controlled velocity pairs and 1,176 Hunter Mine pursuits from recordings. The winner is a result of this bot match. Original server match results are unavailable."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13530,6 +13530,10 @@
     {
       "at": "2026-12-26T23:42:56Z",
       "what": "Now: Check the linked fallback route while measuring browser agreement."
+    },
+    {
+      "at": "2026-12-27T00:20:55Z",
+      "what": "Imported 3 items from tl-fallback-1304.json (3 updated): Both Escape Run routes passed for all four ship classes. The natural Crown replay is covering each 30-second join."
     }
   ],
   "playtest": {
