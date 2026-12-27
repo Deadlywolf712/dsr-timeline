@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T13:25:02Z",
+  "updated": "2026-12-27T13:57:29Z",
   "now": {
     "at": "2026-12-27T13:25:02Z",
     "text": "The new capture tests passed. Both CPUs agree on 46,410 simulation checks. Tracing the Shift Drive collision window and the first changed replay fields. Main stays at Landing 85 and the public playtest stays on Build 102."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The integrated local simulation candidate passed all 1,339 cases in 135 test files and both TypeScript checks. The 9900X and Xeon produced the same result on all 46,410 simulation checks. A verified backup preserves the candidate.",
+      "state": "The Windows check resumed and completed 12 of 16 full match replays. The browser run and the final integrated retest still need to finish. Main remains on Landing 85 and the public playtest on Build 102.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Main remains on Landing 85 and the public playtest is Build 102. The earlier Windows browser verification is waiting for desktop capacity. The new candidate still needs its changed reference recordings explained and the browser checks completed."
+      "detail": "The 9900X and Xeon produced identical recordings. The opening difference came from 11 AI wall markers across three maps. Resetting only those markers restored all three previous starting signatures. The 24-seat control needed no changes. Commands throughout all 14,660 updates stayed identical."
     },
     {
       "id": "net-recovery-contact",
@@ -5694,9 +5694,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "A paired 9900X simulation check of the crew and contact changes showed a median CPU ratio of 1.000 in Conquest across 16 rounds. The updated median was 1.96 ms per update with a 99th percentile of 7.93 ms.",
+      "state": "Two matching 12-versus-12 Conquest runs agreed on 2,372,400 pilot input words and both saved endpoints. No step in either set of 2,400 measured updates crossed 16.67 ms. The slowest uninstrumented step was 9.49 ms.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "One of 4,800 Conquest updates exceeded 16.67 ms and reached 18.49 ms. The other two combat runs’ CPU ratios were 0.994 and 0.981. All three medians fell inside the corresponding repeated-baseline spreads. This check excludes browser, rendering and network delivery."
+      "detail": "The measured collision collector took 1.42 ms per update and motion integration and publication took 0.64 ms. A separate 300-update check counted 150,249 integrated bodies. Of these, 113,293 were asteroids. Hardware load and profiling affect timing. This is simulation only."
     },
     {
       "id": "rules-independent-recheck",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The expanded check passed all 381,041 comparisons in 65 groups. These include 354,479 comparisons with recorded engine observations. The associated 210 files ran 2,274 tests.",
+      "state": "New captures now release opposing leaders and apply team changes before pilot orders. A paid outpost squad receives its level immediately and installs equipment on the next member turn. The review candidate passed all 200 checks in 30 files and both TypeScript checks.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "New checks outside that set exposed 13 capture cases. Escort captains could keep a squad for one extra update and a base could block the new owner’s fire. Applying the ownership change before pilot commands passed 191 tests across 28 files and both type checks. Additional controls cover respawn clocks and same-team recaptures."
+      "detail": "The source check resolved 15 commandable squads and 47 platform squads. One relay contains 13 recorded outputs with just one live receiver. Keeping the stored links separate from the active targets caught a test error. Discovery and visiting-crew awards are still under review."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Twelve original-engine Shift Drive scenes showed the ship and shield moving immediately. Short casts at the landing point first hit on the next physics update. Follow-up shots through both locations can hit during the jump.",
+      "state": "In the 12-versus-12 recording, one sector seeker detonated 0.000677 units below the plane. It changed a medium asteroid’s damage from 22.028084 to 22.028008 and changed the spin of two asteroids.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "Nine overlapping moves and three longer moves show why a fixed immunity period would be wrong. In the simulation, one cast currently changes outcome across a grid boundary. The forecast also handles two shooters in a different order from the host. Both questions remain open."
+      "detail": "A focused asteroid check now covers an off-plane explosion and a lethal control. The 11 checks and both type checks passed. The original Windows reader also reproduced all 96 barrier and dome casts, 52 Marksman updates and 20 drone turns."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5815,9 +5815,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Give a respawned ship a fresh collision history",
-      "state": "All four copies of each of five match recordings agreed across two processor types. All 22,140 updates retained the same recorded commands. Duel still matches its prior archive.",
+      "state": "Six first-press and reassignment cases now pass, including closing Start without accidentally respawning, taking an open split-screen seat with a new pad and pressing Enter while the last active device was a pad.",
       "why": "A ship can keep its gameplay identity when its rigid body is replaced. Its old position must not count as a movement by the new ship.",
-      "detail": "The other four matches first differ in the Phalanx wall radar flag. In three network recordings the initial state signature also changed. A separate control now removes that flag alone to isolate any later changes before accepting new recordings."
+      "detail": "The input candidate passed 172 tests in 34 files and both TypeScript checks. The built Chromium Start-menu test also passed on the 9900X. The scanner candidate separately passed 237 checks for hit markers, ownership, expiry and copies. Integration is under review."
     },
     {
       "id": "visit-departure-1227",
@@ -5837,9 +5837,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "Across 76 confirmations of an orbiting defense, the forecast matched the measured pose on every update. A single refresh occurred when the second defender left view on update 79.",
+      "state": "A discarded prediction woke three cargo containers. After restore, all 303 prepared bodies on the next update and 304 on the following three matched the original ordering, events and state. Separate Shift Drive controls cover both shot directions and a first-contact miss.",
       "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "The same refresh occurred with periodic neighbor checks turned off. At that instant the visible list went from two defenders to one. The single-update comparison found no divergent components."
+      "detail": "The orbiting defender tests passed 109 checks. The Shift Drive candidate passed its local 279 checks but two new tests exposed additional issues with terrain and the facing of the shield. Those corrections are being checked separately. The larger original-engine tree capture did not complete."
     },
     {
       "id": "pilot-credit-1227",
@@ -13753,6 +13753,10 @@
     {
       "at": "2026-12-27T13:25:02Z",
       "what": "Now: The new capture tests passed. Both CPUs agree on 46,410 simulation checks. Tracing the Shift Drive collision window and the first changed replay fields. Main stays at Landing 85 and the public playtest stays on Build 102."
+    },
+    {
+      "at": "2026-12-27T13:57:29Z",
+      "what": "Imported 6 items from tl-shift-1339.json (6 updated): Verified outpost equipment timing, the opening replay flags and lost controller presses. Isolated a sector seeker blast and checked the cost of the collision collector."
     }
   ],
   "playtest": {
