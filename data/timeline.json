@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T15:21:07Z",
+  "updated": "2026-12-27T16:14:05Z",
   "now": {
     "at": "2026-12-27T15:21:07Z",
     "text": "Landing 86 release testing continues. The public game is Build 102. Separate tests cover returning shields, delayed impacts, escort replacements and late pilot credits."
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Main is Landing 86. Ten of the 21 release test groups have finished, all passing. Build 102 remains live. The latest service check confirmed the sign-in gate and the Rust WebTransport gateway.",
+      "state": "Landing 86 is on main and Build 102 remains live. The first 17 completed groups in the 21-part release suite all passed. Packaging and the next Windows replay are waiting for a quiet stretch on the desktop.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The next combined review contains 17 groups of changes. All seven overlapping source and test files were checked for lost edits. A separate backup preserves that candidate. Its 69-file and 213-file test runs are distinct from the release suite."
+      "detail": "The separate integration candidate passed all 577 checks in 69 files and both TypeScript checks. Another 213 files are queued for that candidate. Those results stay separate from the Landing 86 release suite."
     },
     {
       "id": "net-recovery-contact",
@@ -5714,9 +5714,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The replay checker can now show the first affected ships, physical objects and damage events. It reproduced independent changes at updates 2,125, 2,535 and 4,550. The middle change only moved four Service Drones in the saved row order.",
+      "state": "The 17-group candidate replayed five archived matches and four input streams. All 22,140 archive updates and 14,660 network observations matched the previous candidate. We also checked all 241 embedded state checks.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "A measured sector mine and a separate outpost mine changed asteroid motion at different heights. The other differences were tied to the drone order and two wall rules. The diagnostic controls recovered 22,140 prior archive updates and 14,660 network updates. This comparison ends at the previous combined review, before the 17 new groups."
+      "detail": "The recorded inputs include two scripted pilots in Split Screen and a 24-ship fight. None of the recorded pilot button words presses Interact. That leaves player ore deposits to focused tests. A new replay control compares the Yard on capture with and without that button."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5725,9 +5725,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The home result and physical warp core now have separate tests. The old test expected a forced late loss to leave the ship in the region. The original changes the ship state while preserving the player's already settled result.",
+      "state": "A private farm can assign a temporary ship before a pilot’s loadout arrives. The unfinished-join test reproduced loss of a purchased core when the crew warped during that interval. The correction is being checked across two interrupted joins and a shared screen.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The new replay tests cover both destruction orders and checkpoint restores. In separate linked crew testing, a paid upgrade could briefly show three replacement escorts for one vacancy. The updated prediction passed 27 focused checks on the test server. The direct Discovery spawner is still under review."
+      "detail": "A separate 42-test run passed the delayed escort and departure checks. A battery can turn neutral before its parent leaves while returning squad members still belong to the capital team. A new check uses the actual 80-second Discovery timer alongside the shared 120-second timer."
     },
     {
       "id": "ui-second-computer",
@@ -5747,9 +5747,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Three contact tests reproduced a stale response when a Bulldog shield dropped and returned before the next physics update. The grenade’s horizontal velocity was 44.22 versus 53.52 with a fresh contact. The proposed fix clears only the reactivated collider.",
+      "state": "A returning Bulldog shield reused the previous impact in three glancing cases. Clearing the reactivated shape’s old contacts matched the fresh-contact control in all three. The update-36 case restored the grenade’s horizontal velocity from 44.22 to 53.52.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "Separate fixed-probe tests confirmed that activating a shield must wake nearby resting objects. All 368 checks in that run passed. The new Vindicator test distinguishes a direct hit at launch height from the queued blast after motion. Its 69 tests passed. The height is computed from the original solver settings."
+      "detail": "A second test reproduced the error with a real Marksman hit and nearby Fabrication repair. Mixed-shape controls still need verification. A Vindicator hull corner also exposed a difference at the exact 32-bit depth cutoff. That case checks why a contact is kept or reselected."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5758,9 +5758,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "A pilot who left during the last accepted input could lose the credit for a final ore deposit in placement, or inherit a bot’s medal. The proposed correction keeps the eligibility decision at disconnect and records the last input actually played.",
+      "state": "All 191 checks for the hidden-seat candidate passed. Loading pauses the 30-second grace on a live refresh. An actual drop and return starts a fresh grace. Repeated load notices cannot extend it.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "Five earlier reward tests and two placement cases reproduced errors before their respective fixes. The final run passed 135 checks across six files. A separate 30-second tab-cover test is checking the distinction between loading a replacement page and returning after a genuine disconnect."
+      "detail": "The tests distinguish the retained seat, a bot covering the ship, a visible pilot returning, opponents still flying and the separate visiting crew. A separate sender-order check found that input can leave a direct connection before the host receives the return notice. Verification of that correction is pending."
     },
     {
       "id": "net-delay-steps-1224",
@@ -5813,9 +5813,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Keep Service Drone impacts aligned through prediction corrections",
-      "state": "The mesh query matched all 674 measured positions at full beam range. Its allocation tests reported zero bytes per call in all 240 windows across two build formats and both test orders.",
+      "state": "The next contact revision changed 9,806 of 14,660 recorded updates. Its 338 drone corrections all overlap earlier changes. The three revisions carry identical commands on every update. No additional changes came from merging the corrected match-end test.",
       "why": "A shield hit near maximum range can display exactly the same beam length as a miss. A correction could hide the impact or leave a flash on a target the drone missed.",
-      "detail": "A separate check reproduced a dropped effect when a beam hits a wing outside a raised shield. The first fix passed the wing and correction tests. Extra cases for overlapping targets and both hit orders are in review."
+      "detail": "The release branch still needs its own four-engine replay record. An earlier Linux comparison checked 249 samples each on Node, Chromium and Firefox. The Windows run will check every update, including WebKit."
     },
     {
       "id": "ship-return-contact-1227",
@@ -13794,6 +13794,10 @@
     {
       "at": "2026-12-27T15:21:07Z",
       "what": "Now: Landing 86 release testing continues. The public game is Build 102. Separate tests cover returning shields, delayed impacts, escort replacements and late pilot credits."
+    },
+    {
+      "at": "2026-12-27T16:14:05Z",
+      "what": "Imported 6 items from tl-campaign-1343.json (6 updated): Updated Landing 86 tests, separated the next 17-group candidate and documented verified replay coverage and untested interactions."
     }
   ],
   "playtest": {
