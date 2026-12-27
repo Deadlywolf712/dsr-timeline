@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T07:49:21Z",
+  "updated": "2026-12-27T08:24:35Z",
   "now": {
     "at": "2026-12-27T07:49:21Z",
     "text": "Check armor hits across the fleet and measure the cost of correcting drone contacts."
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The combined follow-up passed 1,953 tests in 176 files. The 364,233 comparisons include 337,671 original measurements. All 48 accepted differences on Engineer armor remain accounted for.",
+      "state": "The first periodic dose now counts both eligible contributors when two pilots apply equally strong burns or corrosion after the status pass. Both original failures were reproduced before the fix.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The rules suite now checks visible and held Service Drone contacts. Five representative matches were recorded twice on each test server. All recordings agreed between machines. The wider simulation checks overlap this suite."
+      "detail": "Five tests passed, including the first shared burn during a complete Conquest update. The Escape Run visitor presentation passed 47 tests in five files. The reviewers are checking repeated beam use and return after a disconnect. These changes are under test before integration."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Exposed armor matched all 1,796 recorded queries, 516 grazing variations and 1,920 separate aim checks on two hulls. Nine apparent direction differences were signed zeros. Those also match now.",
+      "state": "All 14,400 armor rays across 15 ships matched the original hit, distance, contact point and direction. The same checks passed on 1,796 match queries and 516 grazing variations.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "One preview in a recorded match missed the edge but changed no damage in that replay. Moving the launch close enough to reach it in one update exposed 27 missed hits in 195 deliberately narrow trials. The candidate matched all 195 decisions from the original distances and all 76 impact positions and directions. The simulated bullets dealt four damage on each recovered hit."
+      "detail": "In 195 deliberately close shots, the old path missed 55 hits across three updates. The candidate recovered 27 immediately and 28 one update later. All 381 original queries agreed and no shot damaged a target twice. A physical contact fix is also under test. Main remains on Landing 85."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5804,9 +5804,31 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Keep Service Drone impacts aligned through prediction corrections",
-      "state": "A separate check of exposed hulls matched the original on 379 hits and 295 misses. The display retained every valid contact and dropped every miss in that set. Performance verification remains open.",
+      "state": "The mesh query matched all 674 measured positions at full beam range. Its allocation tests reported zero bytes per call in all 240 windows across two build formats and both test orders.",
       "why": "A shield hit near maximum range can display exactly the same beam length as a miss. A correction could hide the impact or leave a flash on a target the drone missed.",
-      "detail": "A flat hull check dropped 143 of 357 simulated hits close to the end of the beam. The original checked the plane crossing before rounding and accepted 22 additional hits. The experimental query now agrees on all 674. The previous zero allocation result covers shields and the older hull check. The new mesh path needs a fresh measurement."
+      "detail": "A separate check reproduced a dropped effect when a beam hits a wing outside a raised shield. The first fix passed the wing and correction tests. Extra cases for overlapping targets and both hit orders are in review."
+    },
+    {
+      "id": "ship-return-contact-1227",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-27",
+      "size": "medium",
+      "title": "Give a respawned ship a fresh collision history",
+      "state": "The issue reproduced with both storage modes. The candidate now forgets the old position before respawn and keeps movement by a continuing ship.",
+      "why": "A ship can keep its gameplay identity when its rigid body is replaced. Its old position must not count as a movement by the new ship.",
+      "detail": "Separate tests covered a restored copy, handle reuse, a surviving partner and a real position change. The optional native hull comparison also had stale support after a component reset. With both changes, 27 tests in four files and both type checks passed."
+    },
+    {
+      "id": "visit-departure-1227",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-27",
+      "size": "medium",
+      "title": "Show the departing crew its own result during a live invasion",
+      "state": "A separate visitor result now applies during the departure countdown. The regular match keeps its own winner and clock.",
+      "why": "The crew can finish its jump while the two home teams continue playing. The camera, launch controls and result cues must follow the right team.",
+      "detail": "The focused checks covered jumps 2, 4 and 6, both home teams, spectators, loss of control, screen fade, sound cues, camera focus, network visibility and removal. The change is awaiting combined checks."
     }
   ],
   "log": [
@@ -13637,6 +13659,10 @@
     {
       "at": "2026-12-27T07:49:21Z",
       "what": "Now: Check armor hits across the fleet and measure the cost of correcting drone contacts."
+    },
+    {
+      "at": "2026-12-27T08:24:35Z",
+      "what": "Imported 5 items from tl-parallel-1325.json (2 added, 3 updated): Confirmed original armor hits for the whole fleet. Reproduced and tested fixes for respawn motion, first burn credit, and the departing crew view."
     }
   ],
   "playtest": {
