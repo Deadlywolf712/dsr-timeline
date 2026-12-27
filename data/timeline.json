@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T04:00:21Z",
+  "updated": "2026-12-27T04:28:20Z",
   "now": {
     "at": "2026-12-27T04:00:21Z",
     "text": "Check rotated shields and ray distances against original physics while the frozen release waits for desktop memory."
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "A shot at the edge of a Marksman shield could land one update early or late. Six of 744 deliberately close calls disagreed with the original. A separate prototype matches all 744 distances and damage decisions.",
+      "state": "All 14,400 ray checks on the 15 playable shields matched the original, including impact positions and directions. All 744 timing checks and 97 shots ending on a shield boundary also matched.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "In four recordings the shield intersection change moved impact coordinates and beam lengths on 1,012 of 14,660 updates. Health, movement and match outcomes stayed the same. The broader ray-distance change is still under review. Earlier mine checks covered 804 velocity pairs and 1,176 Hunter pursuits. Reverting both mine fixes recovered the prior bot winner and all 25 ticket samples in Crown."
+      "detail": "The six early or late hits now land on the correct update. The combined branch passed 1,071 tests in 68 files. Fresh AI decisions exposed a second difference. The drone controller now matches 448 original responses, up from 284. In 24 cases the old version chose the wrong direction or kept an earlier one. These are targeted tests. Full match and release verification are separate."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -13578,6 +13578,10 @@
     {
       "at": "2026-12-27T04:00:21Z",
       "what": "Now: Check rotated shields and ray distances against original physics while the frozen release waits for desktop memory."
+    },
+    {
+      "at": "2026-12-27T04:28:20Z",
+      "what": "Imported 1 items from tl-batch-1318.json (1 updated): Verified shield crossings and found a second discrepancy in the way AI ships react to incoming fire. Kept the release separate."
     }
   ],
   "playtest": {
