@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T11:27:55Z",
+  "updated": "2026-12-27T11:54:28Z",
   "now": {
     "at": "2026-12-27T11:27:55Z",
     "text": "Check final warp decisions, late farm deposits, elevated station shapes and combined replay evidence."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Six groups of simulation and network work passed 2,030 tests in 188 files together, with no skips and both TypeScript checks clean. The local review branch is backed up. Main remains on Landing 85 and Build 102 is live.",
+      "state": "The expanded rules run passed all 2,113 tests across 204 files. Six combined gameplay and network changes also passed a separate 2,030-test selection. Main remains at Landing 85 and public Build 102 is unchanged.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Checked the 12 places where changes touched the same files. The integrated branch still needs the complete recording comparison and the Windows browser run. The build list below only counts completed landings."
+      "detail": "The two Linux test machines match at all 46,410 simulation checkpoints. Both recorded the same matches twice, with the same player actions. Four archived recordings differ from the previous version. Comparing the first changes in those matches and finishing browser verification remain open."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "Rechecked the 30 wreck ore sources and the 244 sector mine timers. Both the visible crystal and its original stationary generator now have controls. A separate Guardian test found that the interval for the next wave could use the wrong update.",
+      "state": "The rule checker now includes 65 groups and 381,041 individual comparisons. All passed, including 354,479 original-engine comparisons. Added 96 wall and dome rays and 28 more gameplay test files to the full sweep.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The tests place a collector just inside or outside reach and compare each spawned pickup. A sector mine destroyed in a physical contact starts its timer earlier than one destroyed after the timer ran. The 90-second home mine controls remain separate."
+      "detail": "Both hosts verified that only the launch orientation change was needed to reproduce the prior stock Conquest recording in a controlled replay. The first changed sample is update 902. The older recording and the new one have the same event stream and random sequence."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5716,9 +5716,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "A destroyed visiting battery left a wreck that a home defense effect could remove prematurely. The corrected checks preserve the wreck while a nearby valid target still dies. The client’s final warp decision has a separate timing issue under review.",
+      "state": "The client could show an escape after the server destroyed the core. The fix passed 95 checks including a final capture earlier in the same update and a late notice delivered before the frame reached the screen.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The server destroyed the core on the same update that the client showed an escape. Tests distinguish a preceding death, a destruction on the final update and a death unrelated to the core. The surviving crew’s return to the next private farm is under test."
+      "detail": "The cases cover both a private run and a real visiting crew on the test server. Surviving batteries can refill a due turret ring after a home falls even though the drive is frozen. We are checking the height of a moving core in the player’s short prediction."
     },
     {
       "id": "ui-second-computer",
@@ -5749,9 +5749,9 @@
       "since": "2026-12-23",
       "size": "medium",
       "title": "Keep an active seat through a delayed departure or service outage",
-      "state": "Six simulated pilots kept the ships and upgrades they chose through three private hosts and three separate Conquest battles. One disconnected during the first invasion and recovered the same purchases at the next host.",
+      "state": "Two pilots survived an invasion and rejoined the next farm with their seats reversed. The record transferred 395 ore. A deposit to 400 after the decision stayed in the old battle. The signed report now retains each pilot’s earned level and flight time.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "The test checked the account order after each jump, one result per host, and the original players after each invasion. A second run kept jumps two and three on one private host when no match accepted the crew. The 65 checks used the real match server with a test service and shorter timers. A full online crew playthrough is still open."
+      "detail": "Seven additional tests failed before the report change. All 121 in the follow-up run passed. The report test uses a local backend double and checks who is credited after a late burn or projectile. Permanent account awards are outside this test."
     },
     {
       "id": "net-delay-steps-1224",
@@ -5815,9 +5815,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Give a respawned ship a fresh collision history",
-      "state": "A friendly probe could start cloaking a replacement ship one update late. A hit from an earlier weapon could also be rejected before the new ship had activated protection. The launch candidate passed 314 checks in 18 files.",
+      "state": "The Discovery and Exploration runs now use one timer per Hunter template. Eight of the new tests reproduced incorrect replacement timing. The follow-up passed 113 checks, including all six jump positions.",
       "why": "A ship can keep its gameplay identity when its rigid body is replaced. Its old position must not count as a movement by the new ship.",
-      "detail": "Additional tests ran the full protection countdown in both tutorials, Freeplay and a crew that waited for its real launch wave. A separate test distinguishes a lethal burn in the first update from one just outside the lethal threshold. Station effects after the result are under review."
+      "detail": "The tests distinguish a physical defeat before the timer runs from a later shot. They also require a replacement that has already spawned to receive a hit on that update. Shorter patrol timers and the order of Discovery stage triggers are still being measured."
     },
     {
       "id": "visit-departure-1227",
@@ -5837,9 +5837,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "With the client fix alone a lost weapon row delayed normal recovery from update 42 to update 60. The server change sends the pilot’s new loadout on 42. It passed all 83 client and peer checks.",
+      "state": "The new capture checks used complete and filtered updates. A reliably destroyed pilot or device no longer takes or blocks an outpost on a later update. A vote earned earlier on the death update still counts.",
       "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "For each split-screen pilot, repeated loss lasted 80 updates. A held first update and the dropped partials no longer stalled prediction at its lead limit. A separate healthy player received identical packets and supplied identical controls with or without the other connection’s backlog."
+      "detail": "A direct test found that the local prediction can keep an open warp core at its resting height. A simple position copy corrected that contact but caused 1,285 extra replay steps at a six-update lead. A separate change is being measured before adoption."
     },
     {
       "id": "pilot-credit-1227",
@@ -13729,6 +13729,10 @@
     {
       "at": "2026-12-27T11:27:55Z",
       "what": "Now: Check final warp decisions, late farm deposits, elevated station shapes and combined replay evidence."
+    },
+    {
+      "at": "2026-12-27T11:54:28Z",
+      "what": "Imported 6 items from tl-crew-1333.json (6 updated): Expanded the rules sweep, verified the crew report and final warp decision, and measured replay work during core movement."
     }
   ],
   "playtest": {
