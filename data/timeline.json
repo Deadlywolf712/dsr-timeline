@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T16:39:20Z",
+  "updated": "2026-12-27T17:15:54Z",
   "now": {
     "at": "2026-12-27T16:39:20Z",
     "text": "Landing 86 passed all 21 release groups with 29,007 tests passed and zero failures. Build 102j is live. We are checking two longer Cross matches on the next candidate."
@@ -4913,7 +4913,7 @@
       "title": "Verify the next simulation revision",
       "state": "Landing 86 passed all 21 release groups. Across 2,918 files, 29,007 tests passed and none failed. All 192 skips have the same counts in the same 45 unchanged files as Landing 85.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Both TypeScript checks passed. All 46,410 simulation checks matched. The five recorded matches were each generated twice and matched the saved gameplay. The package still needs its own checks. Build 102j remains live."
+      "detail": "Both TypeScript checks passed. All 46,410 simulation checks and five recorded matches matched. The separate 17-group candidate passed 2,464 tests in 282 files. Packaging on the desktop still needs spare CPU and memory. Build 102j remains live."
     },
     {
       "id": "net-recovery-contact",
@@ -5670,9 +5670,9 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "Two pilots each lost a purchased upgrade if a private farm jumped before their ship selections arrived. The fix preserved both purchases through the interrupted handoff and passed all 22 focused tests.",
+      "state": "An interrupted farm jump could take one paid upgrade from each pilot. The fix and crew reconnect changes passed 259 tests, then 354 tests including the host, reservation expiry, and the last eligible ticket boundary.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
-      "detail": "The host checks the earlier crew record only for an unfinished load. Signed split-screen seats and retry are included. A visiting crew reconnecting after a transport failure has a separate ordering risk when the client declares itself loaded immediately. That path is being tested."
+      "detail": "A simulated six-jump run used two local pilots with different purchases. Only one omitted a Bulldog and recovered the point. Both kept the correct upgrades at relaunch. The test supplied initial XP and shortened warp timers. A public crew session remains separate."
     },
     {
       "id": "art-polish-ships-outposts",
@@ -5714,9 +5714,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The next integration matched all 22,140 archive updates and 14,660 network observations. The longer simulation suite found 139 changed checks out of 46,410. All are in two Cross scenarios. Both event histories still match.",
+      "state": "All 139 changed checks in the two longer Cross matches trace to captured defenses changing teams earlier. The two CPUs agree on every one of the 46,410 checks. Delaying only the ownership update restores the whole prior result but fails ten targeted tests.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Health first changes at update 1,980. In the Comet scenario the first differences include status, entity allocation and trail history at update 3,600. The earlier nine recordings do not exercise these paths. A separate Yard replay now covers a deposit during a capture and both weapons firing."
+      "detail": "Nine units stopped refreshing friendly detection timers on capture. Two Sensor Relays granted the 300-point bonus to three ships each on the correct update. This also changed internal numbers assigned to status effects and one trail. The measured trail coordinates and event histories matched."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5747,9 +5747,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "A returning Bulldog shield reused the previous impact in three glancing cases. Clearing the reactivated shape’s old contacts matched the fresh-contact control in all three. The update-36 case restored the grenade’s horizontal velocity from 44.22 to 53.52.",
+      "state": "A new comparison matched all 38,550 recorded motion values across 124 multi-body collision scenes in both creation orders. It checks the first shared contact and two following updates. The Vindicator steering checks passed alongside it.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "All 79 checks in 16 files passed for the revised contact logic, including a Marksman hit, a Fabrication repair and a drone keeping its armor contact when only the shield reopened. The Vindicator corner checks cover the exact 32-bit depth cutoff. Registration after a Shift is under separate review."
+      "detail": "The tests include all moving bodies, including free-motion controls. The separate shield fix passed 94 tests, then 72 checks including copied contacts, two simultaneous Shifts and a real repair pulse. Only the shield changes after it returns. Unrelated armor contacts stay in place."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5760,7 +5760,7 @@
       "title": "Keep an active seat through a delayed departure or service outage",
       "state": "All 191 checks for the hidden-seat candidate passed. Loading pauses the 30-second grace on a live refresh. An actual drop and return starts a fresh grace. Repeated load notices cannot extend it.",
       "why": "A short network failure or slow response must not take a ship away from its current pilot.",
-      "detail": "The direct input worker could send before the return notice. Its fix passed 71 checks. On linked pages a quick Fire press could disappear when the client clock skipped an input. The combined input fixes passed 141 checks and both TypeScript checks. The pilot now fires once at the next target."
+      "detail": "On a bot takeover, the client could show 45 ore deposited when the server had accepted 30. The corrected forecast matched the held bot requests and the pilot’s first input. A second local pilot still has independent controls. Reassignment while the tab is hidden is under review."
     },
     {
       "id": "net-delay-steps-1224",
@@ -13810,6 +13810,10 @@
     {
       "at": "2026-12-27T16:39:20Z",
       "what": "Now: Landing 86 passed all 21 release groups with 29,007 tests passed and zero failures. Build 102j is live. We are checking two longer Cross matches on the next candidate."
+    },
+    {
+      "at": "2026-12-27T17:15:54Z",
+      "what": "Imported 5 items from tl-contact-review-1346.json (5 updated): The 139 replay differences are accounted for. The new collision comparison matched the original across both creation orders. Private crew tests now cover upgrades through all six jumps."
     }
   ],
   "playtest": {
