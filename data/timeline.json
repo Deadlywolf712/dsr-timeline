@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T11:54:31Z",
+  "updated": "2026-12-27T12:57:58Z",
   "now": {
     "at": "2026-12-27T11:54:31Z",
     "text": "Verify the next combined crew and simulation changes, check Discovery stage order and measure the moving warp core."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The expanded rules run passed all 2,113 tests across 204 files. Six combined gameplay and network changes also passed a separate 2,030-test selection. Main remains at Landing 85 and public Build 102 is unchanged.",
+      "state": "The local crew and station branch includes updated Conquest and Freeplay reference results. A second verified backup preserves the combined changes. Main is still on Landing 85. Build 102 is the public playtest.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The two Linux test machines match at all 46,410 simulation checkpoints. Both recorded the same matches twice, with the same player actions. Four archived recordings differ from the previous version. Comparing the first changes in those matches and finishing browser verification remain open."
+      "detail": "The latest larger run passed 1,429 of 1,430 tests. The remaining opening hash was isolated to the radar flag on the Phalanx wall. Reversing that flag alone restored all 1,201 previous hash pairs on both CPUs. The 83-test follow-up passed. The combined retest and earlier Windows browser run are still open."
     },
     {
       "id": "net-recovery-contact",
@@ -5694,9 +5694,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Measure all five simulation changes together",
-      "state": "With JavaScript optimization active, three repeats per version showed 23.3% and 23.0% less temporary prediction memory. The steering and storage changes passed 397 checks and both type checks.",
+      "state": "A paired 9900X simulation check of the crew and contact changes showed a median CPU ratio of 1.000 in Conquest across 16 rounds. The updated median was 1.96 ms per update with a 99th percentile of 7.93 ms.",
       "why": "The server and predicting clients repeat the simulation. Shorter steps leave more of each frame for other work.",
-      "detail": "The longer replay fell from a median 145.6 to 111.7 MB and the shorter from 79.6 to 61.3 MB. All update and correction counts agreed. Separating distant objective checks from close contacts also helped in a focused stress case. The extra rounding changes remain outside the game."
+      "detail": "One of 4,800 Conquest updates exceeded 16.67 ms and reached 18.49 ms. The other two combat runs’ CPU ratios were 0.994 and 0.981. All three medians fell inside the corresponding repeated-baseline spreads. This check excludes browser, rendering and network delivery."
     },
     {
       "id": "rules-independent-recheck",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The rule checker now includes 65 groups and 381,041 individual comparisons. All passed, including 354,479 original-engine comparisons. Added 96 wall and dome rays and 28 more gameplay test files to the full sweep.",
+      "state": "The regular checker now has a list command and rejects extra or duplicate archive reports. A live sector lookup replaces the duplicate membership calculation for the 1,080 original sector labels.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Both hosts verified that only the launch orientation change was needed to reproduce the prior stock Conquest recording in a controlled replay. The first changed sample is update 902. The older recording and the new one have the same event stream and random sequence."
+      "detail": "Service Drone crossings and order are under test with both Stinger and Juggernaut. Both use the original host-child spawner setting. The 336-test run passed after the change. Pilot aura checks include entering and leaving on the exact update a Sensor Relay changes hands."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The new moving shield order corrected four of eight timing cases. The carrier now moves its active bubble at its own update, so a pilot earlier in the order can still hit the previous position. The 96 wall and dome recordings are also in the automated comparison.",
+      "state": "The launch check now preserves a negative zero in the recorded rotation and publishes a positive zero in the forward direction. Using the rotation’s sign directly reversed a drone’s first turn. The corrected path passed all 72 measured updates.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "A near and a distant shooter still disagreed in the short client prediction path after the main simulation was fixed. Carrying the match start into that smaller simulation corrected both. The 216 checks also cover when a projected group has no shield or only a station."
+      "detail": "The original Windows motion reader supplied 52 Marksman updates and 20 drone turns. A separate test caught two blasts when a seeker struck on the same tick its fuse expired. With one blast the nearby Juggernaut keeps 50 shields and 200 armor, and the next shot hits its shield."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5815,9 +5815,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Give a respawned ship a fresh collision history",
-      "state": "The Discovery and Exploration runs now use one timer per Hunter template. Eight of the new tests reproduced incorrect replacement timing. The follow-up passed 113 checks, including all six jump positions.",
+      "state": "Discovery now emits its upgrade signal on the original update and fills queued rings on the next spawner visit. The timing and private farm transfer run passed 125 tests across 20 files and both TypeScript checks.",
       "why": "A ship can keep its gameplay identity when its rigid body is replaced. Its old position must not count as a movement by the new ship.",
-      "detail": "The tests distinguish a physical defeat before the timer runs from a later shot. They also require a replacement that has already spawned to receive a hit on that update. Shorter patrol timers and the order of Discovery stage triggers are still being measured."
+      "detail": "The controls include two different core losses around the stage trigger, cancelled purchases, an original-package check, checkpoint restoration, and last-moment deposits through jumps five and six."
     },
     {
       "id": "visit-departure-1227",
@@ -5837,9 +5837,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "The new capture checks used complete and filtered updates. A reliably destroyed pilot or device no longer takes or blocks an outpost on a later update. A vote earned earlier on the death update still counts.",
+      "state": "In the moving warp core test, a six-update lead required 5 extra replay steps instead of 1,285. The forecast refreshed once at a direction change and reused all 855 repeated confirmations. The full case and its controls passed 97 tests and both type checks.",
       "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "A direct test found that the local prediction can keep an open warp core at its resting height. A simple position copy corrected that contact but caused 1,285 extra replay steps at a six-update lead. A separate change is being measured before adoption."
+      "detail": "The projected ship uses the public rise and sink schedule. A shot earlier in the update still sees the old height. A later shot sees the new height. The separate held-target checks now keep a shield when its carrier is outside view and stop it blocking shots after a confirmed death."
     },
     {
       "id": "pilot-credit-1227",
@@ -13737,6 +13737,10 @@
     {
       "at": "2026-12-27T11:54:31Z",
       "what": "Now: Verify the next combined crew and simulation changes, check Discovery stage order and measure the moving warp core."
+    },
+    {
+      "at": "2026-12-27T12:57:58Z",
+      "what": "Imported 6 items from tl-delivery-1335.json (6 updated): Verified a one-blast mine case, a carrier lifetime distinction, corrected launch headings and faster warp-core prediction. Recorded the simulation cost check."
     }
   ],
   "playtest": {
