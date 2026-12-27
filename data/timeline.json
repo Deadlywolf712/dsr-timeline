@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T06:38:20Z",
+  "updated": "2026-12-27T07:25:39Z",
   "now": {
     "at": "2026-12-27T06:38:20Z",
     "text": "Verify the drone changes across processors and check exposed armor from recorded battles."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 85 is on main and Build 102 is live. Six of 16 complete Windows replay runs for the next release are saved. Desktop memory pressure has paused the remaining checks.",
+      "state": "Landing 85 remains on main and Build 102 is live. The combined follow-up passed 3,743 tests across 239 files, both type checks and five recorded matches. The Windows replay check remains open.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The following shield and steering changes are being tested separately. Across seven scenarios the simulation restored 910 network checkpoints and matched the following 54,600 updates. The Linux results are in. WebKit on Windows remains part of the release check."
+      "detail": "The Xeon matched all 14,660 updates. Node, Chromium and Firefox on Linux agreed at 249 checkpoints each. Seven scenarios restored 910 checkpoints and matched the next 54,600 updates. The earlier release still has six of 16 full Windows runs saved while desktop capacity is tight."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The expanded checker passed 1,949 tests across 175 files. A broader Freeplay test found a changed turn on update 806. Both servers reproduced the change and confirmed that restoring just the old direction calculation restores the earlier match.",
+      "state": "The combined follow-up passed 1,953 tests in 176 files. The 364,233 comparisons include 337,671 original measurements. All 48 accepted differences on Engineer armor remain accounted for.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "There are 364,233 comparison cases, including 337,671 original measurements. The 48 deliberate Engineer armor differences remain unchanged. The default Freeplay settings and starting world match. Only seed 41 of the two Freeplay checks needed an updated reference."
+      "detail": "The rules suite now checks visible and held Service Drone contacts. Five representative matches were recorded twice on each test server. All recordings agreed between machines. The wider simulation checks overlap this suite."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The ship and probe now agree with the original in 160 close calls, including both registration orders. The earlier approach chose the wrong target in six. All 14,400 playable shield checks also match.",
+      "state": "One of 1,796 exposed armor queries from recorded play disagreed on a hit. It was a look-ahead check on Cross at update 647. Replaying that single result changed no damage, movement or messages.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "A hit limits the next query before rounding. This matters when two impacts are separated by a few float steps. The controller still matches 448 original controls and 15,425 decisions from four recorded matches. Isolated checks exercise deliberately difficult cases, so the counts do not estimate a live error rate."
+      "detail": "The experimental mesh calculation now matches every hit, distance, point and normal in the recorded queries and 516 variations around that grazing shot. A separate 960-case grid agrees on the hit and distance but has nine surface directions under review. This work is separate from the combined follow-up."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5804,9 +5804,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Keep Service Drone impacts aligned through prediction corrections",
-      "state": "The gun and the contact check agree in 3,361 boundary trials. The original ray manager confirmed a genuine full-range hit and a nearby miss. The updated checks measured zero temporary bytes per call in 240 allocation test windows.",
+      "state": "The corrected drone contacts passed the combined simulation checks. The engine and display agree in 3,361 boundary trials. Both test servers agree on every recorded beam change.",
       "why": "A shield hit near maximum range can display exactly the same beam length as a miss. A correction could hide the impact or leave a flash on a target the drone missed.",
-      "detail": "The earlier version dropped 30 real contacts in the boundary trials. Reusing the original shield calculation fixed the contact but allocated about 225 bytes each time. The revised version uses separate work space for display checks. Full replay verification is still in progress."
+      "detail": "Out of 14,660 updates, 338 changed only in the stored beam length and the X or Z coordinate of events. All inputs, damage and movement stayed the same. The original ray manager confirmed 12 endpoint cases. The display path still allocates zero bytes per call across 240 measured windows."
     }
   ],
   "log": [
@@ -13621,6 +13621,10 @@
     {
       "at": "2026-12-27T06:38:20Z",
       "what": "Now: Verify the drone changes across processors and check exposed armor from recorded battles."
+    },
+    {
+      "at": "2026-12-27T07:25:39Z",
+      "what": "Imported 4 items from tl-batch-1322.json (4 updated): Verified the combined branch on two processors. A separate armor study recovered a grazing ray and isolated its effect over all 3,600 updates."
     }
   ],
   "playtest": {
