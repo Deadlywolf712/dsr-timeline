@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T12:58:01Z",
+  "updated": "2026-12-27T13:25:01Z",
   "now": {
     "at": "2026-12-27T12:58:01Z",
     "text": "Verify the combined simulation, moving barriers, drones and private crew reports while the Windows browser run waits for headroom."
@@ -4902,9 +4902,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The local crew and station branch includes updated Conquest and Freeplay reference results. A second verified backup preserves the combined changes. Main is still on Landing 85. Build 102 is the public playtest.",
+      "state": "The integrated local simulation candidate passed all 1,339 cases in 135 test files and both TypeScript checks. The 9900X and Xeon produced the same result on all 46,410 simulation checks. A verified backup preserves the candidate.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The latest larger run passed 1,429 of 1,430 tests. The remaining opening hash was isolated to the radar flag on the Phalanx wall. Reversing that flag alone restored all 1,201 previous hash pairs on both CPUs. The 83-test follow-up passed. The combined retest and earlier Windows browser run are still open."
+      "detail": "Main remains on Landing 85 and the public playtest is Build 102. The earlier Windows browser verification is waiting for desktop capacity. The new candidate still needs its changed reference recordings explained and the browser checks completed."
     },
     {
       "id": "net-recovery-contact",
@@ -5705,9 +5705,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The regular checker now has a list command and rejects extra or duplicate archive reports. A live sector lookup replaces the duplicate membership calculation for the 1,080 original sector labels.",
+      "state": "The expanded check passed all 381,041 comparisons in 65 groups. These include 354,479 comparisons with recorded engine observations. The associated 210 files ran 2,274 tests.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Service Drone crossings and order are under test with both Stinger and Juggernaut. Both use the original host-child spawner setting. The 336-test run passed after the change. Pilot aura checks include entering and leaving on the exact update a Sensor Relay changes hands."
+      "detail": "New checks outside that set exposed 13 capture cases. Escort captains could keep a squad for one extra update and a base could block the new owner’s fire. Applying the ownership change before pilot commands passed 191 tests across 28 files and both type checks. Additional controls cover respawn clocks and same-team recaptures."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5738,9 +5738,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The launch check now preserves a negative zero in the recorded rotation and publishes a positive zero in the forward direction. Using the rotation’s sign directly reversed a drone’s first turn. The corrected path passed all 72 measured updates.",
+      "state": "Twelve original-engine Shift Drive scenes showed the ship and shield moving immediately. Short casts at the landing point first hit on the next physics update. Follow-up shots through both locations can hit during the jump.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The original Windows motion reader supplied 52 Marksman updates and 20 drone turns. A separate test caught two blasts when a seeker struck on the same tick its fuse expired. With one blast the nearby Juggernaut keeps 50 shields and 200 armor, and the next shot hits its shield."
+      "detail": "Nine overlapping moves and three longer moves show why a fixed immunity period would be wrong. In the simulation, one cast currently changes outcome across a grid boundary. The forecast also handles two shooters in a different order from the host. Both questions remain open."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5815,9 +5815,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Give a respawned ship a fresh collision history",
-      "state": "Discovery now emits its upgrade signal on the original update and fills queued rings on the next spawner visit. The timing and private farm transfer run passed 125 tests across 20 files and both TypeScript checks.",
+      "state": "All four copies of each of five match recordings agreed across two processor types. All 22,140 updates retained the same recorded commands. Duel still matches its prior archive.",
       "why": "A ship can keep its gameplay identity when its rigid body is replaced. Its old position must not count as a movement by the new ship.",
-      "detail": "The controls include two different core losses around the stage trigger, cancelled purchases, an original-package check, checkpoint restoration, and last-moment deposits through jumps five and six."
+      "detail": "The other four matches first differ in the Phalanx wall radar flag. In three network recordings the initial state signature also changed. A separate control now removes that flag alone to isolate any later changes before accepting new recordings."
     },
     {
       "id": "visit-departure-1227",
@@ -5837,9 +5837,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "In the moving warp core test, a six-update lead required 5 extra replay steps instead of 1,285. The forecast refreshed once at a direction change and reused all 855 repeated confirmations. The full case and its controls passed 97 tests and both type checks.",
+      "state": "Across 76 confirmations of an orbiting defense, the forecast matched the measured pose on every update. A single refresh occurred when the second defender left view on update 79.",
       "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "The projected ship uses the public rise and sink schedule. A shot earlier in the update still sees the old height. A later shot sees the new height. The separate held-target checks now keep a shield when its carrier is outside view and stop it blocking shots after a confirmed death."
+      "detail": "The same refresh occurred with periodic neighbor checks turned off. At that instant the visible list went from two defenders to one. The single-update comparison found no divergent components."
     },
     {
       "id": "pilot-credit-1227",
@@ -13745,6 +13745,10 @@
     {
       "at": "2026-12-27T12:58:01Z",
       "what": "Now: Verify the combined simulation, moving barriers, drones and private crew reports while the Windows browser run waits for headroom."
+    },
+    {
+      "at": "2026-12-27T13:25:01Z",
+      "what": "Imported 5 items from tl-capture-1337.json (5 updated): Verified the combined rule sweep and matched the simulation on two CPUs. Found and tested ownership fixes at the capture boundary. Separated the Shift Drive timing gap from defender visibility."
     }
   ],
   "playtest": {
