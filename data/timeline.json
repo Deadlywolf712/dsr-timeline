@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-27T14:26:47Z",
+  "updated": "2026-12-27T14:40:44Z",
   "now": {
     "at": "2026-12-27T14:26:47Z",
     "text": "Landing 86 is on main. Rust import sources verified. The full release suite is running. The public playtest remains Build 102. Separate work continues on Shift Drive, Discovery and capture timing."
@@ -4609,9 +4609,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Compare the Rust simulation port with the playable game",
-      "state": "Landing 85 is ready for the separate Rust importer. All 326 simulation files and 107 networking files on main matched their committed versions. This adds the tilted outpost reward and the missile impact corrections.",
+      "state": "Landing 86 is available to the separate Rust importer. I verified the contents of all 327 simulation files and 107 network files on main. The new reference covers mine motion, shield timing, crew transfers and the distinction between a destroyed core and a settled result.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
-      "detail": "Keep the TypeScript game available as a reference. The original experiment matched 491,520 outputs in native Rust and WebAssembly. Its faster inner loop had little effect on whole games. The next comparison needs to cover complete matches, including checkpoint restores, contact decisions and scoring."
+      "detail": "The four engines agreed on every update in four matches. A separate Linux host repeated all 14,660 updates. The next port checks should include contact ordering, restored positions and scoring across complete matches. The new Shift Drive reference is still under review."
     },
     {
       "id": "net-playtest-24",
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The Windows check resumed and completed 12 of 16 full match replays. The browser run and the final integrated retest still need to finish. Main remains on Landing 85 and the public playtest on Build 102.",
+      "state": "All 16 Windows match replays passed on Landing 86. The final integration run passed 1,727 tests in 114 files and both TypeScript checks. The full release suite is running in 21 parts. Build 102 is still live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The 9900X and Xeon produced identical recordings. The opening difference came from 11 AI wall markers across three maps. Resetting only those markers restored all three previous starting signatures. The 24-seat control needed no changes. Commands throughout all 14,660 updates stayed identical."
+      "detail": "The verified backup includes main and seven other local branch references. The later simulation review is separate. Its diagnostic controls recovered all 22,140 older archived updates and all 14,660 older network updates by reversing the observed mine heights, drone order and two wall rules."
     },
     {
       "id": "net-recovery-contact",
@@ -5670,7 +5670,7 @@
       "since": "2026-12-21",
       "size": "large",
       "title": "Bring Escape Run pilots back after a dropped connection or a page reload",
-      "state": "The staged Build 103 client passed all 20 steps of the linked local tab recovery test. The pilot closed a flying tab, returned, changed control twice, left the run and resumed at jump three.",
+      "state": "The earlier Landing 77 client passed all 20 linked tab recovery steps in the local test service. A pilot closed a flying tab, returned, changed control twice, left the run and resumed at jump three.",
       "why": "A dropped connection should never erase earned progress, free a seat another pilot is using, or trap the crew in a finished run.",
       "detail": "All four launch attempts worked on the first press. The previous tab lost control as expected. The single missing lobby response followed a successful leave. The host served 232 new and 429 cached batches with zero failures. This used a local test service and accelerated timers."
     },
@@ -5714,9 +5714,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "New captures now release opposing leaders and apply team changes before pilot orders. A paid outpost squad receives its level immediately and installs equipment on the next member turn. The review candidate passed all 200 checks in 30 files and both TypeScript checks.",
+      "state": "A sector mine exploding on the exact capture update hit the wrong team on the old branch. In the corrected simulation the newly allied Juggernaut keeps 200 shields and its opponent drops to 50. Delaying the claim by one update reverses the two results.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The source check resolved 15 commandable squads and 47 platform squads. One relay contains 13 recorded outputs with just one live receiver. Keeping the stored links separate from the active targets caught a test error. Discovery and visiting-crew awards are still under review."
+      "detail": "The test repeats the same 150-damage impact from a restored checkpoint, checks the recipient and verifies that the ten-second refill starts once. The optional replay tool now reports the first changed actor and contact event, separating actual movement from a change in table order."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5725,9 +5725,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "The client could show an escape after the server destroyed the core. The fix passed 95 checks including a final capture earlier in the same update and a late notice delivered before the frame reached the screen.",
+      "state": "The home result and physical warp core now have separate tests. The old test expected a forced late loss to leave the ship in the region. The original changes the ship state while preserving the player's already settled result.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "The cases cover both a private run and a real visiting crew on the test server. Surviving batteries can refill a due turret ring after a home falls even though the drive is frozen. We are checking the height of a moving core in the player’s short prediction."
+      "detail": "The new replay tests cover both destruction orders and checkpoint restores. In separate linked crew testing, a paid upgrade could briefly show three replacement escorts for one vacancy. The updated prediction passed 27 focused checks on the test server. The direct Discovery spawner is still under review."
     },
     {
       "id": "ui-second-computer",
@@ -5747,9 +5747,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "In the 12-versus-12 recording, one sector seeker detonated 0.000677 units below the plane. It changed a medium asteroid’s damage from 22.028084 to 22.028008 and changed the spin of two asteroids.",
+      "state": "The new Shift Drive fixture reproduced 412 original collision decisions and 36 boundary samples. The follow-up simulation candidate passed 333 tests in 36 files and both TypeScript checks.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "A focused asteroid check now covers an off-plane explosion and a lethal control. The 11 checks and both type checks passed. The original Windows reader also reproduced all 96 barrier and dome casts, 52 Marksman updates and 20 drone turns."
+      "detail": "The cases distinguish a moving shield from its previous search bounds, a prior miss, an intervening asteroid, a loose grenade and the order of simultaneous shots. Copied worlds discard the old bounds on the next physics step. Large spatial trees remain an open comparison."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5802,9 +5802,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 102 is live. The new release candidate passed all 24 graphics scenes. The test made 4,172 requests for graphics pipelines and created none after the loading screen lifted. The Rust gateway passed 132 tests plus 24 transport and integration checks.",
+      "state": "The release checkout has moved from Landing 77 to Landing 86. The previous Build 103 package stays inactive. The next package is waiting for free memory and CPU time on the desktop.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "This was a development build of the candidate. The dev server did not serve the production preload list. The packaged release must include it. The older staged Build 103 package only covers Landing 77 and will stay inactive."
+      "detail": "The earlier development check passed all 24 graphics scenes. No new pipeline was built after loading across 4,172 total requests. The Rust gateway passed 132 tests plus 24 transport and integration checks. The new package still needs its own verification, including the production preload list, before a live switch."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -5857,9 +5857,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Keep bot contributions separate when a human takes a seat",
-      "state": "A repair pulse could log an extra 45 points against a field with no health. That case now keeps only the valid repair. Generated station and escort walls also use the correct owner when damage or repair is credited.",
+      "state": "The capital reward candidate passed 364 checks, including departures, public-number reuse, Hunter Mines, rank thresholds and the XP cap. A paid killer cannot collect a second team award for the same action.",
       "why": "The live match can preserve a bot’s action or assist while a new player is loading. Its rewards must go to the correct participant.",
-      "detail": "Tests check the visiting battery, Mining Colony, an outpost and Warden. Two actual Mining Colony walls now produce separate scanner marks. Both involved teams receive them and the third team does not. These records do not grant player kills or XP."
+      "detail": "A final five-ore deposit could also be bundled with 500 Fame for a medal earned by a bot. The local correction preserves the pilot’s actual deposit. Its 105 checks include late turret damage and the end-of-match clock. Individual placement after the final accepted input is under review."
     }
   ],
   "log": [
@@ -13778,6 +13778,10 @@
     {
       "at": "2026-12-27T14:26:47Z",
       "what": "Now: Landing 86 is on main. Rust import sources verified. The full release suite is running. The public playtest remains Build 102. Separate work continues on Shift Drive, Discovery and capture timing."
+    },
+    {
+      "at": "2026-12-27T14:40:44Z",
+      "what": "Imported 8 items from tl-imported-1341.json (8 updated): Aligned the Rust importer and release cards with Landing 86. Added the Shift evidence, end-of-match and capture timing checks, plus replay attribution results."
     }
   ],
   "playtest": {
