@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T12:11:39Z",
+  "updated": "2026-12-28T12:35:48Z",
   "now": {
     "at": "2026-12-28T12:11:39Z",
     "text": "Landing 88 is on main. All 21 groups passed. Testing the next release and tracing the changes in two recorded matches after the Hunter Mine fix. Build 103d remains live."
@@ -4773,9 +4773,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "All 1,856 tests in the 163-file rules check passed on the frozen candidate. Its 60 groups and archive checks covered 349,385 cases, including 322,823 comparisons with recorded original behavior.",
+      "state": "The latest completed comparison covered 381,097 cases in 65 groups. It included 354,535 comparisons with recorded original behavior. All 2,645 tests across 259 files passed on the Landing 89 candidate.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The comparison found no unexpected differences. All 48 accepted differences in the separate equipment archive matched the prior decisions. The release tests also check mine turns and contact order. These counts describe the cases we measured."
+      "detail": "The equipment archive reproduced all 48 approved differences. The counts cover specific cases. Reviewing a previously closed scanner entry found a shutdown window those cases had missed. The next run will cover it."
     },
     {
       "id": "effects-finish-line",
@@ -6020,9 +6020,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Measure the long frame after a late player gets a ship",
-      "state": "The third delayed pilot also kept the original world. Their longest measured frame was 79 ms. A different startup check found the first countdown number could sit almost entirely behind fading text.",
+      "state": "The next local build showed 3, 2, 1 in order in a delayed start with two separate browsers. The late pilot kept the loaded world, waited 550 ms for a new seat and entered the match.",
       "why": "In a two-client test a late player’s connection recovered, then their picture stalled. The first player kept playing.",
-      "detail": "The server still had 178 updates left when the page first received the schedule. The local prediction had 127 left when it displayed it. A correction to keep the first number legible passed 79 checks. A further packaged browser run is pending."
+      "detail": "The first player had 2.92 seconds left on the server clock and 2.50 seconds of visible countdown. The late player's longest measured frame was 91 ms in this forced slowdown. There is still room for improvement."
     },
     {
       "id": "physics-sleep-receipt-1228",
@@ -6064,9 +6064,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Stop an old ship issuing orders after a confirmed death",
-      "state": "A retained pilot could deposit five extra ore, finish a ship change, take an escort squad or spend a banked point. The corrected follow-up passed 164 tests in 19 files and both type checks.",
+      "state": "A delayed client could order an escort to attack a target it already knew had died. It could also report a second death at the sector border. Both fixes passed 93 checks across 14 files.",
       "why": "The client can receive the death before the snapshot that clears the old ship. The death camera still needs that ship’s last image.",
-      "detail": "The first pilot can still recruit escorts on the final live turn. On the next update the squad can go to the second pilot. Team capture XP still accrues after death, but automatic leveling leaves the point available. A new life on the same ship ID can act again."
+      "detail": "The client keeps a valid order on the last turn. A death on border visit 299 cancels the timeout on visit 300. A pilot who survives to 300 still gets a genuine timeout. Earlier tests cover ore, upgrades, ship changes and taking command of a squad."
     },
     {
       "id": "hunter-inactive-1228",
@@ -6074,10 +6074,10 @@
       "area": "rules",
       "since": "2026-12-28",
       "size": "medium",
-      "title": "Stop the Hunter Mine scanner when the mine switches off",
-      "state": "In Crown at update 3,355, a mine became inactive. The old simulation kept it on a threat list. The correction removes it there. The next update changes steering, and later contacts can differ.",
+      "title": "Stop an inactive Hunter Mine from scanning, taking hits or blocking a launch",
+      "state": "All nine changed samples out of 46,410 are accounted for. One records the mine scanner, one records three threat lists, and seven track the two turrets on one ship. An old pilot kept aiming and pressing fire for two extra updates.",
       "why": "An older review assumed nobody could target a mine between its shutdown and deletion.",
-      "detail": "Reverting only the Hunter shutdown changes reproduced every previous simulation comparison and all five recorded matches on the same inputs. The full game ledger now cites the inactive scanner case. The new results are still being checked."
+      "detail": "Replaying the same 12-versus-12 match found three shutdowns. The first two differences vanished after six updates. The third changed a threat list and the subsequent battle. Checking a separate change to stop rotation and damage during that interval before accepting new results."
     },
     {
       "id": "comet-end-1228",
@@ -6089,6 +6089,17 @@
       "state": "An Engineer mine can destroy a molten comet on the same update the comet reaches its fourth contact. The server used to announce two deaths. The revised code announced one for the comet and one for the mine.",
       "why": "The old test kept only the last death time, so it could not detect a second event with the same timestamp.",
       "detail": "A tier III mine leaves the last 14.5 armor for the contact counter. A tier IV mine destroys the comet during the blast. Both paths now keep their event order through checkpoint restoration."
+    },
+    {
+      "id": "seat-call-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "small",
+      "title": "Clear a departed pilot's call for repairs",
+      "state": "Removing a pilot deleted the waypoint but left the public call on the ship. The replacement could inherit the message and lose their first call of the same type.",
+      "why": "Players need to hear a teammate's first call for help. A normal death should preserve the current pilot's call.",
+      "detail": "Reproduced when leaving alive and during the death camera. Testing both departures through a new launch."
     }
   ],
   "log": [
@@ -14227,6 +14238,10 @@
     {
       "at": "2026-12-28T12:11:39Z",
       "what": "Now: Landing 88 is on main. All 21 groups passed. Testing the next release and tracing the changes in two recorded matches after the Hunter Mine fix. Build 103d remains live."
+    },
+    {
+      "at": "2026-12-28T12:35:48Z",
+      "what": "Imported 5 items from tl-inactive-1369.json (1 added, 4 updated): Tracked nine changed samples to mine shutdown and verified the countdown in two separate browsers."
     }
   ],
   "playtest": {
