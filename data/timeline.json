@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T00:47:33Z",
+  "updated": "2026-12-28T01:31:49Z",
   "now": {
     "at": "2026-12-28T00:47:33Z",
     "text": "All 27 joins in the Crown replay matched the server. Landing 86 is on main. Build 102j is live. Current checks cover restored mine contacts and the next browser replay."
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 86 is on main. Build 102j remains live. The review build passed 1,549 tests in 124 files. Combined input and crew follow-up work passed 553 tests in 29 files and both TypeScript checks.",
+      "state": "Landing 86 is on main. Build 102j remains live. Two review fixes for mines and bot steering passed 295 checks and both TypeScript checks together. The next check follows shots already in flight when an outpost changes hands.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The review build matched all 22,140 archive updates and 14,660 input observations. The 60-update probe agreed on Node, Chromium, Firefox and WebKit. The full browser replay for Landing 87 and the next package are waiting for sustained desktop capacity."
+      "detail": "An escort bullet could hit a newly allied player after capture. Two tests reproduced the error before the change. The candidate passed 272 checks in 13 files. We are checking explosions triggered during the same update and what a reconnecting client sees."
     },
     {
       "id": "net-recovery-contact",
@@ -5716,7 +5716,7 @@
       "title": "Test the claim that no original rule is missing",
       "state": "The expanded checker passed 381,041 primary comparisons in 65 groups and 2,514 supplemental tests in 228 files. The helper moved back beside the ship bindings. The generic collision check stayed intact.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "On the latest review build, all 40 checks across 15 extended files passed. The movement reports found no home escort outside its sector on four runs. A Warden bot did cross the five-second limit. Its Plasma Trail steered away from safety for 98 updates. That behavior is under review."
+      "detail": "A restored Seeker mine now clears an expired target. In a separate test a Warden bot made it back inside in 1.13 seconds with the same five-second limit. One of five recorded matches changed. The first difference was a Warden choosing its return path at update 5,811."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5804,7 +5804,7 @@
       "title": "Replay and release checks",
       "state": "Build 102j is still live. The password gate and Rust WebTransport gateway responded correctly. Landing 86 passed the full release suite and all 15 extended files. The next package still needs its own browser and deployment checks.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The earlier development check passed all 24 graphics scenes. No new pipeline was built after loading across 4,172 total requests. The Rust gateway passed 132 tests plus 24 transport and integration checks. The new package still needs its own verification, including the production preload list, before a live switch."
+      "detail": "On the test server with sound on, the two normal-speed Conquest runs of the next simulation averaged 59.84 fps. The slow CPU test still had frames lasting up to 150 ms. The full four-engine replay and a new package are waiting for sustained desktop capacity. No live change."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -13842,6 +13842,10 @@
     {
       "at": "2026-12-28T00:47:33Z",
       "what": "Now: All 27 joins in the Crown replay matched the server. Landing 86 is on main. Build 102j is live. Current checks cover restored mine contacts and the next browser replay."
+    },
+    {
+      "at": "2026-12-28T01:31:49Z",
+      "what": "Imported 3 items from tl-landing-check-1351.json (3 updated): Replayed an out-of-bounds death and traced a team change for bullets already in flight. Both changes are under review. The slow CPU test still shows long frames."
     }
   ],
   "playtest": {
