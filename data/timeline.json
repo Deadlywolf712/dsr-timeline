@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T02:08:35Z",
+  "updated": "2026-12-28T02:56:43Z",
   "now": {
     "at": "2026-12-28T02:08:35Z",
     "text": "Landing 86 is on main. Build 102j is live. Testing shots during capture, hidden shooters and bot routes through deep space."
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 86 is on main and Build 102j is live. A later review build passed 392 checks across 28 files and both TypeScript checks. Those checks cover outpost capture, first-spawn shields, a hidden shooter and two bot steering changes.",
+      "state": "Landing 86 is on main. Build 102j remains live. The server and menu tests now cover two mobile launch points, an invasion and Discovery. A separate handback test held both pilots' first foreground inputs across six missed updates.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The candidate sends the outpost ID with a defender's shot. A client can predict the capture without receiving the off-screen ship. This changes the snapshot layout. The new recording checks and the earlier Landing 87 browser replay are still open."
+      "detail": "The first ownership change matched all 1,274 previous fields on 22,140 recorded updates. A separate comparison of the four network streams reached the host time limit after one match. The remaining streams and the final combined revision still need verification."
     },
     {
       "id": "net-recovery-contact",
@@ -5802,7 +5802,7 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The Landing 87 review passed 1,586 checks across 98 files and both TypeScript checks. The runner skipped 33 optional cases. A separate run passed 70 focused checks, including the historical shape comparison. Browser replay and release packaging are waiting for desktop capacity.",
+      "state": "The Landing 87 suite is running in 19 groups. All 132 Rust gateway tests and the Go gateway checks passed. Four recording checks still require a new browser reference. The live server has not changed.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
       "detail": "On the test server with sound on, the two normal-speed Conquest runs of the next simulation averaged 59.84 fps. The slow CPU test still had frames lasting up to 150 ms. The full four-engine replay and a new package are waiting for sustained desktop capacity. No live change."
     },
@@ -5868,9 +5868,20 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep in-flight shots on the right side during capture",
-      "state": "The tests reproduce the wrong bullet hit and a missile explosion hitting the wrong pilot for 40 damage. The correction preserves the earlier physical impact, the original shooter and shots from other sources. A visible Raider round now agrees with the server before any correction arrives.",
+      "state": "In the review build, the Raider keeps an existing missile lock after capture. A new friendly lock is still refused. A coasting missile refreshes its contacts when its physical team changes. The impulse already applied and another outpost's missile stay intact.",
       "why": "A shot from the captured outpost could hit a new ally. The same mistake could appear on a client after the escort left its view.",
-      "detail": "A five-second test with 24 simulated connections added 14 bytes per player per second on average with no change in packet count. The first snapshot in a separate cropped view grew by 12 bytes. The next update was unchanged. Broader checks are in progress."
+      "detail": "A Scout can fire first even when its shot was created later. Six timing and launch-order controls reproduced the difference between the firing ship's team and the missile's collision filter. Further checks cover a hidden shooter and a replacement escort from the same spawner."
+    },
+    {
+      "id": "crew-launch-order-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep the crew launch list and scanner in agreement",
+      "state": "The crew menu now cycles through registered locations while keeping the nearest default and the mobile shortcut separate. The old farm test chose the second probe when the first was farther away. The revised code passed 56 checks in 10 files, including an invasion.",
+      "why": "The same Next choice could select a different launch point on a farm and in a Conquest invasion. In Discovery, an exact tie could also default to the wrong wave.",
+      "detail": "In Discovery the start probe registers before the ship. Ten cases check the default, explicit choices, one-unit offsets and the long-distance rule. The highlighted scanner marker, menu selection and server choice agreed. These tests stage the launch menu after arrival."
     }
   ],
   "log": [
@@ -13869,6 +13880,10 @@
     {
       "at": "2026-12-28T02:08:35Z",
       "what": "Now: Landing 86 is on main. Build 102j is live. Testing shots during capture, hidden shooters and bot routes through deep space."
+    },
+    {
+      "at": "2026-12-28T02:56:43Z",
+      "what": "Imported 4 items from tl-escort-farm-1353.json (1 added, 3 updated): Reproduced and corrected the farm launch order, Discovery ties and the missile contact after capture. Checked the scanner and the first six missing inputs after handback. These are review changes."
     }
   ],
   "playtest": {
