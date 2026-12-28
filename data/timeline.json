@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T19:41:17Z",
+  "updated": "2026-12-28T19:41:19Z",
   "now": {
     "at": "2026-12-28T19:34:12Z",
     "text": "Landing 89 is on main. Build 104d passed 30,630 tests across 21 groups. Build 103d remains live during the private release check."
@@ -5250,9 +5250,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 89 is on main. Build 104d passed all 21 test groups, including the three earlier failures. The previous build remains live until the hosted checks.",
+      "state": "Build 104d is live from Landing 89. The server was empty at the switch. All 116 hosted checks passed, including a hardware browser launch and the expected refusal of the older transport.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The release has 30,630 passes, zero failures and 199 skips. All 439 simulation and network files were compared with the verified source. The first collision of a new hull, end-of-life actions, Hunter shutdown and crew rank restoration are included in this landing."
+      "detail": "The three linked Escape Run rehearsals ran locally against the packaged build. The hosted smoke test verified the build identity, menu, stored files, worker launch, ship control and active match. The following probe upgrade and retiring shield changes remain separate."
     },
     {
       "id": "net-recovery-contact",
@@ -5756,9 +5756,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "The normal-scheduling repeats drew 59.7 and 59.4 FPS. The busier local tests could still draw at nearly 60 FPS while the world slowed.",
+      "state": "A 52.2 ms frame appeared in 629 observed frames on the hosted build. The page measured 5 ms of work, including 2 ms rendering and 0.38 ms simulation. No frame exceeded 100 ms.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "Under a separate forced slowdown the longest frame was 392 ms. The timestamp was 377 ms old and the queue held the frame before resuming. The age includes possible queue time and cannot be assigned entirely to the browser."
+      "detail": "The trace recorded one skipped display opportunity, a 45.1 ms gap in browser timestamps, no new pipelines or textures, no position snap and no resync. The source of the elapsed delay remains open."
     },
     {
       "id": "net-replay-resting-contacts",
@@ -6141,9 +6141,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The release on main passed all 24 scenes, 75 menu checks and 63 steps across normal Escape Run travel, refresh during transfer and rejoining from another tab.",
+      "state": "Hosted checks finished on Build 104d. The launch received 630 snapshots over 10.49 seconds, rendered 629 frames and kept both workers advancing.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "Both normal CPU scheduling runs passed all 120 local online checks. Seven independent scenarios reproduced 54,600 updates from 910 network checkpoints. Private hosted checks are tracked separately."
+      "detail": "The game rejected a WebSocket join and accepted WebTransport through the Rust gateway. The browser made no mid-match game file requests. One frame exceeded 50 ms. The short test does not establish long-match or full-room capacity."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -14556,6 +14556,10 @@
     {
       "at": "2026-12-28T19:41:17Z",
       "what": "Verified private server 89aa5451c at 2026-12-28T19:37:48Z · Build 104d passed all 116 hosted checks with a hardware browser, the Rust gateway and WebTransport. The browser received 60.03 snapshots per second over 10.5 seconds. One frame took 52.2 ms."
+    },
+    {
+      "at": "2026-12-28T19:41:19Z",
+      "what": "Imported 3 items from tl-live104d-1388.json (3 updated): Build 104d is live in the private playtest. The hosted launch and transport checks passed. One 52 ms frame is recorded for follow-up."
     }
   ],
   "playtest": {
