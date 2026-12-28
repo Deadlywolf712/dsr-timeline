@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T18:47:39Z",
+  "updated": "2026-12-28T19:21:27Z",
   "now": {
     "at": "2026-12-28T18:47:39Z",
     "text": "Build 104d passed a six-jump Escape Run with a refresh and a separate two-tab recovery test. Fifteen of 21 full test groups have passed. Build 103d is live."
@@ -4773,9 +4773,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The latest complete comparison ran 2,744 tests in 285 files. All 381,097 cases passed across 65 groups. The equipment archive retained its 48 approved differences.",
+      "state": "The next simulation revision passed 2,822 tests in 311 files, including 44 added requirements. All 381,097 comparison cases passed across 65 groups. The equipment archive retains its 48 approved differences.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "A release test that caught a missed cooldown is now required in the full rule comparison. The new tests compare three launcher types on a normal press and a delayed press. These counts cover specific measured cases. Other combinations still need to be checked."
+      "detail": "These figures describe the checked cases. They cannot count unknown differences. Two more tests now exercise a Spy Probe upgrade in opposite placement orders. The rules check is being repeated with them."
     },
     {
       "id": "effects-finish-line",
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Build 104d passed all 22 checks during a transfer and all 20 across two browser tabs. Fifteen of 21 full test groups have passed.",
+      "state": "Build 104d passed 19 of 21 release groups. The group that found the missing physics counter passed with the original test unchanged.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Both pilots in the destination match stayed connected when the third team arrived. The crew finished all six jumps. Reopening a closed tab, changing the active tab and rejoining took one press per launch. The previous build remains live during testing."
+      "detail": "All 63 steps across three linked Escape Run routes passed, covering a normal invasion, a refresh during transfer and closing and reopening a tab in flight. Build 103d stays live while verification continues."
     },
     {
       "id": "net-recovery-contact",
@@ -6251,9 +6251,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Remove the Phalanx wall when its ship dies",
-      "state": "The same blast can now hit the Phalanx and its wall. A separate acid field in that update no longer hits a wall whose ship has already died.",
+      "state": "In four full recordings, ten panels disappeared one update sooner. Each belonged to an escort that had just died. The comparison found no change to pilot motion or health, damage events, deaths or rewards on any of the 14,660 updates.",
       "why": "A shot from behind could destroy the escort, then a missile approaching from the front could hit a wall from the old ship on the next update.",
-      "detail": "The previous build let a retiring wall absorb a missile on the next update. Removing it immediately lost part of the original blast. The controlled test now covers both events. All player and bot commands stayed the same in four recordings spanning 14,660 updates. The changed outcomes are under review."
+      "detail": "Removing the panels changes the order in which the simulation reuses object numbers. The test traced that difference to individual panels and separately compared player outcomes. A different long match also exercises the timing of a separate acid field."
     },
     {
       "id": "turret-public-credit-1228",
@@ -6262,9 +6262,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep Turret Probe rewards after the launcher leaves",
-      "state": "The isolated prototype restored the right shooter in six handoffs. A follow-up test found that the shot could still lose an upgrade when the shooter and probe had both left.",
+      "state": "The isolated prototype now reads the damage upgrade for detached shots. The test changes the returning pilot's loadout entry while keeping the current ship identical. All 97 tests in ten files passed.",
       "why": "The pilot number and firing slot decide public credit. The probe itself decides whether its controller still exists for the Payback bonus.",
-      "detail": "An unupgraded round deals 5.5833 damage. At 6.5 armor the hit must reach 6 to be lethal. With the recorded system boosted it should cross that line. The compatibility decision and wider checks are still open."
+      "detail": "Losing the pilot before launch and losing the pilot during flight now give the same result. The probe may also be gone when the round arrives. The compatibility change remains separate from this release."
     },
     {
       "id": "gun-walls-1228",
@@ -6273,9 +6273,20 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Retire gun shields after the final attack",
-      "state": "Both Incinerator panels absorbed missiles after their turret died. An informed client repeated the mistake. A Warden charge wall could disappear before the current explosion finished.",
+      "state": "All 312 tests across 50 files passed, including a real Incinerator death with two incoming missiles, a Warden charge wall, and three orbiting Justicar panels.",
       "why": "A pilot can lose a shot to a vanished panel or see only half of a valid hit.",
-      "detail": "The tests distinguish a current turret, a turret whose end has arrived and a client still waiting for that message. A separate Defense Probe must keep its own dome."
+      "detail": "The active attack still reaches the last panel, while later attacks see it gone. A Defense Probe retains its independent dome. A longer match exposed a hit on a Justicar panel from the same shot that destroyed the hull. Reviewing the rest of that encounter."
+    },
+    {
+      "id": "probe-rank-overlap-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep a stationary mine still as a nearby Spy Probe upgrades",
+      "state": "At 14 units apart, a new Hunter Mine and Spy Probe could overlap without moving. Buying more armor for the probe sent the mine sideways at 14.3 units per second.",
+      "why": "An upgrade changes the probe's equipment and armor. Its physical body stays in place. Only motion or a real change in collision registration should end the initial overlap allowance.",
+      "detail": "The corrected pair stayed still through the upgrade in both placement orders, from a saved checkpoint and from a network delta. Arming the mine still triggered a real collision. The wider run passed 338 checks with one optional long measurement skipped."
     }
   ],
   "log": [
@@ -14510,6 +14521,10 @@
     {
       "at": "2026-12-28T18:47:39Z",
       "what": "Now: Build 104d passed a six-jump Escape Run with a refresh and a separate two-tab recovery test. Fifteen of 21 full test groups have passed. Build 103d is live."
+    },
+    {
+      "at": "2026-12-28T19:21:27Z",
+      "what": "Imported 6 items from tl-probe-1387.json (1 added, 5 updated): A stationary mine moved when a nearby probe changed rank. The same pair now survives the upgrade and still collides on arming. Expanded rules and replay checks are running."
     }
   ],
   "playtest": {
