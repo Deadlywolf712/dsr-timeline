@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T13:07:28Z",
+  "updated": "2026-12-28T13:35:48Z",
   "now": {
     "at": "2026-12-28T13:07:28Z",
     "text": "Four replay engines agree. Verifying replacement hull contacts, split-screen calls and Escape Run upgrades. Landing 88 is on main and Build 103d remains live."
@@ -4773,9 +4773,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "All 2,688 tests in the expanded 274-file run passed. Its 65 groups covered 381,097 cases, including 354,535 comparisons with recorded original behavior.",
+      "state": "All 2,717 tests across 279 files passed in the latest expanded comparison. The 65 groups still cover 381,097 cases, including 354,535 checks against recorded original behavior.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The latest run adds 43 tests across 15 new files and existing checks. These controls catch cases outside the prior recording windows. The separate equipment archive still has exactly 48 approved differences."
+      "detail": "New regression tests cover replacing a hull, keeping paid crew upgrades and ending a tactical call when a pilot leaves. They exercise existing rules and server decisions. They do not add new recorded original cases."
     },
     {
       "id": "effects-finish-line",
@@ -6097,9 +6097,9 @@
       "since": "2026-12-28",
       "size": "small",
       "title": "Clear a departed pilot's call for repairs",
-      "state": "Removing a pilot deleted the waypoint but left the public call on the ship. The replacement could inherit the message and lose their first call of the same type.",
+      "state": "A final call could pass to the next pilot when two seats changed hands between updates. The fix clears both pilots’ old signals, drops a waiting call and keeps the remaining players’ messages.",
       "why": "Players need to hear a teammate's first call for help. A normal death should preserve the current pilot's call.",
-      "detail": "Reproduced when leaving alive and during the death camera. Testing both departures through a new launch."
+      "detail": "All 63 checks in eight files passed. The server and recorded match agreed with a permanent bot taking over and with new pilots taking both seats before the next update. Ordinary death still keeps the same pilot’s call."
     },
     {
       "id": "physics-new-sweep-1228",
@@ -6108,9 +6108,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep the old ship’s rotation out of a replacement hull’s first collision",
-      "state": "A turning Marksman took an impact and died before the next physics update. Its replacement Bulldog inherited the earlier rotation. A missile produced four extra hull contacts alongside a valid shield contact.",
+      "state": "In the four input recordings, only the first update of three replacement hulls changed. Ship identities, player inputs and ordered events stayed the same. Both processors produced the corrected results.",
       "why": "A replacement should start each collision check using its own motion even when it keeps the same ship identifier.",
-      "detail": "The four extra contacts carried no load in this test. The fix clears the previous body’s saved rotation on relaunch. All 72 tests in 13 files passed, including both turn directions and a restored save."
+      "detail": "The two longer recordings also caught six hulls across five updates. Removing only the rotation fix restored every earlier result. The edge test exercises a stronger turn where the old rotation added four zero-load contacts."
     },
     {
       "id": "crew-regroup-ranks-1228",
@@ -6122,6 +6122,39 @@
       "state": "A seventh record could replace a newly upgraded weapon with its previous rank. The regroup correction passed 115 tests, including a farm warp and invasion settlement.",
       "why": "An absent pilot must keep their latest earned result when priority allows. A returning pilot aboard the ship should not consume an absence slot.",
       "detail": "A follow-up keeps six places available for absent pilots, even if a returning player is still loading their equipment. This passed 41 tests in seven files, including same-host return, a fresh host and departures at capacity. The owner keeps priority."
+    },
+    {
+      "id": "dome-registration-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "small",
+      "title": "Wake the right sleeping bodies when a shield dome returns",
+      "state": "A deployed mine could be asleep before it armed. A returning dome missed it, so the next blast left it stationary. The correction restored the push without waking the outside mine.",
+      "why": "Placement in the physics world and permission to make a damaging contact begin on different updates.",
+      "detail": "The test uses two Engineer mines at equal distances from a Spark burst. It checks which mine wakes, the push and the next movement, then restores the saved state and repeats the test. All 163 checks in ten files passed."
+    },
+    {
+      "id": "after-health-1228",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-28",
+      "size": "small",
+      "title": "Stop predicted damage and shield recovery after a confirmed death",
+      "state": "A client could display another Corrosive hit or add shield energy after receiving the pilot’s death, while waiting for a newer snapshot. The fix keeps the last live update.",
+      "why": "Waiting for the next snapshot can create a visible false hit or a brief health change.",
+      "detail": "The pilot who survived kept regenerating normally. Corrosive damage continued when only the shooter died. The focused run passed 69 tests in 12 files."
+    },
+    {
+      "id": "probe-birth-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "small",
+      "title": "Keep a destroyed probe off a replacement launcher",
+      "state": "An impact just before relaunch could leave a destroyed probe attached to the new launcher. The first real press was lost. The fix passed 63 checks across ten files.",
+      "why": "The replacement can start a full cooldown without deploying anything.",
+      "detail": "The comparison covers Fabrication, Turret and Suppression probes. It moves the same lethal hit one update earlier or later and keeps a surviving probe as a control. Delayed client notifications are being checked separately."
     }
   ],
   "log": [
@@ -14276,6 +14309,10 @@
     {
       "at": "2026-12-28T13:07:28Z",
       "what": "Now: Four replay engines agree. Verifying replacement hull contacts, split-screen calls and Escape Run upgrades. Landing 88 is on main and Build 103d remains live."
+    },
+    {
+      "at": "2026-12-28T13:35:48Z",
+      "what": "Imported 6 items from tl-physics-1373.json (3 added, 3 updated): Linked the changes in recorded matches to individual returning hulls. Added independent checks for permanent departures, delayed health updates and shield registration."
     }
   ],
   "playtest": {
