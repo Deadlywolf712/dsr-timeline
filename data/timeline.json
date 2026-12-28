@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T15:26:05Z",
+  "updated": "2026-12-28T15:57:13Z",
   "now": {
     "at": "2026-12-28T15:26:05Z",
     "text": "Build 104c passed 75 menu checks and both delayed starts. Testing the release and checking mine order, shield contacts and last-battery repairs separately. Build 103d remains live."
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Seven of the 21 test groups have passed on the combined candidate. The earlier two failing cases both passed their focused reruns. The full check is still running.",
+      "state": "The first 11 of 21 full test groups passed on the combined build. Build 104c passed the local browser and gateway checks.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Main is at Landing 88. Build 103d remains live. The newer battery and Engineer mine changes are separate from Build 104c."
+      "detail": "The remaining release groups are still running. Main is at Landing 88 and the server is on Build 103d. The new mine, battery and shield prediction work is being tested separately."
     },
     {
       "id": "net-recovery-contact",
@@ -5602,9 +5602,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "Both versions held close to 60 FPS in the normal Conquest run. Under heavy CPU throttling, one comparison favored the older build. Reversing the test order put both between 37.2 and 37.6 FPS.",
+      "state": "The local hardware browser averaged 59.2 FPS across 655 frames in the gateway check. Two frames were over 50 ms, at 86 and 57 ms. Both started with a delayed browser callback.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "The old comparison divided frames by the requested duration even if the window ran long. The updated tool uses the actual browser rate. All 21 regression checks passed. These runs remain diagnostic."
+      "detail": "The measured simulation work was under 0.3 ms on each of those frames. A worker also took 42 ms near the longer one. The cause of the late callbacks remains open. The slowed late arrival test is tracked separately."
     },
     {
       "id": "net-replay-resting-contacts",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 104c passed 75 menu checks across eight pages, the server comparison and both delayed starts. All 16,246 files and 4,408 preload entries were verified. The full scene checks are running.",
+      "state": "All 24 release scenes opened and all 4,298 requested files were served. The local Rust gateway passed 120 checks. The hardware browser joined over WebTransport and the expected WebSocket refusal also passed.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The second processor and four replay engines matched every update in four input recordings. Restoring 910 times over 54,600 updates preserved the simulation."
+      "detail": "The menu and loading tests passed separately. Earlier comparisons matched four replay engines and an independent CPU. Restoring 910 times over 54,600 updates preserved the same results."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -6163,9 +6163,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Use the correct pilot position when an older mine earns Defense",
-      "state": "Two chained mine cases at the 400-unit defense boundary reproduced a misplaced award. The adjusted order passed those cases and the direct projectile controls.",
+      "state": "A mine hit on the same update as a Turret Probe round could take the kill before the round and erase a teammate's repair assist. The new test fires the same round and destroys the mine one update earlier or on the hit.",
       "why": "On equal tickets, 50 points can change the winner.",
-      "detail": "Testing the same order against whole matches and long replays. Earlier mine limits, damage timing, and how the last tickets are spent are all part of this check."
+      "detail": "Processing the new blast after existing shots preserved the correct assist in the local test. The four comet tests passed too. Separate whole-match comparisons found a changed contact and a changed target. Tracing both before accepting any new recordings."
     },
     {
       "id": "capital-core-price-1228",
@@ -6185,9 +6185,20 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep a destruction field already sent by the last battery",
-      "state": "The first timing fix passed 47 checks in 12 files covering the farm and the visit. A pilot attacking later in the update exposed a second case. The field started one update late or disappeared when repairs were paid.",
+      "state": "The field now reaches the crew 59 updates after a last-battery loss, including a pilot hit after the parent has acted. A paid repair closes the doors and prevents vulnerability while the sent field still runs.",
       "why": "A paid repair can close the doors while an existing field start is still on the way.",
-      "detail": "Checking zero, one and two repairs, including a restore between the last loss and the first replacement. The field should reach the crew 59 updates after the loss even with the doors shut."
+      "detail": "The expanded check passed 455 tests in 22 files and both TypeScript checks. Zero, one and two repairs and a restore with the repair pending passed. All five match recordings and all 46,410 comparison rows stayed unchanged."
+    },
+    {
+      "id": "shield-forecast-1228",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep shield recovery and gunfire in pilot order during prediction",
+      "state": "A shield with 1.5 HP survives a 1.71-damage shot if its recharge runs first. In six cases, the server and the saved replay agreed. A prediction group missed three. The local pilot predictor also missed three, with one different case.",
+      "why": "A false shield break can apply damage to armor and drop an existing physical contact. A distant barrier could change which side prediction favored.",
+      "detail": "In a separate build the full simulation and prediction now use the same pilot order. All six cases agree on the shield, armor and grenade contact after rollback, including a faster grenade that separates on its own. Checking cost and other matches."
     }
   ],
   "log": [
@@ -14374,6 +14385,10 @@
     {
       "at": "2026-12-28T15:26:05Z",
       "what": "Now: Build 104c passed 75 menu checks and both delayed starts. Testing the release and checking mine order, shield contacts and last-battery repairs separately. Build 103d remains live."
+    },
+    {
+      "at": "2026-12-28T15:57:13Z",
+      "what": "Imported 6 items from tl-match-order-1380.json (1 added, 5 updated): Build 104c passed the release scenes and local gateway. A separate prediction test found that a shield and a shot could run in the wrong order."
     }
   ],
   "playtest": {
