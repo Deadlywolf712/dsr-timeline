@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T10:41:46Z",
+  "updated": "2026-12-28T11:11:25Z",
   "now": {
     "at": "2026-12-28T10:41:46Z",
     "text": "Build 103d is live. The late pilot kept the original world in a local test. Checking the countdown against the server and testing the probe fixes together."
@@ -4920,9 +4920,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The 75 menu checks passed. The remaining work includes the full simulation rerun and the browser countdown and seat-reuse tests. Build 103d stays live.",
+      "state": "The server gave the full 181 countdown updates after both a normal release and an expired loading allowance. A repeated correction no longer reopens the banner. The next local package is being built. Build 103d remains live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "A delayed join exposed an extra waiting banner after the match had already started. The captured correction reopened the countdown and repeated its cues in the replay test. The revised code passed 75 checks across eight files, including genuine holds and repeat rounds."
+      "detail": "The simulation closes lobby admission one update ahead of the start. The new tests verify the last open update, the closed update and the first running update separately. The full release suites are still in progress."
     },
     {
       "id": "net-recovery-contact",
@@ -5723,9 +5723,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The Landing 88 candidate passed 381,097 comparisons in 65 groups. The archive still has 48 known differences, all from the Engineer’s three-second armor repair delay. Its reference settings match in all 2,160 control cases.",
+      "state": "The expanded replay passed 2,645 tests across 259 files and 381,097 comparisons in 65 groups. The nine added files cover interactions between existing rules, so the comparison count stays the same.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The comparisons include 354,535 cases from the native checks. Trace, derived, regression and decision checks make up the rest. The latest addition covers 56 weapon paths around the upper and lower edges of a barrier. These counts measure the scenarios exercised."
+      "detail": "New controls include final farm payments, ticket ties after a pilot replacement, cargo carried into the next region, last-turn missile impacts and sleeping groups losing a member. The only 48 approved fitted-loadout differences remain the Engineer armor delay."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Measure the long frame after a late player gets a ship",
-      "state": "A delayed pilot retained the same world and got their seat back in 352 ms. Their longest sampled frame fell from 2,857 ms to 64 ms across these two runs. The earlier pause spent 2,817 ms rebuilding the world HUD.",
+      "state": "A second delayed pilot kept the original world and received a seat after 335 ms. The two corrected runs had longest frames of 64 and 70 ms. The two earlier runs reached 2,645 and 2,857 ms.",
       "why": "In a two-client test a late player’s connection recovered, then their picture stalled. The first player kept playing.",
-      "detail": "Those are individual browser sessions with different observation lengths. The follow-up also kept the first pilot’s countdown from restarting on a nine-tick correction. A separate check found 2.27 seconds remaining when the page first sampled the countdown, and the timer investigation is still open."
+      "detail": "Both loading cases passed with the original countdown checks and a separate reading of the server view. In the late case, the predicted display was 12 updates ahead at the first reading. The page showed 3, 2, 1 once. Small frame spikes remain in this software-rendered test."
     },
     {
       "id": "launch-cuts-1228",
@@ -6031,9 +6031,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Stop old probes affecting shots and deployment",
-      "state": "A replaced Warden probe could still grant a 10% damage bonus, prevent a teammate from deploying, and block a later bullet or missile in prediction. The ordered contact tests now agree with the server.",
+      "state": "The combined probe and capital arrival run passed 112 checks in 21 files and both type checks. Both firing orders and a later missile impact matched the server.",
       "why": "The game can hear that a probe is gone before the next position update removes its record. Shots crossing before the removal must still hit.",
-      "detail": "The tests apply the actual notice on a copy of the previous game state. They check both firing orders, a later lethal hit and a missile crossing on the next update. The teammate keeps any previously earned short bonus until it expires."
+      "detail": "A shot crossing before the Warden replaces its dome still hits. One crossing after replacement clears the old dome. A physical missile reaching it one update later also continues. The launcher control distinguishes a direct recall from a loss after its turn."
     },
     {
       "id": "crew-arrival-recall-1228",
@@ -6045,6 +6045,17 @@
       "state": "The same Bulldog probe could be removed twice in a single update. The arrival and recall now produce one server notification. The launcher clock also matches for probes inside and outside the incoming hull.",
       "why": "An arrival can clear equipment while its owner stays outside the hull. The launcher still has its own turn later in the update.",
       "detail": "The four conditions cover a simultaneous press and an untouched launcher on either side of the sensor. The same control also caught the client starting its recharge a tick earlier than the server."
+    },
+    {
+      "id": "ended-pilot-actions-1228",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Stop an old ship issuing orders after a confirmed death",
+      "state": "A retained pilot could deposit five extra ore, finish a ship change, take an escort squad or spend a banked point. The corrected follow-up passed 164 tests in 19 files and both type checks.",
+      "why": "The client can receive the death before the snapshot that clears the old ship. The death camera still needs that ship’s last image.",
+      "detail": "The first pilot can still recruit escorts on the final live turn. On the next update the squad can go to the second pilot. Team capture XP still accrues after death, but automatic leveling leaves the point available. A new life on the same ship ID can act again."
     }
   ],
   "log": [
@@ -14155,6 +14166,10 @@
     {
       "at": "2026-12-28T10:41:46Z",
       "what": "Now: Build 103d is live. The late pilot kept the original world in a local test. Checking the countdown against the server and testing the probe fixes together."
+    },
+    {
+      "at": "2026-12-28T11:11:25Z",
+      "what": "Imported 5 items from tl-shared-life-1366.json (1 added, 4 updated): The two-browser start and seat-return check passed. The probe and contact candidate matched the prior reference across four engines. A follow-up now uses the same ship lifetime for orders, payments, upgrades and physics."
     }
   ],
   "playtest": {
