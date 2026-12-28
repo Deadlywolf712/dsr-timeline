@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T11:11:26Z",
+  "updated": "2026-12-28T11:58:02Z",
   "now": {
     "at": "2026-12-28T11:11:26Z",
     "text": "Build 103d stays live. Both loading scenarios passed. Testing how long a ship can affect the match after its death notice reaches the client."
@@ -4920,9 +4920,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The server gave the full 181 countdown updates after both a normal release and an expired loading allowance. A repeated correction no longer reopens the banner. The next local package is being built. Build 103d remains live.",
+      "state": "Build 103d remains live. All 75 menu checks passed locally on the newer package. Release checks continue, including the startup timing and full combined test suites.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The simulation closes lobby admission one update ahead of the start. The new tests verify the last open update, the closed update and the first running update separately. The full release suites are still in progress."
+      "detail": "After the Hunter Mine change, an existing Crown replay diverged. The original inputs are preserved. The first difference is being compared using builds with and without the change before replacing any expected result."
     },
     {
       "id": "net-recovery-contact",
@@ -5756,9 +5756,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "The candidate matched the original at all 56 new wall boundary probes. They supplement the existing 96 verified rays. All seven answer values matched bit for bit on every added probe.",
+      "state": "Two targets less than a tenth of a unit apart distinguished the last powered Razor missile hit from an unpowered bounce. Both matched again after restoration.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "A weapon ray exactly level with the upper vertex misses. Move one float32 step inward and it hits. The lower vertex accepts the exact-height ray. The separate physical triangle query reaches the upper vertex halfway along the segment. Both behaviors now have explicit tests."
+      "detail": "A second test separates shield and armor contacts on the same triangles of a capital power core. Repairing the shield resets its own contacts. The armor history and subsequent movement matched in an uninterrupted simulation and two different restores."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Measure the long frame after a late player gets a ship",
-      "state": "A second delayed pilot kept the original world and received a seat after 335 ms. The two corrected runs had longest frames of 64 and 70 ms. The two earlier runs reached 2,645 and 2,857 ms.",
+      "state": "The third delayed pilot also kept the original world. Their longest measured frame was 79 ms. A different startup check found the first countdown number could sit almost entirely behind fading text.",
       "why": "In a two-client test a late player’s connection recovered, then their picture stalled. The first player kept playing.",
-      "detail": "Both loading cases passed with the original countdown checks and a separate reading of the server view. In the late case, the predicted display was 12 updates ahead at the first reading. The page showed 3, 2, 1 once. Small frame spikes remain in this software-rendered test."
+      "detail": "The server still had 178 updates left when the page first received the schedule. The local prediction had 127 left when it displayed it. A correction to keep the first number legible passed 79 checks. A further packaged browser run is pending."
     },
     {
       "id": "launch-cuts-1228",
@@ -6056,6 +6056,28 @@
       "state": "A retained pilot could deposit five extra ore, finish a ship change, take an escort squad or spend a banked point. The corrected follow-up passed 164 tests in 19 files and both type checks.",
       "why": "The client can receive the death before the snapshot that clears the old ship. The death camera still needs that ship’s last image.",
       "detail": "The first pilot can still recruit escorts on the final live turn. On the next update the squad can go to the second pilot. Team capture XP still accrues after death, but automatic leveling leaves the point available. A new life on the same ship ID can act again."
+    },
+    {
+      "id": "hunter-inactive-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Stop the Hunter Mine scanner when the mine switches off",
+      "state": "The mine was still marking enemies after shutdown. Enemy scanners could find it again and AI ships could target it. The correction clears the mine’s detection timers and keeps legitimate earlier sightings on other ships until they expire.",
+      "why": "An older review assumed nobody could target a mine between its shutdown and deletion.",
+      "detail": "Checked 17 timings of a real launch. Six previously gave an extra radar update. The revised scanner gave none after shutdown. A restored simulation group and a full world both matched the scheduled shutdown and removal."
+    },
+    {
+      "id": "comet-end-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "small",
+      "title": "Count one comet death when a mine explodes on its last contact",
+      "state": "An Engineer mine can destroy a molten comet on the same update the comet reaches its fourth contact. The server used to announce two deaths. The revised code announced one for the comet and one for the mine.",
+      "why": "The old test kept only the last death time, so it could not detect a second event with the same timestamp.",
+      "detail": "A tier III mine leaves the last 14.5 armor for the contact counter. A tier IV mine destroys the comet during the blast. Both paths now keep their event order through checkpoint restoration."
     }
   ],
   "log": [
@@ -14174,6 +14196,10 @@
     {
       "at": "2026-12-28T11:11:26Z",
       "what": "Now: Build 103d stays live. Both loading scenarios passed. Testing how long a ship can affect the match after its death notice reaches the client."
+    },
+    {
+      "at": "2026-12-28T11:58:02Z",
+      "what": "Imported 5 items from tl-inactive-control-1367.json (2 added, 3 updated): A mine can remain in the world for six updates after shutting down. A new test showed it was still scanning. The revised version stopped on time in all 17 timing cases. A separate check caught a comet reporting its end twice."
     }
   ],
   "playtest": {
