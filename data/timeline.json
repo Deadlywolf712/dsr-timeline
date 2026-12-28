@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T09:40:19Z",
+  "updated": "2026-12-28T09:59:50Z",
   "now": {
     "at": "2026-12-28T09:40:19Z",
     "text": "Build 103d is live at Landing 87. The full Landing 88 suite is running after the four engines and second CPU matched all 14660 updates."
@@ -4920,9 +4920,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The first Landing 88 run found 62 failures in 26 files. After the focused repairs the last five cross-engine checks have a freshly verified reference. A full rerun is underway on the combined candidate.",
+      "state": "The final targeted rerun passed all 142 checks in eight files. That includes the five cross-engine failures left over from the first full run. The new combined suite is still underway.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Node, Chromium, Firefox and WebKit agreed on every update of the four recordings. A second CPU reproduced all 14,660 rows. The earlier values match throughout, including unrounded state and ordered events. Only the reference source and revision identifiers changed."
+      "detail": "Seven simulations also replayed from 910 saved network checkpoints, matching all 54,600 updates. The recordings contained 223,354 hits and 956 deaths, including a dedicated Escape Run scenario."
     },
     {
       "id": "net-recovery-contact",
@@ -5426,9 +5426,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "All five browser trials released the first match’s world after the transition. The separate pause from browser memory cleanup persisted. Holding extra memory did not fix it and was excluded from the release branch.",
+      "state": "Both versions held close to 60 FPS in the normal Conquest run. Under heavy CPU throttling, one comparison favored the older build. Reversing the test order put both between 37.2 and 37.6 FPS.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "The retained state came from menu, map, upgrade and renderer references. The next experiments measure the memory used while a match loads and what can be removed. The earlier startup improvement concerns the first visible pictures."
+      "detail": "The old comparison divided frames by the requested duration even if the window ran long. The updated tool uses the actual browser rate. All 21 regression checks passed. These runs remain diagnostic."
     },
     {
       "id": "net-replay-resting-contacts",
@@ -5723,9 +5723,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The assembled contact and crew candidate passed 381,041 comparison cases across 65 groups. The checker ran 2,615 tests in 250 files. All 48 existing hull-fit differences remain accounted for.",
+      "state": "The Landing 88 candidate passed 381,097 comparisons in 65 groups. The archive still has 48 known differences, all from the Engineer’s three-second armor repair delay. Its reference settings match in all 2,160 control cases.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "Another machine repeated all 46,410 simulation comparisons. All five recordings matched twice, and the four longer cross-engine scenarios kept their earlier per-update results. These are measured cases, not a count of every possible game rule."
+      "detail": "The comparisons include 354,535 cases from the native checks. Trace, derived, regression and decision checks make up the rest. The latest addition covers 56 weapon paths around the upper and lower edges of a barrier. These counts measure the scenarios exercised."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Measure the long frame after a late player gets a ship",
-      "state": "A late join can rebuild a warmed display after its seat has expired. A new three-pilot test caught a case the first proposed fix missed. Another player can take a released ship before the original pilots finish loading.",
+      "state": "Both delayed pilots now keep the original round in the three-pilot test. The player who already reclaimed a ship keeps it. The loading and HUD run passed 202 checks.",
       "why": "In a two-client test a late player’s connection recovered, then their picture stalled. The first player kept playing.",
-      "detail": "Checking that both returning players retain the same round without taking the third pilot’s seat. A genuinely new round with the same map and seed must still start with a fresh world."
+      "detail": "A further 66 checks covered repeat maps, seat changes and round starts. Nine first-control and jitter tests passed. The next step is to measure the follow-up client to see how much of the original pause is gone."
     },
     {
       "id": "launch-cuts-1228",
@@ -6012,6 +6012,17 @@
       "state": "A new station test follows the warning before the pulse and checks one explosion after the result. The targeting line now follows its actual 165-unit segment. All 232 signal measurements passed with the existing references.",
       "why": "An EMP can still fire after Conquest records the winner. Its visual clock stopped too soon. A charging targeting line also started ten units behind its actual emitter.",
       "detail": "The short station and ray tests completed successfully. Their combined run ran out of time in a longer signal test, which passed separately on the other machine. The integrated suite is running."
+    },
+    {
+      "id": "physics-sleep-receipt-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "small",
+      "title": "Keep sleeping neighbors still after a confirmed removal",
+      "state": "The client woke two nearby objects when it learned the server had removed the middle of their group. The fix passed all 183 targeted tests and both TypeScript checks on a follow-up branch.",
+      "why": "A ship arriving at the same moment would wake both neighbors anyway. Only repeating the case with no ship approaching exposed the difference.",
+      "detail": "The server and the replaying client now leave the survivors linked and asleep. An actual approach still wakes them together. The removed object participates in its final allowed update and stays out of the next one."
     }
   ],
   "log": [
@@ -14106,6 +14117,10 @@
     {
       "at": "2026-12-28T09:40:19Z",
       "what": "Now: Build 103d is live at Landing 87. The full Landing 88 suite is running after the four engines and second CPU matched all 14660 updates."
+    },
+    {
+      "at": "2026-12-28T09:59:50Z",
+      "what": "Imported 5 items from tl-sleep-1363.json (1 added, 4 updated): A new physics test caught a removed object waking sleeping neighbors in prediction. The fix passed 183 checks. Landing 88 is built locally and has passed its targeted reruns, with the full suite still running."
     }
   ],
   "playtest": {
