@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T13:35:49Z",
+  "updated": "2026-12-28T14:17:05Z",
   "now": {
     "at": "2026-12-28T13:35:49Z",
     "text": "Tracing shield dome wake-ups and the first probe launch after respawn. The latest rules comparison passed 2,717 tests. Landing 88 is on main and Build 103d remains live."
@@ -4773,9 +4773,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "All 2,717 tests across 279 files passed in the latest expanded comparison. The 65 groups still cover 381,097 cases, including 354,535 checks against recorded original behavior.",
+      "state": "The last full comparison passed 2,732 tests across 284 files. Its 65 groups covered 381,097 recorded and derived cases, including 354,535 comparisons to original behavior.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "New regression tests cover replacing a hull, keeping paid crew upgrades and ending a tactical call when a pilot leaves. They exercise existing rules and server decisions. They do not add new recorded original cases."
+      "detail": "Additional controls now cover inactive mines, the first valid press on a replacement launcher, status effects on a confirmed dead pilot, and the order of shield registration and a blast. A separate release test caught an uncovered recall clock case."
     },
     {
       "id": "effects-finish-line",
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 88 passed 30,528 tests. Every file that failed earlier passed the combined rerun. The 199 skips stayed the same. The next suite is testing Landing 89.",
+      "state": "The broader release check caught a missed cooldown prediction and one banner memory measurement above its limit. The original banner check passed in isolation. The corrected launcher passed 87 focused tests.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Landing 88 covers corrections during gameplay, the final turn of a shot or pilot, and crew transitions. A follow-up handles a warmed display after a seat expires. Build 103d stays live during verification."
+      "detail": "The same full-suite check will run on the combined fixes. The current live game remains on Build 103d. Landing 88 remains on main while the later work is verified."
     },
     {
       "id": "net-recovery-contact",
@@ -6130,9 +6130,9 @@
       "since": "2026-12-28",
       "size": "small",
       "title": "Wake the right sleeping bodies when a shield dome returns",
-      "state": "A deployed mine could be asleep before it armed. A returning dome missed it, so the next blast left it stationary. The correction restored the push without waking the outside mine.",
+      "state": "A static probe registers its placement sphere before the dome is even built. The fix separates early and late placement, so only a blast delivered after placement can push the sleeping mine that turn.",
       "why": "Placement in the physics world and permission to make a damaging contact begin on different updates.",
-      "detail": "The test uses two Engineer mines at equal distances from a Spark burst. It checks which mine wakes, the push and the next movement, then restores the saved state and repeats the test. All 163 checks in ten files passed."
+      "detail": "All 186 checks across 11 files passed. Two changed stress samples both recorded the same mine's physics cell. The five match recordings and all four input recordings matched. The returning dome has a separate 163-test check."
     },
     {
       "id": "after-health-1228",
@@ -6152,9 +6152,20 @@
       "since": "2026-12-28",
       "size": "small",
       "title": "Keep a destroyed probe off a replacement launcher",
-      "state": "An impact just before relaunch could leave a destroyed probe attached to the new launcher. The first real press was lost. The fix passed 63 checks across ten files.",
+      "state": "A reliable probe death arriving before the snapshot can no longer spoil the first valid press on a new launcher. All 77 tests passed for the updated prediction and host cases.",
       "why": "The replacement can start a full cooldown without deploying anything.",
-      "detail": "The comparison covers Fabrication, Turret and Suppression probes. It moves the same lethal hit one update earlier or later and keeps a surviving probe as a control. Delayed client notifications are being checked separately."
+      "detail": "The broader suite found a separate regression on an ordinary recall. The local launcher now predicts recharge while the old object waits for its end record. An explicit death or a later removal can disprove the early recall. The focused correction passed 87 checks."
+    },
+    {
+      "id": "defense-loader-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Use the correct pilot position when an older mine earns Defense",
+      "state": "The game already uses the correct position on launch. One update later, a mine left by the earlier hull could read the pilot’s new position too soon. Crossing the 400-unit boundary changes a 50-point award.",
+      "why": "On equal tickets, 50 points can change the winner.",
+      "detail": "The original ship writes its position during loading. Two launch directions and the surrounding turns confirmed that rule. The next ordering change passed 299 checks. Its wider effects on later matches still need review."
     }
   ],
   "log": [
@@ -14317,6 +14328,10 @@
     {
       "at": "2026-12-28T13:35:49Z",
       "what": "Now: Tracing shield dome wake-ups and the first probe launch after respawn. The latest rules comparison passed 2,717 tests. Landing 88 is on main and Build 103d remains live."
+    },
+    {
+      "at": "2026-12-28T14:17:05Z",
+      "what": "Imported 5 items from tl-launchers-1375.json (1 added, 4 updated): Recorded the new four-engine checks, two release findings, and the distinction between the launch position and the next movement update."
     }
   ],
   "playtest": {
