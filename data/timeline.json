@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T08:00:03Z",
+  "updated": "2026-12-28T08:00:42Z",
   "now": {
     "at": "2026-12-28T07:15:32Z",
     "text": "Both simulation candidates matched across four engines. Checking the packaged menus, a missed beam under packet loss and a probe cooldown when a capital ship arrives. Build 102j is live."
@@ -4618,9 +4618,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Compare the Rust simulation port with the playable game",
-      "state": "Landing 86 is available to the separate Rust importer. I verified the contents of all 327 simulation files and 107 network files on main. The new reference covers mine motion, shield timing, crew transfers and the distinction between a destroyed core and a settled result.",
+      "state": "Landing 87 is on main. All 328 simulation files and 107 network files match the verified build sources. The latest cases cover shield clipping, drone contact positions and warnings that can change a ship’s turn.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
-      "detail": "The four engines agreed on every update in four matches. A separate Linux host repeated all 14,660 updates. The next port checks should include contact ordering, restored positions and scoring across complete matches. The new Shift Drive reference is still under review."
+      "detail": "The same four recordings agreed in Node, Chromium, Firefox and WebKit. A second machine repeated the Node checks. Changes beyond this landing remain separate until they pass their full checks."
     },
     {
       "id": "net-playtest-24",
@@ -4920,9 +4920,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Node, Chromium, Firefox and WebKit agreed on 14,660 updates across four matches for each of the two candidates. All 41 focused checks on the second candidate passed on another machine.",
+      "state": "Landing 87 is available on main. The newer candidate has additional failures in grouped prediction, loading modules independently, effect measurements and tests that expected every update to use the same delivery method.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Landing 87 is in the menu and loading checks. The longer Landing 88 suite is still running. Further client fixes are being tested separately. Build 102j remains live."
+      "detail": "The guard and escort fixes passed 657 checks across 35 files. The new beam and probe tests also passed. No changes from the newer candidate have gone live."
     },
     {
       "id": "net-recovery-contact",
@@ -5756,9 +5756,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "All 40 extended physics tests passed. In the seven-scenario comparison, 54,600 updates retained their pilot inputs, ship motion, armor, shields and scores. All 956 death and match-end records agreed on timing and participants.",
+      "state": "A guard that changes teams during contact now starts a fresh collision on the next update. Both an outpost’s own escort and a separate sector guard missed the cloak reveal before this change.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The contact test now exercises a changed pair alongside an unchanged one. Both the normal key range and the separate physics-test range passed. The narrower ray check also confirms that a farther hull cannot override a nearer shield."
+      "detail": "The tests keep the ship alive through capture, restore the contact history and check the first two following updates. Recapturing for the same team stays quiet, as does the highest cloak rank. Both type checks and 657 tests passed on this candidate."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5811,20 +5811,20 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The Landing 87 package passed all 16,246 file hashes and all 4,408 preload entries. Both packaged structure-menu pages reported the right build, with 20 keyboard and gamepad checks passing.",
+      "state": "Landing 87 passed the 75 packaged browser checks. The keyboard and controller runs verify separate Start and Upgrade controls. Both online loading scenarios passed in separate browser processes.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The development server still stalled after dependency warm-up. The packaged page reached the game. The same production path is being checked for respawn, upgrade, cargo and online loading. No release has been activated."
+      "detail": "The server and packaged game reported matching versions. A separate late-join hitch remains open. The package has not been activated. The longer suite for the next set of changes is still running."
     },
     {
       "id": "drone-contact-replay-1227",
-      "lane": "building",
+      "lane": "built",
       "area": "effects",
       "since": "2026-12-27",
       "size": "medium",
       "title": "Keep Service Drone impacts aligned through prediction corrections",
-      "state": "The next contact revision changed 9,806 of 14,660 recorded updates. Its 338 drone corrections all overlap earlier changes. The three revisions carry identical commands on every update. No additional changes came from merging the corrected match-end test.",
+      "state": "Landing 87 carries the measured Service Drone contact positions and replay durations. All 14,660 updates across the four matches agreed on the four engines.",
       "why": "A shield hit near maximum range can display exactly the same beam length as a miss. A correction could hide the impact or leave a flash on a target the drone missed.",
-      "detail": "The release branch still needs its own four-engine replay record. An earlier Linux comparison checked 249 samples each on Node, Chromium and Firefox. The Windows run will check every update, including WebKit."
+      "detail": "The four command recordings are unchanged. The revised contact reference also passed on a second processor, and the packaged build passed its browser checks."
     },
     {
       "id": "ship-return-contact-1227",
@@ -5954,9 +5954,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Stop new repairs when an Engineer recalls a probe",
-      "state": "The Recall and late damage cases passed in a 373-test run across 35 files, including both type checks. A new scenario found an earlier removal with the pilot's button released.",
+      "state": "The invading hull now starts the deployed probe’s cooldown on the right update with the Recall button released. Both the pilot and its launcher can still see the retained row until a new snapshot arrives.",
       "why": "A reliable removal can arrive ahead of the snapshot that retires the probe. The client still granted repairs to a newly arriving ship and delayed the Engineer's cooldown.",
-      "detail": "A visiting capital ship can remove a probe before its owner's launcher takes a turn. On that update the server started a 10-second cooldown, while the client still showed an active probe. The regression test uses the actual arrival and removal message."
+      "detail": "Six prior recall and late hit tests and the fresh visitor case passed with all 14 long-gap tests. The correction distinguishes a confirmed removal during the controller turn from damage after the last valid repair."
     },
     {
       "id": "replay-cutoff-1357",
@@ -5965,9 +5965,31 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Track a firing cue through the end of a connection gap",
-      "state": "The corrected recorder followed all 12 delayed intervals through delivery. The run accounted for 61 of 61 firing sources, 55 of 55 impacts and both edges of the beams. All 13 long-gap checks passed.",
+      "state": "The client played the teammate beam at 110 and 113 after losing the last control packet. It also reproduced the shot at 1,329 without the two extra shots. All 14 long-gap checks passed.",
       "why": "A seeded run reported only 57 of 58 firing sources. Its event recorder ended before the last delayed update arrived.",
-      "detail": "In the first case the server fired at update 1,329. Two incorrect client shots at 1,321 and 1,334 became one at 1,329. Another case lost only the closing control packet. The client missed a beam from update 110 to 113 despite receiving both input changes. A separate test now reproduces it."
+      "detail": "The evidence comes from intermediate messages the client already received. The tests also cover the less certain case where every intermediate message was lost. No new network messages were added."
+    },
+    {
+      "id": "crew-opening-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Drop the previous pilot’s pending ship before an Escape Run starts",
+      "state": "In the failing flight a new pilot selected hull 0 but the game committed and launched hull 5. The corrected path selected, committed and launched hull 0.",
+      "why": "Two pilots can successively take the same place before the opening wave. A valid three-ship loadout could keep a previous pilot’s pending choice.",
+      "detail": "The first fix changed a server value outside the match recorder and failed four replay tests. The revision resets the temporary choice on the recorded departure. All 57 checks passed, including the replay checks."
+    },
+    {
+      "id": "late-hud-1228",
+      "lane": "building",
+      "area": "graphics-and-speed",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Measure the long frame after a late player gets a ship",
+      "state": "The late join recorded a 2,645 ms frame. The game attributed 2,468 ms to the world HUD during a grid rebuild. No correction, failed view check or resync was recorded for that hitch.",
+      "why": "In a two-client test a late player’s connection recovered, then their picture stalled. The first player kept playing.",
+      "detail": "With both clients in one browser the countdown could skip digits. In two independent processes they both counted down and started together at tick 1,670. The late-join case needs separate timing work."
     }
   ],
   "log": [
@@ -14026,6 +14048,10 @@
     {
       "at": "2026-12-28T08:00:03Z",
       "what": "Landed 328eef11d..0ba1d8dcc (26 commits): Landing 87 · Shield impacts, drone contacts and pilot steering"
+    },
+    {
+      "at": "2026-12-28T08:00:42Z",
+      "what": "Imported 9 items from tl-landing-87-1360.json (2 added, 6 updated, 1 moved): Landing 87 is on main and available to the Rust importer. Build 102j remains live. The next batch is still under review, with replicated corrections for crew launches and contact history, plus newly identified test failures."
     }
   ],
   "playtest": {
