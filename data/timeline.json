@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T19:41:20Z",
+  "updated": "2026-12-28T20:09:45Z",
   "now": {
     "at": "2026-12-28T19:41:20Z",
     "text": "Build 104d is live in the private playtest. All 116 hosted checks passed. Testing the next set of shield, mine and contact fixes."
@@ -5250,9 +5250,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Build 104d is live from Landing 89. The server was empty at the switch. All 116 hosted checks passed, including a hardware browser launch and the expected refusal of the older transport.",
+      "state": "Build 105a is in testing. Its four full recordings and 910 checkpoint restores agreed. All 21 release test groups are now scheduled. Build 104d remains live.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The three linked Escape Run rehearsals ran locally against the packaged build. The hosted smoke test verified the build identity, menu, stored files, worker launch, ship control and active match. The following probe upgrade and retiring shield changes remain separate."
+      "detail": "The candidate includes shield lifetimes, credit for delayed hits, capital battery and crew rules and a correction for a mine next to a newly upgraded probe. The earlier hosted release is still the private playtest."
     },
     {
       "id": "net-recovery-contact",
@@ -6086,9 +6086,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Two targets less than a tenth of a unit apart distinguished the last powered Razor missile hit from an unpowered bounce. Both matched again after restoration.",
+      "state": "An armor upgrade used to move a stationary mine. The correction keeps the existing overlap on both sides of a pair. A later real change when the mine arms still allows contact.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "A second test separates shield and armor contacts on the same triangles of a capital power core. Repairing the shield resets its own contacts. The armor history and subsequent movement matched in an uninterrupted simulation and two different restores."
+      "detail": "An unrelated rail shot changed the order of two equal-mass objects much later in a longer match. One ship ended within 0.049 units of the other run. Its health, the ticket counts and the timing and credit of all 16 deaths in the observed interval agreed. The approved tie rule stays in place."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -6262,9 +6262,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Remove the Phalanx wall when its ship dies",
-      "state": "In four full recordings, ten panels disappeared one update sooner. Each belonged to an escort that had just died. The comparison found no change to pilot motion or health, damage events, deaths or rewards on any of the 14,660 updates.",
+      "state": "A full pirate match showed why a removed shield hit could change later bot movement. A different object number changed a later asteroid drop. The bot steered to the closest pickup in each run.",
       "why": "A shot from behind could destroy the escort, then a missile approaching from the front could hit a wall from the old ship on the next update.",
-      "detail": "Removing the panels changes the order in which the simulation reuses object numbers. The test traced that difference to individual panels and separately compared player outcomes. A different long match also exercises the timing of a separate acid field."
+      "detail": "The same ship broke the asteroid at the same point on the same update. Exchanging just this drop between offline test runs reproduced all eleven observed bot commands. No rule for choosing cargo or steering was changed."
     },
     {
       "id": "turret-public-credit-1228",
@@ -6273,9 +6273,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep Turret Probe rewards after the launcher leaves",
-      "state": "The isolated prototype now reads the damage upgrade for detached shots. The test changes the returning pilot's loadout entry while keeping the current ship identical. All 97 tests in ten files passed.",
+      "state": "The separate compatibility candidate passed 323 tests across 41 files, with the optional long checkpoint run skipped. The same pilot movements, events and results were recorded across 16,740 updates in three matches.",
       "why": "The pilot number and firing slot decide public credit. The probe itself decides whether its controller still exists for the Payback bonus.",
-      "detail": "Losing the pilot before launch and losing the pilot during flight now give the same result. The probe may also be gone when the round arrives. The compatibility change remains separate from this release."
+      "detail": "Periodic samples missed every active row in the long match. Measuring each of the 66 affected updates showed no change in network packet size in that test. With an actual departure, the compressed total for 65 updates changed from 70,081 to 70,128 bytes. The paired protocol update is separate from Build 105a."
     },
     {
       "id": "gun-walls-1228",
@@ -6284,9 +6284,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Retire gun shields after the final attack",
-      "state": "All 312 tests across 50 files passed, including a real Incinerator death with two incoming missiles, a Warden charge wall, and three orbiting Justicar panels.",
+      "state": "The same Rail Cannon shot now registers the Justicar hull and its orbiting panel before both disappear. The extra 99.475 damage went to the environment record. The pilot kill was counted once.",
       "why": "A pilot can lose a shot to a vanished panel or see only half of a valid hit.",
-      "detail": "The active attack still reaches the last panel, while later attacks see it gone. A Defense Probe retains its independent dome. A longer match exposed a hit on a Justicar panel from the same shot that destroyed the hull. Reviewing the rest of that encounter."
+      "detail": "Earlier tests include both panels on a medium turret with a death notice delivered or withheld, the last explosion on a Warden charge wall and an independently surviving probe dome."
     },
     {
       "id": "probe-rank-overlap-1228",
@@ -6298,6 +6298,17 @@
       "state": "Both placement orders passed on the server, after checkpoint restoration and through an incremental update. All five recordings and all 46,410 standard simulation samples stayed identical to the version before this fix.",
       "why": "An upgrade changes the probe's equipment and armor. Its physical body stays in place. Only motion or a real change in collision registration should end the initial overlap allowance.",
       "detail": "The old purchase erased an unspent collision allowance and pushed a stationary mine at 14.3 units per second. The corrected lookup keeps the same body through an armor change. The next real registration change when the mine arms still allows contact."
+    },
+    {
+      "id": "long-join-1228",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-28",
+      "size": "large",
+      "title": "Rejoin a full Crown match at every saved point",
+      "state": "All 27 join points matched on the following 679,779 client updates through the natural end of a 24-ship Crown match. Each run compared the arriving world and each subsequent update with the same server match.",
+      "why": "A late join can look right initially and still diverge when a saved collision, weapon or timer is used again.",
+      "detail": "The candidate ran for 48,577 updates. An independent run of the current release lasted 49,743 updates and the same team won. Both matched from a join at 8 minutes 30 seconds. These are automated matches with real server logic and bots. They do not measure a room of 24 human connections."
     }
   ],
   "log": [
@@ -14564,6 +14575,10 @@
     {
       "at": "2026-12-28T19:41:20Z",
       "what": "Now: Build 104d is live in the private playtest. All 116 hosted checks passed. Testing the next set of shield, mine and contact fixes."
+    },
+    {
+      "at": "2026-12-28T20:09:45Z",
+      "what": "Imported 6 items from tl-roster-1389.json (1 added, 5 updated): All 27 simulated late joins completed the same 24-ship match. The next build is in full release testing."
     }
   ],
   "playtest": {
