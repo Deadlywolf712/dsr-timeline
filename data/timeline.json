@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T17:09:25Z",
+  "updated": "2026-12-28T17:52:22Z",
   "now": {
     "at": "2026-12-28T17:09:25Z",
     "text": "Build 104d is packaged and under test. The follow-up build fixed a lost 25 Fame that could flip a last-ticket result. Build 103d is live."
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Build 104c finished with 30,629 passes, one failure and 199 skips. The failing collision measurement was reproduced independently on two other computers. Both earlier failures passed in this run.",
+      "state": "All 24 local release scenes passed on Build 104d. The first eight of 21 test groups also passed. The local gateway test failed its simulation speed check during a match, so the release is on hold.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Build 104d is packaged and running the full checks again. The new mine and capture fixes are outside that package. Local main is at Landing 88. The live server still runs Build 103d."
+      "detail": "The browser drew 59.5 frames a second but the game advanced at 52.4 updates a second. Checking the opening interval under controlled load with the same release. Main remains at Landing 88. Build 103d remains live."
     },
     {
       "id": "net-recovery-contact",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The Build 104d package verified all 16,246 files and 4,408 preload entries. Node, Chromium, Firefox and WebKit matched all 14,660 recorded updates. A second processor reproduced the same results.",
+      "state": "All 4,298 requested files were served. All 75 menu checks and both delayed starts passed. The late player took over a seat in the existing world after 534 ms.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The full rule comparison passed 2,744 tests in 285 files for the packaged version. The expanded battery and combat checks are part of the next batch. The browser release tests and full suite for 104d are still running."
+      "detail": "The local online test had one frame over 50 ms and none over 100 ms. During the first 3.2 seconds the client received only 14 snapshots. The slower update rate failed the check despite smooth drawing. A separate test under a forced slowdown measured a 392 ms frame with a queue hold."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -6196,9 +6196,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep shield recovery and gunfire in pilot order during prediction",
-      "state": "The optional partial-world forecast now agrees with all six held-shield examples. An initial change also reordered idle forecasts and failed six existing controls. Keeping idle groups on their existing path passed all seven isolation and charged-drive checks locally.",
+      "state": "The optional forecast matches the six shield cases and keeps the original idle behavior. The broader check passed 351 tests in 45 files and both TypeScript checks.",
       "why": "A false shield break can apply damage to armor and drop an existing physical contact. A distant barrier could change which side prediction favored.",
-      "detail": "The regular online client uses the full simulation. In the optional forecast, two pilots over 720 updates had the same position error and correction counts before and after. The revised version took about 3 to 4 percent more CPU time in one paired run. Broader checks remain open."
+      "detail": "The ordinary online client uses a different path. Comparing two pilots over 720 updates showed the same errors and correction counts. One paired run used about 3 to 4 percent more CPU time. Keeping this option separate while investigating cost."
     },
     {
       "id": "physics-recorder-1228",
@@ -6243,6 +6243,28 @@
       "state": "In the follow-up build, a pair of final captures pays captors before support. Giving the lower-level pilot the first site yields 840 Fame. Reversing sites yields 825 against 830. Both decisions survive the later ore deposit.",
       "why": "The level earned on one capture can change the price of the next. A last ore deposit can also appear after the winner is decided.",
       "detail": "The earlier game calculation already got these two winners right. The correction changes the order in which the awards are delivered. Both event sequences passed."
+    },
+    {
+      "id": "phalanx-wall-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Remove the Phalanx wall when its ship dies",
+      "state": "In the follow-up build the missile continues after a lethal rear hit and still hits the wall after a nonlethal one. A replacement ship gets a new wall while the neighboring ship keeps its own.",
+      "why": "A shot from behind could destroy the escort, then a missile approaching from the front could hit a wall from the old ship on the next update.",
+      "detail": "The paired check repeats after a save. The batch passed 81 tests, with one optional long measurement skipped. Comparing the effect of removing the collider and the timing of reusing its storage in full matches."
+    },
+    {
+      "id": "turret-public-credit-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep Turret Probe rewards after the launcher leaves",
+      "state": "Three missing-credit cases reproduced. A prototype saves a two-byte credit value on older objects. The shot keeps its credit if the Engineer leaves before or during flight, even if the probe is gone at impact.",
+      "why": "The pilot number and firing slot decide public credit. The probe itself decides whether its controller still exists for the Payback bonus.",
+      "detail": "The checkpoint and update tests passed for the six tested handoffs. This prototype has its own network version. Measuring the added bytes and checking compatibility before considering it for a release."
     }
   ],
   "log": [
@@ -14453,6 +14475,10 @@
     {
       "at": "2026-12-28T17:09:25Z",
       "what": "Now: Build 104d is packaged and under test. The follow-up build fixed a lost 25 Fame that could flip a last-ticket result. Build 103d is live."
+    },
+    {
+      "at": "2026-12-28T17:52:22Z",
+      "what": "Imported 5 items from tl-phalanx-ready-1384.json (2 added, 3 updated): Holding Build 104d for a slow simulation interval during the local online check. A follow-up fixes a Phalanx wall that could block a missile after its ship was gone."
     }
   ],
   "playtest": {
