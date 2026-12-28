@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T06:35:04Z",
+  "updated": "2026-12-28T07:15:31Z",
   "now": {
     "at": "2026-12-28T06:35:04Z",
     "text": "Four engines matched the Landing 87 simulation. Checking the menu startup timeout, a new probe repair correction and the remaining Landing 88 replay differences. Build 102j is live."
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The four-engine replay passed for Landing 87. The menu and online loading tests are still pending. The newer rules work is in the Landing 88 candidate, where the broader regression suite has started.",
+      "state": "Node, Chromium, Firefox and WebKit agreed on 14,660 updates across four matches for each of the two candidates. All 41 focused checks on the second candidate passed on another machine.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Checks of the newer candidate found two outdated Freeplay fingerprints, a missing prediction table in a test and a sound replay test which stopped recording during its final network gap. Those are being checked independently of the new rule comparisons."
+      "detail": "Landing 87 is in the menu and loading checks. The longer Landing 88 suite is still running. Further client fixes are being tested separately. Build 102j remains live."
     },
     {
       "id": "net-recovery-contact",
@@ -5802,9 +5802,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The Landing 87 simulation agreed in Node, Chromium, Firefox and WebKit on 14,660 updates across four matches. The second machine passed all 24 checks on that exact revision, including the six replay checks.",
+      "state": "The Landing 87 package passed all 16,246 file hashes and all 4,408 preload entries. Both packaged structure-menu pages reported the right build, with 20 keyboard and gamepad checks passing.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The live server remains on Build 102j. The first menu smoke run timed out during development server startup. It never reached the menu. The retry will warm the dependencies first. The next candidate has a separate 21-group suite in progress."
+      "detail": "The development server still stalled after dependency warm-up. The packaged page reached the game. The same production path is being checked for respawn, upgrade, cargo and online loading. No release has been activated."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -5846,9 +5846,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "An upgrade could preview three escorts for one missing scout before the server confirmed it. The first correction passed 27 checks and the direct and delayed Discovery controls passed 35. New cases probe a newer server snapshot arriving during replay.",
+      "state": "Seven scenarios passed 910 checkpoint restores over 54,600 updates. The comparison included 223,354 hits and 956 deaths across the recorded sessions.",
       "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "The 20 Hz transfer check kept one visible replacement and the correct squad leader through later refreshes. A hidden survivor still counts in the formation. The client can temporarily show too few ships when both losses occurred outside its view."
+      "detail": "Each restored run had to agree with the uninterrupted simulation. This tests deterministic recovery. A player can still change their mind after the most recent input arrives, so these numbers cannot measure how often a live prediction guesses their next move."
     },
     {
       "id": "pilot-credit-1227",
@@ -5945,9 +5945,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Stop new repairs when an Engineer recalls a probe",
-      "state": "The old client showed 21.5 armor and 11.5 shield where the server kept 20 and 10. The correction keeps earlier repairs alive, stops new grants and starts the cooldown on the right update.",
+      "state": "The Recall and late damage cases passed in a 373-test run across 35 files, including both type checks. A new scenario found an earlier removal with the pilot's button released.",
       "why": "A reliable removal can arrive ahead of the snapshot that retires the probe. The client still granted repairs to a newly arriving ship and delayed the Engineer's cooldown.",
-      "detail": "A late lethal hit differs from a recall. If the client expected a recall but the probe was shot after its turn, its last repair is valid. Six timing cases and the related tests passed 174 checks across 21 files. This is follow-up work beyond the frozen candidate."
+      "detail": "A visiting capital ship can remove a probe before its owner's launcher takes a turn. On that update the server started a 10-second cooldown, while the client still showed an active probe. The regression test uses the actual arrival and removal message."
     },
     {
       "id": "replay-cutoff-1357",
@@ -5956,9 +5956,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Track a firing cue through the end of a connection gap",
-      "state": "The server fired at update 2,070. The client accepted the event at 2,074 but the test had stopped recording at 2,071. The revised recorder follows both event queues through the delivery deadline.",
+      "state": "The corrected recorder followed all 12 delayed intervals through delivery. The run accounted for 61 of 61 firing sources, 55 of 55 impacts and both edges of the beams. All 13 long-gap checks passed.",
       "why": "A seeded run reported only 57 of 58 firing sources. Its event recorder ended before the last delayed update arrived.",
-      "detail": "The same run revealed another replayed shot earlier than the real one, outside the listener's hearing range. The firing history in the intervening messages is being checked. The distance and duplicate limits remain in force."
+      "detail": "In the first case the server fired at update 1,329. Two incorrect client shots at 1,321 and 1,334 became one at 1,329. Another case lost only the closing control packet. The client missed a beam from update 110 to 113 despite receiving both input changes. A separate test now reproduces it."
     }
   ],
   "log": [
@@ -14005,6 +14005,10 @@
     {
       "at": "2026-12-28T06:35:04Z",
       "what": "Now: Four engines matched the Landing 87 simulation. Checking the menu startup timeout, a new probe repair correction and the remaining Landing 88 replay differences. Build 102j is live."
+    },
+    {
+      "at": "2026-12-28T07:15:31Z",
+      "what": "Imported 5 items from tl-menus-1359.json (5 updated): The Landing 88 candidate passed the four-engine check and 910 restorations. A packaged page passed 20 structure menu checks for Landing 87. Two new regression tests reproduce a missing beam and a late probe cooldown."
     }
   ],
   "playtest": {
