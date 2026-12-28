@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T02:56:45Z",
+  "updated": "2026-12-28T03:47:58Z",
   "now": {
     "at": "2026-12-28T02:56:45Z",
     "text": "Landing 86 is on main. Build 102j is live. Checking missile contacts, crew respawns and replay compatibility while the Landing 87 suite runs."
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 86 is on main. Build 102j remains live. The server and menu tests now cover two mobile launch points, an invasion and Discovery. A separate handback test held both pilots' first foreground inputs across six missed updates.",
+      "state": "The capture and crew candidate passed 517 checks on one host and 183 on another. The groups overlap. Both TypeScript checks passed. The older release is still in its full regression run, with the browser replay and package waiting for desktop capacity.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The first ownership change matched all 1,274 previous fields on 22,140 recorded updates. A separate comparison of the four network streams reached the host time limit after one match. The remaining streams and the final combined revision still need verification."
+      "detail": "The candidate replayed all 14,660 server updates across four matches. The accepted player commands were identical to the previous recordings. The older state comparison matched on 14,613 updates. One rocket explains all 47 changes."
     },
     {
       "id": "net-recovery-contact",
@@ -5868,9 +5868,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep in-flight shots on the right side during capture",
-      "state": "In the review build, the Raider keeps an existing missile lock after capture. A new friendly lock is still refused. A coasting missile refreshes its contacts when its physical team changes. The impulse already applied and another outpost's missile stay intact.",
+      "state": "An Annihilator outpost changed hands at update 2,842 in a recorded Cross match. One missile was airborne. Its projectile and damage team changed for 46 updates. The last difference was the team recorded in its impact at 2,888.",
       "why": "A shot from the captured outpost could hit a new ally. The same mistake could appear on a client after the escort left its view.",
-      "detail": "A Scout can fire first even when its shot was created later. Six timing and launch-order controls reproduced the difference between the firing ship's team and the missile's collision filter. Further checks cover a hidden shooter and a replacement escort from the same spawner."
+      "detail": "Disabling only that handover on that update restored the entire earlier match. The Construction Yard controls also caught an incorrect first prediction. Two Scouts can have the same hull and birth tick in different squads. The revised snapshot preserves the exact squad and creation order without sending the hidden ship's position."
     },
     {
       "id": "crew-launch-order-1228",
@@ -5882,6 +5882,28 @@
       "state": "The crew menu now cycles through registered locations while keeping the nearest default and the mobile shortcut separate. The old farm test chose the second probe when the first was farther away. The revised code passed 56 checks in 10 files, including an invasion.",
       "why": "The same Next choice could select a different launch point on a farm and in a Conquest invasion. In Discovery, an exact tie could also default to the wrong wave.",
       "detail": "In Discovery the start probe registers before the ship. Ten cases check the default, explicit choices, one-unit offsets and the long-distance rule. The highlighted scanner marker, menu selection and server choice agreed. These tests stage the launch menu after arrival."
+    },
+    {
+      "id": "asteroid-birth-query-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Let weapons see a regrown asteroid on its first update",
+      "state": "A 60-damage blast now leaves the medium rock at 40 armor and breaks the small rock on the regrowth update. The first physical contact stays one update later for the medium rock and 15 updates later for the small rock.",
+      "why": "A blast could miss a newly returned asteroid for one update. Two clear sites could also be processed after an older blocked site's retry.",
+      "detail": "The candidate passed 179 checks in 16 files. A copied world and a restored checkpoint agreed on simultaneous births, orientation, spin and retry timing. A separate check confirmed that a blocked site does not hold up its neighbor."
+    },
+    {
+      "id": "cropped-turret-lock-1228",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep a turret's lock when its target leaves the camera",
+      "state": "The older client predicted 1.5 shield damage that the server never applied. A separate replay filled a gap with two shots where the server fired once. The revised prediction kept the known lock and delivered the single shot at the correct update.",
+      "why": "A smaller view could make the client shoot a different player while the server kept the original target.",
+      "detail": "Tests include the target returning to view, death notifications, lock expiry and a gun already firing. Checks continue on neutral mini-turrets that change teams while their weapons are cooling."
     }
   ],
   "log": [
@@ -13888,6 +13910,10 @@
     {
       "at": "2026-12-28T02:56:45Z",
       "what": "Now: Landing 86 is on main. Build 102j is live. Checking missile contacts, crew respawns and replay compatibility while the Landing 87 suite runs."
+    },
+    {
+      "at": "2026-12-28T03:47:58Z",
+      "what": "Imported 4 items from tl-ore-query-1354.json (2 added, 2 updated): Isolated all 47 changed replay updates to one captured missile. Verified the first hittable asteroid update and reproduced an incorrect turret hit in a cropped view. These changes are still in review."
     }
   ],
   "playtest": {
