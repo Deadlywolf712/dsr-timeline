@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T15:57:14Z",
+  "updated": "2026-12-28T16:40:28Z",
   "now": {
     "at": "2026-12-28T15:57:14Z",
     "text": "Build 104c passed all 24 local scenes and 120 gateway checks. The first 11 full test groups passed. Comparing prediction and mine order in a separate build."
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The first 11 of 21 full test groups passed on the combined build. Build 104c passed the local browser and gateway checks.",
+      "state": "Build 104c remains on hold. The first 15 test groups passed. Group 16 had one failure in the collision counter. The other groups are running. The two issues from the prior candidate both passed their focused reruns.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The remaining release groups are still running. Main is at Landing 88 and the server is on Build 103d. The new mine, battery and shield prediction work is being tested separately."
+      "detail": "Landing 88 is on main and Build 103d is live. Static placement data now loads without the launcher's runtime dependency. The unchanged 40-update physics test passed on that version. Full verification is underway."
     },
     {
       "id": "net-recovery-contact",
@@ -6163,9 +6163,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Use the correct pilot position when an older mine earns Defense",
-      "state": "A mine hit on the same update as a Turret Probe round could take the kill before the round and erase a teammate's repair assist. The new test fires the same round and destroys the mine one update earlier or on the hit.",
+      "state": "An explosion under an earlier pilot now waits for the remaining pilots to act and still hits on the same update. All four three-mine orders failed on the previous behavior and passed after the change, including restored runs.",
       "why": "On equal tickets, 50 points can change the winner.",
-      "detail": "Processing the new blast after existing shots preserved the correct assist in the local test. The four comet tests passed too. Separate whole-match comparisons found a changed contact and a changed target. Tracing both before accepting any new recordings."
+      "detail": "The new order can affect a real target choice and the order of damage in longer matches. Reviewing the earliest differences in each recording before deciding whether to change the expected output."
     },
     {
       "id": "capital-core-price-1228",
@@ -6185,9 +6185,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep a destruction field already sent by the last battery",
-      "state": "The field now reaches the crew 59 updates after a last-battery loss, including a pilot hit after the parent has acted. A paid repair closes the doors and prevents vulnerability while the sent field still runs.",
+      "state": "A repair closes the doors without cancelling the destruction field already on its way. The pilot, battery and mine changes together passed 426 checks across 54 files and both TypeScript checks.",
       "why": "A paid repair can close the doors while an existing field start is still on the way.",
-      "detail": "The expanded check passed 455 tests in 22 files and both TypeScript checks. Zero, one and two repairs and a restore with the repair pending passed. All five match recordings and all 46,410 comparison rows stayed unchanged."
+      "detail": "The expanded rule comparison passed 2,778 tests in 298 files. The number of independent comparison cases remains 381,097. The newer tests are targeted gameplay checks."
     },
     {
       "id": "shield-forecast-1228",
@@ -6196,9 +6196,31 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep shield recovery and gunfire in pilot order during prediction",
-      "state": "A shield with 1.5 HP survives a 1.71-damage shot if its recharge runs first. In six cases, the server and the saved replay agreed. A prediction group missed three. The local pilot predictor also missed three, with one different case.",
+      "state": "The optional partial-world forecast now agrees with all six held-shield examples. An initial change also reordered idle forecasts and failed six existing controls. Keeping idle groups on their existing path passed all seven isolation and charged-drive checks locally.",
       "why": "A false shield break can apply damage to armor and drop an existing physical contact. A distant barrier could change which side prediction favored.",
-      "detail": "In a separate build the full simulation and prediction now use the same pilot order. All six cases agree on the shield, armor and grenade contact after rollback, including a faster grenade that separates on its own. Checking cost and other matches."
+      "detail": "The regular online client uses the full simulation. In the optional forecast, two pilots over 720 updates had the same position error and correction counts before and after. The revised version took about 3 to 4 percent more CPU time in one paired run. Broader checks remain open."
+    },
+    {
+      "id": "physics-recorder-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep collision measurements working when modules load in a different order",
+      "state": "The failing run and the earlier run both queued 375 contact points and recorded 365 contact rows. The missing measurement was the number of times the collector looked for a set of contact points.",
+      "why": "A placement change caused the collector to load before the counter could observe its calls. A missing counter can hide later physics mistakes.",
+      "detail": "Moving static blockers into the sphere data module restored all 1,146 calls. All eleven recorded totals matched the earlier run. The original test and thresholds are unchanged."
+    },
+    {
+      "id": "hunter-left-1228",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Preserve a Hunter Mine when only its old launcher leaves view",
+      "state": "A real client receiving a filtered snapshot could count the EMP one update too long after the pilot left. The nearby Hunter Mine stayed visible but lost its place in the update order. The corrected client matches both cases.",
+      "why": "A previous ship's mine can survive even when the pilot is gone. A confirmed death of the mine has a different effect.",
+      "detail": "Another test caught an extra 0.58 shield damage from the saw one update after confirmed mine death. Keeping the last valid dose and stopping only the expired child is the next check."
     }
   ],
   "log": [
@@ -14393,6 +14415,10 @@
     {
       "at": "2026-12-28T15:57:14Z",
       "what": "Now: Build 104c passed all 24 local scenes and 120 gateway checks. The first 11 full test groups passed. Comparing prediction and mine order in a separate build."
+    },
+    {
+      "at": "2026-12-28T16:40:28Z",
+      "what": "Imported 6 items from tl-contact-counter-1382.json (2 added, 4 updated): Build 104c is held after a physics measurement failed. The original contact totals were recovered with the test unchanged. Separate pilot and capital tests found two more edge cases."
     }
   ],
   "playtest": {
