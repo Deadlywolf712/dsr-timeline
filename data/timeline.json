@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T19:33:44Z",
+  "updated": "2026-12-28T19:34:11Z",
   "now": {
     "at": "2026-12-28T19:21:28Z",
     "text": "A probe upgrade no longer pushes a nearby mine in the simulation tests. Build 104d has passed 19 of 21 release groups. Build 103d stays live."
@@ -4927,9 +4927,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The next simulation revision passed 2,822 tests in 311 files, including 44 added requirements. All 381,097 comparison cases passed across 65 groups. The equipment archive retains its 48 approved differences.",
+      "state": "The follow-up simulation passed 2,824 required tests in 312 files. All 381,097 cases across 65 groups passed. The equipment archive has 48 approved differences.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "These figures describe the checked cases. They cannot count unknown differences. Two more tests now exercise a Spy Probe upgrade in opposite placement orders. The rules check is being repeated with them."
+      "detail": "The two new cases require both mine and probe placement orders. The reference inventory classifies 55,016 functions, including 1,951 related to gameplay. Multiple functions can implement one rule. The check cannot count behavior that no test has exercised."
     },
     {
       "id": "effects-finish-line",
@@ -5250,9 +5250,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Build 104d passed 19 of 21 release groups. The group that found the missing physics counter passed with the original test unchanged.",
+      "state": "Landing 89 is on main. Build 104d passed all 21 test groups, including the three earlier failures. The previous build remains live until the hosted checks.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "All 63 steps across three linked Escape Run routes passed, covering a normal invasion, a refresh during transfer and closing and reopening a tab in flight. Build 103d stays live while verification continues."
+      "detail": "The release has 30,630 passes, zero failures and 199 skips. All 439 simulation and network files were compared with the verified source. The first collision of a new hull, end-of-life actions, Hunter shutdown and crew rank restoration are included in this landing."
     },
     {
       "id": "net-recovery-contact",
@@ -6141,9 +6141,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 104d passed both local gateway checks with normal scheduling. There were no skipped network ticks in those runs. Both used a hardware browser and the Rust gateway with WebTransport.",
+      "state": "The release on main passed all 24 scenes, 75 menu checks and 63 steps across normal Escape Run travel, refresh during transfer and rejoining from another tab.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The first test showed 59.5 FPS while the simulation advanced at 52.4 ticks per second during launch. The difference is reproducible under tight CPU limits. These are local tests. The hosted check remains separate."
+      "detail": "Both normal CPU scheduling runs passed all 120 local online checks. Seven independent scenarios reproduced 54,600 updates from 910 network checkpoints. Private hosted checks are tracked separately."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -6173,10 +6173,10 @@
       "area": "physics",
       "since": "2026-12-28",
       "size": "small",
-      "title": "Count one comet death when a mine explodes on its last contact",
-      "state": "Build 104c prevents the same comet death from being counted twice. A new comparison of the third and fourth contacts uncovered a separate question about the order of damage credit.",
+      "title": "Confirm damage credit on the fourth comet contact",
+      "state": "Landing 89 prevents the same comet death from appearing twice. The separate follow-up checks whether the mine's owner can still earn damage for the last contact.",
       "why": "The old test kept only the last death time, so it could not detect a second event with the same timestamp.",
-      "detail": "The third contact leaves a comet alive long enough to receive the blast. On the fourth, its counter ends it before the player's blast checks targets. All four new cases passed with the revised order and failed on the earlier build. Whole-match checks are pending."
+      "detail": "On the third hit the comet is still present for the blast. On the fourth, the counter ends the comet before the blast checks targets. All four cases passed the expanded rule check on the next candidate."
     },
     {
       "id": "defense-loader-1228",
@@ -6295,9 +6295,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep a stationary mine still as a nearby Spy Probe upgrades",
-      "state": "At 14 units apart, a new Hunter Mine and Spy Probe could overlap without moving. Buying more armor for the probe sent the mine sideways at 14.3 units per second.",
+      "state": "Both placement orders passed on the server, after checkpoint restoration and through an incremental update. All five recordings and all 46,410 standard simulation samples stayed identical to the version before this fix.",
       "why": "An upgrade changes the probe's equipment and armor. Its physical body stays in place. Only motion or a real change in collision registration should end the initial overlap allowance.",
-      "detail": "The corrected pair stayed still through the upgrade in both placement orders, from a saved checkpoint and from a network delta. Arming the mine still triggered a real collision. The wider run passed 338 checks with one optional long measurement skipped."
+      "detail": "The old purchase erased an unspent collision allowance and pushed a stationary mine at 14.3 units per second. The corrected lookup keeps the same body through an armor change. The next real registration change when the mine arms still allows contact."
     }
   ],
   "log": [
@@ -14544,6 +14544,10 @@
     {
       "at": "2026-12-28T19:33:44Z",
       "what": "Landed 691af9030..89aa5451c (57 commits): Landing 89 · Ship lifetimes, crew upgrades and collision history [removed crown-steering-1228, physics-sleep-receipt-1228, controller-end-1228, crew-arrival-recall-1228, ended-pilot-actions-1228, hunter-inactive-1228, seat-call-1228, physics-new-sweep-1228, crew-regroup-ranks-1228, dome-registration-1228, after-health-1228, probe-birth-1228, physics-recorder-1228]"
+    },
+    {
+      "at": "2026-12-28T19:34:11Z",
+      "what": "Imported 5 items from tl-land89-1388.json (5 updated): Landing 89 is on main after all 21 groups passed. The next rules candidate also passed the two added probe cases."
     }
   ],
   "playtest": {
