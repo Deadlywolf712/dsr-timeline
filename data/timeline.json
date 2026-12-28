@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T14:17:06Z",
+  "updated": "2026-12-28T14:53:11Z",
   "now": {
     "at": "2026-12-28T14:17:06Z",
     "text": "Checking probe cooldowns, Engineer mine order and capital ship payouts. The live game stays on Build 103d while the combined changes are tested."
@@ -4773,9 +4773,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The last full comparison passed 2,732 tests across 284 files. Its 65 groups covered 381,097 recorded and derived cases, including 354,535 comparisons to original behavior.",
+      "state": "The latest complete comparison ran 2,744 tests in 285 files. All 381,097 cases passed across 65 groups. The equipment archive retained its 48 approved differences.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "Additional controls now cover inactive mines, the first valid press on a replacement launcher, status effects on a confirmed dead pilot, and the order of shield registration and a blast. A separate release test caught an uncovered recall clock case."
+      "detail": "A release test that caught a missed cooldown is now required in the full rule comparison. The new tests compare three launcher types on a normal press and a delayed press. These counts cover specific measured cases. Other combinations still need to be checked."
     },
     {
       "id": "effects-finish-line",
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The broader release check caught a missed cooldown prediction and one banner memory measurement above its limit. The original banner check passed in isolation. The corrected launcher passed 87 focused tests.",
+      "state": "The previous full run passed 30,557 checks, failed two and skipped 198. The two failures were an allocation measurement during a banner draw and the expected cooldown after recalling a probe. Both now pass in focused tests.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The same full-suite check will run on the combined fixes. The current live game remains on Build 103d. Landing 88 remains on main while the later work is verified."
+      "detail": "The corrected candidate includes the simulation and crew fixes from the intervening batches. The first four of 21 groups have passed on the combined changes. The latest code on main is Landing 88. Build 103d remains live."
     },
     {
       "id": "net-recovery-contact",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The next local package passed 75 menu checks, 24 scenes serving all 4,298 requested paths and 120 local gateway checks. One early countdown digit could still be hard to see at high prediction lead.",
+      "state": "Build 104c is a local release candidate. The build passed and all 16,246 files and 4,408 preload entries were verified, including the source and simulation IDs.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "Build 103d remains live. The next candidate keeps the existing start tick and reserves a readable interval for the first digit. The code is under a two-browser check."
+      "detail": "A second processor and four replay engines matched every update in four input recordings. The longer scenario checks also matched across 910 restores over 54,600 updates. Browser and combined release tests are still running."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -6163,9 +6163,20 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Use the correct pilot position when an older mine earns Defense",
-      "state": "The game already uses the correct position on launch. One update later, a mine left by the earlier hull could read the pilot’s new position too soon. Crossing the 400-unit boundary changes a 50-point award.",
+      "state": "An older Engineer mine now runs in its original launch order in a separate test build. The two Defense changes at the edge of 400 units passed, including the following update on both sides of the boundary.",
       "why": "On equal tickets, 50 points can change the winner.",
-      "detail": "The original ship writes its position during loading. Two launch directions and the surrounding turns confirmed that rule. The next ordering change passed 299 checks. Its wider effects on later matches still need review."
+      "detail": "One more test caught a mine counting toward the two-mine limit after it exploded. That fix passed in the focused suite. Checking when a blast triggered by a projectile should affect the last tickets of a match. These changes are outside the packaged candidate."
+    },
+    {
+      "id": "capital-core-price-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Separate battery upgrades from core rewards",
+      "state": "Destroying a high-level battery's power core could pay 240 ordinary XP instead of 120. The 200-point Capital Critical action is separate. All eight capital layouts send their level changes to turrets and escorts.",
+      "why": "The reward for a kill or assist depends on both ships' levels. Paying the team action after the assist can change a teammate's level too late.",
+      "detail": "Tests now check all four ship classes, every battery position, and both sides of the level thresholds. The fresh teammate example gives 200 for the team action then 50 for the assist. Checking which hull and which pilot receive the personal credit."
     }
   ],
   "log": [
@@ -14336,6 +14347,10 @@
     {
       "at": "2026-12-28T14:17:06Z",
       "what": "Now: Checking probe cooldowns, Engineer mine order and capital ship payouts. The live game stays on Build 103d while the combined changes are tested."
+    },
+    {
+      "at": "2026-12-28T14:53:11Z",
+      "what": "Imported 5 items from tl-package-1376.json (1 added, 4 updated): Build 104c is packaged for testing. The next full release check includes the fixes to both failures from the earlier run."
     }
   ],
   "playtest": {
