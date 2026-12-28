@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T16:40:29Z",
+  "updated": "2026-12-28T17:09:24Z",
   "now": {
     "at": "2026-12-28T16:40:29Z",
     "text": "Build 104c is held. The physics counter now sees all 1,146 calls again. Checking full replays, live client mine damage and the final capture rewards."
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Build 104c remains on hold. The first 15 test groups passed. Group 16 had one failure in the collision counter. The other groups are running. The two issues from the prior candidate both passed their focused reruns.",
+      "state": "Build 104c finished with 30,629 passes, one failure and 199 skips. The failing collision measurement was reproduced independently on two other computers. Both earlier failures passed in this run.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Landing 88 is on main and Build 103d is live. Static placement data now loads without the launcher's runtime dependency. The unchanged 40-update physics test passed on that version. Full verification is underway."
+      "detail": "Build 104d is packaged and running the full checks again. The new mine and capture fixes are outside that package. Local main is at Landing 88. The live server still runs Build 103d."
     },
     {
       "id": "net-recovery-contact",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "All 24 release scenes opened and all 4,298 requested files were served. The local Rust gateway passed 120 checks. The hardware browser joined over WebTransport and the expected WebSocket refusal also passed.",
+      "state": "The Build 104d package verified all 16,246 files and 4,408 preload entries. Node, Chromium, Firefox and WebKit matched all 14,660 recorded updates. A second processor reproduced the same results.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The menu and loading tests passed separately. Earlier comparisons matched four replay engines and an independent CPU. Restoring 910 times over 54,600 updates preserved the same results."
+      "detail": "The full rule comparison passed 2,744 tests in 285 files for the packaged version. The expanded battery and combat checks are part of the next batch. The browser release tests and full suite for 104d are still running."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -6207,9 +6207,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep collision measurements working when modules load in a different order",
-      "state": "The failing run and the earlier run both queued 375 contact points and recorded 365 contact rows. The missing measurement was the number of times the collector looked for a set of contact points.",
+      "state": "The unchanged physics counter saw all 1,146 calls after the import cleanup. Each of the eleven measured totals matched. The recorded fights and 46,410 simulation comparisons also remained identical.",
       "why": "A placement change caused the collector to load before the counter could observe its calls. A missing counter can hide later physics mistakes.",
-      "detail": "Moving static blockers into the sphere data module restored all 1,146 calls. All eleven recorded totals matched the earlier run. The original test and thresholds are unchanged."
+      "detail": "The focused run passed 115 tests with one optional long measurement skipped. The two TypeScript checks passed separately on a larger machine. The 54,600-update test reproduced every one of 910 restores."
     },
     {
       "id": "hunter-left-1228",
@@ -6218,9 +6218,31 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Preserve a Hunter Mine when only its old launcher leaves view",
-      "state": "A real client receiving a filtered snapshot could count the EMP one update too long after the pilot left. The nearby Hunter Mine stayed visible but lost its place in the update order. The corrected client matches both cases.",
+      "state": "The client no longer predicts a Hunter Mine saw after a confirmed mine death. The tests retain the last legitimate hit and check the pilot dying instead, as well as no death notice. They also cover a mine about to start chasing.",
       "why": "A previous ship's mine can survive even when the pilot is gone. A confirmed death of the mine has a different effect.",
-      "detail": "Another test caught an extra 0.58 shield damage from the saw one update after confirmed mine death. Keeping the last valid dose and stopping only the expired child is the next check."
+      "detail": "A separate Trader pulse could grant an extra 50 armor and 50 shields after the Trader died. A repair on the pilot's final turn still works. A first contact on the following update now correctly fails. Both changes remain outside Build 104d."
+    },
+    {
+      "id": "engineer-fame-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Preserve the assist that decides a last-ticket tie",
+      "state": "The old calculation lost 25 Fame and called the wrong winner at 85 to 100. The corrected score is 110 to 100 when the previous death was a teammate's. A recent death of the same Engineer or an expired bonus leaves the score at 85 to 100.",
+      "why": "An earlier Engineer mine can survive a relaunch and the pilot leaving. A teammate may be owed half an Avenger award from the resulting kill even when the vacant seat earns nothing.",
+      "detail": "The pilot number and team are preserved separately from the live ship. The focused batch passed 127 tests across 24 files. Further checks cover returning pilots and replacement bots."
+    },
+    {
+      "id": "capture-order-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "small",
+      "title": "Pay the pilots inside each capture point first",
+      "state": "In the follow-up build, a pair of final captures pays captors before support. Giving the lower-level pilot the first site yields 840 Fame. Reversing sites yields 825 against 830. Both decisions survive the later ore deposit.",
+      "why": "The level earned on one capture can change the price of the next. A last ore deposit can also appear after the winner is decided.",
+      "detail": "The earlier game calculation already got these two winners right. The correction changes the order in which the awards are delivered. Both event sequences passed."
     }
   ],
   "log": [
@@ -14423,6 +14445,10 @@
     {
       "at": "2026-12-28T16:40:29Z",
       "what": "Now: Build 104c is held. The physics counter now sees all 1,146 calls again. Checking full replays, live client mine damage and the final capture rewards."
+    },
+    {
+      "at": "2026-12-28T17:09:24Z",
+      "what": "Imported 6 items from tl-new-credit-1383.json (2 added, 4 updated): Build 104d restores the collision count with the original test unchanged. A separate match-ending test reproduced a missing 25 Fame that could reverse the winner."
     }
   ],
   "playtest": {
