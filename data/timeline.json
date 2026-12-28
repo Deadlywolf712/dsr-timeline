@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T09:40:01Z",
+  "updated": "2026-12-28T09:40:19Z",
   "now": {
     "at": "2026-12-28T09:27:51Z",
     "text": "All six Escape Run jumps passed twice on the local release stack. Landing 87 is staged. The next physics and rules candidate is repeating the complete four-engine replay."
@@ -4920,9 +4920,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The initial Landing 88 suite recorded 30,432 passing tests, 62 failures in 26 files, and 199 skips. Separate follow-up runs now cover all 57 original failures outside the five cross-engine checks.",
+      "state": "The first Landing 88 run found 62 failures in 26 files. After the focused repairs the last five cross-engine checks have a freshly verified reference. A full rerun is underway on the combined candidate.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Several failures came from old expectations or the test code itself. Others revealed real bugs, including a missing beam, stale probe repairs and different predictions for the same incoming messages. The new Windows recordings and a clean full rerun are still required."
+      "detail": "Node, Chromium, Firefox and WebKit agreed on every update of the four recordings. A second CPU reproduced all 14,660 rows. The earlier values match throughout, including unrounded state and ordered events. Only the reference source and revision identifiers changed."
     },
     {
       "id": "net-recovery-contact",
@@ -5811,9 +5811,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The release server verified all 16,246 files in the Landing 87 upload. The package passed all 24 coverage scenes and the local Rust gateway checks. Build 102j remains active while the staged version awaits an empty-server switch.",
+      "state": "Build 103d is live at Landing 87. The hosted run passed 116 checks with no failures. The optional password check was skipped. Chrome joined over WebTransport, launched and flew. An unsupported transport was refused.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The two-host checks completed all six jumps twice. The regular run passed 21 steps. The deliberate refresh run passed 22, including one reload while two requests were pending. Both preserved the two home teams and the crew result."
+      "detail": "The server was empty before the switch. All 16,246 files were verified. During the measured flight the browser reported 60.1 FPS and zero frames over 50 ms. Mid-match loading, other machines and sustained matches still need their own checks."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Measure the long frame after a late player gets a ship",
-      "state": "The first load can overrun its seat allowance. The page still carried the first ship ID after the roster and server view had dropped that ship. A fresh assignment then rebuilt its world.",
+      "state": "A late join can rebuild a warmed display after its seat has expired. A new three-pilot test caught a case the first proposed fix missed. Another player can take a released ship before the original pilots finish loading.",
       "why": "In a two-client test a late player’s connection recovered, then their picture stalled. The first player kept playing.",
-      "detail": "Both an empty seat and a bot-filled seat reproduced the transition. A separate test branch is checking whether the old page can safely wait for the next assignment while retaining its warmed display. A new round on an identical map must still reset."
+      "detail": "Checking that both returning players retain the same round without taking the third pilot’s seat. A genuinely new round with the same map and seed must still start with a fresh world."
     },
     {
       "id": "launch-cuts-1228",
@@ -14098,6 +14098,10 @@
     {
       "at": "2026-12-28T09:40:01Z",
       "what": "Verified private server 0ba1d8dcc at 2026-12-28T09:38:24Z · Build 103d went live with zero players connected. The hosted check passed 116 checks with no failures. One optional password check was skipped. Chrome downloaded the game in 4,323 requests, joined over WebTransport and flew. The WebSocket-only attempt was refused as expected."
+    },
+    {
+      "at": "2026-12-28T09:40:19Z",
+      "what": "Imported 3 items from tl-release-live-1362.json (3 updated): Build 103d is live. The browser joined and flew with no frames above 50 ms in the measured flight. Landing 88 remains under test. Its four recordings agree on all 14,660 updates across the four engines and a second CPU."
     }
   ],
   "playtest": {
