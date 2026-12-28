@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T03:48:01Z",
+  "updated": "2026-12-28T04:25:52Z",
   "now": {
     "at": "2026-12-28T03:48:01Z",
     "text": "Landing 86 is on main. Build 102j is live. The latest replay differences are explained. Current checks cover regrowth, turret prediction and the Landing 87 release."
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The capture and crew candidate passed 517 checks on one host and 183 on another. The groups overlap. Both TypeScript checks passed. The older release is still in its full regression run, with the browser replay and package waiting for desktop capacity.",
+      "state": "A candidate for turret prediction and asteroid regrowth passed 336 checks in 33 files and both TypeScript checks. Independent tests then exposed two more timing errors at the end of a match and at capital ship arrival.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The candidate replayed all 14,660 server updates across four matches. The accepted player commands were identical to the previous recordings. The older state comparison matched on 14,613 updates. One rocket explains all 47 changes."
+      "detail": "The full release suite runs separately. The browser comparison and packaging still need a quiet desktop. The new rules are going through prediction, replay and rollback checks before integration."
     },
     {
       "id": "net-recovery-contact",
@@ -5901,9 +5901,31 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep a turret's lock when its target leaves the camera",
-      "state": "The older client predicted 1.5 shield damage that the server never applied. A separate replay filled a gap with two shots where the server fired once. The revised prediction kept the known lock and delivered the single shot at the correct update.",
+      "state": "A hidden target no longer causes a premature switch to a second pilot. A later firing command no longer adds a second shot to the missing updates. A confirmed death and lock expiry are covered.",
       "why": "A smaller view could make the client shoot a different player while the server kept the original target.",
-      "detail": "Tests include the target returning to view, death notifications, lock expiry and a gun already firing. Checks continue on neutral mini-turrets that change teams while their weapons are cooling."
+      "detail": "The mini-turret keeps its command on the capture update and completes shots already committed. Two previous failures showed a stale reply starting a fresh burst after capture. Both cases pass in the 336-check group."
+    },
+    {
+      "id": "tied-final-tickets-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Wait for the server when the last tickets are tied",
+      "state": "The host decides once. The revised client keeps the capture and its 300 Fame for each of five Scouts, holds the launch and waits for the result. A known home loss still takes priority. A running match still launches normally.",
+      "why": "When both teams ran out of tickets together, a client missing a pilot or the private tiebreak could launch another ship. A capture one update later could even make it declare the wrong winner.",
+      "detail": "The tie group passed 187 checks. The two launch failures and a separate asteroid arrival failure all passed in a combined 31-check run. Next checks include a corrected server update that returns play to an earlier point."
+    },
+    {
+      "id": "asteroid-expiry-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Settle asteroid expiry before a warp-in can destroy it",
+      "state": "The new Conquest check uses a real sector boundary and the regular arrival sequence. Arrival one update earlier still releases ore. Arrival on the deadline or one update later gives no ore.",
+      "why": "An ore rock that reached its ten-second limit on the exact update of a capital ship arrival could be destroyed for ore instead of leaving play.",
+      "detail": "The server checks pass. The smaller simulation used for local prediction has its own ordering. Its last two updates are being checked against the full simulation."
     }
   ],
   "log": [
@@ -13918,6 +13940,10 @@
     {
       "at": "2026-12-28T03:48:01Z",
       "what": "Now: Landing 86 is on main. Build 102j is live. The latest replay differences are explained. Current checks cover regrowth, turret prediction and the Landing 87 release."
+    },
+    {
+      "at": "2026-12-28T04:25:52Z",
+      "what": "Imported 4 items from tl-ticket-1355.json (2 added, 2 updated): Verified turret prediction across a team change. Reproduced and corrected a false winner, a late launch and an ore drop at capital ship arrival in separate candidates. Continuing the client and replay checks."
     }
   ],
   "playtest": {
