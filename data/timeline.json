@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T05:07:47Z",
+  "updated": "2026-12-28T05:52:40Z",
   "now": {
     "at": "2026-12-28T05:07:47Z",
     "text": "Verified all 12 changed Crown samples. Combined tests passed for tied matches and asteroid timing. Checking a recalled crew launch point. Landing 86 is on main. Build 102j is live."
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The combined prediction and timing candidate passed 463 checks across 44 files and both TypeScript checks. Earlier failures exposed wrong launch timing, missed hits on new rocks and an invented winner.",
+      "state": "The rules sweep passed 381,041 comparisons, including 65 groups and 6,879 additional archive cases. It ran 2,608 supplemental tests in 249 files. The extended physics run passed 40 tests in 15 files. The runs overlap.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The previous release finished all 19 test groups. A separate Crown comparison isolated the change to AI steering. The updated Crown and rewind checks passed. Four tests still need a fresh browser recording."
+      "detail": "Both test hosts reproduced all five new recordings. All 22,140 updates and 6,000 scripted seat inputs agreed. Browser verification is still pending. The separate Rust importer still uses Landing 86."
     },
     {
       "id": "net-recovery-contact",
@@ -5714,9 +5714,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The expanded checker passed 381,041 primary comparisons in 65 groups and 2,514 supplemental tests in 228 files. The helper moved back beside the ship bindings. The generic collision check stayed intact.",
+      "state": "The sweep turned up 42 failed mine checks. The setup placed the previous sensor reading before the ship could have made contact. Dating the observation correctly restored all 360 AI decisions. None of the recorded answers changed.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "In a recorded boundary death a cloaked Leviathan steered past its return route for 285 updates. The revised bot crossed back inside at update 29,662 with the five-second timer unchanged. Tests cover the Stalker and Leviathan. All five recordings still matched the prior Warden correction."
+      "detail": "A new control for each of the three mine types rejects the same location when a different ship life starts there. The archive retains the 48 existing fitted-hull exceptions. The corrected sweep passed without adding an exception."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5747,9 +5747,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "A new comparison matched all 38,550 recorded motion values across 124 multi-body collision scenes in both creation orders. It checks the first shared contact and two following updates. The Vindicator steering checks passed alongside it.",
+      "state": "Across seven scenarios and 54,600 updates the compared simulations had identical ship motion, armor, shields, controls and scores. The 956 death and match-end records matched on the update and participants. A separate run passed 40 tests in 15 files.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The 38,550 words include free movement, impacts and both body orders. A separate angled shield ray changed fraction by about 0.000000016. The original uses a rounded cutoff that rejects an equal second hit. An exact comparison is checking that distinction."
+      "detail": "The runs produced 333,662 events each and dropped none. Raw event lists differed on 97 updates. The differences concerned object numbers and when asteroid returns or losses appeared within an update. The motion and health checks covered 4,864,524 ship updates."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5879,9 +5879,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep the crew launch list and scanner in agreement",
-      "state": "The crew menu now cycles through registered locations while keeping the nearest default and the mobile shortcut separate. The old farm test chose the second probe when the first was farther away. The revised code passed 56 checks in 10 files, including an invasion.",
+      "state": "A pilot confirmed a launch and an Engineer recalled that probe later on the same update. The server launched from the surviving point. Even after receiving the recall, the client predicted the old point 280 units away.",
       "why": "The same Next choice could select a different launch point on a farm and in a Conquest invasion. In Discovery, an exact tie could also default to the wrong wave.",
-      "detail": "In Discovery the start probe registers before the ship. Ten cases check the default, explicit choices, one-unit offsets and the long-distance rule. The highlighted scanner marker, menu selection and server choice agreed. These tests stage the launch menu after arrival."
+      "detail": "The revised client keeps the accepted countdown, switches to the surviving probe and launches on the next update. A report from before the probe existed cannot disable it. The combined tests passed 331 checks across 31 files and both TypeScript checks."
     },
     {
       "id": "asteroid-birth-query-1228",
@@ -5901,9 +5901,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep a turret's lock when its target leaves the camera",
-      "state": "A hidden target no longer causes a premature switch to a second pilot. A later firing command no longer adds a second shot to the missing updates. A confirmed death and lock expiry are covered.",
+      "state": "In the Crown replay a client kept the correct turret target at update 1,368 and fired with the host at 1,398. On the old client it was idle both times. The firing control showed 26 hits and withdrew zero in both rewind modes.",
       "why": "A smaller view could make the client shoot a different player while the server kept the original target.",
-      "detail": "The mini-turret keeps its command on the capture update and completes shots already committed. Two previous failures showed a stale reply starting a fresh burst after capture. Both cases pass in the 336-check group."
+      "detail": "At 1,482 the server still saw that pilot, but the original lock had expired and the target was outside the client view. The client waited. This remains a temporary prediction difference. All 1,929 input packets carried the same pilot commands and target updates."
     },
     {
       "id": "tied-final-tickets-1228",
@@ -5912,9 +5912,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Wait for the server when the last tickets are tied",
-      "state": "The server and client now stop a queued launch, its wave timer and personal flight time on the deciding update. A later death used to add another update of flight time. A subsequent capture still pays 300 Fame per Scout and cannot decide the winner.",
+      "state": "A late capture can still pay Fame while a hidden tiebreak is being settled. The client stops the respawn and wave clocks. A death during the wait no longer adds another update of personal flight time.",
       "why": "When both teams ran out of tickets together, a client missing a pilot or the private tiebreak could launch another ship. A capture one update later could even make it declare the wrong winner.",
-      "detail": "Four network tests cover full and sliced replay. The server can correct the update before both teams ran out of tickets or return the result itself. Both paths undo a locally predicted home loss. The correction works even when the warning flags were unchanged on the server."
+      "detail": "During direct and sliced correction, authoritative data removed the pending flag even when the earlier warning bits stayed unchanged. A separate check replayed 1,201 stock states. The three new projectile ownership fields fully explain the new startup fingerprint."
     },
     {
       "id": "asteroid-expiry-1228",
@@ -5923,9 +5923,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Settle asteroid expiry before a warp-in can destroy it",
-      "state": "At update 599 the pilot view used to drop the rock one update early. At 600 it could predict a hit on an expired rock. Both now follow the server through the last two updates.",
+      "state": "In two authority replays, the first changes were the expiration of a rock at 2,793 on Crown and another at 2,246 on Cross. Restoring just the earlier expiry timing recovered both previous recordings.",
       "why": "An ore rock that reached its ten-second limit on the exact update of a capital ship arrival could be destroyed for ore instead of leaving play.",
-      "detail": "The test lets the ten-second timer run. A hit can still remove 60 armor at 599. Only the loss event is allowed at 600. In a separate capital ship test, a warp-in one update earlier releases ore. Arrival on or after expiry releases none."
+      "detail": "The sequences of events changed. Ship motion, control inputs, awards and death outcomes agreed. The corrected order keeps an expired rock out of a simultaneous warp-in or player blast."
     },
     {
       "id": "crown-steering-1228",
@@ -13967,6 +13967,10 @@
     {
       "at": "2026-12-28T05:07:47Z",
       "what": "Now: Verified all 12 changed Crown samples. Combined tests passed for tied matches and asteroid timing. Checking a recalled crew launch point. Landing 86 is on main. Build 102j is live."
+    },
+    {
+      "at": "2026-12-28T05:52:40Z",
+      "what": "Imported 7 items from tl-actor-checks-1357.json (7 updated): Verified the expanded rule sweep and seven simulation scenarios. Matched all archived AI choices, corrected the crew probe launch, and traced two changed authority replays to asteroid expiry. The live build is unchanged."
     }
   ],
   "playtest": {
