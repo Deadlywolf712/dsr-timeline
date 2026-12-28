@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T08:46:21Z",
+  "updated": "2026-12-28T09:27:50Z",
   "now": {
     "at": "2026-12-28T08:46:21Z",
     "text": "The rule checks and five recorded matches passed on the candidate. Checking a six-jump Escape Run and the remaining full-suite failures. Landing 87 is on main. Build 102j remains live."
@@ -4920,9 +4920,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 87 passed the local package checks. The newer rules candidate passed a separate cross-check of its recordings. The broader game suite is still in progress.",
+      "state": "The initial Landing 88 suite recorded 30,432 passing tests, 62 failures in 26 files, and 199 skips. Separate follow-up runs now cover all 57 original failures outside the five cross-engine checks.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The device check now reads the revised 24-ship Crown fight. All 97 boundaries matched, including the worker’s timing verdict. The browser tests still record a late player’s long frame. The live site remains on Build 102j."
+      "detail": "Several failures came from old expectations or the test code itself. Others revealed real bugs, including a missing beam, stale probe repairs and different predictions for the same incoming messages. The new Windows recordings and a clean full rerun are still required."
     },
     {
       "id": "net-recovery-contact",
@@ -5734,9 +5734,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Compare the capital ship's whole sequence with the original, event by event",
-      "state": "A private farm can assign a temporary ship before a pilot’s loadout arrives. The unfinished-join test reproduced loss of a purchased core when the crew warped during that interval. The correction is being checked across two interrupted joins and a shared screen.",
+      "state": "A pilot finished a private farm, launched on team three in a running Conquest match and returned to the farm. Both home pilots stayed connected. The backend accepted each result through jump six.",
       "why": "The timing of an Escape Run and of a capital ship visit decides whether it feels like the original.",
-      "detail": "A separate 42-test run passed the delayed escort and departure checks. A battery can turn neutral before its parent leaves while returning squad members still belong to the capital team. A new check uses the actual 80-second Discovery timer alongside the shared 120-second timer."
+      "detail": "Two local scripted home pilots and a real browser crew used the packaged game and separate match hosts. The test shortens the timer after the capital ship becomes eligible to warp. It checks the handoffs and results, leaving public crew and account features unchanged."
     },
     {
       "id": "ui-second-computer",
@@ -5756,9 +5756,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "After a guard switches sides, an existing collision now triggers the correct cloak reveal. A new test also covers a surviving Shredder escort. Recapturing for the same side does not renew the contact.",
+      "state": "The candidate matched the original at all 56 new wall boundary probes. They supplement the existing 96 verified rays. All seven answer values matched bit for bit on every added probe.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The signed turn check now compares 32 axial poses with the full matrix. The previous shortcut returned a negative zero where the matrix returned positive zero. The 6,820-scene contact suite passed without changing any of its tolerances. The module loader now tests each simulation entry independently."
+      "detail": "A weapon ray exactly level with the upper vertex misses. Move one float32 step inward and it hits. The lower vertex accepts the exact-height ray. The separate physical triangle query reaches the upper vertex halfway along the segment. Both behaviors now have explicit tests."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5811,9 +5811,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The Landing 87 package passed all 24 scenes with 4,298 of 4,298 paths served. The browser joined through the local Rust gateway and passed the complete 120-check release test.",
+      "state": "The release server verified all 16,246 files in the Landing 87 upload. The package passed all 24 coverage scenes and the local Rust gateway checks. Build 102j remains active while the staged version awaits an empty-server switch.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The first Escape Run check completed all 20 steps. After the player closed the tab in flight, another tab returned to the same jump, took control and handed it back. The player left and resumed at jump three. A separate six-jump transfer is next. No server switch yet."
+      "detail": "The two-host checks completed all six jumps twice. The regular run passed 21 steps. The deliberate refresh run passed 22, including one reload while two requests were pending. Both preserved the two home teams and the crew result."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -5976,9 +5976,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Drop the previous pilot’s pending ship before an Escape Run starts",
-      "state": "The replacement crew pilot selects and flies their own hull. A new test repeated the same departure and caught a second draw of the temporary loadout. That guard is now under review.",
+      "state": "The repeat-removal guard passed 121 checks across 16 files. Removing an already vacant crew place leaves the ship choices, earned ranks and other seat alone.",
       "why": "Two pilots can successively take the same place before the opening wave. A valid three-ship loadout could keep a previous pilot’s pending choice.",
-      "detail": "The replayed departure preserved earned ranks and other seats. The redundant removal changed the temporary trio from ships 0, 13 and 8 to ships 0, 7 and 5. This is a defensive test of a repeated call."
+      "detail": "Both the original and repeated departure now use the recorded simulation operation. The next player selects and launches their own ship, even if the previous pilot’s preferred hull appears in both loadouts."
     },
     {
       "id": "late-hud-1228",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Measure the long frame after a late player gets a ship",
-      "state": "The late join recorded a 2,645 ms frame. The game attributed 2,468 ms to the world HUD during a grid rebuild. No correction, failed view check or resync was recorded for that hitch.",
+      "state": "The first load can overrun its seat allowance. The page still carried the first ship ID after the roster and server view had dropped that ship. A fresh assignment then rebuilt its world.",
       "why": "In a two-client test a late player’s connection recovered, then their picture stalled. The first player kept playing.",
-      "detail": "With both clients in one browser the countdown could skip digits. In two independent processes they both counted down and started together at tick 1,670. The late-join case needs separate timing work."
+      "detail": "Both an empty seat and a bot-filled seat reproduced the transition. A separate test branch is checking whether the old page can safely wait for the next assignment while retaining its warmed display. A new round on an identical map must still reset."
     },
     {
       "id": "launch-cuts-1228",
@@ -14086,6 +14086,10 @@
     {
       "at": "2026-12-28T08:46:21Z",
       "what": "Now: The rule checks and five recorded matches passed on the candidate. Checking a six-jump Escape Run and the remaining full-suite failures. Landing 87 is on main. Build 102j remains live."
+    },
+    {
+      "at": "2026-12-28T09:27:50Z",
+      "what": "Imported 6 items from tl-reload-invasion-1362.json (6 updated): The packaged game passed both six-jump runs, including a forced refresh in transfer. Landing 87 is staged on the release server. The old live version is still serving. The newer candidate has separate green reruns for 25 of the 26 initially failing test files."
     }
   ],
   "playtest": {
