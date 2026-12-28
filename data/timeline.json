@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T07:15:32Z",
+  "updated": "2026-12-28T08:00:03Z",
   "now": {
     "at": "2026-12-28T07:15:32Z",
     "text": "Both simulation candidates matched across four engines. Checking the packaged menus, a missed beam under packet loss and a probe cooldown when a capital ship arrives. Build 102j is live."
@@ -3230,6 +3230,15 @@
       "title": "Landing 86 · Mine motion, station shields and Escape Run handoffs",
       "detail": "Seeker mines use the original chase and drag calculation. Turning mines refresh contacts in the same order after a restore. Growing fields now hit the correct surface on the first update. Damage from the same object finishes before turrets and batteries shut down. Crew transfers retain ship choices and upgrades. A forced late core loss changes the ship without paying a second match result. Network restores preserve a Research Station shield and damaged Mining Colony walls.",
       "proof": "Node, Chromium, Firefox and WebKit agreed on all 14,660 updates across 49 tables. A second host repeated the Node replay. The final candidate passed 1,727 tests in 114 files, both TypeScript checks, all 46,410 simulation comparisons and five reference matches. The separate rules comparison covered 349,385 cases. All 25 restored Crown clients reached the same finish. The Rust importer can read the new main. Public play stays on Build 102 until release testing is complete."
+    },
+    {
+      "at": "2026-12-28T07:58:06Z",
+      "from": "328eef11d",
+      "to": "0ba1d8dcc",
+      "commits": 26,
+      "title": "Landing 87 · Shield impacts, drone contacts and pilot steering",
+      "detail": "A ray now respects the nearest shield when a second hull is farther away. The first chain jump carries the beam’s direction. Drone impacts follow the measured contact positions, and ships reacting to an AI warning keep the correct steering direction at the threshold. The simulation and networking sources are on main for the Rust port.",
+      "proof": "The 2,922-file run passed 29,034 tests and flagged five reference checks. The four cross-engine checks and one Crown comparison passed after separate verification of those references. All four engines matched on 14,660 updates. A fresh build passed 75 menu and cargo checks and both online loading scenarios with two independent browsers. A late join still showed a long frame. The live build has not changed."
     }
   ],
   "items": [
@@ -14013,6 +14022,10 @@
     {
       "at": "2026-12-28T07:15:32Z",
       "what": "Now: Both simulation candidates matched across four engines. Checking the packaged menus, a missed beam under packet loss and a probe cooldown when a capital ship arrives. Build 102j is live."
+    },
+    {
+      "at": "2026-12-28T08:00:03Z",
+      "what": "Landed 328eef11d..0ba1d8dcc (26 commits): Landing 87 · Shield impacts, drone contacts and pilot steering"
     }
   ],
   "playtest": {
