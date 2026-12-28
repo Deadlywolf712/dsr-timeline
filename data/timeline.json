@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T19:21:28Z",
+  "updated": "2026-12-28T19:33:44Z",
   "now": {
     "at": "2026-12-28T19:21:28Z",
     "text": "A probe upgrade no longer pushes a nearby mine in the simulation tests. Build 104d has passed 19 of 21 release groups. Build 103d stays live."
@@ -3415,6 +3415,160 @@
           "detail": "The short station and ray tests completed successfully. Their combined run ran out of time in a longer signal test, which passed separately on the other machine. The integrated suite is running."
         }
       ]
+    },
+    {
+      "at": "2026-12-28T19:32:54Z",
+      "from": "691af9030",
+      "to": "89aa5451c",
+      "commits": 57,
+      "title": "Landing 89 · Ship lifetimes, crew upgrades and collision history",
+      "detail": "Fixed the first collision after a hull replacement, retired inactive Hunter Mines, kept a probe recall from ending twice on capital arrival, and preserved crew purchases through regrouping. Corrected sleep and shield wake timing, launcher recharge, calls left on a replaced seat, and actions taken by a ship after its end was confirmed. The countdown shows its first digit and the physics recorder sees the full contact pass again.",
+      "proof": "All 21 groups passed with 30,630 tests across 3,265 files, zero failures and 199 skips. All three previous failures passed. Four engines agreed through 14,660 updates and all 910 network checkpoints restored. Three linked Escape Run routes passed 63 steps. All 439 simulation and network files on main match the verified source.",
+      "completedItems": [
+        {
+          "id": "crown-steering-1228",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Explain the changed Crown replay before accepting it",
+          "state": "The first server change was an AI steering direction at update 331. Restoring that one calculation recovered all 164 earlier samples. Applying only the new calculation to the older build reproduced all 12 changed samples.",
+          "why": "A correction to AI steering after contact changed a reference used to guard the network rewind. A repeatable result alone could hide a new mistake.",
+          "detail": "In nine samples a projectile appeared before twelve sector objects in storage. All 74 values for each object matched. All 1,932 client messages matched apart from the build number. The updated check passed alongside the busy-client tests with the zero limit on withdrawn hits intact."
+        },
+        {
+          "id": "physics-sleep-receipt-1228",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-28",
+          "size": "small",
+          "title": "Keep sleeping neighbors still after a confirmed removal",
+          "state": "The client woke two nearby objects when it learned the server had removed the middle of their group. The fix passed all 183 targeted tests and both TypeScript checks on a follow-up branch.",
+          "why": "A ship arriving at the same moment would wake both neighbors anyway. Only repeating the case with no ship approaching exposed the difference.",
+          "detail": "The server and the replaying client now leave the survivors linked and asleep. An actual approach still wakes them together. The removed object participates in its final allowed update and stays out of the next one."
+        },
+        {
+          "id": "controller-end-1228",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Stop old probes affecting shots and deployment",
+          "state": "The combined probe and capital arrival run passed 112 checks in 21 files and both type checks. Both firing orders and a later missile impact matched the server.",
+          "why": "The game can hear that a probe is gone before the next position update removes its record. Shots crossing before the removal must still hit.",
+          "detail": "A shot crossing before the Warden replaces its dome still hits. One crossing after replacement clears the old dome. A physical missile reaching it one update later also continues. The launcher control distinguishes a direct recall from a loss after its turn."
+        },
+        {
+          "id": "crew-arrival-recall-1228",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-28",
+          "size": "small",
+          "title": "Report one removal when a capital ship arrives during a recall",
+          "state": "The same Bulldog probe could be removed twice in a single update. The arrival and recall now produce one server notification. The launcher clock also matches for probes inside and outside the incoming hull.",
+          "why": "An arrival can clear equipment while its owner stays outside the hull. The launcher still has its own turn later in the update.",
+          "detail": "The four conditions cover a simultaneous press and an untouched launcher on either side of the sensor. The same control also caught the client starting its recharge a tick earlier than the server."
+        },
+        {
+          "id": "ended-pilot-actions-1228",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Stop an old ship issuing orders after a confirmed death",
+          "state": "A delayed client could order an escort to attack a target it already knew had died. It could also report a second death at the sector border. Both fixes passed 93 checks across 14 files.",
+          "why": "The client can receive the death before the snapshot that clears the old ship. The death camera still needs that ship’s last image.",
+          "detail": "The client keeps a valid order on the last turn. A death on border visit 299 cancels the timeout on visit 300. A pilot who survives to 300 still gets a genuine timeout. Earlier tests cover ore, upgrades, ship changes and taking command of a squad."
+        },
+        {
+          "id": "hunter-inactive-1228",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Stop an inactive Hunter Mine from scanning, taking hits or blocking a launch",
+          "state": "Node, Chromium, Firefox and WebKit agreed through four full matches. The same pilot inputs produced 246 changed updates in Crown and six in Seven Cross. Each sequence starts when a mine shuts down.",
+          "why": "An older review assumed nobody could target a mine between its shutdown and deletion.",
+          "detail": "Nine of 46,410 sampled table results changed. The full replay also caught the final rotation and a status effect that would otherwise expire while inactive. Seven scenarios then matched uninterrupted play through 910 network restores and 54,600 updates."
+        },
+        {
+          "id": "seat-call-1228",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-28",
+          "size": "small",
+          "title": "Clear a departed pilot's call for repairs",
+          "state": "A final call could pass to the next pilot when two seats changed hands between updates. The fix clears both pilots’ old signals, drops a waiting call and keeps the remaining players’ messages.",
+          "why": "Players need to hear a teammate's first call for help. A normal death should preserve the current pilot's call.",
+          "detail": "All 63 checks in eight files passed. The server and recorded match agreed with a permanent bot taking over and with new pilots taking both seats before the next update. Ordinary death still keeps the same pilot’s call."
+        },
+        {
+          "id": "physics-new-sweep-1228",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Keep the old ship’s rotation out of a replacement hull’s first collision",
+          "state": "Three replacement hulls in the four recordings had their first update corrected. Using the old rotation in a stronger turn produced four extra contacts carrying no load. Removing the fix reproduced the old results.",
+          "why": "A replacement should start each collision check using its own motion even when it keeps the same ship identifier.",
+          "detail": "Eight focused tests also checked which contacts must survive. A Trader raising an empty shield kept its existing Time Bomb contact. A grazing shot hit armor on the next update and a farther shot missed. A fresh restore reproduced both results."
+        },
+        {
+          "id": "crew-regroup-ranks-1228",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Keep purchases when an Escape Run crew regroups at warp",
+          "state": "A seventh record could replace a newly upgraded weapon with its previous rank. The regroup correction passed 115 tests, including a farm warp and invasion settlement.",
+          "why": "An absent pilot must keep their latest earned result when priority allows. A returning pilot aboard the ship should not consume an absence slot.",
+          "detail": "A follow-up keeps six places available for absent pilots, even if a returning player is still loading their equipment. This passed 41 tests in seven files, including same-host return, a fresh host and departures at capacity. The owner keeps priority."
+        },
+        {
+          "id": "dome-registration-1228",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-28",
+          "size": "small",
+          "title": "Wake the right sleeping bodies when a shield dome returns",
+          "state": "A static probe registers its placement sphere before the dome is even built. The fix separates early and late placement, so only a blast delivered after placement can push the sleeping mine that turn.",
+          "why": "Placement in the physics world and permission to make a damaging contact begin on different updates.",
+          "detail": "All 186 checks across 11 files passed. Two changed stress samples both recorded the same mine's physics cell. The five match recordings and all four input recordings matched. The returning dome has a separate 163-test check."
+        },
+        {
+          "id": "after-health-1228",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-28",
+          "size": "small",
+          "title": "Stop predicted damage and shield recovery after a confirmed death",
+          "state": "A client could display another Corrosive hit or add shield energy after receiving the pilot’s death, while waiting for a newer snapshot. The fix keeps the last live update.",
+          "why": "Waiting for the next snapshot can create a visible false hit or a brief health change.",
+          "detail": "The pilot who survived kept regenerating normally. Corrosive damage continued when only the shooter died. The focused run passed 69 tests in 12 files."
+        },
+        {
+          "id": "probe-birth-1228",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-28",
+          "size": "small",
+          "title": "Keep a destroyed probe off a replacement launcher",
+          "state": "A reliable probe death arriving before the snapshot can no longer spoil the first valid press on a new launcher. All 77 tests passed for the updated prediction and host cases.",
+          "why": "The replacement can start a full cooldown without deploying anything.",
+          "detail": "The broader suite found a separate regression on an ordinary recall. The local launcher now predicts recharge while the old object waits for its end record. An explicit death or a later removal can disprove the early recall. The focused correction passed 87 checks."
+        },
+        {
+          "id": "physics-recorder-1228",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Keep collision measurements working when modules load in a different order",
+          "state": "The unchanged physics counter saw all 1,146 calls after the import cleanup. Each of the eleven measured totals matched. The recorded fights and 46,410 simulation comparisons also remained identical.",
+          "why": "A placement change caused the collector to load before the counter could observe its calls. A missing counter can hide later physics mistakes.",
+          "detail": "The focused run passed 115 tests with one optional long measurement skipped. The two TypeScript checks passed separately on a larger machine. The 54,600-update test reproduced every one of 910 restores."
+        }
+      ]
     }
   ],
   "items": [
@@ -6003,17 +6157,6 @@
       "detail": "The four command recordings are unchanged. The revised contact reference also passed on a second processor, and the packaged build passed its browser checks."
     },
     {
-      "id": "crown-steering-1228",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Explain the changed Crown replay before accepting it",
-      "state": "The first server change was an AI steering direction at update 331. Restoring that one calculation recovered all 164 earlier samples. Applying only the new calculation to the older build reproduced all 12 changed samples.",
-      "why": "A correction to AI steering after contact changed a reference used to guard the network rewind. A repeatable result alone could hide a new mistake.",
-      "detail": "In nine samples a projectile appeared before twelve sector objects in storage. All 74 values for each object matched. All 1,932 client messages matched apart from the build number. The updated check passed alongside the busy-client tests with the zero limit on withdrawn hits intact."
-    },
-    {
       "id": "late-hud-1228",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -6025,61 +6168,6 @@
       "detail": "The late player saw 2.49 seconds of countdown. The longest frame in the slowed test was 161 ms. The countdown passed its test, and the frame delay is still open."
     },
     {
-      "id": "physics-sleep-receipt-1228",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-28",
-      "size": "small",
-      "title": "Keep sleeping neighbors still after a confirmed removal",
-      "state": "The client woke two nearby objects when it learned the server had removed the middle of their group. The fix passed all 183 targeted tests and both TypeScript checks on a follow-up branch.",
-      "why": "A ship arriving at the same moment would wake both neighbors anyway. Only repeating the case with no ship approaching exposed the difference.",
-      "detail": "The server and the replaying client now leave the survivors linked and asleep. An actual approach still wakes them together. The removed object participates in its final allowed update and stays out of the next one."
-    },
-    {
-      "id": "controller-end-1228",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Stop old probes affecting shots and deployment",
-      "state": "The combined probe and capital arrival run passed 112 checks in 21 files and both type checks. Both firing orders and a later missile impact matched the server.",
-      "why": "The game can hear that a probe is gone before the next position update removes its record. Shots crossing before the removal must still hit.",
-      "detail": "A shot crossing before the Warden replaces its dome still hits. One crossing after replacement clears the old dome. A physical missile reaching it one update later also continues. The launcher control distinguishes a direct recall from a loss after its turn."
-    },
-    {
-      "id": "crew-arrival-recall-1228",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-28",
-      "size": "small",
-      "title": "Report one removal when a capital ship arrives during a recall",
-      "state": "The same Bulldog probe could be removed twice in a single update. The arrival and recall now produce one server notification. The launcher clock also matches for probes inside and outside the incoming hull.",
-      "why": "An arrival can clear equipment while its owner stays outside the hull. The launcher still has its own turn later in the update.",
-      "detail": "The four conditions cover a simultaneous press and an untouched launcher on either side of the sensor. The same control also caught the client starting its recharge a tick earlier than the server."
-    },
-    {
-      "id": "ended-pilot-actions-1228",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Stop an old ship issuing orders after a confirmed death",
-      "state": "A delayed client could order an escort to attack a target it already knew had died. It could also report a second death at the sector border. Both fixes passed 93 checks across 14 files.",
-      "why": "The client can receive the death before the snapshot that clears the old ship. The death camera still needs that ship’s last image.",
-      "detail": "The client keeps a valid order on the last turn. A death on border visit 299 cancels the timeout on visit 300. A pilot who survives to 300 still gets a genuine timeout. Earlier tests cover ore, upgrades, ship changes and taking command of a squad."
-    },
-    {
-      "id": "hunter-inactive-1228",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Stop an inactive Hunter Mine from scanning, taking hits or blocking a launch",
-      "state": "Node, Chromium, Firefox and WebKit agreed through four full matches. The same pilot inputs produced 246 changed updates in Crown and six in Seven Cross. Each sequence starts when a mine shuts down.",
-      "why": "An older review assumed nobody could target a mine between its shutdown and deletion.",
-      "detail": "Nine of 46,410 sampled table results changed. The full replay also caught the final rotation and a status effect that would otherwise expire while inactive. Seven scenarios then matched uninterrupted play through 910 network restores and 54,600 updates."
-    },
-    {
       "id": "comet-end-1228",
       "lane": "building",
       "area": "physics",
@@ -6089,72 +6177,6 @@
       "state": "Build 104c prevents the same comet death from being counted twice. A new comparison of the third and fourth contacts uncovered a separate question about the order of damage credit.",
       "why": "The old test kept only the last death time, so it could not detect a second event with the same timestamp.",
       "detail": "The third contact leaves a comet alive long enough to receive the blast. On the fourth, its counter ends it before the player's blast checks targets. All four new cases passed with the revised order and failed on the earlier build. Whole-match checks are pending."
-    },
-    {
-      "id": "seat-call-1228",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-28",
-      "size": "small",
-      "title": "Clear a departed pilot's call for repairs",
-      "state": "A final call could pass to the next pilot when two seats changed hands between updates. The fix clears both pilots’ old signals, drops a waiting call and keeps the remaining players’ messages.",
-      "why": "Players need to hear a teammate's first call for help. A normal death should preserve the current pilot's call.",
-      "detail": "All 63 checks in eight files passed. The server and recorded match agreed with a permanent bot taking over and with new pilots taking both seats before the next update. Ordinary death still keeps the same pilot’s call."
-    },
-    {
-      "id": "physics-new-sweep-1228",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Keep the old ship’s rotation out of a replacement hull’s first collision",
-      "state": "Three replacement hulls in the four recordings had their first update corrected. Using the old rotation in a stronger turn produced four extra contacts carrying no load. Removing the fix reproduced the old results.",
-      "why": "A replacement should start each collision check using its own motion even when it keeps the same ship identifier.",
-      "detail": "Eight focused tests also checked which contacts must survive. A Trader raising an empty shield kept its existing Time Bomb contact. A grazing shot hit armor on the next update and a farther shot missed. A fresh restore reproduced both results."
-    },
-    {
-      "id": "crew-regroup-ranks-1228",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Keep purchases when an Escape Run crew regroups at warp",
-      "state": "A seventh record could replace a newly upgraded weapon with its previous rank. The regroup correction passed 115 tests, including a farm warp and invasion settlement.",
-      "why": "An absent pilot must keep their latest earned result when priority allows. A returning pilot aboard the ship should not consume an absence slot.",
-      "detail": "A follow-up keeps six places available for absent pilots, even if a returning player is still loading their equipment. This passed 41 tests in seven files, including same-host return, a fresh host and departures at capacity. The owner keeps priority."
-    },
-    {
-      "id": "dome-registration-1228",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-28",
-      "size": "small",
-      "title": "Wake the right sleeping bodies when a shield dome returns",
-      "state": "A static probe registers its placement sphere before the dome is even built. The fix separates early and late placement, so only a blast delivered after placement can push the sleeping mine that turn.",
-      "why": "Placement in the physics world and permission to make a damaging contact begin on different updates.",
-      "detail": "All 186 checks across 11 files passed. Two changed stress samples both recorded the same mine's physics cell. The five match recordings and all four input recordings matched. The returning dome has a separate 163-test check."
-    },
-    {
-      "id": "after-health-1228",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-28",
-      "size": "small",
-      "title": "Stop predicted damage and shield recovery after a confirmed death",
-      "state": "A client could display another Corrosive hit or add shield energy after receiving the pilot’s death, while waiting for a newer snapshot. The fix keeps the last live update.",
-      "why": "Waiting for the next snapshot can create a visible false hit or a brief health change.",
-      "detail": "The pilot who survived kept regenerating normally. Corrosive damage continued when only the shooter died. The focused run passed 69 tests in 12 files."
-    },
-    {
-      "id": "probe-birth-1228",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-28",
-      "size": "small",
-      "title": "Keep a destroyed probe off a replacement launcher",
-      "state": "A reliable probe death arriving before the snapshot can no longer spoil the first valid press on a new launcher. All 77 tests passed for the updated prediction and host cases.",
-      "why": "The replacement can start a full cooldown without deploying anything.",
-      "detail": "The broader suite found a separate regression on an ordinary recall. The local launcher now predicts recharge while the old object waits for its end record. An explicit death or a later removal can disprove the early recall. The focused correction passed 87 checks."
     },
     {
       "id": "defense-loader-1228",
@@ -6199,17 +6221,6 @@
       "state": "The optional forecast matches the six shield cases and keeps the original idle behavior. The broader check passed 351 tests in 45 files and both TypeScript checks.",
       "why": "A false shield break can apply damage to armor and drop an existing physical contact. A distant barrier could change which side prediction favored.",
       "detail": "The ordinary online client uses a different path. Comparing two pilots over 720 updates showed the same errors and correction counts. One paired run used about 3 to 4 percent more CPU time. Keeping this option separate while investigating cost."
-    },
-    {
-      "id": "physics-recorder-1228",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Keep collision measurements working when modules load in a different order",
-      "state": "The unchanged physics counter saw all 1,146 calls after the import cleanup. Each of the eleven measured totals matched. The recorded fights and 46,410 simulation comparisons also remained identical.",
-      "why": "A placement change caused the collector to load before the counter could observe its calls. A missing counter can hide later physics mistakes.",
-      "detail": "The focused run passed 115 tests with one optional long measurement skipped. The two TypeScript checks passed separately on a larger machine. The 54,600-update test reproduced every one of 910 restores."
     },
     {
       "id": "hunter-left-1228",
@@ -14529,6 +14540,10 @@
     {
       "at": "2026-12-28T19:21:28Z",
       "what": "Now: A probe upgrade no longer pushes a nearby mine in the simulation tests. Build 104d has passed 19 of 21 release groups. Build 103d stays live."
+    },
+    {
+      "at": "2026-12-28T19:33:44Z",
+      "what": "Landed 691af9030..89aa5451c (57 commits): Landing 89 · Ship lifetimes, crew upgrades and collision history [removed crown-steering-1228, physics-sleep-receipt-1228, controller-end-1228, crew-arrival-recall-1228, ended-pilot-actions-1228, hunter-inactive-1228, seat-call-1228, physics-new-sweep-1228, crew-regroup-ranks-1228, dome-registration-1228, after-health-1228, probe-birth-1228, physics-recorder-1228]"
     }
   ],
   "playtest": {
