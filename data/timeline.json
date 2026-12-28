@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T18:08:03Z",
+  "updated": "2026-12-28T18:47:38Z",
   "now": {
     "at": "2026-12-28T18:08:03Z",
     "text": "The same build and map passed both online checks at 60 ticks per second with normal CPU scheduling. Ten of 21 full test groups have passed. Build 103d is live."
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Both normal-scheduling runs passed all 120 checks on Build 104d. All 24 release scenes and the delayed start cases passed. Ten of 21 test groups have passed so far.",
+      "state": "Build 104d passed all 22 checks during a transfer and all 20 across two browser tabs. Fifteen of 21 full test groups have passed.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "On the same 7 Circle map and seed, the world advanced at 60.03 and 59.92 updates per second. Sharing just four logical processors among the game server, gateway and browser gave 54.57 and 56.58. The original slow result remains recorded. Build 103d stays live during testing."
+      "detail": "Both pilots in the destination match stayed connected when the third team arrived. The crew finished all six jumps. Reopening a closed tab, changing the active tab and rejoining took one press per launch. The previous build remains live during testing."
     },
     {
       "id": "net-recovery-contact",
@@ -5723,9 +5723,9 @@
       "since": "2026-12-21",
       "size": "medium",
       "title": "Resume a crew if the page refreshes between hosts",
-      "state": "The browser was refreshed before the first queue reply. It kept the deadline, joined the third team, completed the visit and returned to the private host. A later check flagged the transition into the third lobby.",
+      "state": "A refresh before the first queue reply produced one replacement and a successful invasion. All six signed results reached the contract, including the third lobby.",
       "why": "The wrong resume target can strand a pilot or release a different seat.",
-      "detail": "Both lost-contact cases were reproduced first. After the fix 89 client tests passed. A cut-off response can be retried. Only the same original search can reclaim its queue entry. The six-jump refresh rehearsal is still open."
+      "detail": "A separate two-tab test verified that one tab kept the seat and the other could rejoin. Leaving the run preserved jump two and the next start used jump three. The only declined lobby request was the expected check after the crew left."
     },
     {
       "id": "escape-host-budget-30",
@@ -6251,9 +6251,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Remove the Phalanx wall when its ship dies",
-      "state": "The revised wall no longer blocks a shot on the next update. A further test caught the opposite edge. Removing the wall instantly can cancel the rest of the explosion that destroyed its ship.",
+      "state": "The same blast can now hit the Phalanx and its wall. A separate acid field in that update no longer hits a wall whose ship has already died.",
       "why": "A shot from behind could destroy the escort, then a missile approaching from the front could hit a wall from the old ship on the next update.",
-      "detail": "Testing the exact order inside one update. The current attack can hit both the hull and its wall. The next pilot should see both gone, even when the next pilot acts in the same update."
+      "detail": "The previous build let a retiring wall absorb a missile on the next update. Removing it immediately lost part of the original blast. The controlled test now covers both events. All player and bot commands stayed the same in four recordings spanning 14,660 updates. The changed outcomes are under review."
     },
     {
       "id": "turret-public-credit-1228",
@@ -6262,9 +6262,20 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep Turret Probe rewards after the launcher leaves",
-      "state": "The prototype retained the correct shooter in all six tested handoffs during uninterrupted play, checkpoint restore and an incremental network update. The probe and the pilot can both be gone when the shot hits.",
+      "state": "The isolated prototype restored the right shooter in six handoffs. A follow-up test found that the shot could still lose an upgrade when the shooter and probe had both left.",
       "why": "The pilot number and firing slot decide public credit. The probe itself decides whether its controller still exists for the Payback bonus.",
-      "detail": "In a single 65-sample turret encounter, compressed updates grew from 70,081 to 70,126 bytes. The largest increase for one update was 11 bytes. The test is isolated from Build 104d and still needs broader compatibility checks."
+      "detail": "An unupgraded round deals 5.5833 damage. At 6.5 armor the hit must reach 6 to be lethal. With the recorded system boosted it should cross that line. The compatibility decision and wider checks are still open."
+    },
+    {
+      "id": "gun-walls-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Retire gun shields after the final attack",
+      "state": "Both Incinerator panels absorbed missiles after their turret died. An informed client repeated the mistake. A Warden charge wall could disappear before the current explosion finished.",
+      "why": "A pilot can lose a shot to a vanished panel or see only half of a valid hit.",
+      "detail": "The tests distinguish a current turret, a turret whose end has arrived and a client still waiting for that message. A separate Defense Probe must keep its own dome."
     }
   ],
   "log": [
@@ -14491,6 +14502,10 @@
     {
       "at": "2026-12-28T18:08:03Z",
       "what": "Now: The same build and map passed both online checks at 60 ticks per second with normal CPU scheduling. Ten of 21 full test groups have passed. Build 103d is live."
+    },
+    {
+      "at": "2026-12-28T18:47:38Z",
+      "what": "Imported 5 items from tl-visit-1386.json (1 added, 4 updated): The six-jump transfer and two-tab recovery checks passed. A separate test found two opposite timing errors when shields disappear."
     }
   ],
   "playtest": {
