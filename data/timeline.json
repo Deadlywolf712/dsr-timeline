@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T11:58:03Z",
+  "updated": "2026-12-28T12:11:17Z",
   "now": {
     "at": "2026-12-28T11:58:03Z",
     "text": "The inactive mine fix passed 17 timing checks. Comparing the first difference in the Crown recording and repeating the release tests. Build 103d remains live."
@@ -3239,6 +3239,182 @@
       "title": "Landing 87 · Shield impacts, drone contacts and pilot steering",
       "detail": "A ray now respects the nearest shield when a second hull is farther away. The first chain jump carries the beam’s direction. Drone impacts follow the measured contact positions, and ships reacting to an AI warning keep the correct steering direction at the threshold. The simulation and networking sources are on main for the Rust port.",
       "proof": "The 2,922-file run passed 29,034 tests and flagged five reference checks. The four cross-engine checks and one Crown comparison passed after separate verification of those references. All four engines matched on 14,660 updates. A fresh build passed 75 menu and cargo checks and both online loading scenarios with two independent browsers. A late join still showed a long frame. The live build has not changed."
+    },
+    {
+      "at": "2026-12-28T12:09:57Z",
+      "from": "0ba1d8dcc",
+      "to": "691af9030",
+      "commits": 62,
+      "title": "Landing 88 · Crew handoffs, impact order and prediction",
+      "detail": "A shot in flight keeps its team through an outpost capture. Returning hulls get fresh contact history. Crews keep the correct launch choices, results and personal credit through replacements. A late death arriving during correction now gives the same outcome as receiving the updates together. Also corrected probe repairs, asteroid timing, battle warnings and the first ship view.",
+      "proof": "The clean run passed 30,528 tests across 3,234 files with 199 skips unchanged and zero failures. All 26 files with earlier failures passed. Four engines and a second CPU agreed through 14,660 updates. The network checkpoints restored 910 times. All 439 simulation and network files on main match the tested source. Build 103d remains live while a follow-up covers late loading.",
+      "completedItems": [
+        {
+          "id": "ship-return-contact-1227",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-27",
+          "size": "medium",
+          "title": "Give a respawned ship a fresh collision history",
+          "state": "In the candidate, a confirmed scanner hit keeps its firing team and impact location after the target disappears. A late hit cannot replace a newer mark. A worker check covers cues that already played before confirmation.",
+          "why": "A ship can keep its gameplay identity when its rigid body is replaced. Its old position must not count as a movement by the new ship.",
+          "detail": "The first scanner correction passed 288 checks and both type checks. The optional prediction path then passed 98 checks. The packet counter and the worker paths together passed 125. The role of the confirmed firing team still needs a broader combined test."
+        },
+        {
+          "id": "visit-departure-1227",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-27",
+          "size": "medium",
+          "title": "Show the departing crew its own result during a live invasion",
+          "state": "A test crew moved from farm 3 into a real Conquest test match on jump 4 and on to farm 5. Its captain disconnected with a deposit and a warp still due. The new hosts received the right pilot progress and battery upgrade.",
+          "why": "The crew can finish its jump while the two home teams continue playing. The camera, launch controls and result cues must follow the right team.",
+          "detail": "Three test hosts used disk records and an isolated backend double. Reversing local seat order preserved account ownership. Returning private pilots waited for old inputs on hosts with and without bots. The tests also guarded against a second admission after settlement. All 126 checks in this group passed. A public crew run remains open."
+        },
+        {
+          "id": "correction-restored-state-1227",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-27",
+          "size": "medium",
+          "title": "Predict from the actual restored state when two updates share a tick",
+          "state": "A reliable death notice at tick 359 arrived after one client had replayed from 357. The grouped client had already seen it. Both used the same input and server state. The correction restored agreement in all five network scenarios.",
+          "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
+          "detail": "Across 6,604 simulation ticks the grouped schedule replayed 46,217 ticks against 61,963 for immediate correction. Both sent the same inputs. This compares schedules in the test and does not measure a change in the live frame rate."
+        },
+        {
+          "id": "pilot-credit-1227",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-27",
+          "size": "medium",
+          "title": "Keep bot contributions separate when a human takes a seat",
+          "state": "The capital reward candidate passed 364 checks, including departures, public-number reuse, Hunter Mines, rank thresholds and the XP cap. A paid killer cannot collect a second team award for the same action.",
+          "why": "The live match can preserve a bot’s action or assist while a new player is loading. Its rewards must go to the correct participant.",
+          "detail": "A final five-ore deposit could also be bundled with 500 Fame for a medal earned by a bot. The local correction preserves the pilot’s actual deposit. Its 105 checks include late turret damage and the end-of-match clock. Individual placement after the final accepted input is under review."
+        },
+        {
+          "id": "capture-in-flight-1228",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Keep in-flight shots on the right side during capture",
+          "state": "An Annihilator outpost changed hands at update 2,842 in a recorded Cross match. One missile was airborne. Its projectile and damage team changed for 46 updates. The last difference was the team recorded in its impact at 2,888.",
+          "why": "A shot from the captured outpost could hit a new ally. The same mistake could appear on a client after the escort left its view.",
+          "detail": "Disabling only that handover on that update restored the entire earlier match. The Construction Yard controls also caught an incorrect first prediction. Two Scouts can have the same hull and birth tick in different squads. The revised snapshot preserves the exact squad and creation order without sending the hidden ship's position."
+        },
+        {
+          "id": "crew-launch-order-1228",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Keep the crew launch list and scanner in agreement",
+          "state": "A pilot confirmed a launch and an Engineer recalled that probe later on the same update. The server launched from the surviving point. Even after receiving the recall, the client predicted the old point 280 units away.",
+          "why": "The same Next choice could select a different launch point on a farm and in a Conquest invasion. In Discovery, an exact tie could also default to the wrong wave.",
+          "detail": "The revised client keeps the accepted countdown, switches to the surviving probe and launches on the next update. A report from before the probe existed cannot disable it. The combined tests passed 331 checks across 31 files and both TypeScript checks."
+        },
+        {
+          "id": "asteroid-birth-query-1228",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Let weapons see a regrown asteroid on its first update",
+          "state": "A pilot entering the clearance box on the decision update used to see a full 100 armor after a blast while the server saw 40. The predicted value is now 40 on both the initial check and a retry. A pilot already present still blocks the spawn.",
+          "why": "A blast could miss a newly returned asteroid for one update. Two clear sites could also be processed after an older blocked site's retry.",
+          "detail": "A 12v12 replay had 1,819 changed state fingerprints across 9,240 updates. Switching off just the three regrowth timing changes recovered all of them. Ship motion and health matched throughout. All 60,894 events were present. The remaining event differences were order and object numbers."
+        },
+        {
+          "id": "cropped-turret-lock-1228",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Keep a turret's lock when its target leaves the camera",
+          "state": "In the Crown replay a client kept the correct turret target at update 1,368 and fired with the host at 1,398. On the old client it was idle both times. The firing control showed 26 hits and withdrew zero in both rewind modes.",
+          "why": "A smaller view could make the client shoot a different player while the server kept the original target.",
+          "detail": "At 1,482 the server still saw that pilot, but the original lock had expired and the target was outside the client view. The client waited. This remains a temporary prediction difference. All 1,929 input packets carried the same pilot commands and target updates."
+        },
+        {
+          "id": "tied-final-tickets-1228",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Wait for the server when the last tickets are tied",
+          "state": "A late capture can still pay Fame while a hidden tiebreak is being settled. The client stops the respawn and wave clocks. A death during the wait no longer adds another update of personal flight time.",
+          "why": "When both teams ran out of tickets together, a client missing a pilot or the private tiebreak could launch another ship. A capture one update later could even make it declare the wrong winner.",
+          "detail": "During direct and sliced correction, authoritative data removed the pending flag even when the earlier warning bits stayed unchanged. A separate check replayed 1,201 stock states. The three new projectile ownership fields fully explain the new startup fingerprint."
+        },
+        {
+          "id": "asteroid-expiry-1228",
+          "lane": "building",
+          "area": "physics",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Settle asteroid expiry before a warp-in can destroy it",
+          "state": "In two authority replays, the first changes were the expiration of a rock at 2,793 on Crown and another at 2,246 on Cross. Restoring just the earlier expiry timing recovered both previous recordings.",
+          "why": "An ore rock that reached its ten-second limit on the exact update of a capital ship arrival could be destroyed for ore instead of leaving play.",
+          "detail": "The sequences of events changed. Ship motion, control inputs, awards and death outcomes agreed. The corrected order keeps an expired rock out of a simultaneous warp-in or player blast."
+        },
+        {
+          "id": "probe-repair-after-1357",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Stop new repairs when an Engineer recalls a probe",
+          "state": "The invading hull now starts the deployed probe’s cooldown on the right update with the Recall button released. Both the pilot and its launcher can still see the retained row until a new snapshot arrives.",
+          "why": "A reliable removal can arrive ahead of the snapshot that retires the probe. The client still granted repairs to a newly arriving ship and delayed the Engineer's cooldown.",
+          "detail": "Six prior recall and late hit tests and the fresh visitor case passed with all 14 long-gap tests. The correction distinguishes a confirmed removal during the controller turn from damage after the last valid repair."
+        },
+        {
+          "id": "replay-cutoff-1357",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Track a firing cue through the end of a connection gap",
+          "state": "The client played the teammate beam at 110 and 113 after losing the last control packet. It also reproduced the shot at 1,329 without the two extra shots. All 14 long-gap checks passed.",
+          "why": "A seeded run reported only 57 of 58 firing sources. Its event recorder ended before the last delayed update arrived.",
+          "detail": "The evidence comes from intermediate messages the client already received. The tests also cover the less certain case where every intermediate message was lost. No new network messages were added."
+        },
+        {
+          "id": "crew-opening-1228",
+          "lane": "building",
+          "area": "rules",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Drop the previous pilot’s pending ship before an Escape Run starts",
+          "state": "The repeat-removal guard passed 121 checks across 16 files. Removing an already vacant crew place leaves the ship choices, earned ranks and other seat alone.",
+          "why": "Two pilots can successively take the same place before the opening wave. A valid three-ship loadout could keep a previous pilot’s pending choice.",
+          "detail": "Both the original and repeated departure now use the recorded simulation operation. The next player selects and launches their own ship, even if the previous pilot’s preferred hull appears in both loadouts."
+        },
+        {
+          "id": "launch-cuts-1228",
+          "lane": "building",
+          "area": "netcode",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Verify the first complete view of a newly launched ship",
+          "state": "In five loss scenarios every one of 13 whole updates matched a required local launch. There were no unexplained missing updates or unearned exceptions.",
+          "why": "The first split view can put the new hull in a separate message from its rebuilt systems. The delivery test used to classify any whole update as a freeze risk.",
+          "detail": "The test checks the actual pilot life against the previous view, available bandwidth and any unacknowledged earlier copy. The bandwidth comparison independently reproduced the packets. A new launch cannot excuse losing another update."
+        },
+        {
+          "id": "pulse-and-aim-1228",
+          "lane": "building",
+          "area": "effects",
+          "since": "2026-12-28",
+          "size": "medium",
+          "title": "Keep warning effects aligned with the simulation",
+          "state": "A new station test follows the warning before the pulse and checks one explosion after the result. The targeting line now follows its actual 165-unit segment. All 232 signal measurements passed with the existing references.",
+          "why": "An EMP can still fire after Conquest records the winner. Its visual clock stopped too soon. A charging targeting line also started ten units behind its actual emitter.",
+          "detail": "The short station and ray tests completed successfully. Their combined run ran out of time in a longer signal test, which passed separately on the other machine. The integrated suite is running."
+        }
+      ]
     }
   ],
   "items": [
@@ -5827,116 +6003,6 @@
       "detail": "The four command recordings are unchanged. The revised contact reference also passed on a second processor, and the packaged build passed its browser checks."
     },
     {
-      "id": "ship-return-contact-1227",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-27",
-      "size": "medium",
-      "title": "Give a respawned ship a fresh collision history",
-      "state": "In the candidate, a confirmed scanner hit keeps its firing team and impact location after the target disappears. A late hit cannot replace a newer mark. A worker check covers cues that already played before confirmation.",
-      "why": "A ship can keep its gameplay identity when its rigid body is replaced. Its old position must not count as a movement by the new ship.",
-      "detail": "The first scanner correction passed 288 checks and both type checks. The optional prediction path then passed 98 checks. The packet counter and the worker paths together passed 125. The role of the confirmed firing team still needs a broader combined test."
-    },
-    {
-      "id": "visit-departure-1227",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-27",
-      "size": "medium",
-      "title": "Show the departing crew its own result during a live invasion",
-      "state": "A test crew moved from farm 3 into a real Conquest test match on jump 4 and on to farm 5. Its captain disconnected with a deposit and a warp still due. The new hosts received the right pilot progress and battery upgrade.",
-      "why": "The crew can finish its jump while the two home teams continue playing. The camera, launch controls and result cues must follow the right team.",
-      "detail": "Three test hosts used disk records and an isolated backend double. Reversing local seat order preserved account ownership. Returning private pilots waited for old inputs on hosts with and without bots. The tests also guarded against a second admission after settlement. All 126 checks in this group passed. A public crew run remains open."
-    },
-    {
-      "id": "correction-restored-state-1227",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-27",
-      "size": "medium",
-      "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "A reliable death notice at tick 359 arrived after one client had replayed from 357. The grouped client had already seen it. Both used the same input and server state. The correction restored agreement in all five network scenarios.",
-      "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "Across 6,604 simulation ticks the grouped schedule replayed 46,217 ticks against 61,963 for immediate correction. Both sent the same inputs. This compares schedules in the test and does not measure a change in the live frame rate."
-    },
-    {
-      "id": "pilot-credit-1227",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-27",
-      "size": "medium",
-      "title": "Keep bot contributions separate when a human takes a seat",
-      "state": "The capital reward candidate passed 364 checks, including departures, public-number reuse, Hunter Mines, rank thresholds and the XP cap. A paid killer cannot collect a second team award for the same action.",
-      "why": "The live match can preserve a bot’s action or assist while a new player is loading. Its rewards must go to the correct participant.",
-      "detail": "A final five-ore deposit could also be bundled with 500 Fame for a medal earned by a bot. The local correction preserves the pilot’s actual deposit. Its 105 checks include late turret damage and the end-of-match clock. Individual placement after the final accepted input is under review."
-    },
-    {
-      "id": "capture-in-flight-1228",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Keep in-flight shots on the right side during capture",
-      "state": "An Annihilator outpost changed hands at update 2,842 in a recorded Cross match. One missile was airborne. Its projectile and damage team changed for 46 updates. The last difference was the team recorded in its impact at 2,888.",
-      "why": "A shot from the captured outpost could hit a new ally. The same mistake could appear on a client after the escort left its view.",
-      "detail": "Disabling only that handover on that update restored the entire earlier match. The Construction Yard controls also caught an incorrect first prediction. Two Scouts can have the same hull and birth tick in different squads. The revised snapshot preserves the exact squad and creation order without sending the hidden ship's position."
-    },
-    {
-      "id": "crew-launch-order-1228",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Keep the crew launch list and scanner in agreement",
-      "state": "A pilot confirmed a launch and an Engineer recalled that probe later on the same update. The server launched from the surviving point. Even after receiving the recall, the client predicted the old point 280 units away.",
-      "why": "The same Next choice could select a different launch point on a farm and in a Conquest invasion. In Discovery, an exact tie could also default to the wrong wave.",
-      "detail": "The revised client keeps the accepted countdown, switches to the surviving probe and launches on the next update. A report from before the probe existed cannot disable it. The combined tests passed 331 checks across 31 files and both TypeScript checks."
-    },
-    {
-      "id": "asteroid-birth-query-1228",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Let weapons see a regrown asteroid on its first update",
-      "state": "A pilot entering the clearance box on the decision update used to see a full 100 armor after a blast while the server saw 40. The predicted value is now 40 on both the initial check and a retry. A pilot already present still blocks the spawn.",
-      "why": "A blast could miss a newly returned asteroid for one update. Two clear sites could also be processed after an older blocked site's retry.",
-      "detail": "A 12v12 replay had 1,819 changed state fingerprints across 9,240 updates. Switching off just the three regrowth timing changes recovered all of them. Ship motion and health matched throughout. All 60,894 events were present. The remaining event differences were order and object numbers."
-    },
-    {
-      "id": "cropped-turret-lock-1228",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Keep a turret's lock when its target leaves the camera",
-      "state": "In the Crown replay a client kept the correct turret target at update 1,368 and fired with the host at 1,398. On the old client it was idle both times. The firing control showed 26 hits and withdrew zero in both rewind modes.",
-      "why": "A smaller view could make the client shoot a different player while the server kept the original target.",
-      "detail": "At 1,482 the server still saw that pilot, but the original lock had expired and the target was outside the client view. The client waited. This remains a temporary prediction difference. All 1,929 input packets carried the same pilot commands and target updates."
-    },
-    {
-      "id": "tied-final-tickets-1228",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Wait for the server when the last tickets are tied",
-      "state": "A late capture can still pay Fame while a hidden tiebreak is being settled. The client stops the respawn and wave clocks. A death during the wait no longer adds another update of personal flight time.",
-      "why": "When both teams ran out of tickets together, a client missing a pilot or the private tiebreak could launch another ship. A capture one update later could even make it declare the wrong winner.",
-      "detail": "During direct and sliced correction, authoritative data removed the pending flag even when the earlier warning bits stayed unchanged. A separate check replayed 1,201 stock states. The three new projectile ownership fields fully explain the new startup fingerprint."
-    },
-    {
-      "id": "asteroid-expiry-1228",
-      "lane": "building",
-      "area": "physics",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Settle asteroid expiry before a warp-in can destroy it",
-      "state": "In two authority replays, the first changes were the expiration of a rock at 2,793 on Crown and another at 2,246 on Cross. Restoring just the earlier expiry timing recovered both previous recordings.",
-      "why": "An ore rock that reached its ten-second limit on the exact update of a capital ship arrival could be destroyed for ore instead of leaving play.",
-      "detail": "The sequences of events changed. Ship motion, control inputs, awards and death outcomes agreed. The corrected order keeps an expired rock out of a simultaneous warp-in or player blast."
-    },
-    {
       "id": "crown-steering-1228",
       "lane": "building",
       "area": "physics",
@@ -5948,39 +6014,6 @@
       "detail": "In nine samples a projectile appeared before twelve sector objects in storage. All 74 values for each object matched. All 1,932 client messages matched apart from the build number. The updated check passed alongside the busy-client tests with the zero limit on withdrawn hits intact."
     },
     {
-      "id": "probe-repair-after-1357",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Stop new repairs when an Engineer recalls a probe",
-      "state": "The invading hull now starts the deployed probe’s cooldown on the right update with the Recall button released. Both the pilot and its launcher can still see the retained row until a new snapshot arrives.",
-      "why": "A reliable removal can arrive ahead of the snapshot that retires the probe. The client still granted repairs to a newly arriving ship and delayed the Engineer's cooldown.",
-      "detail": "Six prior recall and late hit tests and the fresh visitor case passed with all 14 long-gap tests. The correction distinguishes a confirmed removal during the controller turn from damage after the last valid repair."
-    },
-    {
-      "id": "replay-cutoff-1357",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Track a firing cue through the end of a connection gap",
-      "state": "The client played the teammate beam at 110 and 113 after losing the last control packet. It also reproduced the shot at 1,329 without the two extra shots. All 14 long-gap checks passed.",
-      "why": "A seeded run reported only 57 of 58 firing sources. Its event recorder ended before the last delayed update arrived.",
-      "detail": "The evidence comes from intermediate messages the client already received. The tests also cover the less certain case where every intermediate message was lost. No new network messages were added."
-    },
-    {
-      "id": "crew-opening-1228",
-      "lane": "building",
-      "area": "rules",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Drop the previous pilot’s pending ship before an Escape Run starts",
-      "state": "The repeat-removal guard passed 121 checks across 16 files. Removing an already vacant crew place leaves the ship choices, earned ranks and other seat alone.",
-      "why": "Two pilots can successively take the same place before the opening wave. A valid three-ship loadout could keep a previous pilot’s pending choice.",
-      "detail": "Both the original and repeated departure now use the recorded simulation operation. The next player selects and launches their own ship, even if the previous pilot’s preferred hull appears in both loadouts."
-    },
-    {
       "id": "late-hud-1228",
       "lane": "building",
       "area": "graphics-and-speed",
@@ -5990,28 +6023,6 @@
       "state": "The third delayed pilot also kept the original world. Their longest measured frame was 79 ms. A different startup check found the first countdown number could sit almost entirely behind fading text.",
       "why": "In a two-client test a late player’s connection recovered, then their picture stalled. The first player kept playing.",
       "detail": "The server still had 178 updates left when the page first received the schedule. The local prediction had 127 left when it displayed it. A correction to keep the first number legible passed 79 checks. A further packaged browser run is pending."
-    },
-    {
-      "id": "launch-cuts-1228",
-      "lane": "building",
-      "area": "netcode",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Verify the first complete view of a newly launched ship",
-      "state": "In five loss scenarios every one of 13 whole updates matched a required local launch. There were no unexplained missing updates or unearned exceptions.",
-      "why": "The first split view can put the new hull in a separate message from its rebuilt systems. The delivery test used to classify any whole update as a freeze risk.",
-      "detail": "The test checks the actual pilot life against the previous view, available bandwidth and any unacknowledged earlier copy. The bandwidth comparison independently reproduced the packets. A new launch cannot excuse losing another update."
-    },
-    {
-      "id": "pulse-and-aim-1228",
-      "lane": "building",
-      "area": "effects",
-      "since": "2026-12-28",
-      "size": "medium",
-      "title": "Keep warning effects aligned with the simulation",
-      "state": "A new station test follows the warning before the pulse and checks one explosion after the result. The targeting line now follows its actual 165-unit segment. All 232 signal measurements passed with the existing references.",
-      "why": "An EMP can still fire after Conquest records the winner. Its visual clock stopped too soon. A charging targeting line also started ten units behind its actual emitter.",
-      "detail": "The short station and ray tests completed successfully. Their combined run ran out of time in a longer signal test, which passed separately on the other machine. The integrated suite is running."
     },
     {
       "id": "physics-sleep-receipt-1228",
@@ -14204,6 +14215,10 @@
     {
       "at": "2026-12-28T11:58:03Z",
       "what": "Now: The inactive mine fix passed 17 timing checks. Comparing the first difference in the Crown recording and repeating the release tests. Build 103d remains live."
+    },
+    {
+      "at": "2026-12-28T12:11:17Z",
+      "what": "Landed 0ba1d8dcc..691af9030 (62 commits): Landing 88 · Crew handoffs, impact order and prediction [removed ship-return-contact-1227, visit-departure-1227, correction-restored-state-1227, pilot-credit-1227, capture-in-flight-1228, crew-launch-order-1228, asteroid-birth-query-1228, cropped-turret-lock-1228, tied-final-tickets-1228, asteroid-expiry-1228, probe-repair-after-1357, replay-cutoff-1357, crew-opening-1228, launch-cuts-1228, pulse-and-aim-1228]"
     }
   ],
   "playtest": {
