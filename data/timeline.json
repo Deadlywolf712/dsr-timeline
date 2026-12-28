@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T12:35:49Z",
+  "updated": "2026-12-28T13:07:27Z",
   "now": {
     "at": "2026-12-28T12:35:49Z",
     "text": "Checking the Hunter Mine shutdown and a call for repairs that could follow a seat change. Landing 88 is on main. Landing 89 is in testing. Build 103d remains live."
@@ -4773,9 +4773,9 @@
       "area": "rules",
       "size": "large",
       "title": "Verify the remaining rules and physics differences",
-      "state": "The latest completed comparison covered 381,097 cases in 65 groups. It included 354,535 comparisons with recorded original behavior. All 2,645 tests across 259 files passed on the Landing 89 candidate.",
+      "state": "All 2,688 tests in the expanded 274-file run passed. Its 65 groups covered 381,097 cases, including 354,535 comparisons with recorded original behavior.",
       "why": "The case count describes checked situations. It cannot be turned into a percentage of all possible gameplay rules.",
-      "detail": "The equipment archive reproduced all 48 approved differences. The counts cover specific cases. Reviewing a previously closed scanner entry found a shutdown window those cases had missed. The next run will cover it."
+      "detail": "The latest run adds 43 tests across 15 new files and existing checks. These controls catch cases outside the prior recording windows. The separate equipment archive still has exactly 48 approved differences."
     },
     {
       "id": "effects-finish-line",
@@ -5899,9 +5899,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The corrected ledger has 1,951 gameplay functions among 55,016 classified functions. The added entry covers the Hunter Mine becoming inactive. These numbers count functions, while one rule can span several functions.",
+      "state": "A second look at the Hunter Mine found a shutdown rule missed by the earlier review. Its scanner stops six updates before removal. Nearby turrets and bots can act differently as a result.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "The last complete rule comparison passed 381,097 cases across 65 groups. Separate regression coverage checked 259 files. The next run will include the mine, cross-checks for pilot actions and a comet destroyed by a mine."
+      "detail": "The corrected index covers 1,951 gameplay functions among 55,016 classified functions. Each function can contribute to multiple rules. A clean index alone cannot tell whether every component stops on the right update."
     },
     {
       "id": "capital-ship-blind-check",
@@ -6075,9 +6075,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Stop an inactive Hunter Mine from scanning, taking hits or blocking a launch",
-      "state": "All nine changed samples out of 46,410 are accounted for. One records the mine scanner, one records three threat lists, and seven track the two turrets on one ship. An old pilot kept aiming and pressing fire for two extra updates.",
+      "state": "Node, Chromium, Firefox and WebKit agreed through four full matches. The same pilot inputs produced 246 changed updates in Crown and six in Seven Cross. Each sequence starts when a mine shuts down.",
       "why": "An older review assumed nobody could target a mine between its shutdown and deletion.",
-      "detail": "Replaying the same 12-versus-12 match found three shutdowns. The first two differences vanished after six updates. The third changed a threat list and the subsequent battle. Checking a separate change to stop rotation and damage during that interval before accepting new results."
+      "detail": "Nine of 46,410 sampled table results changed. The full replay also caught the final rotation and a status effect that would otherwise expire while inactive. Seven scenarios then matched uninterrupted play through 910 network restores and 54,600 updates."
     },
     {
       "id": "comet-end-1228",
@@ -6100,6 +6100,28 @@
       "state": "Removing a pilot deleted the waypoint but left the public call on the ship. The replacement could inherit the message and lose their first call of the same type.",
       "why": "Players need to hear a teammate's first call for help. A normal death should preserve the current pilot's call.",
       "detail": "Reproduced when leaving alive and during the death camera. Testing both departures through a new launch."
+    },
+    {
+      "id": "physics-new-sweep-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep the old ship’s rotation out of a replacement hull’s first collision",
+      "state": "A turning Marksman took an impact and died before the next physics update. Its replacement Bulldog inherited the earlier rotation. A missile produced four extra hull contacts alongside a valid shield contact.",
+      "why": "A replacement should start each collision check using its own motion even when it keeps the same ship identifier.",
+      "detail": "The four extra contacts carried no load in this test. The fix clears the previous body’s saved rotation on relaunch. All 72 tests in 13 files passed, including both turn directions and a restored save."
+    },
+    {
+      "id": "crew-regroup-ranks-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep purchases when an Escape Run crew regroups at warp",
+      "state": "A seventh record could replace a newly upgraded weapon with its previous rank. The regroup correction passed 115 tests, including a farm warp and invasion settlement.",
+      "why": "An absent pilot must keep their latest earned result when priority allows. A returning pilot aboard the ship should not consume an absence slot.",
+      "detail": "A follow-up keeps six places available for absent pilots, even if a returning player is still loading their equipment. This passed 41 tests in seven files, including same-host return, a fresh host and departures at capacity. The owner keeps priority."
     }
   ],
   "log": [
@@ -14246,6 +14268,10 @@
     {
       "at": "2026-12-28T12:35:49Z",
       "what": "Now: Checking the Hunter Mine shutdown and a call for repairs that could follow a seat change. Landing 88 is on main. Landing 89 is in testing. Build 103d remains live."
+    },
+    {
+      "at": "2026-12-28T13:07:27Z",
+      "what": "Imported 5 items from tl-actor-1371.json (2 added, 3 updated): Recorded the replacement hull contact, the off-ship upgrade rollback and the expanded comparison results."
     }
   ],
   "playtest": {
