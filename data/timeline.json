@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T14:53:12Z",
+  "updated": "2026-12-28T15:26:04Z",
   "now": {
     "at": "2026-12-28T14:53:12Z",
     "text": "Build 104c is packaged locally. Verifying all release groups and browser behavior while tracing capital rewards and mine order separately. Build 103d remains live."
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The previous full run passed 30,557 checks, failed two and skipped 198. The two failures were an allocation measurement during a banner draw and the expected cooldown after recalling a probe. Both now pass in focused tests.",
+      "state": "Seven of the 21 test groups have passed on the combined candidate. The earlier two failing cases both passed their focused reruns. The full check is still running.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The corrected candidate includes the simulation and crew fixes from the intervening batches. The first four of 21 groups have passed on the combined changes. The latest code on main is Landing 88. Build 103d remains live."
+      "detail": "Main is at Landing 88. Build 103d remains live. The newer battery and Engineer mine changes are separate from Build 104c."
     },
     {
       "id": "net-recovery-contact",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 104c is a local release candidate. The build passed and all 16,246 files and 4,408 preload entries were verified, including the source and simulation IDs.",
+      "state": "Build 104c passed 75 menu checks across eight pages, the server comparison and both delayed starts. All 16,246 files and 4,408 preload entries were verified. The full scene checks are running.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "A second processor and four replay engines matched every update in four input recordings. The longer scenario checks also matched across 910 restores over 54,600 updates. Browser and combined release tests are still running."
+      "detail": "The second processor and four replay engines matched every update in four input recordings. Restoring 910 times over 54,600 updates preserved the simulation."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -6020,9 +6020,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Measure the long frame after a late player gets a ship",
-      "state": "The next local build showed 3, 2, 1 in order in a delayed start with two separate browsers. The late pilot kept the loaded world, waited 550 ms for a new seat and entered the match.",
+      "state": "Both starts showed the full 3, 2, 1 countdown under an artificial fourfold slowdown on Build 104c. The late arrival took over a seat in the existing world after a 763 ms wait.",
       "why": "In a two-client test a late player’s connection recovered, then their picture stalled. The first player kept playing.",
-      "detail": "The first player had 2.92 seconds left on the server clock and 2.50 seconds of visible countdown. The late player's longest measured frame was 91 ms in this forced slowdown. There is still room for improvement."
+      "detail": "The late player saw 2.49 seconds of countdown. The longest frame in the slowed test was 161 ms. The countdown passed its test, and the frame delay is still open."
     },
     {
       "id": "physics-sleep-receipt-1228",
@@ -6086,9 +6086,9 @@
       "since": "2026-12-28",
       "size": "small",
       "title": "Count one comet death when a mine explodes on its last contact",
-      "state": "An Engineer mine can destroy a molten comet on the same update the comet reaches its fourth contact. The server used to announce two deaths. The revised code announced one for the comet and one for the mine.",
+      "state": "Build 104c prevents the same comet death from being counted twice. A new comparison of the third and fourth contacts uncovered a separate question about the order of damage credit.",
       "why": "The old test kept only the last death time, so it could not detect a second event with the same timestamp.",
-      "detail": "A tier III mine leaves the last 14.5 armor for the contact counter. A tier IV mine destroys the comet during the blast. Both paths now keep their event order through checkpoint restoration."
+      "detail": "The third contact leaves a comet alive long enough to receive the blast. On the fourth, its counter ends it before the player's blast checks targets. All four new cases passed with the revised order and failed on the earlier build. Whole-match checks are pending."
     },
     {
       "id": "seat-call-1228",
@@ -6108,9 +6108,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep the old ship’s rotation out of a replacement hull’s first collision",
-      "state": "In the four input recordings, only the first update of three replacement hulls changed. Ship identities, player inputs and ordered events stayed the same. Both processors produced the corrected results.",
+      "state": "Three replacement hulls in the four recordings had their first update corrected. Using the old rotation in a stronger turn produced four extra contacts carrying no load. Removing the fix reproduced the old results.",
       "why": "A replacement should start each collision check using its own motion even when it keeps the same ship identifier.",
-      "detail": "The two longer recordings also caught six hulls across five updates. Removing only the rotation fix restored every earlier result. The edge test exercises a stronger turn where the old rotation added four zero-load contacts."
+      "detail": "Eight focused tests also checked which contacts must survive. A Trader raising an empty shield kept its existing Time Bomb contact. A grazing shot hit armor on the next update and a farther shot missed. A fresh restore reproduced both results."
     },
     {
       "id": "crew-regroup-ranks-1228",
@@ -6163,9 +6163,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Use the correct pilot position when an older mine earns Defense",
-      "state": "An older Engineer mine now runs in its original launch order in a separate test build. The two Defense changes at the edge of 400 units passed, including the following update on both sides of the boundary.",
+      "state": "Two chained mine cases at the 400-unit defense boundary reproduced a misplaced award. The adjusted order passed those cases and the direct projectile controls.",
       "why": "On equal tickets, 50 points can change the winner.",
-      "detail": "One more test caught a mine counting toward the two-mine limit after it exploded. That fix passed in the focused suite. Checking when a blast triggered by a projectile should affect the last tickets of a match. These changes are outside the packaged candidate."
+      "detail": "Testing the same order against whole matches and long replays. Earlier mine limits, damage timing, and how the last tickets are spent are all part of this check."
     },
     {
       "id": "capital-core-price-1228",
@@ -6174,9 +6174,20 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Separate battery upgrades from core rewards",
-      "state": "Destroying a high-level battery's power core could pay 240 ordinary XP instead of 120. The 200-point Capital Critical action is separate. All eight capital layouts send their level changes to turrets and escorts.",
+      "state": "All eight capital layouts send battery level changes to turrets and escorts. A level IV battery's power core now pays 120 ordinary XP and 200 for the separate team action in the test build.",
       "why": "The reward for a kill or assist depends on both ships' levels. Paying the team action after the assist can change a teammate's level too late.",
-      "detail": "Tests now check all four ship classes, every battery position, and both sides of the level thresholds. The fresh teammate example gives 200 for the team action then 50 for the assist. Checking which hull and which pilot receive the personal credit."
+      "detail": "The latest 180 checks across 12 files passed. They cover personal credit on a different active ship and a temporary bot taking the seat, plus team awards changing the level used for an assist. Both TypeScript checks passed."
+    },
+    {
+      "id": "capital-last-battery-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep a destruction field already sent by the last battery",
+      "state": "The first timing fix passed 47 checks in 12 files covering the farm and the visit. A pilot attacking later in the update exposed a second case. The field started one update late or disappeared when repairs were paid.",
+      "why": "A paid repair can close the doors while an existing field start is still on the way.",
+      "detail": "Checking zero, one and two repairs, including a restore between the last loss and the first replacement. The field should reach the crew 59 updates after the loss even with the doors shut."
     }
   ],
   "log": [
@@ -14355,6 +14366,10 @@
     {
       "at": "2026-12-28T14:53:12Z",
       "what": "Now: Build 104c is packaged locally. Verifying all release groups and browser behavior while tracing capital rewards and mine order separately. Build 103d remains live."
+    },
+    {
+      "at": "2026-12-28T15:26:04Z",
+      "what": "Imported 8 items from tl-hold-order-1379.json (1 added, 7 updated): Build 104c passed its menus and two delayed starts. Tests beyond that package found a capital battery timing issue and a mine scoring difference."
     }
   ],
   "playtest": {
