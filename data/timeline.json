@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T01:31:53Z",
+  "updated": "2026-12-28T02:08:32Z",
   "now": {
     "at": "2026-12-28T01:31:53Z",
     "text": "Landing 86 is on main. Build 102j is live. Current checks cover mine targeting, bot steering and shots during outpost capture."
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 86 is on main. Build 102j remains live. Two review fixes for mines and bot steering passed 295 checks and both TypeScript checks together. The next check follows shots already in flight when an outpost changes hands.",
+      "state": "Landing 86 is on main and Build 102j is live. A later review build passed 392 checks across 28 files and both TypeScript checks. Those checks cover outpost capture, first-spawn shields, a hidden shooter and two bot steering changes.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "An escort bullet could hit a newly allied player after capture. Two tests reproduced the error before the change. The candidate passed 272 checks in 13 files. We are checking explosions triggered during the same update and what a reconnecting client sees."
+      "detail": "The candidate sends the outpost ID with a defender's shot. A client can predict the capture without receiving the off-screen ship. This changes the snapshot layout. The new recording checks and the earlier Landing 87 browser replay are still open."
     },
     {
       "id": "net-recovery-contact",
@@ -5716,7 +5716,7 @@
       "title": "Test the claim that no original rule is missing",
       "state": "The expanded checker passed 381,041 primary comparisons in 65 groups and 2,514 supplemental tests in 228 files. The helper moved back beside the ship bindings. The generic collision check stayed intact.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "A restored Seeker mine now clears an expired target. In a separate test a Warden bot made it back inside in 1.13 seconds with the same five-second limit. One of five recorded matches changed. The first difference was a Warden choosing its return path at update 5,811."
+      "detail": "In a recorded boundary death a cloaked Leviathan steered past its return route for 285 updates. The revised bot crossed back inside at update 29,662 with the five-second timer unchanged. Tests cover the Stalker and Leviathan. All five recordings still matched the prior Warden correction."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5802,7 +5802,7 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 102j is still live. The password gate and Rust WebTransport gateway responded correctly. Landing 86 passed the full release suite and all 15 extended files. The next package still needs its own browser and deployment checks.",
+      "state": "The Landing 87 review passed 1,586 checks across 98 files and both TypeScript checks. The runner skipped 33 optional cases. A separate run passed 70 focused checks, including the historical shape comparison. Browser replay and release packaging are waiting for desktop capacity.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
       "detail": "On the test server with sound on, the two normal-speed Conquest runs of the next simulation averaged 59.84 fps. The slow CPU test still had frames lasting up to 150 ms. The full four-engine replay and a new package are waiting for sustained desktop capacity. No live change."
     },
@@ -5860,6 +5860,17 @@
       "state": "The capital reward candidate passed 364 checks, including departures, public-number reuse, Hunter Mines, rank thresholds and the XP cap. A paid killer cannot collect a second team award for the same action.",
       "why": "The live match can preserve a bot’s action or assist while a new player is loading. Its rewards must go to the correct participant.",
       "detail": "A final five-ore deposit could also be bundled with 500 Fame for a medal earned by a bot. The local correction preserves the pilot’s actual deposit. Its 105 checks include late turret damage and the end-of-match clock. Individual placement after the final accepted input is under review."
+    },
+    {
+      "id": "capture-in-flight-1228",
+      "lane": "building",
+      "area": "rules",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep in-flight shots on the right side during capture",
+      "state": "The tests reproduce the wrong bullet hit and a missile explosion hitting the wrong pilot for 40 damage. The correction preserves the earlier physical impact, the original shooter and shots from other sources. A visible Raider round now agrees with the server before any correction arrives.",
+      "why": "A shot from the captured outpost could hit a new ally. The same mistake could appear on a client after the escort left its view.",
+      "detail": "A five-second test with 24 simulated connections added 14 bytes per player per second on average with no change in packet count. The first snapshot in a separate cropped view grew by 12 bytes. The next update was unchanged. Broader checks are in progress."
     }
   ],
   "log": [
@@ -13850,6 +13861,10 @@
     {
       "at": "2026-12-28T01:31:53Z",
       "what": "Now: Landing 86 is on main. Build 102j is live. Current checks cover mine targeting, bot steering and shots during outpost capture."
+    },
+    {
+      "at": "2026-12-28T02:08:32Z",
+      "what": "Imported 4 items from tl-capture-1352.json (1 added, 3 updated): Verified an on-screen capture prediction, the target of a missile explosion and a cloaked bot's return to the map. The changes are still under review."
     }
   ],
   "playtest": {
