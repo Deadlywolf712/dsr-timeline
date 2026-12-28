@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T17:52:23Z",
+  "updated": "2026-12-28T18:08:02Z",
   "now": {
     "at": "2026-12-28T17:52:23Z",
     "text": "Build 104d is on hold for an online update-rate check. All 24 release scenes passed. Checking a Phalanx wall fix and a separate Turret Probe credit change."
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "All 24 local release scenes passed on Build 104d. The first eight of 21 test groups also passed. The local gateway test failed its simulation speed check during a match, so the release is on hold.",
+      "state": "Both normal-scheduling runs passed all 120 checks on Build 104d. All 24 release scenes and the delayed start cases passed. Ten of 21 test groups have passed so far.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The browser drew 59.5 frames a second but the game advanced at 52.4 updates a second. Checking the opening interval under controlled load with the same release. Main remains at Landing 88. Build 103d remains live."
+      "detail": "On the same 7 Circle map and seed, the world advanced at 60.03 and 59.92 updates per second. Sharing just four logical processors among the game server, gateway and browser gave 54.57 and 56.58. The original slow result remains recorded. Build 103d stays live during testing."
     },
     {
       "id": "net-recovery-contact",
@@ -5602,9 +5602,9 @@
       "since": "2026-12-20",
       "size": "medium",
       "title": "Trace long frames to server timing or browser memory cleanup",
-      "state": "The local hardware browser averaged 59.2 FPS across 655 frames in the gateway check. Two frames were over 50 ms, at 86 and 57 ms. Both started with a delayed browser callback.",
+      "state": "The normal-scheduling repeats drew 59.7 and 59.4 FPS. The busier local tests could still draw at nearly 60 FPS while the world slowed.",
       "why": "The same pause on screen can arise from different work. Checking each frame against the server, browser and graphics timeline helps identify which change to test.",
-      "detail": "The measured simulation work was under 0.3 ms on each of those frames. A worker also took 42 ms near the longer one. The cause of the late callbacks remains open. The slowed late arrival test is tracked separately."
+      "detail": "Under a separate forced slowdown the longest frame was 392 ms. The timestamp was 377 ms old and the queue held the frame before resuming. The age includes possible queue time and cannot be assigned entirely to the browser."
     },
     {
       "id": "net-replay-resting-contacts",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "All 4,298 requested files were served. All 75 menu checks and both delayed starts passed. The late player took over a seat in the existing world after 534 ms.",
+      "state": "Build 104d passed both local gateway checks with normal scheduling. There were no skipped network ticks in those runs. Both used a hardware browser and the Rust gateway with WebTransport.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The local online test had one frame over 50 ms and none over 100 ms. During the first 3.2 seconds the client received only 14 snapshots. The slower update rate failed the check despite smooth drawing. A separate test under a forced slowdown measured a 392 ms frame with a queue hold."
+      "detail": "The first test showed 59.5 FPS while the simulation advanced at 52.4 ticks per second during launch. The difference is reproducible under tight CPU limits. These are local tests. The hosted check remains separate."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -6251,9 +6251,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Remove the Phalanx wall when its ship dies",
-      "state": "In the follow-up build the missile continues after a lethal rear hit and still hits the wall after a nonlethal one. A replacement ship gets a new wall while the neighboring ship keeps its own.",
+      "state": "The revised wall no longer blocks a shot on the next update. A further test caught the opposite edge. Removing the wall instantly can cancel the rest of the explosion that destroyed its ship.",
       "why": "A shot from behind could destroy the escort, then a missile approaching from the front could hit a wall from the old ship on the next update.",
-      "detail": "The paired check repeats after a save. The batch passed 81 tests, with one optional long measurement skipped. Comparing the effect of removing the collider and the timing of reusing its storage in full matches."
+      "detail": "Testing the exact order inside one update. The current attack can hit both the hull and its wall. The next pilot should see both gone, even when the next pilot acts in the same update."
     },
     {
       "id": "turret-public-credit-1228",
@@ -6262,9 +6262,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Keep Turret Probe rewards after the launcher leaves",
-      "state": "Three missing-credit cases reproduced. A prototype saves a two-byte credit value on older objects. The shot keeps its credit if the Engineer leaves before or during flight, even if the probe is gone at impact.",
+      "state": "The prototype retained the correct shooter in all six tested handoffs during uninterrupted play, checkpoint restore and an incremental network update. The probe and the pilot can both be gone when the shot hits.",
       "why": "The pilot number and firing slot decide public credit. The probe itself decides whether its controller still exists for the Payback bonus.",
-      "detail": "The checkpoint and update tests passed for the six tested handoffs. This prototype has its own network version. Measuring the added bytes and checking compatibility before considering it for a release."
+      "detail": "In a single 65-sample turret encounter, compressed updates grew from 70,081 to 70,126 bytes. The largest increase for one update was 11 bytes. The test is isolated from Build 104d and still needs broader compatibility checks."
     }
   ],
   "log": [
@@ -14483,6 +14483,10 @@
     {
       "at": "2026-12-28T17:52:23Z",
       "what": "Now: Build 104d is on hold for an online update-rate check. All 24 release scenes passed. Checking a Phalanx wall fix and a separate Turret Probe credit change."
+    },
+    {
+      "at": "2026-12-28T18:08:02Z",
+      "what": "Imported 5 items from tl-cadence-1385.json (5 updated): Two controlled online checks passed at 60 ticks per second with ordinary CPU scheduling. Limiting the server and browser together reproduced the slowdown."
     }
   ],
   "playtest": {
