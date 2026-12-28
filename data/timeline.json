@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T04:26:07Z",
+  "updated": "2026-12-28T05:07:31Z",
   "now": {
     "at": "2026-12-28T04:26:07Z",
     "text": "Testing last-ticket ties, asteroid expiry and turret prediction after capture. Landing 86 is on main. Build 102j is live."
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "A candidate for turret prediction and asteroid regrowth passed 336 checks in 33 files and both TypeScript checks. Independent tests then exposed two more timing errors at the end of a match and at capital ship arrival.",
+      "state": "The combined prediction and timing candidate passed 463 checks across 44 files and both TypeScript checks. Earlier failures exposed wrong launch timing, missed hits on new rocks and an invented winner.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The full release suite runs separately. The browser comparison and packaging still need a quiet desktop. The new rules are going through prediction, replay and rollback checks before integration."
+      "detail": "The previous release finished all 19 test groups. A separate Crown comparison isolated the change to AI steering. The updated Crown and rewind checks passed. Four tests still need a fresh browser recording."
     },
     {
       "id": "net-recovery-contact",
@@ -5802,9 +5802,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The Landing 87 suite is running in 19 groups. All 132 Rust gateway tests and the Go gateway checks passed. Four recording checks still require a new browser reference. The live server has not changed.",
+      "state": "The Landing 87 candidate had 29,034 passes, 198 optional skips and five failures across 2,922 files. Four checks need a new browser reference. A fifth was a change to a recorded Crown fight, verified separately.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "On the test server with sound on, the two normal-speed Conquest runs of the next simulation averaged 59.84 fps. The slow CPU test still had frames lasting up to 150 ms. The full four-engine replay and a new package are waiting for sustained desktop capacity. No live change."
+      "detail": "All six added bot tests passed when run separately at 50, 100 and 200 ms. The 46,410-line simulation fingerprint matched its expected value. The updated rewind check passed with 29 hits shown and zero withdrawn in both fighting runs. Browser verification and packaging still need free desktop capacity."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -5890,9 +5890,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Let weapons see a regrown asteroid on its first update",
-      "state": "A 60-damage blast now leaves the medium rock at 40 armor and breaks the small rock on the regrowth update. The first physical contact stays one update later for the medium rock and 15 updates later for the small rock.",
+      "state": "A pilot entering the clearance box on the decision update used to see a full 100 armor after a blast while the server saw 40. The predicted value is now 40 on both the initial check and a retry. A pilot already present still blocks the spawn.",
       "why": "A blast could miss a newly returned asteroid for one update. Two clear sites could also be processed after an older blocked site's retry.",
-      "detail": "The candidate passed 179 checks in 16 files. A copied world and a restored checkpoint agreed on simultaneous births, orientation, spin and retry timing. A separate check confirmed that a blocked site does not hold up its neighbor."
+      "detail": "A 12v12 replay had 1,819 changed state fingerprints across 9,240 updates. Switching off just the three regrowth timing changes recovered all of them. Ship motion and health matched throughout. All 60,894 events were present. The remaining event differences were order and object numbers."
     },
     {
       "id": "cropped-turret-lock-1228",
@@ -5912,9 +5912,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Wait for the server when the last tickets are tied",
-      "state": "The host decides once. The revised client keeps the capture and its 300 Fame for each of five Scouts, holds the launch and waits for the result. A known home loss still takes priority. A running match still launches normally.",
+      "state": "The server and client now stop a queued launch, its wave timer and personal flight time on the deciding update. A later death used to add another update of flight time. A subsequent capture still pays 300 Fame per Scout and cannot decide the winner.",
       "why": "When both teams ran out of tickets together, a client missing a pilot or the private tiebreak could launch another ship. A capture one update later could even make it declare the wrong winner.",
-      "detail": "The tie group passed 187 checks. The two launch failures and a separate asteroid arrival failure all passed in a combined 31-check run. Next checks include a corrected server update that returns play to an earlier point."
+      "detail": "Four network tests cover full and sliced replay. The server can correct the update before both teams ran out of tickets or return the result itself. Both paths undo a locally predicted home loss. The correction works even when the warning flags were unchanged on the server."
     },
     {
       "id": "asteroid-expiry-1228",
@@ -5923,9 +5923,20 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Settle asteroid expiry before a warp-in can destroy it",
-      "state": "The new Conquest check uses a real sector boundary and the regular arrival sequence. Arrival one update earlier still releases ore. Arrival on the deadline or one update later gives no ore.",
+      "state": "At update 599 the pilot view used to drop the rock one update early. At 600 it could predict a hit on an expired rock. Both now follow the server through the last two updates.",
       "why": "An ore rock that reached its ten-second limit on the exact update of a capital ship arrival could be destroyed for ore instead of leaving play.",
-      "detail": "The server checks pass. The smaller simulation used for local prediction has its own ordering. Its last two updates are being checked against the full simulation."
+      "detail": "The test lets the ten-second timer run. A hit can still remove 60 armor at 599. Only the loss event is allowed at 600. In a separate capital ship test, a warp-in one update earlier releases ore. Arrival on or after expiry releases none."
+    },
+    {
+      "id": "crown-steering-1228",
+      "lane": "building",
+      "area": "physics",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Explain the changed Crown replay before accepting it",
+      "state": "The first server change was an AI steering direction at update 331. Restoring that one calculation recovered all 164 earlier samples. Applying only the new calculation to the older build reproduced all 12 changed samples.",
+      "why": "A correction to AI steering after contact changed a reference used to guard the network rewind. A repeatable result alone could hide a new mistake.",
+      "detail": "In nine samples a projectile appeared before twelve sector objects in storage. All 74 values for each object matched. All 1,932 client messages matched apart from the build number. The updated check passed alongside the busy-client tests with the zero limit on withdrawn hits intact."
     }
   ],
   "log": [
@@ -13948,6 +13959,10 @@
     {
       "at": "2026-12-28T04:26:07Z",
       "what": "Now: Testing last-ticket ties, asteroid expiry and turret prediction after capture. Landing 86 is on main. Build 102j is live."
+    },
+    {
+      "at": "2026-12-28T05:07:31Z",
+      "what": "Imported 6 items from tl-steering-1356.json (1 added, 5 updated): Verified Crown steering by changing it in both directions, matched the last positive asteroid lifetime and the first valid hit on regrowth, and corrected pilot time in tied matches. The combined candidate passed 463 checks. No live build change."
     }
   ],
   "playtest": {
