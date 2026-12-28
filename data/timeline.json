@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T12:11:17Z",
+  "updated": "2026-12-28T12:11:39Z",
   "now": {
     "at": "2026-12-28T11:58:03Z",
     "text": "The inactive mine fix passed 17 timing checks. Comparing the first difference in the Crown recording and repeating the release tests. Build 103d remains live."
@@ -4794,9 +4794,9 @@
       "since": "2026-12-12",
       "size": "large",
       "title": "Compare the Rust simulation port with the playable game",
-      "state": "Landing 87 is on main. All 328 simulation files and 107 network files match the verified build sources. The latest cases cover shield clipping, drone contact positions and warnings that can change a ship’s turn.",
+      "state": "Landing 88 is on main. The 332 simulation files and 107 network files match the exact sources tested together.",
       "why": "Reduce simulation CPU cost without changing how the game plays. Measure actual savings separately from the cost of sending updates.",
-      "detail": "The same four recordings agreed in Node, Chromium, Firefox and WebKit. A second machine repeated the Node checks. Changes beyond this landing remain separate until they pass their full checks."
+      "detail": "All 37 pre-existing local edits were preserved. The later changes to late loading, mine detection and pilot actions are still separate. The Rust port has its own verification."
     },
     {
       "id": "net-playtest-24",
@@ -5096,9 +5096,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Build 103d remains live. All 75 menu checks passed locally on the newer package. Release checks continue, including the startup timing and full combined test suites.",
+      "state": "Landing 88 passed 30,528 tests. Every file that failed earlier passed the combined rerun. The 199 skips stayed the same. The next suite is testing Landing 89.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "After the Hunter Mine change, an existing Crown replay diverged. The original inputs are preserved. The first difference is being compared using builds with and without the change before replacing any expected result."
+      "detail": "Landing 88 covers corrections during gameplay, the final turn of a shot or pilot, and crew transitions. A follow-up handles a warmed display after a seat expires. Build 103d stays live during verification."
     },
     {
       "id": "net-recovery-contact",
@@ -5899,9 +5899,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The expanded replay passed 2,645 tests across 259 files and 381,097 comparisons in 65 groups. The nine added files cover interactions between existing rules, so the comparison count stays the same.",
+      "state": "The corrected ledger has 1,951 gameplay functions among 55,016 classified functions. The added entry covers the Hunter Mine becoming inactive. These numbers count functions, while one rule can span several functions.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "New controls include final farm payments, ticket ties after a pilot replacement, cargo carried into the next region, last-turn missile impacts and sleeping groups losing a member. The only 48 approved fitted-loadout differences remain the Engineer armor delay."
+      "detail": "The last complete rule comparison passed 381,097 cases across 65 groups. Separate regression coverage checked 259 files. The next run will include the mine, cross-checks for pilot actions and a comet destroyed by a mine."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5987,9 +5987,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Build 103d is live at Landing 87. The hosted run passed 116 checks with no failures. The optional password check was skipped. Chrome joined over WebTransport, launched and flew. An unsupported transport was refused.",
+      "state": "The next local package passed 75 menu checks, 24 scenes serving all 4,298 requested paths and 120 local gateway checks. One early countdown digit could still be hard to see at high prediction lead.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The server was empty before the switch. All 16,246 files were verified. During the measured flight the browser reported 60.1 FPS and zero frames over 50 ms. Mid-match loading, other machines and sustained matches still need their own checks."
+      "detail": "Build 103d remains live. The next candidate keeps the existing start tick and reserves a readable interval for the first digit. The code is under a two-browser check."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -6075,9 +6075,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Stop the Hunter Mine scanner when the mine switches off",
-      "state": "The mine was still marking enemies after shutdown. Enemy scanners could find it again and AI ships could target it. The correction clears the mine’s detection timers and keeps legitimate earlier sightings on other ships until they expire.",
+      "state": "In Crown at update 3,355, a mine became inactive. The old simulation kept it on a threat list. The correction removes it there. The next update changes steering, and later contacts can differ.",
       "why": "An older review assumed nobody could target a mine between its shutdown and deletion.",
-      "detail": "Checked 17 timings of a real launch. Six previously gave an extra radar update. The revised scanner gave none after shutdown. A restored simulation group and a full world both matched the scheduled shutdown and removal."
+      "detail": "Reverting only the Hunter shutdown changes reproduced every previous simulation comparison and all five recorded matches on the same inputs. The full game ledger now cites the inactive scanner case. The new results are still being checked."
     },
     {
       "id": "comet-end-1228",
@@ -14219,6 +14219,10 @@
     {
       "at": "2026-12-28T12:11:17Z",
       "what": "Landed 0ba1d8dcc..691af9030 (62 commits): Landing 88 · Crew handoffs, impact order and prediction [removed ship-return-contact-1227, visit-departure-1227, correction-restored-state-1227, pilot-credit-1227, capture-in-flight-1228, crew-launch-order-1228, asteroid-birth-query-1228, cropped-turret-lock-1228, tied-final-tickets-1228, asteroid-expiry-1228, probe-repair-after-1357, replay-cutoff-1357, crew-opening-1228, launch-cuts-1228, pulse-and-aim-1228]"
+    },
+    {
+      "at": "2026-12-28T12:11:39Z",
+      "what": "Imported 5 items from tl-moved-88-1368.json (5 updated): Landing 88 is on main and verified for the Rust importer. All 21 groups passed. The newer Hunter Mine correction explains a change in Crown targeting that starts at update 3,355."
     }
   ],
   "playtest": {
