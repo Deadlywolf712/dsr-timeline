@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T05:52:47Z",
+  "updated": "2026-12-28T06:35:03Z",
   "now": {
     "at": "2026-12-28T05:52:47Z",
     "text": "The expanded rules sweep passed. Checking repairs after a probe recall and preparing the verified recordings for the full suite. Landing 86 is on main. Build 102j is live."
@@ -4911,9 +4911,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "The rules sweep passed 381,041 comparisons, including 65 groups and 6,879 additional archive cases. It ran 2,608 supplemental tests in 249 files. The extended physics run passed 40 tests in 15 files. The runs overlap.",
+      "state": "The four-engine replay passed for Landing 87. The menu and online loading tests are still pending. The newer rules work is in the Landing 88 candidate, where the broader regression suite has started.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "Both test hosts reproduced all five new recordings. All 22,140 updates and 6,000 scripted seat inputs agreed. Browser verification is still pending. The separate Rust importer still uses Landing 86."
+      "detail": "Checks of the newer candidate found two outdated Freeplay fingerprints, a missing prediction table in a test and a sound replay test which stopped recording during its final network gap. Those are being checked independently of the new rule comparisons."
     },
     {
       "id": "net-recovery-contact",
@@ -5747,9 +5747,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "Across seven scenarios and 54,600 updates the compared simulations had identical ship motion, armor, shields, controls and scores. The 956 death and match-end records matched on the update and participants. A separate run passed 40 tests in 15 files.",
+      "state": "All 40 extended physics tests passed. In the seven-scenario comparison, 54,600 updates retained their pilot inputs, ship motion, armor, shields and scores. All 956 death and match-end records agreed on timing and participants.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The runs produced 333,662 events each and dropped none. Raw event lists differed on 97 updates. The differences concerned object numbers and when asteroid returns or losses appeared within an update. The motion and health checks covered 4,864,524 ship updates."
+      "detail": "The contact test now exercises a changed pair alongside an unchanged one. Both the normal key range and the separate physics-test range passed. The narrower ray check also confirms that a farther hull cannot override a nearer shield."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5802,9 +5802,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "The Landing 87 candidate had 29,034 passes, 198 optional skips and five failures across 2,922 files. Four checks need a new browser reference. A fifth was a change to a recorded Crown fight, verified separately.",
+      "state": "The Landing 87 simulation agreed in Node, Chromium, Firefox and WebKit on 14,660 updates across four matches. The second machine passed all 24 checks on that exact revision, including the six replay checks.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "All six added bot tests passed when run separately at 50, 100 and 200 ms. The 46,410-line simulation fingerprint matched its expected value. The updated rewind check passed with 29 hits shown and zero withdrawn in both fighting runs. Browser verification and packaging still need free desktop capacity."
+      "detail": "The live server remains on Build 102j. The first menu smoke run timed out during development server startup. It never reached the menu. The retry will warm the dependencies first. The next candidate has a separate 21-group suite in progress."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -5937,6 +5937,28 @@
       "state": "The first server change was an AI steering direction at update 331. Restoring that one calculation recovered all 164 earlier samples. Applying only the new calculation to the older build reproduced all 12 changed samples.",
       "why": "A correction to AI steering after contact changed a reference used to guard the network rewind. A repeatable result alone could hide a new mistake.",
       "detail": "In nine samples a projectile appeared before twelve sector objects in storage. All 74 values for each object matched. All 1,932 client messages matched apart from the build number. The updated check passed alongside the busy-client tests with the zero limit on withdrawn hits intact."
+    },
+    {
+      "id": "probe-repair-after-1357",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Stop new repairs when an Engineer recalls a probe",
+      "state": "The old client showed 21.5 armor and 11.5 shield where the server kept 20 and 10. The correction keeps earlier repairs alive, stops new grants and starts the cooldown on the right update.",
+      "why": "A reliable removal can arrive ahead of the snapshot that retires the probe. The client still granted repairs to a newly arriving ship and delayed the Engineer's cooldown.",
+      "detail": "A late lethal hit differs from a recall. If the client expected a recall but the probe was shot after its turn, its last repair is valid. Six timing cases and the related tests passed 174 checks across 21 files. This is follow-up work beyond the frozen candidate."
+    },
+    {
+      "id": "replay-cutoff-1357",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Track a firing cue through the end of a connection gap",
+      "state": "The server fired at update 2,070. The client accepted the event at 2,074 but the test had stopped recording at 2,071. The revised recorder follows both event queues through the delivery deadline.",
+      "why": "A seeded run reported only 57 of 58 firing sources. Its event recorder ended before the last delayed update arrived.",
+      "detail": "The same run revealed another replayed shot earlier than the real one, outside the listener's hearing range. The firing history in the intervening messages is being checked. The distance and duplicate limits remain in force."
     }
   ],
   "log": [
@@ -13975,6 +13997,10 @@
     {
       "at": "2026-12-28T05:52:47Z",
       "what": "Now: The expanded rules sweep passed. Checking repairs after a probe recall and preparing the verified recordings for the full suite. Landing 86 is on main. Build 102j is live."
+    },
+    {
+      "at": "2026-12-28T06:35:03Z",
+      "what": "Imported 5 items from tl-observation-1358.json (2 added, 3 updated): Landing 87 passed its four-engine comparison and the independent Linux verification. The full Landing 88 suite is running. Isolated two more probe timing cases and a measurement error in the network gap test. No live activation."
     }
   ],
   "playtest": {
