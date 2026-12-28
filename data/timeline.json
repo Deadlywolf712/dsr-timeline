@@ -1,7 +1,7 @@
 {
   "project": "Dead Star Remake",
   "note": "Seed written by the coordinator on 2026-12-06 about 03:25 UTC. Times are UTC. 'main' is the line the owner plays; 'main-next' is the line in front of it.",
-  "updated": "2026-12-28T08:00:42Z",
+  "updated": "2026-12-28T08:46:20Z",
   "now": {
     "at": "2026-12-28T08:00:42Z",
     "text": "Landing 87 is on main. Testing the next rule and physics fixes, including changes of allegiance during contact, crew ship choices and grouped prediction. Build 102j remains live."
@@ -4920,9 +4920,9 @@
       "since": "2026-12-14",
       "size": "large",
       "title": "Verify the next simulation revision",
-      "state": "Landing 87 is available on main. The newer candidate has additional failures in grouped prediction, loading modules independently, effect measurements and tests that expected every update to use the same delivery method.",
+      "state": "Landing 87 passed the local package checks. The newer rules candidate passed a separate cross-check of its recordings. The broader game suite is still in progress.",
       "why": "A player should be able to join a busy match, finish it, reconnect and start another without losing progress.",
-      "detail": "The guard and escort fixes passed 657 checks across 35 files. The new beam and probe tests also passed. No changes from the newer candidate have gone live."
+      "detail": "The device check now reads the revised 24-ship Crown fight. All 97 boundaries matched, including the worker’s timing verdict. The browser tests still record a late player’s long frame. The live site remains on Build 102j."
     },
     {
       "id": "net-recovery-contact",
@@ -5723,9 +5723,9 @@
       "since": "2026-12-22",
       "size": "large",
       "title": "Test the claim that no original rule is missing",
-      "state": "The sweep turned up 42 failed mine checks. The setup placed the previous sensor reading before the ship could have made contact. Dating the observation correctly restored all 360 AI decisions. None of the recorded answers changed.",
+      "state": "The assembled contact and crew candidate passed 381,041 comparison cases across 65 groups. The checker ran 2,615 tests in 250 files. All 48 existing hull-fit differences remain accounted for.",
       "why": "The lists of covered rules were written by the same people who built the rules.",
-      "detail": "A new control for each of the three mine types rejects the same location when a different ship life starts there. The archive retains the 48 existing fitted-hull exceptions. The corrected sweep passed without adding an exception."
+      "detail": "Another machine repeated all 46,410 simulation comparisons. All five recordings matched twice, and the four longer cross-engine scenarios kept their earlier per-update results. These are measured cases, not a count of every possible game rule."
     },
     {
       "id": "capital-ship-blind-check",
@@ -5756,9 +5756,9 @@
       "since": "2026-12-23",
       "size": "large",
       "title": "Recheck physics independently of the December list",
-      "state": "A guard that changes teams during contact now starts a fresh collision on the next update. Both an outpost’s own escort and a separate sector guard missed the cloak reveal before this change.",
+      "state": "After a guard switches sides, an existing collision now triggers the correct cloak reveal. A new test also covers a surviving Shredder escort. Recapturing for the same side does not renew the contact.",
       "why": "A repeatable simulation can still repeat the wrong answer.",
-      "detail": "The tests keep the ship alive through capture, restore the contact history and check the first two following updates. Recapturing for the same team stays quiet, as does the highest cloak rank. Both type checks and 657 tests passed on this candidate."
+      "detail": "The signed turn check now compares 32 axial poses with the full matrix. The previous shortcut returned a negative zero where the matrix returned positive zero. The 6,820-scene contact suite passed without changing any of its tolerances. The module loader now tests each simulation entry independently."
     },
     {
       "id": "crew-seat-transfers-1223",
@@ -5811,9 +5811,9 @@
       "since": "2026-12-24",
       "size": "large",
       "title": "Replay and release checks",
-      "state": "Landing 87 passed the 75 packaged browser checks. The keyboard and controller runs verify separate Start and Upgrade controls. Both online loading scenarios passed in separate browser processes.",
+      "state": "The Landing 87 package passed all 24 scenes with 4,298 of 4,298 paths served. The browser joined through the local Rust gateway and passed the complete 120-check release test.",
       "why": "The build that passed the checks must be the one people play. Keep a verified rollback available and avoid interrupting a match.",
-      "detail": "The server and packaged game reported matching versions. A separate late-join hitch remains open. The package has not been activated. The longer suite for the next set of changes is still running."
+      "detail": "The first Escape Run check completed all 20 steps. After the player closed the tab in flight, another tab returned to the same jump, took control and handed it back. The player left and resumed at jump three. A separate six-jump transfer is next. No server switch yet."
     },
     {
       "id": "drone-contact-replay-1227",
@@ -5855,9 +5855,9 @@
       "since": "2026-12-27",
       "size": "medium",
       "title": "Predict from the actual restored state when two updates share a tick",
-      "state": "Seven scenarios passed 910 checkpoint restores over 54,600 updates. The comparison included 223,354 hits and 956 deaths across the recorded sessions.",
+      "state": "A reliable death notice at tick 359 arrived after one client had replayed from 357. The grouped client had already seen it. Both used the same input and server state. The correction restored agreement in all five network scenarios.",
       "why": "A correction can replace a world without advancing time. An earlier list of nearby ships or a retained input forecast can then belong to a different version of the match.",
-      "detail": "Each restored run had to agree with the uninterrupted simulation. This tests deterministic recovery. A player can still change their mind after the most recent input arrives, so these numbers cannot measure how often a live prediction guesses their next move."
+      "detail": "Across 6,604 simulation ticks the grouped schedule replayed 46,217 ticks against 61,963 for immediate correction. Both sent the same inputs. This compares schedules in the test and does not measure a change in the live frame rate."
     },
     {
       "id": "pilot-credit-1227",
@@ -5976,9 +5976,9 @@
       "since": "2026-12-28",
       "size": "medium",
       "title": "Drop the previous pilot’s pending ship before an Escape Run starts",
-      "state": "In the failing flight a new pilot selected hull 0 but the game committed and launched hull 5. The corrected path selected, committed and launched hull 0.",
+      "state": "The replacement crew pilot selects and flies their own hull. A new test repeated the same departure and caught a second draw of the temporary loadout. That guard is now under review.",
       "why": "Two pilots can successively take the same place before the opening wave. A valid three-ship loadout could keep a previous pilot’s pending choice.",
-      "detail": "The first fix changed a server value outside the match recorder and failed four replay tests. The revision resets the temporary choice on the recorded departure. All 57 checks passed, including the replay checks."
+      "detail": "The replayed departure preserved earned ranks and other seats. The redundant removal changed the temporary trio from ships 0, 13 and 8 to ships 0, 7 and 5. This is a defensive test of a repeated call."
     },
     {
       "id": "late-hud-1228",
@@ -5990,6 +5990,28 @@
       "state": "The late join recorded a 2,645 ms frame. The game attributed 2,468 ms to the world HUD during a grid rebuild. No correction, failed view check or resync was recorded for that hitch.",
       "why": "In a two-client test a late player’s connection recovered, then their picture stalled. The first player kept playing.",
       "detail": "With both clients in one browser the countdown could skip digits. In two independent processes they both counted down and started together at tick 1,670. The late-join case needs separate timing work."
+    },
+    {
+      "id": "launch-cuts-1228",
+      "lane": "building",
+      "area": "netcode",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Verify the first complete view of a newly launched ship",
+      "state": "In five loss scenarios every one of 13 whole updates matched a required local launch. There were no unexplained missing updates or unearned exceptions.",
+      "why": "The first split view can put the new hull in a separate message from its rebuilt systems. The delivery test used to classify any whole update as a freeze risk.",
+      "detail": "The test checks the actual pilot life against the previous view, available bandwidth and any unacknowledged earlier copy. The bandwidth comparison independently reproduced the packets. A new launch cannot excuse losing another update."
+    },
+    {
+      "id": "pulse-and-aim-1228",
+      "lane": "building",
+      "area": "effects",
+      "since": "2026-12-28",
+      "size": "medium",
+      "title": "Keep warning effects aligned with the simulation",
+      "state": "A new station test follows the warning before the pulse and checks one explosion after the result. The targeting line now follows its actual 165-unit segment. All 232 signal measurements passed with the existing references.",
+      "why": "An EMP can still fire after Conquest records the winner. Its visual clock stopped too soon. A charging targeting line also started ten units behind its actual emitter.",
+      "detail": "The short station and ray tests completed successfully. Their combined run ran out of time in a longer signal test, which passed separately on the other machine. The integrated suite is running."
     }
   ],
   "log": [
@@ -14056,6 +14078,10 @@
     {
       "at": "2026-12-28T08:00:42Z",
       "what": "Now: Landing 87 is on main. Testing the next rule and physics fixes, including changes of allegiance during contact, crew ship choices and grouped prediction. Build 102j remains live."
+    },
+    {
+      "at": "2026-12-28T08:46:20Z",
+      "what": "Imported 8 items from tl-crew-gates-1361.json (2 added, 6 updated): The extended rules comparison passed with the same 48 approved differences. The current release package also passed all 24 scenes, local gateway checks and a real tab replacement during an Escape Run. The full suite on the newer candidate is still being reconciled."
     }
   ],
   "playtest": {
